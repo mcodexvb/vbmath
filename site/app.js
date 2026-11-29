@@ -1639,6 +1639,9 @@
         }
       }
     }
+    for (const item of records) {
+      if (item.typed && item.reader) { item.external = item.reader; delete item.reader; }   // our typed copy exists: the external copy moves to the end of the page
+    }
     return records.sort((a, b) => (b.year || 0) - (a.year || 0) || (a.sem || 0) - (b.sem || 0) || Number(!!b.typed) - Number(!!a.typed) || a.label.localeCompare(b.label, undefined, {numeric:true}));
   }
   function archiveCard(item, code) {
@@ -1706,14 +1709,22 @@
         <div><input name="q" type="search" id="archive-query" placeholder="Search a topic, theorem or formula">
           <input name="exam" type="hidden" value="${code}">
           <button class="btn btn-primary" type="submit">${IC.search} Search</button></div></form>` :
-        records ? `<p class="note">The GATE tiles link to official PDFs and available typed editions. <a href="https://studentaihub.tech/gate-previous-year-papers/ma#gate-ma-previous-year-questions-by-topic" target="_blank" rel="noopener">Browse GATE questions by topic</a>.</p>` : ""}
+        records ? `<p class="note">The GATE tiles link to official PDFs and our typed questions. <a href="https://studentaihub.tech/gate-previous-year-papers/ma#gate-ma-previous-year-questions-by-topic" target="_blank" rel="noopener">Browse GATE questions by topic</a>.</p>` : ""}
       ${items.length ? `<div class="archive-filters">
         <div><label class="flabel" for="archive-year">Year</label><select id="archive-year">${opt("", "All years", "")}${years.map((y) => opt(y, y === "unknown" ? "Year unlisted" : y, academic ? years[0] : "")).join("")}</select></div>
         ${academic && !semester ? `<div><label class="flabel" for="archive-sem">Semester</label><select id="archive-sem">${opt("", "All semesters", "")}${Array.from({length:NSEM[code]}, (_, i) => opt(i + 1, "Semester " + ROMAN[i + 1], "")).join("")}</select></div>` : ""}
         <div><label class="flabel" for="archive-format">Format</label><select id="archive-format"><option value="">All formats</option><option value="pdf">Original PDFs</option>${typed || records ? '<option value="typed">Typed papers</option>' : ""}</select></div>
         <div><label class="flabel" for="archive-title">Paper or session</label><input type="search" id="archive-title" placeholder="Filter papers"></div>
       </div><p class="muted archive-count" aria-live="polite"></p><div class="archive-tiles"></div>` : '<p class="empty">No question papers are listed for this semester.</p>'}
+      ${externalCopies(items)}
     </div>`;
+  }
+  function externalCopies(items) {
+    const ext = items.filter((item) => item.external).sort((a, b) => (b.year || 0) - (a.year || 0) || a.label.localeCompare(b.label, undefined, {numeric:true}));
+    if (!ext.length) return "";
+    return `<section class="archive-external" aria-labelledby="archive-external-h"><h2 id="archive-external-h">Other typed copies (external)</h2>
+      <p class="muted">Typed by other people. Our own typed version is listed above, so these are for comparison only.</p>
+      <ul>${ext.map((item) => `<li><a href="${esc(item.external)}" target="_blank" rel="noopener">${esc(`${item.year || ""} ${item.label}`.trim())}</a></li>`).join("")}</ul></section>`;
   }
   function bindArchive() {
     const archive = $(".paper-archive");
