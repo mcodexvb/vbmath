@@ -5,6 +5,25 @@ from build_home_data import write_home_data
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R=[json.loads(l) for l in open(os.path.join(ROOT,'data/questions.jsonl'),encoding='utf-8')]
 TOP=json.load(open(os.path.join(ROOT,'data/topics.json'),encoding='utf-8'))
+PLAIN_SYM={**{g:c for g,c in zip('alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi pi rho sigma tau upsilon phi chi psi omega'.split(),'α β γ δ ε ζ η θ ι κ λ μ ν ξ π ρ σ τ υ φ χ ψ ω'.split())},'Gamma':'Γ','Delta':'Δ','Theta':'Θ','Lambda':'Λ','Pi':'Π','Sigma':'Σ','Phi':'Φ','Psi':'Ψ','Omega':'Ω','le':'≤','leq':'≤','ge':'≥','geq':'≥','ne':'≠','to':'→','infty':'∞','in':'∈','cdot':'·','times':'×','pm':'±','R':'ℝ','Z':'ℤ','N':'ℕ','Q':'ℚ','C':'ℂ'}
+
+def plain_tex(t):
+    """Readable fallback text for the no-JavaScript prerender: list environments become (a), (b)... lines, macros are dropped."""
+    t=str(t or '')
+    t=re.sub(r'\\begin\{(?:enumerate|itemize|romanparts)\}(?:\[\(?([aAiI])\)?[^\]]*\])?',lambda m:'',t)
+    t=re.sub(r'\\end\{(?:enumerate|itemize|romanparts)\}','',t)
+    n=[0]
+    def item(m):
+        n[0]+=1
+        return '\n'+'abcdefghijklmnopqrstuvwxyz'[(n[0]-1)%26]+') '
+    t=re.sub(r'\\item\s*',item,t)
+    t=t.replace('$','').replace('\\\\',' ').replace('\\dots','...').replace('\\ldots','...')
+    for k,v in PLAIN_SYM.items(): t=re.sub(r'\\'+k+r'(?![a-zA-Z])',v,t)
+    t=re.sub(r'\\(?:emph|textbf|textit|mathrm|text)\{([^{}]*)\}',r'\1',t)
+    t=re.sub(r'\\[a-zA-Z]+\*?\s?','',t)
+    t=re.sub(r'[{}]','',t)
+    return t.strip()
+
 TL=[(b,s) for b,ss in TOP.items() for s in ss]; TI={t:i for i,t in enumerate(TL)}
 BROAD=list(TOP)
 CODE=re.compile(r'\b(MJAMA|MJMA|MNMA|SECMA|SEC|DSEMA|DSE|GEMA|CCMA|CC|BMC|BME|BMO|MMC|MME|MMO|GEC|AECC|MDMA)\s*[-–_ ]?\s*0*(\d{1,2})',re.I)
@@ -225,7 +244,7 @@ for i,p in enumerate(P):
     first=next((q for q in qs if not q[12]),None)
     desc=(f'Visva-Bharati {PS[p["prog"]]} Mathematics Semester {ROMAN[p["sem"]]} {p["year"]} {"internal" if p["kind"][0]=="i" else "end-semester"} question paper {nm}'
           +(f' ({p["title"]})' if p['title'] else '')+f': {sum(1 for q in qs if not q[12])} questions typed in LaTeX.')
-    lis=''.join(f'<li><b>{H.escape(str(q[2]))}{("("+H.escape(q[3])+")") if q[3] else ""}</b> <span class="qbody">{H.escape(q[6])}</span>{(" ["+H.escape(q[5] or str(q[4]))+"]") if q[4] is not None else ""}</li>' for q in qs)
+    lis=''.join(f'<li><b>{H.escape(str(q[2]))}{("("+H.escape(q[3])+")") if q[3] else ""}</b> <span class="qbody">{H.escape(plain_tex(q[6]))}</span>{(" ["+H.escape(q[5] or str(q[4]))+"]") if q[4] is not None else ""}</li>' for q in qs)
     body=(f'<div class="wrap" style="max-width:920px"><nav class="crumbs"><a href="/">Home</a> / <a href="/papers/">Papers</a> / <a href="/semester/{p["prog"].lower()}-{p["sem"]}/">{PS[p["prog"]]} Semester {ROMAN[p["sem"]]}</a> / {p["year"]}</nav>'
           f'<header class="exam-head"><div class="inst">Visva-Bharati · Department of Mathematics</div><h1>{H.escape(nm)}</h1>'
           +(f'<div class="sub">{H.escape(p["title"])}</div>' if p['title'] else '')+f'<div class="fm"><span>{PS[p["prog"]]} Mathematics · Semester {ROMAN[p["sem"]]}</span><span>{p["year"]}</span></div></header><ol class="prerender">{lis}</ol></div>')
@@ -243,7 +262,7 @@ for CP,CQ in competitive:
         name=EXAM_NAMES[p['prog']]
         label=f'{name} · {p["title"]}'
         desc=f'{p["n"]} questions from the VBMath transcription of {label}.'
-        lis=''.join(f'<li><b>{H.escape(q[2])}</b> <span class="qbody">{H.escape(q[6])}</span></li>' for q in competitive_questions[i])
+        lis=''.join(f'<li><b>{H.escape(q[2])}</b> <span class="qbody">{H.escape(plain_tex(q[6]))}</span></li>' for q in competitive_questions[i])
         body=(f'<div class="wrap" style="max-width:920px"><nav class="crumbs"><a href="/">Home</a> / <a href="/exams/">Competitive exams</a></nav>'
               f'<header class="exam-head"><h1>{H.escape(label)}</h1></header><ol class="prerender">{lis}</ol></div>')
         page(path,label+' · VBMath',desc,body)

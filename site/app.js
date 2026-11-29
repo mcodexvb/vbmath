@@ -174,8 +174,9 @@
       [/\\gapmark\{[^{}]*\}/g, '<span class="unr" title="Gap in the source">…</span>'],
       [/\\missingglyph\b/g, '<span class="unr" title="Symbol missing in the source">□</span>'],
       [/\\begin\{(?:enumerate|romanparts)\}(?:\[([^\]]*)\])?/g, (m, label = "") => {
-        const type = label.includes("\\alph") ? "a" : label.includes("\\Alph") ? "A" :
-          label.includes("\\Roman") ? "I" : label.includes("\\arabic") ? "1" : "i";
+        const plain = label.trim();
+        const type = label.includes("\\alph") || /^\(?a\)?\.?$/.test(plain) ? "a" : label.includes("\\Alph") || /^\(?A\)?\.?$/.test(plain) ? "A" :
+          label.includes("\\Roman") || /^\(?I\)?\.?$/.test(plain) ? "I" : label.includes("\\arabic") ? "1" : "i";
         return `<ol class="sub" style="list-style-type:${({ a: "lower-alpha", A: "upper-alpha", I: "upper-roman", 1: "decimal", i: "lower-roman" })[type]}">`;
       }],
       [/\\begin\{itemize\}(?:\[[^\]]*\])?/g, '<ol class="sub" style="list-style:disc">'],
