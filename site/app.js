@@ -1618,14 +1618,22 @@
     const sources = academic ? [] : D.C.paperSources?.[code] || [];
     const byPaper = new Map(sources.filter((row) => row[4]).map((row) => [row[4], row]));
     const seen = new Set(sources.map((row) => row[2]).filter(Boolean));
+    // Scholarship papers (TIFR, NBHM) list their PDF without a key: pair it with our typed paper of the same year and title, so one card shows both.
+    const tail = (title) => String(title || "").split("·").pop().trim();
+    const used = new Set();
+    const findRow = (p) => {
+      const row = byPaper.get(p.key) || (academic ? null : sources.find((r) => !r[4] && !used.has(r) && +r[0] === p.year && r[1] === tail(p.title)));
+      if (row) used.add(row);
+      return row;
+    };
     const records = D.papers.filter((p) => p.prog === code && (!semester || p.sem === semester)).map((p) => {
-      const source = byPaper.get(p.key);
+      const source = findRow(p);
       const pdf = source?.[2] || p.source || "";
       if (pdf) seen.add(pdf);
       return {year:p.year, sem:p.sem, label:source?.[1] || (academic ? paperLabel(p) : code === "JAM" ? "Mathematics (MA)" : p.title),
         pdf, answer:source?.[3] || p.answer_key, reader:source?.[5], typed:p.key, internal:p.kind[0] === "i", questions:p.n};
     });
-    records.push(...sources.filter((row) => !row[4] || !D.byKey.has(row[4])).map(([year, label, pdf, answer, , reader]) => ({year,label,pdf,answer,reader})));
+    records.push(...sources.filter((row) => (!row[4] || !D.byKey.has(row[4])) && !used.has(row)).map(([year, label, pdf, answer, , reader]) => ({year,label,pdf,answer,reader})));
     if (academic) {
       records.push(...D.scans.filter((scan) => !scan.other && scan.prog === code && (!semester || scan.sem === semester)).map((scan) =>
         ({year:scan.year, sem:scan.sem, label:scan.label, pdf:scanUrl(scan.id), internal:scan.kind === "i"})));
