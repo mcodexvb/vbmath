@@ -1083,6 +1083,71 @@
     return lines.filter((l) => l !== "").join("\n");
   }
 
+  /* Word export: maps the maker document onto paragraphs; docx-export.js builds the file. */
+  function ensureDocx() {
+    if (window.VBDocx) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = BASE + "docx-export.js";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Word export could not load"));
+      document.head.appendChild(script);
+    });
+  }
+  function docToParagraphs(doc) {
+    const V = window.VBDocx, P = V.P;
+    const h = doc.header || defaultMakerHead();
+    calcDocStats(doc);
+    const paras = [];
+    const heading = (text, size, after) => ({ runs: V.mergeRuns(V.texRuns(text).map((r) => Object.assign(r, { b: true, size }))), align: "center", after: after ?? 40, keepNext: true });
+    if (h.inst) paras.push(heading(h.inst, 28, 60));
+    if (h.dept) paras.push(heading(h.dept, 22));
+    if (h.exam) paras.push(heading(h.exam, 22));
+    if (h.paper) paras.push({ runs: V.mergeRuns(V.texRuns(h.paper).map((r) => Object.assign(r, { i: true }))), align: "center", after: 120 });
+    const timeRuns = [{ t: h.time || "", b: true }, { t: h.full ? "\tFull Marks: " + h.full : "", b: true }];
+    if (h.time || h.full) paras.push({ runs: timeRuns.filter((r) => r.t), tabRight: 9638, after: 60 });
+    paras.push({ rule: true });
+    if (h.instr) paras.push({ runs: V.mergeRuns(V.texRuns(h.instr).map((r) => Object.assign(r, { i: true }))), align: "center", after: 200 });
+    let n = 0;
+    (doc.sections || []).forEach((sec) => {
+      if (sec.title) paras.push(Object.assign(heading(sec.title, 24, 60), {}));
+      if (sec.rule) paras.push({ runs: V.mergeRuns(V.texRuns(sec.rule).map((r) => Object.assign(r, { i: true }))), align: "center", after: 120 });
+      (sec.questions || []).forEach((q) => {
+        if (q.groupHead) {
+          paras.push(heading(q.groupHead.title || "", 24, 60));
+          if (q.groupHead.rule) paras.push({ runs: V.mergeRuns(V.texRuns(q.groupHead.rule).map((r) => Object.assign(r, { i: true }))), align: "center", after: 120 });
+        }
+        if (q.orAlternative) paras.push(heading("OR", 22, 120));
+        const parts = q.parts || [];
+        if (!parts.length) return;
+        n++;
+        if (parts.length === 1) {
+          paras.push(...P.question(n + ".", parts[0].tex, { marks: parts[0].marks }));
+        } else {
+          const style = h.partStyle;
+          paras.push(P.item(n + ".", "", { keepNext: true, after: 60 }));
+          parts.forEach((pt, k) => {
+            const a = String.fromCharCode(97 + k);
+            const label = style === "num_alpha" ? n + a + ")" : style === "alpha_paren" ? a + ")" : style === "roman_paren" ? "(" + ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"][k] + ")" : "(" + a + ")";
+            const ps = P.question(label, pt.tex, { marks: pt.marks, left: 1134, after: 100 });
+            paras.push(...ps);
+          });
+          paras[paras.length - 1].after = 200;
+        }
+      });
+    });
+    return paras;
+  }
+  function exportDocx(getDoc, filename) {
+    ensureDocx().then(() => {
+      const doc = getDoc();
+      const blob = window.VBDocx.build(docToParagraphs(doc), filename.replace(/\.docx$/, ""));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }).catch((e) => toast ? toast("Word export failed: " + e.message) : console.error(e));
+  }
+
   function toLatex(qsOrDoc, p, head) {
     if (qsOrDoc && qsOrDoc.header && qsOrDoc.sections) {
       return docToLatex(qsOrDoc);
@@ -2079,6 +2144,7 @@
             <button class="btn btn-ghost btn-block" type="button" id="pvprint">${IC.print} Print</button>
             <button class="btn btn-ghost btn-block" type="button" id="pv-customize">${IC.pen} Customize in Question Maker</button>
             <button class="btn btn-ghost btn-block" type="button" id="pvol">${IC.ext} Compile in Overleaf</button>
+            <button class="btn btn-ghost btn-block" type="button" id="pvdocx">${IC.dl} Download Word (.docx)</button>
             <div class="two"><button class="btn btn-ghost btn-sm" type="button" id="pvtex">${IC.dl} .tex</button><button class="btn btn-ghost btn-sm" type="button" id="pvcopy">${IC.copy} LaTeX</button></div>
             <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0">
             <p class="muted" style="font-size:12.5px;margin:0">Click <b>Customize in Question Maker</b> to edit questions, adjust marks, reorder parts, or set custom choice rules.</p>
@@ -2125,6 +2191,7 @@
               <div class="studio-menu" id="m-export-menu" style="display:none">
                 <button type="button" id="pvprint">${IC.print} Print</button>
                 <button type="button" id="pvol">${IC.ext} Compile in Overleaf</button>
+                <button type="button" id="pvdocx">${IC.dl} Download Word (.docx)</button>
                 <button type="button" id="pvtex">${IC.dl} Download .tex</button>
                 <button type="button" id="pvcopy">${IC.copy} Copy LaTeX</button>
                 <button type="button" id="pvtxt">${IC.copy} Copy Plain Text</button>
@@ -2533,6 +2600,7 @@
       $("#pvprint").onclick = () => { try { window.print(); } catch (e) {} };
       $("#pvol").onclick = () => overleaf(toLatex(doc));
       $("#pvtex").onclick = () => download((p ? p.key : "vbmath-paper") + ".tex", toLatex(doc));
+      $("#pvdocx").onclick = () => exportDocx(() => doc, (p ? p.key : "vbmath-paper") + ".docx");
       $("#pvcopy").onclick = () => copy(toLatex(doc), "LaTeX copied");
 
       const custBtn = $("#pv-customize");
@@ -2729,6 +2797,7 @@
     $("#pvprint").onclick = () => { try { window.print(); } catch (e) {} };
     $("#pvol").onclick = () => overleaf(toLatex(doc));
     $("#pvtex").onclick = () => download("vbmath-exam-paper.tex", toLatex(doc));
+    $("#pvdocx").onclick = () => exportDocx(() => doc, "vbmath-exam-paper.docx");
     $("#pvcopy").onclick = () => copy(toLatex(doc), "LaTeX copied");
     const pvtxt = $("#pvtxt");
     if (pvtxt) {
