@@ -55,6 +55,6 @@ with sync_playwright() as p:
         q = dict(kicker=kicker, title=title, sub=sub, foot=foot, ex=ex, par=par, wait=WAIT.get(ex, 3500))
         page.goto(BASE + '/__og/card.html?q=' + urllib.parse.quote(json.dumps(q)))
         page.wait_for_selector('body[data-ready="1"]', timeout=20000)
-        page.screenshot(path=os.path.join(OUT, name + '.png'))
+        page.screenshot(path=os.path.join(OUT, name + '.jpg'), type='jpeg', quality=85)
         print('made', name)
     browser.close()

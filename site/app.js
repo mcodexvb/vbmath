@@ -324,7 +324,25 @@
     try { await navigator.clipboard.writeText(text); toast((label || "Copied") + " ✓"); }
     catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast((label || "Copied") + " ✓"); } catch (e2) { toast("Select the text and copy it manually"); } ta.remove(); }
   }
+  // what a shared link says, for pages that set no description of their own (same text as their static pages)
+  const SHARE_DESC = {
+    home: "Every B.Sc. and M.Sc. Mathematics question paper of Visva-Bharati, typed in LaTeX, searchable by topic and year, with the original scans. Free for every student.",
+    search: "Search 7,700+ Visva-Bharati mathematics exam questions by topic, year, semester, paper code or marks, and see which ones come back.",
+    papers: "Visva-Bharati Mathematics question papers by semester: B.Sc. Semesters I–VIII and M.Sc. Semesters I–IV, each typed with its original scan.",
+    topics: "Which topics come up most in Visva-Bharati mathematics exams? See every area, year by year.",
+    scans: "Original scans of Visva-Bharati mathematics question papers from 2004 onwards, sorted by semester.",
+    exams: "Previous papers of IIT JAM, CSIR-UGC NET, GATE, NBHM and TIFR, typed and searchable alongside the Visva-Bharati papers.",
+    notes: "Class notes from former students of the Department of Mathematics, Visva-Bharati, free to read.",
+    syllabus: "Visva-Bharati B.Sc. and M.Sc. Mathematics syllabi: NEP 2025, CBCS 2020 and 2017; NET and JAM syllabi.",
+    books: "Recommended mathematics textbooks by subject.", learn: "Video courses and useful websites for mathematics students.",
+    people: "Faculty of the Department of Mathematics, Visva-Bharati.", guides: "Scholarships, admission, reaching Santiniketan, LaTeX and Ph.D. thesis submission at Visva-Bharati.",
+    contribute: "Help VBMath grow: send a question paper, type questions, fix topic tags or share a solution.", about: "VBMath is a student-run archive of Visva-Bharati mathematics question papers, free for everyone.",
+    tools: "CLab and free tools for computing, programming, LaTeX and research, for mathematics students and scholars.",
+    gallery: "Live mathematics you can play with: 25 simulations, each with its equation, a short explanation and controls.",
+    preview: "Make your own question paper from Visva-Bharati questions: pick, arrange, set marks and download a clean A4 PDF or LaTeX."
+  };
   function setMeta(title, desc, path) {
+    if (!desc) { const r = (typeof current === "function" ? current() : "") || "home"; desc = SHARE_DESC[r] || SHARE_DESC[r.split("-")[0]] || SHARE_DESC.home; }
     document.title = title;
     const m = $('meta[name="description"]'); if (m && desc) m.setAttribute("content", desc);
     const c = $('link[rel="canonical"]'); if (c && !HASH) c.setAttribute("href", SITE + (path || location.pathname));
@@ -1849,7 +1867,7 @@
     const m = (arg || "").match(/^(bsc|msc)-(\d)$/); if (!m) return notFound();
     const pg = m[1] === "bsc" ? "BSc" : "MSc", s = +m[2]; if (s < 1 || s > NSEM[pg]) return notFound();
     const ps = semPapers(pg, s);
-    setMeta(`${PSHORT[pg]} Mathematics Semester ${ROMAN[s]} question papers · VBMath`, `All Visva-Bharati ${PSHORT[pg]} Mathematics Semester ${ROMAN[s]} question papers${ps.length ? ", " + Math.min(...ps.map((p) => p.year)) + "–" + Math.max(...ps.map((p) => p.year)) : ""}, typed and searchable, with scans.`, L("semester-" + arg));
+    setMeta(`${PSHORT[pg]} Mathematics Semester ${ROMAN[s]} question papers · VBMath`, `Every Visva-Bharati ${PSHORT[pg]} Mathematics Semester ${ROMAN[s]} question paper${ps.length ? ", " + Math.min(...ps.map((p) => p.year)) + "–" + Math.max(...ps.map((p) => p.year)) + ": " + ps.length + " papers" : ""} typed in LaTeX and searchable, with the original scans.`, L("semester-" + arg));
     return `<div class="wrap" style="max-width:1080px"><div class="crumbs"><a href="${L("home")}">Home</a> / <a href="${L("papers")}">Papers</a> / ${PSHORT[pg]} Semester ${ROMAN[s]}</div>
       <div class="pagehead"><div class="eyebrow">${PROG[pg]}</div><h1 style="margin-top:10px">Semester ${ROMAN[s]}</h1>
         <p class="lede">${ps.length ? `${ps.length} papers from ${Math.min(...ps.map((p) => p.year))} to ${Math.max(...ps.map((p) => p.year))}. Pick a paper and a year, or browse by year below.` : "No typed papers for this semester yet."}</p></div>
@@ -1872,7 +1890,7 @@
     const p = D.papers[pi], qs = D.byPaper[pi];
     if (EXAM[p.prog]) return viewCompetitivePaper(p, qs);
     const scans = scansFor(p);
-    setMeta(`${pname(p)}${p.title ? " " + p.title : ""} ${p.year} · ${PSHORT[p.prog]} Semester ${ROMAN[p.sem]} · VBMath`, `Visva-Bharati ${PSHORT[p.prog]} Mathematics Semester ${ROMAN[p.sem]} ${p.year} ${p.kind[0] === "i" ? "internal" : "end-semester"} question paper ${p.code || ""}${p.title ? " (" + p.title + ")" : ""}: all ${qs.filter((q) => !q.stem).length} questions typed in LaTeX, with the original scan.`, L("paper-" + key));
+    setMeta(`${pname(p)}${p.title ? " " + p.title : ""} ${p.year} · ${PSHORT[p.prog]} Semester ${ROMAN[p.sem]} · VBMath`, `${pname(p)}${p.title ? " " + p.title : ""}: Visva-Bharati ${PSHORT[p.prog]} Mathematics Semester ${ROMAN[p.sem]}, ${p.year} ${p.kind[0] === "i" ? "internal test" : "end-semester paper"}. All ${qs.filter((q) => !q.stem).length} questions typed in LaTeX and searchable, with the original scan.`, L("paper-" + key));
     let html = "", sec = null;
     for (const q of qs) {
       if (q.sec !== sec) { sec = q.sec; if (sec) html += `<div class="secthead">${esc(plainOf(sec))}</div>`; }
@@ -1907,7 +1925,7 @@
     const name = EXAM[p.prog];
     const source = D.C.paperSources?.[p.prog]?.find((row) => row[4] === p.key);
     const pdf = source?.[2] || p.source, answer = source?.[3] || p.answer_key;
-    setMeta(`${name} · ${p.title} · VBMath`, `${qs.length} typed questions from ${name}, ${p.title}.`, L("paper-" + p.key));
+    setMeta(`${name} · ${p.title} · VBMath`, `${name} · ${p.title}: all ${qs.length} questions typed in LaTeX and searchable on VBMath, alongside the Visva-Bharati papers.`, L("paper-" + p.key));
     let section = "";
     const cards = qs.map((q, index) => {
       const heading = q.sec === section ? "" : `<h2 class="secthead">${esc(q.sec)}</h2>`;
@@ -4233,6 +4251,28 @@
         }
         dialog.remove();
       }, {once:true});
+      dialog.showModal();
+    };
+    // Share: the phone's own share sheet where there is one, otherwise a small window of share links
+    const shareBtn = document.createElement("button");
+    shareBtn.className = "iconbtn"; shareBtn.id = "sharebtn"; shareBtn.type = "button"; shareBtn.setAttribute("aria-label", "Share this page"); shareBtn.title = "Share this page";
+    shareBtn.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg>';
+    themeToggle.before(shareBtn);
+    shareBtn.onclick = () => {
+      const title = document.title.replace(/ · VBMath$/, "").replace(/^VBMath — /, "VBMath: "), desc = $('meta[name="description"]')?.content || "", url = location.href.split("#")[0] + (HASH ? location.hash : "");
+      const msg = title + "\n" + desc;
+      if (navigator.share) { navigator.share({ title, text: msg, url }).catch(() => {}); return; }
+      const e = encodeURIComponent, all = msg + "\n" + url;
+      const links = [["WhatsApp", "https://wa.me/?text=" + e(all)], ["Telegram", "https://t.me/share/url?url=" + e(url) + "&text=" + e(msg)], ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + e(url)],
+        ["X", "https://twitter.com/intent/tweet?text=" + e(title) + "&url=" + e(url)], ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + e(url)], ["Email", "mailto:?subject=" + e(title) + "&body=" + e(all)]];
+      const dialog = document.createElement("dialog");
+      dialog.className = "vbm-dialog share-dialog"; dialog.setAttribute("aria-label", "Share this page");
+      dialog.innerHTML = `<form method="dialog" class="vbm-dialog-form"><h2>Share this page</h2><p class="share-msg"><b>${esc(title)}</b><br>${esc(desc)}<br><span class="muted">${esc(url)}</span></p>
+        <div class="theme-options">${links.map(([n, h]) => `<a class="btn btn-ghost" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join("")}<button class="btn btn-ghost" type="button" data-copy>Copy message</button></div>
+        <button class="btn btn-ghost" value="">Close</button></form>`;
+      document.body.append(dialog);
+      dialog.querySelector("[data-copy]").onclick = () => copy(all, "Message copied");
+      dialog.addEventListener("close", () => dialog.remove(), {once:true});
       dialog.showModal();
     };
     if (HASH) window.addEventListener("hashchange", () => route());

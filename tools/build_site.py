@@ -191,8 +191,8 @@ OG={'':'home','paper':'papers','papers':'papers','semester':'papers','search':'s
     'about':'about','tools':'tools','gallery':'gallery','preview':'maker','maker':'maker'}
 def og_tags(path,title):
     name=OG.get(path.strip('/').split('/')[0],'home')
-    return (f'<meta property="og:image" content="{SITE}/assets/og/{name}.png">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
-            f'<meta property="og:image:alt" content="{H.escape(title)}">\n<meta name="twitter:image" content="{SITE}/assets/og/{name}.png">\n')
+    return (f'<meta property="og:image" content="{SITE}/assets/og/{name}.jpg">\n<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{H.escape(title)}">\n<meta name="twitter:image" content="{SITE}/assets/og/{name}.jpg">\n')
 def page(path,title,desc,body,ld=None):
     head=(f'<title>{H.escape(title)}</title>\n<meta name="description" content="{H.escape(desc)}">\n<link rel="canonical" href="{SITE}{path}">\n'
           f'<meta property="og:title" content="{H.escape(title)}">\n<meta property="og:description" content="{H.escape(desc)}">\n<meta property="og:url" content="{SITE}{path}">\n'+og_tags(path,title))
@@ -208,20 +208,20 @@ pname=lambda p: p['code'] or ('Internal test' if p['kind'][0]=='i' else 'Paper')
 byp=collections.defaultdict(list)
 for q in Q: byp[q[0]].append(q)
 urls=[('/','1.0'),('/papers/','0.9'),('/search/','0.8'),('/topics/','0.7'),('/scans/','0.7'),('/exams/','0.6'),('/exams/gate/','0.6'),('/syllabus/','0.5'),('/notes/','0.5'),('/books/','0.4'),('/learn/','0.3'),('/gallery/','0.4'),('/people/','0.3'),('/guides/','0.4'),('/tools/','0.4'),('/contribute/','0.4'),('/about/','0.3')]
-TOP={'search':('Search questions · VBMath','Search 7,700+ Visva-Bharati mathematics exam questions by text, semester, year, paper code, topic and length.'),
-     'papers':('Question papers by semester · VBMath','Visva-Bharati B.Sc. (Semesters I–VIII) and M.Sc. (Semesters I–IV) Mathematics question papers by semester and year.'),
-     'topics':('Topics and trends · VBMath','How often each area of mathematics appears in Visva-Bharati B.Sc. and M.Sc. papers, year by year.'),
-     'scans':('Original scanned papers · VBMath','All scanned Visva-Bharati mathematics question papers in Google Drive, from 2004 onwards.'),
-     'exams':('JAM, NET, GATE, NBHM, TIFR papers · VBMath','Previous papers for IIT JAM, CSIR-UGC NET, GATE, NBHM, TIFR and the Visva-Bharati M.Sc. admission test.'),
+TOP={'search':('Search questions · VBMath','Search 7,700+ Visva-Bharati mathematics exam questions by topic, year, semester, paper code or marks, and see which ones come back.'),
+     'papers':('Question papers by semester · VBMath','Visva-Bharati Mathematics question papers by semester: B.Sc. Semesters I–VIII and M.Sc. Semesters I–IV, each typed with its original scan.'),
+     'topics':('Topics and trends · VBMath','Which topics come up most in Visva-Bharati mathematics exams? See every area, year by year.'),
+     'scans':('Original scanned papers · VBMath','Original scans of Visva-Bharati mathematics question papers from 2004 onwards, sorted by semester.'),
+     'exams':('JAM, NET, GATE, NBHM, TIFR papers · VBMath','Previous papers of IIT JAM, CSIR-UGC NET, GATE, NBHM and TIFR, typed and searchable alongside the Visva-Bharati papers.'),
      'exams/gate':('GATE Mathematics · VBMath','Search and browse typed GATE Mathematics papers from 2000 to 2026.'),
-     'notes':('Notes · VBMath','Class notes from the Department of Mathematics, Visva-Bharati, shared by former students.'),
+     'notes':('Notes · VBMath','Class notes from former students of the Department of Mathematics, Visva-Bharati, free to read.'),
      'syllabus':('Syllabus · VBMath','Visva-Bharati B.Sc. and M.Sc. Mathematics syllabi: NEP 2025, CBCS 2020 and 2017, BMC; NET and JAM syllabi.'),
      'books':('Books · VBMath','Recommended mathematics textbooks by subject.'),'learn':('Videos and websites · VBMath','Video courses and useful websites for mathematics students.'),
      'people':('People · VBMath','Faculty of the Department of Mathematics, Visva-Bharati.'),'guides':('Guides · VBMath','Scholarships, admission, reaching Santiniketan, LaTeX and Ph.D. thesis submission at Visva-Bharati.'),
-     'contribute':('Contribute · VBMath','Send question papers, type questions, fix topic tags or share solutions.'),'about':('About · VBMath','About VBMath, the student-run archive of Visva-Bharati mathematics question papers.'),
+     'contribute':('Contribute · VBMath','Help VBMath grow: send a question paper, type questions, fix topic tags or share a solution.'),'about':('About · VBMath','VBMath is a student-run archive of Visva-Bharati mathematics question papers, free for everyone.'),
      'tools':('Tools · VBMath','CLab and free tools for computing, programming, LaTeX and research, for mathematics students and scholars.'),
-     'gallery':('Math Gallery · VBMath','25 interactive mathematical simulations with their equations, explanations and live controls.'),
-     'preview':('Paper preview · VBMath','Preview your collected questions as an A4 question paper.')}
+     'gallery':('Math Gallery · VBMath','Live mathematics you can play with: 25 simulations, each with its equation, a short explanation and controls.'),
+     'preview':('Paper preview · VBMath','Make your own question paper from Visva-Bharati questions: pick, arrange, set marks and download a clean A4 PDF or LaTeX.')}
 for k,(t,d) in TOP.items():
     page(f'/{k}/',t,d,f'<div class="wrap"><h1>{H.escape(t.split(" · ")[0])}</h1><p class="lede">{H.escape(d)}</p></div>')
 for (pg,s) in [('BSc',i) for i in range(1,9)]+[('MSc',i) for i in range(1,5)]:
