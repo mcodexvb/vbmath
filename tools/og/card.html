@@ -1,9 +1,6 @@
 <!doctype html>
 <html><head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script><meta charset="utf-8">
+<meta charset="utf-8">
 <!-- Share-image template (1200×630). Rendered by tools/og/make_og.py; not part of the site. -->
 <style>
 @font-face{font-family:Fraunces;font-weight:600;src:url(/__fonts/fraunces-latin-600-normal.woff2)}
@@ -31,7 +28,49 @@ p{margin-top:20px;font:400 24px/1.45 Inter,sans-serif;color:#cfe0da;max-width:56
 .fig canvas{width:100%;height:calc(100% - 46px);display:block}
 .fig .cap{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:10px;padding:0 18px;border-top:1px solid rgba(127,224,210,.14);font:500 15px JBM,monospace;color:#cfe0da;white-space:nowrap;overflow:hidden}
 .fig .cap::before{content:"";width:8px;height:8px;border-radius:50%;background:#f5c451;flex:none}
-</style></head>
+@font-face{font-family:STIX;font-weight:400;src:url(/__fonts/stix-two-text-latin-400-normal.woff2)}
+@font-face{font-family:STIX;font-weight:400;font-style:italic;src:url(/__fonts/stix-two-text-latin-400-italic.woff2)}
+/* page panels (instead of a gallery still) */
+.pn{position:absolute;inset:0 0 0 0;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:14px;font-family:Inter,sans-serif;color:#dff3ee}
+.pn h4{font:500 13px JBM,monospace;letter-spacing:.12em;text-transform:uppercase;color:#f5c451}
+.sheet{background:#fbfaf6;color:#15181c;border-radius:10px;padding:20px 22px;font:400 16px/1.5 STIX,serif;box-shadow:0 18px 40px -18px #000}
+.sheet .hd{font:500 11px JBM,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6a6f76;text-align:center}
+.sheet .tt{font:600 21px Fraunces,serif;text-align:center;margin-top:4px}
+.sheet .rl{border-top:1.5px solid #15181c;border-bottom:1px solid #15181c;height:4px;margin:10px 0}
+.sheet .q{display:flex;gap:8px;margin:0 0 8px}.sheet .q b{min-width:22px}.sheet .q i.m{margin-left:auto;font:600 12px Inter,sans-serif;font-style:normal;color:#6a6f76;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:1px solid rgba(127,224,210,.3);background:rgba(127,224,210,.07);border-radius:12px;padding:12px 10px;text-align:center}
+.tile b{display:block;font:600 26px Fraunces,serif;color:#9bf2e4}.tile span{font:500 12px Inter,sans-serif;color:#9fc4bd}
+.tile.g b{color:#f5c451}
+.sbox{display:flex;align-items:center;gap:10px;background:#0e2630;border:1px solid rgba(127,224,210,.4);border-radius:12px;padding:12px 14px;font:500 18px Inter,sans-serif}
+.sbox::before{content:"";width:16px;height:16px;border:2.5px solid #9fc4bd;border-radius:50%;flex:none}
+.sbox em{margin-left:auto;font-style:normal;background:#7fe0d2;color:#06141a;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
+.hit{background:rgba(17,43,50,.85);border:1px solid #2e4950;border-radius:10px;padding:10px 12px;font:400 15px/1.45 STIX,serif;color:#f1ecdc}
+.hit .src{font:500 12px Inter,sans-serif;color:#9fc4bd;margin-bottom:3px}.hit .src b{color:#f5c451;font-weight:600}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 span{font:500 12px Inter,sans-serif;border:1px solid rgba(127,224,210,.35);border-radius:99px;padding:4px 10px;color:#cfe0da}
+table.hm{border-collapse:separate;border-spacing:3px;font:500 12px Inter,sans-serif;color:#cfe0da;width:100%}
+table.hm th{font-weight:500;text-align:left;white-space:nowrap;padding-right:6px}table.hm thead th{text-align:center;font:500 11px JBM,monospace;color:#9fc4bd}
+table.hm td{height:30px;border-radius:5px;background:rgba(127,224,210,calc(.06 + var(--v)*.85))}
+.scan{background:#e9e4d6;color:#2b2a26;border-radius:4px;padding:18px 20px;transform:rotate(-2deg);box-shadow:0 18px 40px -18px #000;font:400 15px/1.5 STIX,serif;filter:contrast(1.05) sepia(.25);position:relative}
+.scan .ln{height:7px;background:#5d5a52;opacity:.55;border-radius:2px;margin:9px 0}
+.scan .stamp{position:absolute;right:18px;bottom:16px;border:2px solid #9a2b2b;color:#9a2b2b;font:700 12px JBM,monospace;padding:4px 8px;transform:rotate(-8deg);opacity:.8}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{border:1px solid rgba(245,196,81,.4);background:rgba(245,196,81,.07);border-radius:12px;padding:12px 14px}.badge b{display:block;font:600 22px Fraunces,serif;color:#f5d98a}.badge span{font:400 13px Inter,sans-serif;color:#cfe0da}
+.rows{display:grid;gap:8px}.row{display:flex;align-items:center;gap:12px;background:rgba(17,43,50,.85);border:1px solid #2e4950;border-radius:10px;padding:11px 14px;font:500 15px Inter,sans-serif}
+.row i{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font:600 14px JBM,monospace;font-style:normal;background:#173740;color:#9bf2e4}
+.row small{margin-left:auto;color:#9fc4bd;font-size:12px}
+.note{background:#fdf8e8;background-image:repeating-linear-gradient(#fdf8e8 0 29px,#c9d8e8 29px 30px);color:#1d2a52;border-radius:6px;padding:14px 18px 14px 46px;font:400 17px/30px STIX,serif;font-style:italic;position:relative;box-shadow:0 18px 40px -18px #000}
+.note::before{content:"";position:absolute;left:32px;top:0;bottom:0;border-left:2px solid #e3a0a0}
+.spines{display:flex;align-items:flex-end;gap:7px;height:250px;padding:0 6px;border-bottom:4px solid #547776}
+.spine{flex:1;border-radius:4px 4px 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px Inter,sans-serif;color:#06141a;display:flex;align-items:center;justify-content:center;padding:8px 0;overflow:hidden;white-space:nowrap}
+.code{background:#0b1418;border:1px solid #2e4950;border-radius:10px;padding:14px 16px;font:500 14px/1.6 JBM,monospace;color:#cfe0da;white-space:pre}
+.code .k{color:#f5c451}.code .s{color:#9bf2e4}.code .c{color:#6f8f8a}
+.out{background:#071a22;border:1px solid #2e4950;border-radius:10px;padding:10px 14px;font:500 14px/1.5 JBM,monospace;color:#9bf2e4}
+.steps{display:grid;gap:10px}.step{display:flex;gap:14px;align-items:center}.step b{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 17px Fraunces,serif;background:#7fe0d2;color:#06141a}
+.step div{font:500 16px/1.35 Inter,sans-serif}.step span{display:block;font:400 13px Inter,sans-serif;color:#9fc4bd}
+.drag{display:flex;gap:8px;align-items:center;background:#fff;border:1px dashed #9aa3a0;border-radius:8px;padding:7px 10px;margin:0 0 7px;font:400 15px STIX,serif;color:#15181c}.drag::before{content:"⋮⋮";color:#9aa3a0;font:700 13px Inter}.drag i{margin-left:auto;font:600 12px Inter,sans-serif;font-style:normal;color:#024B20;background:#DDECE2;border-radius:6px;padding:2px 7px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]]},svg:{fontCache:"global"},startup:{typeset:false}};</script><script src="/__mj/tex-svg.js"></script></head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>
 <div class="left">
@@ -43,16 +82,25 @@ p{margin-top:20px;font:400 24px/1.45 Inter,sans-serif;color:#cfe0da;max-width:56
 </div>
 <div class="fig"><canvas></canvas><div class="cap" id="cap"></div></div>
 <script type="module">
-import {exhibits, mountExhibit} from "/lab-exhibits.mjs?v=3.3";
 const q = JSON.parse(new URLSearchParams(location.search).get("q"));
 for (const k of ["kicker", "title", "sub", "foot"]) document.getElementById(k).textContent = q[k] || "";
 if ((q.title || "").length > 34) document.getElementById("title").classList.add("long");
-const ex = exhibits.find((e) => e.id === q.ex);
-document.getElementById("cap").textContent = ex.title + "  ·  " + ex.eq;
-const sim = mountExhibit(document.querySelector("canvas"), ex.id);
-ex.p.forEach(([key, , , , , value]) => sim.set(key, value));
-Object.entries(q.par || {}).forEach(([k, v]) => sim.set(k, v));
-await document.fonts.ready;
-setTimeout(() => { document.body.dataset.ready = "1"; }, q.wait || 2600);
+const fig = document.querySelector(".fig"), done = () => { document.body.dataset.ready = "1"; };
+setTimeout(done, 12000);
+if (q.panel) {
+  fig.innerHTML = q.panel; fig.classList.add("panel");
+  await document.fonts.ready;
+  try { await MathJax.startup.promise; await MathJax.typesetPromise([fig]); } catch (e) {}
+  setTimeout(done, 300);
+} else {
+  const {exhibits, mountExhibit} = await import("/lab-exhibits.mjs?v=3.3");
+  const ex = exhibits.find((e) => e.id === q.ex);
+  document.getElementById("cap").textContent = ex.title + "  ·  " + ex.eq;
+  const sim = mountExhibit(document.querySelector("canvas"), ex.id);
+  ex.p.forEach(([key, , , , , value]) => sim.set(key, value));
+  Object.entries(q.par || {}).forEach(([k, v]) => sim.set(k, v));
+  await document.fonts.ready;
+  setTimeout(done, q.wait || 2600);
+}
 </script>
 </body></html>
