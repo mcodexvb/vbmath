@@ -4190,12 +4190,12 @@
     });
     const themeToggle = $("#theme");
     const root = document.documentElement;
-    const themes = {lab:"VBMath Lab", light:"Light", dark:"Dark", system:"Match my device (light or dark)"};
+    const themes = {dark:"Dark", light:"Light", lab:"Colourful", system:"System (match my device)"};
     const themeColors = [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => [m, m.content]);
     const applyTheme = (theme) => {
       if (theme === "system") delete root.dataset.theme;
       else root.dataset.theme = theme;
-      themeColors.forEach(([m, c]) => { m.content = theme === "lab" ? "#071a22" : theme === "dark" ? "#0F1412" : theme === "light" ? "#FFFFFF" : c; });
+      themeColors.forEach(([m, c]) => { m.content = theme === "lab" ? "#071a22" : theme === "dark" ? "#12161b" : theme === "light" ? "#FFFFFF" : c; });
       if (theme === "lab" && !$("#lab-theme-styles")) {
         const stylesheet = document.createElement("link");
         stylesheet.id = "lab-theme-styles";
@@ -4214,9 +4214,9 @@
       themeToggle.setAttribute("aria-label", "Website theme");
       themeToggle.title = "Theme: " + themes[theme];
     };
-    // VBMath Lab is the site's main theme; a choice made in the theme window is remembered
-    const savedTheme = store.get("theme", "lab");
-    applyTheme(Object.hasOwn(themes, savedTheme) ? savedTheme : "lab");
+    // Dark is the default; a choice made in the theme window is remembered
+    const savedTheme = store.get("theme", "dark");
+    applyTheme(Object.hasOwn(themes, savedTheme) ? savedTheme : "dark");
     themeToggle.onclick = () => {
       const dialog = document.createElement("dialog");
       dialog.className = "vbm-dialog theme-dialog";
