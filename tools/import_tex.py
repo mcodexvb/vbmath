@@ -2,7 +2,7 @@
 """Turn audited exam-paper LaTeX into one JSON record per question part.
 Usage: import_tex.py TRACKER.csv OUT.jsonl  (paths resolved from SRC_GLOBS)"""
 import csv,glob,os,re,json,sys,hashlib
-ROMAN={'I':1,'II':2,'III':3,'IV':4,'V':5,'VI':6}
+ROMAN={'I':1,'II':2,'III':3,'IV':4,'V':5,'VI':6,'VII':7,'VIII':8}
 def bn(p):
     m=re.search(r'(?:/b|/B|Batch_)(\d+)',p); return int(m.group(1)) if m else 0
 def resolve(row,globs,arch):

@@ -27,7 +27,7 @@ def plain_tex(t):
 TL=[(b,s) for b,ss in TOP.items() for s in ss]; TI={t:i for i,t in enumerate(TL)}
 BROAD=list(TOP)
 CODE=re.compile(r'\b(MJAMA|MJMA|MNMA|SECMA|SEC|DSEMA|DSE|GEMA|CCMA|CC|BMC|BME|BMO|MMC|MME|MMO|GEC|AECC|MDMA)\s*[-–_ ]?\s*0*(\d{1,2})',re.I)
-ROMAN={'I':1,'II':2,'III':3,'IV':4,'V':5,'VI':6}
+ROMAN={'I':1,'II':2,'III':3,'IV':4,'V':5,'VI':6,'VII':7,'VIII':8}
 def prog(p): return 'BSc' if p.startswith('BSc') else 'MSc'
 # ---- drop papers typed twice (same questions, same programme, semester and year)
 _sig=collections.defaultdict(list)

@@ -23,9 +23,9 @@ VBMath turns ten years of scanned B.Sc. and M.Sc. Mathematics papers into a sear
 
 | | |
 |---|---|
-| **Questions** | 7,700+ question parts from 452 Visva-Bharati papers, 2016–2026, typed in LaTeX |
+| **Questions** | 7,700+ question parts from 456 Visva-Bharati papers, 2016–2026, typed in LaTeX |
 | **Semesters** | B.Sc. I–VIII (four-year NEP programme) and M.Sc. I–IV, one page each with paper and year pickers |
-| **Scans** | 738 original PDFs in Google Drive, each with its own link, back to 2004 |
+| **Scans** | 739 original PDFs in Google Drive, each with its own link, back to 2004 |
 | **Topics** | 16 broad areas and 84 specific topics, with a year-by-year trend table |
 | **Repeats** | Questions set in more than one year are marked, with the years |
 | **Question Maker** | Collect questions or set a sample paper for any course: whole questions from its past papers, spread across its topics, in syllabus order, with an optional short-answer group. Edit, then print, save as PDF, open in Overleaf or download .tex |
