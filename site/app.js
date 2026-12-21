@@ -135,11 +135,12 @@
     });
   }
   function texToHtml(src) {
-    let s = String(src || "").replace(/(^|[^\\])%[^\n]*/g, "$1");
-    s = marksTail(s);
     const keep = [];
     const hold = (html) => "\u0000" + (keep.push(html) - 1) + "\u0000";
-    s = s.replace(/\\begin\{verbatim\}([\s\S]*?)\\end\{verbatim\}/g, (m, c) => hold("<pre>" + esc(c.replace(/^\n/, "")) + "</pre>"));
+    // code blocks first, so a % inside printf("%d") is not taken for a LaTeX comment
+    let s = String(src || "").replace(/\\begin\{verbatim\}([\s\S]*?)\\end\{verbatim\}/g, (m, c) => hold("<pre>" + esc(c.replace(/^\n/, "")) + "</pre>"));
+    s = s.replace(/(^|[^\\])%[^\n]*/g, "$1");
+    s = marksTail(s);
     s = s.replace(/\\begin\{tabular\}(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\})?([\s\S]*?)\\end\{tabular\}/g, (m, spec, body) => {
       const rows = body.split(/\\\\(?:\[[^\]]*\])?/).map((r) => r.replace(/\\hline|\\cline\{[^}]*\}/g, "").trim()).filter((r) => r);
       return hold('<div class="tblwrap"><table>' + rows.map((r) => "<tr>" + r.split(/(?<!\\)&/).map((c) => "<td>" + texToHtml(c.trim()) + "</td>").join("") + "</tr>").join("") + "</table></div>");
