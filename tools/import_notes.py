@@ -241,13 +241,18 @@ def main():
                 wsum = sum(idx.idf.get(w, 1) for w in qset)
                 cover = sum(idx.idf.get(w, 1) for w in qset if w in have) / wsum if wsum else 0
                 in_title = len(qset & set(tt))
-                if cover >= .6 and (in_title or cover >= .8): strength = 'strong'
+                # strong only when the section's own heading shares a word with the topic:
+                # long sections contain most words, so a body-only match is shown as related
+                if cover >= .6 and in_title: strength = 'strong'
                 elif cover >= .45 and best >= 4: strength = 'related'
                 if strength:
                     link = dict(note=docs[bi][0][0], sec=docs[bi][0][1], title=sec_title[docs[bi][0]])
                     if strength == 'strong': linked_strong += 1
                     else: linked_rel += 1
             text = TOPIC_FIXES.get(t['id'], t['text']).strip()
+            text = re.sub(r'([a-z])- ([a-z])', r'\1\2', text)          # words broken across lines in the PDF
+            text = text.replace('gcdand', 'gcd and').replace('criterionon', 'criterion on')
+            text = re.sub(r'([a-z])\.([a-z])', r'\1. \2', text) if not re.search(r'\b[a-z]\.[a-z]\.', text) else text
             text = re.sub(r'\s*;\s*,', ';', re.sub(r'\s+,', ',', re.sub(r',\s*,', ',', text)))
             topics.append(dict(id=t['id'], text=text, link=link, strength=strength))
         prog = 'BSc' if c['programme'] == 'bsc_nep' else 'MSc'
