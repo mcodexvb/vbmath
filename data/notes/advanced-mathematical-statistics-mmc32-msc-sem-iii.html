@@ -1,0 +1,806 @@
+<section id="fundamentals-sampling-distributions-parametric-testing" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Fundamentals, Sampling Distributions &amp; Parametric Testing</span><a class="sec-link" href="#fundamentals-sampling-distributions-parametric-testing" aria-label="Link to this section">#</a></h2>
+          
+<p>
+<strong>Contents Overview:</strong> A faithful, page-by-page LaTeX transcription of the 41-page handwritten course notes covering:</p>
+<ol class="note-list"><li>Fundamentals, Sampling Distributions, Estimation &amp; Parametric Testing (pp. 1–6)</li><li>Non-Parametric Tests: Sign Test, Wilcoxon Signed-Rank Test, Runs &amp; Wald–Wolfowitz Run Test (pp. 6–22)</li><li>Bivariate Distributions, Covariance, Correlation &amp; Linear Regression (pp. 23–30)</li><li>Linear Models, Least Squares Estimation &amp; One-Way ANOVA (pp. 30–41)</li></ol>
+<p>
+ Native <span class="sc">TikZ</span> figures faithfully redrawn from the manuscript.<br>
+Minor clerical slips and Bengali margin notes are translated or noted in brief remarks. 
+
+
+</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+<div class="thm-box"><strong>Definition (Population, Sample, Parameter, Statistic &amp; Sampling Error).</strong> 
+
+
+<ul class="note-list"><li><strong>Population:</strong> A distinct group of individuals. Its size is denoted by $N$.</li><li><strong>Sample:</strong> A small part (subset) of the population. Its size is denoted by $n$.</li><li><strong>Parameter:</strong> A measure of various characteristics of the population (e.g., population mean $\mu$, standard deviation $\sigma$, variance $\sigma^2$).</li><li><strong>Statistic:</strong> A measure estimated through various samples drawn from the population. Sample statistics include $\bar{x}$, $s$, and $s^2$.</li><li><strong>Sampling error:</strong> The difference between parameters and statistics. These errors cannot be controlled completely.</li></ul></div>
+<div class="thm-box"><strong>Definition (Distribution Function (CDF)).</strong> For a random variable $X$, the <em>distribution function</em> (cumulative distribution function, CDF) is a function of a real variable $x$ defined on $(-\infty,\infty)$ by
+\[
+  F(x) = P(-\infty &lt; X \le x).
+\]
+It satisfies:
+
+
+<ul class="note-list"><li>$F(-\infty) = 0$ and $F(\infty) = 1$.</li><li>$F(x) = \displaystyle\sum_{\alpha=-\infty}^{x} P(X = x_\alpha)$ (discrete case),   $F(x) = \displaystyle\int_{-\infty}^{x} f(x)\,dx$ (continuous case).</li></ul></div>
+<div class="thm-box"><strong>Definition (Mean, Variance &amp; Expectation).</strong> 
+
+
+<ul class="note-list"><li><strong>Mean:</strong>
+  \[
+    \bar{x} = \frac{\sum x_i}{n}, \qquad E(X) = \int_{-\infty}^{\infty} x f(x)\,dx \quad (\text{for continuous } X).
+  \]</li><li><strong>Variance:</strong>
+  \[
+    s^2 = E\!\left\{(X - \bar{x})^2\right\} = \frac{\sum (x_i - \bar{x})^2}{n}.
+  \]</li><li><strong>Expectation:</strong> For a function $g(X)$,
+  \[
+    E\{g(X)\} = \begin{cases}
+      \displaystyle\sum_{i=-\infty}^{\infty} g(x_i) f_i, &amp; \text{for discrete } X, \\[10pt]
+      \displaystyle\int_{-\infty}^{\infty} g(x) f(x)\,dx, &amp; \text{for continuous } X.
+    \end{cases}
+  \]</li></ul>
+
+
+Here $f(x)$ is the <em>probability mass function</em> (discrete case) or <em>probability density function</em> (continuous case), satisfying:
+
+
+
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Discrete (PMF):</strong></th><th><strong>Continuous (PDF):</strong></th></tr><tr><td>(i) $f(x) \ge 0$,</td><td>(i) $f(x) \ge 0$,</td></tr><tr><td>(ii) $\displaystyle\sum f(x) = 1$.</td><td>(ii) $\displaystyle\int_{-\infty}^{\infty} f(x)\,dx = 1$.</td></tr></table></div></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span></p>
+        </section><section id="sampling-distributions-and-standard-errors" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Sampling Distributions and Standard Errors</span><a class="sec-link" href="#sampling-distributions-and-standard-errors" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $\binom{N}{n} = k$ samples of size $n$ are drawn from a population of size $N$. From each sample $j = 1, 2, \ldots, k$, we compute the sample mean $\bar{x}_j$, variance $\sigma_j^2$ (or $s_j^2$), and standard deviation $\sigma_j$ (or $s_j$).</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig1.svg" alt="Sampling boxes for k = {N}{n} samples and the resulting sampling distributions of mean, variance, and standard deviation (manuscript p.&amp;nbsp;2)." width="449" height="292" loading="lazy" decoding="async"><figcaption>Sampling boxes for $k = \binom{N}{n}$ samples and the resulting sampling distributions of mean, variance, and standard deviation (manuscript p. 2).</figcaption></figure>
+<p>The standard deviation of a sampling distribution is called the <em>standard error</em> of the corresponding statistic. Similarly, we obtain the standard error of the variance and of the standard deviation:</p>
+<div class="env-table">
+ 
+<div class="fig-cap">Standard errors of common sample statistics (manuscript p. 2).</div>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Statistic</strong></th><th><strong>Standard Error</strong></th><th><strong>Parameter</strong></th></tr><tr><td>Mean $\bar{x}$</td><td>$\sigma / \sqrt{n}$</td><td>$\mu$</td></tr><tr><td>Variance $s^2$</td><td>$\sigma^2 \sqrt{2/n}$</td><td>$\sigma^2$</td></tr><tr><td>Standard deviation $s$</td><td>$\sqrt{\sigma^2 / (2n)}$</td><td>$\sigma$</td></tr></table></div>
+</div>
+<ul class="note-list"><li><strong>Moments:</strong> $E\{(X - a)^k\}$ is the $k$-th moment of $X$ about $a$.</li><li><strong>Moment Generating Function (MGF):</strong> $\psi(t) = E(e^{tx})$.</li><li><strong>Characteristic Function:</strong> $\chi(t) = E(e^{itx})$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span></p>
+        </section><section id="consistency-unbiasedness-and-chebyshev-s-inequality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Consistency, Unbiasedness and Chebyshev's Inequality</span><a class="sec-link" href="#consistency-unbiasedness-and-chebyshev-s-inequality" aria-label="Link to this section">#</a></h3>
+          <p>Let $A = \alpha(X_1, X_2, \ldots, X_n)$ be a statistic (for example, the sample mean $m = \frac{X_1 + X_2 + \cdots + X_n}{n}$) used to estimate a population parameter $\theta$.</p>
+<ul class="note-list"><li><strong>Consistent estimator:</strong> $A \xrightarrow{P} \theta$ as $n \to \infty$ (convergence in probability), i.e.,
+  \[
+    \lim_{n\to\infty} P(|A - \theta| &lt; \epsilon) = 1
+    \qquad \text{or} \qquad
+    \lim_{n\to\infty} P(|A - \theta| \ge \epsilon) = 1 - 1 = 0.
+  \]</li><li><strong>Unbiased estimator:</strong> $A$ is an unbiased estimator of $\theta$ if $E(A) = \theta$. If $E(A) \neq \theta$, then $A$ is biased.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig2.svg" alt="Classification tree for a statistic / estimator of parameter  (manuscript p.&amp;nbsp;3)." width="456" height="143" loading="lazy" decoding="async"><figcaption>Classification tree for a statistic / estimator of parameter $\theta$ (manuscript p. 3).</figcaption></figure>
+<div class="thm-box"><strong>Proposition (Unbiasedness of Sample Mean).</strong> Let $X_1, \ldots, X_n$ be a random sample from a population with mean $\mu = E(X_1) = \cdots = E(X_n)$, and let $\bar{X} = \frac{X_1 + X_2 + \cdots + X_n}{n}$. Then $\bar{X}$ is an unbiased estimator of $\mu$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By linearity of expectation,
+\[
+  E(\bar{X}) = E\!\left(\frac{X_1 + \cdots + X_n}{n}\right)
+  = \frac{1}{n}\bigl[E(X_1) + \cdots + E(X_n)\bigr]
+  = \frac{1}{n}\bigl[\mu + \cdots + \mu\bigr]
+  = \frac{n\mu}{n} = \mu. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Chebyshev's Inequality).</strong> For the sample mean estimator $A$ of $\theta$ with variance $\sigma^2/n$ and any $\epsilon &gt; 0$,
+\[
+  P(|A - \theta| \ge \epsilon) \le \frac{\sigma^2}{n\epsilon^2}.
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span></p>
+        </section><section id="normal-sample-estimation-and-parametric-tests-z-test-and-t-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Normal Sample Estimation and Parametric Tests ($z$-test and $t$-test)</span><a class="sec-link" href="#normal-sample-estimation-and-parametric-tests-z-test-and-t-test" aria-label="Link to this section">#</a></h3>
+          <p>Let $X_1, X_2, \ldots, X_n$ be drawn from $N(\mu, \sigma^2)$.</p>
+<ul class="note-list"><li>Sample mean and MLE of $\mu$: $\bar{X} = \dfrac{1}{n}\displaystyle\sum_{i=1}^n X_i$,   $\hat{\mu} = \bar{X}$.</li><li>Unbiased estimator of variance:
+  \[
+    \hat{\sigma}^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2, \qquad E(\hat{\sigma}^2) = \sigma^2.
+  \]</li><li>Biased (MLE) estimator of variance:
+  \[
+    \hat{\sigma}^{*2} = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2, \qquad E(\hat{\sigma}^{*2}) = \frac{n-1}{n}\sigma^2 = \left(1 - \frac{1}{n}\right)\sigma^2.
+  \]
+  As $n \to \infty$, $E(\hat{\sigma}^{*2}) \to \sigma^2$ (asymptotically unbiased).</li></ul>
+<p> <strong>Hypothesis Testing for Mean ($\sigma$ known):</strong> Test $H_0 : \mu = \mu_0$ against
+\[
+  H_1 : \text{(i) } \mu &gt; \mu_0, \qquad \text{(ii) } \mu &lt; \mu_0, \qquad \text{(iii) } \mu \neq \mu_0.
+\]
+Here $\alpha$ is the <em>level of significance</em> and $1 - \alpha$ is the <em>confidence level</em>. For the upper-tailed test $H_1 : \mu &gt; \mu_0$:
+\[
+  z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} &gt; z_\alpha \qquad \Longleftrightarrow \qquad \omega : \frac{(\bar{X} - \mu_0)\sqrt{n}}{\sigma} &gt; z_\alpha.
+\]</p>
+<p> <strong>Case when $\sigma$ is unknown (estimated by $s$):</strong>
+\[
+  \omega : \frac{\bar{X} - \mu_0}{s} &gt; z_\alpha \text{ (large } n\text{)}, \qquad t = \frac{(\bar{X} - \mu_0)\sqrt{n}}{s} &gt; t_{\alpha,\,n-1} \quad (\text{$t$-distribution with } n-1 \text{ d.f.}).
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> The manuscript (p. 4) writes $t = \frac{(\bar{X}-\mu_0)}{s}\sigma n &gt; t_{\alpha,n-1}$; the correct factor is $\sqrt{n}$ as written subsequently on pp. 5–6. Reference books noted in the margin:
+
+
+<ul class="note-list"><li>A. M. Goon, M. K. Gupta, and B. Dasgupta, <em>Fundamentals of Statistics</em>, Vol. I.</li><li>A. M. Goon, M. K. Gupta, and B. Dasgupta, <em>An Outline of Statistical Theory</em>, Vol. 2.</li></ul></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span>
+Let $X_1, X_2, \ldots, X_n$ be i.i.d. observations from $N(\mu, \sigma^2)$, whose PDF is
+\[
+  f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2\sigma^2}(x-\mu)^2}, \qquad -\infty &lt; x &lt; \infty,\; -\infty &lt; \mu &lt; \infty,\; \sigma &gt; 0.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig3.svg" alt="Normal distribution density curve N(, ^2) (manuscript p.&amp;nbsp;5)." width="358" height="135" loading="lazy" decoding="async"><figcaption>Normal distribution density curve $N(\mu, \sigma^2)$ (manuscript p. 5).</figcaption></figure>
+<p>For testing $H_0 : \mu = \mu_0$ against $H_1 : \mu &gt; \mu_0$ with sample mean $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ and sample variance $s^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$:</p>
+<ul class="note-list"><li>Margin note: A statistic is a function of a random sample $X_1, X_2, \ldots, X_n$, e.g., $T = \frac{1}{n}\sum_{i=1}^n X_i = \bar{X}$.</li><li>Chi-square relation:
+  \[
+    \frac{(n-1)s^2}{\sigma^2} = \sum_{i=1}^n \frac{(X_i - \bar{X})^2}{\sigma^2} \sim \chi^2_{n-1} \qquad (\text{degrees of freedom } = n - 1).
+  \]</li><li>Definition of Student's $t$-distribution: If $Z \sim N(0,1)$ and $Y \sim \chi^2_n$ are independent, then
+  \[
+    t = \frac{Z}{\sqrt{Y/n}} \sim t_n \qquad (\text{degrees of freedom } = n).
+  \]</li><li>Since $\bar{X} \sim N(\mu, \sigma^2/n)$, we have $Z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1)$. Combining with $\dfrac{(n-1)s^2}{\sigma^2} \sim \chi^2_{n-1}$ gives the test statistic:
+  \[
+    T = \frac{(\bar{X} - \mu) / (\sigma/\sqrt{n})}{\sqrt{\dfrac{(n-1)s^2}{\sigma^2(n-1)}}} = \frac{\sqrt{n}(\bar{X} - \mu)}{s} \sim t_{n-1}.
+  \]</li></ul>
+<div class="thm-box"><strong>Remark.</strong> The manuscript (p. 5) briefly writes $\frac{\sqrt{n}(\bar{X}-\mu)}{s} \sim N(0,\sigma^2)$ before deriving its exact distribution as $t_{n-1}$ at the bottom of the same page.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span>
+Under $H_0 : \mu = \mu_0$,
+\[
+  T = \frac{\sqrt{n}(\bar{X} - \mu_0)}{s} \sim t_{n-1}, \qquad \text{Critical region: } \omega : T &gt; t_{\alpha;\,n-1}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig4.svg" alt="Symmetric normal/t densities centered at 0 and the right-tail critical region of size  (manuscript p.&amp;nbsp;6)." width="589" height="135" loading="lazy" decoding="async"><figcaption>Symmetric normal/$t$ densities centered at $0$ and the right-tail critical region of size $\alpha$ (manuscript p. 6).</figcaption></figure>
+        </section><section id="non-parametric-tests" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Non-Parametric Tests</span><a class="sec-link" href="#non-parametric-tests" aria-label="Link to this section">#</a></h2>
+          <p>Let $F(x) = P(X \le x)$ be a continuous cumulative distribution function (CDF/d.f.). The <em>median</em> $\mu_e$ (or $\mu_{e_0}$) satisfies
+\[
+  P(X \le \mu_{e_0}) = \frac{1}{2}.
+\]</p>
+        </section><section id="one-sided-sign-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">One-Sided Sign Test</span><a class="sec-link" href="#one-sided-sign-test" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span>
+Let $X_1, X_2, \ldots, X_n$ be a random sample from a population with continuous CDF $F(x)$ and median $\mu_e$. We wish to test
+\[
+  H_0 : \mu_e = \mu_{e_0} \qquad \text{against} \qquad H_1 : \mu_e &gt; \mu_{e_0}.
+\]
+Since $F(x)$ is continuous, under $H_0$:
+\[
+  \int_{-\infty}^{\mu_{e_0}} f(x)\,dx = P(X &lt; \mu_{e_0} \mid H_0) = P(X &gt; \mu_{e_0} \mid H_0) = \frac{1}{2},
+\]
+i.e., $F(\mu_{e_0}) = P(X \le \mu_{e_0}) = \frac{1}{2}$.</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig5.svg" alt="Continuous density with area 1/2 to the left of the median _e (manuscript p.&amp;nbsp;6)." width="263" height="111" loading="lazy" decoding="async"><figcaption>Continuous density with area $1/2$ to the left of the median $\mu_e$ (manuscript p. 6).</figcaption></figure>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span>
+Under the alternative $H_1 : \mu_e &gt; \mu_{e_0}$,
+\[
+  F(\mu_{e_0} \mid H_1) = P(X \le \mu_{e_0} \mid H_1) &lt; \frac{1}{2}.
+\]
+Thus $H_0$ and $H_1$ can equivalently be written as
+\[
+  H_0 : F(\mu_{e_0}) = \frac{1}{2} \qquad \text{against} \qquad H_1 : F(\mu_{e_0}) &lt; \frac{1}{2}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig6.svg" alt="Distribution curves under H_0 : _e = _{e_0} and H_1 : _e &amp;gt; _{e_0} (manuscript pp.&amp;nbsp;7, 9)." width="258" height="128" loading="lazy" decoding="async"><figcaption>Distribution curves under $H_0 : \mu_e = \mu_{e_0}$ and $H_1 : \mu_e &gt; \mu_{e_0}$ (manuscript pp. 7, 9).</figcaption></figure>
+<p>Define $S = X - \mu_{e_0}$. Then:
+\[
+  P(S &lt; 0) = P(S &gt; 0) = \frac{1}{2} \quad \text{under } H_0, \qquad P(S &gt; 0) &gt; \frac{1}{2} \quad \text{under } H_1.
+\]
+Let $Y$ be the number of positive (“$+$”) values among $X_i - \mu_{e_0}$, $i = 1, 2, \ldots, n$. (Assume $X_i - \mu_{e_0} \neq 0$; if $X_i - \mu_{e_0} = 0$ for any $i$, ignore those observations.)</p>
+<p>Recall the binomial PMF: $P(X = x) = \binom{n}{x} p^x (1-p)^{n-x}$ ($x = 0,1,\ldots,n$; $0 &lt; p &lt; 1$) with mean $E(X) = np$.</p>
+<ul class="note-list"><li>Under $H_0$: $Y \sim \operatorname{Bin}(n, 1/2)$, so $P(Y = y) = \binom{n}{y}\left(\frac{1}{2}\right)^y\left(1-\frac{1}{2}\right)^{n-y} = \binom{n}{y}\left(\frac{1}{2}\right)^n$.</li><li>Under $H_1$: $Y \sim \operatorname{Bin}(n, p)$ with $p &gt; \frac{1}{2}$.</li></ul>
+<p>Thus $E(Y \mid H_1) = np &gt; \frac{n}{2} = E(Y \mid H_0)$. Hence a too-large value of $Y$ indicates a departure from $H_0$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span>
+ <strong>Test Function (Randomized and Non-Randomized Rules):</strong>
+To test $H_0$ against $H_1$, define the randomized test function (probability of rejecting $H_0$):
+\[
+  \phi(y) = \begin{cases}
+    0, &amp; \text{if } y &lt; y_\alpha \quad (\text{do not reject } H_0), \\
+    a, &amp; \text{if } y = y_\alpha \quad (\text{reject } H_0 \text{ with probability } a), \\
+    1, &amp; \text{if } y &gt; y_\alpha \quad (\text{reject } H_0),
+  \end{cases}
+\]
+where $y_\alpha$ and $a$ are chosen so that the test has specified level of significance $\alpha$, i.e., $E[\phi(Y) \mid H_0] = \alpha$. Expanding:
+\[
+  E[\phi(Y) \mid H_0] = 0 \cdot P(Y &lt; y_\alpha) + a \cdot P(Y = y_\alpha) + 1 \cdot P(Y &gt; y_\alpha)
+  = a \binom{n}{y_\alpha}\!\left(\frac{1}{2}\right)^n + \sum_{y=y_\alpha+1}^{n} \binom{n}{y}\!\left(\frac{1}{2}\right)^n = \alpha.
+\]
+Solving for $a$:
+\[
+  \boxed{a = \frac{\alpha - \displaystyle\sum_{y=y_\alpha+1}^{n} \binom{n}{y}\!\left(\frac{1}{2}\right)^n}{\displaystyle\binom{n}{y_\alpha}\!\left(\frac{1}{2}\right)^n}.}
+\]
+If a <em>non-randomized</em> test is preferred, the rule is:</p>
+<ul class="note-list"><li>Reject $H_0$ if $Y &gt; y_\alpha$;</li><li>Accept (do not reject) $H_0$ if $Y \le y_\alpha$.</li></ul>
+<p>Here the actual level of significance will be slightly less than $\alpha$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9–10</span>
+ <strong>Summary of Hypotheses and Critical Regions (Parametric vs. Sign Test):</strong>
+For testing $H_0 : \mu_e = \mu_{e_0}$ against:</p>
+<ol class="note-list"><li>$H_1 : \mu_e &gt; \mu_{e_0}$: parametric $\omega : T &gt; t_{\alpha;\,n-1}$; sign test $H_1 : F(\mu_{e_0}) &lt; \frac{1}{2}$ (reject for large $Y$).</li><li>$H_1 : \mu_e &lt; \mu_{e_0}$: parametric $\omega : T &lt; -t_{\alpha;\,n-1}$; sign test $H_1 : F(\mu_{e_0}) &gt; \frac{1}{2}$.</li><li>$H_1 : \mu_e \neq \mu_{e_0}$: parametric $\omega : |T| &gt; t_{\alpha/2;\,n-1}$; sign test $H_1 : F(\mu_{e_0}) \neq \frac{1}{2}$.</li></ol>
+<p>(Pages 9–10 restate the derivation of $\phi(y)$, $a$, and the non-randomized rule from pp. 7–8.)</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span></p>
+<div class="thm-box"><strong>Example (Parking Times on University Campus).</strong> At $\alpha = 0.05$, test the claim that the length of time taken to park on a university campus has a median time less than $12$ minutes.
+
+
+
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Data (minutes)</th><th>$11.2$</th><th>$9.1$</th><th>$13.5$</th><th>$10.0$</th><th>$11.0$</th><th>$10.7$</th><th>$11.3$</th><th>$11.1$</th></tr></table></div>
+
+
+
+
+
+Here $n = 8$.
+
+  <strong>Parametric Test (as written in manuscript):</strong>
+\[
+  s = \sqrt{\frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2}.
+\]
+The manuscript records: $n = 8$, $\bar{x} = 11.1$, $s = 1.29945$, $T = -1.95897$, and $t_{0.05,7} = 0.8131248$ (7 d.f.). Comparing $T &lt; t_{0.05,7}$, it concludes: reject $H_0 : \mu = 12$.
+
+  <strong>Non-Parametric Sign Test:</strong>
+Claim: $H_0 : \mu_{e_0} = 12$ against $H_1 : \mu_{e_0} &lt; 12$.
+Let $S$ be the number of observations less than $12$. Here $S = 7$. Under $H_0$, $S \sim \operatorname{Bin}(8, 1/2)$; under $H_1$, $S \sim \operatorname{Bin}(8, p)$ with $p &gt; 1/2$.
+\[
+  p\text{-value} = P(S \ge 7) = \binom{8}{7}\!\left(\frac{1}{2}\right)^8 + \binom{8}{8}\!\left(\frac{1}{2}\right)^8 = \frac{8+1}{256} = 0.03516 \approx 0.035 &lt; 0.05 = \alpha.
+\]
+Hence reject $H_0 : \mu_{e_0} = 12$ and accept $H_1$.
+
+  <strong>Conclusion:</strong> The median parking time is less than $12$ minutes. (Note: conclusions from parametric and non-parametric tests may not always be the same.)</div>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig7.svg" alt="Critical-region sketches for Example&amp;nbsp;1 (manuscript p.&amp;nbsp;11)." width="567" height="108" loading="lazy" decoding="async"><figcaption>Critical-region sketches for Example 1 (manuscript p. 11).</figcaption></figure>
+<div class="thm-box"><strong>Remark (Clerical Note on Example 1, p. 11).</strong> The manuscript lists the critical value $t_{0.05,7} = 0.8131248$ (and sketches $0.025$ above the right tail); the true upper $5\%$ critical value is $t_{0.05,7} = 1.8946$ (and for a left-tailed test $\mu &lt; 12$, the rejection region is $T &lt; -t_{0.05,7} = -1.8946$). Direct computation on the tabulated data also gives $\bar{x} = 10.9875$, $s = 1.2586$, and $T = -2.2753 &lt; -1.8946$, which still rejects $H_0$ at $\alpha = 0.05$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span></p>
+<div class="thm-box"><strong>Example (Median $= 10$, One-Sided Sign Test).</strong> At $\alpha = 0.05$, test the claim that the data come from a population with median $10$ against $H_1 : \mu_{e_0} &lt; 10$:
+\[
+  \text{Data: } 7,\; 9,\; 3,\; 5,\; 11,\; 12,\; 8,\; 8.
+\]
+Here $n = 8$. Hypotheses: $H_0 : \mu_{e_0} = 10$ against $H_1 : \mu_{e_0} &lt; 10$.
+Let $S$ be the number of values less than $10$; we count $S = 6$. Under $H_0$, $S \sim \operatorname{Bin}(8, 1/2)$; under $H_1$, $S \sim \operatorname{Bin}(8, p)$.
+\[
+  p\text{-value} = P(S \ge 6) = \binom{8}{6}\!\left(\frac{1}{2}\right)^8 + \binom{8}{7}\!\left(\frac{1}{2}\right)^8 + \binom{8}{8}\!\left(\frac{1}{2}\right)^8
+  = (28 + 8 + 1)\frac{1}{2^8} = \frac{37}{256} = 0.1445 &gt; 0.05 = \alpha.
+\]
+Thus $H_0$ is not rejected (accepted). <strong>Conclusion:</strong> The data come from a population with median $10$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span></p>
+        </section><section id="large-sample-normal-approximation-for-the-sign-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Large-Sample Normal Approximation for the Sign Test</span><a class="sec-link" href="#large-sample-normal-approximation-for-the-sign-test" aria-label="Link to this section">#</a></h3>
+          <p>For $Y \sim \operatorname{Bin}(n, 1/2)$ under $H_0$: $\mu = np = \frac{n}{2}$ and $\sigma^2 = npq = n \cdot \frac{1}{2}\!\left(1-\frac{1}{2}\right) = \frac{n}{4}$. When $n$ is sufficiently large, under $H_0$,
+\[
+  T = \frac{Y - n/2}{\sqrt{n/4}} \xrightarrow{L} N(0, 1) \qquad (\text{symmetric standard normal distribution}).
+\]</p>
+<ul class="note-list"><li>For $H_0 : \mu_e = \mu_{e_0}$ against $H_1 : \mu_e &lt; \mu_{e_0}$: critical region $T &lt; -z_\alpha$.</li><li>For $H_0 : \mu_e = \mu_{e_0}$ against $H_1 : \mu_e &gt; \mu_{e_0}$: critical region $\omega : T &gt; z_\alpha$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig8.svg" alt="Standard normal approximation curve N(0,1) and alternative-hypothesis regions relative to _{e_0} (manuscript p.&amp;nbsp;13)." width="536" height="107" loading="lazy" decoding="async"><figcaption>Standard normal approximation curve $N(0,1)$ and alternative-hypothesis regions relative to $\mu_{e_0}$ (manuscript p. 13).</figcaption></figure>
+        </section><section id="two-sided-sign-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Two-Sided Sign Test</span><a class="sec-link" href="#two-sided-sign-test" aria-label="Link to this section">#</a></h3>
+          <p>To test $H_0 : F(\mu_{e_0}) = \frac{1}{2}$ against $H_1 : F(\mu_{e_0}) \neq \frac{1}{2}$, if $H_0$ is false then $Y$ (number of “$+$” signs in $X_i - \mu_{e_0}$) is either too small or too large. Hence we reject $H_0$ if $Y &lt; y_1$ or $Y &gt; y_2$, using the randomized critical function:
+\[
+  \phi(y) = \begin{cases}
+    0, &amp; \text{if } y_1 &lt; y &lt; y_2 \quad (\text{accept } H_0), \\
+    a_i, &amp; \text{if } y = y_i,\; i = 1,2 \quad (\text{reject } H_0 \text{ with prob.\ } a_i,\text{ accept with } 1-a_i), \\
+    1, &amp; \text{if } y &lt; y_1 \text{ or } y &gt; y_2 \quad (\text{reject } H_0).
+  \end{cases}
+\]
+Under $H_0$, $Y \sim \operatorname{Bin}(n, 1/2)$ is symmetric about $n/2$. We choose $y_1$ and $y_2$ such that
+\[
+  \frac{n}{2} - y_1 = y_2 - \frac{n}{2} \tag{i}
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 14</span>
+and
+\[
+  a_1 P(Y = y_1) + P(Y &lt; y_1) = \frac{\alpha}{2}, \qquad a_2 P(Y = y_2) + P(Y &gt; y_2) = \frac{\alpha}{2}.
+\]
+By symmetry (i), $P(Y = y_1) = P(Y = y_2)$ and $P(Y &lt; y_1) = P(Y &gt; y_2)$. Therefore,
+\[
+  a_1 = \frac{\alpha/2 - P(Y &lt; y_1)}{P(Y = y_1)} = \frac{\alpha/2 - P(Y &gt; y_2)}{P(Y = y_2)} = a_2.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig9.svg" alt="Symmetric binomial PMF around n/2 showing tail cutoffs y_1, y_2, and the n=8 diagram for the two-sided sign test (manuscript p.&amp;nbsp;14)." width="539" height="119" loading="lazy" decoding="async"><figcaption>Symmetric binomial PMF around $n/2$ showing tail cutoffs $y_1, y_2$, and the $n=8$ diagram for the two-sided sign test (manuscript p. 14).</figcaption></figure>
+<div class="thm-box"><strong>Example (Median $= 10$, Two-Sided Sign Test vs. Parametric $t$-Test).</strong> At $\alpha = 0.05$, test the claim that the data come from a population with median $10$:
+\[
+  \text{Data: } 7,\; 9,\; 3,\; 5,\; 11,\; 12,\; 8,\; 8.
+\]
+Here $H_0 : \mu_{e_0} = 10$ against $H_1 : \mu_{e_0} \neq 10$. The two-sided tail event is $Y \le 2$ (larger than 10) or $Y \ge 6$ (smaller than 10). By symmetry:
+\[
+  p\text{-value} = P(Y \le 2) + P(Y \ge 6) = 2\,P(Y \ge 6) = 2(0.1445) = 0.2890 &gt; \frac{0.05}{2} = 0.025.
+\]
+We do not reject $H_0$.
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 15</span>
+  <strong>Parametric Test (as written in manuscript):</strong>
+With $\bar{x} = 7.875$, $\mu_0 = 10$, $n = 8$, and $s = 2.948971$:
+\[
+  T = \frac{\sqrt{n}(\bar{x} - \mu_0)}{s} = -2.038137 \qquad (\text{$t$-distribution with } 7 \text{ d.f.}).
+\]
+The manuscript compares $|T|$ against $t_{0.025,7} = 0.8189791$ and writes “so we reject $H_0$.”</div>
+<div class="thm-box"><strong>Remark (Clerical Note on Two-Sided Example, pp. 14–15).</strong> The true two-tailed critical value is $t_{0.025,7} = 2.3646$ (not $0.8189791$). Since $|T| = 2.0381 &lt; 2.3646$, the parametric $t$-test actually <em>fails to reject</em> $H_0$ at $\alpha = 0.05$, agreeing with the two-sided sign test. Also, on p. 14, the combined two-sided $p$-value $0.2890$ should be compared directly to $\alpha = 0.05$ (or the one-sided tail $0.1445$ to $\alpha/2 = 0.025$); in either case $H_0$ is not rejected.</div>
+        </section><section id="one-sample-wilcoxon-signed-rank-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">One-Sample Wilcoxon Signed-Rank Test</span><a class="sec-link" href="#one-sample-wilcoxon-signed-rank-test" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span>
+This test is more efficient for testing the median of a distribution than the sign test, provided the distribution is <em>continuous and symmetric</em>, since it takes into account both the signs and the magnitudes (ranks) of the deviations.</p>
+<p>Let $X_1, X_2, \ldots, X_n$ be $n$ random and independent observations from a continuous symmetric distribution. We wish to test
+\[
+  H_0 : \mu_e = \mu_{e_0} \qquad \text{against} \qquad H_1 : \text{(i) } \mu_e &gt; \mu_{e_0}, \quad \text{(ii) } \mu_e &lt; \mu_{e_0}, \quad \text{(iii) } \mu_e \neq \mu_{e_0}.
+\]
+Under $H_0$, $Y_i = X_i - \mu_{e_0}$ ($i = 1, \ldots, n$) are independent and come from a continuous distribution symmetric about $0$. Hence positive and negative $Y_i$ of the same absolute value occur with equal probability.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span></p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig10.svg" alt="Continuous distribution of Y_i = X_i - _{e_0} symmetric about 0 (manuscript p.&amp;nbsp;16)." width="254" height="87" loading="lazy" decoding="async"><figcaption>Continuous distribution of $Y_i = X_i - \mu_{e_0}$ symmetric about $0$ (manuscript p. 16).</figcaption></figure>
+<p>Rank the absolute differences $|Y_i|$ from smallest to largest, ignoring zeroes (which occur with zero probability for continuous distributions). Tied observations receive the average (midrank) of the ranks they would otherwise occupy.</p>
+<p>Let $T^+$ be the sum of ranks of the positive $Y_i$, and $T^-$ be the sum of ranks of the negative $Y_i$. Then
+\[
+  \boxed{T^+ + T^- = \frac{m(m+1)}{2},}
+\]
+where $m \le n$ is the number of non-zero $Y_i$.</p>
+<p>Under $H_0$, the distributions of $T^+$ and $T^-$ are identical, symmetric about $\dfrac{m(m+1)}{4}$, and range from $0$ to $\dfrac{m(m+1)}{2}$. Since $T^+ + T^- = \frac{m(m+1)}{2}$, test statistics based on $T^+$ and $T^-$ are equivalent:
+\[
+  P(T^+ \ge t_0 \mid \mu_{e_0}) = P\!\left(T^+ \le \frac{m(m+1)}{2} - t_0 \;\middle|\; \mu_{e_0}\right) = P\!\left(T^- \le \frac{m(m+1)}{2} - t_0 \;\middle|\; \mu_{e_0}\right).
+\]
+It is convenient to work with $T = \min(T^+, T^-)$, the smaller of the two sums; the table of F. Wilcox and R. A. Wilcoxon (1964) gives the left-hand critical values $T_\alpha$ satisfying $P(T \le T_\alpha) = \alpha$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span>
+</p><div class="env-table">
+ 
+<div class="fig-cap">Approximate size-$\alpha$ critical regions for the Wilcoxon signed-rank test (manuscript p. 17).</div>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Alternative Hypothesis</strong></th><th><strong>Critical Region (Reject $H_0$)</strong></th></tr><tr><td>$H_1 : \mu_e &gt; \mu_{e_0}$</td><td>$T^- \le T_\alpha$</td></tr><tr><td>$H_1 : \mu_e &lt; \mu_{e_0}$</td><td>$T^+ \le T_\alpha$</td></tr><tr><td>$H_1 : \mu_e \neq \mu_{e_0}$</td><td>$T^+ \le T_{\alpha/2}$  or  $T^- \le T_{\alpha/2}$</td></tr></table></div>
+</div>
+<p> <strong>Large-sample approximation:</strong> For large $n$, under $H_0$, $T$ is approximately normally distributed with
+\[
+  E(T) = \frac{n(n+1)}{4}, \qquad \operatorname{Var}(T) = \frac{n(n+1)(2n+1)}{24}.
+\]</p>
+<div class="thm-box"><strong>Example (Ear-Head Length of Wheat).</strong> Test the hypothesis that the median length $\theta$ of ear-heads of a variety of wheat is $\theta_0 = 9.9\text{ cm}$ against $\theta \neq 9.9\text{ cm}$ at $\alpha = 0.05$, based on $20$ measurements:
+\[
+  \begin{gathered}
+  9.3,\; 8.8,\; 10.7,\; 11.5,\; 8.2,\; 9.7,\; 10.3,\; 8.6,\; 11.3,\; 10.7,\\
+  11.2,\; 9.0,\; 9.8,\; 9.3,\; 9.9,\; 10.3,\; 10.0,\; 10.1,\; 9.6,\; 10.4.
+  \end{gathered}
+\]
+<strong>Solution:</strong> Test $H_0 : \theta = 9.9$ vs. $H_1 : \theta \neq 9.9$. Compute $Y_i = X_i - 9.9$. One value ($9.9$) yields $Y_i = 0$ and is excluded, so $n = 20$ and $m = 19$.
+
+The signed differences $Y_i$ are:
+\[
+  \begin{gathered}
+  -0.6,\; -1.1,\; 0.8,\; 1.6,\; -1.7,\; -0.2,\; 0.4,\; -1.3,\; 1.4,\; 0.8,\\
+  1.3,\; -0.9,\; -0.1,\; -0.6,\; (0),\; 0.4,\; 0.1,\; 0.2,\; -0.3,\; 0.5.
+  \end{gathered}
+\]
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 18</span>
+<em>Now make $Y_i$ positive and arrange in increasing order:</em> (translated from Bengali margin note)
+\[
+  0.1,\; 0.1,\; 0.2,\; 0.2,\; 0.3,\; 0.4,\; 0.4,\; 0.5,\; 0.6,\; 0.6,\; 0.8,\; 0.8,\; 0.9,\; 1.1,\; 1.3,\; 1.3,\; 1.4,\; 1.6,\; 1.7.
+\]
+
+<div class="env-table">
+ 
+<div class="fig-cap">Tie-ranking table for $|Y_i|$ ($m = 19$, manuscript p. 18).</div>
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$|Y_i|$</th><th>Positions</th><th>Assigned Rank</th><th>$|Y_i|$</th><th>Positions</th><th>Assigned Rank</th></tr><tr><td>$0.1$</td><td>$1, 2$</td><td>$\frac{1+2}{2} = 1.5$</td><td>$0.9$</td><td>$13$</td><td>$13$</td></tr><tr><td>$0.2$</td><td>$3, 4$</td><td>$\frac{3+4}{2} = 3.5$</td><td>$1.1$</td><td>$14$</td><td>$14$</td></tr><tr><td>$0.3$</td><td>$5$</td><td>$5$</td><td>$1.3$</td><td>$15, 16$</td><td>$\frac{15+16}{2} = 15.5$</td></tr><tr><td>$0.4$</td><td>$6, 7$</td><td>$\frac{6+7}{2} = 6.5$</td><td>$1.4$</td><td>$17$</td><td>$17$</td></tr><tr><td>$0.5$</td><td>$8$</td><td>$8$</td><td>$1.6$</td><td>$18$</td><td>$18$</td></tr><tr><td>$0.6$</td><td>$9, 10$</td><td>$\frac{9+10}{2} = 9.5$</td><td>$1.7$</td><td>$19$</td><td>$19$</td></tr><tr><td>$0.8$</td><td>$11, 12$</td><td>$\frac{11+12}{2} = 11.5$</td><td></td><td></td><td></td></tr></table></div>
+
+
+</div><p>
+
+Summing the ranks of negative and positive differences:
+$$\begin{aligned}
+  T^- &amp;= 9.5 + 14 + 19 + 3.5 + 15.5 + 13 + 1.5 + 9.5 + 5 = 90.5, \\
+  T^+ &amp;= 11.5 + 18 + 6.5 + 17 + 11.5 + 15.5 + 6.5 + 1.5 + 3.5 + 8 = 99.5.
+\end{aligned}$$
+Check: $T^+ + T^- = 90.5 + 99.5 = 190 = \dfrac{19 \times 20}{2} = \dfrac{m(m+1)}{2}$.
+
+Therefore $T = \min\{T^+, T^-\} = 90.5$. At $\alpha = 0.05$ ($\alpha/2 = 0.025$), the tabled critical value is $T_{0.025} = 46$. Since $T = 90.5 &gt; 46 = T_{0.025}$, we do not reject (we accept) $H_0$.
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+ <strong>Conclusion:</strong> On the basis of the observations, we conclude that the median length of ear-heads of wheat is $9.9\text{ cm}$.</p></div>
+        </section><section id="runs-and-the-wald-wolfowitz-run-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Runs and the Wald–Wolfowitz Run Test</span><a class="sec-link" href="#runs-and-the-wald-wolfowitz-run-test" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+A <em>run</em> is a maximal contiguous sequence of identical symbols in an ordered sequence.</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig11.svg" alt="Examples of runs and index diagram for a run of 0's of length j (manuscript p.&amp;nbsp;19)." width="407" height="132" loading="lazy" decoding="async"><figcaption>Examples of runs and index diagram for a run of $0$'s of length $j$ (manuscript p. 19).</figcaption></figure>
+<div class="thm-box"><strong>Definition (Algebraic Definition of a Run).</strong> Consider a sequence of observations $x_1, x_2, \ldots, x_n$ with $x_i \in \{0, 1\}$ for $i = 1, 2, \ldots, n$. The subsequence $x_{i+1}, x_{i+2}, \ldots, x_{i+j}$ constitutes a <em>run of $0$'s of length $j$</em> if
+\[
+  x_{i+1} = x_{i+2} = \cdots = x_{i+j} = 0, \qquad x_i = 1 \text{ (for } i \neq 0\text{)}, \qquad x_{i+j+1} = 1 \text{ (for } i+j \neq n\text{)}.
+\]
+Similarly, a run of $1$'s is defined by interchanging $0$ and $1$.</div>
+<div class="thm-box"><strong>Definition (Wald–Wolfowitz Two-Sample Run Test).</strong> To test
+\[
+  H_0 : F_1(x) = F_2(x) \qquad \text{against} \qquad H_1 : F_1(x) \neq F_2(x),
+\]
+combine the two samples $\{X_{1j}\}_{j=1}^{n_1}$ and $\{X_{2j}\}_{j=1}^{n_2}$ and arrange them in increasing order of magnitude. Replace each observation from the first sample by $X_1$ (or underline) and each observation from the second sample by $X_2$ (or overline). Let $R$ be the total number of runs in the combined sequence of $n = n_1 + n_2$ observations.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span>
+If the two samples come from the same distribution, they are expected to be thoroughly mixed and $R$ is expected to be large; otherwise $R$ is relatively small. Hence we reject $H_0$ if $R$ is too small:
+\[
+  \text{Reject } H_0 \text{ if } R \le c, \qquad \text{where } c \text{ satisfies } P(R \le c \mid H_0) \le \alpha.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig12.svg" alt="Illustration of small vs. large number of runs under separation vs. mixing (manuscript p.&amp;nbsp;20)." width="332" height="98" loading="lazy" decoding="async"><figcaption>Illustration of small vs. large number of runs under separation vs. mixing (manuscript p. 20).</figcaption></figure>
+<div class="thm-box"><strong>Example (Secretariat vs. Directorate Clerks).</strong> Scores on a clerical aptitude test administered to $6$ secretariat clerks ($S$) and $7$ directorate clerks ($D$) are given below. Test whether the two groups have the same population distribution at $\alpha = 0.05$.
+
+
+
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Secretariat clerks ($S$)</th><th>$40$</th><th>$35$</th><th>$52$</th><th>$60$</th><th>$46$</th><th>$55$</th><th></th></tr><tr><td>Directorate clerks ($D$)</td><td>$47$</td><td>$56$</td><td>$42$</td><td>$57$</td><td>$50$</td><td>$57$</td><td>$62$</td></tr></table></div>
+
+
+
+
+
+Arranging the scores in increasing order (Secretariat underlined, Directorate overlined):
+\[
+  \underline{35}\;\;\underline{40}\;\;\overline{42}\;\;\underline{46}\;\;\overline{47}\;\;\overline{50}\;\;\underline{52}\;\;\underline{55}\;\;\overline{57}\;\;\overline{57}\;\;\underline{60}\;\;\overline{62}.
+\]
+Here $n_1 = 6$, $n_2 = 7$, $n = n_1 + n_2 = 13$.
+
+
+<ul class="note-list"><li>Number of runs for $S$: $4$.</li><li>Number of runs for $D$: $4$.</li><li>Total number of runs: $r = 8$.</li></ul>
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 21</span>
+From the table, the critical value is $c = 3$ with $P(R \le 3) = 0.05$. Since the observed value $r = 8 &gt; 3 = c$, we do not reject $H_0$ at the $5\%$ level. <strong>Conclusion:</strong> The two groups of clerks have the same distribution.</div>
+<div class="thm-box"><strong>Remark.</strong> The ordered list on p. 20 omits the Directorate score $56$; inserting $\overline{56}$ immediately before $\overline{57},\overline{57}$ preserves the exact run counts ($4$ for $S$, $4$ for $D$, total $r = 8$).</div>
+        </section><section id="test-of-randomness-of-a-sample-by-run-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.6</span> <span class="sec-title">Test of Randomness of a Sample (by Run Test)</span><a class="sec-link" href="#test-of-randomness-of-a-sample-by-run-test" aria-label="Link to this section">#</a></h3>
+          <p>Let $X_1, X_2, \ldots, X_n$ be a series of observations. We wish to test
+\[
+  H_0 : X_1, X_2, \ldots, X_n \text{ are random} \qquad \text{against} \qquad H_1 : \text{they are not random.}
+\]
+Replace each observation below the sample median by $0$ (or “$-$”) and each observation above the sample median by $1$ (or “$+$”). Let $R$ be the total number of runs in the resulting binary series. At level $\alpha$, reject $H_0$ if $R \le c$, where $P(R \le c \mid H_0) = \alpha$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span></p>
+<div class="thm-box"><strong>Example (Sexes of 15 Students Standing in a Queue).</strong> The following data record the order of males ($m$) and females ($f$) among $15$ students standing in a queue at a university admission counter:
+\[
+  m \mid f \mid m\;m\;m \mid f\;f \mid m\;m\;m \mid f \mid m \mid f\;f
+\]
+The manuscript records:
+
+
+<ul class="note-list"><li>Number of runs for males: $4$;   number of runs for females: $4$.</li><li>$n_1 = 9$ (male),   $n_2 = 6$ (female),   $n = 15$.</li><li>Total number of runs: $r = 8$.</li><li>Critical value from table: $c = 4$, where $P(R \le 4) = 0.05$.</li></ul>
+
+
+Since $r = 8 &gt; 4 = c$, $H_0$ is not rejected (accepted). <strong>Conclusion:</strong> The arrangement of sexes in the queue was random.</div>
+<div class="thm-box"><strong>Remark.</strong> In the handwritten sequence on p. 22, $8$ distinct $m$'s and $6$ $f$'s are clearly visible ($14$ letters), while the text explicitly states $n_1 = 9, n_2 = 6, n = 15$. Adding one extra $m$ to any existing $m$-run preserves $r = 8$.</div>
+        </section><section id="bivariate-distributions-correlation-regression" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Bivariate Distributions, Correlation &amp; Regression</span><a class="sec-link" href="#bivariate-distributions-correlation-regression" aria-label="Link to this section">#</a></h2>
+          
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span></p>
+        </section><section id="joint-marginal-and-conditional-distributions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Joint, Marginal and Conditional Distributions</span><a class="sec-link" href="#joint-marginal-and-conditional-distributions" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Joint Distribution Function).</strong> For two random variables $X$ and $Y$, the <em>joint distribution function</em> (joint CDF) is
+\[
+  F_{XY}(x, y) = P(X \le x,\, Y \le y), \qquad (x, y) \in \mathbb{R}^2.
+\]</div>
+<div class="thm-box"><strong>Definition (Continuous Joint Distribution).</strong> If there exists a non-negative integrable function $f_{XY}$ such that
+\[
+  F_{XY}(x, y) = \int_{-\infty}^{x}\!\int_{-\infty}^{y} f_{XY}(u, v)\,du\,dv, \qquad \forall\,(x,y) \in \mathbb{R}^2,
+\]
+then $X$ and $Y$ are said to have an (absolutely) <em>continuous joint distribution</em>, and $f_{XY}$ is called the <em>joint probability density function (PDF)</em> of $X$ and $Y$.</div>
+<p> <strong>Four Properties of $F_{XY}$ on $\mathbb{R}^2$:</strong></p>
+<ol class="note-list"><li>For any $h &gt; 0$ and $k &gt; 0$,
+  \[
+    F_{XY}(x+h, y+k) - F_{XY}(x+h, y) - F_{XY}(x, y+k) + F_{XY}(x, y) \ge 0.
+  \]</li><li>$F_{XY}(-\infty, y) = F_{XY}(x, -\infty) = 0$.</li><li>$F_{XY}(+\infty, +\infty) = 1$.</li><li>Right-continuity: $F_{XY}(x+0, y) = F_{XY}(x, y+0) = F_{XY}(x, y)$.</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 24</span>
+ <strong>Marginal Distributions:</strong>
+Since $F_{XY}(x, y) = P(X \le x,\, Y \le y)$, we define the marginal CDFs:
+\[
+  G_X(x) = F_{XY}(x, \infty) = P(X \le x), \qquad H_Y(y) = F_{XY}(\infty, y) = P(Y \le y).
+\]
+The marginal PDFs of $X$ and $Y$ are:
+\[
+  g_X(x) = \frac{dG_X(x)}{dx} = \int_{-\infty}^{\infty} f_{XY}(x, y)\,dy, \qquad
+  h_Y(y) = \frac{dH_Y(y)}{dy} = \int_{-\infty}^{\infty} f_{XY}(x, y)\,dx.
+\]</p>
+<p> <strong>Conditional Distributions:</strong></p>
+<ul class="note-list"><li>If $x$ is such that $g_X(x) &gt; 0$, the conditional PDF of $Y$ given $X = x$ is
+  \[
+    f_Y(y \mid x) = \frac{f_{XY}(x, y)}{g_X(x)}.
+  \]</li><li>Similarly, if $y$ is such that $h_Y(y) &gt; 0$, the conditional PDF of $X$ given $Y = y$ is
+  \[
+    f_X(x \mid y) = \frac{f_{XY}(x, y)}{h_Y(y)}.
+  \]</li></ul>
+<p>(Recall the conditional probability analogy: $P(A \mid B) = P(A \cap B)/P(B)$.)</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span></p>
+        </section><section id="covariance-variance-independence-and-correlation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Covariance, Variance, Independence and Correlation</span><a class="sec-link" href="#covariance-variance-independence-and-correlation" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li><strong>Covariance:</strong> With $\mu_X = E(X)$ and $\mu_Y = E(Y)$,
+  \[
+    \mu_{11} = \operatorname{Cov}(X, Y) = E\!\left[(X - \mu_X)(Y - \mu_Y)\right] = \sigma_{XY}.
+  \]</li><li><strong>Variances:</strong>
+  \[
+    \mu_{20} = E(X - \mu_X)^2 = E(X^2) - \mu_X^2 = \sigma_X^2, \qquad
+    \mu_{02} = E(Y - \mu_Y)^2 = E(Y^2) - \mu_Y^2 = \sigma_Y^2.
+  \]</li><li><strong>Strict Independence:</strong> $X$ and $Y$ are <em>(strictly) independent</em> if
+  \[
+    F_{XY}(x, y) = G_X(x) \cdot H_Y(y) \qquad \forall\,x, y.
+  \]
+  When the joint and marginal PDFs exist, this reduces to
+  \[
+    f_{XY}(x, y) = g_X(x) \cdot h_Y(y) \qquad \forall\,x, y.
+  \]
+  In this case, $f_Y(y \mid x) = h_Y(y)$ for all $x$ with $g_X(x) &gt; 0$, and
+<span class="src-page" title="Page in the handwritten or printed original">p. 26</span>
+  $f_X(x \mid y) = g_X(x)$ for all $y$ with $h_Y(y) &gt; 0$.</li></ul>
+<p>When $X$ and $Y$ are not independent, they are said to be <em>associated</em>. The most commonly used measure of association is the <strong>correlation coefficient</strong>:
+\[
+  \rho_{XY}\ (\text{or } \rho) = \frac{\operatorname{Cov}(X, Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}} = \frac{\mu_{11}}{\sqrt{\mu_{20}\,\mu_{02}}} = \frac{\sigma_{XY}}{\sigma_X \sigma_Y}, \qquad \sigma_X, \sigma_Y &gt; 0.
+\]</p>
+<div class="thm-box"><strong>Theorem (Cauchy–Schwarz Bound on Correlation).</strong> $-1 \le \rho_{XY} \le 1$, equivalently $\rho_{XY}^2 \le 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $U = X - E(X)$ and $V = Y - E(Y)$, so $\operatorname{Cov}(X, Y) = E(UV)$. By the Cauchy–Schwarz inequality,
+\[
+  \bigl[\operatorname{Cov}(X, Y)\bigr]^2 = \bigl[E(UV)\bigr]^2 \le E(U^2)\,E(V^2) = E(X - \mu_X)^2\,E(Y - \mu_Y)^2 = \operatorname{Var}(X)\,\operatorname{Var}(Y).
+\]
+Dividing by $\operatorname{Var}(X)\operatorname{Var}(Y) &gt; 0$ and taking square roots gives
+\[
+  \left|\frac{\operatorname{Cov}(X, Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}\right| \le 1 \implies -1 \le \rho_{XY} \le 1. 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 27</span>
+Furthermore, $\rho_{XY} = \pm 1$ if and only if there is a <em>perfect linear relationship</em> between $X$ and $Y$:
+\[
+  Y = a + bX, \qquad \rho_{XY} = +1 \text{ if } b &gt; 0, \qquad \rho_{XY} = -1 \text{ if } b &lt; 0.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-mathematical-statistics-mmc32-msc-sem-iii_fig13.svg" alt="Perfect linear relationship Y = a + bX (b &amp;gt; 0, manuscript p.&amp;nbsp;27)." width="236" height="170" loading="lazy" decoding="async"><figcaption>Perfect linear relationship $Y = a + bX$ ($b &gt; 0$, manuscript p. 27).</figcaption></figure>
+<p> <strong>Laws of Expectation and Variance:</strong></p>
+<ul class="note-list"><li><strong>Sum law of expectation:</strong> $E(X + Y) = E(X) + E(Y)$.</li><li><strong>Product law of expectation:</strong> If $X$ and $Y$ are independent and $E(X), E(Y)$ exist, then $E(XY)$ exists and $E(XY) = E(X)E(Y)$, so $\operatorname{Cov}(X, Y) = E(XY - X\mu_Y - Y\mu_X + \mu_X\mu_Y) = \mu_X\mu_Y - \mu_X\mu_Y - \mu_Y\mu_X + \mu_X\mu_Y = 0$, and hence $\rho_{XY} = 0$ (when defined).</li><li><strong>Sum law of variance:</strong> If $\operatorname{Var}(X)$ and $\operatorname{Var}(Y)$ exist, then
+  \[
+    \boxed{\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y).}
+  \]
+  If $X$ and $Y$ are independent, then $\operatorname{Cov}(X, Y) = 0$, so $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 28</span></p>
+        </section><section id="conditional-expectation-and-linear-regression" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Conditional Expectation and Linear Regression</span><a class="sec-link" href="#conditional-expectation-and-linear-regression" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>The mean of $Y$ in the conditional distribution of $Y$ given $X = x$ is the <em>conditional expectation</em> $E(Y \mid x)$. Similarly, $E(X \mid y)$ is the conditional expectation of $X$ given $Y = y$.</li><li>The locus of the conditional mean of $Y$ given $X = x$ is called the <em>regression of $Y$ on $X$</em>. Similarly, we have the regression of $X$ on $Y$. Either may be linear or non-linear.</li></ul>
+<p> <strong>Least-Squares Derivation of the Linear Regression Line:</strong>
+Let the linear regression of $Y$ on $X$ be $E(Y \mid x) = a + bx$. Choose $a$ and $b$ to minimize the mean squared error:
+\[
+  S^2 = E\!\left[(Y - a - bX)^2\right].
+\]
+Setting the partial derivatives to zero:
+$$\begin{aligned}
+  \frac{\partial S^2}{\partial a} = 0 &amp;\implies -2\,E(Y - a - bX) = 0 \implies \mu_Y = a + b\mu_X \implies a = \mu_Y - b\mu_X,  \\
+  \frac{\partial S^2}{\partial b} = 0 &amp;\implies -2\,E\bigl[(Y - a - bX)X\bigr] = 0 \implies \mu_{XY} - a\mu_X - b\,E(X^2) = 0. 
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 29</span>
+Substituting <span class="eqref">(reg1)</span> into <span class="eqref">(reg2)</span>:
+$$\begin{aligned}
+  \mu_{XY} - (\mu_Y - b\mu_X)\mu_X - b\,E(X^2) &amp;= 0 \\
+  \implies b\bigl[E(X^2) - \mu_X^2\bigr] &amp;= \mu_{XY} - \mu_X\mu_Y \\
+  \implies b\sigma_X^2 &amp;= \operatorname{Cov}(X, Y) \implies b = \frac{\sigma_{XY}}{\sigma_X^2}.
+\end{aligned}$$
+(Note: the manuscript writes $\mu_X\mu_Y - \mu_{XY}$ with reversed sign on one intermediate line, then recovers the correct sign $b\sigma_X^2 = \operatorname{Cov}(X,Y)$.)
+Hence $a = \mu_Y - \dfrac{\sigma_{XY}}{\sigma_X^2}\mu_X$, and the regression line of $Y$ on $X$ is:
+\[
+  Y = \mu_Y - \frac{\sigma_{XY}}{\sigma_X^2}\mu_X + \frac{\sigma_{XY}}{\sigma_X^2}X
+    = \mu_Y + \frac{\sigma_{XY}}{\sigma_X^2}(X - \mu_X)
+    = \mu_Y + \rho_{XY}\frac{\sigma_Y}{\sigma_X}(X - \mu_X).
+\]</p>
+<div class="thm-box"><strong>Example (Continuous Bivariate PDF on $0 &lt; x &lt; y &lt; \infty$).</strong> The random variables $X$ and $Y$ have continuous joint PDF
+\[
+  f(x, y) = \begin{cases}
+    c\,e^{-x-y}, &amp; 0 &lt; x &lt; y &lt; \infty, \\
+    0, &amp; \text{otherwise.}
+  \end{cases}
+\]
+Find the marginal distributions of $X$ and $Y$, and the conditional distribution of $Y$ given $X = x$.
+
+  <strong>Marginal distribution of $X$:</strong> (for $x &gt; 0$, $y$ runs from $x$ to $\infty$)
+\[
+  g_X(x) = \int_x^\infty c\,e^{-x-y}\,dy = c\,e^{-2x}, \qquad x &gt; 0 \quad (0 \text{ otherwise}).
+\]
+<strong>Marginal distribution of $Y$:</strong> (for $y &gt; 0$, $x$ runs from $0$ to $y$)
+\[
+  h_Y(y) = \int_0^y c\,e^{-x-y}\,dx = c\,e^{-y}(1 - e^{-y}), \qquad y &gt; 0 \quad (0 \text{ otherwise}).
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+<strong>Conditional distribution of $Y \mid X = x$:</strong>
+\[
+  f_Y(y \mid x) = \frac{f_{XY}(x, y)}{g_X(x)} = \frac{c\,e^{-x-y}}{c\,e^{-2x}} = e^{x-y}, \qquad y &gt; x &gt; 0.
+\]</div>
+<div class="thm-box"><strong>Remark (Clerical Note on Bivariate Example, pp. 29–30).</strong> Normalization gives $\int_0^\infty c\,e^{-2x}\,dx = c/2 = 1$, hence $c = 2$, so $g_X(x) = 2e^{-2x}$ and $h_Y(y) = 2e^{-y}(1 - e^{-y})$. The manuscript writes CDF notation $F_{XY}(x,\infty)$ and $F_{XY}(-\infty,y)$ while actually computing the marginal <em>PDFs</em> $g_X(x)$ and $h_Y(y)$. In the conditional PDF, $c$ cancels out, yielding $e^{x-y}$.</div>
+        </section><section id="linear-models-least-squares-one-way-anova" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Linear Models, Least Squares &amp; One-Way ANOVA</span><a class="sec-link" href="#linear-models-least-squares-one-way-anova" aria-label="Link to this section">#</a></h2>
+          
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 30</span></p>
+        </section><section id="linear-model-and-gauss-markov-setup" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Linear Model and Gauss–Markov Setup</span><a class="sec-link" href="#linear-model-and-gauss-markov-setup" aria-label="Link to this section">#</a></h3>
+          <p>Consider linear relationships such as $E(Y \mid x) = a + bx$ or $Y = a_0 + a_1 x_1 + a_2 x_2 + \cdots + a_p x_p$. Suppose an experiment produces $n$ random variables $y_1, y_2, \ldots, y_n$ influenced by $p$ parameters $\beta_1, \beta_2, \ldots, \beta_p$ ($p &lt; n$):
+$$\begin{aligned}
+  y_1 &amp;= x_{11}\beta_1 + x_{12}\beta_2 + \cdots + x_{1p}\beta_p + e_1, \\
+  y_2 &amp;= x_{21}\beta_1 + x_{22}\beta_2 + \cdots + x_{2p}\beta_p + e_2, \\
+  &amp;\;\;\vdots \\
+  y_i &amp;= x_{i1}\beta_1 + x_{i2}\beta_2 + \cdots + x_{ip}\beta_p + e_i, \\
+  &amp;\;\;\vdots \\
+  y_n &amp;= x_{n1}\beta_1 + x_{n2}\beta_2 + \cdots + x_{np}\beta_p + e_n,
+\end{aligned}$$
+where $e_1, e_2, \ldots, e_n$ are random fluctuations (errors) having mean $0$ and common variance $\sigma^2$. A model linear in the parameters $\beta_j$ is called a <em>linear model</em>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 31</span>
+Here $x_{ij}$ ($i = 1, \ldots, n$; $j = 1, \ldots, p$) are fixed known quantities measuring the influence of $\beta_j$ on $y_i$. Assume $e_i \overset{\text{i.i.d.}}{\sim} N(0, \sigma^2)$. In matrix form:
+\[
+  \begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_i \\ \vdots \\ y_n \end{pmatrix}
+  =
+  \begin{pmatrix}
+    x_{11} &amp; x_{12} &amp; \cdots &amp; x_{1j} &amp; \cdots &amp; x_{1p} \\
+    x_{21} &amp; x_{22} &amp; \cdots &amp; x_{2j} &amp; \cdots &amp; x_{2p} \\
+    \vdots &amp; \vdots &amp;        &amp; \vdots &amp;        &amp; \vdots \\
+    x_{i1} &amp; x_{i2} &amp; \cdots &amp; x_{ij} &amp; \cdots &amp; x_{ip} \\
+    \vdots &amp; \vdots &amp;        &amp; \vdots &amp;        &amp; \vdots \\
+    x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{nj} &amp; \cdots &amp; x_{np}
+  \end{pmatrix}_{n \times p}
+  \begin{pmatrix} \beta_1 \\ \beta_2 \\ \vdots \\ \beta_p \end{pmatrix}_{p \times 1}
+  +
+  \begin{pmatrix} e_1 \\ e_2 \\ \vdots \\ e_i \\ \vdots \\ e_n \end{pmatrix},
+\]
+i.e.,
+\[
+  \boxed{\vec{y}_{n\times 1} = X_{n\times p}\,\vec{\beta}_{p\times 1} + \vec{e}_{n\times 1}.} \tag{1}
+\]
+Here $\vec{y}$ is the vector of observations (responses), $X_{n\times p}$ is the <em>design matrix</em>, and $\vec{\beta}_{p\times 1}$ is the vector of parameters. Model (1) is called the <strong>Gauss–Markov setup</strong>.</p>
+<p> <strong>Classification of Linear Models:</strong> Depending on the nature of the elements of $X_{n\times p}$:</p>
+<ol class="note-list"><li>All elements of $X$ are <em>continuous</em>: <strong>Regression model</strong>.</li><li>All elements of $X$ are <em>categorical</em> (a special case is binary): <strong>ANOVA (Analysis of Variance) model</strong>.
+<span class="src-page" title="Page in the handwritten or printed original">p. 32</span></li><li>Some elements of $X$ are categorical and some are continuous: <strong>ANOCOVA (Analysis of Covariance) model</strong>.</li></ol>
+<p>Illustrative design matrices noted on p. 32:
+\[
+  X_{\text{cont.}} = \begin{pmatrix} 1.5 &amp; 3.7 &amp; 5 \\ 2.1 &amp; 0.5 &amp; 1.2 \end{pmatrix}, \qquad
+  X_{\text{cat.}} = \begin{pmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 2 &amp; 1 \end{pmatrix} \text{ or } \begin{pmatrix} a &amp; b &amp; c \\ x &amp; y &amp; z \end{pmatrix}.
+\]</p>
+        </section><section id="least-squares-estimation-in-the-linear-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Least Squares Estimation in the Linear Model</span><a class="sec-link" href="#least-squares-estimation-in-the-linear-model" aria-label="Link to this section">#</a></h3>
+          <p>In the method of least squares, we minimize
+\[
+  S^2 = \sum_{i=1}^n e_i^2 = \sum_{i=1}^n (y_i - x_{i1}\beta_1 - x_{i2}\beta_2 - \cdots - x_{ip}\beta_p)^2
+\]
+with respect to $\beta_1, \beta_2, \ldots, \beta_p$. Setting $\dfrac{\partial S^2}{\partial \beta_j} = 0$ ($j = 1, \ldots, p$) gives the $p$ <em>normal equations</em>:
+$$\begin{aligned}
+  \frac{\partial S^2}{\partial \beta_1} = 0 &amp;\implies \sum_{i=1}^n x_{i1}(y_i - x_{i1}\beta_1 - x_{i2}\beta_2 - \cdots - x_{ip}\beta_p) = 0, \\
+  \frac{\partial S^2}{\partial \beta_2} = 0 &amp;\implies \sum_{i=1}^n x_{i2}(y_i - x_{i1}\beta_1 - x_{i2}\beta_2 - \cdots - x_{ip}\beta_p) = 0, \\
+  &amp;\;\;\vdots \\
+  \frac{\partial S^2}{\partial \beta_p} = 0 &amp;\implies \sum_{i=1}^n x_{ip}(y_i - x_{i1}\beta_1 - x_{i2}\beta_2 - \cdots - x_{ip}\beta_p) = 0.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 33</span>
+Rewriting the normal equations in matrix form:
+\[
+  \begin{pmatrix}
+    \sum x_{i1}^2 &amp; \sum x_{i1}x_{i2} &amp; \cdots &amp; \sum x_{i1}x_{ip} \\
+    \sum x_{i2}x_{i1} &amp; \sum x_{i2}^2 &amp; \cdots &amp; \sum x_{i2}x_{ip} \\
+    \vdots &amp; \vdots &amp; &amp; \vdots \\
+    \sum x_{ip}x_{i1} &amp; \sum x_{ip}x_{i2} &amp; \cdots &amp; \sum x_{ip}^2
+  \end{pmatrix}
+  \begin{pmatrix} \beta_1 \\ \beta_2 \\ \vdots \\ \beta_p \end{pmatrix}
+  =
+  \begin{pmatrix} \sum x_{i1}y_i \\ \sum x_{i2}y_i \\ \vdots \\ \sum x_{ip}y_i \end{pmatrix},
+\]
+i.e.,
+\[
+  X^T X \vec{\beta} = X^T \vec{y} \implies \vec{\beta} = (X^T X)^{-} X^T \vec{y}.
+\]</p>
+<ul class="note-list"><li>If $X^T X$ is <em>non-singular</em>, $(X^T X)^{-1}$ exists and the solution is unique.</li><li>If $X^T X$ is <em>singular</em>, we use a generalized inverse ($g$-inverse) $(X^T X)^{-}$, giving infinitely many solutions.</li></ul>
+        </section><section id="analysis-of-variance-anova-one-way-classified-data" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Analysis of Variance (ANOVA): One-Way Classified Data</span><a class="sec-link" href="#analysis-of-variance-anova-one-way-classified-data" aria-label="Link to this section">#</a></h3>
+          <p>The total variation present in a set of observable quantities may be partitioned into components associated with the nature of classification of the data. This systematic procedure is called <strong>Analysis of Variance (ANOVA)</strong>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 34</span>
+In <strong>one-way classified data</strong>, every observation is classified into one of $t$ classes $A_1, A_2, \ldots, A_t$ based on a single criterion (e.g., CUET marks from different colleges to study inter-college variation). Let $r_i$ be the number of observations in class $A_i$, with $n = \sum_{i=1}^t r_i$, and let $y_{ij}$ denote the $j$-th observation in the $i$-th class ($i = 1, \ldots, t$; $j = 1, \ldots, r_i$).</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Class</strong></th><th><strong>Observations</strong></th><th><strong>Total</strong></th><th><strong>Mean</strong></th></tr><tr><td>$A_1$</td><td>$y_{11},\; y_{12},\; \ldots,\; y_{1r_1}$</td><td>$T_{10}$</td><td>$\bar{y}_{10}$</td></tr><tr><td>$A_2$</td><td>$y_{21},\; y_{22},\; \ldots,\; y_{2r_2}$</td><td>$T_{20}$</td><td>$\bar{y}_{20}$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$A_i$</td><td>$y_{i1},\; y_{i2},\; \ldots,\; y_{ir_i}$</td><td>$T_{i0}$</td><td>$\bar{y}_{i0}$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$A_t$</td><td>$y_{t1},\; y_{t2},\; \ldots,\; y_{tr_t}$</td><td>$T_{t0}$</td><td>$\bar{y}_{t0}$</td></tr></table></div>
+<p>(Here $T_{i0} = \sum_{j=1}^{r_i} y_{ij}$ and $\bar{y}_{i0} = T_{i0}/r_i$.)</p>
+<p>We assume the linear model:
+\[
+  y_{ij} = \mu_i + e_{ij} = \mu + (\mu_i - \mu) + e_{ij} = \mu + \alpha_i + e_{ij}, \tag{i}
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 35</span>
+where:</p>
+<ol class="note-list"><li>$y_{ij}$ is the response from the $j$-th unit receiving the $i$-th level;</li><li>$\mu = \dfrac{1}{n}\displaystyle\sum_{i=1}^t r_i \mu_i$ (with $n = \sum_{i=1}^t r_i$) is the <em>general mean effect</em>;</li><li>$\alpha_i = \mu_i - \mu$ is the <em>effect of the $i$-th level</em>, satisfying the constraint
+  \[
+    \sum_{i=1}^t r_i \alpha_i = \sum_{i=1}^t r_i(\mu_i - \mu) = \sum_{i=1}^t r_i\mu_i - \mu\sum_{i=1}^t r_i = n\mu - n\mu = 0;
+  \]</li><li>$e_{ij}$ is the random error effect due to chance, with $e_{ij} \overset{\text{i.i.d.}}{\sim} N(0, \sigma_e^2)$.</li></ol>
+<ul class="note-list"><li><strong>Case 1 (Fixed-effect model):</strong> $\alpha_i$ is a fixed but unknown constant.</li><li><strong>Case 2 (Random-effect model):</strong> $\alpha_i$ is itself a random variable.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 36</span>
+ <strong>Fixed-Effect Model Hypotheses:</strong>
+\[
+  H_0 : \mu_1 = \mu_2 = \cdots = \mu_t \qquad \text{vs.} \qquad H_1 : \text{at least one is different,}
+\]
+equivalently
+\[
+  H_0 : \alpha_1 = \alpha_2 = \cdots = \alpha_t = 0 \qquad \text{vs.} \qquad H_1 : \text{at least one } \alpha_i \neq 0.
+\]
+Writing model (i) for every observation:
+$$\begin{aligned}
+  y_{11} &amp;= \mu + \alpha_1 + e_{11}, \;\ldots,\; y_{1r_1} = \mu + \alpha_1 + e_{1r_1}, \\
+  y_{21} &amp;= \mu + \alpha_2 + e_{21}, \;\ldots,\; y_{2r_2} = \mu + \alpha_2 + e_{2r_2}, \\
+  &amp;\;\;\vdots \\
+  y_{t1} &amp;= \mu + \alpha_t + e_{t1}, \;\ldots,\; y_{tr_t} = \mu + \alpha_t + e_{tr_t}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 37</span>
+In matrix form $\vec{y} = X\vec{\beta} + \vec{e}$:
+\[
+  \vec{y} =
+  \begin{bmatrix}
+    1 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+    1 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\
+    1 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+    1 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\
+    1 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \\
+    1 &amp; 0 &amp; 0 &amp; \cdots &amp; 1
+  \end{bmatrix}
+  \begin{bmatrix} \mu \\ \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_i \\ \vdots \\ \alpha_t \end{bmatrix}
+  +
+  \begin{bmatrix} e_{11} \\ e_{12} \\ \vdots \\ e_{1r_1} \\ e_{21} \\ \vdots \\ e_{2r_2} \\ \vdots \\ e_{t1} \\ \vdots \\ e_{tr_t} \end{bmatrix},
+\]
+with formal least-squares estimate $\hat{\vec{\beta}} = (X^T X)^{-1} X^T \vec{y}$ (using a $g$-inverse when $X$ is rank-deficient).</p>
+<p> <strong>Least Squares Estimates of $\mu, \alpha_i$:</strong> <em>(Do it if asked.)</em> (translated from Bengali margin note)</p>
+<p>Minimize the residual/error sum of squares:
+\[
+  S^2 = \sum_{i=1}^t \sum_{j=1}^{r_i} e_{ij}^2 = \sum_{i=1}^t \sum_{j=1}^{r_i} (y_{ij} - \mu - \alpha_i)^2.
+\]
+The normal equations are:
+\begin{align*}
+  \frac{\partial S^2}{\partial \mu} = 0 &amp;\implies \sum_{i=1}^t \sum_{j=1}^{r_i} (y_{ij} - \mu - \alpha_i) = 0, \tag{$*$} \\
+  \frac{\partial S^2}{\partial \alpha_i} = 0 &amp;\implies \sum_{j=1}^{r_i} (y_{ij} - \mu - \alpha_i) = 0, \qquad \forall\,i = 1, \ldots, t. \tag{$**$}
+\end{align*}
+(Using $\sum r_i \alpha_i = 0$, these yield $\hat{\mu} = \bar{y}_{00}$ and $\hat{\alpha}_i = \bar{y}_{i0} - \bar{y}_{00}$.)</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 38</span></p>
+        </section><section id="partitioning-the-sum-of-squares-and-degrees-of-freedom" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Partitioning the Sum of Squares and Degrees of Freedom</span><a class="sec-link" href="#partitioning-the-sum-of-squares-and-degrees-of-freedom" aria-label="Link to this section">#</a></h3>
+          <p>Write the identity:
+\[
+  y_{ij} - \bar{y}_{00} = (\bar{y}_{i0} - \bar{y}_{00}) + (y_{ij} - \bar{y}_{i0}).
+\]
+Squaring and summing over all $i = 1, \ldots, t$ and $j = 1, \ldots, r_i$:
+$$\begin{aligned}
+  \sum_{i=1}^t \sum_{j=1}^{r_i} (y_{ij} - \bar{y}_{00})^2
+  &amp;= \sum_{i=1}^t \sum_{j=1}^{r_i} (y_{ij} - \bar{y}_{i0})^2
+     + \sum_{i=1}^t r_i (\bar{y}_{i0} - \bar{y}_{00})^2
+     + 2\sum_{i=1}^t (\bar{y}_{i0} - \bar{y}_{00}) \underbrace{\sum_{j=1}^{r_i} (y_{ij} - \bar{y}_{i0})}_{=0} \\
+  &amp;= \sum_{i=1}^t \sum_{j=1}^{r_i} (y_{ij} - \bar{y}_{i0})^2 + \sum_{i=1}^t r_i (\bar{y}_{i0} - \bar{y}_{00})^2.
+\end{aligned}$$
+That is:
+\[
+  \underbrace{\text{TSS}}_{\text{Total sum of squares}}
+  = \underbrace{\text{SSE (or SSW)}}_{\text{Error / Within-class SS}}
+  + \underbrace{\text{SSB (or SST)}}_{\text{Between-class / Treatment SS}}.
+\]
+ <strong>Degrees of freedom</strong> ($n = \sum_{i=1}^t r_i$):</p>
+<ul class="note-list"><li>LHS ($\text{TSS}$): $n - 1$ (since $\bar{y}_{00}$ is fixed/dependent).</li><li>RHS: $\displaystyle\sum_{i=1}^t (r_i - 1) + (t - 1) = (n - t) + (t - 1) = n - 1$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 39</span></p>
+        </section><section id="mean-sum-of-squares-expectations-and-the-f-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title">Mean Sum of Squares, Expectations and the $F$-Test</span><a class="sec-link" href="#mean-sum-of-squares-expectations-and-the-f-test" aria-label="Link to this section">#</a></h3>
+          <p>Dividing each sum of squares by its degrees of freedom gives the <em>mean sum of squares</em>:
+\[
+  \text{MST} = \frac{\text{SST}}{t - 1} \quad \left(\text{or } \text{MSB} = \frac{\text{SSB}}{t - 1}\right), \qquad
+  \text{MSE} = \frac{\text{SSE}}{n - t} \quad \left(\text{or } \text{MSW} = \frac{\text{SSW}}{n - t}\right).
+\]
+Using $y_{ij} = \mu + \alpha_i + e_{ij}$, the $i$-th class mean is
+\[
+  \bar{y}_{i0} = \frac{1}{r_i}\sum_{j=1}^{r_i} y_{ij} = \frac{1}{r_i}\!\left(r_i\mu + r_i\alpha_i + \sum_{j=1}^{r_i} e_{ij}\right) = \mu + \alpha_i + \bar{e}_{i0},
+\]
+where $\bar{e}_{i0} = \frac{1}{r_i}\sum_{j=1}^{r_i} e_{ij}$ is the mean error of the $i$-th class. Similarly, using $\sum_{i=1}^t r_i\alpha_i = 0$, the grand mean is
+\[
+  \bar{y}_{00} = \frac{1}{n}\sum_{i=1}^t r_i\bar{y}_{i0} = \frac{1}{n}\sum_{i=1}^t r_i\mu + \frac{1}{n}\underbrace{\sum_{i=1}^t r_i\alpha_i}_{=0} + \frac{1}{n}\sum_{i=1}^t r_i\bar{e}_{i0} = \mu + \bar{e}_{00},
+\]
+where $\bar{e}_{00} = \frac{1}{n}\sum_{i=1}^t \sum_{j=1}^{r_i} e_{ij}$.</p>
+<p>  <strong>Derivation of $E(\text{SSB})$ and $E(\text{MSB})$:</strong>
+Since $\bar{y}_{i0} - \bar{y}_{00} = \alpha_i + (\bar{e}_{i0} - \bar{e}_{00})$,
+$$\begin{aligned}
+  E(\text{SSB}) = E(\text{SST})
+  &amp;= E\!\left[\sum_{i=1}^t r_i(\bar{y}_{i0} - \bar{y}_{00})^2\right]
+   = E\!\left[\sum_{i=1}^t r_i\bigl(\alpha_i + \bar{e}_{i0} - \bar{e}_{00}\bigr)^2\right] \\
+\text{\color{accent}\textbf{[Manuscript p.~40]}}
+  &amp;= \sum_{i=1}^t r_i\alpha_i^2 + E\!\left[\sum_{i=1}^t r_i(\bar{e}_{i0} - \bar{e}_{00})^2\right] + 2\sum_{i=1}^t r_i\alpha_i\,\underbrace{E(\bar{e}_{i0} - \bar{e}_{00})}_{=0}.
+\end{aligned}$$
+Because $E(e_{ij}) = 0$, we have $E(\bar{e}_{i0}) = E(\bar{e}_{00}) = 0$, and because $e_{ij} \overset{\text{i.i.d.}}{\sim} N(0,\sigma_e^2)$:
+\[
+  \operatorname{Var}(\bar{e}_{i0}) = E(\bar{e}_{i0}^2) = \frac{1}{r_i^2}(r_i\sigma_e^2) = \frac{\sigma_e^2}{r_i}, \qquad
+  \operatorname{Var}(\bar{e}_{00}) = E(\bar{e}_{00}^2) = \frac{\sigma_e^2}{n}.
+\]
+Expanding $\sum_{i=1}^t r_i(\bar{e}_{i0} - \bar{e}_{00})^2 = \sum_{i=1}^t r_i\bar{e}_{i0}^2 - n\bar{e}_{00}^2$, we obtain:
+$$\begin{aligned}
+  E(\text{SSB})
+  &amp;= \sum_{i=1}^t r_i\alpha_i^2 + \sum_{i=1}^t r_i E(\bar{e}_{i0}^2) - n E(\bar{e}_{00}^2) \\
+  &amp;= \sum_{i=1}^t r_i\alpha_i^2 + \sum_{i=1}^t r_i\frac{\sigma_e^2}{r_i} - n\frac{\sigma_e^2}{n}
+   = (t - 1)\sigma_e^2 + \sum_{i=1}^t r_i\alpha_i^2.
+\end{aligned}$$
+Therefore,
+\[
+  E(\text{MSB}) = E\!\left(\frac{\text{SSB}}{t - 1}\right) = \sigma_e^2 + \frac{1}{t - 1}\sum_{i=1}^t r_i\alpha_i^2.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 41</span>
+ <strong>Derivation of $E(\text{SSE})$ and $E(\text{MSE})$:</strong>
+Since $y_{ij} - \bar{y}_{i0} = e_{ij} - \bar{e}_{i0}$:
+$$\begin{aligned}
+  E(\text{SSE}) = E(\text{SSW})
+  &amp;= E\!\left[\sum_{i=1}^t \sum_{j=1}^{r_i} (y_{ij} - \bar{y}_{i0})^2\right]
+   = E\!\left[\sum_{i=1}^t \sum_{j=1}^{r_i} (e_{ij} - \bar{e}_{i0})^2\right] \\
+  &amp;= E\!\left[\sum_{i=1}^t \sum_{j=1}^{r_i} e_{ij}^2 - \sum_{i=1}^t r_i \bar{e}_{i0}^2\right]
+   = \sum_{i=1}^t \sum_{j=1}^{r_i} E(e_{ij}^2) - \sum_{i=1}^t r_i E(\bar{e}_{i0}^2) \\
+  &amp;= n\sigma_e^2 - \sum_{i=1}^t r_i\frac{\sigma_e^2}{r_i} = (n - t)\sigma_e^2.
+\end{aligned}$$
+Therefore,
+\[
+  E(\text{MSE}) = E(\text{MSW}) = E\!\left(\frac{\text{SSE}}{n - t}\right) = \sigma_e^2.
+\]</p>
+<p> <strong>$F$-Test Statistic and Critical Region:</strong>
+Under $H_0 : \alpha_1 = \alpha_2 = \cdots = \alpha_t = 0$, the test statistic is
+\[
+  \boxed{F = \frac{\text{MSB}}{\text{MSE}} \sim F_{t-1,\,n-t} \quad \text{under } H_0.}
+\]
+At level of significance $\alpha$, the critical region is:
+\[
+  \omega : F &gt; F_{\alpha;\,t-1,\,n-t}.
+\]</p>
+        </section>

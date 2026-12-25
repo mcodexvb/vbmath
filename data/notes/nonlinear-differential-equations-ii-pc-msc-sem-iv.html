@@ -1,0 +1,941 @@
+<section id="dynamical-systems-phase-portraits-texorpdfstring-xixct" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Dynamical Systems &amp; Phase Portraits ($\xi = x - ct$)</span><a class="sec-link" href="#dynamical-systems-phase-portraits-texorpdfstring-xixct" aria-label="Link to this section">#</a></h2>
+          <ul class="note-list"><li>Critical point $(0,0)$ is said to be a saddle point if $\lambda_1$ &amp; $\lambda_2$ are opposite in sign. In other words, we can say that $(0,0)$ will be a saddle point if the eigenvalues of $A$ are real, unequal, opposite in sign. (Side note: $\det = +\text{ve}$ [sic].)
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/nonlinear-differential-equations-ii-pc-msc-sem-iv_fig1.svg" alt="Figure 1 in Nonlinear Differential Equations II" width="168" height="122" loading="lazy" decoding="async"></figure></li><li>Real part $= 0$, centre.</li><li>Real part $= (+)\text{ve or }(-)\text{ve}$, spiral:
+  
+
+<ul class="note-list"><li>$(+)\text{ve}$: clockwise (go out)</li><li>$(-)\text{ve}$: anticlockwise (go in)</li></ul></li><li>Same sign $\to$ node (stable: $(-),(-)$; unstable: $(+),(+)$).</li><li>Frobenius method $\to$ reg. sing. point (explicit power) (linear, infinite).</li><li>Painlev\'e $\to$ non-linear $\to$ movable singularity for pole type; not for linear ($\because$ for finite only).
+  
+
+<ul class="note-list"><li>When movable branch pt or movable essential sing. is there, then not satisfied.</li></ul></li><li>$6$ irreducible $\text{eq}^n \to$ Painlev\'e.</li><li>Painlev\'e $\to$ ODE ($2$ arb. constants; $p \to$ power (int), $a_0$, resonance),   Hirota $\to$ PDE (arb. fun).</li></ul><p>
+Using travelling wave transformation, convert PDE to ODE and hence phase plane analysis of system of equations.</p>
+        </section><section id="3-d-kp-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">3.d) [KP equation]</span><a class="sec-link" href="#3-d-kp-equation" aria-label="Link to this section">#</a></h3>
+          <p>The Kadomtsev–Petviashvili (KP) equation is given by
+$$
+\frac{\partial}{\partial \xi}\left[\frac{\partial \phi}{\partial \tau} + A\phi\frac{\partial \phi}{\partial \xi} + B\frac{\partial^3 \phi}{\partial \xi^3}\right] + C\frac{\partial^2 \phi}{\partial x^2} = 0. \tag{1}
+$$
+Applying the travelling wave transformation $\chi = l\xi + mx - u\tau$ and assuming $\phi(\xi, x, \tau) = \psi(\chi)$, the partial derivatives transform as follows:
+$$\begin{aligned}
+\frac{\partial}{\partial \tau} &amp;= -u\frac{d}{d\chi}, &amp;
+\frac{\partial}{\partial \xi} &amp;= l\frac{d}{d\chi}, &amp;
+\frac{\partial}{\partial x} &amp;= m\frac{d}{d\chi}.
+\end{aligned}$$
+Substituting these into (1), we obtain the ODE
+$$\begin{aligned}
+l\frac{d}{d\chi}\left[\left\{-u\frac{d\phi}{d\chi}\right\} + A\phi\cdot l\frac{d\phi}{d\chi} + Bl^3\frac{d^3\phi}{d\chi^3}\right] + Cm^2\frac{d^2\phi}{d\chi^2} &amp;= 0.
+\end{aligned}$$
+Since assuming $\phi = \psi$, so
+$$
+l\frac{d}{d\chi}\left[\left\{-u\frac{d\psi}{d\chi}\right\} + A\psi\cdot l\frac{d\psi}{d\chi} + Bl^3\frac{d^3\psi}{d\chi^3}\right] + Cm^2\frac{d^2\psi}{d\chi^2} = 0. \tag{2}
+$$
+Integrating eq.$^n$ (2) w.r.t. $\chi$ and setting integrating constant to be zero,
+$$\begin{aligned}
+-lu\frac{d\psi}{d\chi} + Al^2\frac{d(\psi^2)}{2d\chi} + Bl^4\frac{d^3\psi}{d\chi^3} + Cm^2\frac{d\psi}{d\chi} &amp;= 0.
+\end{aligned}$$
+(Note: handwritten shows $+Al^2\frac{d\psi^2}{d\chi}$ before integrating to $Al^2\frac{\psi^2}{2}$.) Integrating again,
+$$\begin{aligned}
+-lu\psi + Al^2\frac{\psi^2}{2} + Bl^4\frac{d^2\psi}{d\chi^2} + Cm^2\psi &amp;= 0 \\
+\implies \frac{d^2\psi}{d\chi^2} &amp;= \frac{1}{Bl^4}\left[lu\psi - Al^2\frac{\psi^2}{2} - Cm^2\psi\right].
+\end{aligned}$$
+We transform the second order ODE into a system of first order ODEs by letting $z = \frac{d\psi}{d\chi}$.</p>
+<p>Now, the system becomes as follows:
+$$\begin{aligned}
+\frac{d\psi}{d\chi} &amp;= z, \\
+\frac{dz}{d\chi} &amp;= \frac{1}{Bl^4}\left[lu\psi - Al^2\frac{\psi^2}{2} - Cm^2\psi\right] = \frac{1}{Bl^4}\left[\psi(lu - Cm^2) - Al^2\frac{\psi^2}{2}\right].
+\end{aligned}$$
+For easier calculation, we rename the constants as follows: $a = lu - Cm^2$, $b = \frac{Al^2}{2}$, $r = Bl^4$, and $a,b,r &gt; 0$. So,
+$$\begin{aligned}
+\frac{d\psi}{d\chi} &amp;= z = f(\psi,z), \\
+\frac{dz}{d\chi} &amp;= \frac{(a - b\psi)\psi}{r} = g(\psi,z).
+\end{aligned}$$
+Equilibrium points can be found by setting $f(\psi,z) = 0$, $g(\psi,z) = 0$. This yields:
+$$\begin{aligned}
+z &amp;= 0, &amp; \frac{(a - b\psi)\psi}{r} &amp;= 0 \implies \psi = 0,\; \frac{a}{b}.
+\end{aligned}$$
+So, equilibrium points (stability points) are $(0,0)$ and $\left(\frac{a}{b},0\right)$.</p>
+<p>The stability is determined by the Jacobian matrix $J$:
+$$\begin{aligned}
+J &amp;= \begin{pmatrix} \frac{\partial f}{\partial \psi} &amp; \frac{\partial f}{\partial z} \\ \frac{\partial g}{\partial \psi} &amp; \frac{\partial g}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{a - 2b\psi}{r} &amp; 0 \end{pmatrix}.
+\end{aligned}$$
+Now, we evaluate at the equilibrium points:</p>
+<ul class="note-list"><li>At $(0,0)$: $J|_{(0,0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{a}{r} &amp; 0 \end{pmatrix}$, and $|J|_{(0,0)} - \lambda I_2| = 0$:
+$$\begin{aligned}
+\begin{vmatrix} 0-\lambda &amp; 1 \\ \frac{a}{r} &amp; 0-\lambda \end{vmatrix} &amp;= 0 \implies \lambda^2 = \frac{a}{r} \implies \lambda = \pm\sqrt{\frac{a}{r}}.
+\end{aligned}$$
+$\because$ The eigenvalues are real &amp; have opposite sign, $(0,0)$ is a saddle point.</li><li>At $\left(\frac{a}{b},0\right)$: $J|_{(\frac{a}{b},0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{a - 2b(a/b)}{r} &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ -\frac{a}{r} &amp; 0 \end{pmatrix}$.</li></ul>
+<p>&amp; $|J|_{(\frac{a}{b},0)} - \lambda I_2| = 0$:
+$$\begin{aligned}
+\begin{vmatrix} 0-\lambda &amp; 1 \\ -\frac{a}{r} &amp; 0-\lambda \end{vmatrix} &amp;= 0 \implies \lambda^2 = -\frac{a}{r} \implies \lambda = \pm i\sqrt{\frac{a}{r}}.
+\end{aligned}$$
+These eigenvalues are purely imaginary. So, $\left(\frac{a}{b},0\right)$ is a centre.</p>
+<p>The KP equation supports a homoclinic orbit that begins &amp; ends at the saddle point $(0,0)$. In a 2D space this corresponds to a line soliton – a solitary wave that is localized in the direction of propagation but extended (or weakly perturbed) in the transverse direction.</p>
+<figure class="note-fig"><img src="/notes/svg/nonlinear-differential-equations-ii-pc-msc-sem-iv_fig2.svg" alt="Figure 2 in Nonlinear Differential Equations II" width="214" height="138" loading="lazy" decoding="async"></figure></section><section id="kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">KdV equation</span><a class="sec-link" href="#kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{\partial \phi}{\partial \tau} + A\phi\frac{\partial \phi}{\partial \xi} + B\frac{\partial^3 \phi}{\partial \xi^3} = 0. \tag{i}
+$$
+We give the travelling wave transformation $\chi = \xi - v\tau$. The partial derivatives transform as follows: $\frac{\partial}{\partial \tau} = -v\frac{d}{d\chi}$, $\frac{\partial}{\partial \xi} = \frac{d}{d\chi}$. So (i) becomes the ODE:
+$$
+-v\frac{d\phi}{d\chi} + A\phi\frac{d\phi}{d\chi} + B\frac{d^3\phi}{d\chi^3} = 0. \tag{ii}
+$$
+Integrating (ii) w.r.t. $\chi$, we get
+\begin{align*}
+B\frac{d^2\phi}{d\chi^2} + A\frac{\phi^2}{2} - v\phi &amp;= 0 \\
+\implies \frac{d^2\phi}{d\chi^2} &amp;= \frac{1}{B}\left[v\phi - A\frac{\phi^2}{2}\right]. \tag{iii}
+\end{align*}
+We find out fixed points ($\frac{d\phi}{d\chi} = 0$ &amp; $\frac{dz}{d\chi} = 0$). We transform the 2nd order ODE into a system of first order ODEs by letting $z = \frac{d\phi}{d\chi}$. Now, the system becomes:
+\begin{align*}
+\frac{d\phi}{d\chi} &amp;= z = f(\phi,z), \\
+\frac{dz}{d\chi} &amp;= \frac{d}{d\chi}\left(\frac{d\phi}{d\chi}\right) = \frac{d^2\phi}{d\chi^2} = \frac{1}{B}\left[v\phi - \frac{A\phi^2}{2}\right] = g(\phi,z). \tag{iv}
+\end{align*}
+<strong>Fixed points:</strong> Equilibrium points can be found by setting $f(\phi,z) = 0$ &amp; $g(\phi,z) = 0$.
+$$\begin{aligned}
+z &amp;= 0, &amp; \frac{1}{B}\left(v\phi - \frac{A\phi^2}{2}\right) &amp;= 0 \implies v\phi - \frac{A\phi^2}{2} = 0 \implies \phi = 0,\; \frac{2v}{A}.
+\end{aligned}$$
+So equilibrium points are $(0,0)$ and $\left(\frac{2v}{A},0\right)$.</p>
+<p><strong>Phase Plane analysis:</strong> Now we evaluate the Jacobian at the equilibrium points. The stability will be determined by the Jacobian matrix
+$$\begin{aligned}
+J &amp;= \begin{pmatrix} \frac{\partial f}{\partial \phi} &amp; \frac{\partial f}{\partial z} \\ \frac{\partial g}{\partial \phi} &amp; \frac{\partial g}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{1}{B}\left(v - \frac{2A\phi}{2}\right) &amp; 0 \end{pmatrix}.
+\end{aligned}$$</p>
+<ul class="note-list"><li>Now, $J|_{(0,0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{v}{B} &amp; 0 \end{pmatrix}$. Let corresponding eigenvalue $= \lambda_1$ &amp; $|J|_{(0,0)} - \lambda_1 I_2| = 0$:
+$$\begin{aligned}
+\begin{vmatrix} 0-\lambda_1 &amp; 1 \\ \frac{v}{B} &amp; 0-\lambda_1 \end{vmatrix} &amp;= 0 \implies \lambda_1^2 = \frac{v}{B} \implies \lambda_1 = \pm\sqrt{\frac{v}{B}}.
+\end{aligned}$$
+So, the eigenvalues $\lambda_1$ are of opposite sign, so it gives a saddle point.</li><li>Now, $J|_{(\frac{2v}{A},0)} = \begin{pmatrix} 0 &amp; 1 \\ -\frac{v}{B} &amp; 0 \end{pmatrix}$. Let corresponding eigenvalue be $\lambda_2$. So, $|J|_{(\frac{2v}{A},0)} - \lambda_2 I_2| = 0$:
+$$\begin{aligned}
+\begin{vmatrix} 0-\lambda_2 &amp; 1 \\ -\frac{v}{B} &amp; 0-\lambda_2 \end{vmatrix} &amp;= 0 \implies \lambda_2^2 = -\frac{v}{B} \implies \lambda_2 = \pm i\sqrt{\frac{v}{B}}.
+\end{aligned}$$
+These eigenvalues are complex conjugate with no real part, so $\lambda_2$ gives a centre.</li></ul>
+<p><strong>Phase Portrait:</strong></p>
+<figure class="note-fig"><img src="/notes/svg/nonlinear-differential-equations-ii-pc-msc-sem-iv_fig3.svg" alt="Figure 3 in Nonlinear Differential Equations II" width="218" height="129" loading="lazy" decoding="async"></figure><p>So, KdV equation supports a homoclinic orbit that begins &amp; ends at the saddle point.</p>
+        </section><section id="heteroclinic-homoclinic-dynamical-system-of-burgers" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Heteroclinic &amp; Homoclinic (Dynamical System of Burgers)</span><a class="sec-link" href="#heteroclinic-homoclinic-dynamical-system-of-burgers" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{\partial \phi}{\partial \tau} + A\phi\frac{\partial \phi}{\partial \xi} = B\frac{\partial^2 \phi}{\partial \xi^2}. \tag{1}
+$$
+Give the travelling wave transformation: let $\chi = \xi - \lambda\tau$, $\phi(\xi,\tau) = \psi(\chi)$, so $\frac{\partial}{\partial \tau} = -\lambda\frac{d}{d\chi}$, $\frac{\partial}{\partial \xi} = \frac{d}{d\chi}$. From (1), we get
+$$\begin{aligned}
+-\lambda\frac{d\psi}{d\chi} + A\psi\frac{d\psi}{d\chi} &amp;= B\frac{d^2\psi}{d\chi^2}.
+\end{aligned}$$
+Integrating w.r.t. $\chi$:
+$$\begin{aligned}
+-\lambda\psi + A\frac{\psi^2}{2} &amp;= B\frac{d\psi}{d\chi} \implies \frac{d\psi}{d\chi} = \frac{1}{B}\left(\frac{A}{2}\psi^2 - \lambda\psi\right).
+\end{aligned}$$
+Let $\frac{d\psi}{d\chi} = z$; then $z = \frac{1}{B}\left(\frac{A}{2}\psi^2 - \lambda\psi\right) = \frac{A}{2B}\psi\left(\psi - \frac{2\lambda}{A}\right)$.
+(Side note: $\frac{dz}{d\chi}$ gives $g$ and from this we get fixed points; and then at each pt check Jacobian and find eigenvalue for phase plane analysis.)
+$$\begin{aligned}
+\frac{dz}{d\chi} &amp;= \frac{d}{d\psi}\left(\frac{A}{2B}\psi\left(\psi - \frac{2\lambda}{A}\right)\right)\frac{d\psi}{d\chi} = \frac{A}{2B}\left(2\psi - \frac{2\lambda}{A}\right)\left(\frac{A}{2B}\psi\left(\psi - \frac{2\lambda}{A}\right)\right) \\
+&amp;= \frac{A^2}{4B^2}\cdot 2\left(\psi - \frac{\lambda}{A}\right)\psi\left(\psi - \frac{2\lambda}{A}\right) = \frac{A^2}{2B^2}\psi\left(\psi - \frac{\lambda}{A}\right)\left(\psi - \frac{2\lambda}{A}\right) = g(\psi,z).
+\end{aligned}$$
+Thus the system is:
+$$
+\begin{cases}
+\dfrac{d\psi}{d\chi} = z = f(\psi,z), \\[6pt]
+\dfrac{dz}{d\chi} = \dfrac{A^2}{2B^2}\psi\left(\psi^2 - \dfrac{3\lambda\psi}{A} + \dfrac{2\lambda^2}{A^2}\right) = \dfrac{A^2}{2B^2}\left(\psi^3 - \dfrac{3\lambda\psi^2}{A} + \dfrac{2\lambda^2\psi}{A^2}\right) = g(\psi,z).
+\end{cases}
+$$
+Jacobian:
+$$\begin{aligned}
+J &amp;= \begin{pmatrix} \frac{\partial f}{\partial \psi} &amp; \frac{\partial f}{\partial z} \\ \frac{\partial g}{\partial \psi} &amp; \frac{\partial g}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{A^2}{2B^2}\left(3\psi^2 - \frac{6\lambda\psi}{A} + \frac{2\lambda^2}{A^2}\right) &amp; 0 \end{pmatrix}.
+\end{aligned}$$
+Now, fixed points are $\psi = 0, \frac{\lambda}{A}, \frac{2\lambda}{A}$; $z = 0$, which gives $(0,0)$, $\left(\frac{\lambda}{A},0\right)$, $\left(\frac{2\lambda}{A},0\right)$.</p>
+<ul class="note-list"><li>$J|_{(0,0)} = \begin{pmatrix} 0 &amp; 1 \\ \lambda^2/B^2 &amp; 0 \end{pmatrix}$, $|J|_{(0,0)} - \eta I| = \begin{vmatrix} 0-\eta &amp; 1 \\ \lambda^2/B^2 &amp; 0-\eta \end{vmatrix} = 0 \implies \eta^2 = \frac{\lambda^2}{B^2}$.</li></ul>
+<p>$\implies \eta = \pm\frac{\lambda}{B}$ (saddle, $\because$ real &amp; opposite sign eigenvalues).</p>
+<ul class="note-list"><li>$J|_{(\frac{\lambda}{A},0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{A^2}{2B^2}\left(\frac{3\lambda^2}{A^2} - \frac{3\lambda}{A}\cdot\frac{2\lambda}{A} + \frac{2\lambda^2}{A^2}\right) &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{A^2}{2B^2}\left(\frac{3\lambda^2}{A^2} - \frac{6\lambda^2}{A^2} + \frac{2\lambda^2}{A^2}\right) &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ -\frac{\lambda^2}{2B^2} &amp; 0 \end{pmatrix}$.
+$$\begin{aligned}
+\left|J|_{(\frac{\lambda}{A},0)} - \eta I_2\right| = \begin{vmatrix} 0-\eta &amp; 1 \\ -\frac{\lambda^2}{2B^2} &amp; 0-\eta \end{vmatrix} = 0 \implies \eta^2 = -\frac{\lambda^2}{2B^2} \implies \eta = \pm i\frac{\lambda}{\sqrt{2}B}\; (\text{centre}).
+\end{aligned}$$
+As the real part of the eigenvalues is zero, it is purely imaginary, so it gives a centre.</li><li>$J|_{(\frac{2\lambda}{A},0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{A^2}{2B^2}\left(3\frac{4\lambda^2}{A^2} - \frac{3\lambda}{A}\cdot 2\cdot\frac{2\lambda}{A} + \frac{2\lambda^2}{A^2}\right) &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{A^2}{2B^2}\cdot\frac{2\lambda^2}{A^2} &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{\lambda^2}{B^2} &amp; 0 \end{pmatrix}$.
+(Side note: Same sign $\to$ node; opposite sign $\to$ saddle; complex $\to$ real part $(-)\text{ve} \to$ spiral.)
+$$\begin{aligned}
+\left|J|_{(\frac{2\lambda}{A},0)} - \eta I_2\right| = \begin{vmatrix} 0-\eta &amp; 1 \\ \frac{\lambda^2}{B^2} &amp; 0-\eta \end{vmatrix} = 0 \implies \eta^2 - \frac{\lambda^2}{B^2} = 0 \implies \eta = \pm\frac{\lambda}{B}\; (\text{saddle}).
+\end{aligned}$$
+As the eigenvalues are real &amp; of opposite sign, it is a saddle. <strong>Heteroclinic.</strong></li></ul>
+<figure class="note-fig"><img src="/notes/svg/nonlinear-differential-equations-ii-pc-msc-sem-iv_fig4.svg" alt="Figure 4 in Nonlinear Differential Equations II" width="212" height="95" loading="lazy" decoding="async"></figure></section><section id="mkdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">mKdV equation</span><a class="sec-link" href="#mkdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+\frac{\partial \phi}{\partial \tau} + A\phi^2\frac{\partial \phi}{\partial \xi} + B\frac{\partial^3 \phi}{\partial \xi^3} &amp;= 0.
+\end{aligned}$$
+Transformation: $\chi = \xi - v\tau$ &amp; $\phi(\xi,\tau) = \phi(\chi)$, so $\frac{\partial}{\partial \tau} = -v\frac{d}{d\chi}$ &amp; $\frac{\partial}{\partial \xi} = \frac{d}{d\chi}$.
+$$\begin{aligned}
+-v\frac{d\phi}{d\chi} + A\phi^2\frac{d\phi}{d\chi} + B\frac{d^3\phi}{d\chi^3} &amp;= 0 \\
+\implies -v\phi + A\frac{\phi^3}{3} + B\frac{d^2\phi}{d\chi^2} &amp;= 0 \quad [\text{Integrating w.r.t.\ }\chi] \\
+\implies \frac{d^2\phi}{d\chi^2} &amp;= \frac{1}{B}\left(v\phi - A\frac{\phi^3}{3}\right).
+\end{aligned}$$
+Let $\frac{d\phi}{d\chi} = z = f(\phi,z)$, $\frac{d^2\phi}{d\chi^2} = \frac{dz}{d\chi} = \frac{1}{B}\left(v\phi - A\frac{\phi^3}{3}\right) = g(\phi,z)$.</p>
+<p>Fixed points: $z = 0$; $\phi\left(v - A\frac{\phi^2}{3}\right) = 0 \implies \phi = 0 \mid \frac{A\phi^2}{3} = v \implies \phi^2 = \frac{3v}{A} \implies \phi = \pm\sqrt{\frac{3v}{A}}$. So fixed points are $(0,0)$, $\left(+\sqrt{\frac{3v}{A}},0\right)$, $\left(-\sqrt{\frac{3v}{A}},0\right)$.</p>
+<p>Jacobian is obtained as:
+$$\begin{aligned}
+J &amp;= \begin{pmatrix} \frac{\partial f}{\partial \phi} &amp; \frac{\partial f}{\partial z} \\ \frac{\partial g}{\partial \phi} &amp; \frac{\partial g}{\partial z} \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ \frac{1}{B}(v - A\phi^2) &amp; 0 \end{pmatrix}.
+\end{aligned}$$</p>
+<ul class="note-list"><li>$J|_{(0,0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{v}{B} &amp; 0 \end{pmatrix}$, $|J|_{(0,0)} - \lambda I_2| = \begin{vmatrix} -\lambda &amp; 1 \\ \frac{v}{B} &amp; -\lambda \end{vmatrix} = 0 \implies \lambda^2 = \frac{v}{B} \implies \lambda = \pm\sqrt{\frac{v}{B}}$ (saddle). ($\because v,B&gt;0$, so $\sqrt{v/B}$ is real, so we get distinct eigenvalues, so saddle point.)</li><li>$J|_{(\sqrt{\frac{3v}{A}},0)} = \begin{pmatrix} 0 &amp; 1 \\ \frac{1}{B}\left(v - A\cdot\frac{3v}{A}\right) &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ -\frac{2v}{B} &amp; 0 \end{pmatrix}$.
+$|J|_{(\sqrt{\frac{3v}{A}},0)} - \lambda I_2| = \begin{vmatrix} -\lambda &amp; 1 \\ -\frac{2v}{B} &amp; -\lambda \end{vmatrix} = 0 \implies \lambda^2 = -\frac{2v}{B} \implies \lambda = \pm i\sqrt{\frac{2v}{B}}$ (centre, $\because$ truly imaginary).</li><li>$J|_{(-\sqrt{\frac{3v}{A}},0)} = \begin{pmatrix} 0 &amp; 1 \\ -\frac{2v}{B} &amp; 0 \end{pmatrix}$.
+$|J|_{(-\sqrt{\frac{3v}{A}},0)} - \lambda I_2| = 0 \implies \lambda^2 = -\frac{2v}{B} \implies \lambda = \pm i\sqrt{\frac{2v}{B}}$ (centre). These eigenvalues are truly imaginary, so it is also a centre.</li></ul>
+<p>(Side note: For different values of parameter it is a both-sided homoclinic orbit. RHS $\to$ compressive $\to$ Hump type; LHS $\to$ Dip type.)</p>
+<figure class="note-fig"><img src="/notes/svg/nonlinear-differential-equations-ii-pc-msc-sem-iv_fig5.svg" alt="Figure 5 in Nonlinear Differential Equations II" width="242" height="113" loading="lazy" decoding="async"></figure><p>Due to the symmetry of the cubic term, mKdV equation supports two types of localized solitary waves:</p>
+<ol class="note-list"><li><strong>Hump type:</strong> Corresponds to the homoclinic orbit on the right side ($\phi &gt; 0$).</li><li><strong>Dip type:</strong> Corresponds to the homoclinic orbit on the left side ($\phi &lt; 0$).</li></ol>
+        </section><section id="painlev-e-test-also-called-singular-manifold-theory" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Painlev\'e test [Also called Singular manifold theory]</span><a class="sec-link" href="#painlev-e-test-also-called-singular-manifold-theory" aria-label="Link to this section">#</a></h2>
+          <p><em>New Topic – Date: 25.2.26.</em></p>
+<ul class="note-list"><li>One type of series solution.</li><li>If movable singularity is pole type then we can find solution by this test ($\because$ at below we get $x - x_0$, so singularity is there).</li></ul>
+<p><strong>Algorithm:</strong></p>
+<ol class="note-list"><li>Leading order Analysis: (i) Power of the leading order term; (ii) Coefficient of the leading order term.</li><li>Resonance equation: (i) Upto what level the arbitrary function enters into the series; (ii) Only integer solution will come in Resonance equation.</li><li>Full Laurent Series expansion.</li><li>Determination of the coefficient function.</li><li>Final expansion.</li></ol>
+        </section><section id="burgers-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Burgers' equation</span><a class="sec-link" href="#burgers-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+u_t + uu_x - au_{xx} = 0. \tag{1}
+$$
+<strong>1. Leading order Analysis:</strong> Set $\phi = x - x_0(t)$ and assume $u(x,t) = u_0\phi^\alpha : \alpha &lt; 0,\; u_0 \neq 0$ ($\alpha \to$ power of leading order term, $u_0 \to$ coefficient of leading order term). Then
+$$\begin{aligned}
+u_x &amp;= \alpha u_0 \phi^{\alpha-1}\phi_x = \alpha u_0\phi^{\alpha-1} \quad [\because \phi = x - x_0(t),\; \phi_x = 1], \\
+u_{xx} &amp;= \alpha(\alpha-1)u_0\phi^{\alpha-2}.
+\end{aligned}$$
+Equating the leading order term of (1) (of nonlinear term $uu_x$ with $-au_{xx}$), we get
+$$\begin{aligned}
+2\alpha - 1 &amp;= \alpha - 2 \implies \alpha = -1.
+\end{aligned}$$
+So, $u = u_0\phi^{-1} = \frac{u_0}{\phi}$. And the coefficient balance gives
+$$\begin{aligned}
+(-1)u_0^2 - a(-1)(-2)u_0 &amp;= 0 \implies u_0 = -2a \quad [u_0 \neq 0].
+\end{aligned}$$
+(Side note: $uu_x = \alpha u_0^2 \phi^{2\alpha-1}$.)</p>
+<p><strong>2. Resonance Equation:</strong> Consider the perturbation $u_0\phi^{\alpha} + v\phi^{\alpha+n}$; here $\alpha = -1$, $u_0 = -2a$:
+$$\begin{aligned}
+u(x,t) &amp;= -2a\phi^{-1} + v\phi^{-1+n}, \\
+u_x &amp;= 2a\phi^{-2} + v(n-1)\phi^{n-2}, \\
+u_{xx} &amp;= -4a\phi^{-3} + v(n-1)(n-2)\phi^{n-3}.
+\end{aligned}$$
+And substitute in the leading order term of (1), $uu_x - au_{xx} = 0$ (as if $n=0$, then $\phi^{-3}$ gives leading order):
+$$\begin{aligned}
+(-2a\phi^{-1} + v\phi^{n-1})\bigl(2a\phi^{-2} + v(n-1)\phi^{n-2}\bigr) - a\bigl(-4a\phi^{-3} + v(n-1)(n-2)\phi^{n-3}\bigr) &amp;= 0 \\
+\implies -4a^2\phi^{-3} - 2av(n-1)\phi^{n-3} + 2av\phi^{n-3} + v^2(n-1)\phi^{2n-3} + 4a^2\phi^{-3} - va(n-1)(n-2)\phi^{n-3} &amp;= 0.
+\end{aligned}$$
+Now, equating the coefficient of $v$, we get
+$$\begin{aligned}
+2a\phi^{n-3} - 2a(n-1)\phi^{n-3} - a(n-1)(n-2)\phi^{n-3} &amp;= 0 \\
+\implies 2a - 2a(n-1) - a(n-1)(n-2) &amp;= 0 \\
+\implies 2 - 2n + 2 - n^2 + 3n - 2 &amp;= 0 \\
+\implies -n^2 + n + 2 &amp;= 0 \implies n^2 - n - 2 = 0 \\
+\implies (n-2)(n+1) &amp;= 0 \implies n = 2,\; -1.
+\end{aligned}$$</p>
+<p><strong>3. Full Laurent Expansion:</strong> $\sum_{n=0}^{\infty} a_n\phi^{n+\alpha}$, with $u_n = u_n(t)$:
+$$\begin{aligned}
+u(x,t) &amp;= \sum_{n=0}^{\infty} u_n\phi^{n-1} = \frac{u_0}{\phi} + \sum_{n=1}^{\infty} u_n\phi^{n-1}.
+\end{aligned}$$
+Taking up to resonance $n=2$:
+$$
+u = \frac{u_0}{\phi} + u_1\phi^0 + u_2\phi^1 : u_n = u_n(t).
+$$
+(Side note: During Laurent series expansion we use infinity, but during final solution we can't give $\infty$, i.e. infinite terms may not hold — controversy.)</p>
+<p>Now,
+$$\begin{aligned}
+u_t &amp;= -\frac{u_0}{\phi^2}\phi_t + \frac{u_0'}{\phi} + u_1' + u_2\phi^0\phi_t + u_2'\phi^1 \\
+&amp;= \frac{2a}{\phi^2}(-x_0'(t)) + 0 + u_1' + u_2(-x_0'(t)) + u_2'\phi \quad [\because \phi = x - x_0(t)], \\
+u_x &amp;= -\frac{u_0}{\phi^2}\cdot 1 + 0 + u_2\phi^0\cdot 1 = \frac{2a}{\phi^2} + u_2 \quad [\because \phi_x = 1], \\
+u_{xx} &amp;= -\frac{4a}{\phi^3}.
+\end{aligned}$$</p>
+<p>Substituting in (1), we get
+\[
+-\frac{2a}{\phi^2}x_0' + u_1' - u_2 x_0' + u_2' \phi + \left(-\frac{2a}{\phi} + u_1 + u_2 \phi\right)\left(\frac{2a}{\phi^2} + u_2\right) + a\frac{4a}{\phi^3} = 0.
+\]
+Equating the coefficient of $\frac{1}{\phi^2}$, we get
+\[
+-2a x_0' + u_1 2a = 0 \implies \boxed{u_1 = x_0'}.
+\]
+Also equating the coefficient of $\frac{1}{\phi}$, we get
+\[
+-2a u_2 + 2a u_2 = 0.
+\]
+This is an identity. Thus, $u_2$ is an arbitrary function.</p>
+<ol class="note-list"><li><strong>Final Expansion:</strong>
+$$\begin{aligned}
+u(x,t) &amp;= -\frac{2a}{\phi} + x_0' \phi^0 + u_2(t)\phi \\
+       &amp;= -\frac{2a}{x - x_0(t)} + x_0' + u_2(t)(x - x_0(t)),
+\end{aligned}$$
+where $x_0(t)$ and $u_2(t)$ are arbitrary functions.</li></ol>
+        </section><section id="the-first-painlev-e-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">The First Painlev\'e Equation</span><a class="sec-link" href="#the-first-painlev-e-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+y'' = 6y^2 + x \qquad \text{(1)}
+$$</p>
+<ol class="note-list"><li><strong>Leading order analysis</strong>
+
+Let $x_0$ be a movable singularity and set $\boxed{\phi = x - x_0}$, and assume $y = a_0 \phi^p$ ($p &lt; 0$, $a_0 \neq 0$). Thus,
+$$\begin{aligned}
+y'  &amp;= a_0 p \phi^{p-1}, \\
+y'' &amp;= a_0 p(p-1) \phi^{p-2}.
+\end{aligned}$$
+<em>(Side note: power of nonlinear term: $6 a_0^2 \phi^{2p} = a_0(p^2 - p)\phi^{p-2}$.)</em>
+
+Balancing the dominant powers, we get:
+\[
+p - 2 = 2p \implies p = -2.
+\]
+Coefficient balance:
+\[
+6a_0^2 = a_0((-2)^2 + 2) \implies 6a_0^2 = 6a_0 \implies a_0(a_0 - 1) = 0 \implies a_0 = 1 \quad [a_0 \neq 0].
+\]
+(Or $6a_0^2 = a_0(-2)(-3) \implies 6a_0 = 6 \implies a_0 = 1$.)
+
+The movable singularities are double poles: $y \sim \phi^{-2}$ (since $y = a_0 \phi^p = 1 \cdot \phi^{-2}$).</li></ol>
+<ol class="note-list"><li><strong>Resonance equation</strong>
+
+Consider a perturbation $y = \phi^{-2} + b \phi^{-2+r}$ and substitute into the dominant part of (1):
+\[
+y'' - 6y^2 = 0.
+\]
+<em>(Side note: $y' = -2\phi^{-3} + b(r-2)\phi^{r-3} \implies y'' = 6\phi^{-4} + b(r-2)(r-3)\phi^{r-4}$.)</em>
+$$\begin{aligned}
+6\phi^{-4} + b(r-2)(r-3)\phi^{r-4} - 6(\phi^{-2} + b\phi^{-2+r})^2 &amp;= 0 \\
+\implies 6\phi^{-4} + b(r-2)(r-3)\phi^{r-4} - 6\left(\phi^{-4} + 2b\phi^{r-4} + b^2\phi^{2r-4}\right) &amp;= 0 \\
+\implies 6\phi^{-4} + b(r-2)(r-3)\phi^{r-4} - 6\phi^{-4} - 6b^2\phi^{2r-4} - 12b\phi^{r-4} &amp;= 0.
+\end{aligned}$$
+Equating the coefficient of $b$, we get
+$$\begin{aligned}
+(r-2)(r-3) - 12 &amp;= 0 \\
+\implies r^2 - 5r + 6 - 12 &amp;= 0 \\
+\implies r^2 - 5r - 6 &amp;= 0 \\
+\implies (r-6)(r+1) &amp;= 0 \implies r = -1, 6.
+\end{aligned}$$</li><li><strong>Full Laurent expansion</strong>
+
+Assume a Laurent expansion
+\[
+y = \sum_{k=0}^{\infty} a_k \phi^{k-2} \qquad \left[\text{side note: } \sum_{k=0}^{\infty} a_k \phi^{k+p}\ (p &lt; 0),\ \phi^{k-p}\text{ if } p&gt;0\text{ when } y = a_0 \phi^{-p}\right].
+\]
+Then,
+\[
+y'' = \sum_{k=0}^{\infty} a_k (k-2)(k-3) \phi^{k-4},
+\]
+and
+\[
+6y^2 = 6 \sum_{m,n=0}^{\infty} a_m a_n \phi^{m+n-4} \qquad [m-2+n-2,\ \text{set } k = m+n].
+\]
+<em>(Side note, translated from Bengali: When $y^2$ is present, in order to combine the two summations together, we set $k = m+n$.)</em>
+
+Substitute in (1), we get (using $\phi = x - x_0 \implies x = x_0 + \phi$):
+\[
+\sum_{k=0}^{\infty} a_k (k-2)(k-3)\phi^{k-4} = 6 \sum_{k=0}^{\infty} \left(\sum_{\substack{m+n=k \\ m,n \ge 0}} a_m a_n\right) \phi^{k-4} + x_0 + \phi.
+\]
+Expanding term by term:
+$$\begin{aligned}
+&amp;\underbrace{6a_0}_{k=0}\phi^{-4} + \underbrace{2a_1}_{k=1}\phi^{-3} + \underbrace{0}_{k=2}\phi^{-2} + \underbrace{0}_{k=3}\phi^{-1} + \underbrace{2a_4}_{k=4}\phi^{0} + \underbrace{6a_5}_{k=5}\phi^{1} + \underbrace{12a_6}_{k=6}\phi^{2} + \cdots \\
+&amp;= 6a_0^2 \phi^{-4} + (12a_0 a_1)\phi^{-3} + (12a_0 a_2 + 6a_1^2)\phi^{-2} + (12a_0 a_3 + 12a_1 a_2)\phi^{-1} \\
+&amp;\quad + (12a_0 a_4 + 12a_1 a_3 + 6a_2^2)\phi^{0} + (12a_0 a_5 + 12a_1 a_4 + 12a_2 a_3)\phi^{1} \\
+&amp;\quad + (12a_0 a_6 + 12a_1 a_5 + 12a_2 a_4 + 6a_3^2)\phi^{2} + \cdots + x_0\phi^0 + \phi.
+\end{aligned}$$
+<em>(Note under $\phi^{-3}$: $(6a_0 a_1 + 6a_1 a_0)\phi^{-3}$ for $(m,n)=(0,1),(1,0)$; under $\phi^{-2}$: $(6a_0 a_2 + 6a_2 a_0 + 6a_1^2)$; under $\phi^{-1}$: $(6a_0 a_3 + 6a_3 a_0 + 6a_1 a_2 + 6a_2 a_1)$; under $\phi^0$: $(6a_0 a_4 + 6a_4 a_0 + 6a_1 a_3 + 6a_3 a_1 + 6a_2^2)$; under $\phi^1$: $(6a_0 a_5 + 6a_5 a_0 + \cdots)$.)</em></li><li><strong>Coefficient Determination</strong>
+
+Now equating the coefficient of $\phi^{-4}, \phi^{-3}, \phi^{-2}, \ldots, \phi^{2}$, we get:</li></ol>
+<p>$$\begin{aligned}
+\phi^{-4}&amp;:\ 6a_0 = 6a_0^2 \implies a_0 = 1 \quad [\because a_0 \neq 0]\ (\text{satisfied}), \\
+\phi^{-3}&amp;:\ 2a_1 = 12a_0 a_1 \implies 10a_1 = 0 \implies a_1 = 0 \quad [\because a_0 = 1], \\
+\phi^{-2}&amp;:\ 0 = 12a_0 a_2 + 6a_1^2 \implies 12a_2 + 0 = 0 \implies a_2 = 0 \quad [\text{put } a_0 = 1\ \&amp;\ a_1 = 0], \\
+\phi^{-1}&amp;:\ 0 = 12a_0 a_3 + 12a_1 a_2 \implies 12a_3 = 0 \implies a_3 = 0 \quad [\text{put } a_2 = 0\ \&amp;\ a_0 = 1], \\
+\phi^{0}&amp;:\ 2a_4 = 12a_0 a_4 + 12a_1 a_3 + 6a_2^2 + x_0 \implies a_4 = -\frac{x_0}{10} \quad [\because a_0 = 1,\ a_1 = a_2 = a_3 = 0], \\
+\phi^{1}&amp;:\ 6a_5 = 12a_0 a_5 + 12a_1 a_4 + 12a_2 a_3 + 1 \implies a_5 = -\frac{1}{6} \quad [\because a_0 = 1,\ a_1 = a_2 = a_3 = 0], \\
+\phi^{2}&amp;:\ 12a_6 = 12a_0 a_6 + 12a_1 a_5 + 12a_2 a_4 + 6a_3^2 \implies a_6 = a_6 \quad [\because a_0 = 1,\ a_1 = a_2 = a_3 = 0].
+\end{aligned}$$
+The identity vanishes identically, so $a_6$ is arbitrary.</p>
+<ol class="note-list"><li><strong>Final Expansion</strong>
+$$\begin{aligned}
+\therefore\ y &amp;= \frac{1}{\phi^2} - \frac{x_0}{10}\phi^2 - \frac{1}{6}\phi^3 + a_6 \phi^4 \\
+              &amp;= \frac{1}{(x-x_0)^2} - \frac{x_0}{10}(x-x_0)^2 - \frac{1}{6}(x-x_0)^3 + a_6(x-x_0)^4,
+\end{aligned}$$
+where $x_0, a_6$ are arbitrary constants.</li></ol>
+        </section><section id="the-second-painlev-e-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">The Second Painlev\'e Equation</span><a class="sec-link" href="#the-second-painlev-e-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+y'' = 2y^3 + xy + \alpha \qquad \text{(1)}
+$$</p>
+<ol class="note-list"><li><strong>Leading Order Analysis</strong>
+
+Let $x_0$ be a movable singularity and set $\phi = x - x_0$, and assume $y = a_0 \phi^p$ ($p &lt; 0$, $a_0 \neq 0$). Then
+$$\begin{aligned}
+y'  &amp;= a_0 p \phi^{p-1}, \\
+y'' &amp;= a_0 p(p-1) \phi^{p-2}.
+\end{aligned}$$
+Balancing the dominant powers, we get:
+\[
+p - 2 = 3p\ (\text{for } y^3) \implies p = -1.
+\]
+And the coefficient balance gives
+\[
+(-1)(-2)a_0 = 2a_0^3 \implies a_0^2 = 1 \quad [\because a_0 \neq 0] \implies a_0 = \pm 1.
+\]
+The movable singularities are simple poles: $y \sim \pm \phi^{-1}$.</li></ol>
+<ol class="note-list"><li><strong>Resonance Equation</strong>
+
+<em>(Note: $a_0 = \pm 1$, but not needed to put value here.)</em>
+
+Consider a perturbation $y = a_0 \phi^{-1} + b\phi^{-1+r}$ and substitute into the dominant part of (1):
+$$\begin{aligned}
+y'' - 2y^3 &amp;= 0 \\
+\implies 2a_0 \phi^{-3} + b(r-1)(r-2)\phi^{r-3} - 2a_0^3 \phi^{-3} - 2b^3\phi^{-3+3r} - 6a_0^2 b\phi^{r-3} - 6a_0 b^2 \phi^{2r-3} &amp;= 0.
+\end{aligned}$$
+Equating the coefficient of $b$, we get
+$$\begin{aligned}
+(r-1)(r-2) - 6a_0^2 &amp;= 0 \\
+\implies r^2 - 3r + 2 - 6 &amp;= 0 \qquad [\because a_0^2 = 1] \\
+\implies r^2 - 3r - 4 &amp;= 0 \implies r^2 - 4r + r - 4 = 0 \implies r = -1, 4.
+\end{aligned}$$</li><li><strong>Full Laurent Expansion</strong>
+
+Assume a Laurent expansion $y = \sum_{k=0}^{\infty} a_k \phi^{k-1}$. Then
+$$\begin{aligned}
+y'' &amp;= \sum_{k=0}^{\infty} a_k (k-1)(k-2) \phi^{k-3}, \\
+2y^3 &amp;= 2 \sum_{k=0}^{\infty} \left(\sum_{m+n+l=k} a_m a_n a_l\right) \phi^{k-3} \qquad [\text{exponent } m+n+l-3].
+\end{aligned}$$
+<em>(Side note: $2y^3 + xy + \alpha = y''$, 3-dim sum so $k = m+n+l$.)</em>
+
+Substitute in (1), we get
+\[
+\sum_{k=0}^{\infty} a_k (k-1)(k-2)\phi^{k-3} = 2 \sum_{k=0}^{\infty} \left(\sum_{m+n+l=k} a_m a_n a_l\right)\phi^{k-3} + (x_0 + \phi)\sum_{k=0}^{\infty} a_k \phi^{k-1} + \alpha.
+\]
+Expanding:
+$$\begin{aligned}
+&amp;\underbrace{2a_0}_{k=0}\phi^{-3} + \underbrace{0}_{k=1}\phi^{-2} + \underbrace{0}_{k=2}\phi^{-1} + \underbrace{2a_3}_{k=3}\phi^{0} + \underbrace{6a_4}_{k=4}\phi + \cdots \\
+&amp;= 2a_0^3 \phi^{-3} + (6a_0^2 a_1)\phi^{-2} + (6a_0^2 a_2 + 6a_0 a_1^2)\phi^{-1} + (6a_0^2 a_3 + 12a_0 a_1 a_2 + 2a_1^3)\phi^{0} \\
+&amp;\quad + (6a_0^2 a_4 + 12a_0 a_1 a_3 + 6a_0 a_2^2 + 6a_1^2 a_2)\phi^{1} + \cdots \\
+&amp;\quad + x_0 a_0 \phi^{-1} + x_0 a_1 \phi^{0} + x_0 a_2 \phi^{1} + \cdots + a_0 \phi^{0} + a_1 \phi^{1} + \cdots + \alpha.
+\end{aligned}$$
+<em>(Note under $\phi^{-2}$: $2a_0^2 a_1 + 2a_1 a_0^2 + 2a_0 a_1 a_0$; under $\phi^{-1}$: $2a_0^2 a_2 + 2a_0 a_2 a_0 + 2a_2 a_0^2 + 2a_0 a_1^2 + \cdots$.)</em></li><li><strong>Coefficient Determination</strong>
+
+Now, equating the coefficients of $\phi^{-3}, \phi^{-2}, \ldots, \phi^1$, we get:
+
+
+<ul class="note-list"><li>$2a_0 = 2a_0^3 \implies a_0^2 = 1 \implies a_0 = \pm 1$ $[\because a_0 \neq 0]$ (satisfied).</li><li>$0 = 6a_0^2 a_1 \implies a_1 = 0$ $[\because a_0^2 = 1]$.</li><li>$0 = 6a_0^2 a_2 + 6a_0 a_1^2 + x_0 a_0 \implies a_2 = -\frac{x_0 a_0}{6}$ $[\because a_0^2 = 1,\ a_1 = 0]$.</li><li>$2a_3 = 6a_0^2 a_3 + 12a_0 a_1 a_2 + 2a_1^3 + x_0 a_1 + a_0 + \alpha \implies a_3 = -\frac{a_0 + \alpha}{4}$ $[\because a_0^2 = 1,\ a_1 = 0]$.</li></ul></li></ol>
+<ul class="note-list"><li>$6a_4 = 6a_0^2 a_4 + 12a_0 a_1 a_3 + 6a_0 a_2^2 + 6a_1^2 a_2 + x_0 a_2 + a_1 \implies a_4 = a_4$.</li></ul>
+<p>The identity vanishes identically, so $a_4$ is arbitrary.</p>
+<ol class="note-list"><li><strong>Final Expansion</strong>
+$$\begin{aligned}
+\therefore\ y &amp;= \pm \phi^{-1} \mp \frac{x_0}{6}\phi - \frac{\alpha \pm 1}{4}\phi^2 + a_4 \phi^3 + \cdots \\
+              &amp;= \pm \frac{1}{x-x_0} \mp \frac{x_0}{6}(x-x_0) - \frac{\alpha \pm 1}{4}(x-x_0)^2 + a_4(x-x_0)^3 + \cdots,
+\end{aligned}$$
+where we put $\phi = x - x_0$, and $x_0, a_4$ are arbitrary constants.</li></ol>
+        </section><section id="painlev-e-test-for-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Painlev\'e Test for KdV Equation</span><a class="sec-link" href="#painlev-e-test-for-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{\partial u}{\partial t} + 6u \frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} = 0 \qquad \text{(1)}
+$$</p>
+<ul class="note-list"><li><strong>Leading order analysis</strong>
+
+Set $\phi = x - x_0(t)$ and assume $u(x,t) = u_0 \phi^{-\alpha} = u_0(x-x_0)^{-\alpha}$ ($\alpha &gt; 0$, $u_0 \neq 0$). Then (since $\phi_x = 1$):
+$$\begin{aligned}
+u_x   &amp;= -\frac{\alpha u_0 \phi_x}{\phi^{\alpha+1}} = -\frac{\alpha u_0}{\phi^{\alpha+1}}, \\
+u_{xx} &amp;= \frac{\alpha(\alpha+1)u_0}{\phi^{\alpha+2}}, \\
+u_{xxx} &amp;= -\frac{\alpha(\alpha+1)(\alpha+2)u_0}{\phi^{\alpha+3}}.
+\end{aligned}$$
+<em>(Side note: $u \to \phi^{-\alpha}$, $u_x \to \phi^{-\alpha-1}$, $uu_x \to \phi^{-2\alpha-1}$, $6uu_x = -6\alpha u_0^2 \phi^{-(2\alpha+1)}$.)</em>
+
+Balancing the dominant powers, we get:
+\[
+\alpha + 3 = 2\alpha + 1 \implies \alpha = 2.
+\]
+And the coefficient balance gives $-6\alpha u_0^2 = -\alpha(\alpha+1)(\alpha+2)u_0$:
+\[
+6u_0 \cdot \alpha u_0 - \alpha(\alpha+1)(\alpha+2)u_0 = 0 \implies u_0 = -\frac{(\alpha+1)(\alpha+2)}{6} = -2 \quad [\because \alpha = 2].
+\]</li><li><strong>Resonance Equation</strong>
+
+Consider a perturbation $u = u_0 \phi^{-2} + v \phi^{-2+n}$ and substitute into the dominant part of (1):
+\[
+6u \frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} = 0.
+\]
+<em>(Side notes, with $\phi_x = 1$: $u_x = -2u_0 \phi^{-3}\phi_x + v(n-2)\phi^{n-3}\phi_x$, $u_{xx} = 6u_0 \phi^{-4} + v(n-2)(n-3)\phi^{n-4}$, $u_{xxx} = -24u_0 \phi^{-5} + v(n-2)(n-3)(n-4)\phi^{n-5}$.)</em></li></ul>
+<p>Substituting (with $\phi_x = 1$):
+\[
+6\left(u_0 \phi^{-2} + v\phi^{n-2}\right)\left(-2\frac{u_0}{\phi^3} + v(n-2)\phi^{n-3}\right) + \left(-24\frac{u_0}{\phi^5} + v(n-2)(n-3)(n-4)\phi^{n-5}\right) = 0.
+\]
+Equating the coefficient of $\phi^{n-5}$ (and substituting $u_0 = -2$), we get:
+$$\begin{aligned}
+-12vu_0 + 6vu_0(n-2) + v(n-2)(n-3)(n-4) &amp;= 0 \\
+\implies v\bigl[(n-2)(-12) + 24 + (n-2)(n-3)(n-4)\bigr] &amp;= 0 \\
+\implies -12(n-4) + (n^2 - 5n + 6)(n-4) &amp;= 0 \\
+\implies (n-4)(n^2 - 5n + 6 - 12) &amp;= 0 \\
+\implies (n-4)(n^2 - 6n + n - 6) &amp;= 0 \\
+\implies n = 4 \quad \text{or} \quad n(n-6) + 1(n-6) = 0 \implies n &amp;= -1, +6.
+\end{aligned}$$
+$\therefore\ n = -1, 4, 6$.</p>
+<ul class="note-list"><li><strong>Full Laurent Expansion</strong> ($u_n = u_n(t)$)
+
+Assume a Laurent expansion
+\[
+u = \sum_{n=0}^{\infty} u_n \phi^{n-2} = \frac{u_0}{\phi^2} + \frac{u_1}{\phi} + \sum_{n=2}^{\infty} u_n \phi^{n-2}.
+\]
+Then (noting $u_0' = 0$ since $u_0 = -2$):
+$$\begin{aligned}
+u_t     &amp;= -\frac{2u_0}{\phi^3}\phi_t - \frac{u_1}{\phi^2}\phi_t + \frac{u_1'}{\phi} + \sum_{n=3}^{\infty} u_n(n-2)\phi^{n-3}\phi_t + \sum_{n=2}^{\infty} u_n' \phi^{n-2}, \\
+u_x     &amp;= -\frac{2u_0}{\phi^3} - \frac{u_1}{\phi^2} + \sum_{n=2}^{\infty} u_n(n-2)\phi^{n-3}, \\
+u_{xx}  &amp;= \frac{6u_0}{\phi^4} + \frac{2u_1}{\phi^3} + \sum_{n=2}^{\infty} u_n(n-2)(n-3)\phi^{n-4}, \\
+u_{xxx} &amp;= -\frac{24u_0}{\phi^5} - \frac{6u_1}{\phi^4} + \sum_{n=2}^{\infty} u_n(n-2)(n-3)(n-4)\phi^{n-5}.
+\end{aligned}$$
+Substitute in (1), we get $[u_t + 6uu_x + u_{xxx} = 0]$ with $\phi = x - x_0(t)$, $\phi_t = -x_0'$ (putting up to $n = 6$):
+$$\begin{aligned}
+&amp;-\frac{2u_0}{\phi^3}(-x_0') - \frac{u_1}{\phi^2}(-x_0') + \frac{u_1'}{\phi} + u_2' + u_3(-x_0') \\
+&amp;+ u_3'\phi + 2u_4\phi(-x_0') + u_4'\phi^2 + 3u_5\phi^2(-x_0') + u_5'\phi^3 + 4u_6\phi^3(-x_0') + u_6'\phi^4 +
+\end{aligned}$$</li></ul>
+<p>$$\begin{aligned}
+&amp;6\left(\frac{u_0}{\phi^2} + \frac{u_1}{\phi} + u_2 + u_3\phi + u_4\phi^2 + u_5\phi^3 + u_6\phi^4\right) \\
+&amp;\quad \cdot \left(-\frac{2u_0}{\phi^3} - \frac{u_1}{\phi^2} + u_3 + 2u_4\phi + 3u_5\phi^2 + 4u_6\phi^3\right) \\
+&amp;- \frac{24u_0}{\phi^5} - \frac{6u_1}{\phi^4} + 6u_5 + 24u_6\phi = 0.
+\end{aligned}$$</p>
+<p><strong>Coefficient Determination:</strong> Comparing the coefficients of like powers of $\phi$, we get:
+$$\begin{aligned}
+\text{coeff.\ of } \frac{1}{\phi^4}&amp;:\ -6u_0 u_1 - 12u_0 u_1 - 6u_1 = 0 \implies 30u_1 = 0 \implies u_1 = 0 \quad [u_0 = -2], \\
+\text{coeff.\ of } \frac{1}{\phi^3}&amp;:\ 2u_0 x_0' - \underbrace{6u_1^2}_{=0} - 12u_0 u_2 = 0 \implies u_2 = \frac{x_0'}{6}, \\
+\text{coeff.\ of } \frac{1}{\phi^2}&amp;:\ \underbrace{u_1 x_0'}_{=0} + 6u_0 u_3 - \underbrace{6u_1 u_2}_{=0} - 12u_0 u_3 = 0 \implies u_3 = 0 \quad [\because u_1 = 0], \\
+\text{coeff.\ of } \frac{1}{\phi}&amp;:\ \underbrace{u_1'}_{=0} + \underbrace{6u_1 u_3}_{=0} + \cancel{12u_0 u_4} - \underbrace{6u_1 u_3}_{=0} - \cancel{12u_0 u_4} = 0 \implies 0 = 0.
+\end{aligned}$$
+This is an identity, so $u_4$ is arbitrary.
+$$\begin{aligned}
+\text{coeff.\ of } \phi^0&amp;:\ u_2' - u_3 x_0' + 18u_0 u_5 + 12u_1 u_4 + 6u_2 u_3 - 6u_1 u_4 - 12u_0 u_5 + 6u_5 = 0 \implies u_5 = \frac{x_0''}{36}, \\
+\text{coeff.\ of } \phi^1&amp;:\ u_3' - 2u_4 x_0' + 24u_0 u_6 + 18u_1 u_5 + 12u_2 u_4 + 6u_3^2 - 6u_1 u_5 - 12u_0 u_6 + 24u_6 = 0 \implies 0 = 0.
+\end{aligned}$$
+This is an identity, so $u_6$ is arbitrary.</p>
+<ul class="note-list"><li><strong>Final Expansion:</strong>
+$$\begin{aligned}
+u(x,t) &amp;= \frac{u_0}{\phi^2} + \frac{u_1}{\phi} + u_2 + u_3\phi + u_4\phi^2 + u_5\phi^3 + u_6\phi^4 \\
+       &amp;= \frac{-2}{(x-x_0)^2} + \frac{x_0'}{6} + u_4(x-x_0)^2 + \frac{x_0''}{36}(x-x_0)^3 + u_6(x-x_0)^4,
+\end{aligned}$$
+where $x_0, u_4, u_6$ are arbitrary functions.</li></ul>
+        </section><section id="4-dimensional-analysis" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">[4] Dimensional Analysis</span><a class="sec-link" href="#4-dimensional-analysis" aria-label="Link to this section">#</a></h2>
+          <p><em>(New Chapter/Topic: Dimension)</em></p>
+<p>Length $\to [L]$, Time $\to [T]$, Mass $\to [M]$.</p>
+<ul class="note-list"><li>$\text{Speed} = \dfrac{\text{distance}}{\text{time}} \implies u = \dfrac{\text{length}}{\text{time}} = \dfrac{[L]}{[T]} = [LT^{-1}]$.</li><li>$\text{Acceleration} = \dfrac{\text{Speed}}{\text{Time}} = \dfrac{[LT^{-1}]}{[T]} = [LT^{-2}]$.</li></ul>
+<p>From Newton's second law, $F = ma$ ($F$ = Force):
+\[
+[F] = [M][LT^{-2}] = [MLT^{-2}].
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Check whether the viscous Burgers' equation $u_t + uu_x = \nu u_{xx}$ ($\nu$ = constant) is dimensionally correct or not.</div>
+<div class="proof-box"><strong>Solution.</strong> \[
+u_t + uu_x = \nu u_{xx}.
+\]
+$$\begin{aligned}
+u_t &amp;= \frac{\partial u}{\partial t} = \frac{[u]}{[t]} = \frac{[LT^{-1}]}{[T]} = [LT^{-2}] \qquad \left[\text{speed} = \frac{\text{displacement}}{\text{time}}\right], \\
+u_x &amp;= \frac{\partial u}{\partial x} \implies \frac{[u]}{[x]} = \frac{[LT^{-1}]}{[L]} = \left[\frac{1}{T}\right], \\
+uu_x &amp;= [LT^{-1}] \cdot \left[\frac{1}{T}\right] = [LT^{-2}], \\
+u_{xx} &amp;= \frac{[u_x]}{[x]} = \left[\frac{1}{T}\right]\left[\frac{1}{L}\right] = \left[\frac{1}{LT}\right].
+\end{aligned}$$
+To make this equation dimensionally correct, the dimension of $\nu u_{xx}$ is $[LT^{-2}]$:
+\[
+\dim[\nu] \cdot \frac{1}{[LT]} = [LT^{-2}] \implies \dim[\nu] = \frac{[L]}{[T^2]}[LT] = \frac{[L^2]}{[T]} = [L^2 T^{-1}].
+\]
+With $\nu \to L^2 T^{-1}$, we get $[LT^{-2}] \to \nu u_{xx}$. So it is dimensionally correct.</div>
+<ul class="note-list"><li><strong>Scaling Symmetry:</strong> (Let us take a transformation.)
+
+The viscous Burgers' equation admits the scaling
+\[
+x \to \lambda x, \qquad t \to \lambda^2 t, \qquad u \to \lambda^{-1} u.
+\]
+Then:
+$$\begin{aligned}
+u_t    &amp;\to \frac{[u]}{[t]} = \frac{\lambda^{-1}u}{\lambda^2 t} = \frac{1}{\lambda^3} u_t, \\
+uu_x   &amp;\to \frac{[u][u]}{[x]} = \frac{(\lambda^{-1}u)(\lambda^{-1}u)}{\lambda x} = \frac{1}{\lambda^3} uu_x, \\
+u_{xx} &amp;\to \frac{[u]}{[x][x]} = \frac{\lambda^{-1}u}{\lambda x \cdot \lambda x} = \frac{1}{\lambda^3} u_{xx}.
+\end{aligned}$$
+So from Burgers' equation we get $\frac{1}{\lambda^3}(u_t + uu_x - \nu u_{xx})$ (written with $+$ in notes: $\frac{1}{\lambda^3}(u_t + uu_x + \nu u_{xx})$), which confirms dimensional consistency.</li></ul>
+<div class="thm-box"><strong>Problem.</strong> Check whether the inviscid Burgers' equation $u_t + uu_x = 0$ is dimensionally correct or not.</div>
+<div class="proof-box"><strong>Solution.</strong> $$\begin{aligned}
+u_t  &amp;\to \frac{[u]}{[t]} = \frac{[LT^{-1}]}{[T]} = [LT^{-2}], \\
+uu_x &amp;= \frac{[u][u]}{[x]} = \frac{[LT^{-1}]^2}{[L]} = [LT^{-2}].
+\end{aligned}$$
+So, inviscid Burgers' equation is dimensionally correct.</div>
+<div class="thm-box"><strong>Problem.</strong> Check whether the KdV equation is dimensionally correct or not.</div>
+<div class="proof-box"><strong>Solution.</strong> The dimensional form of the KdV equation is
+\[
+u_t + c u_x + \alpha u u_x + \beta u_{xxx} = 0,
+\]
+where $c$ is the wave speed, $\alpha$ is the nonlinearity coefficient, $\beta$ is the dispersion coefficient, and $u$ is the wave amplitude.
+
+
+For shallow water waves, $u$ represents surface elevation. So $u \to [L]$.
+<em>(Side note: Since the first term has no constant coefficient, the dimension of all terms must equal the dimension of $u_t$.)</em>
+$$\begin{aligned}
+u_t     &amp;\to \frac{[u]}{[t]} = \frac{[L]}{[T]} = [LT^{-1}], \\
+u_x     &amp;\to \frac{[u]}{[x]} = \frac{[L]}{[L]} = 1, \\
+uu_x    &amp;\to \frac{[u][u]}{[x]} = \frac{[L][L]}{[L]} = [L], \\
+u_{xxx} &amp;\to \frac{[u]}{[x][x][x]} = \frac{[L]}{[L][L][L]} = \left[\frac{1}{L^2}\right].
+\end{aligned}$$
+Now, matching each term to $[LT^{-1}]$:
+$$\begin{aligned}
+cu_x \to \left[\frac{L}{T}\right] &amp;\implies c \cdot 1 \to \left[\frac{L}{T}\right] \implies c = \left[\frac{L}{T}\right], \\
+\alpha uu_x \to \frac{[L]}{[T]} &amp;\implies \alpha \cdot [L] = \frac{[L]}{[T]} \implies \alpha \to \frac{1}{[T]}, \\
+\beta u_{xxx} \to \frac{[L]}{[T]} &amp;\implies \beta \cdot \left[\frac{1}{L^2}\right] \to \frac{[L]}{[T]} \implies \beta \to \frac{[L^3]}{[T]} = [L^3 T^{-1}].
+\end{aligned}$$
+So, KdV equation is dimensionally correct.</div>
+<div class="thm-box"><strong>Problem.</strong> Check whether the KdV–Burgers equation $u_t + cu_x + \alpha uu_x + \beta u_{xxx} = \gamma u_{xx}$ is dimensionally correct or not ($c \to$ rotational coefficient).</div>
+<div class="proof-box"><strong>Solution.</strong> Dimensions: $u \to [L]$, $x \to [L]$, $t \to [T]$.
+\[
+u_t = \frac{\partial u}{\partial t} \to \frac{[u]}{[t]} = \frac{[L]}{[T]} = [LT^{-1}], \qquad u_x = \frac{\partial u}{\partial x} \to \frac{[u]}{[x]} = \frac{[L]}{[L]} = 1.
+\]
+<em>(Side note: For validity of the equation, the dimension of both sides must be equal.)</em>
+
+
+$$\begin{aligned}
+uu_x    &amp;\to [u][u_x] = [L] \cdot 1 = [L], \\
+u_{xx}  &amp;\implies \frac{[u_x]}{[x]} = \frac{[1]}{[L]} = [L^{-1}], \\
+u_{xxx} &amp;\to \frac{[u_{xx}]}{[x]} = \frac{[L^{-1}]}{[L]} = [L^{-2}].
+\end{aligned}$$
+Now, to make this equation dimensionally correct, we find the dimension of the coefficients:
+
+
+<ul class="note-list"><li>$[cu_x] = [LT^{-1}] \implies [c] = [LT^{-1}]$ (as $[u_x] = 1$).</li><li>$[\alpha uu_x] = [LT^{-1}] \implies \alpha \cdot [L] = [LT^{-1}] \implies \alpha = [T^{-1}]$.</li><li>$[\beta u_{xxx}] = [LT^{-1}] \implies \beta \cdot [L^{-2}] = [LT^{-1}] \implies \beta = [L^3 T^{-1}]$.</li><li>$[\gamma u_{xx}] = [LT^{-1}] \implies \gamma \cdot [L^{-1}] = [LT^{-1}] \implies \gamma = [L^2 T^{-1}]$.</li></ul>
+
+
+$[u_t, cu_x, \alpha uu_x, \beta u_{xxx}, \gamma u_{xx}$ all have dimension $[LT^{-1}].]$
+So, KdV–Burgers equation is dimensionally correct.</div>
+<div class="thm-box"><strong>Problem.</strong> Check whether the KP equation $(u_t + cu_x + \alpha uu_x + \beta u_{xxx})_x + \sigma u_{yy} = 0$ is dimensionally correct or not ($u \to$ length of amplitude).</div>
+<div class="proof-box"><strong>Solution.</strong> Taking the dimensions: $[x] = L$, $[y] = L$, $[t] = T$, $[u] = L$.
+$$\begin{aligned}
+u_t &amp;\to \frac{[u]}{[t]} = \frac{L}{T} = LT^{-1}, \\
+u_x &amp;\to \frac{[u]}{[x]} = \frac{L}{L} = 1, \qquad [cu_x] \to c \cdot 1 = c.
+\end{aligned}$$
+To be dimensionally correct, $c = LT^{-1}$.
+$$\begin{aligned}
+[uu_x] &amp;\to [u]\frac{[u]}{[x]} = \frac{L^2}{L} = L, \\
+[\alpha uu_x] &amp;\to \alpha L.
+\end{aligned}$$
+
+
+<em>(Side note: For earth rotation in fluid we take $cu_x$; $u_t \to$ time evolution.)</em>
+$$\begin{aligned}
+\alpha L = LT^{-1} &amp;\implies \alpha = \frac{1}{T}, \\
+[u_{xxx}] = \frac{[u]}{[x]^3} &amp;= \frac{L}{L^3} = \frac{1}{L^2}, \\
+[\beta u_{xxx}] = \frac{\beta}{L^2} = LT^{-1} &amp;\implies \beta = L^3 T^{-1}, \\
+[u_{yy}] \to \frac{[u]}{[y][y]} &amp;= \frac{L}{L \cdot L} = \frac{1}{L}.
+\end{aligned}$$
+Matching $\sigma u_{yy}$ (after multiplying by $L$ from $\partial_x$):
+\[
+L\sigma u_{yy} = LT^{-1} \implies \sigma \cdot L \cdot \frac{1}{L} = LT^{-1} \implies \sigma = LT^{-1}.
+\]
+So, the equation is dimensionally correct.</div>
+<div class="thm-box"><strong>Problem.</strong> Check whether the Z–K equation $u_t + cu_x + \alpha uu_x + \beta(u_{xxx} + u_{xyy}) = 0$ is dimensionally correct or not.</div>
+<div class="proof-box"><strong>Solution.</strong> $[x] = L$, $[y] = L$, $[t] = T$, $[u] = L$.
+$$\begin{aligned}
+u_t &amp;\to \frac{[u]}{[t]} = \frac{L}{T} = LT^{-1}, \\
+u_x &amp;\to \frac{[u]}{[x]} = \frac{L}{L} = 1, \\
+[cu_x] &amp;\to c \cdot 1.
+\end{aligned}$$
+To be dimensionally correct, $c = [LT^{-1}]$.
+$$\begin{aligned}
+[uu_x] &amp;\to [u]\frac{[u]}{[x]} = \frac{L \cdot L}{L} = L, \\
+[\alpha uu_x] &amp;\to \alpha L \implies \alpha L = LT^{-1} \implies \alpha = \frac{1}{T}, \\
+[u_{xxx}] &amp;= \frac{[u]}{[x]^3} = \frac{L}{L^3} = \frac{1}{L^2}.
+\end{aligned}$$
+
+
+$$\begin{aligned}
+[u_{xyy}] &amp;= \frac{[u]}{[x][y][y]} = \frac{L}{L \cdot L \cdot L} = \frac{1}{L^2}. \\
+\beta[u_{xxx} + u_{xyy}] &amp;\Rightarrow \frac{\beta}{L^2}. \\
+\frac{\beta}{L^2} &amp;= L T^{-1} \Rightarrow \beta = L^3 T^{-1}.
+\end{aligned}$$
+So, the equation is dimensionally correct.</div>
+        </section><section id="hirota-bilinear-method-part-e" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Hirota Bilinear Method (Part E)</span><a class="sec-link" href="#hirota-bilinear-method-part-e" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem.</strong> Define the Hirota Bilinear operator $(D_x, D_t)$. Show that the differential operator acting on the bilinear form is bilinear in nature.</div>
+<div class="proof-box"><strong>Solution.</strong> The $D$-operator introduced by Hirota is binary as it takes a pair of functions as input and outputs a new function. These operators are linear in both variables and so are called bilinear operators. The Hirota $D$-operator $D_x$ operates on ordered pairs of functions $f(x)$ and $g(x)$ as
+\[
+D_x(f \cdot g) \equiv \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right) f(x) g(x')\right|_{x'=x}.
+\]
+For higher-order derivatives, the definition is
+\[
+D_x^m D_t^n (f \cdot g) \equiv \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)^m \left(\frac{\partial}{\partial t} - \frac{\partial}{\partial t'}\right)^n f(x,t) g(x',t')\right|_{\substack{x'=x \\ t'=t}},
+\]
+where $m, n$ are non-negative integers and the dot between $f$ and $g$ is used as a separator.
+
+We also have
+$$\begin{aligned}
+D_x(f \cdot g) &amp;= f_x g - f g_x, \\
+D_x D_t (f \cdot g) &amp;= f_{xt} g - f_x g_t - f_t g_x + f g_{xt}.
+\end{aligned}$$
+
+
+
+<ol class="note-list"><li>$D_x[(cf + g)\cdot h] = c D_x(f \cdot h) + D_x(g \cdot h)$, where $c = \text{constant}$.
+$$\begin{aligned}
+D_x[(cf + g)\cdot h] &amp;= \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)\bigl((cf + g)(x)\, h(x')\bigr)\right|_{x=x'} \\
+&amp;= \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)\bigl((cf(x) + g(x))\cdot h(x')\bigr)\right|_{x=x'} \\
+&amp;= (cf_x + g_x)h - (cf + g)h_x \\
+&amp;= c(f_x h + f h_x) + g_x h - g h_x \\
+&amp;= c D_x(f \cdot h) + D_x(g \cdot h).
+\end{aligned}$$
+<em>(Note: the sign in $c(f_x h + f h_x)$ is a typo in the original notes; it should be $c(f_x h - f h_x)$.)</em></li><li>$D_x(f \cdot (dg + h)) = d D_x(f \cdot g) + D_x(f \cdot h)$, where $d = \text{constant}$.
+$$\begin{aligned}
+D_x(f \cdot (dg + h)) &amp;= \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)\bigl(f(x)\,(dg + h)(x')\bigr)\right|_{x=x'} \\
+&amp;= \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)\bigl(f(x)(dg(x') + h(x'))\bigr)\right|_{x=x'} \\
+&amp;= f_x(dg + h) - f(dg_x + h_x) \\
+&amp;= d(f_x g - f g_x) - (f_x h + f h_x) \\
+&amp;= d D_x(f \cdot g) - D_x(f \cdot h).
+\end{aligned}$$
+<em>(Note: the original notes contain a sign typo in the last two lines; properly, $+ (f_x h - f h_x) = + D_x(f \cdot h)$.)</em></li></ol>
+
+
+
+From (a) and (b), the operator $D$ is called bilinear.</div>
+        </section><section id="part-a-d-apply-the-hirota-bilinear-test-to-the-following-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Part A–D: Apply the Hirota-Bilinear test to the following equations</span><a class="sec-link" href="#part-a-d-apply-the-hirota-bilinear-test-to-the-following-equations" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">(i) KdV equation</h4><p>
+\[
+\text{KdV}: \quad u_t + 6uu_x + u_{xxx} = 0. \tag{1}
+\]
+Take $u = 2\frac{\partial^2}{\partial x^2}(\ln f)$; say $P = \ln f$. Then $u = 2P_{xx}$.
+Now,
+\[
+u_t = 2P_{xxt}, \qquad u_x = 2P_{xxx}, \qquad u_{xxx} = 2P_{5x}.
+\]
+Then (1) becomes
+$$\begin{aligned}
+2P_{xxt} + 6 \cdot 2P_{xx} \cdot 2P_{xxx} + 2P_{5x} &amp;= 0 \\
+\Rightarrow P_{xxt} + 12 P_{xx} P_{xxx} + P_{5x} &amp;= 0.
+\end{aligned}$$
+Integrating w.r.t. $x$, we get (noting $\frac{d}{dx}(6P_{xx}^2) = 12P_{xx}P_{xxx}$):
+\[
+P_{xt} + 6P_{xx}^2 + P_{4x} = 0. \tag{2}
+\]
+Now, as $P = \ln f \Rightarrow P_x = \frac{1}{f}f_x = \frac{f_x}{f}$,
+$$\begin{aligned}
+P_{xx} &amp;= \frac{f f_{xx} - f_x^2}{f^2}, \qquad P_{xt} = \frac{f f_{xt} - f_x f_t}{f^2}, \\
+P_{xxx} &amp;= \frac{1}{f^4}\bigl[f^2(f f_{3x} + f_{2x} f_x - 2f_x f_{2x}) - (f f_{xx} - f_x^2)\cdot 2f f_x\bigr]
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+&amp;= \frac{1}{f^3}\bigl[f(f f_{3x} - f_x f_{2x}) - 2f_x(f f_{xx} - f_x^2)\bigr] \\
+&amp;= \frac{f^2 f_{3x} - f f_x f_{2x} - 2f f_x f_{xx} + 2f_x^3}{f^3} \\
+&amp;= \frac{f^2 f_{3x} - 3f f_x f_{2x} + 2f_x^3}{f^3}.
+\end{aligned}$$
+Next,
+$$\begin{aligned}
+P_{4x} &amp;= \frac{1}{f^6}\Bigl[f^3\bigl(f^2 f_{4x} + 2f f_x f_{3x} - 3f f_x f_{3x} - 3f_x^2 f_{2x} - 3f f_{2x}^2 + 2\cdot 3 f_x^2 f_{2x}\bigr) \\
+&amp;\qquad\quad - \bigl(f^2 f_{3x} - 3f f_x f_{2x} + 2f_x^3\bigr)\cdot 3f^2 f_x\Bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f(f^2 f_{4x} + 3f_x^2 f_{2x} - f f_x f_{3x} - 3f f_{2x}^2) - 3f_x(f^2 f_{3x} - 3f f_x f_{2x} + 2f_x^3)\bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f^3 f_{4x} + 3f f_x^2 f_{2x} - f^2 f_x f_{3x} - 3f^2 f_{2x}^2 - 3f^2 f_x f_{3x} + 9f f_x^2 f_{2x} - 6f_x^4\bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f^3 f_{4x} - 4f^2 f_x f_{3x} + 12f f_x^2 f_{2x} - 3f^2 f_{2x}^2 - 6f_x^4\bigr].
+\end{aligned}$$
+Then (2) becomes
+$$\begin{aligned}
+&amp;\frac{f f_{xt} - f_x f_t}{f^2} + 6\left[\frac{f f_{xx} - f_x^2}{f^2}\right]^2 + \frac{1}{f^4}\bigl[f^3 f_{4x} - 4f^2 f_x f_{3x} + 12f f_x^2 f_{2x} - 3f^2 f_{2x}^2 - 6f_x^4\bigr] = 0 \\
+&amp;\Rightarrow \frac{f f_{xt} - f_x f_t}{f^2} + \frac{6}{f^4}\bigl[f^2 f_{2x}^2 + f_x^4 - 2f f_x^2 f_{2x}\bigr] \\
+&amp;\qquad + \frac{1}{f^4}\bigl[f^3 f_{4x} - 4f^2 f_x f_{3x} + 12f f_x^2 f_{2x} - 3f^2 f_{2x}^2 - 6f_x^4\bigr] = 0 \\
+&amp;\Rightarrow \frac{f f_{xt} - f_x f_t}{f^2} + \frac{6}{f^4}f^2 f_{2x}^2 - \frac{6}{f^4}f_x^4 + \frac{6}{f^4}f_x^4 - \frac{12}{f^3}f_x^2 f_{2x} + \frac{12}{f^3}f_x^2 f_{2x} \\
+&amp;\qquad + \frac{f f_{4x}}{f^2} - \frac{4}{f^2}f_x f_{3x} - \frac{3}{f^2}f_{2x}^2 = 0.
+\end{aligned}$$
+<em>(Side note: If take $A$ then last 3 lines will [be the] same.)</em></p>
+<p>$$\begin{aligned}
+&amp;\Rightarrow \frac{f f_{xt} - f_x f_t}{f^2} + \frac{6}{f^2}f_{2x}^2 - \frac{3}{f^2}f_{2x}^2 + \frac{f}{f^2}f_{4x} - \frac{4}{f^2}f_x f_{3x} = 0 \\
+&amp;\Rightarrow f f_{xt} - f_x f_t + 3f_{2x}^2 + f f_{4x} - 4f_x f_{3x} = 0 \\
+&amp;\Rightarrow f f_{xt} - f_x f_t + (f f_{4x} - 4f_x f_{3x} + 3f_{2x}^2) = 0 \quad [\text{Quadratic form}] \\
+&amp;\Rightarrow 2(f f_{xt} - f_x f_t) + 2(f f_{4x} - 4f_x f_{3x} + 3f_{2x}^2) = 0 \quad [\text{multiply both sides by } 2] \\
+&amp;\Rightarrow (D_x D_t)(f \cdot f) + D_x^4(f \cdot f) = 0 \\
+&amp;\Rightarrow (D_x D_t + D_x^4)(f \cdot f) = 0 \quad [\text{Hirota Bilinear form}].
+\end{aligned}$$
+Verification:
+$$\begin{aligned}
+\because\ 2(f f_{xt} - f_x f_t) &amp;= 2f f_{xt} - 2f_x f_t \\
+&amp;= f f_{xt} - f_x f_t - f_x f_t + f f_{xt} \\
+&amp;= f_{xt} f - f_x f_t - f_t f_x + f f_{xt} \\
+&amp;= \left.\left(\frac{\partial^2}{\partial x \partial t} - \frac{\partial^2}{\partial x \partial t'} - \frac{\partial^2}{\partial x' \partial t} + \frac{\partial^2}{\partial x' \partial t'}\right) f(x,t) f(x',t')\right|_{\substack{x=x' \\ t=t'}} \\
+&amp;= \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)\left(\frac{\partial}{\partial t} - \frac{\partial}{\partial t'}\right) f(x,t) f(x',t')\right|_{\substack{x=x' \\ t=t'}} \\
+&amp;= D_x D_t (f \cdot f).
+\end{aligned}$$
+And
+$$\begin{aligned}
+2(f f_{4x} - 4f_x f_{3x} + 3f_{2x}^2) &amp;= 2f f_{4x} - 8f_x f_{3x} + 6f_{2x}^2 \\
+&amp;= f f_{4x} + f_{4x} f - 4f_{3x} f_x - 4f_x f_{3x} + 6f_{xx}^2 \\
+&amp;= \underbrace{1}_{(-1)^0 {}^{4}C_0} f_{4x} f \underbrace{- 4}_{(-1)^1 {}^{4}C_1} f_{3x} f_x + \underbrace{6}_{(-1)^2 {}^{4}C_2} f_{xx}^2 \underbrace{- 4}_{(-1)^3 {}^{4}C_3} f_x f_{3x} + \underbrace{1}_{(-1)^4 {}^{4}C_4} f f_{4x} \\
+&amp;= \left.\left(\frac{\partial}{\partial x} - \frac{\partial}{\partial x'}\right)^4 f(x,t) f(x',t')\right|_{x=x'} \\
+&amp;= D_x^4 (f \cdot f).
+\end{aligned}$$
+<em>(Boxed note for $f(x,t), f(x',t')$: $\frac{\partial^2}{\partial x\partial t} \to f_{xt}f$, $\frac{\partial^2}{\partial x'\partial t} \to f_t f_x$, $\frac{\partial^2}{\partial x\partial t'} \to f_x f_t$, $\frac{\partial^2}{\partial x'\partial t'} \to f f_{xt}$.)</em></p>
+<h4 class="note-h4">(ii) H.B.F. of Burgers' equation</h4><p>
+\[
+u_t + u u_x = \nu u_{xx}. \tag{1}
+\]
+Take $u = 2\nu \frac{\partial}{\partial x}(\ln(f/g)) = 2\nu P_x$, where $P = \ln(f/g)$.
+Since $P_x = \frac{g}{f} \cdot \frac{g f_x - f g_x}{g^2} = \frac{1}{fg}(f_x g - f g_x)$, we have
+\[
+u = 2\nu\left(\frac{f_x g - f g_x}{fg}\right) = 2\nu P_x, \qquad u_t = 2\nu P_{xt}, \qquad u_x = 2\nu P_{xx}, \qquad u_{xx} = 2\nu P_{xxx}.
+\]
+Equation (1) becomes
+$$\begin{aligned}
+2\nu P_{xt} + 2\nu P_x \cdot 2\nu P_{xx} &amp;= \nu \cdot 2\nu P_{xxx} \\
+\Rightarrow 2\nu P_{xt} + 4\nu^2 P_x P_{xx} &amp;= 2\nu^2 P_{xxx} \\
+\Rightarrow 2P_{xt} + 4\nu P_x P_{xx} &amp;= 2\nu P_{xxx}.
+\end{aligned}$$
+After integrating once w.r.t. $x$ (noting $\frac{d}{dx}(2\nu P_x^2) = 4\nu P_x P_{xx}$):
+\begin{align*}
+2P_t + 2\nu P_x^2 &amp;= 2\nu P_{xx} \\
+\Rightarrow 2(P_t) + 2\nu(P_x^2 - P_{xx}) &amp;= 0. \tag{2}
+\end{align*}
+We have $P_t = \frac{f_t g - f g_t}{fg}$, $P_x = \frac{f_x g - f g_x}{fg}$, and
+$$\begin{aligned}
+P_{xx} &amp;= \frac{1}{f^2 g^2}\bigl[fg(f_{xx}g - f_x g_x - f g_{xx} + f_x g_x) - (f_x g - f g_x)(f g_x + g f_x)\bigr] \\
+&amp;= \frac{1}{f^2 g^2}\bigl[fg(f_{xx}g - f g_{xx}) - (f f_x g g_x + g^2 f_x^2 - f^2 g_x^2 - fg f_x g_x)\bigr].
+\end{aligned}$$
+From (2):
+$$\begin{aligned}
+2\left[\frac{f_t g - f g_t}{fg}\right] + 2\nu\left[\frac{f_x g - f g_x}{fg}\right]^2 - \frac{2\nu}{f^2 g^2}\bigl[f g^2 f_{xx} - f^2 g g_{xx} - fg f_x g_x + g^2 f_x^2 + f^2 g_x^2 + fg f_x g_x\bigr] &amp;= 0
+\end{aligned}$$
+<em>(Note: in the last bracket, the original notes have a sign typo $+f^2 g_x^2$ instead of $-f^2 g_x^2$, which is corrected on the next page.)</em></p>
+<p>$$\begin{aligned}
+&amp;\Rightarrow 2\left(\frac{f_t g - f g_t}{fg}\right) + \frac{2\nu}{f^2 g^2}\bigl[f_x^2 g^2 + f^2 g_x^2 - 2fg f_x g_x\bigr] - \frac{2\nu}{f^2 g^2}\bigl[f g^2 f_{xx} - f^2 g g_{xx} + f_x^2 g^2 - f^2 g_x^2\bigr] = 0
+\end{aligned}$$
+<em>(Note: on line 1 of page 31, the term $f_x^2 g^2$ inside the second bracket has a minus sign written in front of it, and in line 2 below it cancels $+f^2 g_x^2 - f^2 g_x^2$ and doubles $f_x^2 g^2$.)</em>
+$$\begin{aligned}
+&amp;\Rightarrow \frac{2(f_t g - f g_t)}{fg} + \frac{2\nu}{f^2 g^2}\bigl[f_x^2 g^2 + f^2 g_x^2 - 2fg f_x g_x - f g^2 f_{xx} + f^2 g g_{xx} + f_x^2 g^2 - f^2 g_x^2\bigr] = 0 \\
+&amp;\Rightarrow \frac{2(f_t g - f g_t)}{fg} + \frac{2\nu}{f^2 g^2}\bigl[fg(-2f_x g_x - g f_{xx} + f g_{xx})\bigr] + \frac{2\nu}{f^2 g^2}\bigl[2f_x^2 g^2\bigr] = 0 \\
+&amp;\Rightarrow \frac{2(f_t g - f g_t)}{fg} + \frac{2\nu}{fg}\bigl[f_{xx}g - 2f_{xx}g - 2f_x g_x + f g_{xx}\bigr] + \frac{2\nu}{f^2 g^2}\bigl[2f_x^2 g^2\bigr] = 0 \\
+&amp;\Rightarrow \frac{2(f_t g - f g_t)}{fg} + \frac{2\nu}{fg}\bigl[f_{xx}g - 2f_x g_x + f g_{xx}\bigr] + \frac{2\nu}{fg}(-2f_{xx}g) + \frac{4\nu}{f^2 g^2}f_x^2 g^2 = 0 \\
+&amp;\Rightarrow \frac{2}{fg}\bigl[f_t g - f g_t + f_{xx}g\nu - 2f_x g_x \nu + f g_{xx}\nu\bigr] + \frac{4\nu}{f^2 g^2}\bigl[f_x^2 g^2 - f g^2 f_{xx}\bigr] = 0 \\
+&amp;\Rightarrow \frac{2}{fg}\bigl[f_t g - f g_t + f_{xx}g\nu - 2f_x g_x \nu + f g_{xx}\nu\bigr] + \frac{4\nu}{f^2}\bigl[f_x^2 - f f_{xx}\bigr] = 0.
+\end{aligned}$$
+Decoupling into two bilinear equations:
+$$\begin{aligned}
+2(f_t g - f g_t) + 2\nu(f_{xx}g - 2f_x g_x + f g_{xx}) &amp;= 0, \\
+4\nu(f_x^2 - f f_{xx}) = 0 \Rightarrow 4\nu(f f_{xx} - f_x^2) = 0 &amp;\Rightarrow 2(f f_{xx} - f_x^2) = 0.
+\end{aligned}$$
+Thus, the Hirota Bilinear Form (H.B.F.) of Burgers' equation is:
+$$\begin{aligned}
+D_t(f \cdot g) + \nu D_x^2(f \cdot g) &amp;= 0, \\
+D_x^2(f \cdot f) &amp;= 0.
+\end{aligned}$$
+<em>(Boxed side note: $D_x^2(f \cdot f) = 2(f f_{xx} - f_x^2)$; $D_x^2(f \cdot g) = f_{xx}g - 2f_x g_x + f g_{xx}$; $D_x(f \cdot g) = f_x g - f g_x$.)</em></p>
+<h4 class="note-h4">(iv) Kadomtsev–Petviashvili (KP) Equation</h4><p>
+\[
+\text{KP}: \quad (u_t + 6u u_x + u_{xxx})_x + \gamma u_{yy} = 0. \tag{1}
+\]
+Take $u = 2\frac{\partial^2}{\partial x^2}\ln f = 2\frac{\partial^2}{\partial x^2}P = 2P_{xx}$, where $P = \ln f$, so $P_x = \frac{f_x}{f}$.
+We have
+\[
+u = 2\frac{\partial}{\partial x}\left(\frac{f_x}{f}\right) = 2\frac{f f_{xx} - f_x^2}{f^2},
+\]
+and
+\[
+u = 2P_{xx}, \quad u_x = 2P_{xxx}, \quad u_t = 2P_{xxt}, \quad u_{xx} = 2P_{4x}, \quad u_{xxx} = 2P_{5x}.
+\]
+From (1), we get
+\[
+(2P_{xxt} + 6 \cdot 2P_{xx} \cdot 2P_{3x} + 2P_{5x})_x + 2\gamma P_{xxyy} = 0.
+\]
+Integrating w.r.t. $x$, we get
+\[
+2P_{xxt} + 12P_{xx} \cdot 2P_{3x} + 2P_{5x} + 2\gamma P_{xyy} = 0.
+\]
+Integrating again w.r.t. $x$ (noting $\frac{d}{dx}(12P_{xx}^2) = 12 \cdot 2 P_{xx} P_{3x}$):
+\begin{align*}
+2P_{xt} + 12P_{xx}^2 + 2P_{4x} + 2\gamma P_{yy} &amp;= 0 \\
+\Rightarrow P_{xt} + 6P_{xx}^2 + P_{4x} + \gamma P_{yy} &amp;= 0. \tag{2}
+\end{align*}
+Computing the derivatives:
+$$\begin{aligned}
+P_{xt} &amp;= \frac{\partial}{\partial t}(P_x) = \frac{\partial}{\partial t}\left(\frac{f_x}{f}\right) = \frac{f \cdot f_{xt} - f_x \cdot f_t}{f^2}, \\
+P_{yy} &amp;= \frac{\partial}{\partial y}(P_y) = \frac{\partial}{\partial y}\left(\frac{f_y}{f}\right) = \frac{f \cdot f_{2y} - f_y^2}{f^2}, \qquad P_x = \frac{f_x}{f}, \\
+P_{xx} &amp;= \frac{f \cdot f_{2x} - f_x^2}{f^2}, \\
+P_{xxx} &amp;= \frac{f^2[f \cdot f_{3x} + f_{2x} f_x - 2f_x f_{2x}] - (f f_{2x} - f_x^2)\cdot 2f f_x}{f^4} \\
+&amp;= \frac{f(f f_{3x} + f_x f_{2x} - 2f_x f_{2x}) - 2f_x(f f_{2x} - f_x^2)}{f^3} \\
+&amp;= \frac{1}{f^3}\bigl[f^2 f_{3x} + f f_x f_{2x} - 2f f_x f_{2x} - 2f f_x f_{2x} + 2f_x^3\bigr] \\
+&amp;= \frac{1}{f^3}\bigl[f^2 f_{3x} - 3f f_x f_{2x} + 2f_x^3\bigr].
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+P_{4x} &amp;= \frac{1}{f^6}\Bigl[f^3(f^2 f_{4x} + 2f_{3x} f f_x - 3f f_x f_{3x} - 3f_x^2 f_{2x} - 3f f_{2x}^2 + 6f_x^2 f_{2x}) \\
+&amp;\qquad\quad - (f^2 f_{3x} - 3f f_x f_{2x} + 2f_x^3)\cdot 3f^2 f_x\Bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f(f^2 f_{4x} - f f_x f_{3x} + 3f_x^2 f_{2x} - 3f f_{2x}^2) - 3f_x(f^2 f_{3x} + 2f_x^3 - 3f f_x f_{2x})\bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f^3 f_{4x} - f^2 f_x f_{3x} + 3f f_x^2 f_{2x} - 3f^2 f_{2x}^2 - 3f^2 f_x f_{3x} - 6f_x^4 + 9f f_x^2 f_{2x}\bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f^3 f_{4x} - 4f^2 f_x f_{3x} + 12f f_x^2 f_{2x} - 3f^2 f_{2x}^2 - 6f_x^4\bigr].
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+P_{4x} + 6P_{xx}^2 &amp;= P_{4x} + 6\left[\frac{f f_{2x} - f_x^2}{f^2}\right]^2 \\
+&amp;= \frac{1}{f^4}\bigl[f^3 f_{4x} - 4f^2 f_x f_{3x} + 12f f_x^2 f_{2x} - 3f^2 f_{2x}^2 - 6f_x^4 + 6f^2 f_{2x}^2 + 6f_x^4 - 12f f_{2x} f_x^2\bigr] \\
+&amp;= \frac{1}{f^4}\bigl[f^3 f_{4x} + 3f^2 f_{2x}^2 - 4f^2 f_x f_{3x}\bigr] \\
+&amp;= \frac{1}{f^2}\bigl[f f_{4x} + 3f_{2x}^2 - 4f_x f_{3x}\bigr].
+\end{aligned}$$
+Then (2) becomes $P_{xt} + 6P_{xx}^2 + P_{4x} + \gamma P_{yy} = 0$:
+$$\begin{aligned}
+&amp;\Rightarrow \frac{f f_{xt} - f_x f_t}{f^2} + \frac{1}{f^2}\bigl[f f_{4x} + 3f_{2x}^2 - 4f_x f_{3x}\bigr] + \frac{\gamma}{f^2}\bigl[f f_{2y} - f_y^2\bigr] = 0 \\
+&amp;\Rightarrow (f f_{xt} - f_x f_t) + (f f_{4x} + 3f_{2x}^2 - 4f_x f_{3x}) + \gamma(f f_{2y} - f_y^2) = 0.
+\end{aligned}$$
+Multiply both sides by $2$ (for getting quadratic form and then HBT):
+$$\begin{aligned}
+&amp;\Rightarrow 2(f f_{xt} - f_x f_t) + 2(f f_{4x} + 3f_{2x}^2 - 4f_x f_{3x}) + 2\gamma(f f_{2y} - f_y^2) = 0 \quad [\text{Quadratic form}] \\
+&amp;\Rightarrow D_x D_t(f \cdot f) + D_x^4(f \cdot f) + \gamma D_y^2(f \cdot f) = 0 \qquad (\text{Details in KdV HBT}) \\
+&amp;\Rightarrow (D_x D_t + D_x^4 + \gamma D_y^2)(f \cdot f) = 0. \qquad [\text{Hirota Bilinear form of KP equation}]
+\end{aligned}$$</p>
+        </section><section id="part-f-truncated-painlev-e" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Part F: Truncated Painlev\'e</span><a class="sec-link" href="#part-f-truncated-painlev-e" aria-label="Link to this section">#</a></h2>
+          <p>Expansion for KdV Equation</p>
+<div class="thm-box"><strong>Problem.</strong> Demonstrate that the KdV equation is Painlev\'e integrable. Obtain the tau-function ($\tau$) using the truncated Painlev\'e expansion.</div>
+<div class="proof-box"><strong>Solution.</strong> We begin with the Korteweg–de Vries (KdV) equation:
+\[
+u_t + 6u u_x + u_{xxx} = 0. \tag{1}
+\]
+Assume the truncated expansion
+\[
+u(x,t) = \frac{u_0(x,t)}{\phi(x,t)^2} + \frac{u_1(x,t)}{\phi(x,t)} + u_2(x,t), \tag{2}
+\]
+where $\phi(x,t) = 0$ defines the movable singular manifold.
+
+Then,
+$$\begin{aligned}
+u_t &amp;= \frac{u_{0t}}{\phi^2} - \frac{2u_0 \phi_t}{\phi^3} + \frac{u_{1t}}{\phi} - \frac{u_1}{\phi^2}\phi_t + u_{2t}, \\
+u_x &amp;= \frac{u_{0x}}{\phi^2} - \frac{2u_0}{\phi^3}\phi_x + \frac{u_{1x}}{\phi} - \frac{u_1}{\phi^2}\phi_x + u_{2x}, \\
+u_{xx} &amp;= \frac{\phi^2 u_{0xx} - u_{0x}\cdot 2\phi\phi_x}{\phi^4} - \frac{\phi^3[2u_0\phi_{xx} + 2\phi_x u_{0x}] - 2u_0\phi_x\cdot 3\phi^2\phi_x}{\phi^6} \\
+&amp;\quad + \frac{\phi u_{1xx} - u_{1x}\phi_x}{\phi^2} - \frac{\phi^2(u_1\phi_{xx} + \phi_x u_{1x}) - 2\phi u_1\phi_x^2}{\phi^4} + u_{2xx} \\
+&amp;= \frac{u_{0xx}}{\phi^2} - \frac{2u_{0x}\phi_x}{\phi^3} - \frac{2u_{0x}\phi_x}{\phi^3} + \frac{u_{1xx}}{\phi} - \frac{u_{1x}\phi_x}{\phi^2} - \frac{u_{1x}\phi_x}{\phi^2} \\
+&amp;\quad - \frac{2u_0\phi_{xx}}{\phi^3} - \frac{u_1}{\phi^2}\phi_{xx} + u_{2xx} + \frac{6u_0}{\phi^4}\phi_x^2 + \frac{2}{\phi^3}u_1\phi_x^2 \\
+&amp;= \frac{u_{0xx}}{\phi^2} - \frac{2u_0\phi_{xx}}{\phi^3} + \frac{6u_0}{\phi^4}\phi_x^2 - \frac{4u_{0x}\phi_x}{\phi^3} + \frac{u_{1xx}}{\phi} - \frac{2u_{1x}\phi_x}{\phi^2} - \frac{u_1\phi_{xx}}{\phi^2} + \frac{2}{\phi^3}u_1\phi_x^2 + u_{2xx}.
+\end{aligned}$$
+Differentiating again,
+$$\begin{aligned}
+u_{xxx} &amp;= \frac{u_{0xxx}}{\phi^2} - 6\frac{u_{0xx}\phi_x}{\phi^3} - 6\frac{u_{0x}\phi_{xx}}{\phi^3} + 18\frac{u_{0x}\phi_x^2}{\phi^4} - \cdots \quad (\text{terms involving } u_0, u_1, u_2),
+\end{aligned}$$
+with the leading singular terms:
+\[
+u_{xxx} \sim \frac{12u_{0x}}{\phi^4}\phi_x^2 + \frac{6u_{0x}}{\phi^4}\phi_x^2 - 24\frac{u_0}{\phi^5}\phi_x^3 + 12\frac{u_0}{\phi^4}\phi_x\phi_{xx} + \frac{6u_0}{\phi^4}\phi_x\phi_{xx} - 6\frac{u_1}{\phi^4}\phi_x^3.
+\]
+
+
+Substituting these into (1) (KdV equation) and comparing the coefficients of like powers of $\phi$, we get:
+$$\begin{aligned}
+&amp;\frac{u_{0t}}{\phi^2} - \frac{2u_0\phi_t}{\phi^3} + \frac{u_{1t}}{\phi} - \frac{u_1}{\phi^2}\phi_t + u_{2t} \\
+&amp;\quad + 6\left[\left(\frac{u_0}{\phi^2} + \frac{u_1}{\phi} + u_2\right)\left(\frac{u_{0x}}{\phi^2} - \frac{2u_0}{\phi^3}\phi_x + \frac{u_{1x}}{\phi} - \frac{u_1}{\phi^2}\phi_x + u_{2x}\right)\right] \\
+&amp;\quad + \left[\frac{12u_{0x}}{\phi^4}\phi_x^2 + \frac{6u_{0x}}{\phi^4}\phi_x^2 - 24\frac{u_0}{\phi^5}\phi_x^3 + 12\frac{u_0}{\phi^4}\phi_x\phi_{xx} + \frac{6u_0}{\phi^4}\phi_x\phi_{2x} - 6\frac{u_1}{\phi^4}\phi_x^3\right] = 0.
+\end{aligned}$$
+<em>(Note: $12u_{0x}\phi_x^2 + 6u_{0x}\phi_x^2 = 18u_{0x}\phi_x^2$ and $12u_0\phi_x\phi_{xx} + 6u_0\phi_x\phi_{2x} = 18u_0\phi_x\phi_{2x}$.)</em>
+
+<strong>Coefficient of $\dfrac{1}{\phi^5}$:</strong>
+$$\begin{aligned}
+6\cdot u_0 \cdot (-2u_0\phi_x) - 24u_0\phi_x^3 &amp;= 0 \\
+\Rightarrow -12u_0^2\phi_x - 24u_0\phi_x^3 &amp;= 0 \\
+\Rightarrow \boxed{u_0 = -2\phi_x^2}.
+\end{aligned}$$
+
+<strong>Coefficient of $\dfrac{1}{\phi^4}$:</strong>
+$$\begin{aligned}
+6(u_0 u_{0x} - u_0 u_1 \phi_x - 2u_0 u_1 \phi_x) + 18u_{0x}\phi_x^2 + 18u_0\phi_x\phi_{xx} - 6u_1\phi_x^3 &amp;= 0 \\
+\Rightarrow -18u_0\phi_x u_1 + 6u_0 u_{0x} + 18u_{0x}\phi_x^2 + 18u_0\phi_x\phi_{xx} - 6u_1\phi_x^3 &amp;= 0 \\
+\Rightarrow (-18u_0\phi_x - 6\phi_x^3)u_1 + 6(-2\phi_x^2)(-4\phi_x\phi_{xx}) + 18(-2\phi_x^2)\phi_x\phi_{xx} + 18\underbrace{(-2\phi_x^2)_x}_{-4\phi_x\phi_{2x}}\phi_x^2 &amp;= 0 \\
+\Rightarrow (-18u_0\phi_x - 6\phi_x^3)u_1 + 48\phi_x^3\phi_{xx} - 36\phi_x^3\phi_{xx} - 72\phi_x^3\phi_{xx} &amp;= 0 \\
+\Rightarrow -18(-2\phi_x^2)\phi_x u_1 - 6\phi_x^3 u_1 - 60\phi_x^3\phi_{xx} &amp;= 0 \\
+\Rightarrow \phi_x^3(30 u_1 - 60\phi_{xx}) &amp;= 0 \\
+\Rightarrow \boxed{u_1 = 2\phi_{xx}}.
+\end{aligned}$$
+
+
+Then (2) becomes
+$$\begin{aligned}
+u &amp;= \frac{u_0}{\phi^2} + \frac{u_1}{\phi} + u_2 \\
+&amp;= \frac{-2\phi_x^2}{\phi^2} + \frac{2\phi_{xx}}{\phi} \qquad [\because u_2 \text{ satisfies the KdV equation, we can treat } u_2 \text{ as zero}] \\
+&amp;= 2\frac{\phi\phi_{xx} - \phi_x^2}{\phi^2} \\
+&amp;= 2\frac{\partial}{\partial x}\left(\frac{\phi_x}{\phi}\right) \\
+&amp;= 2\frac{\partial^2}{\partial x^2}\bigl(\ln(\phi)\bigr).
+\end{aligned}$$
+So, $u$ also supports Painlev\'e analysis.
+
+The function $u$ is called the $\tau$-function as it generates soliton solutions and plays an important role in the theoretical framework of Hirota's method.
+
+Hirota (1971) introduced this new dependent variable $u$ by $2\partial_x^2(\log f)$, which also supports Painlev\'e analysis.</div>
+        </section>

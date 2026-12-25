@@ -1,0 +1,114 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Tensor Lecture Notes 1 2023 24</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> <strong><u>Lecture – 1</u></strong><br>
+     (Transcribed from handwritten notes: <em>Tensor Lecture Notes 1 (2023–24).pdf</em>)</p>
+<p>“Tensor” is a generalization of vector. Let us first see what property of vector is there that can be viewed from a different angle.</p>
+<figure class="note-fig"><img src="/notes/svg/tensor-lecture-notes-1-2023-24_fig1.svg" alt="Figure 1 in Tensor Lecture Notes 1 (2023–24)" width="196" height="170" loading="lazy" decoding="async"></figure><p>First, we consider vectors in the two-dimensional space $E_2$. Notice that, we are using $E_2$ in place of $\mathbb{R}^2$. This is just a convention in tensor calculus.</p>
+<p>Later, we shall see many other such notational conventions.</p>
+<p>Let us consider Fig. 1., where two points $P$ and $Q$ with respective co-ordinates $(y_1, y_2)$ and $(x_1, x_2)$ have been marked.</p>
+<p>[Note the unusual choice of co-ordinates; instead of $(x_1, y_1)$ or $(x_1, y_2)$, we are considering $(y_1, y_2)$ and $(x_1, x_2)$.]</p>
+<p>Now, in the rectangular cartesian co-ordinates, the position vector of $\overrightarrow{PQ}$ is marked as $(x_1 - y_1,\, x_2 - y_2)$.</p>
+<p>Let
+$$
+    z_i = x_i - y_i \,;\quad i = 1, 2.
+$$</p>
+<p>Now, we wish to see how does this co-ordinate change under some change of co-ordinates from $O x_1 x_2$ to something else.</p>
+<p>For that, we first consider something called an “orthogonal transformation of co-ordinate axes”. This is given by the following set of equations:—</p>
+<p>\[
+\left.
+\begin{aligned}
+    \bar{x}_1 &amp;= a_{11} x_1 + a_{12} x_2 + b_1 \\
+    \bar{x}_2 &amp;= a_{21} x_1 + a_{22} x_2 + b_2
+\end{aligned}
+\right\} \qquad \text{--- (2)}
+\]
+where the matrix $A = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix}$ is “orthogonal” i.e., $A^t A = I$ and $\det(A) = 1$, with determinant $1$.</p>
+<p>Using summation notation, (2) can be expressed as follows:
+\[
+    \bar{x}_i = \sum_{j=1}^{2} a_{ij} x_j + b_i \qquad \text{--- (3)}
+\]</p>
+<p>We denote the respective co-ordinates of $Q$ and $P$ in the new co-ordinate system by $(\bar{x}_1, \bar{x}_2)$ and $(\bar{y}_1, \bar{y}_2)$. Then the vector $\overrightarrow{PQ}$ in this new co-ordinate system is given by $(\bar{x}_1 - \bar{y}_1,\, \bar{x}_2 - \bar{y}_2)$. Let
+\[
+    \bar{z}_i = \bar{x}_i - \bar{y}_i \qquad \text{--- (4)}
+\]
+$i = 1, 2$.</p>
+<p>Hence, we have
+$$\begin{aligned}
+    \bar{x}_i - \bar{y}_i
+    &amp;= \sum_{j=1}^{2} (a_{ij} x_j + b_i) - \sum_{j=1}^{2} (a_{ij} y_j + b_i) \qquad \text{(Using (3))}^{\text{*}} \\
+    &amp;= \sum_{j=1}^{2} a_{ij}(x_j - y_j) = \sum_{j=1}^{2} a_{ij} z_j.
+\end{aligned}$$
+<sup>*</sup><em>Transcription note: The handwritten line encloses $a_{ij}x_j + b_i$ and $a_{ij}y_j + b_i$ inside $\sum_{j=1}^2$; $b_i$ cancels identically in both conventions.</em></p>
+<p>Using (4), we can write
+\[
+    \bar{z}_i = \sum_{j=1}^{2} a_{ij} z_j \qquad \text{--- (5)}
+\]</p>
+<p>From (3), using partial derivatives, we can write $a_{ij} = \dfrac{\partial \bar{x}_i}{\partial x_j}$. Hence (5) becomes
+\[
+    \boxed{\bar{z}_i = \sum_{j=1}^{2} \frac{\partial \bar{x}_i}{\partial x_j}\, z_j} \qquad \text{--- (6)}
+\]</p>
+
+<p> <em>[Handwritten page 2 / PDF page 3]</em></p>
+<p>Equation (6) tells us that when an orthogonal change of co-ordinates is made, then the co-ordinates (or, sometimes referred to as components) of a vector obey the rule $\bar{z}_i = \sum_{j=1}^{2} \frac{\partial \bar{x}_i}{\partial x_j} z_j$. This offers us another point of view to visualize a vector. Instead of starting from the definition of a vector in terms of ordered pairs and then deducing equation (6), we go the other way round. That is to say, we may now define a vector in $E_2$ as an “object” whose components in a given rectangular cartesian co-ordinate system obey equation (6) when an orthogonal change of co-ordinates is made.</p>
+<p>This point of view allows us to vastly generalize this notion. We can stop bothering us with the co-ordinates of an object in $E_2$ and start being curious about the rule (like that given in equation (6)) that governs the objects under an orthogonal transformation of co-ordinates.</p>
+<p>Now, we consider an object arising from two vectors in $E_2$.</p>
+<p>Let $A_i$ and $B_j$ be two vectors in $E_2$ and let the components of an object be $A_1 B_1$, $A_1 B_2$, $A_2 B_1$ and $A_2 B_2$ in a cartesian system of co-ordinates.</p>
+<p>After an orthogonal transformation of co-ordinates, let the components of $A_i$ and $B_j$ be $\bar{A}_i$ and $\bar{B}_j$, respectively.</p>
+<p>Then we have, by (5),
+\[
+    \bar{A}_i = \sum a_{ik} A_k \quad \text{and} \quad \bar{B}_j = \sum a_{jl} B_l \,;\qquad k, l = 1, 2.
+\]</p>
+<p>Hence, we obtain
+\[
+    \bar{A}_i \bar{B}_j = \sum a_{ik} a_{jl} A_k B_l \qquad \text{--- (7)}
+\]</p>
+<p>Now, for the sake of brevity, let $\bar{C}_{ij} = \bar{A}_i \bar{B}_j$ and $C_{kl} = A_k B_l$.</p>
+<p>Thus (7) becomes
+\[
+    \bar{C}_{ij} = \sum a_{ik} a_{jl} C_{kl}.
+\]</p>
+<p>Using $a_{ik} = \dfrac{\partial \bar{x}_i}{\partial x_k}$ and $a_{jl} = \dfrac{\partial \bar{x}_j}{\partial x_l}$, we can rewrite the above equation as
+\[
+    \bar{C}_{ij} = \sum \frac{\partial \bar{x}_i}{\partial x_k} \frac{\partial \bar{x}_j}{\partial x_l}\, C_{kl} \qquad \text{--- (8)}
+\]</p>
+<p>Extending the notion of a vector, we can define an object in $E_2$ whose components are given by $C_{kl}$ and is transformed to $\bar{C}_{ij}$ under an orthogonal transformation of co-ordinates and $\bar{C}_{ij}$ is related to $C_{kl}$ via equation (8).</p>
+<p>Exactly following the same line of calculation, we can investigate an object in $E_2$ arising out of three vectors as follows.</p>
+
+<p> <em>[Handwritten page 3 / PDF page 5]</em></p>
+<p>Consider three vectors $A_i$, $B_j$ and $C_k$ in $E_2$. Let the components of an object be $A_1 B_1 C_1$, $A_1 B_1 C_2$, $A_1 B_2 C_1$, $A_1 B_2 C_2$, $A_2 B_2 C_2$, $A_2 B_1 C_2$, $A_2 B_2 C_1$ and $A_2 B_1 C_1$.</p>
+<p>After an orthogonal change of co-ordinates, let the components of $A_i$, $B_j$ and $C_k$ be $\bar{A}_i$, $\bar{B}_j$ and $\bar{C}_k$, respectively.</p>
+<p>Again, by (5), we can write
+\[
+    \bar{A}_i = \sum a_{il} A_l \,;\quad \bar{B}_j = \sum a_{jm} B_m \quad \text{and} \quad \bar{C}_k = \sum a_{kp} C_p \,;\qquad l, m, p = 1, 2.
+\]</p>
+<p>Multiplying the expressions of $\bar{A}_i$, $\bar{B}_j$ and $\bar{C}_k$ as obtained in (9)<sup>*</sup>, we get
+\[
+    \underbrace{\bar{A}_i \bar{B}_j \bar{C}_k}_{\text{Call this } \bar{d}_{ijk}}
+    = \sum a_{il} a_{jm} a_{kp} \underbrace{A_l B_m C_p}_{\text{Call this } d_{lmp}}
+    \qquad \text{--- (9)}
+\]
+<sup>*</sup><em>Transcription note: The handwritten note writes “in (9)” referring to the equations immediately above, and the left underbrace omits the overbar on $d_{ijk}$ before writing $\bar{d}_{ijk}$ on the next line.</em></p>
+<p>Hence (9) becomes
+\[
+    \bar{d}_{ijk} = \sum a_{il} a_{jm} a_{kp} d_{lmp}.
+\]</p>
+<p>Writing in terms of partial derivatives, we have
+\[
+    \boxed{\bar{d}_{ijk} = \sum \frac{\partial \bar{x}_i}{\partial x_l} \frac{\partial \bar{x}_j}{\partial x_m} \frac{\partial \bar{x}_k}{\partial x_p}\, d_{lmp}} \qquad \text{--- (10)}
+\]</p>
+<p>Hence we can consider an object whose components obey equation (10).</p>
+<p>If we continue our investigation starting with $n$ vectors instead of just one, two or three, then we arrive at an equation similar to (10) as the one given below:—
+\[
+    \boxed{\bar{D}_{i_1 i_2 \ldots i_n} = \sum \frac{\partial \bar{x}_{i_1}}{\partial x_{j_1}} \frac{\partial \bar{x}_{i_2}}{\partial x_{j_2}} \cdots \frac{\partial \bar{x}_{i_n}}{\partial x_{j_n}}\, D_{j_1 j_2 \ldots j_n}} \qquad \text{--- (11)}
+\]</p>
+<p>Now, if we closely look at (6), (8), (10), (11), we notice that the coefficients of the components involve mixed partial derivatives
+\[
+    \frac{\partial \bar{x}_i}{\partial x_j},\quad
+    \frac{\partial \bar{x}_i}{\partial x_k} \frac{\partial \bar{x}_j}{\partial x_l},\quad
+    \frac{\partial \bar{x}_i}{\partial x_l} \frac{\partial \bar{x}_j}{\partial x_m} \frac{\partial \bar{x}_k}{\partial x_p} \quad \text{etc.}
+\]</p>
+<p>Depending on the number of such mixed partial derivatives, we classify tensors by their ranks. Thus
+\[
+    \boxed{\text{a vector in } E_2 \text{ is a tensor of rank } 1}
+\]</p>
+        </section>

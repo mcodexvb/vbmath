@@ -1,0 +1,1377 @@
+<section id="topological-vector-spaces-tvs" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Topological Vector Spaces (TVS)</span><a class="sec-link" href="#topological-vector-spaces-tvs" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Lecture Date:</strong> 19/8/25 (T.B)</p>
+<p> 
+ <strong>Course:</strong> Advanced Functional Analysis I <br>
+<strong>Book:</strong> <em>Functional Analysis</em> — Rudin. <br>
+Let $X$ be a linear space over $\mathbb{C}/\mathbb{R}$. $(X, \tau) \to$ Topological vector space. <br>
+<strong>Prerequisites:</strong> Topology (up to separation axioms): definition, neighborhood (nbd), open set, closed set, closure, continuous function, separation axioms.</p>
+<div class="thm-box"><strong>Definition (Vector Topology and Topological Vector Space).</strong> Let $X$ be a vector space over the field $\Phi$ ($\mathbb{R}$ or $\mathbb{C}$) and $\tau$ be a topology on $X$. Then $\tau$ is said to be a <em>vector topology</em> on $X$ (or $(X,\tau)$ is said to be a <em>topological vector space</em>) if:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $(X,\tau)$ is a $T_1$ space (i.e., every singleton set $\{x\}$ in $X$ is closed).</li><li><strong>(ii)</strong> The vector addition, i.e., $(x,y) \mapsto x+y$, and scalar multiplication, i.e., $(\alpha, x) \mapsto \alpha x$, are continuous, where the topology on $X \times X$ is the product topology $\tau \times \tau$ and the topology on $\Phi \times X$ is the product topology $\tau_\Phi \times \tau$, $\tau_\Phi$ being the usual topology on $\Phi$.</li></ol></div>
+        </section><section id="mathematical-deduction" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Mathematical Deduction</span><a class="sec-link" href="#mathematical-deduction" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 21/8/25 (T.B)</p>
+<div class="thm-box"><strong>Proposition ((1) Continuity of Addition and Scalar Multiplication).</strong> Let $(X, \tau)$ be a topological vector space over $\Phi$. Then:
+
+
+<ol class="note-list custom-list"><li><strong>(A)</strong> For any $(x,y) \in X \times X$ and for any nbd $W$ of $x+y$, there is a nbd $U$ of $x$ and a nbd $V$ of $y$ such that $U + V \subset W$.</li><li><strong>(B)</strong> The continuity of the mapping $(\alpha, x) \mapsto \alpha x$ means that, for given $\alpha \in \Phi$, $x \in X$, and for any nbd $W$ of $\alpha x$, there exist a nbd $V$ of $x$ and a positive real number $r$ such that $\beta V \subset W$, $\forall \beta \in \Phi$ with $|\alpha - \beta| &lt; r$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">(A)</strong> Suppose $(X, \tau)$ is a topological vector space. Here a mapping $f : (X \times X, \tau \times \tau) \to (X, \tau)$ is defined by $f(x,y) = x + y$. We know that $f$ is continuous at $(x,y)$ iff for any nbd $W$ of $f(x,y)$, $\exists$ a nbd $N$ of $(x,y)$ such that $f(N) \subset W$. Now $N$ is a nbd of $(x,y)$ in $(X \times X, \tau \times \tau)$, so $N$ can be expressed as $N = U \times V$ [or contains a basic nbd $U \times V$], where $U$ is a nbd of $x$ and $V$ is a nbd of $y$. So $f$ is continuous iff for any nbd $W$ of $f(x,y) (= x+y)$, $\exists$ a nbd $U$ of $x$ and a nbd $V$ of $y$ such that
+\[
+f(U \times V) \subset W \implies U + V \subset W.
+\]
+
+<strong class="para-h">(B)</strong> Consider the mapping $g : (\Phi \times X, \tau_\Phi \times \tau) \to (X, \tau)$ defined by $g(\alpha, x) = \alpha x$. Now $g$ is continuous at $(\alpha, x)$ iff for any nbd $W'$ of $g(\alpha, x) (= \alpha x)$, $\exists$ a nbd $N'$ of $(\alpha, x)$ such that $g(N') \subset W'$ [handwritten slip wrote $f(N')$], i.e., $\exists$ a nbd $U'$ of $\alpha$ [in $\Phi$] and a nbd $V'$ of $x$ [in $X$] such that
+\[
+g(U' \times V') \subset W' \implies U'V' \subset W'.
+\]
+Since $U'$ is a nbd of $\alpha$ in $(\Phi, \tau_\Phi)$, $\exists\, r &gt; 0$ such that $\{\beta \in \Phi : |\beta - \alpha| &lt; r\} \subset U'$, and hence
+\[
+\{\beta \in \Phi : |\beta - \alpha| &lt; r\} V' \subset W',
+\]
+i.e., $\beta V' \subset W'$ for all $\beta \in \Phi$ with $|\beta - \alpha| &lt; r$. <span class="qed">□</span></div>
+        </section><section id="translation-and-scalar-multiplication-operators" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Translation and Scalar Multiplication Operators</span><a class="sec-link" href="#translation-and-scalar-multiplication-operators" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem ((2)).</strong> Let $(X, \tau)$ be a topological vector space, $a$ be a fixed element in $X$, and $\lambda$ ($\neq 0$) be a fixed scalar. Then the translation operator $T_a$ and the scalar multiplication operator $M_\lambda$, given by
+\[
+T_a(x) = x + a \quad \text{and} \quad M_\lambda(x) = \lambda x, \qquad \forall x \in X,
+\]
+are homeomorphisms.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $T_a(x) = T_a(y) \implies x + a = y + a \implies x = y$. Thus $T_a$ is one-one.
+
+Again, $M_\lambda(x) = M_\lambda(y) \implies \lambda x = \lambda y \implies x = y$ [since $\lambda \neq 0$]. Therefore, $M_\lambda$ is one-one.
+
+Now, for any $x \in X$, we have $x - a,\, \lambda^{-1} x \in X$. Then $T_a(x - a) = x - a + a = x$. Therefore, $T_a$ is onto. Similarly, $M_\lambda$ is also onto [since $M_\lambda(\lambda^{-1}x) = \lambda(\lambda^{-1}x) = x$]. Thus $T_a$ and $M_\lambda$ both are bijective.
+
+Now we show that $T_a$ is continuous at $x \in X$. Let us take a nbd $W$ of $x + a$. Since the mapping $(x,y) \mapsto x + y$ is continuous, we get a nbd $U$ of $x$ and a nbd $V$ of $a$ such that
+\[
+U + V \subset W \implies U + a \subset W \quad (\because a \in V) \implies T_a(U) \subset W \implies T_a \text{ is continuous at } x \in X.
+\]
+Since $x$ is arbitrary, $T_a$ is continuous on $X$.
+
+Next, we consider the mapping $M_\lambda : X \to X$ given by $M_\lambda(x) = \lambda x$. Let us choose a nbd $W'$ of $\lambda x$. Since the mapping $(\lambda, x) \mapsto \lambda x$ is continuous, we get a nbd $U'$ of $x$ and a real number $r &gt; 0$ such that $\beta U' \subset W'$, $\forall \beta$ with $|\beta - \lambda| &lt; r$. So, in particular, we have $\lambda U' \subset W'$, i.e., $M_\lambda(U') \subset W' \implies M_\lambda$ is continuous on $X$.
+
+ 
+ <strong>Lecture Date:</strong> 22/8/25 (T.B)
+
+Since $T_a$ and $M_\lambda$ are bijective, $T_a^{-1}$ and $M_\lambda^{-1}$ exist. Clearly $T_a^{-1} = T_{-a}$ [since $T_a(x - a) = x - a + a = x$] and $M_\lambda^{-1} = M_{1/\lambda}$ are continuous. Thus $T_a$ and $M_\lambda$ are homeomorphisms. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> 
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> Since the translation operator $T_a$ and the multiplication operator $M_\lambda$ ($\lambda \neq 0$) are homeomorphisms, a set $E \subset X$ is open iff $E + a$ and $\lambda E$ are open.</li><li><strong>(2)</strong> $V$ is a nbd of $\theta$ iff $V + a$ is a nbd of $a$, for $a \in X$.</li></ol></div>
+        </section><section id="some-basic-algebraic-definitions-over-a-topological-vector-space" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Some Basic Algebraic Definitions over a Topological Vector Space</span><a class="sec-link" href="#some-basic-algebraic-definitions-over-a-topological-vector-space" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> Let $(X, \tau)$ be a topological vector space over $\Phi$.
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> A subset $C$ of $X$ is said to be <em>convex</em> if $tx + (1-t)y \in C$ $\forall x, y \in C$ and $\forall t \in [0,1]$ (i.e., $tC + (1-t)C \subset C$ $\forall t \in [0,1]$).</li><li><strong>(2)</strong> A subset $B$ of $X$ is said to be <em>balanced</em> if $\alpha B \subset B$ $\forall$ scalars $\alpha$ with $|\alpha| \le 1$.</li><li><strong>(3)</strong> A subset $S$ of $X$ is said to be <em>symmetric</em> if $S = -S$, i.e., $x \in S \implies -x \in S$.</li><li><strong>(4)</strong> A subset $G$ of $X$ is said to be <em>absorbing</em> if for any $x \in X$, $\exists\, t &gt; 0$ such that $x \in tG$.</li><li><strong>(5)</strong> A subset $E$ of $X$ is said to be <em>bounded</em> if for any nbd $V$ of $\theta$, $\exists\, t &gt; 0$ such that $E \subset sV$ for all $s \ge t$.</li><li><strong>(6)</strong> A metric $d$ on $X$ is said to be <em>invariant</em> if $d(x+u, y+u) = d(x,y)$ $\forall x, y, u \in X$.</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> 
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> <em>Balanced set:</em> Any interval (open or closed) [centered at $0$, e.g., $(-a,a)$ or $[-a,a]$] in the TVS $(\mathbb{R}, \tau_u)$ is balanced.</li><li><strong>(2)</strong> <em>Symmetric set:</em> Any nbd of the form $(-\varepsilon, \varepsilon)$ ($\varepsilon &gt; 0$) in $\mathbb{R}$ is an example of a symmetric subset.</li><li><strong>(3)</strong> <em>Absorbing set:</em> Any subset [specifically, any non-degenerate interval containing $0$] in $\mathbb{R}$.</li><li><strong>(4)</strong> <em>Invariant metric:</em> The usual metric $d(x,y) = |x-y|$ on $\mathbb{R}$.</li></ol></div>
+        </section><section id="some-topological-definitions-on-tvs" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Some Topological Definitions on TVS</span><a class="sec-link" href="#some-topological-definitions-on-tvs" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> Let $(X, \tau)$ be a TVS.
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> $X$ is said to be <em>locally convex</em> if $X$ has a nbd base of $\theta$ consisting of convex sets.</li><li><strong>(2)</strong> $X$ is said to be <em>locally compact</em> if there is a nbd $V$ of $\theta$ such that $\overline{V}$ is compact.</li><li><strong>(3)</strong> $X$ is said to be <em>locally bounded</em> if there is a bounded nbd of $\theta$.</li><li><strong>(4)</strong> $X$ is said to be an <em>F-space</em> if there is a complete invariant metric $d$ on $X$ compatible with the topology $\tau$ of $X$.</li><li><strong>(5)</strong> $X$ is said to be a <em>Frechet space</em> if $X$ is a locally convex F-space.</li><li><strong>(6)</strong> $X$ is said to satisfy the <em>Bolzano–Weierstrass property</em> (Heine–Borel property) if every closed bounded set in $X$ is compact.</li></ol></div>
+<p> <strong>Lecture Date:</strong> 26/8/25 (T.B)</p>
+<div class="thm-box"><strong>Example.</strong> 
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> <em>Locally convex:</em> Since every nbd base of $\theta$ in $\mathbb{R}$ consists of convex sets [open intervals], $\mathbb{R}$ is locally convex.</li><li><strong>(2)</strong> <em>Locally compact:</em> $X = \mathbb{R}$ is locally compact.</li><li><strong>(3)</strong> <em>F-space:</em> Let $X = \mathbb{R}$, $\tau = \tau_u$, $d(x,y) = |x-y|$. Then $(\mathbb{R}, d)$ is a complete metric space, $d$ is invariant, and the topology with respect to $d$ is compatible with the usual topology $\tau$ of $X$.</li></ol></div>
+        </section><section id="separation-properties-of-tvs" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Separation Properties of TVS</span><a class="sec-link" href="#separation-properties-of-tvs" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem ((3)).</strong> Let $(X, \tau)$ be a topological vector space, $K$ be a compact subset, and $C$ be a closed subset of $X$. If further $K \cap C = \emptyset$, then $\exists$ a nbd $V$ of $\theta$ such that
+\[
+(K + V) \cap (C + V) = \emptyset.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First we show that for any nbd $W$ of $\theta$, there exists a symmetric nbd $U$ of $\theta$ such that $U + U \subset W$.
+
+In fact, from the continuity of the mapping $(x,y) \mapsto x + y$ at $(\theta, \theta)$, we get nbds $V_1$ and $V_2$ of $\theta$ such that $V_1 + V_2 \subset W$. Let
+\[
+U = V_1 \cap V_2 \cap (-V_1) \cap (-V_2).
+\]
+Clearly $U = -U$. Then $U$ is a symmetric nbd of $\theta$ such that $U + U \subset W$.
+
+Repeating the above process, we get a symmetric nbd $U'$ of $\theta$ such that $U' + U' \subset U$, hence
+\[
+U' + U' + U' + U' \subset W.
+\]
+
+Let $x \in K$. Then $x \in X \setminus C$. Since $C$ is closed, $X \setminus C$ is an open subset of $X$.
+
+ 
+ <strong>Lecture Date:</strong> 27/8/25 (T.B)
+
+So there exists a nbd $W_x$ of $\theta$ such that $W_x + x \subset X \setminus C$ [handwritten slip wrote ‘$=$’]. Since $W_x$ is a nbd of $\theta$, by the same argument as above, there exists a symmetric nbd $V_x$ [which may be taken open] such that
+\[
+V_x + V_x + V_x + V_x \subset W_x.
+\]
+Now, $\{x + V_x : x \in K\}$ is a collection of [open] nbds which covers $K$. Since $K$ is compact, there exists a finite subcover, say
+\[
+\{x_1 + V_{x_1},\, x_2 + V_{x_2},\, \dots,\, x_n + V_{x_n}\},
+\]
+which covers $K$. Put
+\[
+V = \bigcap_{i=1}^{n} V_{x_i};
+\]
+then $V$ is a nbd of $\theta$. Now,
+$$\begin{aligned}
+K + V &amp;\subset \left(\bigcup \{x_i + V_{x_i} : i = 1, 2, \dots, n\}\right) + V \\
+&amp;= \bigcup \{x_i + V_{x_i} + V : i = 1, 2, 3, \dots, n\} \\
+&amp;\subset \bigcup \{x_i + V_{x_i} + V_{x_i} : i = 1, 2, \dots, n\}.
+\end{aligned}$$
+Now from above, we get
+\[
+x_i + V_{x_i} + V_{x_i} + V_{x_i} \subset x_i + W_{x_i} \subset X \setminus C
+\]
+\[
+\implies (x_i + V_{x_i} + V_{x_i} + V_{x_i}) \cap C = \emptyset
+\]
+\[
+\implies (x_i + V_{x_i} + V_{x_i}) \cap (C + V_{x_i}) = \emptyset \quad [\text{since } V_{x_i} = -V_{x_i}]
+\]
+\[
+\implies (x_i + V_{x_i} + V_{x_i}) \cap (C + V) = \emptyset \quad [\text{since } V \subset V_{x_i}]
+\]
+for each $i = 1, 2, \dots, n$. Therefore,
+\[
+(K + V) \cap (C + V) = \emptyset.
+\]
+This completes the proof of the theorem. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition ((4)).</strong> Every topological vector space is a Hausdorff space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, \tau)$ be a topological vector space and $x, y \in X$ ($x \neq y$). Let us take $K = \{x\}$ and $C = \{y\}$. Then $K$ is a compact subset of $X$ and $C$ is a closed subset of $X$ [since $(X, \tau)$ is $T_1$], and also $K \cap C = \emptyset$. So by the above theorem, it follows that there exists a nbd $V$ of $\theta$ such that
+\[
+(K + V) \cap (C + V) = \emptyset.
+\]
+Now $K + V = x + V$ is a nbd of $x$ and $C + V = y + V$ is a nbd of $y$. Hence $(X, \tau)$ is Hausdorff. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition ((5)).</strong> Every TVS is regular.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, \tau)$ be a TVS. Let $x \in X$ and $F \subset X$ such that $F$ is closed and $x \notin F$. Now we take $K = \{x\}$. Then $K$ is a compact subset of $X$, and also $K \cap F = \emptyset$. From the above theorem, it follows that there exists a nbd $V$ of $\theta$ such that
+\[
+(K + V) \cap (F + V) = \emptyset.
+\]
+Now $K + V^\circ = \{x\} + V^\circ$ (note $V^\circ \subset V$). Then $\{x\} + V^\circ$ is an open set which contains $x$ (with $\{x\} + V^\circ \subset \{x\} + V$), and $F + V^\circ$ is an open set containing $F$. From the above we have
+\[
+(K + V^\circ) \cap (F + V^\circ) = \emptyset \implies (X, \tau) \text{ is regular.}
+\] <span class="qed">□</span></div>
+        </section><section id="closure-interior-and-neighborhood-bases" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Closure, Interior, and Neighborhood Bases</span><a class="sec-link" href="#closure-interior-and-neighborhood-bases" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 28/8/25 (T.B)</p>
+<div class="thm-box"><strong>Theorem ((6)).</strong> Let $(X, \tau)$ be a TVS. Then:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> For $A \subset X$, $\overline{A} = \bigcap \{A + V : V \text{ is any nbd of } \theta\}$.</li><li><strong>(b)</strong> For $A, B \subset X$, $\overline{A} + \overline{B} \subset \overline{A + B}$.</li><li><strong>(c)</strong> If $Y$ is a subspace of $X$, then $\overline{Y}$ is also so.</li><li><strong>(d)</strong> If $C$ ($\subset X$) is convex, then $\overline{C}$ and $C^\circ$ are also so.</li><li><strong>(e)</strong> If $B$ is a balanced subset of $X$, then $\overline{B}$ is also so; and further if $\theta \in B^\circ$, then $B^\circ$ is also balanced.</li><li><strong>(f)</strong> If $A$ is a bounded subset of $X$, then $\overline{A}$ is also bounded.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">(a)</strong> $x \in \overline{A}$ iff every nbd of $x$ intersects $A$, i.e., iff $(x + V) \cap A \neq \emptyset$ for every nbd $V$ of $\theta$, iff $x \in A - V$ for every nbd $V$ of $\theta$. Since $V$ is a nbd of $\theta$, $-V$ is also a nbd of $\theta$. Thus $x \in \overline{A}$ iff $x \in A + U$ for every nbd $U$ ($= -V$) of $\theta$, i.e.,
+\[
+x \in \overline{A} \iff x \in \bigcap \{A + U : U \text{ is any nbd of } \theta\},
+\]
+i.e., $\overline{A} = \bigcap \{A + U : U \text{ is any nbd of } \theta\}$.
+
+<strong class="para-h">(b)</strong> Let $a \in \overline{A}$ and $b \in \overline{B}$, and let $W$ be any nbd of $a + b$ [handwritten note wrote $A+B$]. Since $(x,y) \mapsto x + y$ is continuous, $\exists$ a nbd $U$ of $a$ and a nbd $V$ of $b$ such that $U + V \subset W$. Let $x \in U \cap A$ and $y \in V \cap B$. Then
+\[
+x + y \in (U + V) \cap (A + B).
+\]
+So $(U + V) \cap (A + B) \neq \emptyset \implies W \cap (A + B) \neq \emptyset \implies a + b \in \overline{A + B}$. Hence $\overline{A} + \overline{B} \subset \overline{A + B}$.
+
+<em>Remark:</em> Converse is not true.
+
+<strong class="para-h">(c)</strong> It is known that for any scalar $\lambda$ ($\neq 0$), the multiplication operator $M_\lambda$ is a homeomorphism. So for any subset $A$ of $X$, $M_\lambda(\overline{A}) = \overline{M_\lambda(A)}$, i.e., $\lambda \overline{A} = \overline{\lambda A}$. [For $\lambda = 0$, $0\overline{A} = \{\theta\} = \overline{\{\theta\}} = \overline{0A}$ since $X$ is $T_1$.]
+
+Now, for a subspace $Y$ of $X$ and for any two scalars $\alpha, \beta$, we get
+\[
+\alpha \overline{Y} + \beta \overline{Y} = \overline{\alpha Y} + \overline{\beta Y} \subset \overline{\alpha Y + \beta Y} \quad (\text{by (b)}) \subset \overline{Y} \quad [\text{since } Y \text{ is a linear space}].
+\]
+This implies that $\overline{Y}$ is a subspace of $X$.
+
+<strong class="para-h">(d)</strong> First we prove that $\overline{C}$ is convex. For $t \in [0,1]$, we have
+\[
+t\overline{C} + (1-t)\overline{C} = \overline{tC} + \overline{(1-t)C} \subset \overline{tC + (1-t)C} \subset \overline{C} \quad [\text{since } C \text{ is convex}].
+\]
+Again,
+\[
+tC^\circ + (1-t)C^\circ \subset tC + (1-t)C \quad (\because C^\circ \subset C) \subset C \quad (\because C \text{ is convex}).
+\]
+Since $C^\circ$ is open, $tC^\circ$ and $(1-t)C^\circ$ are also open [for $t \in (0,1)$, and the cases $t = 0, 1$ are trivial], and hence $tC^\circ + (1-t)C^\circ$ is open. Since $tC^\circ + (1-t)C^\circ$ is an open subset of $C$, it follows that $tC^\circ + (1-t)C^\circ \subset C^\circ \implies C^\circ$ is convex.
+
+<strong class="para-h">(e)</strong> We have for any scalar $\alpha$ with $|\alpha| \le 1$,
+\[
+\alpha \overline{B} = \overline{\alpha B} \subset \overline{B} \quad (\because B \text{ is balanced}) \implies \overline{B} \text{ is balanced}.
+\]
+[For $\alpha = 0$, $0\overline{B} = \{\theta\} = \overline{\{\theta\}} = \overline{0B}$ since $X$ is $T_1$.]
+
+Again, $\alpha B^\circ = (\alpha B)^\circ$ [for $\alpha \neq 0$]. If $0 &lt; |\alpha| \le 1$, then $\alpha B \subset B$ [since $B$ is balanced], so $\alpha B^\circ = (\alpha B)^\circ \subset B^\circ$ for $0 &lt; |\alpha| \le 1$. If $\alpha = 0$, then $\alpha B^\circ = \{\theta\} \subset B^\circ$ if $\theta \in B^\circ$. Thus $B^\circ$ is also balanced provided $\theta \in B^\circ$.
+
+<strong class="para-h">(f)</strong> Let $U$ be any nbd of $\theta$. Then $\exists$ a nbd $V$ of $\theta$ such that $\overline{V} \subset U$ [by regularity of TVS, Proposition (5)]. Since $A$ is bounded, $\exists\, t &gt; 0$ such that $A \subset sV$ $\forall s \ge t$. Now,
+\[
+A \subset sV \;\; \forall s \ge t \implies \overline{A} \subset \overline{sV} \;\; \forall s \ge t \implies \overline{A} \subset s\overline{V} \implies \overline{A} \subset sU \;\; \forall s \ge t
+\]
+[handwritten line wrote $sV$, which is a slip for $sU$ since $\overline{V} \subset U$]. Hence $\overline{A}$ is bounded. <span class="qed">□</span></div>
+<p> <strong>Lecture Date:</strong> 29/8/25 (T.B)</p>
+<div class="thm-box"><strong>Theorem ((7)).</strong> Let $(X, \tau)$ be a TVS. Then:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> There is a nbd base of $\theta$ consisting of balanced nbds.</li><li><strong>(b)</strong> If $X$ is locally convex, then there is a nbd base of $\theta$ consisting of convex and balanced nbds.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">(a)</strong> Let $V$ be a nbd of $\theta$. From the continuity of the mapping $(\alpha, x) \mapsto \alpha x$ at $(0, \theta)$, there is $r &gt; 0$ and a nbd $W$ of $\theta$ such that $\alpha W \subset V$, $\forall \alpha$ with $|\alpha| &lt; r$. Let
+\[
+U = \bigcup \{\alpha W : |\alpha| &lt; r\}.
+\]
+Then $U$ is a nbd of $\theta$ such that $U \subset V$. Now we show that $U$ is balanced. For this, choose a scalar $\beta$ such that $|\beta| \le 1$. Then
+\[
+\beta U = \bigcup \{\alpha \beta W : |\alpha| &lt; r\} \subset \bigcup \{\alpha W : |\alpha| &lt; r\} = U
+\]
+(since $|\beta| \le 1$ implies $|\alpha \beta| &lt; r$). So $U$ is a balanced nbd of $\theta$ such that $U \subset V$.
+
+<strong class="para-h">(b)</strong> Let $V$ be a convex nbd of $\theta$. Let
+\[
+A = \bigcap \{\alpha V : |\alpha| = 1\}.
+\]
+Since $V$ is a nbd of $\theta$, by (a) there exists a balanced nbd, say $W$, of $\theta$ such that $W \subset V$. Then for any scalar $\alpha$ with $|\alpha| = 1$, we get $\alpha W = W$. So $W = \alpha W \subset \alpha V$ $\forall \alpha$ with $|\alpha| = 1$, hence
+\[
+W \subset \bigcap \{\alpha V : |\alpha| = 1\} = A.
+\]
+[Also $A \subset V$ by taking $\alpha = 1$.] Since $V$ is convex, $\alpha V$ is also convex. Further, the intersection of convex sets is also convex. So $A$ is convex. Thus $A$ is a convex nbd of $\theta$.
+
+Now we show that $A$ is balanced. Let us choose a scalar $\beta$ with $|\beta| \le 1$. If $\beta = 0$, then $\beta A = \{\theta\} \subset A$. If $\beta \neq 0$, then $\beta$ can be expressed as
+\[
+\beta = \frac{\beta}{|\beta|} \cdot |\beta| = \gamma |\beta|, \qquad \text{where } \gamma = \frac{\beta}{|\beta|}, \quad |\gamma| = 1.
+\]
+Then
+$$\begin{aligned}
+\beta A &amp;= \bigcap \{\beta \alpha V : |\alpha| = 1\} \\
+&amp;= \bigcap \{\gamma |\beta| \alpha V : |\alpha| = 1\} \\
+&amp;= \bigcap \{|\beta| \alpha V : |\alpha| = 1\} \\
+&amp;= |\beta| \bigcap \{\alpha V : |\alpha| = 1\} = |\beta| A = sA,
+\end{aligned}$$
+where $s = |\beta| \in (0,1]$. Since $A$ is convex containing $\theta$, we have $sA \subset A$ for all values of $0 \le s \le 1$. Thus $\beta A = sA \subset A$ for all $|\beta| \le 1$. Thus $A$ is balanced. Hence $A$ is a convex and balanced nbd of $\theta$ contained in $V$. <span class="qed">□</span></div>
+<p> <strong>Lecture Date:</strong> 02/09/25 (K.H)</p>
+<div class="thm-box"><strong>Theorem ((8)).</strong> Let $(X, \tau)$ be a TVS. Then:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> If $V$ is a nbd of $\theta$ and $x$ is any element of $X$, there exists $r = r(x) &gt; 0$ such that $x \in rV$, i.e., $X = \bigcup_{n=1}^{\infty} nV$.</li><li><strong>(b)</strong> Every compact subset of $X$ is bounded.</li><li><strong>(c)</strong> If $V$ is a bounded nbd of $\theta$ and $\{r_n\}$ is a monotonically decreasing sequence of positive real numbers converging to $0$, then $\{r_n V : n = 1, 2, 3, \dots\}$ will be a nbd base of $\theta$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">(a)</strong> By continuity of scalar multiplication at $(0, x)$, for a nbd $V$ of $\theta$, $\exists$ a nbd $W$ of $x$ and $s &gt; 0$ such that $\alpha W \subset V$ $\forall \alpha$ with $|\alpha| &lt; s$. So, in particular, $\alpha x \in V$ for all $\alpha$ with $|\alpha| &lt; s$. Let us choose a real number $r = r(x) &gt; 1/s$. Then we have $r^{-1} x \in V \implies x \in rV$. [Choosing $n \in \mathbb{N}$ with $n &gt; 1/s$ gives $n^{-1}x \in V \implies x \in nV$.] Therefore, $X = \bigcup_{n=1}^{\infty} nV$.
+
+<strong class="para-h">(b)</strong> Let $V$ be a nbd of $\theta$. Then $\exists$ a balanced nbd $W$ of $\theta$ such that $W \subset V$. Let $A$ be a compact subset of $X$. We have to show that $A$ is bounded. Now by using result (a), we get $A \subset \bigcup_{n=1}^{\infty} nW$ [or the open cover $\{nW^\circ\}_{n=1}^{\infty}$]. Since $A$ is compact, $\exists\, n_1 &lt; n_2 &lt; \dots &lt; n_s$ such that
+\[
+A \subset n_1 W \cup n_2 W \cup \dots \cup n_s W.
+\]
+Since $W$ is balanced, $\alpha W \subset W$ for $|\alpha| \le 1$, which implies $(n_i / n_s) W \subset W \implies n_i W \subset n_s W$ for $1 \le i \le s$. Thus $A \subset n_s W$. Also, $A \subset rW$ for all $r \ge n_s$, i.e., $A \subset rV$ $\forall r \ge n_s$ (since $W \subset V$). This implies $A$ is bounded.
+
+<strong class="para-h">(c)</strong> Since $V$ is bounded, for an arbitrary nbd $W$ of $\theta$, $\exists\, r &gt; 0$ such that $V \subset sW$ $\forall s \ge r$. Since $r_n \to 0^+$, $\exists\, n_0 \in \mathbb{N}$ such that $r_n &lt; 1/r$ $\forall n \ge n_0$. So
+\[
+V \subset \frac{1}{r_n} W \quad \forall n \ge n_0.
+\]
+In particular, $V \subset \frac{1}{r_{n_0}} W \implies r_{n_0} V \subset W$. Hence $\{r_n V : n = 1, 2, \dots\}$ is a nbd base of $\theta$. <span class="qed">□</span></div>
+        </section><section id="linear-mappings-and-finite-dimensional-subspaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Linear Mappings and Finite-Dimensional Subspaces</span><a class="sec-link" href="#linear-mappings-and-finite-dimensional-subspaces" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Lecture Date:</strong> 03/09/2025 (T.B)</p>
+<div class="thm-box"><strong>Definition (Linear Mapping, Linear Functional, and Null Space).</strong> Let $X$ and $Y$ be two linear spaces over $\Phi$. A mapping $\Lambda : X \to Y$ is said to be <em>linear</em> if
+\[
+\Lambda(\alpha x + \beta y) = \alpha \Lambda(x) + \beta \Lambda(y) \qquad \forall x, y \in X,\; \forall \alpha, \beta \in \Phi.
+\]
+In particular, if $Y = \Phi$, then $\Lambda$ is called a <em>linear functional</em>.
+
+Define
+\[
+N(\Lambda) = \{x \in X : \Lambda(x) = \theta\}
+\]
+— the <em>null space of $\Lambda$</em>. Clearly $N(\Lambda)$ is a subspace of $X$ and it is called the null space of $\Lambda$.</div>
+<div class="thm-box"><strong>Definition (Uniform Continuity).</strong> A linear mapping $\Lambda : (X, \tau_1) \to (Y, \tau_2)$ is said to be <em>uniformly continuous</em> if for every nbd $W$ of $\theta_Y$, there exists a nbd $V$ of $\theta_X$ such that $\Lambda x - \Lambda y \in W$ whenever $x - y \in V$.</div>
+<div class="thm-box"><strong>Proposition ((9)).</strong> Let $(X, \tau_1)$ and $(Y, \tau_2)$ be two topological vector spaces and $\Lambda : X \to Y$ be a linear mapping. If $\Lambda$ is continuous at $\theta_X$, then it is uniformly continuous and hence continuous on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\Lambda$ is continuous at $\theta_X$, for any nbd $W$ of $\theta_Y$ ($= \Lambda(\theta_X)$), $\exists$ a nbd $V$ of $\theta_X$ such that $\Lambda(V) \subset W$, i.e., for any $x, y \in X$ with $y - x \in V$,
+\[
+\Lambda(y) - \Lambda(x) = \Lambda(y - x) \in W.
+\]
+This implies that $\Lambda$ is uniformly continuous.
+
+Again, for any nbd $\Lambda(x) + W$ of $\Lambda(x)$ [where $W$ is a nbd of $\Lambda(\theta_X)$], $\exists$ a nbd $x + V$ of $x$ ($V$ is a nbd of $\theta_X$) such that $y \in x + V$ implies $\Lambda(y) \in \Lambda(x) + W$. Keeping $x$ fixed, it follows that $\Lambda$ is continuous at $x$. Since $x \in X$ is arbitrary, it follows that $\Lambda$ is continuous on $X$. <span class="qed">□</span></div>
+        </section><section id="continuity-of-linear-functionals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Continuity of Linear Functionals</span><a class="sec-link" href="#continuity-of-linear-functionals" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem ((10)).</strong> Let $(X, \tau)$ be a topological vector space and $\Lambda$ be a non-null linear functional on $X$. Then the following statements are equivalent:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $\Lambda$ is continuous.</li><li><strong>(b)</strong> $N(\Lambda)$ is closed.</li><li><strong>(c)</strong> $N(\Lambda)$ is not dense in $X$.</li><li><strong>(d)</strong> $\Lambda$ is bounded on some nbd of $\theta_X$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">(a) $\implies$ (b)</strong> Suppose (a) holds. Now $N(\Lambda) = \Lambda^{-1}\{0\}$. Since $\{0\}$ is closed and $\Lambda$ is continuous, it follows that $\Lambda^{-1}\{0\} = N(\Lambda)$ is closed in $X$. So (a) $\implies$ (b).
+
+<strong class="para-h">(b) $\implies$ (c)</strong> Suppose (b) holds. Hence $N(\Lambda)$ is closed. If possible, suppose that $N(\Lambda)$ is dense in $X$, i.e., $\overline{N(\Lambda)} = X$, so $N(\Lambda) = X$. This contradicts the fact that $\Lambda$ is non-null. Hence $\overline{N(\Lambda)} \neq X$. So (b) $\implies$ (c).
+
+<strong class="para-h">(c) $\implies$ (d)</strong> Suppose (c) holds. Since $\overline{N(\Lambda)} \neq X$, let us take $x \in X \setminus \overline{N(\Lambda)}$. Since $X \setminus \overline{N(\Lambda)}$ is open, $\exists$ a balanced nbd $V$ of $\theta_X$ such that
+
+ 
+ <strong>Lecture Date:</strong> 4/9/25 (T.B)
+
+\[
+x + V \subset X \setminus \overline{N(\Lambda)}, \quad \text{i.e., } (x + V) \cap N(\Lambda) = \emptyset. \tag{1}
+\]
+If possible, suppose that $\Lambda$ is not bounded on $V$. Since $V$ is balanced and $\Lambda$ is linear, $\Lambda(V)$ is a balanced subset of the scalar field $\Phi$ ($\mathbb{R}$ or $\mathbb{C}$). Since $\Lambda(V)$ is unbounded, it follows that $\Lambda(V) = \Phi$. So there exists $y \in V$ such that $\Lambda(y) = -\Lambda(x)$, i.e., $\Lambda(y + x) = 0$, i.e., $y + x \in N(\Lambda)$. Also $y + x = x + y \in x + V$, i.e., $N(\Lambda) \cap (x + V) \neq \emptyset$, a contradiction to (1). Hence $\Lambda$ is bounded on $V$. Thus (c) $\implies$ (d).
+
+<strong class="para-h">(d) $\implies$ (a)</strong> Suppose (d) holds. Let $\Lambda$ be bounded on some nbd $V$ of $\theta$. So $\exists\, M &gt; 0$ such that $|\Lambda(x)| &lt; M$ $\forall x \in V$. Choose $\varepsilon &gt; 0$ and put $W = \frac{\varepsilon V}{M}$. Then $W$ is a nbd of $\theta$ and $|\Lambda(x)| &lt; \varepsilon$ $\forall x \in W$. Hence $\Lambda$ is continuous at $\theta$, and since $\Lambda$ is linear, $\Lambda$ is continuous on $X$. So (d) $\implies$ (a). <span class="qed">□</span></div>
+        </section><section id="locally-compact-and-finite-dimensional-subspaces" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Locally Compact and Finite-Dimensional Subspaces</span><a class="sec-link" href="#locally-compact-and-finite-dimensional-subspaces" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem ((11)).</strong> Let $(X, \tau)$ be a topological vector space and $Y$ be a locally compact subspace of $X$. Then $Y$ is closed.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $Y$ is locally compact, there is a compact nbd $K$ of $\theta$ in $Y$. Then $\exists$ a nbd $U$ of $\theta$ in $X$ such that $K = U \cap Y$. Then there exists a symmetric nbd $V$ of $\theta$ in $X$ such that $\overline{V} + \overline{V} \subset U$ [by continuity of addition and regularity]. Now we show that for any $x \in X$, $Y \cap (\overline{V} + x)$ is compact.
+
+Take $y_0 \in Y \cap (\overline{V} + x)$ [if empty, it is trivially compact] and choose $y \in Y \cap (\overline{V} + x)$ to be an arbitrary element. Then
+\[
+y - y_0 = (y - x) + (x - y_0) \in \overline{V} + \overline{V} \subset U
+\]
+(since $V$, hence $\overline{V}$, is symmetric). Also $y - y_0 \in Y$ [since $Y$ is a subspace]. Thus $y - y_0 \in Y \cap U = K$, so $y \in K + y_0$. Since $y$ is an arbitrary element of $Y \cap (\overline{V} + x)$, it follows that
+\[
+Y \cap (\overline{V} + x) \subset K + y_0.
+\]
+Since $K$ is compact in $Y$ and the translation mapping is a homeomorphism, $K + y_0$ is also a compact subset of $Y$. Further, $\overline{V} + x$ is closed in $X$. Hence $Y \cap (\overline{V} + x)$ is closed in $Y$. Again, $Y \cap (\overline{V} + x) \subset K + y_0$, so $Y \cap (\overline{V} + x)$ is a closed subset of the compact set $K + y_0$ and hence $Y \cap (\overline{V} + x)$ is compact.
+
+Next, we take $z \in \overline{Y}$. Then $(V + z) \cap Y \neq \emptyset$. Let
+\[
+\mathcal{B} = \{W : W \text{ is a symmetric nbd of } \theta \text{ such that } W \subset V\}.
+\]
+Then $(\overline{W} + z) \cap Y \neq \emptyset$ $\forall W \in \mathcal{B}$ ($\because z \in \overline{Y}$). Now $(\overline{W} + z) \cap Y$ is compact $\forall W \in \mathcal{B}$ (since it is a closed subset of the compact set $(\overline{V} + z) \cap Y$).
+
+Now, the collection $\{(\overline{W} + z) \cap Y : W \in \mathcal{B}\}$ of compact subsets has the finite intersection property [since $\mathcal{B}$ is closed under finite intersections], and hence
+\[
+\bigcap \{(\overline{W} + z) \cap Y : W \in \mathcal{B}\} \neq \emptyset.
+\]
+Let $z' \in \bigcap \{(\overline{W} + z) \cap Y : W \in \mathcal{B}\}$. Then $z' \in Y$ and $z' \in \overline{W} + z$ $\forall W \in \mathcal{B}$, i.e.,
+\[
+z' \in \bigcap \{\overline{W} + z : W \in \mathcal{B}\} = \overline{\{z\}} = \{z\}
+\]
+[since $X$ is $T_1$/Hausdorff and $\mathcal{B}$ is a nbd base at $\theta$]. So $z' \in Y$ and $z' = z$. Since $z' \in Y$, we have $z \in Y$. Hence $\overline{Y} \subset Y$, so $Y$ is closed. <span class="qed">□</span></div>
+<p> <strong>Lecture Date:</strong> 10/9/25 (T.B)</p>
+<div class="thm-box"><strong>Theorem ((12)).</strong> Let $X$ be a topological vector space and $Y$ be a subspace of $X$. If $\dim Y = n$, then:
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> Any isomorphism from $\mathbb{C}^n$ to $Y$ is a homeomorphism.</li><li><strong>(2)</strong> $Y$ is closed.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We prove this theorem by the method of induction. Let $P_n$ denote the properties (1) and (2) for an $n$-dimensional subspace $Y$.
+
+First we prove $P_1$. Then $\dim Y = 1$. Let $f : \mathbb{C} \to Y$ be an isomorphism. Let $f(1) = u$. Then $f(\alpha) = f(\alpha \cdot 1) = \alpha f(1) = \alpha u$. Since scalar multiplication in a topological vector space is continuous, the mapping $f$ is continuous. Again, since $f$ is an isomorphism, $f$ is bijective and hence $f^{-1}$ exists. Again, $N(f^{-1}) = \{\theta\}$, which is a closed set. Hence $f^{-1}$ is continuous [handwritten slip wrote “closed”; by Theorem (10), since $N(f^{-1})$ is closed, $f^{-1}$ is continuous]. Hence $f$ is a homeomorphism. [Since $\mathbb{C}$ is locally compact and $f$ is a homeomorphism, $Y$ is locally compact, hence closed by Theorem (11).] So $P_1$ is true.
+
+Now we suppose that $P_{n-1}$ holds for fixed $n$. So we have to show that $P_n$ holds.
+
+Let $\dim Y = n$ and $f : \mathbb{C}^n \to Y$ be an isomorphism. We know that $\{e_1, \dots, e_n\}$, where $e_i = (0, \dots, 1, \dots, 0)$ ($1$ in the $i$-th place), $i = 1, 2, \dots, n$, is a basis of $\mathbb{C}^n$, and every member $(\alpha_1, \alpha_2, \dots, \alpha_n)$ of $\mathbb{C}^n$ can be expressed as $\sum_{i=1}^n \alpha_i e_i$.
+
+Let $f(e_i) = u_i$, $i = 1, 2, \dots, n$. Then
+\[
+f(\alpha_1, \alpha_2, \dots, \alpha_n) = f\!\left(\sum_{i=1}^n \alpha_i e_i\right) = \sum_{i=1}^n \alpha_i f(e_i) = \sum_{i=1}^n \alpha_i u_i.
+\]
+Now,
+\[
+\sum_{i=1}^n \alpha_i u_i = \theta \implies f(\alpha_1, \alpha_2, \dots, \alpha_n) = \theta \implies (\alpha_1, \alpha_2, \dots, \alpha_n) = (0, \dots, 0) \implies \alpha_i = 0, \quad i = 1, 2, \dots, n.
+\]
+Thus $\{u_1, \dots, u_n\}$ are linearly independent, and therefore $\{u_1, \dots, u_n\}$ is a basis of $Y$.
+
+<em>[Proof continues on page 31 of TB Sir Special_Note.pdf.]</em> <span class="qed">□</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof of Theorem 12 (continued).</span> Let $Y$ be a finite-dimensional subspace of a topological vector space (TVS) $X$ with $\dim Y = n$, and let $\{u_1, \dots, u_n\}$ be a basis of $Y$. Then for each $x \in Y$, there exist unique scalars $\gamma_i(x)$ ($i = 1, \dots, n$) such that
+\[
+  x = \sum_{i=1}^n \gamma_i(x) u_i.
+\]
+Thus each $\gamma_i$ defines a scalar-valued function $\gamma_i : Y \to \mathbb{C}$ (or $\mathbb{K}$). For any $x = \sum_{i=1}^n \gamma_i(x) u_i$, $x' = \sum_{i=1}^n \gamma_i(x') u_i \in Y$ and scalars $\alpha, \beta \in \mathbb{K}$, we have
+\[
+  \alpha x + \beta x' = \sum_{i=1}^n \bigl(\alpha \gamma_i(x) + \beta \gamma_i(x')\bigr) u_i.
+\]
+By uniqueness of the basis representation,
+\[
+  \gamma_i(\alpha x + \beta x') = \alpha \gamma_i(x) + \beta \gamma_i(x') \quad \text{for all } i = 1, \dots, n.
+\]
+Hence each $\gamma_i$ is a linear functional on $Y$.
+
+Consider the null space of $\gamma_i$:
+\[
+  N(\gamma_i) = \{x \in Y : \gamma_i(x) = 0\}
+  = \bigl\{x \in Y : x \text{ is a linear combination of } \{u_1, \dots, u_{i-1}, u_{i+1}, \dots, u_n\}\bigr\}.
+\]
+This is a subspace of $Y$ of dimension $n-1$. By the induction hypothesis $P_{n-1}$, $N(\gamma_i)$ is closed in $Y$ (and in $X$) for every $i = 1, \dots, n$. Therefore, each linear functional $\gamma_i$ is continuous for $i = 1, \dots, n$.
+
+Since linear operations in a TVS are continuous, the map $f : \mathbb{K}^n \to Y$ defined by $f(\alpha_1, \dots, \alpha_n) = \sum_{i=1}^n \alpha_i u_i$ is continuous.
+
+ 
+ <em>[Lecture date: 17/9/2025 (T.B)]</em>
+ 
+
+Furthermore, $f^{-1}(x) = (\gamma_1(x), \dots, \gamma_n(x))$ for all $x \in Y$. Since each coordinate functional $\gamma_i$ is continuous, $f^{-1} : Y \to \mathbb{K}^n$ is continuous. Hence $f$ is a homeomorphism (and a topological isomorphism). Thus $P_n$ holds, and by mathematical induction the proof is complete. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 13).</strong> Every locally compact topological vector space is finite dimensional.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $X$ be a locally compact TVS. Then there exists a neighborhood $V$ of $\theta$ such that $\overline{V}$ is compact. Since every compact subset of a TVS is bounded, $\overline{V}$ is bounded, and hence $V$ is bounded. By the previous result, $\bigl\{\frac{1}{2^n} V\bigr\}_{n=1}^{\infty}$ forms a neighborhood base at $\theta$.
+
+Now the family $\bigl\{x + \frac{1}{2} V : x \in \overline{V}\bigr\}$ is a family of open neighborhoods covering $\overline{V}$ (more generally, $\bigl\{x + \frac{1}{2^n} V : x \in \overline{V}\bigr\}$ covers $\overline{V}$ for each $n \ge 1$). Since $\overline{V}$ is compact, there exists a finite subcover
+\[
+  \Bigl\{x_1 + \frac{1}{2}V, \, x_2 + \frac{1}{2}V, \, \dots, \, x_m + \frac{1}{2}V\Bigr\}
+\]
+of $\overline{V}$. Let $Y = \operatorname{span}\{x_1, x_2, \dots, x_m\}$. Then $\dim Y \le m$ (so $Y$ is finite dimensional). We have
+\[
+  V \subset \overline{V} \subset \bigcup_{i=1}^{m} \Bigl(x_i + \frac{1}{2}V\Bigr) \subset Y + \frac{1}{2}V.
+\]
+Since $Y$ is a linear subspace, $\frac{1}{2}Y = Y$, and therefore
+\[
+  \frac{1}{2}V \subset \frac{1}{2}Y + \frac{1}{2^2}V = Y + \frac{1}{2^2}V.
+\]
+Substituting this into the previous inclusion yields
+\[
+  V \subset Y + Y + \frac{1}{2^2}V \subset Y + \frac{1}{2^2}V.
+\]
+Proceeding inductively, we obtain
+\[
+  V \subset Y + \frac{1}{2^n}V \quad \text{for all } n = 1, 2, 3, \dots.
+\]
+Therefore,
+\[
+  V \subset \bigcap_{n=1}^{\infty} \Bigl(Y + \frac{1}{2^n}V\Bigr) = \overline{Y} = Y,
+\]
+where the last equality holds because $Y$ is finite dimensional and hence closed (by Theorem 12).
+
+Since $V \subset Y$ and $Y$ is a subspace, $kV \subset kY \subset Y$ for all $k = 1, 2, 3, \dots$. Because $V$ is absorbing,
+\[
+  X = \bigcup_{k=1}^{\infty} kV \subset Y.
+\]
+Since $\dim Y$ is finite, it follows that $\dim X$ is finite (and hence $X$ is closed). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 14).</strong> Let $X$ be a TVS and let $E \subset X$. Then the following are equivalent:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $E$ is bounded.</li><li><strong>(b)</strong> If $\{x_n\} \subset E$ and $\{\alpha_n\} \subset \mathbb{C}$ with $\alpha_n \to 0$, then $\alpha_n x_n \to \theta$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">(a) $\implies$ (b):</strong>
+Let $W$ be any neighborhood of $\theta$. Then there exists a balanced neighborhood $V$ of $\theta$ such that $V \subset W$. Since $E$ is bounded, there exists $t_0 &gt; 0$ such that
+\[
+  E \subset sV \quad \text{for all } s \ge t_0.
+\]
+Since $\alpha_n \to 0$, there exists $n_0 \in \mathbb{N}$ such that $|\alpha_n| \le \frac{1}{t_0}$ for all $n \ge n_0$. For any $n \ge n_0$:
+
+
+<ul class="note-list"><li>If $\alpha_n \ne 0$, then $\frac{1}{|\alpha_n|} \ge t_0$, so $E \subset \frac{1}{|\alpha_n|}V$. Since $x_n \in E$, this gives $|\alpha_n| x_n \in V$. Writing
+  \[
+    \alpha_n x_n = \frac{\alpha_n}{|\alpha_n|} \bigl(|\alpha_n| x_n\bigr) \in \frac{\alpha_n}{|\alpha_n|} V,
+  \]
+  and noting that $\bigl|\frac{\alpha_n}{|\alpha_n|}\bigr| = 1$ and $V$ is balanced, we get $\alpha_n x_n \in V \subset W$.</li><li>If $\alpha_n = 0$, then $\alpha_n x_n = \theta \in W$.</li></ul>
+
+
+Thus $\alpha_n x_n \in W$ for all $n \ge n_0$, so $\alpha_n x_n \to \theta$.
+
+ 
+ <em>[Lecture date: 12/9/25 (T.B)]</em>
+ 
+
+<strong class="para-h">(b) $\implies$ (a):</strong>
+Suppose to the contrary that (a) does not hold, i.e., $E$ is not bounded. Then there exists a neighborhood $V$ of $\theta$ such that for every $n \in \mathbb{N}$, $E \not\subset nV$. Hence for each $n \in \mathbb{N}$, there exists $x_n \in E \setminus nV$. Then $\{x_n\} \subset E$ and $\frac{1}{n} \to 0$, but $\frac{1}{n} x_n \notin V$ for all $n \ge 1$. Therefore $\frac{1}{n} x_n \not\to \theta$, contradicting (b). Hence $E$ is bounded. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 15).</strong> Let $X$ be a TVS metrizable by an invariant metric $d$. Then:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $d(nx, \theta) \le n\, d(x, \theta)$ for all $x \in X$ and $n \in \mathbb{N}$.</li><li><strong>(b)</strong> If $\{x_n\} \to \theta$, then there exists a sequence $\{\gamma_n\}$ of scalars such that $\gamma_n \to \infty$ and $\{\gamma_n x_n\} \to \theta$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">(a):</strong>
+By the triangle inequality and translation invariance of $d$,
+$$\begin{aligned}
+  d(nx, \theta) &amp;\le d\bigl(nx, (n-1)x\bigr) + d\bigl((n-1)x, (n-2)x\bigr) + \dots + d(2x, x) + d(x, \theta) \\
+  &amp;= d\bigl(nx - (n-1)x, \theta\bigr) + d\bigl((n-1)x - (n-2)x, \theta\bigr) + \dots + d(2x - x, \theta) + d(x, \theta) \\
+  &amp;= \underbrace{d(x, \theta) + d(x, \theta) + \dots + d(x, \theta)}_{n \text{ times}} \\
+  &amp;= n\, d(x, \theta).
+\end{aligned}$$
+
+<strong class="para-h">(b):</strong>
+Since $x_n \to \theta$, we have $d(x_n, \theta) \to 0$. Therefore, for each $k \in \mathbb{N}$, there exists a positive integer $n_k$ such that
+\[
+  d(x_n, \theta) &lt; \frac{1}{k^2} \quad \text{for all } n &gt; n_k.
+\]
+Without loss of generality, we may choose these integers so that
+\[
+  n_1 &lt; n_2 &lt; \dots &lt; n_k &lt; \dots.
+\]
+Define the sequence of scalars $\{\gamma_n\}$ by
+\[
+  \gamma_n = \begin{cases}
+    1, &amp; \text{if } n \le n_1, \\
+    k, &amp; \text{if } n_k &lt; n \le n_{k+1} \quad (k = 1, 2, \dots).
+  \end{cases}
+\]
+Clearly $\gamma_n \to \infty$ as $n \to \infty$. Moreover, for $n_k &lt; n \le n_{k+1}$, part (a) gives
+\[
+  d(\gamma_n x_n, \theta) = d(k x_n, \theta) \le k\, d(x_n, \theta) \le k \cdot \frac{1}{k^2} = \frac{1}{k} \to 0 \quad \text{as } k \to \infty.
+\]
+Hence $\{\gamma_n x_n\} \to \theta$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition.</strong> A linear operator $T : (X, \tau) \to (Y, \tau')$ between two topological vector spaces is said to be <em>bounded</em> if for every bounded set $E \subset X$, the image $T(E)$ is bounded in $Y$.</div>
+<div class="thm-box"><strong>Theorem (Theorem 16).</strong> Let $f : X \to Y$ be a linear operator between two topological vector spaces $(X, \tau)$ and $(Y, \tau')$. Consider the following statements:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $f$ is continuous.</li><li><strong>(b)</strong> $f$ is bounded.</li><li><strong>(c)</strong> If $\{x_n\} \to \theta_X$, then $\{f(x_n)\}$ is bounded in $Y$.</li><li><strong>(d)</strong> If $\{x_n\} \to \theta_X$, then $\{f(x_n)\} \to \theta_Y$.</li></ol>
+
+
+Then $(a) \implies (b) \implies (c)$. If, in addition, $(X, \tau)$ is metrizable by an invariant metric $d$, then $(c) \implies (d) \implies (a)$ (so all four statements are equivalent).</div>
+<p> <em>[Lecture date: 17/9/25 (T.B)]</em></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">(a) $\implies$ (b):</strong>
+Let $E \subset X$ be a bounded set and let $V$ be any neighborhood of $\theta_Y$. Since $f$ is continuous at $\theta_X$, there exists a neighborhood $W$ of $\theta_X$ such that $f(W) \subset V$. Because $E$ is bounded, there exists $t_0 &gt; 0$ such that $E \subset tW$ for all $t \ge t_0$. By linearity of $f$,
+\[
+  f(E) \subset f(tW) = t f(W) \subset tV \quad \text{for all } t \ge t_0.
+\]
+Hence $f(E)$ is bounded in $Y$.
+
+<strong class="para-h">(b) $\implies$ (c):</strong>
+If $\{x_n\} \to \theta_X$, then the sequence $\{x_n\}$ is bounded in $X$. Since $f$ is bounded, $\{f(x_n)\}$ is bounded in $Y$.
+
+<strong class="para-h">(c) $\implies$ (d) (when $X$ is metrizable by an invariant metric $d$):</strong>
+Let $\{x_n\} \to \theta_X$. By Theorem 15(b), there exists a sequence of scalars $\{\gamma_n\}$ such that $\gamma_n \to \infty$ and $\gamma_n x_n \to \theta_X$. By (c), the sequence $\{f(\gamma_n x_n)\}$ is bounded in $Y$. Since $\frac{1}{\gamma_n} \to 0$, Theorem 14 implies that
+\[
+  f(x_n) = \frac{1}{\gamma_n} f(\gamma_n x_n) \to \theta_Y.
+\]
+
+<strong class="para-h">(d) $\implies$ (a) (when $X$ is metrizable by an invariant metric $d$):</strong>
+Suppose that $f$ is not continuous at $\theta_X$. Then there exists a neighborhood $W$ of $\theta_Y$ such that for every neighborhood $V$ of $\theta_X$, $f(V) \not\subset W$. Since $(X, \tau)$ is metrizable, it is first countable; hence there exists a countable neighborhood base $\{V_1, V_2, \dots\}$ at $\theta_X$ satisfying $V_{n+1} \subset V_n$ for all $n \in \mathbb{N}$. For each $n \in \mathbb{N}$, there exists $x_n \in V_n$ such that $f(x_n) \notin W$. Then $x_n \to \theta_X$, but $f(x_n) \not\to \theta_Y$, contradicting (d). Therefore $f$ is continuous at $\theta_X$, and since $f$ is linear, $f$ is continuous on $X$. <span class="qed">□</span></div>
+        </section><section id="properties-of-seminorm-and-minkowski-functional-over-a-linear-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Properties of Seminorm and Minkowski Functional over a Linear Space</span><a class="sec-link" href="#properties-of-seminorm-and-minkowski-functional-over-a-linear-space" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Seminorm).</strong> Let $X$ be a linear space over the scalar field $\Phi$ ($\mathbb{R}$ or $\mathbb{C}$). A real-valued function $p$ on $X$ is called a <em>seminorm</em> on $X$ if it satisfies:
+
+
+<ol class="note-list custom-list"><li><strong>$(S_1)$</strong> $p(x + y) \le p(x) + p(y)$ for all $x, y \in X$ (subadditivity);</li><li><strong>$(S_2)$</strong> $p(\alpha x) = |\alpha|\, p(x)$ for all $x \in X$ and $\alpha \in \Phi$ (absolute homogeneity).</li></ol></div>
+<div class="thm-box"><strong>Remark (Note).</strong> A seminorm $p$ on $X$ is a <em>norm</em> if $p(x) = 0 \implies x = \theta$.</div>
+<div class="thm-box"><strong>Remark (N.B. — Separating family).</strong> A family $\mathcal{F}$ of seminorms on $X$ is called a <em>separating family</em> if for any non-zero $x \in X$ ($x \ne \theta$), there exists $p \in \mathcal{F}$ such that $p(x) \ne 0$.
+<em>(Editorial note: in the handwritten notes this line appears as “$|p(x-y)| \le p(x-y)$”, which is a slip for $p(x) \ne 0$.)</em></div>
+<div class="thm-box"><strong>Definition (Minkowski functional).</strong> Let $A \subset X$ be a convex and absorbing subset of a linear space $X$. For each $x \in X$, the <em>Minkowski functional</em> of $A$ is defined by
+\[
+  \mu_A(x) = \bigwedge \{t &gt; 0 : t^{-1} x \in A\} = \inf \{t &gt; 0 : t^{-1} x \in A\}.
+\]
+Since $A$ is absorbing, $\mu_A$ is a non-negative real-valued function on $X$.</div>
+<div class="thm-box"><strong>Theorem (Theorem 17).</strong> Let $p$ be a seminorm on a vector space $X$. For all $x, y \in X$:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $p(\theta) = 0$;</li><li><strong>(b)</strong> $|p(x) - p(y)| \le p(x - y)$;</li><li><strong>(c)</strong> $p(x) \ge 0$;</li><li><strong>(d)</strong> $\{x \in X : p(x) = 0\}$ is a linear subspace of $X$;</li><li><strong>(e)</strong> If $B = \{x \in X : p(x) &lt; 1\}$, then $B$ is convex, balanced, absorbing, and $\mu_B = p$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">(a):</strong>
+$p(\theta) = p(0 \cdot x) = |0| \cdot p(x) = 0$.
+
+<strong class="para-h">(b):</strong>
+By $(S_1)$,
+\[
+  p(x) = p(x - y + y) \le p(x - y) + p(y) \implies p(x) - p(y) \le p(x - y).
+\]
+Similarly, by $(S_1)$ and $(S_2)$,
+\[
+  p(y) - p(x) \le p(y - x) = |-1|\, p(x - y) = p(x - y) \implies p(x) - p(y) \ge -p(x - y).
+\]
+Combining the two inequalities yields $|p(x) - p(y)| \le p(x - y)$.
+
+<strong class="para-h">(c):</strong>
+Using (a) and (b),
+\[
+  p(x) = p(x - \theta) \ge |p(x) - p(\theta)| = |p(x)| \ge 0.
+\]
+
+<strong class="para-h">(d):</strong>
+Let $x_1, x_2 \in \{x \in X : p(x) = 0\}$ and let $\alpha, \beta \in \Phi$ be scalars. Then
+\[
+  p(\alpha x_1 + \beta x_2) \le p(\alpha x_1) + p(\beta x_2) = |\alpha|\, p(x_1) + |\beta|\, p(x_2) = 0.
+\]
+Since $p \ge 0$ by (c), it follows that $p(\alpha x_1 + \beta x_2) = 0$. Hence $\{x \in X : p(x) = 0\}$ is a subspace of $X$.
+
+<strong class="para-h">(e):</strong>
+
+
+<ul class="note-list"><li><em>Convexity:</em> Let $x, y \in B$ and $t \in [0, 1]$. Then $p(x) &lt; 1$ and $p(y) &lt; 1$, so
+  \[
+    p\bigl(tx + (1-t)y\bigr) \le t\, p(x) + (1-t)\, p(y) &lt; t + (1-t) = 1.
+  \]
+  Thus $tx + (1-t)y \in B$, so $B$ is convex.</li><li><em>Balanced:</em> Let $x \in B$ and let $\alpha \in \Phi$ with $|\alpha| \le 1$. Then
+  \[
+    p(\alpha x) = |\alpha|\, p(x) \le p(x) &lt; 1,
+  \]
+  so $\alpha x \in B$. Hence $B$ is balanced.</li><li><em>Absorbing:</em> Let $x \in X$. By (c), $p(x) \ge 0$. If $p(x) = 0$, then $p(x) &lt; 1$, so $x \in B$ (and for every $s &gt; 0$, $p(s^{-1}x) = 0 &lt; 1$, so $x \in sB$). If $p(x) &gt; 0$, choose $t_0 &gt; p(x)$. Then for all $s \ge t_0$,
+  \[
+    p(s^{-1} x) = s^{-1} p(x) &lt; 1 \implies s^{-1} x \in B \implies x \in sB.
+  \]
+  Hence $B$ is absorbing.</li></ul>
+
+
+
+ 
+ <em>[Lecture date: 19/9/25 (T.B)]</em>
+ 
+
+
+
+<ul class="note-list"><li><em>Proof that $\mu_B = p$:</em> Let $x \in X$ and let $t &gt; p(x) \ge 0$. Then
+  \[
+    p(t^{-1} x) = t^{-1} p(x) &lt; 1 \implies t^{-1} x \in B \implies t \ge \mu_B(x).
+  \]
+  Since this holds for every $t &gt; p(x)$, we obtain
+  \[
+    p(x) \ge \mu_B(x). \tag{i}
+  \]
+  Conversely, suppose $s &gt; \mu_B(x) = \inf\{t &gt; 0 : t^{-1} x \in B\}$. Then there exists $t_0$ with $s &gt; t_0 &gt; 0$ such that $t_0^{-1} x \in B$. Since $B$ is convex and contains $\theta$ (as $p(\theta) = 0 &lt; 1$), and $0 &lt; t_0 s^{-1} &lt; 1$, we have
+  \[
+    s^{-1} x = (1 - t_0 s^{-1})\theta + (t_0 s^{-1})(t_0^{-1} x) \in B.
+  \]
+  Therefore $p(s^{-1} x) &lt; 1$, which gives $s^{-1} p(x) &lt; 1$, i.e., $p(x) &lt; s$. Since this holds for every $s &gt; \mu_B(x)$, we obtain
+  \[
+    \mu_B(x) \ge p(x). \tag{ii}
+  \]
+  Combining (i) and (ii) yields $p(x) = \mu_B(x)$ for all $x \in X$, i.e., $\mu_B = p$.</li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 18).</strong> Let $X$ be a linear space and let $A \subset X$ be a convex and absorbing subset containing $\theta$. Then:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $\mu_A(x + y) \le \mu_A(x) + \mu_A(y)$ for all $x, y \in X$;</li><li><strong>(b)</strong> $\mu_A(tx) = t\, \mu_A(x)$ for all $t \ge 0$ and $x \in X$ <em>(stated as $t &gt; 0$ in the notes, with both $t = 0$ and $t &gt; 0$ proved)</em>;</li><li><strong>(c)</strong> $\mu_A$ is a seminorm on $X$ if $A$ is balanced;</li><li><strong>(d)</strong> If $B = \{x \in X : \mu_A(x) &lt; 1\}$ and $C = \{x \in X : \mu_A(x) \le 1\}$, then $B \subset A \subset C$ and $\mu_B = \mu_A = \mu_C$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">(a):</strong>
+Let $s, u &gt; 0$ be such that $\mu_A(x) &lt; s$ and $\mu_A(y) &lt; u$, so that
+\[
+  \mu_A(x) + \mu_A(y) &lt; s + u. \tag{i}
+\]
+Then $s^{-1} x \in A$ and $u^{-1} y \in A$. (Indeed, since $\mu_A(x) &lt; s$, there exists $s_0$ with $\mu_A(x) \le s_0 &lt; s$ and $s_0^{-1} x \in A$; by convexity and $\theta \in A$, $s^{-1} x = (1 - s_0 s^{-1})\theta + s_0 s^{-1}(s_0^{-1} x) \in A$, and similarly $u^{-1} y \in A$.) By convexity of $A$, since $\frac{s}{s+u} + \frac{u}{s+u} = 1$ with both coefficients positive,
+\[
+  (s + u)^{-1}(x + y) = \frac{s}{s + u}(s^{-1} x) + \frac{u}{s + u}(u^{-1} y) \in A.
+\]
+Therefore
+\[
+  s + u \ge \mu_A(x + y). \tag{ii}
+\]
+From (i) and (ii), taking the infimum over all such $s, u$, we obtain $\mu_A(x + y) \le \mu_A(x) + \mu_A(y)$.
+
+<strong class="para-h">(b):</strong>
+If $t = 0$, then since $\theta \in A$,
+\[
+  \mu_A(tx) = \mu_A(\theta) = \inf\{s &gt; 0 : s^{-1}\theta \in A\} = \inf\{s &gt; 0 : s \in \mathbb{R}\} = 0 = 0 \cdot \mu_A(x) = t\, \mu_A(x).
+\]
+When $t &gt; 0$,
+\[
+  \mu_A(tx) = \inf\{s &gt; 0 : s^{-1}(tx) \in A\} = \inf\bigl\{s &gt; 0 : (s/t)^{-1} x \in A\bigr\}.
+\]
+Setting $k = s/t$ (so $s = tk$), we get
+\[
+  \mu_A(tx) = \inf\{tk &gt; 0 : k^{-1} x \in A\} = t \inf\{k &gt; 0 : k^{-1} x \in A\} = t\, \mu_A(x).
+\]
+
+<strong class="para-h">(c):</strong>
+Suppose $A$ is balanced. Subadditivity holds by (a). If $\alpha = 0$, then $\mu_A(\alpha x) = |\alpha|\, \mu_A(x)$ by (b). If $\alpha \ne 0$, write $s = t/|\alpha|$ (i.e., $|\alpha|/t = 1/s$, so $t = s|\alpha|$). Then
+$$\begin{aligned}
+  \mu_A(\alpha x) &amp;= \inf\{t &gt; 0 : t^{-1}(\alpha x) \in A\} \\
+  &amp;= \inf\Bigl\{t &gt; 0 : t^{-1} \frac{\alpha}{|\alpha|} |\alpha| x \in A\Bigr\} \\
+  &amp;= \inf\Bigl\{s|\alpha| &gt; 0 : \frac{\alpha}{|\alpha|}(s^{-1} x) \in A\Bigr\} \\
+  &amp;= |\alpha| \inf\Bigl\{s &gt; 0 : \frac{\alpha}{|\alpha|}(s^{-1} x) \in A\Bigr\}.
+\end{aligned}$$
+Since $A$ is balanced and $\bigl|\frac{\alpha}{|\alpha|}\bigr| = 1$, we have $\frac{\alpha}{|\alpha|}(s^{-1} x) \in A \iff s^{-1} x \in A$. Therefore
+\[
+  \mu_A(\alpha x) = |\alpha| \inf\{s &gt; 0 : s^{-1} x \in A\} = |\alpha|\, \mu_A(x).
+\]
+Thus $\mu_A$ is a seminorm on $X$.
+
+ 
+ <em>[Lecture date: 25/9/25 (T.B)]</em>
+ 
+
+<strong class="para-h">(d):</strong>
+First, let $x \in B$. Then $\mu_A(x) &lt; 1$, i.e., $\inf\{t &gt; 0 : t^{-1} x \in A\} &lt; 1$. Hence there exists $t_0 \in (0, 1)$ such that $t_0^{-1} x \in A$. Since $A$ is convex and contains $\theta$, $x = 1^{-1} x = (1 - t_0)\theta + t_0(t_0^{-1} x) \in A$. Thus $B \subset A$.
+
+Next, let $y \in A$. Then $1^{-1} y \in A$, so $\mu_A(y) \le 1$, which means $y \in C$. Thus $A \subset C$.
+
+Therefore $B \subset A \subset C$, which implies (since enlarging the set can only decrease or preserve the infimum)
+\[
+  \mu_B \ge \mu_A \ge \mu_C. \tag{1}
+\]
+Now suppose $\mu_C(x) &lt; s$. Then there exists $t &gt; 0$ such that $\mu_C(x) &lt; t &lt; s$, so $t^{-1} x \in C$, i.e., $\mu_A(t^{-1} x) \le 1$. By part (b),
+\[
+  \mu_A(s^{-1} x) = \mu_A\bigl((s^{-1} t)(t^{-1} x)\bigr) = s^{-1} t\, \mu_A(t^{-1} x) \le s^{-1} t &lt; 1.
+\]
+Hence $s^{-1} x \in B$, which implies $\mu_B(x) \le s$. Since this holds for every $s &gt; \mu_C(x)$, we obtain
+\[
+  \mu_C(x) \ge \mu_B(x). \tag{2}
+\]
+From (1) and (2), we have $\mu_B \ge \mu_A \ge \mu_C \ge \mu_B$, and hence $\mu_A = \mu_B = \mu_C$. <span class="qed">□</span></div>
+        </section><section id="problems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Problems</span><a class="sec-link" href="#problems" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Exercise.</strong> Let $K$ be a convex absorbing subset (containing $\theta$) of a TVS $X$, and let $\mu_K$ be its Minkowski functional. Prove that:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $x \in K \implies \mu_K(x) \le 1$;</li><li><strong>(ii)</strong> $\mu_K(x) &lt; 1 \implies x \in K$.</li></ol></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $K$ be a convex absorbing subset (containing $\theta$) of a TVS $X$. Let
+\[
+  K_1 = \{x \in X : 0 \le \mu_K(x) &lt; 1\} \quad \text{and} \quad K_2 = \{x \in X : \mu_K(x) \le 1\}.
+\]
+<em>(Note: in the handwritten notes, $K_1$ is written with strict inequality $0 &lt; \mu_K(x) &lt; 1$, whereas the intended set includes $\mu_K(x) = 0$.)</em> Show that:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $K_1 \subset K \subset K_2 \subset \overline{K}$;</li><li><strong>(ii)</strong> $K = K_2$ if $K$ is closed;</li><li><strong>(iii)</strong> If $\mu_K$ is continuous, then $K_1 = \operatorname{int} K$ and $K_2 = \operatorname{cl} K$;</li><li><strong>(iv)</strong> $\mu_K$ is continuous if and only if $\theta \in \operatorname{int} K$.</li></ol></div>
+<div class="thm-box"><strong>Theorem (Theorem 19).</strong> A topological vector space $(X, \tau)$ is normable if and only if its origin $\theta$ has a bounded convex neighborhood.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">($\implies$):</strong>
+If $(X, \tau)$ is normable with norm $\|\cdot\|$, then the open unit ball $\{x \in X : \|x\| &lt; 1\}$ is a bounded convex neighborhood of $\theta$.
+
+<strong class="para-h">($\Longleftarrow$):</strong>
+Suppose $\theta$ has a bounded convex neighborhood $V$. By a previous theorem, there exists a balanced, convex neighborhood $U$ of $\theta$ such that $U \subset V$. Define
+\[
+  \|x\| = \mu_U(x), \quad x \in X.
+\]
+Since $U$ is convex, balanced, and absorbing (being a neighborhood of $\theta$), Theorem 18(c) implies that $\|\cdot\|$ is a seminorm on $X$.
+
+To show that $\|\cdot\|$ is a norm, let $x \in X$ with $x \ne \theta$. Since $(X, \tau)$ is $T_1$ (Hausdorff) and $\{rU : r &gt; 0\}$ is a neighborhood base at $\theta$ (because $U$ is bounded), there exists $r &gt; 0$ such that $x \notin rU$. That is, $r^{-1} x \notin U$, i.e., $1^{-1}(r^{-1} x) \notin U$. Since $U$ is open (or contains $B = \{y \in X : \mu_U(y) &lt; 1\}$), we have
+\[
+  \|r^{-1} x\| = \mu_U(r^{-1} x) \ge 1 \implies \|x\| \ge r &gt; 0.
+\]
+Thus $\|x\| = 0 \implies x = \theta$, so $\|\cdot\|$ is a norm on $X$ (generating the topology $\tau$, since the open balls $\{x : \|x\| &lt; r\} = rB$ form a neighborhood base at $\theta$). <span class="qed">□</span></div>
+        </section><section id="four-fundamental-theorems-in-tvs" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Four Fundamental Theorems in TVS</span><a class="sec-link" href="#four-fundamental-theorems-in-tvs" aria-label="Link to this section">#</a></h2>
+          <p> <em>[Lecture date: 28/10/25 (T.B)]</em></p>
+<div class="thm-box"><strong>Definition (Equicontinuous family).</strong> Let $\Gamma$ be a family of linear functions from a TVS $X$ to a TVS $Y$. The family $\Gamma$ is said to be <em>equicontinuous</em> if for every neighborhood $V$ of $\theta_Y$, there exists a neighborhood $U$ of $\theta_X$ such that
+\[
+  \Lambda(U) \subset V \quad \text{for all } \Lambda \in \Gamma.
+\]</div>
+<div class="thm-box"><strong>Proposition (Proposition 20).</strong> Let $\Gamma$ be an equicontinuous family of linear functions from a TVS $X$ to a TVS $Y$. If $F \subset X$ is bounded, then
+\[
+  \Gamma(F) = \bigcup_{\Lambda \in \Gamma} \Lambda(F)
+\]
+is bounded in $Y$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $V$ be any neighborhood of $\theta_Y$. Since $\Gamma$ is equicontinuous, there exists a neighborhood $U$ of $\theta_X$ such that $\Lambda(U) \subset V$ for all $\Lambda \in \Gamma$. Since $F$ is bounded in $X$, there exists $t_0 &gt; 0$ such that $F \subset tU$ for all $t \ge t_0$. Then for every $t \ge t_0$ and every $\Lambda \in \Gamma$,
+\[
+  \Lambda(F) \subset \Lambda(tU) = t\Lambda(U) \subset tV.
+\]
+Hence
+\[
+  \Gamma(F) = \bigcup_{\Lambda \in \Gamma} \Lambda(F) \subset tV \quad \text{for all } t \ge t_0.
+\]
+Thus $\Gamma(F)$ is bounded in $Y$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 21 — Banach–Steinhaus Theorem).</strong> Let $\Gamma$ be a family of continuous linear functions from a TVS $X$ to a TVS $Y$. If the set
+\[
+  B = \{x \in X : \Gamma(x) \text{ is bounded in } Y\}
+\]
+is of second category in $X$, then:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $B = X$;</li><li><strong>(ii)</strong> $\Gamma$ is equicontinuous.</li></ol></div>
+<div class="thm-box"><strong>Remark (Margin note).</strong> <em>First category:</em> a set that can be expressed as a countable union of nowhere dense subsets.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $W$ be a balanced neighborhood of $\theta_Y$, and choose a balanced neighborhood $U$ of $\theta_Y$ such that $\overline{U} + \overline{U} \subset W$ (note that since $U$ is balanced, $\overline{U}$ is also balanced and symmetric, so $\overline{U} - \overline{U} = \overline{U} + \overline{U} \subset W$). Define
+\[
+  E = \bigcap_{\Lambda \in \Gamma} \Lambda^{-1}(\overline{U}).
+\]
+Since each $\Lambda \in \Gamma$ is continuous and $\overline{U}$ is closed, $E$ is a closed subset of $X$.
+
+Let $x \in B$. Then $\Gamma(x)$ is bounded in $Y$, so there exists $n \in \mathbb{N}$ such that $\Gamma(x) \subset n\overline{U}$. This means $\Lambda(x) \in n\overline{U}$ for all $\Lambda \in \Gamma$, i.e.,
+\[
+  x \in \bigcap_{\Lambda \in \Gamma} \Lambda^{-1}(n\overline{U}) = n \bigcap_{\Lambda \in \Gamma} \Lambda^{-1}(\overline{U}) = nE.
+\]
+Hence
+\[
+  B \subset \bigcup_{n=1}^{\infty} nE.
+\]
+Since $B$ is of second category in $X$, at least one $nE$ is not nowhere dense. Because the map $y \mapsto ny$ is a homeomorphism of $X$ onto itself, $E$ is not nowhere dense. Since $E$ is closed, $E$ has an interior point $x$.
+
+ 
+ <em>[Lecture date: 29/10/25 (T.B)]</em>
+ 
+
+Then $V = x - E$ is a neighborhood of $\theta_X$. Note that from the definition $E = \bigcap_{\Lambda \in \Gamma} \Lambda^{-1}(\overline{U})$, we have $\Lambda(E) \subset \overline{U}$ for all $\Lambda \in \Gamma$. In particular, since $x \in E$, $\Lambda(x) \in \overline{U}$ for all $\Lambda \in \Gamma$. Therefore, for every $\Lambda \in \Gamma$,
+\[
+  \Lambda(V) = \Lambda(x - E) = \Lambda(x) - \Lambda(E) \subset \overline{U} - \overline{U} \subset W.
+\]
+Thus $\Gamma$ is equicontinuous, proving (ii).
+
+By Proposition 20, for every bounded subset $F \subset X$, $\Gamma(F)$ is bounded in $Y$. In particular, taking $F = \{x\}$ for any $x \in X$, $\Gamma(x)$ is bounded in $Y$. Hence $B = X$, proving (i). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 22).</strong> Let $X$ be an F-space, let $Y$ be a TVS, and let $\Gamma$ be a family of continuous linear functions from $X$ to $Y$. If $\Gamma(x)$ is bounded in $Y$ for each $x \in X$, then $\Gamma$ is equicontinuous.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $X$ is an F-space, it is a complete metric space with respect to an invariant metric. By Baire's category theorem, $X$ is of second category in itself. Since $B = \{x \in X : \Gamma(x) \text{ is bounded in } Y\} = X$ is of second category, Theorem 21 implies that $\Gamma$ is equicontinuous. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Uniform Boundedness Principle).</strong> Let $\Gamma$ be a family of continuous linear operators from a Banach space $X$ to a normed linear space (NLS) $Y$. If for every $x \in X$ there exists $M_x &gt; 0$ such that
+\[
+  \|Tx\| \le M_x \quad \text{for all } T \in \Gamma,
+\]
+then there exists $M &gt; 0$ such that
+\[
+  \|T\| \le M \quad \text{for all } T \in \Gamma.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $X$ is a Banach space, it is an F-space. By hypothesis, $\Gamma(x)$ is bounded in $Y$ for every $x \in X$. Hence by Theorem 22, $\Gamma$ is equicontinuous. By Proposition 20, $\Gamma$ is uniformly bounded on the bounded closed unit ball $F = \{x \in X : \|x\| \le 1\}$, i.e., $\Gamma(F)$ is bounded in $Y$.
+
+Consider the neighborhood $G = \{y \in Y : \|y\| \le 1\}$ of $\theta_Y$. Since $\Gamma(F)$ is bounded, there exists a positive integer $m$ such that $\Gamma(F) \subset mG$. This implies
+\[
+  \|Tx\| \le m \quad \text{for all } x \in F \text{ and all } T \in \Gamma.
+\]
+Taking the supremum over $x \in F$ yields
+\[
+  \|T\| = \sup_{\|x\| \le 1} \|Tx\| \le m \quad \text{for all } T \in \Gamma.
+\]
+Setting $M = m$ completes the proof. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 23).</strong> Let $\{\Lambda_n\}$ be a sequence of continuous linear functions from a TVS $X$ to a TVS $Y$.
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> If the set $C = \{x \in X : \{\Lambda_n(x)\} \text{ is Cauchy in } Y\}$ is of second category in $X$, then $X = C$.</li><li><strong>(b)</strong> If the set $L = \{x \in X : \{\Lambda_n(x)\} \text{ is convergent in } Y\}$ is of second category in $X$ and $Y$ is an F-space, then $X = L$. Moreover, if $\Lambda(x) = \lim_{n \to \infty} \Lambda_n(x)$ for all $x \in X$, then $\Lambda : X \to Y$ is a continuous linear function.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">(a):</strong>
+We first show that $C$ is a linear subspace of $X$. Let $x, x' \in C$ and let $\alpha, \beta \in \Phi$ be scalars; write $\xi = \alpha x + \beta x'$. Let $W$ be any neighborhood of $\theta_Y$. Since linear operations in $Y$ are continuous, there exist neighborhoods $U$ and $V$ of $\theta_Y$ such that $\alpha U + \beta V \subset W$.
+
+ 
+ <em>[Lecture date: 30/10/25 (T.B)]</em>
+ 
+
+Since $x, x' \in C$, there exist positive integers $N_1, N_2$ such that
+\[
+  \Lambda_n(x) - \Lambda_m(x) \in U \quad \text{for all } m, n \ge N_1,
+\]
+and
+\[
+  \Lambda_n(x') - \Lambda_m(x') \in V \quad \text{for all } m, n \ge N_2.
+\]
+Let $N = \max(N_1, N_2)$. Then for all $m, n \ge N$,
+$$\begin{aligned}
+  \Lambda_n(\alpha x + \beta x') - \Lambda_m(\alpha x + \beta x')
+  &amp;= \alpha\bigl[\Lambda_n(x) - \Lambda_m(x)\bigr] + \beta\bigl[\Lambda_n(x') - \Lambda_m(x')\bigr] \\
+  &amp;\in \alpha U + \beta V \subset W.
+\end{aligned}$$
+Thus $\{\Lambda_n(\xi)\}$ is Cauchy in $Y$, so $\xi = \alpha x + \beta x' \in C$. Hence $C$ is a linear subspace of $X$.
+
+Next, we claim that $\overline{C} = X$. Indeed, since $C$ is of second category, $\overline{C}$ cannot be nowhere dense, so $(\overline{C})^\circ \ne \emptyset$. Thus there exists a non-empty open set $O \subset \overline{C}$. Since $\overline{C}$ is a linear subspace, $W' = O - O \subset \overline{C}$ is an open neighborhood of $\theta_X$. Because every neighborhood of $\theta_X$ is absorbing,
+\[
+  X = \bigcup_{n=1}^{\infty} nW' \subset \overline{C} \subset X,
+\]
+so $\overline{C} = X$.
+
+Now let $x \in X$ be arbitrary, and let $U$ be any neighborhood of $\theta_Y$. Choose a symmetric neighborhood $Z$ of $\theta_Y$ such that $Z + Z + Z \subset U$. Since every Cauchy sequence in a TVS is bounded, the family $\Gamma = \{\Lambda_n : n = 1, 2, \dots\}$ is pointwise bounded on $C$, which is of second category in $X$. By the Banach–Steinhaus theorem (Theorem 21), $\{\Lambda_n : n = 1, 2, \dots\}$ is equicontinuous. Therefore, for the neighborhood $Z$ of $\theta_Y$, there exists a symmetric neighborhood $V'$ of $\theta_X$ such that
+\[
+  \Lambda_n(V') \subset Z \quad \text{for all } n = 1, 2, \dots.
+\]
+Since $V' + x$ is a neighborhood of $x$ and $\overline{C} = X$, we have $(V' + x) \cap C \ne \emptyset$. Pick $x' \in (V' + x) \cap C$. Then $x - x' \in V'$ (and by symmetry $x' - x \in V'$). Since $x' \in C$, there exists $N \in \mathbb{N}$ such that $\Lambda_n(x') - \Lambda_m(x') \in Z$ for all $m, n \ge N$. Consequently, for all $m, n \ge N$,
+$$\begin{aligned}
+  \Lambda_n(x) - \Lambda_m(x)
+  &amp;= \bigl[\Lambda_n(x) - \Lambda_n(x')\bigr] + \bigl[\Lambda_n(x') - \Lambda_m(x')\bigr] + \bigl[\Lambda_m(x') - \Lambda_m(x)\bigr] \\
+  &amp;= \Lambda_n(x - x') + \bigl[\Lambda_n(x') - \Lambda_m(x')\bigr] + \Lambda_m(x' - x) \\
+  &amp;\in Z + Z + Z \subset U.
+\end{aligned}$$
+This implies that $\{\Lambda_n(x)\}$ is Cauchy, i.e., $x \in C$. Since $x \in X$ was arbitrary, $X = C$.
+
+<strong class="para-h">(b):</strong>
+Since $Y$ is an F-space (hence complete), every Cauchy sequence in $Y$ converges, so $L = C$. By part (a), $L = C = X$, and the sequence $\{\Lambda_n\}$ is equicontinuous. Since $\Lambda(x) = \lim_{n \to \infty} \Lambda_n(x)$ is the pointwise limit of linear functions, $\Lambda$ is clearly linear.
+
+To prove continuity of $\Lambda$, let $W$ be any neighborhood of $\theta_Y$. Choose a neighborhood $U$ of $\theta_Y$ such that $\overline{U} \subset W$. By equicontinuity of $\{\Lambda_n\}$, there exists a neighborhood $V$ of $\theta_X$ such that
+\[
+  \Lambda_n(V) \subset U \quad \text{for all } n = 1, 2, \dots.
+\]
+Hence for every $x \in V$, $\Lambda_n(x) \in U$ for all $n$, so $\Lambda(x) = \lim_{n \to \infty} \Lambda_n(x) \in \overline{U}$. Therefore
+\[
+  \Lambda(V) \subset \overline{U} \subset W,
+\]
+which shows that $\Lambda$ is continuous at $\theta_X$. Since $\Lambda$ is linear, $\Lambda$ is continuous on $X$. <span class="qed">□</span></div>
+        </section><section id="dual-space-and-linear-functionals" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Dual Space and Linear Functionals</span><a class="sec-link" href="#dual-space-and-linear-functionals" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 4/11/2025 (T.B)</em></p>
+<div class="thm-box"><strong>Definition (Dual Space).</strong> Let $X$ be a topological vector space (TVS). Then the vector space of all continuous linear functionals defined on $X$ is called the <em>dual space</em> of $X$ and is denoted by $X^*$. Addition and scalar multiplication in $X^*$ are given by
+\[
+(\Lambda_1 + \Lambda_2)(x) = \Lambda_1(x) + \Lambda_2(x)
+\qquad\text{and}\qquad
+(\alpha \Lambda)(x) = \alpha \Lambda(x).
+\]</div>
+<div class="thm-box"><strong>Remark (Real-Linear and Complex-Linear Functionals).</strong> An additive real-valued (or complex-valued) functional $\Lambda$ on a complex vector space $X$ is called <em>real-linear</em> (or <em>complex-linear</em>) if $\Lambda(\alpha x) = \alpha \Lambda(x)$ for every $x \in X$ and for every real (respectively, complex) scalar $\alpha$.</div>
+<div class="thm-box"><strong>Theorem (24 — Real and Imaginary Parts of a Complex Linear Functional).</strong> Let $X$ be a complex linear space.
+
+
+<ol class="note-list"><li>If $f : X \to \mathbb{C}$ is a complex linear functional written as $f(x) = u(x) + i v(x)$ for all $x \in X$, where $u(x) = \operatorname{Re} f(x)$ and $v(x) = \operatorname{Im} f(x)$, then $u$ and $v$ are real linear functionals on $X$, and
+\[
+f(x) = u(x) - i u(ix) = v(ix) + i v(x) \qquad \text{for all } x \in X.
+\]</li><li>Conversely, if $u : X \to \mathbb{R}$ is a real linear functional on $X$, then $f(x) = u(x) - i u(ix)$ is a complex linear functional on $X$ whose real part is $u(x)$. Similarly, if $v : X \to \mathbb{R}$ is a real linear functional on $X$, then $f(x) = v(ix) + i v(x)$ is a complex linear functional on $X$ whose imaginary part is $v(x)$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f$ be a complex linear functional. Suppose
+\[
+f(x) = u(x) + i v(x) \qquad \text{for all } x \in X,
+\]
+where $u(x) = \operatorname{Re} f(x)$ and $v(x) = \operatorname{Im} f(x)$. Then for all $x, y \in X$,
+$$\begin{aligned}
+u(x+y) + i v(x+y) &amp;= f(x+y) \\
+&amp;= f(x) + f(y) \\
+&amp;= \{u(x) + i v(x)\} + \{u(y) + i v(y)\} \\
+&amp;= \{u(x) + u(y)\} + i \{v(x) + v(y)\}.
+\end{aligned}$$
+Equating real and imaginary parts gives
+$$
+u(x+y) = u(x) + u(y) \qquad\text{and}\qquad v(x+y) = v(x) + v(y).
+$$
+
+
+For any real scalar $\alpha$,
+$$\begin{aligned}
+u(\alpha x) + i v(\alpha x) &amp;= f(\alpha x) \\
+&amp;= \alpha f(x) \\
+&amp;= \alpha \{u(x) + i v(x)\} \\
+&amp;= \alpha u(x) + i \alpha v(x).
+\end{aligned}$$
+Equating real and imaginary parts gives
+$$
+u(\alpha x) = \alpha u(x) \qquad\text{and}\qquad v(\alpha x) = \alpha v(x).
+$$
+From (1) and (2), $u$ and $v$ are real linear functionals on $X$.
+
+Again, for every $x \in X$,
+\[
+f(ix) = u(ix) + i v(ix) = i f(x) = i\{u(x) + i v(x)\} = -v(x) + i u(x).
+\]
+So $u(ix) = -v(x)$ and $v(ix) = u(x)$. Therefore,
+$$
+f(x) = u(x) + i v(x) = u(x) - i u(ix).
+$$
+Similarly,
+$$
+f(x) = u(x) + i v(x) = v(ix) + i v(x).
+$$
+<em>[Note: The handwritten notes omit the factor $i$ in the final term of (4), writing $v(ix) + v(x)$; the correct expression is $v(ix) + i v(x)$.]</em>
+
+
+Conversely, let $u : X \to \mathbb{R}$ be a real linear functional on a complex linear space $X$, and suppose
+\[
+f(x) = u(x) - i u(ix) \qquad \text{for all } x \in X.
+\]
+For any $x, y \in X$,
+$$\begin{aligned}
+f(x+y) &amp;= u(x+y) - i u(i(x+y)) \\
+&amp;= u(x) + u(y) - i \{u(ix) + u(iy)\} \\
+&amp;= \{u(x) - i u(ix)\} + \{u(y) - i u(iy)\} \\
+&amp;= f(x) + f(y).
+\end{aligned}$$
+Now let $\alpha = a + ib$ be any complex scalar, where $a, b \in \mathbb{R}$. Then
+$$\begin{aligned}
+f(\alpha x) &amp;= u(\alpha x) - i u(i\alpha x) \\
+&amp;= u((a + ib)x) - i u(i(a + ib)x) \\
+&amp;= u(ax + ibx) - i u(aix - bx) \\
+&amp;= u(ax) + u(ibx) - a i u(ix) + b i u(x) \\
+&amp;= a u(x) + b u(ix) - a i u(ix) + b i u(x) \\
+&amp;= (a + ib) u(x) + (b - ia) u(ix) \\
+&amp;= (a + ib) u(x) - i(a + ib) u(ix) \\
+&amp;= \alpha u(x) - i \alpha u(ix) \\
+&amp;= \alpha \{u(x) - i u(ix)\} \\
+&amp;= \alpha f(x).
+\end{aligned}$$
+Thus $f$ is a complex linear functional on $X$ whose real part is $u$.
+
+
+ <em>Lecture Date: 11/11/25</em>
+
+Similarly, it can be shown that if $v(x)$ is a real linear functional on a complex linear space $X$, then
+\[
+f(x) = v(ix) + i v(x)
+\]
+is a complex linear functional on $X$, whose imaginary part is $v(x)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> Suppose now that $X$ is a complex topological vector space. Then the above facts imply that a complex linear functional on $X$ is in $X^*$ (the collection of all continuous linear functionals on $X$) if and only if its real or imaginary part is continuous. Also, to every real linear functional $u$ on $X$, there is a unique (complex) linear functional $f$ whose real part is $u$, and similarly to every real linear functional $v$ on $X$, there is a unique (complex) linear functional $f$ whose imaginary part is $v$.</div>
+        </section><section id="the-hahn-banach-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">The Hahn–Banach Theorem</span><a class="sec-link" href="#the-hahn-banach-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (25 — Hahn–Banach Theorem in a Real Linear Space).</strong> Suppose:
+
+
+<ol class="note-list"><li>$M$ is a subspace of a real vector space $X$;</li><li>$p : X \to \mathbb{R}$ satisfies
+\[
+p(x+y) \le p(x) + p(y) \qquad\text{and}\qquad p(tx) = t p(x)
+\]
+for all $x, y \in X$ and all $t \ge 0$;</li><li>$f : M \to \mathbb{R}$ is linear and $f(x) \le p(x)$ for all $x \in M$.</li></ol>
+
+
+Then there exists a linear functional $\Lambda : X \to \mathbb{R}$ such that
+\[
+\Lambda(x) = f(x) \quad \text{for all } x \in M
+\qquad\text{and}\qquad
+\Lambda(x) \le p(x) \quad \text{for all } x \in X.
+\]</div>
+<p><em>(Stated without proof in the notes.)</em></p>
+<div class="thm-box"><strong>Theorem (26 — Hahn–Banach Theorem over a TVS).</strong> Suppose $M$ is a subspace of a vector space $X$, $p$ is a seminorm on $X$, and $f$ is a linear functional on $M$ such that $|f(x)| \le p(x)$ for all $x \in M$. Then $f$ extends to a linear functional $\Lambda$ on $X$ that satisfies $|\Lambda(x)| \le p(x)$ for all $x \in X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">Case 1: Real case (scalar field $\mathbb{R}$).</strong>
+From $|f(x)| \le p(x)$ we get
+\[
+f(x) \le |f(x)| \le p(x) \qquad \text{for all } x \in M.
+\]
+Since $p$ is a seminorm, $p(x+y) \le p(x) + p(y)$ and $p(tx) = t p(x)$ for all $x, y \in X$ and all $t \ge 0$. By the Hahn–Banach theorem over a real linear space (Theorem 25), we get a linear extension $\Lambda$ of $f$ on $X$ such that $\Lambda(x) \le p(x)$ for all $x \in X$. Then for every $x \in X$,
+\[
+-\Lambda(x) = \Lambda(-x) \le p(-x) = |-1|\, p(x) = p(x).
+\]
+<em>[Note: The handwritten notes write $(-1)p(x)$ by a slip of the pen; since $p$ is a seminorm, $p(-x) = |-1|p(x) = p(x)$.]</em>
+Combining $\Lambda(x) \le p(x)$ and $-\Lambda(x) \le p(x)$, we obtain $|\Lambda(x)| \le p(x)$ for all $x \in X$.
+
+
+<strong class="para-h">Case 2: Complex case (scalar field $\mathbb{C}$).</strong>
+Let $u = \operatorname{Re} f$. Then $u$ is a real linear functional on $M$, and
+\[
+u(x) \le |u(x)| \le |f(x)| \le p(x) \qquad \text{for all } x \in M.
+\]
+Considering $X$ as a real linear space and using the Hahn–Banach theorem in a real linear space (Theorem 25), we get a real linear functional $v$ on $X$ such that $v = u$ on $M$ and $v(x) \le p(x)$ for all $x \in X$.
+
+Let $\Lambda$ be the complex linear functional on $X$ whose real part is $v$ (so $\Lambda(x) = v(x) - i v(ix)$). Then for all $x \in M$, $\operatorname{Re} \Lambda(x) = v(x) = u(x) = \operatorname{Re} f(x)$, and hence $\Lambda(x) = f(x)$ for all $x \in M$ (by uniqueness of the complex linear functional with a given real part on $M$).
+
+Now for each $x \in X$, if $\Lambda(x) = 0$, then $|\Lambda(x)| = 0 \le p(x)$ trivially. If $\Lambda(x) \ne 0$, set $\alpha = \dfrac{\overline{\Lambda(x)}}{|\Lambda(x)|}$, so that $|\alpha| = 1$ and
+\[
+\alpha \Lambda(x) = \frac{\overline{\Lambda(x)} \cdot \Lambda(x)}{|\Lambda(x)|} = \frac{|\Lambda(x)|^2}{|\Lambda(x)|} = |\Lambda(x)|.
+\]
+<em>[Note: The handwritten notes have a dash between $\overline{\Lambda(x)}$ and $\Lambda(x)$ where multiplication is intended.]</em>
+Since $\Lambda(\alpha x) = \alpha \Lambda(x) = |\Lambda(x)|$ is real-valued, we have $\Lambda(\alpha x) = \operatorname{Re} \Lambda(\alpha x) = v(\alpha x)$. Therefore,
+\[
+|\Lambda(x)| = \alpha \Lambda(x) = \Lambda(\alpha x) = v(\alpha x) \le p(\alpha x) = |\alpha|\, p(x) = p(x)
+\]
+for all $x \in X$ (since $|\alpha| = 1$). <span class="qed">□</span></div>
+        </section><section id="applications-of-the-hahn-banach-theorem-separation-theorems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Applications of the Hahn–Banach Theorem (Separation Theorems)</span><a class="sec-link" href="#applications-of-the-hahn-banach-theorem-separation-theorems" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 12/11/2025 (T.B)</em></p>
+<div class="thm-box"><strong>Theorem (27 — Hahn–Banach Separation Theorem).</strong> Suppose $A$ and $B$ are disjoint, non-empty, convex sets in a TVS $X$.
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> If $A$ is open, then there exist $\Lambda \in X^*$ and $\gamma \in \mathbb{R}$ such that
+\[
+\operatorname{Re} \Lambda(x) &lt; \gamma \le \operatorname{Re} \Lambda(y)
+\]
+for every $x \in A$ and $y \in B$.</li><li><strong>(b)</strong> If $A$ is compact, $B$ is closed, and $X$ is locally convex, then there exist $\Lambda \in X^*$ and $\gamma_1, \gamma_2 \in \mathbb{R}$ such that
+\[
+\operatorname{Re} \Lambda(x) &lt; \gamma_1 &lt; \gamma_2 \le \operatorname{Re} \Lambda(y)
+\]
+for all $x \in A$ and $y \in B$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">Part (a).</strong>
+First consider the case of real scalars. Let $a_0 \in A$ and $b_0 \in B$. Put $x_0 = b_0 - a_0$ and
+\[
+C = A - B + x_0.
+\]
+Since $A$ and $B$ are convex, $A - B + x_0$ is convex. Since $A$ is open, $A - B + x_0$ is open. Further, $\theta = a_0 - b_0 + x_0 \in A - B + x_0$. Thus $C = A - B + x_0$ is an open convex neighbourhood of $\theta$.
+
+
+Let $p$ be the Minkowski functional of $C$. Then $p(x+y) \le p(x) + p(y)$ and $p(tx) = t p(x)$ for all $x, y \in X$ and all $t \ge 0$.
+
+Since $A \cap B = \emptyset$, we have $\theta \notin A - B$ and hence $x_0 \notin A - B + x_0 = C$. Therefore $p(x_0) \ge 1$.
+
+Let $M = \{t x_0 : t \text{ is a real scalar}\}$. Then $M$ is a subspace of $X$. Define $f : M \to \mathbb{R}$ by $f(t x_0) = t$ for all real scalars $t$. Then $f$ is a linear functional on $M$.
+
+
+<ul class="note-list"><li>If $t \ge 0$, then $f(t x_0) = t \le t p(x_0) = p(t x_0)$ (since $p(x_0) \ge 1$).</li><li>If $t &lt; 0$, then $f(t x_0) = t &lt; 0 \le p(t x_0)$ (since $p(t x_0) \ge 0$).</li></ul>
+
+
+So for any real scalar $t$, $f(t x_0) \le p(t x_0)$.
+
+By the Hahn–Banach theorem in a real linear space (Theorem 25), $f$ has a linear extension $\Lambda$ on $X$ such that $\Lambda(x) \le p(x)$ for all $x \in X$. In particular, on $C$, we have $\Lambda(x) \le p(x) \le 1$. Therefore, for all $x \in -C$, $\Lambda(-x) \le 1$, i.e., $\Lambda(x) \ge -1$. Hence $|\Lambda(x)| \le 1$ for all $x \in C \cap (-C)$, which is a neighbourhood of $\theta$.
+
+
+This implies $\Lambda$ is continuous at $\theta$ and hence continuous on $X$, i.e., $\Lambda \in X^*$.
+
+Now for any $a \in A$ and $b \in B$, since $a - b + x_0 \in C$ and $C$ is open, we have $p(a - b + x_0) &lt; 1$. Therefore,
+\[
+\Lambda(a) - \Lambda(b) + 1 = \Lambda(a) - \Lambda(b) + \Lambda(x_0) = \Lambda(a - b + x_0) \le p(a - b + x_0) &lt; 1.
+\]
+Hence
+$$
+\Lambda(a) &lt; \Lambda(b) \qquad \text{for all } a \in A \text{ and } b \in B.
+$$
+Since $\Lambda$ is linear and $A, B$ are convex, $\Lambda(A)$ and $\Lambda(B)$ are convex sets in $\mathbb{R}$. By (5), $\Lambda(A)$ and $\Lambda(B)$ are disjoint. Every non-constant continuous linear functional is an open mapping, so $\Lambda(A)$ is open. An open convex set in $\mathbb{R}$ is an open interval.
+
+Let $\gamma$ be the right end point of $\Lambda(A)$. <em>[Note: The handwritten notes write $\Lambda$ by a slip of the pen for the right end point $\gamma$.]</em> Then from (5),
+\[
+\Lambda(x) &lt; \gamma \le \Lambda(y) \qquad \text{for all } x \in A \text{ and } y \in B.
+\]
+
+In the complex case, since every complex linear functional is uniquely determined by its real part (Theorem 24), considering $X$ as a real TVS yields a continuous real linear functional $u$ such that $u(x) &lt; \gamma \le u(y)$ for all $x \in A, y \in B$. Letting $\Lambda \in X^*$ be the unique complex linear functional with $\operatorname{Re} \Lambda = u$, it follows that
+\[
+\operatorname{Re} \Lambda(x) &lt; \gamma \le \operatorname{Re} \Lambda(y) \qquad \text{for all } x \in A \text{ and } y \in B.
+\]
+
+
+ <em>Lecture Date: 13.11.25 (T.B)</em>
+
+<strong class="para-h">Part (b).</strong>
+Since $A$ is compact and $B$ is closed, and $X$ is locally convex, by a previous theorem there exists an open convex neighbourhood $V$ of $\theta$ in $X$ such that
+\[
+(A + V) \cap B = \emptyset.
+\]
+Notice that $A + V$ is open, non-empty, and convex. Applying part (a) with $A$ replaced by $A + V$, there exists $\Lambda \in X^*$ such that (in the real case; taking $\operatorname{Re}\Lambda$ in the complex case) $\Lambda(A + V)$ and $\Lambda(B)$ are disjoint convex subsets of $\mathbb{R}$, with $\Lambda(A + V)$ open and lying to the left of $\Lambda(B)$.
+
+Since $A$ is compact and $\Lambda$ is continuous, $\Lambda(A)$ is compact, and hence there exists $a_0 \in A$ such that
+\[
+\Lambda(a_0) = \sup_{a \in A} \Lambda(a).
+\]
+Again, $\Lambda(A + V)$ is an open convex subset of $\mathbb{R}$, hence an open interval. If $\gamma$ is the right end point of $\Lambda(A + V)$, then since $A \subset A + V$ and $\Lambda(A + V)$ is open, we have $\Lambda(a_0) &lt; \gamma \le \Lambda(b)$ for all $b \in B$.
+
+Choose real numbers $\gamma_1, \gamma_2$ such that
+\[
+\Lambda(a_0) &lt; \gamma_1 &lt; \gamma_2 &lt; \gamma \le \Lambda(b) \qquad \text{for all } b \in B.
+\]
+Then
+\[
+\Lambda(a) &lt; \gamma_1 &lt; \gamma_2 \le \Lambda(b) \qquad \text{for all } a \in A \text{ and } b \in B.
+\]
+In the complex case, replacing $\Lambda$ by $\operatorname{Re}\Lambda$ yields $\operatorname{Re}\Lambda(a) &lt; \gamma_1 &lt; \gamma_2 \le \operatorname{Re}\Lambda(b)$ for all $a \in A$ and $b \in B$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (28).</strong> Suppose $M$ is a subspace of a locally convex space $X$ and $x_0 \in X$. If $x_0 \notin \overline{M}$, then there exists $\Lambda \in X^*$ such that $\Lambda(x_0) = 1$ and $\Lambda(x) = 0$ for all $x \in M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $A = \{x_0\}$ and $B = \overline{M}$. Then $A$ and $B$ are disjoint convex subsets of $X$, of which $A$ is compact and $B$ is closed. By part (b) of Theorem 27, there exists $\Lambda' \in X^*$ such that $\operatorname{Re}\Lambda'(x_0)$ and $\operatorname{Re}\Lambda'(M)$ are disjoint (and in particular, $\Lambda'(x_0) \notin \Lambda'(M)$).
+
+Thus $\Lambda'(M)$ is a proper subspace of the scalar field, and hence $\Lambda'(M) = \{0\}$, while $\Lambda'(x_0) \ne 0$. Let $\alpha = \Lambda'(x_0)$ and define $\Lambda = \dfrac{1}{\alpha}\Lambda'$. Then $\Lambda \in X^*$, $\Lambda(x_0) = 1$, and $\Lambda(x) = 0$ for all $x \in M$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (29).</strong> If $f$ is a continuous linear functional on a subspace $M$ of a locally convex space $X$, then there exists $\Lambda \in X^*$ such that $\Lambda(x) = f(x)$ for all $x \in M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality, assume that $f$ is not identically $0$ on $M$ (otherwise take $\Lambda = 0$).
+
+
+ <em>Lecture Date: 14/11/25 (T.B)</em>
+
+Let
+\[
+M_0 = \{x \in M : f(x) = 0\}.
+\]
+Since $f$ is non-zero on $M$, we can choose $x_0 \in M$ such that $f(x_0) = 1$. Since $f$ is continuous on $M$, $f^{-1}(\{0\}) = M_0$ is closed in $M$. Thus $x_0$ is not in the $M$-closure of $M_0$.
+
+Now,
+\[
+(M\text{-closure of } M_0) = (X\text{-closure of } M_0) \cap M.
+\]
+Since $x_0 \in M$ is not in the $M$-closure of $M_0$, it follows that $x_0$ is not in the $X$-closure of $M_0$.
+
+By the previous theorem (Theorem 28), there exists $\Lambda \in X^*$ such that $\Lambda(x_0) = 1$ and $\Lambda(x) = 0$ for all $x \in M_0$.
+
+Take any $x \in M$. Then $x - f(x)x_0 \in M$, and
+\[
+f(x - f(x)x_0) = f(x) - f(x) f(x_0) = f(x) - f(x) = 0.
+\]
+Hence $x - f(x)x_0 \in M_0$. Therefore,
+\[
+\Lambda(x - f(x)x_0) = 0 \implies \Lambda(x) - f(x)\Lambda(x_0) = 0 \implies \Lambda(x) = f(x).
+\]
+
+Since $x \in M$ is arbitrary, $\Lambda(x) = f(x)$ for all $x \in M$. <span class="qed">□</span></div>
+        </section><section id="open-mapping-theorem-over-tvs" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Open Mapping Theorem over TVS</span><a class="sec-link" href="#open-mapping-theorem-over-tvs" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Open Mapping).</strong> Let $f$ be a mapping from a TVS $(X, \tau)$ to a TVS $(Y, \tau')$. Then $f$ is said to be <em>open</em> if $f(O)$ is open in $(Y, \tau')$ whenever $O$ is open in $(X, \tau)$.</div>
+<div class="thm-box"><strong>Theorem (30 — Open Mapping Theorem).</strong> Let $X$ and $Y$ be TVS and $\Lambda : X \to Y$ be a continuous linear mapping. If:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $X$ is an $F$-space,</li><li><strong>(b)</strong> $\Lambda(X)$ is of second category (in $Y$),</li></ol>
+
+
+then:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\Lambda$ is an open mapping,</li><li><strong>(ii)</strong> $\Lambda(X) = Y$,</li><li><strong>(iii)</strong> $Y$ is an $F$-space.</li></ol></div>
+<p><em>(Stated without proof in the notes.)</em></p>
+        </section><section id="closed-graph-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Closed Graph Theorem</span><a class="sec-link" href="#closed-graph-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (31 — Closed Graph Theorem).</strong> Let $X$ and $Y$ be two $F$-spaces and $\Lambda : X \to Y$ be a linear mapping such that the graph $G = \{(x, \Lambda x) : x \in X\}$ of $\Lambda$ is closed in $X \times Y$ with respect to the product topology. Then $\Lambda$ is continuous.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Clearly $X \times Y$ is a linear space with respect to the operations
+\[
+\alpha(x_1, y_1) + \beta(x_2, y_2) = (\alpha x_1 + \beta x_2,\, \alpha y_1 + \beta y_2).
+\]
+Let $d_X$ and $d_Y$ be the invariant metrics on $X$ and $Y$ respectively which make them $F$-spaces. Define a metric $d$ on $X \times Y$ by
+\[
+d((x_1, y_1), (x_2, y_2)) = d_X(x_1, x_2) + d_Y(y_1, y_2).
+\]
+Then $d$ is an invariant metric on $X \times Y$.
+
+For any sequence $\{(x_n, y_n)\}$ in $X \times Y$,
+\[
+d((x_n, y_n), (x_m, y_m)) = d_X(x_n, x_m) + d_Y(y_n, y_m).
+\]
+Hence $\{(x_n, y_n)\}$ is a Cauchy sequence in $(X \times Y, d)$ if and only if $\{x_n\}$ is Cauchy in $(X, d_X)$ and $\{y_n\}$ is Cauchy in $(Y, d_Y)$. Since $X$ and $Y$ are $F$-spaces (and hence complete), $(X \times Y, d)$ is complete. Thus $X \times Y$ will be an $F$-space with respect to $d$ once we show that the product topology $\tau_1 \times \tau_2$ on $X \times Y$ coincides with the metric topology $\tau_d$.
+
+
+ <em>Lecture Date: 19/11/25 (T.B)</em>
+
+First, take a non-empty basic open set $U \times V$ with respect to $\tau_1 \times \tau_2$, and let $(x, y) \in U \times V$. Then $U$ is open in $X$ with $x \in U$, and $V$ is open in $Y$ with $y \in V$. Since $X, Y$ are $F$-spaces with respect to $d_X, d_Y$, there exist $r &gt; 0$ and $s &gt; 0$ such that
+\[
+B_X(x, r) \subset U \qquad\text{and}\qquad B_Y(y, s) \subset V.
+\]
+Let $t = \min\{r, s\} &gt; 0$. Then
+\[
+B_{X \times Y}((x, y), t) \subset B_X(x, t) \times B_Y(y, t) \subset B_X(x, r) \times B_Y(y, s) \subset U \times V.
+\]
+<em>[Note: The handwritten notes write “$=$” in place of the first “$\subset$” above.]</em>
+Hence every $\tau_1 \times \tau_2$-open set is $\tau_d$-open.
+
+Conversely, let $B_{X \times Y}((x, y), t')$ be a metric ball in $(X \times Y, d)$ with $t' &gt; 0$. Then $B_X(x, t'/2) \times B_Y(y, t'/2)$ is a $(\tau_1 \times \tau_2)$-open set containing $(x, y)$, and for any $(x', y') \in B_X(x, t'/2) \times B_Y(y, t'/2)$,
+\[
+d((x', y'), (x, y)) = d_X(x', x) + d_Y(y', y) &lt; \frac{t'}{2} + \frac{t'}{2} = t',
+\]
+so
+\[
+(x, y) \in B_X(x, t'/2) \times B_Y(y, t'/2) \subset B_{X \times Y}((x, y), t').
+\]
+<em>[Note: The handwritten notes slip into writing $U \times V \subset B_X(x, t'/2) \times B_Y(y, t'/2) = B_{X \times Y}((x, y), t'/2) \subset B_{X \times Y}((x, y), t')$.]</em>
+Hence every $\tau_d$-open set is $(\tau_1 \times \tau_2)$-open. From the above, $\tau_d$ and $\tau_1 \times \tau_2$ are equivalent (coincide), so $X \times Y$ is an $F$-space.
+
+
+Next, we show that the graph $G$ is a subspace of $X \times Y$. Take $(x, \Lambda x), (x', \Lambda x') \in G$ and scalars $\alpha, \alpha'$. Since $\Lambda$ is linear,
+\[
+\alpha(x, \Lambda x) + \alpha'(x', \Lambda x') = (\alpha x + \alpha' x',\, \alpha \Lambda x + \alpha' \Lambda x') = (\alpha x + \alpha' x',\, \Lambda(\alpha x + \alpha' x')) \in G.
+\]
+So $G$ is a subspace of $X \times Y$.
+
+It is given that $G$ is closed in $X \times Y$. Since $X \times Y$ is complete, its closed subspace $G$ is also complete, and hence $G$ is an $F$-space. <em>[Note: The handwritten notes briefly write “$X$ is complete” where “$X \times Y$ is complete” is meant.]</em>
+
+Consider the projection mapping $\pi_1 : G \to X$ defined by
+\[
+\pi_1(x, \Lambda x) = x.
+\]
+Clearly $\pi_1$ is linear and onto. Moreover, $\pi_1$ is one-one, because
+\[
+\pi_1(x, \Lambda x) = \pi_1(x', \Lambda x') \implies x = x' \implies \Lambda x = \Lambda x' \implies (x, \Lambda x) = (x', \Lambda x').
+\]
+
+
+ <em>Lecture Date: 20/11/2025 (T.B)</em>
+
+Since $\pi_1$ is the restriction of the first projection mapping $X \times Y \to X$ to $G$, $\pi_1$ is continuous on $G$. Because $G$ is an $F$-space and $\pi_1(G) = X$ is an $F$-space (hence of second category in itself by the Baire category theorem), by the Open Mapping Theorem (Theorem 30), $\pi_1 : G \to X$ is an open mapping. Since $\pi_1$ is a bijection and open, $\pi_1^{-1} : X \to G$ is continuous.
+
+Similarly, the second projection $\pi_2 : X \times Y \to Y$ (restricted to $G$) is continuous. Now
+\[
+\Lambda = \pi_2 \circ \pi_1^{-1},
+\]
+being the composition of two continuous mappings, is continuous. <span class="qed">□</span></div>
+        </section><section id="worked-problems-and-auxiliary-results" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Worked Problems and Auxiliary Results</span><a class="sec-link" href="#worked-problems-and-auxiliary-results" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Exercise.</strong> Show that every non-constant real (continuous) linear functional on a TVS is an open mapping.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Lambda : X \to \mathbb{R}$ be a real non-constant continuous linear functional. Since $\Lambda$ is linear and non-constant, we can choose $x^* \in X$ such that $\Lambda(x^*) = 1$.
+
+Let $V$ be an open set in $X$ and choose $y \in \Lambda(V)$. Then there exists $x \in V$ such that $\Lambda(x) = y$. From the continuity of scalar multiplication (and translation), there exists $\delta &gt; 0$ such that
+
+for all $r \in \mathbb{R}$ with $|r| &lt; \delta$, we have $x + r x^* \in V$. Then
+\[
+y + r = \Lambda(x) + r \Lambda(x^*) = \Lambda(x + r x^*) \in \Lambda(V) \qquad \text{for all } |r| &lt; \delta.
+\]
+Thus $(y - \delta, y + \delta) \subset \Lambda(V)$, so $\Lambda(V)$ is open in $\mathbb{R}$. Hence $\Lambda$ is an open mapping. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma.</strong> Let $\Lambda_1, \Lambda_2, \dots, \Lambda_n$ and $\Lambda$ be linear functionals on a vector space $X$. Let
+\[
+N = \{x \in X : \Lambda_1(x) = \Lambda_2(x) = \dots = \Lambda_n(x) = 0\}.
+\]
+<em>[Note: The handwritten notes write $M$ in the statement on p. 79 and $N$ in the proof on p. 80; we use $N$ consistently.]</em>
+Then the following three properties are equivalent:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> There are scalars $\alpha_1, \alpha_2, \dots, \alpha_n$ such that
+\[
+\Lambda = \alpha_1 \Lambda_1 + \alpha_2 \Lambda_2 + \dots + \alpha_n \Lambda_n.
+\]</li><li><strong>(b)</strong> There exists $\gamma &lt; \infty$ such that
+\[
+|\Lambda(x)| \le \gamma \max_{1 \le i \le n} |\Lambda_i(x)| \qquad \text{for all } x \in X.
+\]
+<em>[Note: The handwritten notes write $\gamma &lt; \alpha$ by a slip of the pen for $\gamma &lt; \infty$.]</em></li><li><strong>(c)</strong> $\Lambda(x) = 0$ for all $x \in N$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong class="para-h">(a) $\implies$ (b).</strong>
+For all $x \in X$,
+$$\begin{aligned}
+|\Lambda(x)| &amp;= |\alpha_1 \Lambda_1(x) + \alpha_2 \Lambda_2(x) + \dots + \alpha_n \Lambda_n(x)| \\
+&amp;\le |\alpha_1|\,|\Lambda_1(x)| + |\alpha_2|\,|\Lambda_2(x)| + \dots + |\alpha_n|\,|\Lambda_n(x)| \\
+&amp;\le (|\alpha_1| + |\alpha_2| + \dots + |\alpha_n|) \max_{1 \le i \le n} |\Lambda_i(x)| \\
+&amp;= \gamma \max_{1 \le i \le n} |\Lambda_i(x)|,
+\end{aligned}$$
+
+where $\gamma = |\alpha_1| + |\alpha_2| + \dots + |\alpha_n| &lt; \infty$.
+
+<strong class="para-h">(b) $\implies$ (c).</strong>
+This is obvious: if $x \in N$, then $\Lambda_i(x) = 0$ for all $1 \le i \le n$, so $\max_{1 \le i \le n} |\Lambda_i(x)| = 0$, which gives $|\Lambda(x)| \le 0$ and hence $\Lambda(x) = 0$.
+
+<strong class="para-h">(c) $\implies$ (a).</strong>
+Let $\Phi$ be the scalar field. Define $\pi : X \to \Phi^n$ by
+\[
+\pi(x) = (\Lambda_1(x), \Lambda_2(x), \dots, \Lambda_n(x)).
+\]
+If $\pi(x) = \pi(x')$, then $\Lambda_1(x - x') = \Lambda_2(x - x') = \dots = \Lambda_n(x - x') = 0$, so $x - x' \in N$. By (c), this implies $\Lambda(x - x') = 0$, i.e., $\Lambda(x) = \Lambda(x')$.
+
+Since $\Lambda_1, \dots, \Lambda_n$ are linear, $\pi$ is linear.
+
+Thus $\pi(X)$ is a subspace of $\Phi^n$. Define $f : \pi(X) \to \Phi$ by
+\[
+f(\pi(x)) = \Lambda(x).
+\]
+By the above observation, $f$ is well-defined. Clearly $f$ is a linear functional on the subspace $\pi(X)$.
+
+Let $F$ be a linear extension of $f$ to $\Phi^n$. Let $\{e_1, e_2, \dots, e_n\}$ be the standard basis of $\Phi^n$, where $e_i = (0, \dots, 0, 1, 0, \dots, 0)$ (with $1$ in the $i$-th place). Then any $(u_1, u_2, \dots, u_n) \in \Phi^n$ can be written as
+\[
+(u_1, u_2, \dots, u_n) = u_1 e_1 + u_2 e_2 + \dots + u_n e_n.
+\]
+Hence
+$$\begin{aligned}
+F(u_1, u_2, \dots, u_n) &amp;= F(u_1 e_1 + u_2 e_2 + \dots + u_n e_n) \\
+&amp;= u_1 F(e_1) + u_2 F(e_2) + \dots + u_n F(e_n) \\
+&amp;= \alpha_1 u_1 + \alpha_2 u_2 + \dots + \alpha_n u_n,
+\end{aligned}$$
+where $\alpha_i = F(e_i)$ for $i = 1, 2, \dots, n$. Thus for every $x \in X$,
+$$\begin{aligned}
+\Lambda(x) = f(\pi(x)) = F(\pi(x)) &amp;= F(\Lambda_1(x), \Lambda_2(x), \dots, \Lambda_n(x)) \\
+&amp;= \alpha_1 \Lambda_1(x) + \alpha_2 \Lambda_2(x) + \dots + \alpha_n \Lambda_n(x).
+\end{aligned}$$
+Hence $\Lambda = \alpha_1 \Lambda_1 + \alpha_2 \Lambda_2 + \dots + \alpha_n \Lambda_n$. <span class="qed">□</span></div>
+<p> <em>Lecture Date: 25/11/25 (T.B)</em></p>
+<div class="thm-box"><strong>Exercise.</strong> Show that if $Y$ is a subspace of a TVS $X$ and $Y$ is an $F$-space (in the topology inherited from $X$), then $Y$ is a closed subspace of $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $Y$ is an $F$-space, we may choose an invariant metric $d$ on $Y$ compatible with its subspace topology such that $(Y, d)$ is complete.
+
+Let $B_{1/n} = \{y \in Y : d(y, \theta) &lt; 1/n\}$ for $n = 1, 2, \dots$. Then $B_{1/n}$ is a neighbourhood of $\theta$ in $Y$. So there exists a neighbourhood $U_n$ of $\theta$ in $X$ such that
+\[
+Y \cap U_n = B_{1/n}.
+\]
+Choose a symmetric neighbourhood $V_n$ of $\theta$ in $X$ such that $V_n + V_n \subset U_n$ (we can also ensure $V_{n+1} \subset V_n$ for all $n$).
+
+Suppose $x \in \overline{Y}^X$ (the closure of $Y$ with respect to the topology of $X$). Define
+\[
+E_n = Y \cap (x + V_n), \qquad n = 1, 2, 3, \dots.
+\]
+Now, if $y_1, y_2 \in E_n$, then $y_1 - y_2 \in Y$, and since $y_1 \in x + V_n$ and $y_2 \in x + V_n$, we have $y_1 - x \in V_n$ and $x - y_2 \in -V_n = V_n$, so
+\[
+y_1 - y_2 = (y_1 - x) + (x - y_2) \in V_n + V_n \subset U_n.
+\]
+Hence $y_1 - y_2 \in Y \cap U_n = B_{1/n}$.
+
+
+Therefore $\delta(E_n) \to 0$ as $n \to \infty$ (where $\delta$ denotes diameter with respect to $d$), and consequently $\delta(\overline{E_n}^Y) \to 0$ as $n \to \infty$ (where $\overline{E_n}^Y$ denotes the closure of $E_n$ with respect to the subspace topology of $Y$). Also, since $V_{n+1} \subset V_n$, we have $\overline{E_{n+1}}^Y \subset \overline{E_n}^Y$ for all $n$. Since $(Y, d)$ is complete, by Cantor's intersection theorem there exists a unique $y_0 \in Y$ such that
+\[
+\{y_0\} = \bigcap_{n=1}^\infty \overline{E_n}^Y.
+\]
+
+Let $W$ be any neighbourhood of $\theta$ in $X$ and define
+\[
+F_n = Y \cap \{x + (W \cap V_n)\}, \qquad n = 1, 2, 3, \dots.
+\]
+By the same argument, there exists a unique $y_W \in Y$ such that
+\[
+\{y_W\} = \bigcap_{n=1}^\infty \overline{F_n}^Y.
+\]
+Since $F_n \subset E_n$, we have $\overline{F_n}^Y \subset \overline{E_n}^Y$, and therefore $y_0 = y_W$.
+
+Moreover, since $F_n \subset x + W$, it follows that
+\[
+y_0 \in \overline{F_n}^Y \subset \overline{x + W}^X.
+\]
+Since $W$ was an arbitrary neighbourhood of $\theta$ in $X$, this implies
+$$\begin{aligned}
+y_0 &amp;\in \bigcap \{\overline{x + W}^X : W \text{ is a nbd of } \theta \text{ in } X\} \\
+&amp;= \bigcap \Bigl\{\bigcap \{(x + W) + V : V \text{ is a nbd of } \theta \text{ in } X\} : W \text{ is a nbd of } \theta \text{ in } X\Bigr\} \\
+&amp;= \bigcap \{x + W + V : W, V \text{ are nbds of } \theta \text{ in } X\}.
+\end{aligned}$$
+
+ <em>Lecture Date: 27/11/25 (T.B)</em>
+
+This implies $y_0 \in \overline{\{x\}}$. Since a TVS is $T_1$ (Hausdorff), $\overline{\{x\}} = \{x\}$, so $y_0 = x$. Because $y_0 \in Y$, we get $x \in Y$. Thus $\overline{Y}^X \subset Y$, so $Y$ is closed in $X$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $K$ be a convex, absorbing set containing $\theta$ in a TVS $X$, and let $\mu_K$ be the Minkowski functional of $K$ over $X$. Show that:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $x \in K \implies \mu_K(x) \le 1$;</li><li><strong>(ii)</strong> if $\mu_K(x) &lt; 1$, then $x \in K$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+$$
+\mu_K(x) = \inf \{t &gt; 0 : t^{-1} x \in K\}.
+$$
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> Since $x \in K$, we have $1^{-1} x \in K$. So from (6), $\mu_K(x) \le 1$.</li><li><strong>(ii)</strong> When $\mu_K(x) &lt; 1$ for some $x \in X$, there exists a real number $\alpha$ such that $0 &lt; \alpha &lt; 1$ and $\alpha^{-1} x \in K$. Since $\theta \in K$, by the convexity of $K$,
+\[
+x = \alpha \cdot \frac{x}{\alpha} + (1 - \alpha) \cdot \theta \in K.
+\]</li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $K$ be a convex, absorbing set (containing $\theta$) in a TVS $X$. Let
+\[
+K_1 = \{x \in X : 0 \le \mu_K(x) &lt; 1\}
+\qquad\text{and}\qquad
+K_2 = \{x \in X : \mu_K(x) \le 1\}.
+\]
+<em>[Note: The handwritten notes write $0 &lt; \mu_K(x) &lt; 1$ for $K_1$, which omits points where $\mu_K(x) = 0$, such as $\theta$; $0 \le \mu_K(x) &lt; 1$ is required for parts (iii) and (iv).]</em>
+Show that:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $K_1 \subset K \subset K_2 \subset \overline{K}$;</li><li><strong>(ii)</strong> $K = K_2$ if $K$ is closed;</li><li><strong>(iii)</strong> if $\mu_K$ is continuous, then $K_1 = \operatorname{int} K$ and $K_2 = \overline{K}$;</li><li><strong>(iv)</strong> $\mu_K$ is continuous if and only if $\theta \in \operatorname{int} K$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <ol class="note-list custom-list"><li><strong>(i)</strong> From the previous problem, we already know that $K_1 \subset K \subset K_2$. Now choose $x \in K_2$, so that $\mu_K(x) \le 1$. If $\mu_K(x) &lt; 1$, then $x \in K \subset \overline{K}$. Next, suppose $\mu_K(x) = 1$. Then we can find a sequence of scalars $\{\alpha_n\}$ with $\alpha_n &gt; 1$ for all $n$ such that $\alpha_n \to 1$ and $\alpha_n^{-1} x \in K$.
+
+Put $y_n = x / \alpha_n$. Then $y_n \in K$ for all $n$ and $y_n \to x$ as $n \to \infty$, so $x \in \overline{K}$. Thus $K_2 \subset \overline{K}$, and hence
+\[
+K_1 \subset K \subset K_2 \subset \overline{K}.
+\]</li><li><strong>(ii)</strong> If $K$ is closed, then $K = \overline{K}$. From (i), $K \subset K_2 \subset \overline{K} = K$, i.e., $K = K_2$.</li><li><strong>(iii)</strong> If $\mu_K$ is continuous, then $K_1 = \mu_K^{-1}([0, 1))$ is the inverse image of a relatively open set under the continuous function $\mu_K$ (since $\mu_K \ge 0$), hence $K_1$ is open in $X$ and $K_1 \subset \operatorname{int} K$. <em>[Note: The handwritten notes write $K_1 = \mu_K^{-1}((0,1))$ corresponding to $0 &lt; \mu_K(x) &lt; 1$ and state $K_1 = \operatorname{int} K$ directly.]</em> Similarly, $K_2 = \mu_K^{-1}((-\infty, 1])$ is closed in $X$ and contains $K$, so $\overline{K} \subset K_2$; combined with $K_2 \subset \overline{K}$ from (i), we get $K_2 = \overline{K}$.</li><li><strong>(iv)</strong> First assume that $\mu_K$ is continuous. Since $\mu_K(\theta) = 0$, we have $\theta \in K_1$. Using $K_1 = \operatorname{int} K$ from (iii), we obtain $\theta \in \operatorname{int} K$.
+
+Conversely, suppose $\theta \in \operatorname{int} K$, and we show that $\mu_K$ is continuous.
+
+ <em>Lecture Date: 28/11/2025 (T.B)</em>
+
+Let $U$ be a neighbourhood of $\theta$ such that $U \subset \operatorname{int} K \subset K$. Then $\mu_K(x) \le 1$ for all $x \in U$ <em>[handwritten: $\mu_K(x) &lt; 1$]</em>. Let $\varepsilon_1 &gt; 0$ be arbitrary; then $\varepsilon_1 U$ is also a neighbourhood of $\theta$. Further, if $\xi \in \varepsilon_1 U$, then $\xi = \varepsilon_1 x$ for some $x \in U$, and consequently
+\[
+\mu_K(\xi) = \mu_K(\varepsilon_1 x) = \varepsilon_1 \mu_K(x) \le \varepsilon_1 \cdot 1 = \varepsilon_1
+\]
+(or $&lt; \varepsilon_1$ if $\mu_K(x) &lt; 1$ on $U$). This implies that $\mu_K$ is continuous at $\theta$, and hence $\mu_K$ is continuous on $X$ (by subadditivity, $|\mu_K(x) - \mu_K(y)| \le \max\{\mu_K(x-y), \mu_K(y-x)\}$).</li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Show that if $X$ is a locally bounded TVS with the Heine–Borel property, then $X$ is finite dimensional.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $X$ is locally bounded, there exists a bounded neighbourhood $V$ of $\theta$. Then its closure $\overline{V}$ is also bounded. By the Heine–Borel property, $\overline{V}$ is compact. Hence $X$ has a compact neighbourhood of $\theta$, so $X$ is locally compact, and therefore $X$ is finite dimensional. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $\mathcal{B}$ be a convex, balanced local base in a TVS $X$. Associate to every $V \in \mathcal{B}$ its Minkowski functional $\mu_V$. Show that $\{\mu_V : V \in \mathcal{B}\}$ is a separating family of continuous seminorms on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since each $V \in \mathcal{B}$ is convex, balanced, and absorbing (being a neighbourhood of $\theta$), its Minkowski functional $\mu_V$ is a seminorm on $X$.
+
+<strong class="para-h">Separating property.</strong>
+If $x \in X$ and $x \ne \theta$, then since $X$ is Hausdorff ($T_1$), there exists $V \in \mathcal{B}$ such that $x \notin V$. For such $V$, we have $\mu_V(x) \ge 1 \ne 0$. Thus $\{\mu_V : V \in \mathcal{B}\}$ is a separating family of seminorms on $X$.
+
+<strong class="para-h">Continuity.</strong>
+If $x \in V$, then (assuming the members of $\mathcal{B}$ are open, or taking $\operatorname{int} V$) $t x \in V$ for some $t &gt; 1$, so $\mu_V(x) &lt; 1$ for all $x \in V$. <em>[Note: The handwritten notes have a typo writing “$x \in X$” in place of “$x \in V$”.]</em>
+
+Now, for any $r &gt; 0$, if $x - y \in r V$, then $\mu_V(x - y) &lt; r$. By the reverse triangle inequality for the seminorm $\mu_V$,
+\[
+|\mu_V(x) - \mu_V(y)| \le \mu_V(x - y) &lt; r
+\]
+whenever $x - y \in r V$. Hence $\mu_V$ is continuous on $X$. <span class="qed">□</span></div>
+        </section>

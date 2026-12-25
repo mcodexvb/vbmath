@@ -1,0 +1,544 @@
+<section id="lecture-1-introduction-to-matlab" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Lecture 1: Introduction to MATLAB</span><a class="sec-link" href="#lecture-1-introduction-to-matlab" aria-label="Link to this section">#</a></h2>
+          <p> Numerical Methods and Simulations in MATLAB<br>
+   Summer College on Plasma Physics, ICTP, Trieste, Italy (10–28 August 2009)<br>
+   Tutor: <strong>Bengt Eliasson</strong>  |  E-mail: <a href="mailto:bengt@tp4.rub.de" target="_blank" rel="noopener"><code>bengt@tp4.rub.de</code></a>  |  <a href="http://www.tp4.rub.de/%C2%A0bengt" target="_blank" rel="noopener"><code>www.tp4.rub.de/\textasciitilde bengt</code></a><br>
+  </p><p><strong class="para-h">Goal of the course:</strong></p>
+<ul class="note-list"><li>Learn basic numerical methods in physics:
+  
+
+<ul class="note-list"><li>Learn numerical software MATLAB</li><li>Simulations of ordinary differential equations</li><li>Solution of nonlinear equations and systems of equations</li><li>Simulations of partial differential equations (if time permits)</li></ul></li></ul>
+<p>In Linux, first open a Console (Terminal). MATLAB is started with the command</p>
+<pre class="code-block"><code>matlab</code></pre>
+<p>(press Enter).</p>
+<p>The basic data in MATLAB is <em>matrices</em>. Example: The command</p>
+<pre class="code-block"><code>a=[1 3 2]</code></pre>
+<p>creates a $1\times 3$ row matrix. The command</p>
+<pre class="code-block"><code>a=[1;3;2]</code></pre>
+<p>or</p>
+<pre class="code-block"><code>a=[1 3 2]'</code></pre>
+<p>creates a $3\times 1$ column matrix. The apostrophe (<code>'</code>) transposes matrices.</p>
+        </section><section id="assignment-and-basic-operations-on-matrices" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Assignment and Basic Operations on Matrices</span><a class="sec-link" href="#assignment-and-basic-operations-on-matrices" aria-label="Link to this section">#</a></h3>
+          <p>Assignment without output to screen: Use semi-colon after command. Example:</p>
+<pre class="code-block"><code>c=[2 4 3 5];   (no output to screen)
+c              (writes "c=2 4 3 5")</code></pre>
+<p><strong class="para-h">Add two matrices.</strong> Example:</p>
+<pre class="code-block"><code>a=[1 3 2 4]
+b=[1 1 1 1]
+c=a+b</code></pre>
+<p>gives the output <code>"c=2 4 3 5"</code>.</p>
+<p><strong class="para-h">Element-wise multiplication:</strong></p>
+<pre class="code-block"><code>a=[1 3 2 4]
+b=[3 2 1 1]
+c=a.*b</code></pre>
+<p>gives the output <code>"c=3 6 2 4"</code>.</p>
+<p><strong class="para-h">Element-wise division:</strong></p>
+<pre class="code-block"><code>c=a./b</code></pre>
+<p>gives the output <code>"c=0.3333 1.5 2 4"</code>.</p>
+<p><strong class="para-h">Usual matrix multiplication:</strong></p>
+<pre class="code-block"><code>a=[1 3;2 4];
+b=[3 2;1 1];
+c=a*b</code></pre>
+<p>gives the output</p>
+<pre class="code-block"><code>c=
+  6  5
+ 10  8</code></pre>
+<p><strong class="para-h">Element-wise power:</strong></p>
+<pre class="code-block"><code>c=a.^2</code></pre>
+<p>gives the output <code>"c=1 9 4 16"</code>.</p>
+        </section><section id="colon-notation-plotting-and-first-program" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Colon Notation, Plotting, and First Program</span><a class="sec-link" href="#colon-notation-plotting-and-first-program" aria-label="Link to this section">#</a></h3>
+          <p>Colon notation is a practical way to make $x$-vectors:</p>
+<pre class="code-block"><code>x=(0:3)</code></pre>
+<p>gives the output <code>"x=0 1 2 3"</code>.</p>
+<pre class="code-block"><code>x=(0:100)*0.1   (gives "x=0 0.1 0.2 ... 9.9 10")</code></pre>
+<p>Plot a figure, label the axes, and make a title:</p>
+<pre class="code-block"><code>plot(x,sin(x))
+xlabel('x')
+ylabel('y')
+title('y=sin(x)')</code></pre>
+<figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig1.svg" alt="Reproduction of the Lecture 1 plot of y = (x) on 0  x  10 (source p.&amp;nbsp;3)." width="448" height="209" loading="lazy" decoding="async"><figcaption>Reproduction of the Lecture 1 plot of $y = \sin(x)$ on $0 \le x \le 10$ (source p. 3).</figcaption></figure>
+<p>Make a figure file:</p>
+<pre class="code-block"><code>print -deps fig1.eps</code></pre>
+<p>(for color figure type: <code>print -depsc fig1.eps</code>). In Linux, you can view the figure file with the command:</p>
+<pre class="code-block"><code>gv fig1.eps</code></pre>
+<p>For help on in MATLAB, type <code>help command</code>, for example:</p>
+<pre class="code-block"><code>help print
+help abs
+help sin</code></pre>
+<p>Use the command <code>helpdesk</code> to browse commands.</p>
+<p><strong class="para-h">Create your first program in MATLAB:</strong> Choose from the menu <em>File / New / M-file</em>. Inside the file, write</p>
+<pre class="code-block"><code>disp('Hello world!');</code></pre>
+<p>then choose <em>File / Save As</em> and Filename: <code>hello.m</code>. If you now in MATLAB type</p>
+<pre class="code-block"><code>hello</code></pre>
+<p>then the text <code>Hello world!</code> will appear. To modify the “<code>hello.m</code>” program, choose <em>File / Open</em> from the menu, then click on <code>hello.m</code> and choose Open.</p>
+        </section><section id="lecture-2-simulation-of-systems-of-ordinary-differential-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Lecture 2: Simulation of Systems of Ordinary Differential Equations</span><a class="sec-link" href="#lecture-2-simulation-of-systems-of-ordinary-differential-equations" aria-label="Link to this section">#</a></h2>
+          <ul class="note-list"><li>Will continue to write programs in MATLAB</li><li>Learn how to write loops and functions</li><li>Simulate ordinary differential equations:
+  
+
+<ul class="note-list"><li>Lotka–Volterra equation: A model for predator–prey systems (for example foxes and rabbits).</li></ul></li></ul>
+<p><strong>Assignment:</strong> Modify the program to solve the R\"ossler system, which is used to study chaos (the R\"ossler attractor).</p>
+        </section><section id="the-fourth-order-runge-kutta-algorithm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">The Fourth-Order Runge–Kutta Algorithm</span><a class="sec-link" href="#the-fourth-order-runge-kutta-algorithm" aria-label="Link to this section">#</a></h3>
+          <p>To solve a differential equation numerically in time, we discretize the time so that the solution is only defined at discrete points in time, separated by the timestep $\Delta t$. Then we find the solution at later times by using the solution at earlier times.</p>
+<p>To solve the time-dependent equation
+$$
+  \frac{d\mathbf{x}(t)}{dt} = \mathbf{F}(\mathbf{x}(t), t),
+$$
+with the initial condition $\mathbf{x} = \mathbf{x}_0$, where $\mathbf{F}$ is a function (which may be vector-valued) of $\mathbf{x}$ and $t$, we use the Runge–Kutta algorithm:</p>
+<ul class="note-list custom-list"><li><strong>(0)</strong> $\mathbf{x} = \mathbf{x}_0$</li><li><strong>(1)</strong> $\mathbf{R}_1 \leftarrow \mathbf{F}(\mathbf{x}, t)$</li><li><strong>(2)</strong> $\mathbf{R}_2 \leftarrow \mathbf{F}(\mathbf{x} + \Delta t \mathbf{R}_1 / 2,\, t + \Delta t / 2)$</li><li><strong>(3)</strong> $\mathbf{R}_3 \leftarrow \mathbf{F}(\mathbf{x} + \Delta t \mathbf{R}_2 / 2,\, t + \Delta t / 2)$</li><li><strong>(4)</strong> $\mathbf{R}_4 \leftarrow \mathbf{F}(\mathbf{x} + \Delta t \mathbf{R}_3,\, t + \Delta t)$</li><li><strong>(5)</strong> $\mathbf{x} \leftarrow \mathbf{x} + (\Delta t / 6)(\mathbf{R}_1 + 2\mathbf{R}_2 + 2\mathbf{R}_3 + \mathbf{R}_4)$ <br>
+        $t \leftarrow t + \Delta t$</li></ul>
+<p>This gives the solution $\mathbf{x}$ at time $t + \Delta t$. The steps (1)–(5) are repeated with the new values of $\mathbf{x}$ until we have reached the end of the simulation.</p>
+        </section><section id="example-the-lotka-volterra-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Example: The Lotka–Volterra Equation</span><a class="sec-link" href="#example-the-lotka-volterra-equation" aria-label="Link to this section">#</a></h3>
+          <p>Write a program that solves the Lotka–Volterra equation
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= ax - bxy, \\
+  \frac{dy}{dt} &amp;= -cy + dxy,
+\end{aligned}$$
+with the initial conditions $x(0) = y(0) = 2$, and where the constants are $a = 1.5$, $b = 1$, $c = 3$ and $d = 1$. Plot the result. Here
+$$
+  \mathbf{x} = \begin{bmatrix} x \\ y \end{bmatrix}
+  \qquad\text{and}\qquad
+  \mathbf{F}(\mathbf{x}, t) = \begin{bmatrix} ax - bxy \\ -cy + dxy \end{bmatrix}.
+$$</p>
+<p>We write the main program <code>main.m</code>, the Runge–Kutta subroutine <code>RungeKutta.m</code>, and the right-hand side function <code>F.m</code>:</p>
+<pre class="code-block"><code>clear 
+
+Nt=1000; 
+
+x=2; 
+y=2;
+
+t=0; 
+dt=0.02; 
+
+
+xvec=zeros(1,Nt);
+yvec=zeros(1,Nt);
+tvec=zeros(1,Nt);
+
+
+tvec(1,1)=0;
+xvec(1,1)=x;
+yvec(1,1)=y;
+
+for j=1:Nt
+    
+    [x,y]=RungeKutta(x,y,t,dt);
+    t=t+dt; 
+
+    
+    tvec(1,j+1)=t;
+    xvec(1,j+1)=x;
+    yvec(1,j+1)=y;
+end
+
+
+subplot(2,1,1); plot(tvec,xvec); xlabel('t'); ylabel('x');
+subplot(2,1,2); plot(tvec,yvec); xlabel('t'); ylabel('y');</code></pre>
+<pre class="code-block"><code>function [x,y]=RungeKutta(x,y,t,dt)
+
+[R1x,R1y]=F(x,y,t);
+[R2x,R2y]=F(x+0.5*dt*R1x,y+0.5*dt*R1y,t+0.5*dt);
+[R3x,R3y]=F(x+0.5*dt*R2x,y+0.5*dt*R2y,t+0.5*dt);
+[R4x,R4y]=F(x+dt*R3x,y+dt*R3y,t+dt);
+
+x=x+(dt/6)*(R1x+2*R2x+2*R3x+R4x);
+y=y+(dt/6)*(R1y+2*R2y+2*R3y+R4y);</code></pre>
+<pre class="code-block"><code>function [Rx,Ry]=F(x,y,t)
+
+
+
+a=1.5;
+b=1;
+c=3;
+d=1;
+
+Rx=a*x-b*x*y;
+Ry=-c*y+d*x*y;</code></pre>
+<div class="thm-box thm-notebox"><strong>Note (Clerical note).</strong> 
+In the original handout, <code>RungeKutta.m</code> spells “alogrithm” in the comment, <code>main.m</code> spells “valuse”, and the handwritten parenthesis fix on p. 8 clarifies <code>(dt/6)*(...)</code>. The code above uses standard corrected spelling and parentheses.
+</div>
+<p>We now run the program. In the MATLAB window, type <code>main</code> (Enter).</p>
+<figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig2.svg" alt="Lotka&amp;ndash;Volterra simulation result (source p.&amp;nbsp;9). Upper plot (x): prey (sheep or rabbits); lower plot (y): predators (wolves or foxes)." width="518" height="263" loading="lazy" decoding="async"><figcaption>Lotka–Volterra simulation result (source p. 9). Upper plot ($x$): prey (sheep or rabbits); lower plot ($y$): predators (wolves or foxes).</figcaption></figure>
+<p>The upper plot ($x$) shows the prey (sheep or rabbits; handout: “cheeps or rabbits”), and the lower plot ($y$) shows the predators (wolves or foxes) that catch the prey. When there are many rabbits, the foxes also increase, and when the number of rabbits decrease the number of foxes also decrease $\ldots$</p>
+        </section><section id="assignment-the-r-ossler-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Assignment: The R\"ossler System</span><a class="sec-link" href="#assignment-the-r-ossler-system" aria-label="Link to this section">#</a></h3>
+          <p>Modify the program so that it solves the R\"ossler system of equations:
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= -y - z, \\
+  \frac{dy}{dt} &amp;= x + ay, \\
+  \frac{dz}{dt} &amp;= b + z(x - c),
+\end{aligned}$$
+with $a = 0.2$, $b = 0.2$, $c = 5.7$, and with the initial conditions $x = y = z = 2$. Solve the system from $t = 0$ to $t = 200$ and plot $x$, $y$ and $z$ in three subpanels of the same figure.</p>
+<figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig3.svg" alt='Schematic time series x(t), y(t), and z(t) of the chaotic R\"ossler system (source p.&amp;nbsp;10).' width="519" height="264" loading="lazy" decoding="async"><figcaption>Schematic time series $x(t)$, $y(t)$, and $z(t)$ of the chaotic R\"ossler system (source p. 10).</figcaption></figure>
+<p>We see that the solution exhibits a very irregular and chaotic behavior. Try also <code>plot(xvec,yvec)</code> and <code>plot3(xvec,yvec,zvec)</code>.</p>
+<figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig4.svg" alt='Left: 2D phase portrait (plot(xvec,yvec), source p.&amp;nbsp;10). Right: 3D R\"ossler &amp;ldquo;strange attractor&amp;rdquo; (plot3(xvec,yvec,zvec), source p.&amp;nbsp;11).' width="648" height="326" loading="lazy" decoding="async"><figcaption>Left: 2D phase portrait (<code>plot(xvec,yvec)</code>, source p. 10). Right: 3D R\"ossler “strange attractor” (<code>plot3(xvec,yvec,zvec)</code>, source p. 11).</figcaption></figure>
+<p>The solution is attracted to a fractal set in $x, y, z$ space, called a “strange attractor”.</p>
+<p><strong>Reference:</strong> O. E. R\"ossler, <em>Physics Letters</em> <strong>57A</strong>, 397–398 (1976).</p>
+        </section><section id="lecture-3-simulation-of-partial-differential-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Lecture 3: Simulation of Partial Differential Equations</span><a class="sec-link" href="#lecture-3-simulation-of-partial-differential-equations" aria-label="Link to this section">#</a></h2>
+          <ul class="note-list"><li>Will continue with simulations. Today partial differential equations:
+  
+
+<ul class="note-list"><li>Korteweg–de Vries–Burgers' equation: A model for fluid flow with dissipation (e.g. collisions) and dispersion.</li></ul></li></ul>
+<p><strong>Assignment:</strong> Modify the program to solve the cubic nonlinear Schr\"odinger equation.</p>
+        </section><section id="the-korteweg-de-vries-burgers-equation-and-discretization" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">The Korteweg–de Vries–Burgers Equation and Discretization</span><a class="sec-link" href="#the-korteweg-de-vries-burgers-equation-and-discretization" aria-label="Link to this section">#</a></h3>
+          <p>We will simulate the Korteweg–de Vries–Burgers' equation:
+$$
+  \frac{\partial u}{\partial t} + \frac{\partial u}{\partial x} + \frac{1}{2}\frac{\partial u^2}{\partial x} + \alpha \frac{\partial^3 u}{\partial x^3} - \beta \frac{\partial^2 u}{\partial x^2} = 0,
+$$
+where $\alpha$ is the coefficient for the dispersion and $\beta$ is the coefficient for the dissipation (viscosity).</p>
+<p>We do the simulation from time $t = 0$ to $t = t_{\mathrm{end}} = 12$, on the space interval $x = 0$ to $x = L_x = 40$. We use $N_t = 12000$ intervals in time and $N_x = 1000$ intervals in space, so that $\Delta t = 0.001$ and $\Delta x = 0.04$.</p>
+<p>In our numerical algorithm, time is discretized as $t = t^k = k\Delta t$, $k = 0, \ldots, N_t$, and space as $x = x_j = j\Delta x$, $j = 0, \ldots, N_x - 1$. We denote $u(x_j, t^k) \equiv u_j^k$. Periodic boundary conditions are used: $u(L, t) = u(0, t)$, or $u_{N_x}^k = u_0^k$.</p>
+<p>The spatial derivatives are approximated with centered difference approximations:
+$$\begin{aligned}
+  \frac{\partial u(x_j)}{\partial x} &amp;\approx \frac{u_{j+1} - u_{j-1}}{2\Delta x}, \\
+  \frac{\partial^2 u(x_j)}{\partial x^2} &amp;\approx \frac{u_{j+1}^k - 2u_j^k + u_{j-1}^k}{(\Delta x)^2},
+\end{aligned}$$
+for $j = 0, \ldots, N_x - 2$ (interior points $j = 1, \ldots, N_x - 2$ in implementation). The third derivative is approximated by combining these two formulas. At the boundaries we use periodic boundary conditions:
+$$\begin{aligned}
+  \frac{\partial u(x_0)}{\partial x} &amp;\approx \frac{u_1 - u_{N_x-1}}{2\Delta x}, &amp;
+  \frac{\partial^2 u(x_0)}{\partial x^2} &amp;\approx \frac{u_1^k - 2u_0^k + u_{N_x-1}^k}{(\Delta x)^2},
+\end{aligned}$$
+for $j = 0$, and
+$$\begin{aligned}
+  \frac{\partial u(x_{N_x-1})}{\partial x} &amp;\approx \frac{u_0 - u_{N_x-2}}{2\Delta x}, &amp;
+  \frac{\partial^2 u(x_{N_x-1})}{\partial x^2} &amp;\approx \frac{u_0^k - 2u_{N_x-1}^k + u_{N_x-2}^k}{(\Delta x)^2},
+\end{aligned}$$
+for $j = N_x - 1$.</p>
+<p>Re-writing the K–dV–Burgers equation as
+$$
+  \frac{\partial u}{\partial t} = -\frac{\partial}{\partial x}\left(u + \frac{u^2}{2} + \alpha \frac{\partial^2 u}{\partial x^2}\right) + \beta \frac{\partial^2 u}{\partial x^2} \equiv F(u, x, t),
+$$
+we denote $\mathbf{u} = [u_0\ u_1\ u_2\ \ldots\ u_{N_x-1}]$ and $\mathbf{x} = [x_0\ x_1\ x_2\ \ldots\ x_{N_x-1}]$. The Runge–Kutta algorithm is:</p>
+<ol class="note-list"><li>$\mathbf{R}_1 \leftarrow \mathbf{F}(\mathbf{u}, t)$</li><li>$\mathbf{R}_2 \leftarrow \mathbf{F}(\mathbf{u} + \Delta t \mathbf{R}_1 / 2,\, t + \Delta t / 2)$</li><li>$\mathbf{R}_3 \leftarrow \mathbf{F}(\mathbf{u} + \Delta t \mathbf{R}_2 / 2,\, t + \Delta t / 2)$</li><li>$\mathbf{R}_4 \leftarrow \mathbf{F}(\mathbf{u} + \Delta t \mathbf{R}_3,\, t + \Delta t)$</li><li>$\mathbf{u} \leftarrow \mathbf{u} + (\Delta t / 6)(\mathbf{R}_1 + 2\mathbf{R}_2 + 2\mathbf{R}_3 + \mathbf{R}_4)$</li></ol>
+        </section><section id="matlab-implementation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">MATLAB Implementation</span><a class="sec-link" href="#matlab-implementation" aria-label="Link to this section">#</a></h3>
+          <pre class="code-block"><code>clear
+
+Nt=12000; 
+Nprints=200; 
+
+Lx=40; 
+Nx=1000; 
+dx=Lx/Nx; 
+
+x=(0:(Nx-1))*Lx/Nx; 
+dt=0.001; 
+
+t=0; 
+
+
+for j=1:Nx
+    u(j)=1+exp(-(x(j)+15)^2/5);
+end
+
+
+
+for j=1:Nt
+    [u]=RungeKutta2(u,t,dt,dx);
+    t=t+dt;
+    if mod(j*Nprints,Nt)==0
+        plot(x,u);
+        axis([0 40 0 3]); 
+        title('Velocity')
+        pause(0.01); 
+    end
+end</code></pre>
+<div class="thm-box thm-notebox"><strong>Note (Clerical notes).</strong> 
+In the printed handout (p. 14), the initial condition reads <code>u(j)=1+exp(-(x(j)+15)\^{</code>2/5);; to place the initial Gaussian pulse inside the domain $0 \le x \le 40$, <code>x(j)-15</code> is physically intended (the figures on pp. 17–19 propagate from $x=15$ to $x\approx 35$). Also, p. 17 says “type in <code>main</code> (Enter)” whereas the file is saved as <code>main2.m</code>.
+</div>
+<pre class="code-block"><code>function [u]=RungeKutta2(u,t,dt,dx)
+
+[F1_u]=F2(u,t,dx);
+[F2_u]=F2(u+0.5*dt*F1_u,t+0.5*dt,dx);
+[F3_u]=F2(u+0.5*dt*F2_u,t+0.5*dt,dx);
+[F4_u]=F2(u+dt*F3_u,t+dt,dx);
+
+u=u+(dt/6)*(F1_u+2*F2_u+2*F3_u+F4_u);</code></pre>
+<pre class="code-block"><code>function [R_u]=F2(u, t, dx)
+
+alpha=0.05;
+beta=0.05;
+
+R_u=-d1x(u.^2/2+u+alpha*d2x(u,dx),dx)+beta*d2x(u,dx);</code></pre>
+<pre class="code-block"><code>function d1x=d1x(y,dx)
+
+N=length(y);
+
+d1x(2:N-1)=(y(3:N)-y(1:N-2))/(2*dx);
+
+d1x(1)=(y(2)-y(N))/(2*dx);
+d1x(N)=(y(1)-y(N-1))/(2*dx);</code></pre>
+<pre class="code-block"><code>function d2x=d2x(y,dx)
+
+N=length(y);
+
+d2x(2:N-1)=(y(3:N)-2*y(2:N-1)+y(1:N-2))/dx^2;
+
+d2x(1)=(y(2)-2*y(1)+y(N))/dx^2;
+d2x(N)=(y(1)-2*y(N)+y(N-1))/dx^2;</code></pre>
+        </section><section id="numerical-results-for-the-kdv-burgers-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Numerical Results for the KdV–Burgers Equation</span><a class="sec-link" href="#numerical-results-for-the-kdv-burgers-equation" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig5.svg" alt="Figure 5 in MATLAB Numerical Methods" width="272" height="162" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig6.svg" alt="Figure 6 in MATLAB Numerical Methods" width="272" height="162" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig7.svg" alt="Figure 7 in MATLAB Numerical Methods" width="272" height="162" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig8.svg" alt="Schematic KdV&amp;ndash;Burgers simulation results (source pp.&amp;nbsp;17&amp;ndash;19): (a) self-steepening pulse with oscillatory shock (two maxima); (b) monotonic shock" width="272" height="162" loading="lazy" decoding="async"><figcaption>Schematic KdV–Burgers simulation results (source pp. 17–19): (a) self-steepening pulse with oscillatory shock (two maxima); (b) monotonic shock structure; (c) breakup into solitary waves (K–dV solitons); (d) unphysical small-scale oscillations due to numerical dispersion.</figcaption></figure>
+<p>For nonlinear problems, it is often necessary to introduce viscosity into the problem in order to make the numerical method work and to avoid oscillations and numerical instability.</p>
+        </section><section id="assignment-cubic-nonlinear-schr-odinger-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Assignment: Cubic Nonlinear Schr\"odinger Equation</span><a class="sec-link" href="#assignment-cubic-nonlinear-schr-odinger-equation" aria-label="Link to this section">#</a></h3>
+          <p>Modify the program so that it solves the cubic Schr\"odinger equation
+$$
+  i\left(\frac{\partial u}{\partial t} + \frac{\partial u}{\partial x}\right) + \frac{1}{2}\frac{\partial^2 u}{\partial x^2} + |u|^2 u = 0,
+$$
+with the initial conditions $u = 0.5 + 0.01\cos(2\pi x / 40)$. Solve the system from $t = 0$ to $t = 100$ (use <code>Nt=50000</code> and <code>dt=0.002</code>) and plot $|u|$. In MATLAB, $\pi$ is written <code>pi</code>, $|u|$ is written <code>abs(u)</code>, and the imaginary unit is written <code>i</code>.</p>
+<figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig9.svg" alt="End-of-simulation |u| showing Fermi&amp;ndash;Pasta&amp;ndash;Ulam (FPU) oscillations (source p.&amp;nbsp;20)." width="354" height="151" loading="lazy" decoding="async"><figcaption>End-of-simulation $|u|$ showing Fermi–Pasta–Ulam (FPU) oscillations (source p. 20).</figcaption></figure>
+<p>The solution first undergoes a modulational instability and then starts to oscillate both in space and time, a phenomenon known as <em>Fermi–Pasta–Ulam</em> (FPU) oscillations.</p>
+        </section><section id="lecture-4-solution-of-nonlinear-systems-of-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Lecture 4: Solution of Nonlinear Systems of Equations</span><a class="sec-link" href="#lecture-4-solution-of-nonlinear-systems-of-equations" aria-label="Link to this section">#</a></h2>
+          <ul class="note-list"><li>We will study Newton's method to solve nonlinear systems of equations that cannot be solved analytically.</li><li>Nonlinear equations or systems of equations frequently occur in:
+  
+
+<ul class="note-list"><li>Dispersion relations (to solve $\omega$ as a function of $k$)</li><li>Nonlinear boundary value problems, for example Poisson's equation with Boltzmann electrons
+    $$
+      \frac{d^2 \phi}{dx^2} = \exp(\phi) - n_i(x)
+    $$
+    with the potential given at $x = 0$ and $x = L$.</li><li>Implicit time-stepping methods (e.g. Crank–Nicholson's scheme) where one has to solve an equation in each time-step to obtain the solution.</li></ul></li></ul>
+        </section><section id="newton-s-method-in-one-and-multiple-dimensions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Newton's Method in One and Multiple Dimensions</span><a class="sec-link" href="#newton-s-method-in-one-and-multiple-dimensions" aria-label="Link to this section">#</a></h3>
+          <p>Newton's method is based on Taylor expansion of the nonlinear system. Assume that we want to solve $G(v^*) = 0$ for the unknown value $v^*$. With initial guess $v$, let $v^* = v + \delta v$, where $\delta v$ is the correction. Expanding $G$ around $v$ gives
+\[
+  G(v^*) = G(v + \delta v) \approx G(v) + \delta v\, G'(v) = 0
+  \implies \delta v \approx -G(v)/G'(v),
+\]
+so the update rule is $v^{\mathrm{new}} \leftarrow v^{\mathrm{old}} - G(v^{\mathrm{old}})/G'(v^{\mathrm{old}})$.</p>
+<p><strong class="para-h">Example (scalar):</strong> Solve $x = \cos(x)$. Rewrite as $G(x) = x - \cos(x) = 0$, with $G'(x) = 1 + \sin(x)$. The correction is $\delta x = -(x - \cos(x))/(1 + \sin(x))$, giving
+\[
+  x^{\mathrm{new}} \leftarrow x^{\mathrm{old}} - \frac{x^{\mathrm{old}} - \cos(x^{\mathrm{old}})}{1 + \sin(x^{\mathrm{old}})}.
+\]
+With initial guess $x = 1$, the first few iterations give:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Iter</th><th>$\delta x$</th><th>$x$</th></tr><tr><td>1</td><td>$\delta x = -0.24963613215976$</td><td>$x = 0.75036386784024$</td></tr><tr><td>2</td><td>$\delta x = -0.01125097692888$</td><td>$x = 0.73911289091136$</td></tr><tr><td>3</td><td>$\delta x = -0.00002775752607$</td><td>$x = 0.73908513338528$</td></tr><tr><td>4</td><td>$\delta x = -0.00000000017012$</td><td>$x = 0.73908513321516$</td></tr></table></div>
+<p>After only 4 iterations, we have a solution with 10 digits accuracy! Typically the number of accurate digits doubles in each iteration, and $|\delta x^{\mathrm{new}}| = C|\delta x^{\mathrm{old}}|^2$ for most problems, where $C$ is a constant.</p>
+<p><strong class="para-h">Multiple dimensions:</strong> To solve $\vec{G}(\vec{v}^*) = \vec{0}$, write $\vec{v}^* = \vec{v} + \delta\vec{v}$ and Taylor expand: $\vec{G}(\vec{v} + \delta\vec{v}) \approx \vec{G}(\vec{v}) + \mathbf{J}\,\delta\vec{v}$, where
+$$
+  \mathbf{J} = \begin{bmatrix}
+    \dfrac{\partial G_1}{\partial v_1} &amp; \dfrac{\partial G_1}{\partial v_2} &amp; \cdots &amp; \dfrac{\partial G_1}{\partial v_N} \\[8pt]
+    \dfrac{\partial G_2}{\partial v_1} &amp; \dfrac{\partial G_2}{\partial v_2} &amp; &amp; \\[6pt]
+    \vdots &amp; &amp; \ddots &amp; \vdots \\[6pt]
+    \dfrac{\partial G_N}{\partial v_1} &amp; &amp; \cdots &amp; \dfrac{\partial G_N}{\partial v_N}
+  \end{bmatrix}
+$$
+is the Jacobian matrix. Thus $\delta\vec{v} \approx -\mathbf{J}^{-1}\vec{G}(\vec{v})$ and $\vec{v}^{\mathrm{new}} = \vec{v} - \mathbf{J}^{-1}\vec{G}(\vec{v})$. Iterations stop when $\|\delta\vec{v}\| &lt; \epsilon$. Common norms are the Euclidean norm (<code>norm(x,2)</code>): $\|\vec{x}\|_2 = \sqrt{x_1^2 + x_2^2 + \dots + x_N^2}$, and the max norm (<code>norm(x,inf)</code>): $\|\delta\vec{x}\|_\infty = \max(|x_1|, |x_2|, \ldots, |x_N|)$.</p>
+        </section><section id="example-1-system-of-two-coupled-nonlinear-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Example 1: System of Two Coupled Nonlinear Equations</span><a class="sec-link" href="#example-1-system-of-two-coupled-nonlinear-equations" aria-label="Link to this section">#</a></h3>
+          <p>Consider
+$$\begin{aligned}
+  x &amp;= y + \cos(x + y), \\
+  y &amp;= x + \sin(xy).
+\end{aligned}$$
+Rewrite as $\vec{G}(x,y) = 0$:
+$$
+  \vec{G} = \begin{bmatrix} G_1 \\ G_2 \end{bmatrix} = \begin{bmatrix} x - y - \cos(x+y) \\ y - x - \sin(xy) \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
+$$
+The Jacobian is
+$$
+  \mathbf{J} = \begin{bmatrix}
+    \partial G_1 / \partial x &amp; \partial G_1 / \partial y \\
+    \partial G_2 / \partial x &amp; \partial G_2 / \partial y
+  \end{bmatrix}
+  = \begin{bmatrix}
+    1 + \sin(x+y) &amp; -1 + \sin(x+y) \\
+    -1 - y\cos(xy) &amp; 1 - x\cos(xy)
+  \end{bmatrix}.
+$$</p>
+<pre class="code-block"><code>x=1;
+y=1;
+
+
+v(1,1)=x;
+v(2,1)=y;
+
+
+v=Newton(v);
+
+
+x=v(1,1);
+y=v(2,1);
+
+
+disp(['x=' num2str(x,'</code></pre>
+<pre class="code-block"><code>function v=Newton(v)
+
+dv=1; 
+epsilon=1e-6; 
+
+counter=0;
+
+
+
+while(norm(dv,inf)&gt;epsilon)
+
+    dv=-Jacobian(v)\G(v); 
+    v=v+dv; 
+
+    disp(['||dv||=' num2str(norm(dv,inf),'
+        num2str(v(1,1),'
+
+    counter=counter+1;
+
+    
+    if counter&gt;20
+        disp('No convergence!')
+        return;
+    end
+
+end</code></pre>
+<pre class="code-block"><code>function G=G(v)
+
+x=v(1,1);
+y=v(2,1);
+
+
+G(1,1)=x-y-cos(x+y);
+G(2,1)=y-x-sin(x*y);</code></pre>
+<pre class="code-block"><code>function Jacobian=Jacobian(v)
+
+x=v(1,1);
+y=v(2,1);
+
+Jacobian(1,1)=1+sin(x+y);   
+Jacobian(1,2)=-1+sin(x+y);  
+Jacobian(2,1)=-1-y*cos(x*y); 
+Jacobian(2,2)=1-x*cos(x*y); </code></pre>
+<p><strong class="para-h">Printout:</strong></p>
+<pre class="code-block"><code>||dv||=1.308454231 x=0.8442009784 y=2.308454231
+||dv||=0.4010851826 x=0.9036509561 y=1.907369048
+||dv||=0.0539587817 x=0.9576097378 y=1.927521852
+||dv||=0.006653695218 x=0.9557371965 y=1.920868157
+||dv||=3.898306889e-005 x=0.9557422362 y=1.920829174
+||dv||=3.816997014e-010 x=0.9557422366 y=1.920829173
+
+x=0.9557422366 y=1.920829173</code></pre>
+<p>We see that we have 10 significant digits after 6 iterations! Note that it is necessary to give an initial guess close enough to the desired solution: $x = y = 10$ gives a different solution, and $x = 10, y = -10$ leads to no convergence!</p>
+<p><strong class="para-h">Polynomial roots:</strong> In MATLAB, the command <code>roots</code> finds all roots of a polynomial (useful for dispersion relations in fluid plasmas). Example: to find the complex roots of
+$$
+  w^4 + 2w^3 + 3w^2 + w + 4 = 0,
+$$
+run <code>roots([1 2 3 1 4])</code>. The result is:</p>
+<pre class="code-block"><code>ans =
+  -1.3030 + 1.3062i
+  -1.3030 - 1.3062i
+   0.3030 + 1.0409i
+   0.3030 - 1.0409i</code></pre>
+<p>i.e., $w_1 = -1.3030 + 1.3062i$, $w_2 = -1.3030 - 1.3062i$, $w_3 = 0.3030 + 1.0409i$, and $w_4 = 0.3030 - 1.0409i$.</p>
+        </section><section id="example-2-assignment-nonlinear-boundary-value-problem-poisson-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Example 2 / Assignment: Nonlinear Boundary Value Problem (Poisson Equation)</span><a class="sec-link" href="#example-2-assignment-nonlinear-boundary-value-problem-poisson-equation" aria-label="Link to this section">#</a></h3>
+          <p>Solve the nonlinear Poisson equation
+$$
+  \frac{\partial^2 \phi}{\partial x^2} = \exp(\phi) - n_i(x),
+$$
+where $n_i = 1 + \exp(-3(x-5)^2)$, on $0 \le x \le L$ with boundary conditions $\phi(0) = 0$ and $\phi(L) = 0$, $L = 10$.</p>
+<p>Rewrite as $\dfrac{\partial^2 \phi}{\partial x^2} - \exp(\phi) + n_i(x) = 0$. Discretize space into $x_0, x_1, \ldots, x_{N_x}$ and write
+\[
+  \vec{x} = \begin{bmatrix} x_0 \\ x_1 \\ \vdots \\ x_{N_x} \end{bmatrix}, \qquad
+  \vec{\phi} = \begin{bmatrix} \phi_0 \\ \phi_1 \\ \vdots \\ \phi_{N_x} \end{bmatrix}, \qquad
+  \vec{G} = \begin{bmatrix} G_0 \\ G_1 \\ \vdots \\ G_{N_x} \end{bmatrix}.
+\]
+The boundary equations are $G_0 = \phi_0$ and $G_{N_x} = \phi_{N_x}$. At interior points,
+$$
+  G_j = \frac{\phi_{j-1} - 2\phi_j + \phi_{j+1}}{\Delta x^2} - \exp(\phi_j) + n_i(x_j), \qquad j = 1, \ldots, N_x - 1.
+$$
+The $(N_x + 1) \times (N_x + 1)$ Jacobian matrix (size noted in handwriting on p. 28) is
+$$
+  \mathbf{J} = \begin{bmatrix}
+    1 &amp; 0 &amp; \cdots &amp; &amp; 0 \\
+    \frac{1}{\Delta x^2} &amp; -\frac{2}{\Delta x^2} - \exp(\phi_1) &amp; \frac{1}{\Delta x^2} &amp; &amp; \\
+    0 &amp; \frac{1}{\Delta x^2} &amp; -\frac{2}{\Delta x^2} - \exp(\phi_2) &amp; \frac{1}{\Delta x^2} &amp; \vdots \\
+    \vdots &amp; \ddots &amp; \ddots &amp; \ddots &amp; 0 \\
+    0 &amp; &amp; \frac{1}{\Delta x^2} &amp; -\frac{2}{\Delta x^2} - \exp(\phi_{N_x-1}) &amp; \frac{1}{\Delta x^2} \\
+    0 &amp; \cdots &amp; &amp; 0 &amp; 1
+  \end{bmatrix}.
+$$</p>
+<pre class="code-block"><code>clear
+
+L=10;
+Nx=100;
+dx=L/Nx;
+x=(0:Nx)'*dx;
+ni=1+exp(-3*(x-5).^2);
+
+
+phi=log(ni);
+
+
+phi=Newton(phi,x,ni,dx,Nx);
+
+
+subplot(3,1,1); plot(x,phi); title('\phi');
+subplot(3,1,2); plot(x,exp(phi)); title('n_e');
+subplot(3,1,3); plot(x,ni); title('n_i');</code></pre>
+<pre class="code-block"><code>function phi=Newton(phi,x,ni,dx,Nx)
+
+dphi=1; 
+epsilon=1e-6; 
+
+counter=0;
+
+
+
+while(norm(dphi,inf)&gt;epsilon)
+
+    
+    dphi=-Jacobian(phi,x,ni,dx,Nx)\G(phi,x,ni,dx,Nx);
+
+    phi=phi+dphi; 
+
+    disp(['||dphi||=' num2str(norm(dphi,inf),'
+
+    counter=counter+1;
+
+    
+    if counter&gt;20
+        disp('No convergence!')
+        return;
+    end
+
+end</code></pre>
+<pre class="code-block"><code>function G=G(phi,x,ni,dx,Nx)
+
+
+G(1,1)=phi(1,1);
+G(2:Nx,1)=(phi(1:Nx-1,1)-2*phi(2:Nx,1)+phi(3:Nx+1,1))/dx^2 ...
+    -exp(phi(2:Nx,1))+ni(2:Nx,1);
+G(Nx+1,1)=phi(Nx+1,1);</code></pre>
+<pre class="code-block"><code>function Jacobian=Jacobian(phi,x,ni,dx,Nx)
+
+    Jacobian=sparse(0); 
+
+    Jacobian(1,1)=1;
+    for j=2:Nx
+        Jacobian(j,j-1)=1/dx^2;
+        Jacobian(j,j)=-2/dx^2-exp(phi(j,1));
+        Jacobian(j,j+1)=1/dx^2;
+    end
+    Jacobian(Nx+1,Nx+1)=1;</code></pre>
+<p><strong class="para-h">Printout:</strong></p>
+<pre class="code-block"><code>||dphi||=0.3246604088
+||dphi||=0.02132031524
+||dphi||=0.0001206819599
+||dphi||=4.499908369e-009</code></pre>
+<p>After 4 iterations, we have the solution with about 10 digits accuracy.</p>
+<figure class="note-fig"><img src="/notes/svg/matlab-numerical-methods-mme41-msc-sem-iv_fig10.svg" alt="Solution of the nonlinear Poisson boundary value problem: (x), n_e(x) = e^{(x)}, and n_i(x) = 1 + e^{-3(x-5)^2} (source p.&amp;nbsp;31)." width="436" height="219" loading="lazy" decoding="async"><figcaption>Solution of the nonlinear Poisson boundary value problem: $\phi(x)$, $n_e(x) = e^{\phi(x)}$, and $n_i(x) = 1 + e^{-3(x-5)^2}$ (source p. 31).</figcaption></figure>
+<div class="thm-box thm-notebox"><strong>Note (Handwritten margin note (p. 31)).</strong> 
+The handwritten note at the bottom of p. 31 records a MATLAB snippet for saving two column vectors to an ASCII file:
+$$\begin{aligned}
+  x_1 &amp;= \texttt{uvec'} \quad (\text{Col}^n) \\
+  x_2 &amp;= \texttt{nvec'} \\
+  y(i,1) &amp;= x_1;\quad y(i,2) = x_2 \\
+  \texttt{save}\ &amp;\texttt{zakharov.dat}\ y\ \texttt{-ascii}
+\end{aligned}$$
+(with an arrow under the blank space between <code>y</code> and <code>-ascii</code> labeled “space”).
+</div>
+        </section>

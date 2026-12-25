@@ -1,0 +1,116 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Metric Space VI</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> <strong><u><u>Contraction Mapping</u></u></strong></p>
+<p>Let $T$ be an operator that maps a metric space $X$ into itself. The operator $T$ is said to satisfy Lipschitz condition with Lipschitz constant $\alpha$ if
+\[
+    \rho(Tx, Ty) \le \alpha \rho(x, y) \quad \forall\; x, y \in X.
+\]
+If the above condition is satisfied and Lipschitz constant $\alpha$ be such that $0 &lt; \alpha &lt; 1$, then $T$ is called a contraction<span class="ednote">[Ed.: Handwritten note spells “constraction”.]</span> mapping.</p>
+<div class="thm-box"><strong>Definition.</strong> Let $T : X \to X$, where $X$ is a metric space be an operator. If $x_0 \in X$ be such that $Tx_0 = x_0$, then $x_0$ is called a fixed point of $T$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $X = \left(0, \dfrac{1}{4}\right)$ be a metric space with the metric of $\mathbb{R}$. Let $T : X \to X$ be given by $Tx = x^2$. Then show $T$ is a contraction mapping<span class="ednote">[Ed.: Handwritten note writes “mappint”.]</span> but $T$ has no fixed point.</div>
+<p>  $\Rightarrow$ For $x, y \in X$,
+$$\begin{aligned}
+    \rho(Tx, Ty) &amp;= |Tx - Ty| \\
+    &amp;= |x^2 - y^2| \\
+    &amp;= (x + y)|x - y| = (x + y)\rho(x, y) \\
+    &amp;&lt; \frac{1}{2}\,\rho(x, y) \qquad \left[\because\; 0 &lt; x &lt; \frac{1}{4}\ \&amp;\ 0 &lt; y &lt; \frac{1}{4},\;\; \therefore\; 0 &lt; x + y &lt; \frac{1}{2}\right]
+\end{aligned}$$
+So, $T$ is a contraction mapping.</p>
+<p>Let $x_0 \in X$ be a fixed point of $T$. Then
+\begin{align*}
+    Tx_0 &amp;= x_0 \\</p>
+<p>\implies x_0^2 &amp;= x_0 \\
+    \implies x_0^2 - x_0 &amp;= 0 \\
+    \implies x_0(x_0 - 1) &amp;= 0 \\
+    \implies x_0 &amp;= 0, 1.
+\end{align*}
+But neither $0$ nor $1$ lie in $X = \left(0, \dfrac{1}{4}\right)$.</p>
+<p>So, $T$ has no fixed point in $X$.</p>
+<div class="thm-box"><strong>Note.</strong> Here $(X, \rho)$ is incomplete metric space.</div>
+<div class="thm-box"><strong>Definition.</strong> Let $T : X \to X$, where $X$ is a metric space. Let $x_0 \in X$. We determine successively the elements of $X$ as follows:
+$$\begin{aligned}
+    x_1 &amp;= Tx_0 \\
+    x_2 &amp;= Tx_1 = T(Tx_0) = T^2 x_0 \\
+    x_3 &amp;= x_2 = T(T^2 x_0) = T^3 x_0 \\
+    &amp;\;\;\vdots \\
+    x_n &amp;= T(x_{n-1}) = T(T^{n-1} x_0) = T^n x_0
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits $T$; meant $x_3 = Tx_2 = T(T^2 x_0) = T^3 x_0$.]</span>
+This process of construction of elements in $X$ is called iteration method.</div>
+<ul class="note-list"><li>Now we prove the following theorem which is known as “Banach's fixed point theorem” or sometimes called “Banach Contraction mapping principle”.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> Let $(X, \rho)$ be a complete metric space &amp; $T$ be an operator mapping $X$ into itself such that
+\[
+    \rho(Tx, Ty) \le \alpha \rho(x, y), \quad \text{where } 0 &lt; \alpha &lt; 1.
+\]
+Then $\exists$ a unique fixed point of the operator $T$ in $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <figure class="note-fig"><img src="/notes/svg/metric-space-vi-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Metric Space VI" width="409" height="201" loading="lazy" decoding="async"></figure>Let $x_0 \in X$ be an arbitrary element of $X$. Starting from $x_0$, we form the iterations
+$$\begin{aligned}
+    x_1 &amp;= Tx_0 \\
+    x_2 &amp;= Tx_1 \\
+    x_3 &amp;= Tx_2 \\
+    &amp;\;\;\vdots \\
+    x_n &amp;= Tx_{n-1}
+\end{aligned}$$
+We verify that $\{x_n\}$ is a Cauchy sequence.
+
+We have
+$$\begin{aligned}
+    \rho(x_1, x_2) = \rho(Tx_0, Tx_1) &amp;\le \alpha \rho(x_0, x_1) \\
+    &amp;= \alpha \rho(x_0, Tx_0)
+\end{aligned}$$
+$$\begin{aligned}
+    \rho(x_2, x_3) = \rho(Tx_1, Tx_2) &amp;\le \alpha \rho(x_1, x_2) \\
+    &amp;\le \alpha^2 \rho(x_0, Tx_0)
+\end{aligned}$$
+In general, for any positive integer $n$,
+\[
+    \rho(x_n, x_{n+1}) \le \alpha^n \rho(x_0, Tx_0).
+\]
+
+Now, for any positive integer $p$,
+
+
+
+$$\begin{aligned}
+    \rho(x_n, x_{n+p}) &amp;\le \rho(x_n, x_{n+1}) + \rho(x_{n+1}, x_{n+2}) \\
+    &amp;\quad + \cdots + \rho(x_{n+p-1}, x_{n+p}) \qquad [\text{By Triangle inequality}] \\
+    &amp;\le \alpha^n \rho(x_0, Tx_0) + \alpha^{n+1} \rho(x_0, Tx_0) \\
+    &amp;\quad + \cdots + \alpha^{n+p-1} \rho(x_0, Tx_0) \\
+    &amp;= \alpha^n \rho(x_0, Tx_0)\,(1 + \alpha + \alpha^2 + \cdots + \alpha^{p-1}) \\
+    &amp;&lt; \alpha^n \rho(x_0, Tx_0)\,(1 + \alpha + \alpha^2 + \cdots + \alpha^{p-1} + \alpha^p + \alpha^{p+1} + \cdots) \\
+    &amp;= \frac{\alpha^n}{1 - \alpha}\,\rho(x_0, Tx_0) \qquad [\because\; 0 &lt; \alpha &lt; 1]
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Strict inequality $&lt;$ assumes $\rho(x_0, Tx_0) &gt; 0$; if $x_0 = Tx_0$, both sides equal $0$ and $\le$ holds in general.]</span>
+Because $0 &lt; \alpha &lt; 1$, it follows that $\rho(x_n, x_{n+p}) \to 0$ as $n \to \infty$.
+
+Hence $\{x_n\}$ is a Cauchy sequence in $X$.
+
+Since $X$ is a complete metric space, it follows that the sequence $\{x_n\}$ converges to $x \in X$.
+
+That is, $x_n \to x$ as $n \to \infty$.   $(1)$
+
+Now, we show $x$ is a fixed point of $T$, i.e., $Tx = x$.
+
+We have,
+$$\begin{aligned}
+    \rho(Tx, x) &amp;\le \rho(x, x_n) + \rho(Tx, x_n) \qquad [\text{By Triangle inequality}] \\
+    &amp;= \rho(x, x_n) + \rho(Tx, Tx_{n-1}) \\
+    &amp;\le \rho(x, x_n) + \alpha \rho(x, x_{n-1}) \to 0 \text{ as } n \to \infty \quad [\text{From } (1)] \\
+
+
+
+    \implies \rho(Tx, x) &amp;= 0 \implies Tx = x.
+\end{aligned}$$
+Hence $x \in X$ is a fixed point of $T$.
+
+If possible $y \in X$ be another fixed point of $T$. Then $Ty = y$.
+
+Now,
+$$\begin{aligned}
+    \rho(x, y) &amp;= \rho(Tx, Ty) \\
+    &amp;\le \alpha \rho(x, y)
+\end{aligned}$$
+Since $0 &lt; \alpha &lt; 1$, we must have $\rho(x, y) = 0 \implies x = y$.
+
+Hence $T$ has unique fixed point in $X$. <span class="qed">□</span></div>
+<p>  <strong><u><u>Application of Banach's fixed point theorem:</u></u></strong></p>
+<p>Banach's fixed point theorem has important application to find the unique solution of linear algebraic equation, differential equation, integral equation &amp; as well as to implicit function theorem.</p>
+        </section>

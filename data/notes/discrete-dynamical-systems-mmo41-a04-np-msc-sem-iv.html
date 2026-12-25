@@ -1,0 +1,881 @@
+<section id="stability-analysis-of-continuous-and-discrete-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Stability Analysis of Continuous and Discrete Systems</span><a class="sec-link" href="#stability-analysis-of-continuous-and-discrete-systems" aria-label="Link to this section">#</a></h2>
+          <p> VISVA-BHARATI UNIVERSITY<br>
+   M.Sc. Mathematics (Semester IV) — Course MMO-41 (A04)<br>
+  <br>
+   Discrete Dynamical Systems &amp; Difference Equations<br>
+   Complete Lecture Notes Transcribed from Nikhil Pal (NP Sir)<br>
+  </p>
+<p>
+<em>Transcription note:</em> Every page (pp. 1–32) of the handwritten manuscript <code>MMO-41 (A04) NP sir.pdf</code> is faithfully transcribed below. Obvious handwritten clerical typos are silently corrected or annotated with brief inline <strong>Remark</strong> notes, and small Bengali margin notes (pp. 19–20) are cleanly translated into English. Page references <em>[MS p. k]</em> mark the start of each manuscript page.</p><p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+        </section><section id="review-linear-differential-equations-and-2d-continuous-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Review: Linear Differential Equations and 2D Continuous Systems</span><a class="sec-link" href="#review-linear-differential-equations-and-2d-continuous-systems" aria-label="Link to this section">#</a></h3>
+          <p>First consider a second-order linear, homogeneous ODE with constant coefficients:
+\[
+  \frac{d^2 y}{dx^2} + p\frac{dy}{dx} + qy = 0,
+\]
+where we choose the trial solution $y = e^{mx}$.</p>
+<p>Now consider a 2D linear system of differential equations:
+\[
+  \frac{d\mathbf{x}}{dt} = A\mathbf{x}
+  \quad \Longleftrightarrow \quad
+  \begin{cases}
+    \dfrac{dx}{dt} = f(x,y) = a_{11}x + a_{12}y, \\[6pt]
+    \dfrac{dy}{dt} = g(x,y) = a_{21}x + a_{22}y.
+  \end{cases}
+\]
+Let $x = A e^{\lambda t}$ and $y = B e^{\lambda t}$ be a trial solution. Substituting into the system gives:
+$$\begin{aligned}
+  (a_{11}-\lambda)A e^{\lambda t} + a_{12} B e^{\lambda t} &amp;= 0, \\
+  a_{21} A e^{\lambda t} + (a_{22}-\lambda) B e^{\lambda t} &amp;= 0.
+\end{aligned}$$
+For a non-trivial solution $\binom{A}{B} \neq \binom{0}{0}$, the determinant must vanish:
+\[
+  D(\lambda) = 0 \quad\text{i.e.,}\quad
+  \begin{vmatrix}
+    a_{11}-\lambda &amp; a_{12} \\
+    a_{21} &amp; a_{22}-\lambda
+  \end{vmatrix} = 0
+  \implies \lambda^2 - (a_{11}+a_{22})\lambda + (a_{11}a_{22}-a_{12}a_{21}) = 0,
+\]
+or equivalently,
+\[
+  \lambda^2 - T\lambda + D = 0,
+\]
+where $T = \operatorname{tr}(A) = a_{11}+a_{22}$ and $D = \det(A) = a_{11}a_{22}-a_{12}a_{21}$.</p>
+<p>If there are two distinct real roots $\lambda_1$ and $\lambda_2$ with corresponding eigenvectors $\binom{\alpha_1}{\alpha_2}$ and $\binom{\beta_1}{\beta_2}$, then the general solution is
+\[
+  \begin{pmatrix} x \\ y \end{pmatrix}
+  = C_1 \begin{pmatrix} \alpha_1 \\ \alpha_2 \end{pmatrix} e^{\lambda_1 t}
+  + C_2 \begin{pmatrix} \beta_1 \\ \beta_2 \end{pmatrix} e^{\lambda_2 t}.
+\]</p>
+        </section><section id="perturbation-around-a-fixed-point-continuous-2d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Perturbation Around a Fixed Point (Continuous 2D)</span><a class="sec-link" href="#perturbation-around-a-fixed-point-continuous-2d" aria-label="Link to this section">#</a></h3>
+          <p>A fixed point (equilibrium) $(x^*, y^*)$ is the intersection of the $x$-nullcline and the $y$-nullcline, found by solving $f(x,y) = 0$ and $g(x,y) = 0$.</p>
+<p>Taking a small perturbation around $(x^*, y^*)$:
+\[
+  x(t) = x^* + h(t), \qquad y(t) = y^* + k(t).
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 2</span>
+Expanding in a Taylor series about $(x^*, y^*)$ and keeping linear terms:
+$$\begin{aligned}
+  \dot{x} = \dot{h} &amp;= f(x^*+h, y^*+k) = \underbrace{f(x^*,y^*)}_{=\,0} + h f_x(x^*,y^*) + k f_y(x^*,y^*) + \cdots, \\
+  \dot{y} = \dot{k} &amp;= g(x^*+h, y^*+k) = \underbrace{g(x^*,y^*)}_{=\,0} + h g_x(x^*,y^*) + k g_y(x^*,y^*) + \cdots.
+\end{aligned}$$
+In matrix form,
+\[
+  \frac{d}{dt}\begin{pmatrix} h \\ k \end{pmatrix}
+  = \left.\begin{pmatrix} f_x &amp; f_y \\ g_x &amp; g_y \end{pmatrix}\right|_{(x^*,y^*)}
+    \begin{pmatrix} h \\ k \end{pmatrix}.
+\]
+Its solution (for distinct real eigenvalues $\lambda_1, \lambda_2$) is
+\[
+  \begin{pmatrix} h \\ k \end{pmatrix}
+  = C_1 \begin{pmatrix} \alpha_1 \\ \alpha_2 \end{pmatrix} e^{\lambda_1 t}
+  + C_2 \begin{pmatrix} \beta_1 \\ \beta_2 \end{pmatrix} e^{\lambda_2 t}.
+\]
+For stability, we require $x(t)\to x^*$ and $y(t)\to y^*$ as $t\to\infty$, i.e., $\binom{h}{k} \to \binom{0}{0}$ as $t\to\infty$. This occurs only when
+\[
+  \boxed{\lambda_1 &lt; 0 \quad\text{and}\quad \lambda_2 &lt; 0}
+\]
+(and, for complex eigenvalues, $\operatorname{Re}(\lambda_1)&lt;0$ and $\operatorname{Re}(\lambda_2)&lt;0$).</p>
+        </section><section id="1d-discrete-dynamical-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">1D Discrete Dynamical System</span><a class="sec-link" href="#1d-discrete-dynamical-system" aria-label="Link to this section">#</a></h3>
+          <p>Consider a one-dimensional discrete map:
+\[
+  x_{n+1} = f(x_n).
+\]
+A <strong>fixed point</strong> $x^*$ maps to itself under iteration ($x^* \mapsto x^* \mapsto x^* \mapsto \cdots$), i.e.,
+\[
+  f(x^*) = x^*.
+\]
+Taking a small perturbation $x_n = x^* + h_n$:
+\[
+  x^* + h_{n+1} = f(x^* + h_n) = f(x^*) + h_n f'(x^*) + \cdots
+  \implies h_{n+1} = h_n f'(x^*) = a h_n,
+\]
+where $a = f'(x^*)$. Iterating this relation yields
+\[
+  h_{n+1} = a h_n = a^2 h_{n-1} = \cdots = a^{n+1} h_0, \qquad\text{or}\qquad h_n = a^n h_0.
+\]
+For a stable fixed point, we require $x^* + h_{n+1} \to x^*$ as $n\to\infty$, i.e., $h_{n+1}\to 0$ as $n\to\infty$. Thus,
+\[
+  |a| &lt; 1 \quad \implies \quad \boxed{|f'(x^*)| &lt; 1.}
+\]</p>
+        </section><section id="2d-discrete-system-and-the-jury-stability-triangle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">2D Discrete System and the Jury / Stability Triangle</span><a class="sec-link" href="#2d-discrete-system-and-the-jury-stability-triangle" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span>
+Consider a two-dimensional discrete system:
+\[
+  x_{n+1} = f(x_n, y_n), \qquad y_{n+1} = g(x_n, y_n),
+\]
+with fixed point $(x^*, y^*)$. Taking small perturbations $x_n = x^* + h_n$, $y_n = y^* + k_n$:
+$$\begin{aligned}
+  x^* + h_{n+1} &amp;= f(x^* + h_n, y^* + k_n), \\
+  y^* + k_{n+1} &amp;= g(x^* + h_n, y^* + k_n).
+\end{aligned}$$
+Linearizing gives
+\[
+  \begin{pmatrix} h_{n+1} \\ k_{n+1} \end{pmatrix}
+  = \left.\begin{pmatrix}
+      \dfrac{\partial f}{\partial x} &amp; \dfrac{\partial f}{\partial y} \\[8pt]
+      \dfrac{\partial g}{\partial x} &amp; \dfrac{\partial g}{\partial y}
+    \end{pmatrix}\right|_{(x^*,y^*)}
+    \begin{pmatrix} h_n \\ k_n \end{pmatrix}.
+\]
+In compact form, letting $X_n = \binom{h_n}{k_n}$ and $J$ be the Jacobian matrix at $(x^*, y^*)$:
+\[
+  \boxed{X_{n+1} = J X_n} \implies X_n = J^n X_0 = P \Lambda^n P^{-1} X_0,
+\]
+where $\Lambda = \begin{pmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{pmatrix}$ is the diagonal eigenvalue matrix (denoted $D$ in the manuscript; written $\Lambda$ here only to avoid confusion with $\det(J)=D$). Since
+\[
+  \Lambda^n = \begin{pmatrix} \lambda_1^n &amp; 0 \\ 0 &amp; \lambda_2^n \end{pmatrix},
+\]
+we have $X_n \to \binom{0}{0}$ as $n\to\infty$ if and only if
+\[
+  |\lambda_1| &lt; 1 \quad\text{and}\quad |\lambda_2| &lt; 1.
+\]</p>
+<p>The eigenvalues satisfy the characteristic equation
+\[
+  \lambda^2 - T\lambda + D = 0,
+\]
+where $T = \lambda_1 + \lambda_2 = \operatorname{tr}(J)$ and $D = \lambda_1 \lambda_2 = \det(J)$. The roots are
+\[
+  \lambda_{1,2} = \frac{T \pm \sqrt{T^2 - 4D}}{2}.
+\]
+<strong>Derivation of the Stability Conditions:</strong></p>
+<ol class="note-list"><li>From $|\lambda_1 \lambda_2| = |\lambda_1||\lambda_2| &lt; 1$, we get $|D| &lt; 1$, in particular $\boxed{D &lt; 1}$.</li><li>For real roots ($T^2 - 4D \ge 0$), from $|\lambda_1| &lt; 1$:
+  \[
+    -2 &lt; T + \sqrt{T^2 - 4D} &lt; 2
+    \implies -(2+T) &lt; \sqrt{T^2 - 4D} &lt; 2 - T.
+  \]
+  Squaring the right inequality (both sides non-negative since $\sqrt{T^2-4D}\ge 0$):
+  \[
+    T^2 - 4D &lt; (2-T)^2 = 4 - 4T + T^2
+    \implies -4D &lt; 4 - 4T
+    \implies -D &lt; -(T-1)
+    \implies \boxed{T &lt; 1 + D.}
+  \]
+  <span class="src-page" title="Page in the handwritten or printed original">p. 4</span></li><li>Similarly, from $|\lambda_2| &lt; 1$:
+  \[
+    -2 &lt; T - \sqrt{T^2 - 4D} &lt; 2
+    \implies -(2+T) &lt; -\sqrt{T^2 - 4D} &lt; 2 - T
+    \implies \sqrt{T^2 - 4D} &lt; 2 + T.
+  \]
+  Squaring (both sides non-negative):
+  \[
+    T^2 - 4D &lt; (2+T)^2 = 4 + 4T + T^2
+    \implies -4D &lt; 4 + 4T
+    \implies 1 + T &gt; -D
+    \implies \boxed{T &gt; -(1 + D).}
+  \]</li></ol>
+<div class="thm-box"><strong>Remark (Caution on squaring inequalities).</strong> As noted in the margin of MS p. 4, squaring does not preserve inequalities when negative numbers are involved: e.g., $-3 &lt; -2$ gives $9 &gt; 4$ (reverses); $-2 &lt; 5$ gives $4 &lt; 25$ (holds), whereas $-7 &lt; 5$ gives $49 \not&lt; 25$ (fails). That is why we isolate $\sqrt{T^2-4D} \ge 0$ on one side before squaring.</div>
+<p>Combining the three conditions $T &lt; 1+D$, $T &gt; -(1+D)$, and $D &lt; 1$ yields the <strong>Jury (Stability Triangle) condition</strong>:
+\[
+  \boxed{|T| &lt; 1 + D &lt; 2.}
+\]
+The boundary lines of the stability triangle in the $(T, D)$-plane are:</p>
+<ul class="note-list"><li>$T = 1 + D \iff T - D = 1 \iff \dfrac{T}{1} + \dfrac{D}{-1} = 1$ (passes through $(1,0)$ and $(0,-1)$),</li><li>$T = -(1 + D) \iff T + D = -1 \iff \dfrac{T}{-1} + \dfrac{D}{-1} = 1$ (passes through $(-1,0)$ and $(0,-1)$),</li><li>$D = 1$ (horizontal line joining $(-2,1)$ and $(2,1)$).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig1.svg" alt="The Jury Stability Triangle in the (T,D)-plane (MS p.&amp;nbsp;4)." width="461" height="221" loading="lazy" decoding="async"><figcaption>The Jury Stability Triangle in the $(T,D)$-plane (MS p. 4).</figcaption></figure>
+        </section><section id="finite-difference-shift-operators-and-linear-difference-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Finite Difference &amp; Shift Operators and Linear Difference Equations</span><a class="sec-link" href="#finite-difference-shift-operators-and-linear-difference-equations" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span>
+<em>Date: 21.02.2026.</em></p>
+        </section><section id="some-operators-and-their-properties" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Some Operators and Their Properties</span><a class="sec-link" href="#some-operators-and-their-properties" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">Finite Difference Operator ($\Delta$)</h4>
+<ol class="note-list"><li>$\Delta f(x) = f(x+h) - f(x)$ (forward difference; usually $h=1$).</li><li>$\Delta c = 0$ for any constant $c$.</li><li>Linearity: $\Delta\big(cf(x) \pm g(x)\big) = c\,\Delta f(x) \pm \Delta g(x)$.</li><li>Product rule: $\Delta\big(f(x)g(x)\big) = f(x+h)\Delta g(x) + g(x)\Delta f(x)$.<br>
+  <em>Proof:</em>
+  $$\begin{aligned}
+    \Delta(fg) &amp;= f(x+h)g(x+h) - f(x+h)g(x) + f(x+h)g(x) - f(x)g(x) \\
+               &amp;= f(x+h)\Delta g(x) + g(x)\Delta f(x). \qquad \square
+  \end{aligned}$$</li><li>Quotient rule:
+  \[
+    \Delta\left(\frac{f}{g}\right) = \frac{g(x)\Delta f(x) - f(x)\Delta g(x)}{g(x)g(x+h)}.
+  \]</li><li>For $h=1$: $\Delta a^x = a^{x+1} - a^x = a^x(a-1)$.</li><li>Index law (abelian / commutative): $\Delta^m \Delta^n f(x) = \Delta^n \Delta^m f(x) = \Delta^{m+n} f(x)$.</li><li>$\Delta^n(x^{(n)}) = n!$ (for $h=1$).</li><li>$\Delta^{n+1}(x^{(n)}) = 0$.</li></ol>
+<h4 class="note-h4">Shift Operator ($E$)</h4>
+<ol class="note-list"><li>$E f(x) = f(x+h)$.</li><li>$E(c) = c$ for any constant $c$.</li><li>$E^n f(x) = f(x+nh)$.</li><li>Commutativity with $\Delta$: $\Delta E \equiv E\Delta$.</li><li>Fundamental relation: $E \equiv 1 + \Delta$.</li><li>$E$ is linear and abelian (commutes with powers of itself and $\Delta$).</li></ol>
+<h4 class="note-h4">Factorial Polynomial $x^{(n)}$ and Inverse Operator $\Delta^{-1}$</h4><p>
+The $n$-th <strong>factorial polynomial</strong> (falling factorial, for $h=1$) is defined by
+\[
+  x^{(n)} = x(x-1)(x-2)\cdots(x-\overline{n-1}), \qquad x^{(0)} = 1.
+\]
+Taking the forward difference:
+$$\begin{aligned}
+  \Delta x^{(n)}
+  &amp;= (x+1)x(x-1)\cdots(x+2-n) - x(x-1)(x-2)\cdots(x+1-n) \\
+  &amp;= x(x-1)\cdots(x+2-n)\big[(x+1) - (x+1-n)\big] \\
+  &amp;= n\, x^{(n-1)} \qquad \text{(analogous to differentiation)}.
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 6</span>
+Replacing $n$ by $n+1$ gives $\Delta x^{(n+1)} = (n+1)x^{(n)}$, so applying $\Delta^{-1}$ yields
+\[
+  \boxed{\Delta^{-1} x^{(n)} = \frac{x^{(n+1)}}{n+1}} \qquad \text{(analogous to integration, up to an additive constant)}.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Evaluate $\Delta^{-1}(x^3 + x - 7)$.
+  $$\begin{aligned}
+    \Delta^{-1}(x^3 + x - 7)
+    &amp;= \Delta^{-1}\big(x(x-1)(x-2) + 3x^2 - 2x + x - 7\big)
+       &amp;&amp; [\text{since } x(x^2-3x+2) = x^3-3x^2+2x] \\
+    &amp;= \Delta^{-1}\big(x^{(3)} + 3x(x-1) + 3x - x - 7\big) \\
+    &amp;= \Delta^{-1}\big(x^{(3)} + 3x^{(2)} + 2x^{(1)} - 7x^{(0)}\big) \\
+    &amp;= \frac{x^{(4)}}{4} + x^{(3)} + x^{(2)} - 7x^{(1)}.
+  \end{aligned}$$</div>
+<div class="thm-box"><strong>Example.</strong> Evaluate $\dfrac{1}{E+4}(x)$. Using $E \equiv 1 + \Delta$:
+  \[
+    \frac{1}{E+4}(x)
+    = \frac{1}{\Delta + 5}(x)
+    = \frac{1}{5}\left(1 + \frac{\Delta}{5}\right)^{-1}(x)
+    = \frac{1}{5}\left(1 - \frac{\Delta}{5} + \cdots\right)(x)
+    = \frac{1}{5}\left(x - \frac{1}{5}\right).
+  \]</div>
+        </section><section id="formation-of-difference-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Formation of Difference Equations</span><a class="sec-link" href="#formation-of-difference-equations" aria-label="Link to this section">#</a></h3>
+          <p>Eliminating arbitrary constants produces a difference equation:</p>
+<ul class="note-list"><li>For $u_x = c a^x$: $u_{x+1} = c a^{x+1} = a u_x \implies u_{x+1} - a u_x = 0$.</li><li>For $u_x = c_1 a^x + c_2 b^x$:
+  $$\begin{aligned}
+    u_{x+1} &amp;= c_1 a^{x+1} + c_2 b^{x+1} \implies a u_x - u_{x+1} = c_2(a b^x - b^{x+1}), \\
+    u_{x+2} &amp;= c_1 a^{x+2} + c_2 b^{x+2} \implies a u_{x+1} - u_{x+2} = c_2(a b^{x+1} - b^{x+2}).
+  \end{aligned}$$
+  Eliminating $c_2$:
+  \[
+    a u_{x+1} - u_{x+2} = \frac{a u_x - u_{x+1}}{ab^x - b^{x+1}}(ab^{x+1}-b^{x+2}) = ab u_x - b u_{x+1}
+    \implies u_{x+2} - (a+b)u_{x+1} + ab u_x = 0.
+  \]</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span>
+Alternatively, via a determinant (since $u_x, u_{x+1}, u_{x+2}$ are linearly dependent in $c_1, c_2$):
+\[
+  \begin{vmatrix}
+    u_x &amp; 1 &amp; 1 \\
+    u_{x+1} &amp; a &amp; b \\
+    u_{x+2} &amp; a^2 &amp; b^2
+  \end{vmatrix} = 0
+  \implies u_x(ab^2 - a^2 b) - u_{x+1}(b^2 - a^2) + u_{x+2}(b - a) = 0,
+\]
+and dividing by $(b-a)$ (for $a\ne b$) yields
+\[
+  u_{x+2} - (a+b)u_{x+1} + ab u_x = 0.
+\]</p>
+        </section><section id="higher-order-linear-homogeneous-difference-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Higher-Order Linear Homogeneous Difference Equations</span><a class="sec-link" href="#higher-order-linear-homogeneous-difference-equations" aria-label="Link to this section">#</a></h3>
+          <p>We know that $u_{x+1} - a u_x = 0$ has solution $u_x = c a^x$. For the second-order homogeneous equation
+\[
+  u_{x+2} + p u_{x+1} + q u_x = 0 \iff (E^2 + pE + q)u_x = 0,
+\]
+substitute the trial solution $u_x = a^x$:
+\[
+  (E^2 + pE + q)a^x = a^{x+2} + p a^{x+1} + q a^x = (a^2 + pa + q)a^x = 0.
+\]
+The <strong>auxiliary (characteristic) equation</strong> is $a^2 + pa + q = 0$. The general solution has three cases:</p>
+<ol class="note-list"><li><strong>Distinct real roots</strong> $\alpha, \beta$: $\quad \boxed{u_x = C_1 \alpha^x + C_2 \beta^x.}$</li><li><strong>Equal real roots</strong> $\alpha, \alpha$: $\quad \boxed{u_x = (C_1 + C_2 x)\alpha^x.}$</li><li><strong>Complex conjugate roots</strong> $\alpha \pm i\beta$: $\quad u_x = C_1(\alpha + i\beta)^x + C_2(\alpha - i\beta)^x$.</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span>
+<strong>Compact real form for complex roots:</strong> Using modulus–amplitude form $a+ib = re^{i\theta}$ with $r = \sqrt{a^2+b^2}$, $\theta = \tan^{-1}(b/a)$, and De Moivre's theorem:
+$$\begin{aligned}
+  u_x &amp;= C_1 r^x (\cos\theta + i\sin\theta)^x + C_2 r^x (\cos\theta - i\sin\theta)^x \\
+      &amp;= C_1 r^x (\cos x\theta + i\sin x\theta) + C_2 r^x (\cos x\theta - i\sin x\theta) \\
+      &amp;= r^x\big((C_1+C_2)\cos x\theta + i(C_1-C_2)\sin x\theta\big),
+\end{aligned}$$
+which gives
+\[
+  \boxed{u_x = r^x(c_1 \cos x\theta + c_2 \sin x\theta),}
+  \qquad r = \sqrt{\alpha^2+\beta^2}, \quad \theta = \tan^{-1}\frac{\beta}{\alpha}.
+\]</p>
+<div class="thm-box"><strong>Example (Initial Value Problem).</strong> Solve $u_{x+2} + 16 u_x = 0$ with $u_0 = 0$, $u_1 = 1$.<br>
+  <em>Solution:</em> Trying $u_x = a^x$ gives $a^2 + 16 = 0 \implies a = \pm 4i$. Here $r = 4$ and $\theta = \tan^{-1}(4/0) = \frac{\pi}{2}$. Thus
+  \[
+    u_x = 4^x\left(C_1 \cos\frac{\pi x}{2} + C_2 \sin\frac{\pi x}{2}\right).
+  \]
+  From $u_0 = 0$: $C_1 = 0$. From $u_1 = 1$: $4 C_2 = 1 \implies C_2 = \frac{1}{4}$. Hence
+  \[
+    \boxed{u_x = 4^{x-1} \sin\left(\frac{\pi x}{2}\right).}
+  \]</div>
+        </section><section id="non-homogeneous-linear-difference-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Non-Homogeneous Linear Difference Equations</span><a class="sec-link" href="#non-homogeneous-linear-difference-equations" aria-label="Link to this section">#</a></h3>
+          <p>The general non-homogeneous linear difference equation is written
+\[
+  f(E) u_x = \phi(x).
+\]
+Its general solution is $u_x = \text{CF} + \text{PI}$, where:</p>
+<ul class="note-list"><li><strong>Complementary Function (CF):</strong> general solution of $f(E) u_x = 0$.</li><li><strong>Particular Integral (PI):</strong> $u_x = \dfrac{1}{f(E)}\phi(x) = [f(E)]^{-1}\phi(x)$, using $E \equiv 1 + \Delta$ where needed.</li></ul>
+<h4 class="note-h4">Type 1: $\phi(x) = a^x$</h4><p>
+<span class="src-page" title="Page in the handwritten or printed original">p. 9</span>
+Suppose $f(E) = p_0 + p_1 E + \cdots + p_m E^m$. Then
+\[
+  f(E)a^x = p_0 a^x + p_1 a^{x+1} + \cdots + p_m a^{x+m} = a^x(p_0 + p_1 a + \cdots + p_m a^m) = a^x f(a).
+\]
+Therefore, provided $f(a) \neq 0$,
+\[
+  \boxed{\frac{1}{f(E)} a^x = \frac{1}{f(a)} a^x.}
+\]
+</p><div class="thm-box thm-notebox"><strong>Note (Failure Case $f(a) = 0$).</strong> 
+  When $f(a) = 0$, the following standard formulas apply:
+  \[
+    \frac{1}{E-a} a^n = n a^{n-1}, \qquad
+    \frac{1}{(E-a)^2} a^n = \frac{n(n-1)}{2!} a^{n-2}, \qquad
+    \frac{1}{(E-a)^3} a^n = \frac{n(n-1)(n-2)}{3!} a^{n-3}.
+  \]
+</div>
+<div class="thm-box"><strong>Example.</strong> Solve $u_n - 5 u_{n-1} + 6 u_{n-2} = 7^n$.<br>
+  <em>Solution:</em> Shifting $n \to n+2$ gives
+  \[
+    u_{n+2} - 5 u_{n+1} + 6 u_n = 7^{n+2}.
+  \]
+  <strong>CF:</strong> $(E^2 - 5E + 6)u_n = 0 \implies a^2 - 5a + 6 = 0 \implies a = 3, 2$. Thus $u_{n,\text{CF}} = C_1 3^n + C_2 2^n$ <em>(MS writes $x$ as the index in this line; corrected to $n$)</em>.<br>
+  <strong>PI:</strong>
+  \[
+    \frac{1}{E^2 - 5E + 6} 7^{n+2} = \frac{1}{49 - 35 + 6} 7^{n+2} = \frac{7^{n+2}}{20}.
+  \]
+  <strong>General solution:</strong> $\displaystyle u_n = C_1 3^n + C_2 2^n + \frac{7^{n+2}}{20}$.</div>
+<h4 class="note-h4">Type 2: $\phi(x) = a^x F(x)$ (Shift Theorem)</h4><p>
+<span class="src-page" title="Page in the handwritten or printed original">p. 10</span>
+For $f(E) = p_0 + p_1 E + \cdots + p_n E^n$,
+$$\begin{aligned}
+  f(E)\big(a^x F(x)\big)
+  &amp;= p_0 a^x F(x) + p_1 a^{x+1} F(x+1) + \cdots + p_n a^{x+n} F(x+n) \\
+  &amp;= a^x\big(p_0 F(x) + p_1 a E F(x) + \cdots + p_n a^n E^n F(x)\big)
+   = a^x f(aE) F(x).
+\end{aligned}$$
+<strong>Proof of the inverse shift theorem:</strong> Let $y(x) = \dfrac{1}{f(E)}\big(a^x F(x)\big)$, so that $f(E)y(x) = a^x F(x)$. Put $y(x) = a^x u(x)$. Then
+\[
+  f(E)\big(a^x u(x)\big) = a^x f(aE)u(x) = a^x F(x) \implies u(x) = \frac{1}{f(aE)}F(x).
+\]
+Hence, for $f(aE)F(x)$ solvable (non-degenerate case),
+\[
+  \boxed{\frac{1}{f(E)}\big(a^x F(x)\big) = a^x \frac{1}{f(aE)} F(x).}
+\]</p>
+<div class="thm-box"><strong>Example (Full Worked Example).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 11</span>
+  Solve $u_n - 5 u_{n-1} + 6 u_{n-2} = n^2 + 7^n + 3^n$.<br>
+  <em>Solution:</em> Writing in operator form,
+  \[
+    (E^2 - 5E + 6)u_{n-2} = n^2 + 7^n + 3^n
+    \qquad\text{or}\qquad
+    (E^2 - 5E + 6)u_n = (n+2)^2 + 7^{n+2} + 3^{n+2}.
+  \]
+  <strong>CF:</strong> $u_{n-2} = C_1 2^{n-2} + C_2 3^{n-2}$, so $u_n = C_1 2^n + C_2 3^n$.<br>
+  <strong>PI:</strong> $\dfrac{1}{E^2-5E+6}(n^2 + 7^n + 3^n) = P_1 + P_2 + P_3$.
+  
+
+<ul class="note-list"><li><strong>First part $P_1$:</strong> Using $E \equiv 1 + \Delta$,
+    $$\begin{aligned}
+      P_1 &amp;= \frac{1}{(E-2)(E-3)} n^2
+           = \frac{1}{E-2}\cdot\frac{1}{\Delta-2}(n^2)
+           = \frac{1}{E-2}\left[-\frac{1}{2}\cdot\frac{1}{1-\frac{\Delta}{2}}(n^2)\right] \\
+          &amp;= \frac{1}{E-2}\left[-\frac{1}{2}\left(1 + \frac{\Delta}{2} + \frac{\Delta^2}{4} + \cdots\right)(n^2)\right] \\
+          &amp;= -\frac{1}{2}\cdot\frac{1}{\Delta-1}\left[n^2 + \frac{2n+1}{2} + \frac{2}{4}\right]
+           = \frac{1}{2}\cdot\frac{1}{1-\Delta}(n^2 + n + 1) \\
+          &amp;= \frac{1}{2}(1 + \Delta + \Delta^2 + \cdots)(n^2 + n + 1) \\
+          &amp;= \frac{1}{2}\big((n^2 + n + 1) + (2n + 1 + 1) + 2\big)
+           = \frac{1}{2}(n^2 + 3n + 5).
+    \end{aligned}$$
+    Thus $u_{n-2}^{(1)} = \frac{1}{2}(n^2+3n+5)$, and shifting $n \to n+2$ yields
+    \[
+      u_n^{(1)} = \frac{1}{2}\big((n+2)^2 + 3(n+2) + 5\big) = \frac{n^2 + 7n + 15}{2}.
+    \]
+    <em>(Remark: MS p. 11 has a minor intermediate notation slip writing $n + \frac{1}{2} + \frac{1}{2}$ instead of $\frac{2n+1}{2}+\frac{1}{2}$, which still simplifies correctly to $n^2+n+1$.)</em>
+    <span class="src-page" title="Page in the handwritten or printed original">p. 12</span></li><li><strong>Second part $P_2$:</strong>
+    \[
+      P_2 = \frac{1}{E^2 - 5E + 6} 7^n = \frac{7^n}{49 - 35 + 6} = \frac{7^n}{20}.
+    \]
+    Hence $u_{n-2}^{(2)} = \dfrac{7^n}{20} \implies u_n^{(2)} = \dfrac{7^{n+2}}{20}$.</li><li><strong>Third part $P_3$:</strong> Here $f(3) = 0$.
+    $$\begin{aligned}
+      P_3 &amp;= \frac{1}{(E-2)(E-3)} 3^n
+           = \frac{1}{E-3}\cdot\frac{1}{3-2}\,3^n
+           = \frac{1}{E-3}\big(3^n \cdot 1^n\big) \\
+          &amp;= 3^n \frac{1}{3E-3}(1^n)
+           = 3^n \cdot \frac{1}{3}\cdot\frac{1}{1+\Delta-1}(1^n) \\
+          &amp;= 3^{n-1} \Delta^{-1}(n^{(0)})
+           = 3^{n-1}\cdot\frac{n^{(1)}}{1}
+           = n\,3^{n-1}.
+    \end{aligned}$$
+    Hence $u_{n-2}^{(3)} = n\,3^{n-1} \implies u_n^{(3)} = (n+2)3^{n+1}$.</li></ul>
+
+
+  <strong>General solution:</strong>
+  \[
+    \boxed{u_n = C_1 2^n + C_2 3^n + \frac{n^2 + 7n + 15}{2} + \frac{7^{n+2}}{20} + (n+2)3^{n+1}.}
+  \]</div>
+<div class="thm-box thm-notebox"><strong>Note (Useful Margin Identities (MS p. 12)).</strong> 
+  $\displaystyle \frac{1}{\Delta} a^n = \frac{1}{a-1} a^n \quad (a \neq 1)$;  
+  $\Delta f(x) = g(x) \implies f(x) = \Delta^{-1} g(x)$.
+</div>
+        </section><section id="euler-trigonometric-identities" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Euler Trigonometric Identities</span><a class="sec-link" href="#euler-trigonometric-identities" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+\[
+  \cos n\theta = \frac{e^{in\theta} + e^{-in\theta}}{2}, \qquad
+  \sin n\theta = \frac{e^{in\theta} - e^{-in\theta}}{2i}, \qquad
+  e^{n\theta} = (e^\theta)^n \quad (\text{of the form } a^n).
+\]</p>
+        </section><section id="stability-existence-in-discrete-ecological-models-and-2d-continuous-t-d-diagram" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Stability &amp; Existence in Discrete Ecological Models and 2D Continuous $T$-$D$ Diagram</span><a class="sec-link" href="#stability-existence-in-discrete-ecological-models-and-2d-continuous-t-d-diagram" aria-label="Link to this section">#</a></h2>
+          <p><em>Date: 24.02.2026.</em></p>
+<div class="thm-box"><strong>Example (Converting a 2nd-Order Recurrence to 2D Matrix Form).</strong> Analyze the stability of $x_{n+2} + 5x_{n+1} + 6x_n = 0$.<br>
+  <em>Method 1 (Characteristic equation):</em> $(E^2+5E+6)x_n=0$. Trying $x_n=a^n$ gives $a^2+5a+6=0 \implies a=-2,-3$, so $x_n = C_1(-2)^n + C_2(-3)^n$. Since $|a|\not&lt;1$, it is <strong>not stable</strong>.<br>
+  <em>Method 2 (2D matrix form):</em> Set $y_n = x_{n+1}$. Then $y_{n+1} = x_{n+2} = -5x_{n+1} - 6x_n = -6x_n - 5y_n$, so
+  \[
+    \begin{pmatrix} x_{n+1} \\ y_{n+1} \end{pmatrix}
+    = \begin{pmatrix} 0 &amp; 1 \\ -6 &amp; -5 \end{pmatrix}
+      \begin{pmatrix} x_n \\ y_n \end{pmatrix}.
+  \]
+  Characteristic equation: $\lambda(\lambda+5) + 6 = 0 \implies (\lambda+3)(\lambda+2) = 0 \implies \lambda_1=-2, \lambda_2=-3$. Since $|\lambda_i|\not&lt;1$ ($i=1,2$), the origin is <strong>not stable</strong>.</div>
+        </section><section id="discrete-exponential-predator-prey-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Discrete Exponential Predator–Prey Model</span><a class="sec-link" href="#discrete-exponential-predator-prey-model" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span>
+Consider the discrete-time predator–prey system:
+$$\begin{aligned}
+  x_{n+1} &amp;= x_n \exp\!\left(b\left(1 - \nu - \frac{x_n}{K}\right) - \frac{p y_n}{l + \alpha\nu}\right) = f(x_n, y_n), \\
+  y_{n+1} &amp;= y_n \exp\!\left(\frac{cp x_n}{l + \alpha\nu} - d\right) = g(x_n, y_n).
+\end{aligned}$$
+<strong>Fixed points:</strong> Setting $x_{n+1}=x_n=x^*$ and $y_{n+1}=y_n=y^*$:
+$$\begin{aligned}
+  x^*\!\left(1 - \exp\!\left(b\left(1 - \nu - \frac{x^*}{K}\right) - \frac{p y^*}{l + \alpha\nu}\right)\right) &amp;= 0, \\
+  y^*\!\left(1 - \exp\!\left(\frac{cp x^*}{l + \alpha\nu} - d\right)\right) &amp;= 0.
+\end{aligned}$$
+This yields three fixed points:</p>
+<ul class="note-list"><li>$E_1 = (0, 0)$ (trivial extinction equilibrium),</li><li>$E_2 = (K(1-\nu), 0)$ (predator-free equilibrium),</li><li>$E_3 = (x^*, y^*)$ (interior coexistence equilibrium), obtained from setting both exponents to $0$:
+  \[
+    b\left(1 - \nu - \frac{x^*}{K}\right) - \frac{p y^*}{l + \alpha\nu} = 0, \qquad
+    \frac{cp x^*}{l + \alpha\nu} - d = 0,
+  \]
+  giving
+  \[
+    x^* = \frac{d(l+\alpha\nu)}{cp}, \qquad
+    y^* = \frac{l+\alpha\nu}{p}\, b\!\left(1 - \nu - \frac{x^*}{K}\right).
+  \]</li></ul>
+<p><strong>Existence condition (ecological sense):</strong> We require $x^* &gt; 0$ and $y^* &gt; 0$. From $y^* &gt; 0$,
+\[
+  b(1-\nu) &gt; \frac{x^*}{K}\,b \implies \boxed{K(1-\nu) &gt; x^*.}
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span>
+<strong>Jacobian Matrix and Stability at $(0,0)$:</strong>
+\[
+  J = \begin{pmatrix}
+    \dfrac{\partial f}{\partial x} &amp; \dfrac{\partial f}{\partial y} \\[8pt]
+    \dfrac{\partial g}{\partial x} &amp; \dfrac{\partial g}{\partial y}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    \left(1 - \dfrac{bx}{K}\right) e^{b(1-\nu-\frac{x}{K}) - \frac{py}{l+\alpha\nu}} &amp; -\dfrac{px}{l+\alpha\nu} e^{b(1-\nu-\frac{x}{K}) - \frac{py}{l+\alpha\nu}} \\[10pt]
+    \dfrac{cpy}{l+\alpha\nu} e^{\frac{cpx}{l+\alpha\nu} - d} &amp; e^{\frac{cpx}{l+\alpha\nu} - d}
+  \end{pmatrix}.
+\]
+<em>(Note: MS p. 15 has a slight sign/factor slip writing $1\pm x\frac{b}{K}$; the exact derivative is $(1 - \frac{bx}{K})$.)</em> Evaluating at $E_1 = (0,0)$:
+\[
+  \left.J\right|_{(0,0)} = \begin{pmatrix} e^{b(1-\nu)} &amp; 0 \\ 0 &amp; e^{-d} \end{pmatrix}.
+\]
+The eigenvalues are $e^{b(1-\nu)}$ and $e^{-d}$. Thus $E_1=(0,0)$ is locally asymptotically stable when
+\[
+  |e^{b(1-\nu)}| &lt; 1 = e^0 \implies b(1-\nu) &lt; 0,
+  \qquad\text{and}\qquad
+  |e^{-d}| &lt; 1 = e^0 \implies d &gt; 0.
+\]
+Under the biological assumption that all parameters are positive and $\nu &lt; 1$, we have $b(1-\nu)&gt;0$, so $(0,0)$ is unstable (a saddle).</p>
+        </section><section id="second-discrete-predator-prey-model-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Second Discrete Predator–Prey Model (Statement)</span><a class="sec-link" href="#second-discrete-predator-prey-model-statement" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+  x_{n+1} &amp;= x_n + \frac{r x_n}{1 + K y_n} - d x_n - a x_n^2 - \frac{p x_n y_n}{q + x_n}, \\
+  y_{n+1} &amp;= y_n + \frac{\mu p x_n y_n}{q + x_n} - m y_n.
+\end{aligned}$$</p>
+        </section><section id="trace-determinant-t-d-diagram-for-2d-continuous-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Trace–Determinant ($T$-$D$) Diagram for 2D Continuous Systems</span><a class="sec-link" href="#trace-determinant-t-d-diagram-for-2d-continuous-systems" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span>
+<em>Date: 25.02.2026.</em> Consider the 2D continuous system $\dot{x}=f(x,y)$, $\dot{y}=g(x,y)$ with fixed point $(x^*, y^*)$ satisfying $f(x^*,y^*)=g(x^*,y^*)=0$. Let
+\[
+  J = \left.\frac{\partial(f,g)}{\partial(x,y)}\right|_{(x^*,y^*)} = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}.
+\]
+The characteristic equation is $\lambda^2 - T\lambda + D = 0$ with $T = a+d$ and $D = ad-bc$, whose roots are
+\[
+  \lambda_{1,2} = \frac{T \pm \sqrt{T^2 - 4D}}{2}.
+\]</p>
+<ul class="note-list"><li>Only the <strong>second quadrant</strong> ($T &lt; 0, D &gt; 0$) is asymptotically stable.</li><li>If $D &lt; 0$, then $T^2 - 4D &gt; T^2 \implies \sqrt{T^2-4D} &gt; |T| \ge T$, so $\lambda_1 = \frac{T+\sqrt{T^2-4D}}{2} &gt; 0$ and $\lambda_2 &lt; 0$ (saddle).</li><li>On the $T$-axis ($D = 0$), $\lambda_{1,2} = T, 0$ (one zero eigenvalue).</li><li>The parabola $T^2 = 4D$ separates real eigenvalues ($T^2 &gt; 4D$, nodes) from complex conjugate eigenvalues ($T^2 &lt; 4D$, spirals/centers).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig2.svg" alt="Trace&amp;ndash;determinant (T-D) classification diagram for 2D continuous linear systems (MS p.&amp;nbsp;16)." width="409" height="276" loading="lazy" decoding="async"><figcaption>Trace–determinant ($T$-$D$) classification diagram for 2D continuous linear systems (MS p. 16).</figcaption></figure>
+<p> <strong>Date: 10.03.2026 — MATLAB Code Topics:</strong> (1) Phase portrait, (2) Time series, (3) Bifurcation Diagram.</p>
+        </section><section id="z-controller-direct-and-indirect-control" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Z-Controller: Direct and Indirect Control</span><a class="sec-link" href="#z-controller-direct-and-indirect-control" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span>
+<em>Date: 11.03.2026.</em> Consider a general 2D discrete dynamical system:
+\[
+  \begin{cases}
+    x_{n+1} = f(x_n, y_n), \\
+    y_{n+1} = g(x_n, y_n).
+  \end{cases}
+\]</p>
+        </section><section id="direct-control" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Direct Control</span><a class="sec-link" href="#direct-control" aria-label="Link to this section">#</a></h3>
+          <p>We introduce control terms $u_n x_n$ and $w_n y_n$ directly into both equations:
+\[
+  \begin{cases}
+    x_{n+1} = f(x_n, y_n) - u_n x_n, \\
+    y_{n+1} = g(x_n, y_n) - w_n y_n.
+  \end{cases}
+\]
+Given a <strong>desired state</strong> $\binom{x_n}{y_n} \to \binom{p_n}{q_n}$, define the <strong>error vector</strong>
+\[
+  e_n = \begin{pmatrix} e_n^1 \\ e_n^2 \end{pmatrix} = \begin{pmatrix} x_n - p_n \\ y_n - q_n \end{pmatrix}.
+\]
+We impose the <strong>error contraction law</strong>:
+\[
+  \boxed{e_{n+1} = \frac{1}{m}\, e_n, \qquad m &gt; 1,}
+\]
+which guarantees $e_n \to 0$ as $n\to\infty$.</p>
+<div class="thm-box"><strong>Example (Direct Control of a Predator–Prey Map).</strong> \[
+    x_{n+1} = x_n \exp\!\left(r\left(1 - \frac{x_n}{K}\right) - \lambda y_n\right) - u_n x_n,
+    \qquad
+    y_{n+1} = y_n \exp(c\lambda x_n - d) - w_n y_n.
+  \]
+  From $e_{n+1}^1 = \frac{1}{m} e_n^1$, i.e., $x_{n+1} - p_{n+1} = \frac{1}{m}(x_n - p_n)$:
+  $$\begin{aligned}
+    x_n e^{r(1-x_n/K)-\lambda y_n} - u_n x_n - p_{n+1} &amp;= \frac{1}{m}(x_n - p_n) \\
+    \implies \boxed{u_n = \frac{1}{x_n}\!\left(x_n e^{r(1-x_n/K)-\lambda y_n} - \frac{1}{m}(x_n - p_n) - p_{n+1}\right).}
+  \end{aligned}$$
+  From $e_{n+1}^2 = \frac{1}{m} e_n^2$, i.e., $y_{n+1} - q_{n+1} = \frac{1}{m}(y_n - q_n)$:
+  \[
+    y_n e^{c\lambda x_n - d} - w_n y_n - q_{n+1} = \frac{1}{m}(y_n - q_n)
+    \implies \boxed{w_n = \frac{1}{y_n}\!\left(y_n e^{c\lambda x_n - d} - q_{n+1} - \frac{1}{m}(y_n - q_n)\right).}
+  \]</div>
+        </section><section id="indirect-control" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Indirect Control</span><a class="sec-link" href="#indirect-control" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span>
+Suppose we place control <em>only</em> on the predator $y_n$, but wish to drive the prey $x_n$ to the desired state $p_n$:
+\[
+  \begin{cases}
+    x_{n+1} = x_n \exp\!\left(r\left(1 - \dfrac{x_n}{K}\right) - \lambda y_n\right), \\[6pt]
+    y_{n+1} = y_n \exp(c\lambda x_n - d) - w_n y_n.
+  \end{cases}
+\]
+Define the <strong>first error function</strong>:
+\[
+  e_n^1 = \nu_n^1 = x_n - p_n, \qquad\text{desired:}\quad \nu_{n+1}^1 = \frac{1}{m}\nu_n^1.
+\]
+Define the <strong>second error function</strong>:
+\[
+  \nu_n^2 = \nu_{n+1}^1 - \frac{1}{m}\nu_n^1, \qquad\text{desired:}\quad \nu_{n+1}^2 = \frac{1}{m}\nu_n^2.
+\]
+Substituting $\nu_{n+1}^2 = \nu_{n+2}^1 - \frac{1}{m}\nu_{n+1}^1$ into $\nu_{n+1}^2 = \frac{1}{m}\nu_n^2$:
+\[
+  \nu_{n+2}^1 - \frac{1}{m}\nu_{n+1}^1 = \frac{1}{m}\!\left(\nu_{n+1}^1 - \frac{1}{m}\nu_n^1\right)
+  \implies \nu_{n+2}^1 - \frac{2}{m}\nu_{n+1}^1 + \frac{1}{m^2}\nu_n^1 = 0.
+\]
+<em>(Clerical fix: MS p. 18 writes $-\frac{1}{m^2}\nu_n^1 = 0$ instead of $+\frac{1}{m^2}\nu_n^1 = 0$; the sign is corrected here and propagated below.)</em></p>
+<p>Writing in terms of $x_n$ and $p_n$:
+\[
+  x_{n+2} - p_{n+2} - \frac{2}{m}(x_{n+1} - p_{n+1}) + \frac{1}{m^2}(x_n - p_n) = 0.
+\]
+Substituting $x_{n+2} = x_{n+1}\exp\!\left(r\left(1-\frac{x_{n+1}}{K}\right)-\lambda y_{n+1}\right)$:
+\[
+  x_{n+1}\exp\!\left(r\left(1-\frac{x_{n+1}}{K}\right)-\lambda y_{n+1}\right)
+  = p_{n+2} + \frac{2}{m}(x_{n+1}-p_{n+1}) - \frac{1}{m^2}(x_n - p_n).
+\]
+Taking the logarithm and solving for $y_{n+1}$:
+\[
+  y_{n+1} = \frac{1}{\lambda}\left[
+    r\!\left(1 - \frac{x_{n+1}}{K}\right) + \log x_{n+1}
+    - \log\!\left(p_{n+2} + \frac{2}{m}(x_{n+1}-p_{n+1}) - \frac{1}{m^2}(x_n-p_n)\right)
+  \right] \equiv H.
+\]
+Finally, from $y_n e^{c\lambda x_n - d} - w_n y_n = H$, the indirect control law is
+\[
+  \boxed{w_n = e^{c\lambda x_n - d} - \frac{H}{y_n}.}
+\]</p>
+        </section><section id="bistability-and-the-allee-effect" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Bistability and the Allee Effect</span><a class="sec-link" href="#bistability-and-the-allee-effect" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+<em>Date: 14.03.2026.</em> <strong>Bistability</strong> means a system has two distinct stable fixed points separated by an unstable fixed point (often a saddle point or source) within its state space.</p>
+<div class="thm-box thm-notebox"><strong>Note (Translated Bengali Margin Notes (MS p. 19)).</strong> 
+<ul class="note-list"><li><em>Allee effect:</em> Below a certain threshold population, the species goes to extinction; above that threshold, it grows toward saturation.</li><li><em>Initial condition remark:</em> The system's final destination depends entirely on its initial conditions and the boundaries of its phase space. Changing the initial coordinate changes which fixed point attracts the orbit (always true for continuous systems in the basin of attraction, while discrete systems may additionally exhibit complex/fractal boundaries).</li></ul>
+</div>
+<p>Consider the 1D discrete map with Allee effect:
+\[
+  x_{n+1} = f(x_n) = x_n + x_n\!\left(1 - \frac{x_n}{K}\right)(x_n - \theta),
+  \qquad \theta, K &gt; 0, \quad \theta &lt; K.
+\]
+<strong>Fixed points:</strong> $f(x^*) = x^* \implies x^* = 0,\; \theta,\; K$.</p>
+<p><strong>Stability:</strong> Differentiating,
+\[
+  f'(x) = 1 + \left(1 - \frac{x}{K}\right)(x-\theta) + x(\theta - x)\frac{1}{K} + x\!\left(1 - \frac{x}{K}\right).
+\]</p>
+<ol class="note-list"><li>At $x^* = 0$: $f'(0) = 1 - \theta$. Stable when $|1-\theta| &lt; 1 \iff -1 &lt; 1-\theta &lt; 1 \iff -2 &lt; -\theta &lt; 0 \iff \boxed{0 &lt; \theta &lt; 2.}$</li><li>At $x^* = K$: $f'(K) = 1 + K(\theta-K)\frac{1}{K} = 1 + \theta - K$. Stable when
+  \[
+    |1 + \theta - K| &lt; 1 \iff -1 &lt; 1 + \theta - K &lt; 1 \iff -2 &lt; \theta - K &lt; 0 \iff 0 &lt; K &lt; 2 + \theta.
+  \]
+  Combined with the given condition $\theta &lt; K$, the stability region for $x^* = K$ is $\boxed{\theta &lt; K &lt; 2 + \theta.}$</li><li>At $x^* = \theta$: $f'(\theta) = 1 + \theta\!\left(1 - \dfrac{\theta}{K}\right)$. Since $0 &lt; \theta &lt; K$, we have $1 - \frac{\theta}{K} &gt; 0$, so $f'(\theta) &gt; 1$. Hence $x^* = \theta$ is <strong>always unstable</strong>.</li></ol>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig3.svg" alt="Bistability region in the (K,)-plane for the discrete Allee model (MS p.&amp;nbsp;19)." width="321" height="170" loading="lazy" decoding="async"><figcaption>Bistability region in the $(K,\theta)$-plane for the discrete Allee model (MS p. 19).</figcaption></figure>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span></p>
+        </section><section id="continuous-vs-discrete-basin-sketches" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Continuous vs. Discrete Basin Sketches</span><a class="sec-link" href="#continuous-vs-discrete-basin-sketches" aria-label="Link to this section">#</a></h3>
+          <p>In continuous 1D systems, the sign of $\dot{x} = f(x)$ cleanly partitions the state space into basins of attraction for the two stable equilibria separated by the unstable threshold. For discrete systems, however, the cobweb diagram does not always give a simple basin separation; in 2D discrete systems, <strong>fractal-like basin structures</strong> and coexisting periodic cycles (e.g., an orbit starting at $(x_1,y_1)$ converging to a $9$-cycle while $(x_2,y_2)$ converges to an $8$-cycle) can occur.</p>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig4.svg" alt="Continuous basin separation vs. discrete coexisting cycles / fractal-like basin schematic (MS p.&amp;nbsp;20)." width="388" height="134" loading="lazy" decoding="async"><figcaption>Continuous basin separation vs. discrete coexisting cycles / fractal-like basin schematic (MS p. 20).</figcaption></figure>
+        </section><section id="center-manifold-reduction-non-dimensionalization-leslie-matrix" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Center Manifold Reduction, Non-Dimensionalization &amp; Leslie Matrix</span><a class="sec-link" href="#center-manifold-reduction-non-dimensionalization-leslie-matrix" aria-label="Link to this section">#</a></h2>
+          <p><em>Date: 16.03.2026.</em></p>
+        </section><section id="center-manifold-theorem-for-discrete-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Center Manifold Theorem for Discrete Systems</span><a class="sec-link" href="#center-manifold-theorem-for-discrete-systems" aria-label="Link to this section">#</a></h3>
+          <p>When the Jacobian of a nonlinear discrete system has eigenvalues with unit modulus ($\lambda = \pm 1$), linear stability analysis is inconclusive. Decompose the tangent space into invariant eigenspaces corresponding to the block-diagonal Jacobian:
+\[
+  J = \begin{pmatrix} A &amp; 0 &amp; 0 \\ 0 &amp; B &amp; 0 \\ 0 &amp; 0 &amp; C \end{pmatrix},
+  \qquad
+  \begin{cases}
+    E^s &amp; (\text{stable subspace, } |\lambda| &lt; 1), \\
+    E^u &amp; (\text{unstable subspace, } |\lambda| &gt; 1), \\
+    E^c &amp; (\text{center subspace, } |\lambda| = 1).
+  \end{cases}
+\]
+<em>(Note: MS p. 20 has a clerical typo writing $|\lambda|&gt;1$ next to $E^c$; the center subspace corresponds to $|\lambda|=1$.)</em></p>
+<p>For a system with no unstable subspace,
+\[
+  x_{n+1} = A x_n + f(x_n, y_n), \qquad y_{n+1} = B y_n + g(x_n, y_n),
+\]
+where the eigenvalues of $A$ have $|\lambda|=1$ and those of $B$ have $|\lambda|&lt;1$:
+</p><div class="thm-box thm-notebox"><strong>Note (Translated Bengali Margin Note (MS p. 20)).</strong> 
+  Express the variable whose eigenvalue is not $\pm 1$ ($y_n$) as a higher-order function of the center variable ($x_n$).
+</div><p>
+We seek the center manifold $y_n = h(x_n)$ with $h(0)=0, h'(0)=0$. Invariance gives
+\[
+  y_{n+1} = h(x_{n+1}) = B h(x_n) + g(x_n, h(x_n)),
+\]
+or the <strong>invariance equation</strong>:
+\[
+  \mathcal{N}(h(x)) \equiv h\big(Ax + f(x, h(x))\big) - B h(x) - g(x, h(x)) = 0.
+\]</p>
+        </section><section id="worked-example-1-diagonal-jacobian" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Worked Example 1: Diagonal Jacobian</span><a class="sec-link" href="#worked-example-1-diagonal-jacobian" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 21</span>
+Consider the system with equilibrium $(0,0)$:
+\[
+  x_{n+1} = x_n - 2(x_n + y_n)^3, \qquad
+  y_{n+1} = \frac{y_n}{2} + (x_n + y_n)^3.
+\]
+The Jacobian at $(0,0)$ is diagonal:
+\[
+  \left.J\right|_{(0,0)} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1/2 \end{pmatrix}.
+\]
+Assume $y_n = h(x_n) = a x_n^2 + b x_n^3 + \cdots$. Substituting into $y_{n+1} = h(x_{n+1})$:
+\[
+  \frac{ax^2 + bx^3 + \cdots}{2} + (x + ax^2 + bx^3 + \cdots)^3
+  = a\big(x - 2(x+h)^3\big)^2 + b\big(x - 2(x+h)^3\big)^3 + \cdots.
+\]
+Equating coefficients of powers of $x$:</p>
+<ul class="note-list"><li>$x^2$: $\dfrac{a}{2} = a \implies a = 0$.</li><li>$x^3$: $\dfrac{b}{2} + 1 = b \implies b = 2$.</li></ul>
+<p>Hence the center manifold is $y_n = 2x_n^3 + O(x_n^4)$, and the reduced 1D map on the center manifold is
+\[
+  x_{n+1} = x_n - 2(x_n + 2x_n^3)^3 = x_n - 2x_n^3 + \text{higher-order terms}.
+\]
+For $u_0 &gt; 0$, $u_1 = u_0 - 2u_0^3 &lt; u_0$, so iterates move toward $0$ (opposite signs of $x_n$ and $-2x_n^3 \implies$ <strong>locally asymptotically stable</strong>).</p>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig5.svg" alt="1D stability sign sketches for x_{n+1} =  x_n   x_n^p (p odd, &amp;gt;0, MS p.&amp;nbsp;21)." width="460" height="116" loading="lazy" decoding="async"><figcaption>1D stability sign sketches for $x_{n+1} = \pm x_n \pm \alpha x_n^p$ ($p$ odd, $\alpha&gt;0$, MS p. 21).</figcaption></figure>
+        </section><section id="worked-example-2-non-diagonal-jacobian" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Worked Example 2: Non-Diagonal Jacobian</span><a class="sec-link" href="#worked-example-2-non-diagonal-jacobian" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span>
+Consider the system with equilibrium $(0,0)$:
+\[
+  x_{n+1} = y_n, \qquad
+  y_{n+1} = -\frac{1}{2}x_n + \frac{3}{2}y_n - y_n^3.
+\]
+The Jacobian at $(0,0)$ is
+\[
+  A = \left.J\right|_{(0,0)} = \begin{pmatrix} 0 &amp; 1 \\ -1/2 &amp; 3/2 \end{pmatrix}.
+\]
+Its eigenvalues are $\lambda = 1$ and $\lambda = \frac{1}{2}$, with eigenvectors $E_1 = \binom{1}{1}$ and $E_{1/2} = \binom{2}{1}$. Forming the modal matrix $P$ and its inverse:
+\[
+  P = \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 1 \end{pmatrix}, \qquad
+  P^{-1} = \begin{pmatrix} -1 &amp; 2 \\ 1 &amp; -1 \end{pmatrix}.
+\]
+Using the transformation $\binom{x_n}{y_n} = P\binom{u_n}{v_n}$, i.e., <span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+\[
+  x_n = u_n + 2v_n, \qquad y_n = u_n + v_n,
+\]
+the system transforms via $\binom{u_{n+1}}{v_{n+1}} = P^{-1} A P \binom{u_n}{v_n} + P^{-1}\binom{0}{-y_n^3}$ into diagonal linear form:
+$$\begin{aligned}
+  \begin{pmatrix} u_{n+1} \\ v_{n+1} \end{pmatrix}
+  &amp;= \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1/2 \end{pmatrix}\begin{pmatrix} u_n \\ v_n \end{pmatrix}
+   + \begin{pmatrix} -1 &amp; 2 \\ 1 &amp; -1 \end{pmatrix}\begin{pmatrix} 0 \\ -y_n^3 \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1/2 \end{pmatrix}\begin{pmatrix} u_n \\ v_n \end{pmatrix}
+   + \begin{pmatrix} -2(u_n + v_n)^3 \\ (u_n + v_n)^3 \end{pmatrix}.
+\end{aligned}$$
+This reduces directly to Worked Example 1!</p>
+        </section><section id="non-dimensionalization-of-a-discrete-predator-prey-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Non-Dimensionalization of a Discrete Predator–Prey Model</span><a class="sec-link" href="#non-dimensionalization-of-a-discrete-predator-prey-model" aria-label="Link to this section">#</a></h3>
+          <p><em>Date: 17.03.2025 (class sequence 2026).</em> Transform
+\[
+  \begin{cases}
+    N_{t+1} = N_t + r N_t\!\left(1 - \dfrac{N_t}{K}\right) - c P_t N_t, \\[6pt]
+    P_{t+1} = b P_t N_t
+  \end{cases}
+  \quad \longrightarrow \quad
+  \begin{cases}
+    x_{t+1} = (1+r)x_t - r x_t^2 - a x_t y_t, \\
+    y_{t+1} = a x_t y_t.
+  \end{cases}
+\]
+Take the scaling transformation $N_t = \alpha x_t$, $P_t = \beta y_t$ with unknowns $a, \alpha, \beta$:
+$$\begin{aligned}
+  \alpha x_{t+1} &amp;= \alpha x_t + \alpha r x_t\!\left(1 - \frac{\alpha x_t}{K}\right) - c\beta y_t \cdot \alpha x_t
+    \implies x_{t+1} = (1+r)x_t - \frac{\alpha r}{K} x_t^2 - c\beta x_t y_t, \\
+  \beta y_{t+1} &amp;= b \beta y_t \cdot \alpha x_t
+    \implies y_{t+1} = b\alpha x_t y_t.
+\end{aligned}$$
+Equating coefficients:
+\[
+  \frac{\alpha r}{K} = r \implies \boxed{\alpha = K,}
+  \qquad b\alpha = a \implies \boxed{a = bK,}
+  \qquad c\beta = a \implies \boxed{\beta = \frac{bK}{c}.}
+\]</p>
+        </section><section id="leslie-matrix" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.5</span> <span class="sec-title">Leslie Matrix</span><a class="sec-link" href="#leslie-matrix" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 23–24</span></p>
+<div class="thm-box"><strong>Example.</strong> Assume that a certain species reproduces only during the 3rd year and then dies. Suppose there are $1000$ females in each of the $3$ age classes, survival rates in year 1 and year 2 are $40\%$ and $60\%$ respectively, and each female in the 3rd year produces $0.8$ female offspring. Calculate the population in each group after $2$ years using the Leslie matrix.</div>
+<p><em>Solution:</em> The Leslie matrix $L$ and initial population vector $v_0$ are
+\[
+  L = \begin{pmatrix}
+    0 &amp; 0 &amp; 0.8 \\
+    0.4 &amp; 0 &amp; 0 \\
+    0 &amp; 0.6 &amp; 0
+  \end{pmatrix},
+  \qquad
+  v_0 = \begin{pmatrix} 1000 \\ 1000 \\ 1000 \end{pmatrix}.
+\]
+After $2$ years, $v_2 = L^2 v_0$:
+\[
+  v_2 =
+  \begin{pmatrix} 0 &amp; 0 &amp; 0.8 \\ 0.4 &amp; 0 &amp; 0 \\ 0 &amp; 0.6 &amp; 0 \end{pmatrix}
+  \begin{pmatrix} 0 &amp; 0 &amp; 0.8 \\ 0.4 &amp; 0 &amp; 0 \\ 0 &amp; 0.6 &amp; 0 \end{pmatrix}
+  \begin{pmatrix} 1000 \\ 1000 \\ 1000 \end{pmatrix}
+  = \begin{pmatrix} 0 &amp; 0.48 &amp; 0 \\ 0 &amp; 0 &amp; 0.32 \\ 0.24 &amp; 0 &amp; 0 \end{pmatrix}
+    \begin{pmatrix} 1000 \\ 1000 \\ 1000 \end{pmatrix}
+  = \boxed{\begin{pmatrix} 480 \\ 320 \\ 240 \end{pmatrix}.}
+\]</p>
+        </section><section id="flip-period-doubling-bifurcation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Flip (Period-Doubling) Bifurcation</span><a class="sec-link" href="#flip-period-doubling-bifurcation" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span>
+<em>Date: 24/3/26.</em></p>
+        </section><section id="linear-case-lambda1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Linear Case ($\lambda = -1$)</span><a class="sec-link" href="#linear-case-lambda1" aria-label="Link to this section">#</a></h3>
+          <p>Consider $x_{n+1} = f(x_n) = -x_n + 2$. Here $f'(x) = -1$ (eigenvalue $\lambda = -1$). The fixed point satisfies $-x+2 = x \implies x^* = 1$. Moreover,
+\[
+  f(f(x)) = -(-x+2) + 2 = x,
+\]
+so every non-fixed point forms a period-2 cycle alternating around $x^* = 1$.</p>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig6.svg" alt="Cobweb diagram for the linear flip map x_{n+1} = -x_n + 2 showing a period-2 orbit (MS p.&amp;nbsp;25)." width="232" height="192" loading="lazy" decoding="async"><figcaption>Cobweb diagram for the linear flip map $x_{n+1} = -x_n + 2$ showing a period-2 orbit (MS p. 25).</figcaption></figure>
+        </section><section id="normal-form-of-flip-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Normal Form of Flip Bifurcation</span><a class="sec-link" href="#normal-form-of-flip-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the normal form
+\[
+  x_{n+1} = f(x_n) = -(1+\alpha)x_n + x_n^3.
+\]
+<strong>Fixed points:</strong> $f(x) = x \implies -(1+\alpha)x + x^3 = x \implies x\big(x^2 - (2+\alpha)\big) = 0$, giving
+\[
+  x_1^* = 0, \qquad x_2^* = \sqrt{2+\alpha}, \qquad x_3^* = -\sqrt{2+\alpha}.
+\]
+At $x_1^* = 0$, $\left.\dfrac{\partial f}{\partial x}\right|_{x_1^*} = -(1+\alpha)$. Thus $x_1^* = 0$ is stable when
+\[
+  |-(1+\alpha)| &lt; 1 \iff -1 &lt; 1+\alpha &lt; 1 \iff \boxed{-2 &lt; \alpha &lt; 0,}
+\]
+and unstable for $\alpha &gt; 0$. At $\alpha = 0$, $f'(x_1^*, 0) = -1$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 26</span>
+<strong>Expansion of the second iterate $f^2(x)$:</strong>
+$$\begin{aligned}
+  f^2(x)
+  &amp;= -(1+\alpha)\big\{-(1+\alpha)x + x^3\big\} + \big\{-(1+\alpha)x + x^3\big\}^3 \\
+  &amp;= \big\{-(1+\alpha)x + x^3\big\}\Big[-(1+\alpha) + (1+\alpha)^2 x^2 - 2(1+\alpha)x^4 + x^6\Big] \\
+  &amp;= (1+\alpha)^2 x + \big\{-(1+\alpha)^3 - (1+\alpha)\big\}x^3 + O(x^5) \\
+  &amp;= (1+\alpha)^2 x - (1+\alpha)(\alpha^2 + 2\alpha + 2)x^3 + O(x^5).
+\end{aligned}$$</p>
+        </section><section id="criteria-for-flip-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Criteria for Flip Bifurcation</span><a class="sec-link" href="#criteria-for-flip-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p>A 1D map $x_{n+1} = f(x_n, \alpha)$ undergoes a <strong>flip (period-doubling) bifurcation</strong> at $(x^*, \alpha_c)$ if:</p>
+<ol class="note-list"><li>$\left.\dfrac{\partial f}{\partial x}\right|_{(x^*,\alpha_c)} = -1$,</li><li><strong>Transversality condition:</strong> $\left.\dfrac{\partial^2 f}{\partial \alpha\,\partial x}\right|_{(x^*,\alpha_c)} \neq 0$ (or equivalently $\dfrac{\partial^2 f^2}{\partial\alpha\,\partial x}(x^*,\alpha_c) \neq 0$),</li><li><strong>Non-degeneracy condition:</strong> $\dfrac{1}{2}\big(f_{xx}(x^*,\alpha_c)\big)^2 + \dfrac{1}{3}f_{xxx}(x^*,\alpha_c) \neq 0$.</li></ol>
+<div class="thm-box thm-notebox"><strong>Note (Summary Box from MS p. 26).</strong> 
+  In the symmetric normal-form setting: (i) $\frac{\partial f}{\partial x}(\bar{x},\alpha_c) = -1$, (ii) $\frac{\partial^2 f^2}{\partial\alpha\,\partial x}(\bar{x},\alpha_c) \neq 0$, (iii) $\frac{\partial^2 f}{\partial x^2}(\bar{x},\alpha_c) = 0$, (iv) $\frac{\partial^3 f}{\partial x^3}(\bar{x},\alpha_c) \neq 0$, (v) $\frac{\partial^2 f}{\partial\alpha^2}(\bar{x},\alpha_c) = 0$.
+</div>
+        </section><section id="example-1-ricker-s-map" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Example 1: Ricker's Map</span><a class="sec-link" href="#example-1-ricker-s-map" aria-label="Link to this section">#</a></h3>
+          <p>Consider $x_{n+1} = f(x_n) = \alpha x_n e^{-x_n}$.<br>
+<strong>Fixed points:</strong> $\alpha x e^{-x} = x \implies x(\alpha e^{-x} - 1) = 0$, so
+\[
+  x_1^* = 0, \qquad x_2^* = \log\alpha.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 27</span>
+<strong>Derivative and stability:</strong>
+\[
+  \frac{\partial f}{\partial x} = \alpha(-x e^{-x} + e^{-x}).
+\]</p>
+<ul class="note-list"><li>At $x_1^* = 0$: $\left.\dfrac{\partial f}{\partial x}\right|_{0} = \alpha$. Stable for $-1 &lt; \alpha &lt; 1$.</li><li>At $x_2^* = \log\alpha$: $\left.\dfrac{\partial f}{\partial x}\right|_{\log\alpha} = \alpha\!\left(-\log\alpha\cdot\frac{1}{\alpha} + \frac{1}{\alpha}\right) = 1 - \log\alpha$.
+  Stable when
+  \[
+    -1 &lt; 1 - \log\alpha &lt; 1 \iff -2 &lt; -\log\alpha &lt; 0 \iff 0 &lt; \log\alpha &lt; 2 \iff \boxed{1 &lt; \alpha &lt; e^2.}
+  \]
+  A flip bifurcation occurs at $\boxed{\alpha = e^2}$ (where $f'(x_2^*) = -1$).</li></ul>
+        </section><section id="example-2-logistic-map" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.5</span> <span class="sec-title">Example 2: Logistic Map</span><a class="sec-link" href="#example-2-logistic-map" aria-label="Link to this section">#</a></h3>
+          <p>Consider $x_{n+1} = f(x_n) = \mu x_n(1 - x_n)$.<br>
+<strong>Fixed points:</strong> $x\{\mu(1-x) - 1\} = 0 \implies x_1^* = 0,\; x_2^* = 1 - \dfrac{1}{\mu}$.<br>
+<strong>Derivative:</strong> $f'(x) = \mu(1 - 2x)$.</p>
+<ul class="note-list"><li>At $x_1^* = 0$: $f'(0) = \mu$. Stable for $-1 &lt; \mu &lt; 1$.</li><li>At $x_2^* = 1 - \frac{1}{\mu}$: $f'(1 - 1/\mu) = \mu\!\left(1 - 2 + \frac{2}{\mu}\right) = 2 - \mu$.
+  <span class="src-page" title="Page in the handwritten or printed original">p. 28</span>
+  Stable when $|2-\mu| &lt; 1 \iff -1 &lt; 2-\mu &lt; 1 \iff -3 &lt; -\mu &lt; -1 \iff \boxed{1 &lt; \mu &lt; 3.}$</li></ul>
+<p><strong>Flip bifurcation checks:</strong></p>
+<ul class="note-list"><li>At $(x_2^*, 3) = (\frac{2}{3}, 3)$: $f'(x_2^*, 3) = -1$, and
+  \[
+    \frac{\partial^2 f}{\partial \mu\,\partial x}(x_2^*, 3) = 1 - 2x_2^* = 1 - 2\!\left(1 - \frac{1}{3}\right) = -\frac{1}{3} \neq 0.
+  \]
+  <em>(Clerical fix: MS p. 28 writes $1 - 2(1-\frac{1}{3}) = -1$; the exact value is $-\frac{1}{3} \neq 0$.)</em></li><li>At $(x_1^*, -1) = (0, -1)$: $f'(x_1^*, -1) = -1$, and $\dfrac{\partial^2 f}{\partial x\,\partial\mu}(x_1^*, -1) = 1 \neq 0$.</li></ul>
+        </section><section id="naimark-sacker-bifurcation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Naimark–Sacker Bifurcation</span><a class="sec-link" href="#naimark-sacker-bifurcation" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 29</span>
+<em>Date: 28/03/2026.</em> A <strong>Naimark–Sacker bifurcation</strong> occurs in a 2D discrete system when a pair of complex conjugate eigenvalues crosses the unit circle $|\lambda_{1,2}| = 1$, corresponding in the $(T, D)$-plane to crossing the upper boundary $D = 1$ of the stability triangle (with $-2 &lt; T &lt; 2$).</p>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig7.svg" alt="Naimark&amp;ndash;Sacker bifurcation: crossing D=1 in the (T,D)-plane and birth of a closed invariant curve (MS p.&amp;nbsp;29)." width="743" height="181" loading="lazy" decoding="async"><figcaption>Naimark–Sacker bifurcation: crossing $D=1$ in the $(T,D)$-plane and birth of a closed invariant curve (MS p. 29).</figcaption></figure>
+<p>For the 2D system $x_{n+1} = f(x_n, y_n, \mu)$, $y_{n+1} = g(x_n, y_n, \mu)$ with Jacobian $J = \begin{pmatrix} f_x &amp; f_y \\ g_x &amp; g_y \end{pmatrix}$ and complex eigenvalues $\lambda_{1,2}(\mu) = \alpha(\mu) \pm i\beta(\mu)$:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$|\lambda_{1,2}| &lt; 1$ ($\mu &lt; \mu^*$)</th><th>$|\lambda_{1,2}| = 1$ ($\mu = \mu^*$)</th><th>$|\lambda_{1,2}| &gt; 1$ ($\mu &gt; \mu^*$)</th></tr><tr><td>Locally stable spiral</td><td>Bifurcation point</td><td>Unstable spiral + closed invariant curve</td></tr></table></div>
+        </section><section id="worked-analysis-delayed-logistic-map" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Worked Analysis: Delayed Logistic Map</span><a class="sec-link" href="#worked-analysis-delayed-logistic-map" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+Writing $\lambda_{1,2} = \alpha \pm i\beta = r e^{i\theta}$ with $r = \sqrt{\alpha^2+\beta^2}$ and $\theta = \tan^{-1}(\beta/\alpha)$, consider
+\[
+  x_{n+1} = a x_n(1 - y_n), \qquad y_{n+1} = x_n.
+\]
+<strong>Fixed points:</strong> $y = x$ and $a x(1-y) = x \implies x\{a(1-y)-1\} = 0$. Hence
+\[
+  E_1 = (0,0), \qquad E_2 = \left(1 - \frac{1}{a},\; 1 - \frac{1}{a}\right).
+\]
+<strong>Jacobian:</strong>
+\[
+  J = \begin{pmatrix} a(1-y) &amp; -ax \\ 1 &amp; 0 \end{pmatrix}
+  \implies \left.J\right|_{E_2} = \begin{pmatrix} 1 &amp; 1-a \\ 1 &amp; 0 \end{pmatrix}.
+\]
+<strong>Characteristic equation:</strong>
+\[
+  \begin{vmatrix} 1-\lambda &amp; 1-a \\ 1 &amp; -\lambda \end{vmatrix} = 0
+  \implies \lambda^2 - \lambda + (a-1) = 0
+  \implies \lambda = \frac{1 \pm \sqrt{5 - 4a}}{2}.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 31</span>
+For $a &gt; \frac{5}{4}$, the eigenvalues are complex conjugates:
+\[
+  \lambda = \frac{1}{2} \pm i\frac{\sqrt{4a-5}}{2}.
+\]
+Their modulus and argument are
+\[
+  r(a) = \sqrt{\frac{1}{4} + \frac{4a-5}{4}} = \sqrt{\frac{4a-4}{4}} = \sqrt{a-1},
+  \qquad
+  \theta(a) = \tan^{-1}\frac{\beta}{\alpha} = \tan^{-1}\!\left(\sqrt{4a-5}\right).
+\]
+<strong>Unit-modulus condition:</strong> $r(a^*) = 1 \implies \sqrt{a^*-1} = 1 \implies \boxed{a^* = 2.}$</p>
+<p><strong>Transversality condition:</strong>
+\[
+  \frac{dr}{da} = \frac{1}{2\sqrt{a-1}} \implies \frac{dr}{da}(a^*) = \frac{1}{2} \neq 0.
+\]
+<strong>Argument at $a^* = 2$:</strong> $\theta = \tan^{-1}\sqrt{3} = \dfrac{\pi}{3}$.</p>
+<p><strong>Non-resonance condition ($e^{ik\theta} \neq 1$ for $k = 1, 2, 3, 4$):</strong>
+$$\begin{aligned}
+  k = 1: &amp;\quad e^{i\pi/3} = \frac{1 + i\sqrt{3}}{2} \neq 1, &amp;
+  k = 2: &amp;\quad e^{i2\pi/3} = \frac{-1 + i\sqrt{3}}{2} \neq 1, \\
+  k = 3: &amp;\quad e^{i3\pi/3} = e^{i\pi} = -1 \neq 1, &amp;
+  k = 4: &amp;\quad e^{i4\pi/3} = \frac{-1 - i\sqrt{3}}{2} \neq 1.
+\end{aligned}$$
+Thus all conditions for a Naimark–Sacker bifurcation hold at $a^* = 2$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 32</span></p>
+<figure class="note-fig"><img src="/notes/svg/discrete-dynamical-systems-mmo41-a04-np-msc-sem-iv_fig8.svg" alt="Unit circle and strong resonance points along D=1 in the (T,D)-plane (MS p.&amp;nbsp;32)." width="539" height="179" loading="lazy" decoding="async"><figcaption>Unit circle and strong resonance points along $D=1$ in the $(T,D)$-plane (MS p. 32).</figcaption></figure>
+<div class="thm-box"><strong>Exercise (Final Predator–Prey Map Exercise (MS p. 32)).</strong> Perform fixed-point, stability, and bifurcation analysis for the discrete predator–prey map:
+  \[
+    x_{k+1} = \alpha x_k(1 - x_k) - x_k y_k, \qquad
+    y_{k+1} = \frac{1}{\beta} x_k y_k.
+  \]</div>
+        </section>

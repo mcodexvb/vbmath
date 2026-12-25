@@ -1,0 +1,682 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Linear Algebra Assignment 1 Solutions MMC13</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 1</h4><p>
+Let $A \in M_n(F)$.</p>
+<ol class="note-list"><li><strong>To show:</strong> $A$ and $A^T$ have the same characteristic polynomial.
+
+  <em>Proof:</em> The characteristic polynomial of $A$ is $\det(tI_n - A)$. Now
+  \[
+    (tI_n - A)^T = tI_n - A^T.
+  \]
+  Since $|M| = |M^T|$ for any $M \in M_n(F)$, we have
+  \[
+    |tI_n - A| = |(tI_n - A)^T| = |tI_n - A^T|.
+  \]
+  Therefore, the characteristic polynomials of $A$ and $A^T$ are the same.</li><li>Since $A$ and $A^T$ have the same characteristic polynomial, the eigenvalues of $A$ and $A^T$ are also the same.</li></ol>
+<h4 class="prob-h">Problem 2</h4><p>
+Let $A \in M_n(F)$ and $c \in F$.</p>
+<ol class="note-list"><li><strong>To show:</strong> $\lambda$ is an eigenvalue of $A$ if and only if $c\lambda + 1$ is an eigenvalue of $cA + I_n$ (assuming $c \neq 0$ for the converse).
+
+  <em>Proof:</em> Let $\lambda$ be an eigenvalue of $A$. Then there exists $X \neq 0$ in $F^n$ such that
+  $$\begin{aligned}
+    AX = \lambda X
+    &amp;\implies cAX = c\lambda X \qquad (c \in F) \\
+    &amp;\implies cAX + I_n X = c\lambda X + X \\
+    &amp;\implies (cA + I_n)X = (c\lambda + 1)X.
+  \end{aligned}$$
+  Clearly $c\lambda + 1$ is an eigenvalue of $cA + I_n$.
+
+  Conversely, assume $c\lambda + 1$ is an eigenvalue of $cA + I_n$ (with $c \neq 0$). Then for some $X \neq 0$ in $F^n$,
+  $$\begin{aligned}
+    (cA + I_n)X = (c\lambda + 1)X
+    &amp;\implies cAX + I_n X = c\lambda X + X \\
+    &amp;\implies cAX = c\lambda X \\
+    &amp;\implies AX = \lambda X.
+  \end{aligned}$$
+  Hence $\lambda$ is an eigenvalue of $A$.</li><li><strong>To show:</strong> $\lambda$ is an eigenvalue of $A$ if and only if $\lambda + c$ is an eigenvalue of $A + cI$.
+
+  <em>Proof:</em> Assume $\lambda$ is an eigenvalue of $A$. Then $AX = \lambda X$ for some $X \neq 0$ in $F^n$, so
+  \[
+    AX + cIX = \lambda X + cX \implies (A + cI)X = (\lambda + c)X.
+  \]
+  Hence $\lambda + c$ is an eigenvalue of $A + cI$.
+
+  Conversely, assume $\lambda + c$ is an eigenvalue of $A + cI$. Then for some $X \neq 0$ in $F^n$,
+  \[
+    (A + cI)X = (\lambda + c)X \implies AX + cIX = \lambda X + cX \implies AX = \lambda X.
+  \]
+  Hence $\lambda$ is an eigenvalue of $A$.</li></ol>
+<h4 class="prob-h">Problem 3</h4><p>
+Find the eigenvalues and eigenvectors of the following matrices.</p>
+<ol class="note-list"><li>$A = \begin{bmatrix} 6 &amp; -1 &amp; 2 \\ 4 &amp; 1 &amp; 2 \\ -10 &amp; 0 &amp; 3 \end{bmatrix}$.
+
+  The characteristic equation $\det(tI_3 - A) = 0$ is
+  $$\begin{aligned}
+    \begin{vmatrix} t-6 &amp; 1 &amp; -2 \\ -4 &amp; t-1 &amp; -2 \\ 10 &amp; 0 &amp; t-3 \end{vmatrix} &amp;= 0 \\
+    \implies (t-6)(t-1)(t-3) - 1\bigl[-4(t-3) + 20\bigr] - 2\bigl[-10(t-1)\bigr] &amp;= 0 \\
+    \implies (t-6)(t^2 - 4t + 3) - (-4t + 12 + 20) - 2(-10t + 10) &amp;= 0 \\
+    \implies t^3 - 4t^2 + 3t - 6t^2 + 24t - 18 + 4t - 32 + 20t - 20 &amp;= 0 \\
+    \implies t^3 - 10t^2 + 51t - 70 &amp;= 0 \\
+    \implies t^2(t-2) - 8t(t-2) + 35(t-2) &amp;= 0 \\
+    \implies (t-2)(t^2 - 8t + 35) &amp;= 0.
+  \end{aligned}$$
+  Solving $t^2 - 8t + 35 = 0$ gives
+  \[
+    t = \frac{8 \pm \sqrt{64 - 140}}{2} = 4 \pm i\sqrt{19}.
+  \]
+  Hence the eigenvalues of $A$ are $2$ and $4 \pm i\sqrt{19}$.
+
+  <em>Eigenvector corresponding to $\lambda = 2$:</em>
+  \[
+    E_2 = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} 4 &amp; -1 &amp; 2 \\ 4 &amp; -1 &amp; 2 \\ -10 &amp; 0 &amp; 1 \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Thus $-10z_1 + z_3 = 0$ and $4z_1 - z_2 + 2z_3 = 0$. Setting $z_1 = z$, we get $z_3 = 10z$ and $4z - z_2 + 20z = 0 \implies z_2 = 24z$. Hence
+  \[
+    E_2 = \left\{ \begin{pmatrix} z \\ 24z \\ 10z \end{pmatrix} : z \in \mathbb{C} \right\}
+        = \left\{ z \begin{pmatrix} 1 \\ 24 \\ 10 \end{pmatrix} : z \in \mathbb{C} \right\}.
+  \]</li><li>$A = \begin{bmatrix} 7 &amp; -5 &amp; -4 \\ 2 &amp; -1 &amp; -3 \\ 2 &amp; -2 &amp; -2 \end{bmatrix}$.
+
+  The characteristic equation $\det(tI_3 - A) = 0$ is
+  $$\begin{aligned}
+    \begin{vmatrix} t-7 &amp; 5 &amp; 4 \\ -2 &amp; t+1 &amp; 3 \\ -2 &amp; 2 &amp; t+2 \end{vmatrix} &amp;= 0 \\
+    \implies (t-7)\bigl[(t+1)(t+2) - 6\bigr] - 5\bigl[-2(t+2) + 6\bigr] + 4\bigl[-4 + 2t + 2\bigr] &amp;= 0 \\
+    \implies (t-7)(t^2 + 3t - 4) - 5(-2t + 2) + 4(2t - 2) &amp;= 0 \\
+    \implies t^3 + 3t^2 - 4t - 7t^2 - 21t + 28 - 10 + 10t + 8t - 8 &amp;= 0 \\
+    \implies t^3 - 4t^2 - 7t + 10 &amp;= 0 \\
+    \implies t^2(t-1) - 3t(t-1) - 10(t-1) &amp;= 0 \\
+    \implies (t-1)(t^2 - 3t - 10) = 0 \implies (t-1)(t-5)(t+2) &amp;= 0.
+  \end{aligned}$$
+  Hence the eigenvalues of $A$ are $1, -2, 5$.
+
+  <em>Eigenvector corresponding to $\lambda = 1$:</em>
+  \[
+    E_1 = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} 6 &amp; -5 &amp; -4 \\ 2 &amp; -2 &amp; -3 \\ 2 &amp; -2 &amp; -3 \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Row reducing:
+  \[
+    \begin{bmatrix} 6 &amp; -5 &amp; -4 \\ 2 &amp; -2 &amp; -3 \\ 2 &amp; -2 &amp; -3 \end{bmatrix}
+    \sim \begin{bmatrix} 6 &amp; -5 &amp; -4 \\ 0 &amp; -1 &amp; -5 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.
+  \]
+  Thus $-z_2 - 5z_3 = 0 \implies z_2 = -5z_3$, and $6z_1 = 5z_2 + 4z_3 = -25z_3 + 4z_3 = -21z_3 \implies z_1 = -\frac{21}{6}z_3 = -\frac{7}{2}z_3$. Hence
+  \[
+    E_1 = \left\{ z_3 \begin{pmatrix} -21/6 \\ -5 \\ 1 \end{pmatrix} : z_3 \in \mathbb{C} \right\}.
+  \]
+
+  <em>Eigenvector corresponding to $\lambda = -2$:</em>
+  \[
+    E_{-2} = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} 9 &amp; -5 &amp; -4 \\ 2 &amp; 1 &amp; -3 \\ 2 &amp; -2 &amp; 0 \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Row reducing:
+  \[
+    \begin{bmatrix} 9 &amp; -5 &amp; -4 \\ 2 &amp; 1 &amp; -3 \\ 2 &amp; -2 &amp; 0 \end{bmatrix}
+    \sim \begin{bmatrix} 9 &amp; -5 &amp; -4 \\ 0 &amp; 19 &amp; -19 \\ 0 &amp; -8 &amp; 8 \end{bmatrix}
+    \sim \begin{bmatrix} 9 &amp; -5 &amp; -4 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.
+  \]
+  Hence $z_2 - z_3 = 0 \implies z_2 = z_3$, and $9z_1 = 5z_2 + 4z_3 = 9z_3 \implies z_1 = z_3$. Thus
+  \[
+    E_{-2} = \left\{ \begin{pmatrix} z_3 \\ z_3 \\ z_3 \end{pmatrix} : z_3 \in \mathbb{C} \right\}
+           = \left\{ z_3 \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} : z_3 \in \mathbb{C} \right\}.
+  \]
+
+  <em>Eigenvector corresponding to $\lambda = 5$:</em>
+  \[
+    E_5 = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} 2 &amp; -5 &amp; -4 \\ 2 &amp; -6 &amp; -3 \\ 2 &amp; -2 &amp; -7 \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Row reducing:
+  \[
+    \begin{bmatrix} 2 &amp; -5 &amp; -4 \\ 2 &amp; -6 &amp; -3 \\ 2 &amp; -2 &amp; -7 \end{bmatrix}
+    \sim \begin{bmatrix} 2 &amp; -5 &amp; -4 \\ 0 &amp; -1 &amp; 1 \\ 0 &amp; 3 &amp; -3 \end{bmatrix}
+    \sim \begin{bmatrix} 2 &amp; -5 &amp; -4 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.
+  \]
+  Hence $z_2 = z_3$ and $2z_1 = 5z_2 + 4z_3 = 9z_3 \implies z_1 = \frac{9}{2}z_3$. Thus
+  \[
+    E_5 = \left\{ z_3 \begin{pmatrix} 9/2 \\ 1 \\ 1 \end{pmatrix} : z_3 \in \mathbb{C} \right\}.
+  \]</li><li>$A = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}$.
+
+  Clearly $1$ is an eigenvalue (since each row sum or direct check $\det(I - A) = 0$ holds). Let the other two eigenvalues be $\lambda_2$ and $\lambda_3$. Using trace and determinant ($\operatorname{tr}(A) = 1$, $\det(A) = 1$):
+  \[
+    \lambda_2 + \lambda_3 + 1 = 1 \implies \lambda_2 + \lambda_3 = 0, \qquad \lambda_2 \lambda_3 = 1.
+  \]
+  Hence $\lambda_2 + \frac{1}{\lambda_2} = 0 \implies \lambda_2^2 + 1 = 0 \implies \lambda_2 = \pm i$.
+  Therefore the eigenvalues of $A$ are $1, i, -i$.
+
+  <em>Eigenvector corresponding to $\lambda = 1$:</em>
+  \[
+    E_1 = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} -1 &amp; 0 &amp; 1 \\ 1 &amp; -1 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Row reducing:
+  \[
+    \begin{bmatrix} -1 &amp; 0 &amp; 1 \\ 1 &amp; -1 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}
+    \sim \begin{bmatrix} -1 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}
+    \sim \begin{bmatrix} -1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.
+  \]
+  Thus $z_2 = 0$ and $-z_1 + z_3 = 0 \implies z_3 = z_1$, so
+  \[
+    E_1 = \left\{ \begin{pmatrix} z_3 \\ 0 \\ z_3 \end{pmatrix} : z_3 \in \mathbb{C} \right\}
+        = \left\{ z_3 \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} : z_3 \in \mathbb{C} \right\}.
+  \]
+
+  <em>Eigenvector corresponding to $\lambda = i$:</em>
+  \[
+    E_i = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} -i &amp; 0 &amp; 1 \\ 1 &amp; -i &amp; -1 \\ 0 &amp; 1 &amp; 1-i \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Row reducing:
+  \[
+    \begin{bmatrix} -i &amp; 0 &amp; 1 \\ 1 &amp; -i &amp; -1 \\ 0 &amp; 1 &amp; 1-i \end{bmatrix}
+    \sim \begin{bmatrix} -i &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -i+1 \\ 0 &amp; 1 &amp; 1-i \end{bmatrix}
+    \sim \begin{bmatrix} -i &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1-i \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.
+  \]
+  Thus $z_2 = (i - 1)z_3$ and $-i z_1 = -z_3 \implies z_1 = -i z_3$, giving
+  \[
+    E_i = \left\{ z_3 \begin{pmatrix} -i \\ i - 1 \\ 1 \end{pmatrix} : z_3 \in \mathbb{C} \right\}.
+  \]
+
+  <em>Eigenvector corresponding to $\lambda = -i$:</em>
+  \[
+    E_{-i} = \left\{ \begin{pmatrix} z_1 \\ z_2 \\ z_3 \end{pmatrix} \in \mathbb{C}^3 :
+    \begin{bmatrix} i &amp; 0 &amp; 1 \\ 1 &amp; i &amp; -1 \\ 0 &amp; 1 &amp; 1+i \end{bmatrix}
+    \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}.
+  \]
+  Row reducing:
+  \[
+    \begin{bmatrix} i &amp; 0 &amp; 1 \\ 1 &amp; i &amp; -1 \\ 0 &amp; 1 &amp; 1+i \end{bmatrix}
+    \sim \begin{bmatrix} i &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; -(i+1) \\ 0 &amp; 1 &amp; 1+i \end{bmatrix}
+    \sim \begin{bmatrix} i &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1+i \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.
+  \]
+  Thus $z_2 + (1+i)z_3 = 0 \implies z_2 = -(1+i)z_3$, and $iz_1 + z_3 = 0 \implies iz_1 = -z_3 \implies z_1 = -i^3 z_3 = iz_3$. Hence
+  \[
+    E_{-i} = \left\{ z_3 \begin{pmatrix} i \\ -(1+i) \\ 1 \end{pmatrix} : z_3 \in \mathbb{C} \right\}.
+  \]</li></ol>
+<h4 class="prob-h">Problem 4</h4><p>
+Every real square matrix of odd order has a characteristic polynomial of odd degree. An odd-degree polynomial with real coefficients has at least one real root, since non-real complex roots (if any exist) occur in conjugate pairs. Therefore, the characteristic polynomial has at least one real root, which implies that every real square matrix of odd order has at least one real eigenvalue.</p>
+<h4 class="prob-h">Problem 5</h4><p>
+Let $A \in M_n(F)$. Given that $v_1$ and $v_2$ are two eigenvectors of $A$ corresponding to distinct eigenvalues $\lambda_1$ and $\lambda_2$ ($\lambda_1 \neq \lambda_2$), we have
+\[
+  Av_1 = \lambda_1 v_1 \qquad \text{and} \qquad Av_2 = \lambda_2 v_2.
+\]
+If possible, suppose $v_1 + v_2$ is an eigenvector of $A$ corresponding to some eigenvalue $\lambda$. Then
+$$\begin{aligned}
+  A(v_1 + v_2) = \lambda(v_1 + v_2)
+  &amp;\implies Av_1 + Av_2 = \lambda v_1 + \lambda v_2 \\
+  &amp;\implies \lambda_1 v_1 + \lambda_2 v_2 = \lambda v_1 + \lambda v_2.
+\end{aligned}$$
+Since eigenvectors corresponding to distinct eigenvalues are linearly independent, comparing coefficients gives $\lambda_1 = \lambda$ and $\lambda_2 = \lambda$, so $\lambda_1 = \lambda_2$, a contradiction. Hence $v_1 + v_2$ cannot be an eigenvector of $A$ corresponding to any eigenvalue.</p>
+<h4 class="prob-h">Problem 6</h4><p>
+Let $A \in M_2(\mathbb{R})$ be an orthogonal matrix, so $AA^T = A^T A = I \implies A^T = A^{-1}$.</p>
+<ol class="note-list"><li><strong>Assuming $\det(A) = 1$:</strong> Since $A^{-1} = \frac{\operatorname{adj}(A)}{\det(A)} = \operatorname{adj}(A)$, write $A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} \in M_2(\mathbb{R})$. Then
+  \[
+    A^T = A^{-1} \implies \begin{bmatrix} a &amp; c \\ b &amp; d \end{bmatrix} = \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} \implies a = d,\; b = -c.
+  \]
+  So $A = \begin{bmatrix} a &amp; b \\ -b &amp; a \end{bmatrix}$ with $|A| = 1 \implies a^2 + b^2 = 1$. Setting $a = \cos\theta$, $b = \sin\theta$:
+  \[
+    A = \begin{bmatrix} \frac{a}{\sqrt{a^2+b^2}} &amp; \frac{b}{\sqrt{a^2+b^2}} \\ -\frac{b}{\sqrt{a^2+b^2}} &amp; \frac{a}{\sqrt{a^2+b^2}} \end{bmatrix}
+      = \begin{bmatrix} \cos\theta &amp; \sin\theta \\ -\sin\theta &amp; \cos\theta \end{bmatrix}.
+  \]
+  Now $\chi_A(t) = 0$:
+  $$\begin{aligned}
+    \begin{vmatrix} \cos\theta - t &amp; \sin\theta \\ -\sin\theta &amp; \cos\theta - t \end{vmatrix} = 0
+    &amp;\implies (\cos\theta - t)^2 + \sin^2\theta = 0 \\
+    &amp;\implies t^2 - (2\cos\theta)t + 1 = 0 \\
+    &amp;\implies t = \frac{2\cos\theta \pm \sqrt{4\cos^2\theta - 4}}{2} = \cos\theta \pm i\sin\theta = e^{\pm i\theta}.
+  \end{aligned}$$
+  Hence the eigenvalues of $A$ are $e^{i\theta}$ and $e^{-i\theta}$ when $\det(A) = 1$.</li><li><strong>Assuming $\det(A) = -1$:</strong> Then $A^T = A^{-1} = -\operatorname{adj}(A)$, so
+  \[
+    \begin{bmatrix} a &amp; c \\ b &amp; d \end{bmatrix} = -\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} \implies a = -d,\; b = c.
+  \]
+  So $A = \begin{bmatrix} a &amp; b \\ b &amp; -a \end{bmatrix}$ with $-a^2 - b^2 = -1 \implies a^2 + b^2 = 1$. Writing $a = \cos\theta$, $b = \sin\theta$:
+  \[
+    A = \begin{bmatrix} \cos\theta &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta \end{bmatrix}.
+  \]
+  Now $\chi_A(t) = 0$:
+  $$\begin{aligned}
+    \begin{vmatrix} \cos\theta - t &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta - t \end{vmatrix} = 0
+    &amp;\implies -(\cos\theta - t)(\cos\theta + t) - \sin^2\theta = 0 \\
+    &amp;\implies -\cos^2\theta + t^2 - \sin^2\theta = 0 \\
+    &amp;\implies t^2 - 1 = 0 \implies t = \pm 1.
+  \end{aligned}$$
+  Hence the eigenvalues of $A$ are $1$ and $-1$ when $\det(A) = -1$.</li></ol>
+<h4 class="prob-h">Problem 7</h4><p>
+Consider the rotation matrix
+\[
+  R_\theta = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}.
+\]
+Its characteristic equation is
+$$\begin{aligned}
+  \begin{vmatrix} \cos\theta - t &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta - t \end{vmatrix} = 0
+  &amp;\implies (\cos\theta - t)^2 + \sin^2\theta = 0 \\
+  &amp;\implies t^2 - (2\cos\theta)t + 1 = 0 \\
+  &amp;\implies t = \frac{2\cos\theta \pm \sqrt{4\cos^2\theta - 4}}{2} = \cos\theta \pm i\sin\theta = e^{\pm i\theta}.
+\end{aligned}$$
+Hence the eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$.</p>
+<p>For $\sin\theta \neq 0$, the complex eigenspaces are:
+\[
+  E_{e^{i\theta}} = \left\{ \begin{pmatrix} x \\ y \end{pmatrix} \in \mathbb{C}^2 :
+  \begin{bmatrix} -i\sin\theta &amp; -\sin\theta \\ \sin\theta &amp; -i\sin\theta \end{bmatrix}
+  \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \right\}.
+\]
+From $(-i\sin\theta)x - (\sin\theta)y = 0$ (assuming $\sin\theta \neq 0$), we get $y = -ix$. Hence
+\[
+  E_{e^{i\theta}} = \left\{ \begin{pmatrix} x \\ -ix \end{pmatrix} : x \in \mathbb{C} \right\} = \left\{ x \begin{pmatrix} 1 \\ -i \end{pmatrix} : x \in \mathbb{C} \right\}.
+\]
+Also,
+\[
+  E_{e^{-i\theta}} = \left\{ \begin{pmatrix} x \\ y \end{pmatrix} \in \mathbb{C}^2 :
+  \begin{bmatrix} i\sin\theta &amp; -\sin\theta \\ \sin\theta &amp; i\sin\theta \end{bmatrix}
+  \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \right\}
+  = \left\{ \begin{pmatrix} x \\ y \end{pmatrix} : ix - y = 0 \right\}
+  = \left\{ x \begin{pmatrix} 1 \\ i \end{pmatrix} : x \in \mathbb{C} \right\}.
+\]</p>
+<p><strong>Real eigenvalues:</strong> If $R_\theta$ has real eigenvalues, then $\sin\theta = 0 \implies \theta = n\pi$, and $\lambda = \cos\theta$:</p>
+<ul class="note-list"><li>If $\theta = (2n+1)\pi$ (e.g., $\theta = \pi$, $180^\circ$ rotation), $\cos\theta = -1$ and $A\alpha = -\alpha$; e.g., $A\begin{bmatrix} x \\ 0 \end{bmatrix} = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\begin{bmatrix} x \\ 0 \end{bmatrix} = -1\begin{bmatrix} x \\ 0 \end{bmatrix}$.</li><li>If $\theta = 2n\pi$ (e.g., $\theta = 2\pi$, $360^\circ$ rotation), $\cos\theta = 1$ and $A\alpha = \alpha$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/linear-algebra-assignment-1-solutions-mmc13-msc-sem-i_fig1.svg" alt="Figure 1 in Linear Algebra Assignment 1 Solutions" width="439" height="121" loading="lazy" decoding="async"></figure><h4 class="prob-h">Problem 8</h4><p>
+Consider the reflection matrix
+\[
+  R_\theta = \begin{bmatrix} \cos\theta &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta \end{bmatrix}.
+\]
+Its characteristic equation $\chi_{R_\theta}(t) = 0$ is
+\[
+  \begin{vmatrix} \cos\theta - t &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta - t \end{vmatrix} = 0
+  \implies -(\cos\theta - t)(\cos\theta + t) - \sin^2\theta = 0
+  \implies t^2 - 1 = 0 \implies t = \pm 1.
+\]
+So the eigenvalues of the reflection matrix are $1$ and $-1$.</p>
+<p>For $\lambda = 1$:
+\[
+  E_1 = \left\{ \begin{pmatrix} x \\ y \end{pmatrix} \in \mathbb{R}^2 :
+  \begin{bmatrix} \cos\theta - 1 &amp; \sin\theta \\ \sin\theta &amp; -\cos\theta - 1 \end{bmatrix}
+  \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \right\}.
+\]
+Thus $(\cos\theta - 1)x + (\sin\theta)y = 0 \implies (\sin\theta)y = (1 - \cos\theta)x \implies y = \frac{1 - \cos\theta}{\sin\theta}\,x = \left(\tan\frac{\theta}{2}\right)x$.</p>
+<p>Geometrically, $R_\theta$ represents reflection across the line $y = (\tan\frac{\theta}{2})x$:</p>
+<ul class="note-list"><li>Every vector $\alpha$ lying on the line $y = (\tan\frac{\theta}{2})x$ is left unchanged, so $A\alpha = 1 \cdot \alpha$.</li><li>Every vector $\beta$ passing through the origin perpendicular to $y = (\tan\frac{\theta}{2})x$ is reversed, so $A\beta = -\beta$.</li></ul>
+<p>Therefore $1$ and $-1$ are the eigenvalues of the reflection matrix.</p>
+<figure class="note-fig"><img src="/notes/svg/linear-algebra-assignment-1-solutions-mmc13-msc-sem-i_fig2.svg" alt="Figure 2 in Linear Algebra Assignment 1 Solutions" width="272" height="171" loading="lazy" decoding="async"></figure><h4 class="prob-h">Problem 9</h4><p>
+Let $A = (a_{ij})_{n \times n} \in M_n(F)$ be a matrix with constant row sum $c$, i.e., $\sum_{j=1}^n a_{ij} = c$ for all $i$. Take $X = \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix}$. Then
+\[
+  AX = \begin{bmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn} \end{bmatrix} \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix}
+     = \begin{bmatrix} a_{11} + a_{12} + \dots + a_{1n} \\ a_{21} + a_{22} + \dots + a_{2n} \\ \vdots \\ a_{n1} + a_{n2} + \dots + a_{nn} \end{bmatrix}
+     = \begin{bmatrix} c \\ c \\ \vdots \\ c \end{bmatrix}
+     = c \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix} = cX.
+\]
+Hence $c$ is an eigenvalue of $A$.</p>
+<h4 class="prob-h">Problem 10</h4><p>
+Let $A \in M_n(F)$ and $\lambda \in F$.
+Assume $\lambda$ is an eigenvalue of $A$. Then $AX = \lambda X$ for some $X \neq 0$ in $F^n$, so
+\[
+  (A - \lambda I_n)X = \theta = 0 \cdot X.
+\]
+Clearly $0$ is an eigenvalue of $A - \lambda I_n$.</p>
+<p>Conversely, let $0$ be an eigenvalue of $A - \lambda I_n$. Then there exists $Y \neq 0$ in $F^n$ such that
+\[
+  (A - \lambda I_n)Y = 0 \cdot Y \implies (A - \lambda I_n)Y = \theta \implies AY = \lambda Y,
+\]
+which implies $\lambda$ is an eigenvalue of $A$.</p>
+<h4 class="prob-h">Problem 11</h4><p>
+Let $\lambda$ be an eigenvalue of $A \in M_n(F)$. Then
+\[
+  E_\lambda(A) = \{ X \in F^n : AX = \lambda X \} = \{ X \in F^n : (A - \lambda I_n)X = 0 \} = N(A - \lambda I_n).
+\]
+By the Rank–Nullity Theorem, the geometric multiplicity of $\lambda$ in $A$ is
+\[
+  \dim\bigl(E_\lambda(A)\bigr) = \dim\bigl(N(A - \lambda I_n)\bigr) = n - \operatorname{rank}(A - \lambda I_n).
+\]</p>
+<h4 class="prob-h">Problem 12</h4><p>
+<strong>To show:</strong> The eigenvalues of $A^*$ are the complex conjugates of the eigenvalues of $A$, counting multiplicities.</p>
+<p><em>Proof:</em> We know $A$ and $A^T$ have the same eigenvalues. If $\lambda$ is an eigenvalue of $A$, then $A^T X = \lambda X$ for some $X \neq 0$ in $\mathbb{C}^n$. Taking complex conjugates:
+\[
+  \overline{A^T X} = \overline{\lambda X} \implies \overline{A^T}\,\overline{X} = \overline{\lambda}\,\overline{X} \implies A^* \overline{X} = \overline{\lambda}\,\overline{X} \implies A^* Y = \overline{\lambda} Y,
+\]
+where $Y = \overline{X} \neq 0$. So $\overline{\lambda}$ is an eigenvalue of $A^*$.</p>
+<p>For counting with multiplicities, we show $\chi_A(t) = \overline{\chi_{A^*}(\bar{t})}$:
+\[
+  \chi_{A^*}(\bar{t}) = |\bar{t} I_n - \overline{A}^T| = \bigl|\overline{t I_n - A^T}\bigr| = \bigl|\overline{(t I_n - A)^T}\bigr| = \overline{|(t I_n - A)^T|} = \overline{|t I_n - A|} = \overline{\chi_A(t)}.
+\]
+So $\chi_A(t) = \overline{\chi_{A^*}(\bar{t})}$. Therefore:</p>
+<ol class="note-list"><li>$\lambda$ is a root of $\chi_A(t)$ if and only if $\overline{\lambda}$ is a root of $\chi_{A^*}(t)$, i.e., $\lambda$ is an eigenvalue of $A$ iff $\overline{\lambda}$ is an eigenvalue of $A^*$.</li><li>The multiplicities of $\lambda$ and $\overline{\lambda}$ as roots of $\chi_A(t)$ and $\chi_{A^*}(t)$ are the same.</li></ol>
+<h4 class="prob-h">Problem 13</h4><p>
+Let $A \in M_n(F)$ be a diagonalizable matrix whose only eigenvalues are $0$ and $1$, and suppose the geometric multiplicity of $0$ is $m$, where $0 &lt; m &lt; n$.</p>
+<ol class="note-list"><li><strong>$r(A) = n - m$:</strong> Since $0$ is an eigenvalue of $A$,
+  \[
+    E_0 = \{ X \in F^n : AX = 0X \} = \{ X \in F^n : AX = 0 \} = N(A - 0I).
+  \]
+  Since $\operatorname{GM}$ of $\lambda = 0$ is $m$, we have $\operatorname{nullity}(A - 0I) = m$. By the Rank–Nullity Theorem,
+  \[
+    r(A) + \operatorname{nullity}(A) = n \implies r(A) = n - \operatorname{nullity}(A - 0I) = n - m.
+  \]</li><li><strong>$\operatorname{tr}(A) = n - m$:</strong> Since $A$ is diagonalizable, $\operatorname{AM}$ equals $\operatorname{GM}$ for every eigenvalue. Thus $\operatorname{AM}$ of $0$ is $m$, and hence $\operatorname{AM}$ of $1$ is $n - m$. Therefore,
+  \[
+    \operatorname{tr}(A) = \text{sum of all eigenvalues} = (n - m)\cdot 1 + m \cdot 0 = n - m.
+  \]</li><li><strong>$\det(A) = 0$:</strong> Since $0$ is an eigenvalue of $A$, $\det(A) = \text{product of all eigenvalues} = 0$.</li><li><strong>$\chi_A(x) = x^m (x - 1)^{n-m}$:</strong> Since $0$ has $\operatorname{AM} = m$ and $1$ has $\operatorname{AM} = n - m$,
+  \[
+    \chi_A(x) = (x - 0)^m (x - 1)^{n-m} = x^m (x - 1)^{n-m}.
+  \]</li><li><strong>$A^n = A^{n+1}$ for all $n \in \mathbb{N}$:</strong> Since $A$ is diagonalizable, $A = PDP^{-1}$ where $D$ is a diagonal matrix with diagonal entries $0$ or $1$. Clearly $D^2 = D$, so
+  \[
+    PD^2 P^{-1} = PDP^{-1} \implies A^2 = A.
+  \]
+  Thus the statement holds for $n = 1$. Assuming $A^k = A^{k+1}$ for some $k \in \mathbb{N}$, we obtain
+  \[
+    A^{k+2} = A^{k+1} \cdot A = A^k \cdot A = A^{k+1}.
+  \]
+  By mathematical induction, $A^n = A^{n+1}$ for all $n \in \mathbb{N}$.</li></ol>
+<h4 class="prob-h">Problem 14</h4><p>
+Let $A, B$ be $3 \times 3$ real matrices and set $M = AB - BA$. Then
+\[
+  \operatorname{tr}(M) = \operatorname{tr}(AB - BA) = \operatorname{tr}(AB) - \operatorname{tr}(BA) = 0.
+\]
+Since $M$ is a $3 \times 3$ matrix, its characteristic equation is
+\[
+  t^3 - a t^2 + bt - c = 0, \qquad \text{where } a = \operatorname{tr}(M) = 0,\; c = \det(M).
+\]
+By the Cayley–Hamilton Theorem,
+$$\begin{aligned}
+  M^3 - aM^2 + bM - cI_3 &amp;= 0 \\
+  \implies M^3 + bM - cI_3 &amp;= 0 \\
+  \implies M^3 &amp;= -bM + cI_3 \\
+  \implies \operatorname{tr}(M^3) &amp;= -b\operatorname{tr}(M) + c\operatorname{tr}(I_3) = 0 + 3c = 3\det(AB - BA).
+\end{aligned}$$
+Thus $\operatorname{tr}\bigl((AB - BA)^3\bigr) = 3\det(AB - BA)$.</p>
+<h4 class="prob-h">Problem 15</h4><p>
+Let $A$ be a $2 \times 2$ non-singular matrix such that $A$ and $A^2$ are similar. For $2 \times 2$ matrices, we know $\operatorname{tr}(A^2) = (\operatorname{tr}(A))^2 - 2\det(A)$. Let the characteristic polynomial of $A$ be
+\[
+  t^2 - at + b, \qquad \text{where } a = \operatorname{tr}(A),\; b = \det(A).
+\]
+Then the characteristic polynomial of $A^2$ is
+\[
+  t^2 - \operatorname{tr}(A^2)\,t + \det(A^2) = t^2 - (a^2 - 2b)t + b^2.
+\]
+Since $A$ and $A^2$ are similar matrices, they have the same characteristic polynomial. Comparing coefficients:
+\[
+  b^2 = b \implies b = 0 \text{ or } 1.
+\]
+Since $A$ is non-singular, $b \neq 0$, so $b = 1$. Also,
+\[
+  a = a^2 - 2b = a^2 - 2 \implies a^2 - a - 2 = 0 \implies a = 2 \text{ or } a = -1.
+\]
+Therefore, the characteristic polynomial of $A$ is either $x^2 - 2x + 1 = (x - 1)^2$ or $x^2 + x + 1$.</p>
+<h4 class="prob-h">Problem 16</h4><p>
+Let $A$ be the companion matrix of the polynomial $p(x) = x^n + a_1 x^{n-1} + \dots + a_{n-1} x + a_0$:
+\[
+  A = \begin{bmatrix}
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_0 \\
+    1 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_{n-1} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; -a_1
+  \end{bmatrix}.
+\]
+Define $p_0(x) = p(x)$ and recursively
+\[
+  p_i(x) = \frac{p_{i-1}(x) - p_{i-1}(0)}{x} \qquad (i = 1, 2, \dots, n).
+\]
+Let $\lambda$ be a root of $p(x)$, so $p(\lambda) = 0$.</p>
+<p><strong>To show:</strong> $X = \bigl(p_1(\lambda),\, p_2(\lambda),\, \dots,\, p_n(\lambda)\bigr)^T$ is an eigenvector of $A$ corresponding to $\lambda$.</p>
+<p><em>Proof:</em> Computing sequentially (noting $p_1(0) = a_{n-1}$, $p_2(0) = a_{n-2}$, $\dots$, $p_{n-1}(0) = a_1$, and $p_n(x) = 1$):
+$$\begin{aligned}
+  p_1(\lambda) &amp;= \frac{p(\lambda) - p(0)}{\lambda} = \frac{-a_0}{\lambda}, \\
+  p_2(\lambda) &amp;= \frac{p_1(\lambda) - p_1(0)}{\lambda} = \frac{-\frac{a_0}{\lambda} - a_{n-1}}{\lambda} = \frac{-a_0 - a_{n-1}\lambda}{\lambda^2}, \\
+  p_3(\lambda) &amp;= \frac{p_2(\lambda) - p_2(0)}{\lambda} = \frac{-a_0 - a_{n-1}\lambda - a_{n-2}\lambda^2}{\lambda^3}, \\
+  &amp;\;\;\vdots \\
+  p_n(\lambda) &amp;= \frac{-a_0 - a_{n-1}\lambda - a_{n-2}\lambda^2 - \dots - a_1\lambda^{n-1}}{\lambda^n} = \frac{\lambda^n}{\lambda^n} = 1.
+\end{aligned}$$
+(In particular, $p_n(\lambda) = 1 \neq 0$, so $X \neq 0$.) Now we verify $AX = \lambda X$:
+$$\begin{aligned}
+  AX = \begin{bmatrix}
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_0 \\
+    1 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_{n-1} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; -a_1
+  \end{bmatrix}
+  \begin{bmatrix} p_1(\lambda) \\ p_2(\lambda) \\ \vdots \\ p_n(\lambda) \end{bmatrix}
+  &amp;= \begin{bmatrix} -a_0\, p_n(\lambda) \\ p_1(\lambda) - a_{n-1}\, p_n(\lambda) \\ p_2(\lambda) - a_{n-2}\, p_n(\lambda) \\ \vdots \\ p_{n-1}(\lambda) - a_1\, p_n(\lambda) \end{bmatrix} \\
+  &amp;= \begin{bmatrix} -a_0 \\ p_1(\lambda) - a_{n-1} \\ p_2(\lambda) - a_{n-2} \\ \vdots \\ p_{n-1}(\lambda) - a_1 \end{bmatrix}
+   = \begin{bmatrix} -a_0 \\ p_1(\lambda) - p_1(0) \\ p_2(\lambda) - p_2(0) \\ \vdots \\ p_{n-1}(\lambda) - p_{n-1}(0) \end{bmatrix} \\
+  &amp;= \begin{bmatrix} \lambda\, p_1(\lambda) \\ \lambda\, p_2(\lambda) \\ \lambda\, p_3(\lambda) \\ \vdots \\ \lambda\, p_n(\lambda) \end{bmatrix}
+   = \lambda \begin{bmatrix} p_1(\lambda) \\ p_2(\lambda) \\ \vdots \\ p_n(\lambda) \end{bmatrix} = \lambda X.
+\end{aligned}$$
+Hence $\bigl(p_1(\lambda),\, p_2(\lambda),\, \dots,\, p_n(\lambda)\bigr)^T$ is an eigenvector of $A$ corresponding to the eigenvalue $\lambda$.</p>
+<h4 class="prob-h">Problem 17</h4><p>
+Find the eigenvalues of the following permutation matrices:</p>
+<ol class="note-list"><li>$A = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \end{bmatrix}$.
+
+  Clearly $1$ is an eigenvalue (constant row sum $1$). Let $\lambda_2, \lambda_3$ be the other eigenvalues. Since $\operatorname{tr}(A) = 0$ and $\det(A) = 1$, we have $\lambda_2 + \lambda_3 + 1 = 0$ and $\lambda_2 \lambda_3 = 1$, so
+  \[
+    \lambda_2 + \frac{1}{\lambda_2} = -1 \implies \lambda_2^2 + \lambda_2 + 1 = 0 \implies \lambda_2 = \frac{-1 \pm \sqrt{1-4}}{2} = \frac{-1 \pm i\sqrt{3}}{2}.
+  \]
+  Hence the eigenvalues are $1,\; \dfrac{-1 + i\sqrt{3}}{2},\; \dfrac{-1 - i\sqrt{3}}{2}$.</li><li>$A = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}$.
+
+  The characteristic equation is
+  \[
+    \begin{vmatrix} t-1 &amp; 0 &amp; 0 \\ 0 &amp; t &amp; -1 \\ 0 &amp; -1 &amp; t \end{vmatrix} = 0
+    \implies (t-1)(t^2 - 1) = 0 \implies t = 1, 1, -1.
+  \]</li><li>$A = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}$.
+
+  The characteristic equation is
+  $$\begin{aligned}
+    \begin{vmatrix} t-1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; t &amp; 0 &amp; -1 \\ 0 &amp; 0 &amp; t-1 &amp; 0 \\ 0 &amp; -1 &amp; 0 &amp; t \end{vmatrix} = 0
+    &amp;\implies (t-1)\bigl[t\cdot t(t-1) - 1(t-1)\bigr] = 0 \\
+    &amp;\implies (t-1)^2(t^2 - 1) = 0 \implies t = 1, 1, 1, -1.
+  \end{aligned}$$</li></ol>
+<h4 class="prob-h">Problem 18</h4><p>
+Consider the $n \times n$ cyclic permutation matrix
+\[
+  P_n = \begin{bmatrix}
+    0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+    0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \\
+    1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0
+  \end{bmatrix}_{n \times n}.
+\]
+For $n = 3$, $\chi_{P_3}(t) = t^3 - 1$, so the eigenvalues of $P_3$ are $1, \omega, \omega^2$. In general, expanding $|tI_n - P_n| = 0$ along the first column:
+$$\begin{aligned}
+  \begin{vmatrix}
+    t &amp; -1 &amp; 0 &amp; \cdots &amp; 0 \\
+    0 &amp; t &amp; -1 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \ddots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; t &amp; -1 \\
+    -1 &amp; 0 &amp; \cdots &amp; 0 &amp; t
+  \end{vmatrix}_{n \times n}
+  &amp;= t \begin{vmatrix}
+    t &amp; -1 &amp; \cdots &amp; 0 \\
+    0 &amp; t &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \ddots &amp; -1 \\
+    0 &amp; 0 &amp; \cdots &amp; t
+  \end{vmatrix}_{(n-1)\times(n-1)} \\
+  &amp;\quad + (-1)^{n+1}(-1) \begin{vmatrix}
+    -1 &amp; 0 &amp; \cdots &amp; 0 \\
+    t &amp; -1 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; -1
+  \end{vmatrix}_{(n-1)\times(n-1)} \\
+  &amp;= t \cdot t^{n-1} + (-1)^n (-1)^{n-1} = t^n - 1 = 0.
+\end{aligned}$$
+Therefore the eigenvalues of $P_n$ are the $n$-th roots of unity: $1, \omega, \omega^2, \dots, \omega^{n-1}$ (where $\omega = e^{2\pi i/n}$ satisfies $\omega^n = 1$).</p>
+<p><strong>Eigenvectors:</strong> We prove that $X_k = \bigl(1, \omega^k, \omega^{2k}, \dots, \omega^{(n-1)k}\bigr)^T$ is an eigenvector corresponding to $\lambda = \omega^k$ ($k = 0, 1, \dots, n-1$):
+\[
+  P_n X_k = \begin{bmatrix}
+    0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+    0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1 \\
+    1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0
+  \end{bmatrix}
+  \begin{bmatrix} 1 \\ \omega^k \\ \vdots \\ \omega^{(n-2)k} \\ \omega^{(n-1)k} \end{bmatrix}
+  = \begin{bmatrix} \omega^k \\ \omega^{2k} \\ \vdots \\ \omega^{(n-1)k} \\ 1 \end{bmatrix}
+  = \omega^k \begin{bmatrix} 1 \\ \omega^k \\ \vdots \\ \omega^{(n-2)k} \\ \omega^{(n-1)k} \end{bmatrix}
+  = \omega^k X_k,
+\]
+since $\omega^{(n-1)k} \cdot \omega^k = \omega^{nk} = (\omega^n)^k = 1$. Hence $X_k$ is an eigenvector of $P_n$ corresponding to $\lambda = \omega^k$ for $k = 0, 1, 2, \dots, n-1$.</p>
+<h4 class="prob-h">Problem 20</h4><p>
+Let $A, B \in M_n(F)$ each have $n$ distinct eigenvalues (hence both $A$ and $B$ are diagonalizable). Show that $A$ and $B$ have the same eigenvectors if and only if $AB = BA$.</p>
+<p><em>Proof:</em> ($\Rightarrow$) Assume $A$ and $B$ have the same eigenvectors. Then there is a common invertible matrix $P$ such that $A = PD_1 P^{-1}$ and $B = PD_2 P^{-1}$ for diagonal matrices $D_1, D_2$. Since diagonal matrices commute ($D_1 D_2 = D_2 D_1$),
+\[
+  AB = (PD_1 P^{-1})(PD_2 P^{-1}) = P(D_1 D_2)P^{-1} = P(D_2 D_1)P^{-1} = (PD_2 P^{-1})(PD_1 P^{-1}) = BA.
+\]</p>
+<p>($\Leftarrow$) Conversely, let $AB = BA$ and let $X$ be an eigenvector of $A$ with eigenvalue $\lambda$, so $AX = \lambda X$. Then
+\[
+  A(BX) = (AB)X = (BA)X = B(AX) = B(\lambda X) = \lambda(BX).
+\]
+If $BX \neq 0$, then $BX$ is also an eigenvector of $A$ with the same eigenvalue $\lambda$, so both $X$ and $BX$ belong to the eigenspace $E_\lambda(A)$. Since the eigenvalues of $A$ are distinct, each eigenspace is $1$-dimensional, so $X$ and $BX$ must be linearly dependent; i.e., $BX$ is a scalar multiple of $X$. Hence $X$ is an eigenvector of $B$. If $BX = 0$, then clearly $X$ is an eigenvector of $B$ with eigenvalue $0$.</p>
+<h4 class="prob-h">Problem 21</h4><p>
+Let $X = \begin{bmatrix} z_1 \\ z_2 \\ \vdots \\ z_n \end{bmatrix} \in \mathbb{C}^n$ be non-zero, and let $A = XX^*$ ($n \times n$ matrix):
+\[
+  A = XX^* = \begin{bmatrix} z_1 \\ \vdots \\ z_n \end{bmatrix} \begin{bmatrix} \bar{z}_1 &amp; \cdots &amp; \bar{z}_n \end{bmatrix}
+           = \begin{bmatrix} z_1 \bar{z}_1 &amp; z_1 \bar{z}_2 &amp; \cdots &amp; z_1 \bar{z}_n \\
+                             \vdots &amp; \vdots &amp; &amp; \vdots \\
+                             z_n \bar{z}_1 &amp; z_n \bar{z}_2 &amp; \cdots &amp; z_n \bar{z}_n \end{bmatrix}.
+\]
+Clearly $\det(XX^*) = 0$ (each row is a scalar multiple of another row), so $0$ is an eigenvalue of $A$. Row reducing $A - 0I$:
+\[
+  A \sim \begin{bmatrix} z_1 \bar{z}_1 &amp; z_1 \bar{z}_2 &amp; \cdots &amp; z_1 \bar{z}_n \\
+                         0 &amp; 0 &amp; \cdots &amp; 0 \\
+                         \vdots &amp; \vdots &amp; &amp; \vdots \\
+                         0 &amp; 0 &amp; \cdots &amp; 0 \end{bmatrix} \qquad (\text{assuming WLOG } z_1 \neq 0).
+\]
+Hence $\operatorname{rank}(A - 0I) = 1$, so by Problem 11 the geometric multiplicity of $\lambda = 0$ is $n - 1$. Therefore the algebraic multiplicity of $\lambda = 0$ must be either $n$ or $n - 1$.</p>
+<p>If $\operatorname{AM}$ of $\lambda = 0$ were $n$, then $\operatorname{tr}(A) = 0 + \dots + 0 = 0$, contradicting
+\[
+  \operatorname{tr}(A) = z_1 \bar{z}_1 + z_2 \bar{z}_2 + \dots + z_n \bar{z}_n = |z_1|^2 + |z_2|^2 + \dots + |z_n|^2 = X^* X &gt; 0.
+\]
+Hence $\operatorname{AM}$ of $\lambda = 0$ is $n - 1$, and the remaining eigenvalue $\lambda_1$ satisfies $\lambda_1 + 0 + \dots + 0 = X^* X \implies \lambda_1 = X^* X$. Thus the eigenvalues of $A$ are $0$ (multiplicity $n-1$) and $X^* X$ (multiplicity $1$).</p>
+<p><em>Eigenspace for $\lambda = X^* X$:</em> By associativity, since $X^* X$ is a scalar,
+\[
+  (XX^*)X = X(X^* X) = (X^* X)X.
+\]
+Thus $X$ is an eigenvector for $\lambda = X^* X$, and since $\dim E_{X^* X}(A) = 1$, we have $E_{X^* X}(A) = \operatorname{span}\{X\}$.</p>
+<p><em>Eigenspace for $\lambda = 0$:</em> $E_0(A) = \{ C \in \mathbb{C}^n : (XX^*)C = 0 \}$. Assuming WLOG $z_1 \neq 0$, the reduced equation is
+\[
+  (z_1 \bar{z}_1)c_1 + (z_1 \bar{z}_2)c_2 + \dots + (z_1 \bar{z}_n)c_n = 0
+  \implies c_1 = -\frac{\bar{z}_2}{\bar{z}_1}c_2 - \frac{\bar{z}_3}{\bar{z}_1}c_3 - \dots - \frac{\bar{z}_n}{\bar{z}_1}c_n.
+\]
+Hence
+\[
+  E_0(A) = \left\{ \left(-\frac{\bar{z}_2}{\bar{z}_1}c_2 - \dots - \frac{\bar{z}_n}{\bar{z}_1}c_n,\; c_2,\; \dots,\; c_n\right)^T : c_2, \dots, c_n \in \mathbb{C} \right\}.
+\]
+Clearly every $C \in E_0(A)$ satisfies $X^* C = \bar{z}_1 c_1 + \bar{z}_2 c_2 + \dots + \bar{z}_n c_n = 0$, i.e., $E_0(A) \perp X$.</p>
+<h4 class="prob-h">Problem 22</h4><p>
+Let $A = \begin{bmatrix} a_1 b_1 &amp; a_1 b_2 &amp; a_1 b_3 \\ a_2 b_1 &amp; a_2 b_2 &amp; a_2 b_3 \\ a_3 b_1 &amp; a_3 b_2 &amp; a_3 b_3 \end{bmatrix}$ (assumed non-zero with $\operatorname{tr}(A) \neq 0$). Clearly $\det(A) = 0$, so $0$ is an eigenvalue of $A$. Since $\operatorname{rank}(A - 0I) = 1$, $\operatorname{GM}$ of $\lambda = 0$ is $3 - 1 = 2$, so $\operatorname{AM}$ of $\lambda = 0$ is $2$ or $3$. If $\operatorname{AM}$ were $3$, then $\operatorname{tr}(A) = 0$, impossible if $\operatorname{tr}(A) = a_1 b_1 + a_2 b_2 + a_3 b_3 \neq 0$. Hence $\operatorname{AM}$ of $\lambda = 0$ is $2$, and the other eigenvalue is $\operatorname{tr}(A) = a_1 b_1 + a_2 b_2 + a_3 b_3$.</p>
+<h4 class="prob-h">Problem 23</h4><p>
+Let $X = \begin{bmatrix} a_1 \\ \vdots \\ a_n \end{bmatrix}, Y = \begin{bmatrix} b_1 \\ \vdots \\ b_n \end{bmatrix} \in F^n$ be non-zero, $A = XY^T$, and $\lambda = X^T Y$. Then
+\[
+  A = XY^T = \begin{bmatrix} a_1 b_1 &amp; a_1 b_2 &amp; \cdots &amp; a_1 b_n \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ a_n b_1 &amp; a_n b_2 &amp; \cdots &amp; a_n b_n \end{bmatrix}_{n \times n}.
+\]
+Clearly $\det(XY^T) = 0$, so $0$ is an eigenvalue of $A$, and $\operatorname{rank}(A) = 1 \implies \operatorname{GM}$ of $0$ is $n - 1$. Since $\operatorname{tr}(XY^T) = X^T Y = \lambda$, the characteristic polynomial is
+\[
+  \chi_A(t) = t^{n-1}(t - \lambda).
+\]</p>
+<ol class="note-list"><li><strong>To show:</strong> $E_\lambda(A) = \operatorname{span}\{X\}$ (for $\lambda \neq 0$).
+
+  Since $Y^T X = \operatorname{tr}(A) = X^T Y$ is a scalar,
+  \[
+    (XY^T)X = X(Y^T X) = (Y^T X)X = (X^T Y)X = \lambda X.
+  \]
+  Hence $X \in E_\lambda(A)$, and since $\dim E_\lambda(A) = 1$, $E_\lambda(A) = \operatorname{span}\{X\}$.</li><li><strong>Eigenspace $E_0(A)$:</strong> $E_0(A) = \{ C \in F^n : (XY^T)C = 0 \}$ has dimension $n - 1$. Assuming WLOG $a_1 \neq 0$ and $b_1 \neq 0$, row reduction gives
+  \[
+    (a_1 b_1)c_1 + (a_1 b_2)c_2 + \dots + (a_1 b_n)c_n = 0 \implies c_1 = -\frac{b_2}{b_1}c_2 - \frac{b_3}{b_1}c_3 - \dots - \frac{b_n}{b_1}c_n.
+  \]
+  Hence
+  $$\begin{aligned}
+    E_0(A) &amp;= \left\{ \left(-\frac{b_2}{b_1}c_2 - \dots - \frac{b_n}{b_1}c_n,\; c_2,\; \dots,\; c_n\right)^T : c_2, \dots, c_n \in F \right\} \\
+           &amp;= \operatorname{span}\biggl\{ \left(-\frac{b_2}{b_1}, 1, 0, \dots, 0\right)^T,\; \left(-\frac{b_3}{b_1}, 0, 1, \dots, 0\right)^T, \\
+           &amp;\qquad\qquad \dots,\; \left(-\frac{b_n}{b_1}, 0, 0, \dots, 1\right)^T \biggr\}.
+  \end{aligned}$$
+  Clearly $E_0(A) \perp Y$, since $\left(-\frac{b_2}{b_1}c_2 - \dots - \frac{b_n}{b_1}c_n\right)b_1 + c_2 b_2 + \dots + c_n b_n = 0$.</li></ol>
+<h4 class="prob-h">Problem 24</h4><p>
+Let $X, Y \in F^n$ be non-zero and $A = I + XY^T$.</p>
+<ol class="note-list"><li><strong>$AZ = Z \iff Y^T Z = 0$:</strong>
+  If $Y^T Z = 0$, then $AZ = (I + XY^T)Z = Z + X(Y^T Z) = Z + 0 = Z$.
+  Conversely, if $AZ = Z$, then
+  \[
+    (I + XY^T)Z = Z \implies Z + XY^T Z = Z \implies X(Y^T Z) = 0 \implies Y^T Z = 0
+  \]
+  (since $X \neq 0$ and $Y^T Z$ is a scalar).</li><li><strong>Eigenvalues of $A$:</strong> The eigenvalues of $XY^T$ are $0$ (multiplicity $n-1$) and $X^T Y = Y^T X$ (multiplicity $1$). By Problem 2(b), the eigenvalues of $A = I + XY^T$ are $0 + 1 = 1$ (multiplicity $n-1$) and $1 + Y^T X$ (multiplicity $1$).</li><li><strong>Invertibility and inverse of $A$:</strong> $A$ is invertible if and only if all its eigenvalues are non-zero, i.e., if and only if $1 + Y^T X \neq 0 \iff Y^T X \neq -1$.
+
+  To find $\alpha$ such that $A^{-1} = I + \alpha XY^T$: let $\kappa = Y^T X$. The eigenvalues of $A$ are $1$ (multiplicity $n-1$) and $1 + \kappa$, so $\det(A) = 1 + \kappa$. Similarly, the eigenvalues of $A^{-1} = I + \alpha XY^T$ are $1$ (multiplicity $n-1$) and $1 + \alpha\kappa$, so $\det(A^{-1}) = 1 + \alpha\kappa$. From $\det(A)\det(A^{-1}) = 1$,
+  \[
+    (1 + \kappa)(1 + \alpha\kappa) = 1 \implies \alpha = -\frac{1}{1 + \kappa} = -\frac{1}{1 + Y^T X}.
+  \]
+  Indeed,
+\[
+  (I + XY^T)\left(I - \frac{1}{1+Y^T X} XY^T\right) = I + XY^T - \frac{1 + Y^T X}{1 + Y^T X} XY^T = I.
+\]</li></ol>
+<h4 class="prob-h">Problem 25</h4><p>
+Let $w \in \mathbb{R}^n$ with $\|w\| = 1$ (i.e., $w^T w = 1$), and define the <em>Householder matrix</em> $H_w = I - 2ww^T$.</p>
+<ol class="note-list"><li><strong>$H_w$ is symmetric, orthogonal, and $H_w^2 = I$:</strong>
+  \[
+    H_w^T = (I - 2ww^T)^T = I^T - 2(w^T)^T w^T = I - 2ww^T = H_w,
+  \]
+  so $H_w$ is symmetric. Moreover,
+  \[
+    H_w H_w^T = H_w^2 = (I - 2ww^T)(I - 2ww^T) = I - 4ww^T + 4w(w^T w)w^T = I - 4ww^T + 4ww^T = I,
+  \]
+  so $H_w$ is orthogonal and $H_w^2 = I$.</li><li><strong>$H_w(w) = -w$:</strong>
+  \[
+    H_w(w) = (I - 2ww^T)w = Iw - 2w(w^T w) = w - 2w(1) = -w.
+  \]</li><li><strong>$H_w(y) = y$ for every $y \perp w$:</strong> Since $y \perp w \implies w^T y = 0$,
+  \[
+    H_w(y) = (I - 2ww^T)y = y - 2w(w^T y) = y - 0 = y.
+  \]
+  Clearly the eigenvalues of $H_w$ are $1$ and $-1$. Since $H_w - I = -2ww^T$ has rank $1$, $\operatorname{GM}$ of $\lambda = 1$ is $n - 1$, and hence $\operatorname{AM}$ of $\lambda = 1$ is $n - 1$. The eigenspaces are
+  \[
+    E_1 = \{ y \in \mathbb{R}^n : y \perp w \} \quad (\dim = n - 1), \qquad E_{-1} = \operatorname{span}\{w\} \quad (\dim = 1).
+  \]</li></ol>
+<h4 class="prob-h">Problem 26</h4><p>
+Let $A, B \in M_n(F)$. Show that $AB$ and $BA$ have the same eigenvalues.</p>
+<p><em>Proof:</em> Let $\lambda \neq 0$ be an eigenvalue of $AB$. Then there exists $X \neq 0$ in $F^n$ such that $(AB)X = \lambda X$. Set $Y = BX$. Since $\lambda \neq 0$ and $X \neq 0$, $ABX = \lambda X \neq 0$, so $Y = BX \neq 0$. Now
+\[
+  ABX = \lambda X \implies B(ABX) = B(\lambda X) \implies (BA)(BX) = \lambda(BX) \implies (BA)Y = \lambda Y.
+\]
+Therefore $\lambda$ is an eigenvalue of $BA$.</p>
+<p>If $\lambda = 0$ is an eigenvalue of $AB$, then $\det(AB) = 0$, so $\det(BA) = \det(B)\det(A) = \det(AB) = 0$; hence $BA$ is not invertible, so $\lambda = 0$ is an eigenvalue of $BA$. By symmetry, $AB$ and $BA$ have the exact same eigenvalues.</p>
+<h4 class="prob-h">Problem 27</h4><p>
+Let $A, B \in M_n(F)$ and let $\lambda \in F$ be a non-zero common eigenvalue of $AB$ and $BA$. If $X_1, X_2, \dots, X_k$ are linearly independent eigenvectors of $AB$ for $\lambda$, then $BX_1, BX_2, \dots, BX_k$ are linearly independent eigenvectors of $BA$ for $\lambda$ (since $\sum c_i BX_i = 0 \implies A(\sum c_i BX_i) = \lambda \sum c_i X_i = 0 \implies \sum c_i X_i = 0 \implies c_i = 0$). By symmetry, a non-zero eigenvalue of $AB$ has the same geometric multiplicity as it has as an eigenvalue of $BA$, i.e., $\dim E_\lambda(AB) = \dim E_\lambda(BA)$ for $\lambda \neq 0$.</p>
+<p><strong>Counterexample for $\lambda = 0$:</strong> Take $A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}$ and $B = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$. Then
+\[
+  AB = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} \qquad \text{and} \qquad BA = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
+\]
+Both $AB$ and $BA$ have eigenvalue $0$, but its geometric multiplicity is $1$ for $AB$ and $2$ for $BA$.</p>
+<h4 class="prob-h">Problem 28</h4><p>
+If either $A$ or $B$ is invertible, then $AB$ and $BA$ are similar (and hence have the same characteristic polynomial).</p>
+<p><em>Proof:</em> If $A$ is invertible, then $AB = A(BA)A^{-1}$, showing that $AB$ is similar to $BA$. If $B$ is invertible, then $BA = B(AB)B^{-1}$, showing that $BA$ is similar to $AB$. Since similar matrices share the same characteristic polynomial, $AB$ and $BA$ have the same characteristic polynomial.</p>
+<h4 class="prob-h">Problem 29</h4><p>
+Give an example of $A, B \in M_n(F)$ ($n \ge 2$) such that $AB$ and $BA$ are not similar.</p>
+<p><em>Example:</em> Take
+\[
+  A = \begin{bmatrix} 1 &amp; 0 &amp; \cdots &amp; 0 \\ 1 &amp; 0 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 1 &amp; 0 &amp; \cdots &amp; 0 \end{bmatrix}_{n \times n}, \qquad
+  B = \begin{bmatrix} 0 &amp; 0 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; 0 \\ 1 &amp; 1 &amp; \cdots &amp; 1 \end{bmatrix}_{n \times n}.
+\]
+Then
+\[
+  AB = \begin{bmatrix} 0 &amp; 0 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; 0 \end{bmatrix}, \qquad
+  BA = \begin{bmatrix} 0 &amp; 0 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ n &amp; 0 &amp; \cdots &amp; 0 \end{bmatrix}.
+\]
+Since $\operatorname{rank}(AB) = 0 \neq 1 = \operatorname{rank}(BA)$ (assuming $\operatorname{char}(F) \nmid n$), $AB$ and $BA$ are not similar.</p>
+<h4 class="prob-h">Problem 30</h4><p>
+Show that $AB$ and $BA$ have the same characteristic polynomial for all $A, B \in M_n(F)$.</p>
+<p><em>Proof:</em> If one of $A$ or $B$ is invertible, then by Problem 28, $AB$ and $BA$ are similar, so they have the same characteristic polynomial.</p>
+<p>Now consider the general case (including when neither $A$ nor $B$ is invertible). Define the $2n \times 2n$ block matrices
+\[
+  C = \begin{bmatrix} xI_n &amp; A \\ B &amp; I_n \end{bmatrix}, \qquad
+  D = \begin{bmatrix} I_n &amp; 0 \\ -B &amp; xI_n \end{bmatrix}.
+\]
+Computing $CD$ and $DC$:
+\[
+  CD = \begin{bmatrix} xI_n - AB &amp; xA \\ 0 &amp; xI_n \end{bmatrix}, \qquad
+  DC = \begin{bmatrix} xI_n &amp; A \\ 0 &amp; xI_n - BA \end{bmatrix}.
+\]
+Since $\det(CD) = \det(DC)$, we obtain
+\[
+  x^n \det(xI_n - AB) = x^n \det(xI_n - BA) \implies \det(xI_n - AB) = \det(xI_n - BA).
+\]
+Therefore, $AB$ and $BA$ have the same characteristic polynomial.</p>
+        </section>

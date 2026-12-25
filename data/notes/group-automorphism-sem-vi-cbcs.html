@@ -1,0 +1,557 @@
+<section id="1-automorphisms-and-inner-automorphisms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">1. Automorphisms and Inner Automorphisms</span><a class="sec-link" href="#1-automorphisms-and-inner-automorphisms" aria-label="Link to this section">#</a></h2>
+          <p> Group Automorphism<br>
+   B.Sc. Sem-VI (CBCS) — Abstract Algebra / Group Theory<br>
+  <em>Faithful transcription of handwritten class notes (17 pages)</em></p>
+<div class="thm-box"><strong>Definition.</strong> Let $G$ be a group. A group isomorphism $\phi : G \to G$ is said to be an “automorphism” of $G$.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(1)</strong> $\phi : G \to G$ defined by
+\[
+  \phi(x) = x \quad \forall\, x \in G.
+\]
+Then $\phi$ is an automorphism of $G$ for any group $G$.
+
+ 
+ <strong>(2)</strong> If $G$ is Abelian, then $\phi : G \to G$ defined by
+\[
+  \phi(x) = x^{-1} \quad \forall\, x \in G
+\]
+is an automorphism of $G$.
+
+ 
+ <strong>(3)</strong> Let $G$ be a group &amp; $g \in G$. Define $\phi_g : G \to G$ by setting
+\[
+  \phi_g(x) = gxg^{-1} \quad \forall\, x \in G.
+\]
+Now,
+$$\begin{aligned}
+  \phi_g(xy) &amp;= gxyg^{-1} \\
+             &amp;= (gxg^{-1})(gyg^{-1}) \\
+             &amp;= \phi_g(x)\,\phi_g(y)
+\end{aligned}$$
+$\therefore\ \phi_g$ is a group homomorphism.
+
+$$\begin{aligned}
+  \ker \phi 
+    &amp;= \{ x \in G \mid \phi_g(x) = e \} \\
+    &amp;= \{ x \in G \mid gxg^{-1} = e \} \\
+    &amp;= \{ x \in G \mid gx = g \} \\
+
+
+
+    &amp;= \{ x \in G \mid x = e \} \\
+    &amp;= \{ e \}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Subscript $g$ omitted in $\ker \phi_g$.]</span>
+$\therefore\ \phi_g$ is injective.
+
+To prove the surjectivity of $\phi_g$, let $y$ be an element of $G$. Then
+$$\begin{aligned}
+  \phi_g(g^{-1}yg) &amp;= g(g^{-1}yg)g^{-1} \\
+                   &amp;= y
+\end{aligned}$$
+and therefore $g^{-1}yg$ is a pre-image of $y$ under $\phi_g$.
+
+Hence $\phi_g$ is an automorphism of $G$.</div>
+<div class="thm-box"><strong>Definition.</strong> The set $\{ \phi_g \mid g \in G \}$ is called the “group of inner automorphisms of $G$” and denoted by $\mathrm{Inn}(G)$.</div>
+<div class="thm-box"><strong>Definition.</strong> The set of all automorphisms of $G$ is called $\mathrm{Aut}(G)$.</div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Aut}(G)$ is a group under the binary operation of composition of mappings.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Phi, \Psi \in \mathrm{Aut}(G)$.
+
+Then $\Phi \circ \Psi$ is a homomorphism from $G \to G$ and is bijective because both $\Phi$ &amp; $\Psi$ are bijective. Thus $\Phi \circ \Psi \in \mathrm{Aut}(G)$.
+
+
+
+
+Since composition of mappings is associative, hence associativity holds in $\mathrm{Aut}(G)$.
+
+The identity map $I$ on $G$ is an automorphism and for any $\Phi \in \mathrm{Aut}(G)$,
+\[
+  \Phi \circ I = I \circ \Phi = \Phi.
+\]
+For any $\Phi \in \mathrm{Aut}(G)$, $\Phi^{-1}$ is also an isomorphism from $G$ to $G$ and consequently $\Phi^{-1} \in \mathrm{Aut}(G)$.
+
+Hence $\mathrm{Aut}(G)$ is a group. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Inn}(G)$ is a subgroup of $\mathrm{Aut}(G)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have $\mathrm{Inn}(G) = \{ \phi_g \mid g \in G \}$.
+
+For $g = e$, $\phi_e(x) = exe^{-1} = x \ \forall\, x \in G$.
+
+That is, $\phi_e = I$.
+
+Hence $I \in \mathrm{Inn}(G)$.
+
+Let $\phi_x$ &amp; $\phi_y \in \mathrm{Inn}(G)$.
+
+Now,
+$$\begin{aligned}
+  (\phi_x \circ \phi_y)(g) &amp;= \phi_x(\phi_y(g)) \\
+                           &amp;= \phi_x(ygy^{-1}) \\
+                           &amp;= x(ygy^{-1})x^{-1} \\
+                           &amp;= (xy)g(xy)^{-1} \\
+                           &amp;= \phi_{xy}(g) \quad \forall\, g \in G.
+\end{aligned}$$
+$\therefore\ \phi_x \circ \phi_y = \phi_{xy} \in \mathrm{Inn}(G)$.
+
+
+
+
+Let $\phi_x \in \mathrm{Inn}(G)$.
+
+We claim that $\phi_x^{-1}(g) = \phi_{x^{-1}}(g) \ \forall\, g \in G$.
+
+Now,
+$$\begin{aligned}
+  (\phi_x \circ \phi_{x^{-1}})(g) &amp;= \phi_x\!\left(x^{-1}g(x^{-1})^{-1}\right) \\
+                                  &amp;= \phi_x(x^{-1}gx) \\
+                                  &amp;= x(x^{-1}gx)x^{-1} \\
+                                  &amp;= g \quad \forall\, g \in G.
+\end{aligned}$$
+$\therefore\ \phi_x \circ \phi_{x^{-1}} = I$.
+
+Similarly, $\phi_{x^{-1}} \circ \phi_x = I$.
+
+Hence $\phi_x \in \mathrm{Inn}(G) \implies \phi_x^{-1} \in \mathrm{Inn}(G)$.
+
+Therefore, $\mathrm{Inn}(G)$ is a subgroup of $\mathrm{Aut}(G)$. <span class="qed">□</span></div>
+<div class="thm-box thm-result"><strong>Result.</strong> 
+For any group $G$, $G / Z(G) \cong \mathrm{Inn}(G)$.
+</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any group $G$, $\exists$ a surjective group homomorphism $F : G \to \mathrm{Inn}(G)$ defined by
+\[
+  F(g) = \phi_g \quad \forall\, g \in G.
+\]
+\[
+  F(g_1 g_2) = \phi_{g_1 g_2} = \phi_{g_1} \circ \phi_{g_2} = F(g_1) \circ F(g_2) \quad \forall\, g_1, g_2 \in G.
+\]
+$\therefore\ F$ is a homomorphism.
+
+For any $\phi_g \in \mathrm{Inn}(G)$, $\exists\, g \in G$ such that $F(g) = \phi_g$.
+
+
+
+
+Hence $F$ is surjective.
+$$\begin{aligned}
+  \ker(F) &amp;= \{ g \in G \mid F(g) = I \} \\
+          &amp;= \{ g \in G \mid \phi_g = I \} \\
+          &amp;= \{ g \in G \mid \phi_g(x) = I(x) \ \forall\, x \in G \} \\
+          &amp;= \{ g \in G \mid gxg^{-1} = x \ \forall\, x \in G \} \\
+          &amp;= \{ g \in G \mid gx = xg \ \forall\, x \in G \} \\
+          &amp;= Z(G).
+\end{aligned}$$
+Now by 1st isomorphism theorem, we have
+\[
+  G / Z(G) \cong \mathrm{Inn}(G). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> For $G = S_n$ ($n \ge 3$), we have $Z(S_n) = \{I\}$ and hence
+\[
+  \mathrm{Inn}(S_n) \cong S_n / \{I\} \cong S_n.
+\]</div>
+<p> <strong># Show that, for $n \ge 3$, $Z(S_n) = \{I\}$.</strong></p>
+<p> 
+ $\Rightarrow$ Let $\sigma\, (\neq I) \in S_n$.</p>
+<p>Then $\sigma(i) = j$ where $i \neq j$.</p>
+<p>Take $k$ such that $k \neq i$ &amp; $k \neq j$ &amp; consider $\tau = (jk)$.</p>
+<p>Now,
+$$\begin{aligned}
+  (\sigma\tau)(i) &amp;= \sigma(\tau(i)) \\
+                  &amp;= \sigma(i) = j
+\end{aligned}$$
+&amp;
+\[
+  (\tau\sigma)(i) = \tau(\sigma(i)) = \tau(j) = k.
+\]</p>
+<p>$\therefore\ \sigma\tau \neq \tau\sigma$.</p>
+<p>For any $\sigma\, (\neq I) \in S_n$, $\sigma \notin Z(S_n)$.</p>
+<p>$\therefore\ Z(S_n) = \{I\}$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find $\mathrm{Inn}(Q_8)$?
+</div>
+<p> $\Rightarrow\ Q_8 = \{ 1, -1, i, -i, j, -j, k, -k \}$.</p>
+<p>$(-1)g = g \quad \forall\, g \in Q_8$ <span class="ednote">[Ed.: Slip in original: intended $(-1)g = g(-1)$ for all $g \in Q_8$ (i.e., $-1$ commutes with every element of $Q_8$).]</span></p>
+<p>\[
+\begin{array}{l|l|l}
+  i \cdot j = k &amp; j \cdot i = -k &amp; i^2 = j^2 = k^2 = -1 \\
+  j \cdot k = i &amp; k \cdot j = -i &amp; i^4 = j^4 = k^4 = 1. \\
+  k \cdot i = j &amp; i \cdot k = -j &amp;
+\end{array}
+\]</p>
+<p>$\therefore\ Z(Q_8) = \{ \pm 1 \}$.
+\[
+  \left| Q_8 / Z(Q_8) \right| = \frac{|Q_8|}{|Z(Q_8)|} = \frac{8}{2} = 4.
+\]
+Then either $Q_8 / Z(Q_8) \cong \mathbb{Z}/4\mathbb{Z}$ or $Q_8 / Z(Q_8) \cong K_4$.</p>
+<p>Now if $Q_8 / Z(Q_8)$ is cyclic, then $Q_8$ is Abelian, a contradiction.</p>
+<p>So,
+\[
+  Q_8 / Z(Q_8) \cong \mathrm{Inn}(Q_8) \cong K_4.
+\]</p>
+        </section><section id="2-characteristic-subgroups-and-normality-of-mathrm-inn" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">2. Characteristic Subgroups and Normality of $\mathrm{Inn</span><a class="sec-link" href="#2-characteristic-subgroups-and-normality-of-mathrm-inn" aria-label="Link to this section">#</a></h2>
+          <p>(G)$</p>
+<div class="thm-box"><strong>Definition.</strong> A subgroup $H$ of $G$ is said to be a “characteristic subgroup” if $\phi(H) = H \ \forall\, \phi \in \mathrm{Aut}(G)$.</div>
+<div class="thm-box"><strong>Proposition.</strong> If $H \ \mathrm{char}\ G$, then $H \triangleleft G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $g \in G$ &amp; $h \in H$.
+
+Since $H \ \mathrm{char}\ G$, we have
+\[
+  \phi_g(H) = H\,; \quad \text{where } \phi_g \in \mathrm{Inn}(G).
+\]
+Then $\phi_g(h) \in H \implies ghg^{-1} \in H \ \forall\, g \in G$ &amp; $h \in H$.
+
+Hence $H \triangleleft G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma.</strong> Let $H \le G$ be a subgroup of $G$ &amp; $g \in G$. Then
+\[
+  H \cong gHg^{-1} = \{ ghg^{-1} \mid h \in H \}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : H \to gHg^{-1}$ by setting
+\[
+  \phi(h) = ghg^{-1} \quad \forall\, h \in H.
+\]
+$$\begin{aligned}
+  \phi(h_1 h_2) &amp;= g(h_1 h_2)g^{-1} \\
+                &amp;= (gh_1 g^{-1})(gh_2 g^{-1}) \\
+                &amp;= \phi(h_1)\,\phi(h_2).
+\end{aligned}$$
+$\therefore\ \phi$ is homomorphism.
+
+$$\begin{aligned}
+  \ker \phi &amp;= \{ h \in H \mid \phi(h) = e \} \\
+            &amp;= \{ h \in H \mid ghg^{-1} = e \} \\
+
+
+
+            &amp;= \{ h \in H \mid h = g^{-1}g = e \} \\
+            &amp;= \{ e \}.
+\end{aligned}$$
+$\therefore\ \phi$ is injective.
+
+Let $gxg^{-1} \in gHg^{-1}$ where $x \in H$. Then
+\[
+  \phi(x) = gxg^{-1}.
+\]
+Hence $\phi$ is surjective.
+
+$\therefore\ H \cong gHg^{-1}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $G$ be a finite group and let $H$ be a subgroup of $G$ such that $H$ is the unique subgroup of order $|H|$. Then $H \ \mathrm{char}\ G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi \in \mathrm{Aut}(G)$. Let $H$ be a subgroup of $G$ such that $H$ is the unique subgroup of order $|H|$. Then $\phi(H)$ is also a subgroup of $G$.
+
+Consider $\phi|_H : H \to \phi(H) \subseteq G$.
+
+Then $\phi|_H$ is bijective &amp; is a homomorphism.
+
+Hence $H \cong \phi(H) \implies |H| = |\phi(H)|$.
+
+Since $H$ is the unique subgroup of $G$ with order $|H|$, we conclude that $\phi(H) = H \ \forall\, \phi \in \mathrm{Aut}(G)$.
+
+$\therefore\ H \ \mathrm{char}\ G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $K$ &amp; $H$ be subgroups of $G$ such that $K \ \mathrm{char}\ H$ &amp; $H \triangleleft G$. Then $K \triangleleft G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $h \in H$ &amp; $g \in G$.
+
+Then $\phi_g|_H : H \to H$ since $H \triangleleft G$.
+
+Clearly $\phi_g|_H$ is an isomorphism.
+
+$\therefore\ \phi_g|_H \in \mathrm{Aut}(H)$.
+
+Since $K \ \mathrm{char}\ H$, then $\phi_g|_H(K) = K$.
+
+Let $x \in K$. Then $\phi_g|_H(x) \in \phi_g|_H(K) = K$
+\[
+  \implies gxg^{-1} \in K \quad \forall\, g \in G.
+\]
+Hence $K \triangleleft G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> For any group $G$, $\mathrm{Inn}(G) \triangleleft \mathrm{Aut}(G)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Phi \in \mathrm{Aut}(G)$ &amp; $\phi_g \in \mathrm{Inn}(G)$ be arbitrary.
+
+We claim that $\Phi \phi_g \Phi^{-1} = \phi_{\Phi(g)}$.
+
+For any $x \in G$,
+$$\begin{aligned}
+  (\Phi \phi_g \Phi^{-1})(x) &amp;= \Phi\!\left(\phi_g(\Phi^{-1}(x))\right) \\
+                             &amp;= \Phi\!\left(g\,\Phi^{-1}(x)\,g^{-1}\right) \\
+                             &amp;= \Phi(g)\,\Phi(\Phi^{-1}(x))\,\Phi(g^{-1}) &amp;&amp; [\Phi \text{ is an isomorphism}] \\
+                             &amp;= \Phi(g)\,x\,\Phi(g)^{-1} &amp;&amp; [\Phi \text{ is an isomorphism, so } \Phi(x)^{-1} = \Phi(x^{-1})] \\
+                             &amp;= \phi_{\Phi(g)}(x).
+\end{aligned}$$
+
+
+
+$\implies \Phi \phi_g \Phi^{-1} = \phi_{\Phi(g)} \in \mathrm{Inn}(G)$.
+
+$\therefore\ \mathrm{Inn}(G) \triangleleft \mathrm{Aut}(G)$. <span class="qed">□</span></div>
+        </section><section id="3-automorphism-groups-of-mathbb-z" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">3. Automorphism Groups of $\mathbb{Z</span><a class="sec-link" href="#3-automorphism-groups-of-mathbb-z" aria-label="Link to this section">#</a></h2>
+          <p>$ and $\mathbb{Z}/n\mathbb{Z}$</p>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Aut}(\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi : \mathbb{Z} \to \mathbb{Z}$ be an isomorphism.
+
+$\mathbb{Z}$ is cyclic with generator $1$. Then $\phi(1)$ is generator of $\mathbb{Z}$.
+
+Now if $\phi(1) = 1$, then
+\[
+  \phi(x) = \phi(\underbrace{1 + \cdots + 1}_{x\text{ times}}) = x\phi(1) = x \quad \forall\, x \in \mathbb{Z}.
+\]
+<span class="ednote">[Ed.: Shown directly for $x &gt; 0$; extends to $x \le 0$ since $\phi$ is a group homomorphism.]</span>
+
+If $\phi(1) = -1$, then
+\[
+  \phi(x) = \phi(\underbrace{1 + 1 + \cdots + 1}_{x\text{ times}}) = x\phi(1) = -x \quad \forall\, x \in \mathbb{Z}.
+\]
+Hence, there are two group isomorphisms from $\mathbb{Z}$ to $\mathbb{Z}$.
+\[
+  \implies |\mathrm{Aut}(\mathbb{Z})| = 2.
+\]
+$\therefore\ \mathrm{Aut}(\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \cong U_n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $\mathbb{Z}/n\mathbb{Z}$ is a cyclic group with generator $\overline{k}$ for some $k$ such that $\gcd(k,n) = 1$.
+
+
+
+
+For any $k$ where $\gcd(k,n) = 1$, let $\phi_k : \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ be an isomorphism.
+
+Then $\phi_k(\overline{1}) = \overline{k}$.
+\[
+  \therefore\ \mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) = \{ \phi_k \mid 0 \le k \le n \ \&amp; \ \gcd(k,n) = 1 \}.
+\]
+<span class="ednote">[Ed.: For $n &gt; 1$, $\gcd(0,n) = \gcd(n,n) = n \neq 1$, so the condition effectively restricts to $1 \le k &lt; n$.]</span>
+
+Now define a map $\psi : \mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \to U_n$ by
+\[
+  \psi(\phi_k) = \overline{k}.
+\]
+ 
+
+
+Now,
+$$\begin{aligned}
+  \psi(\phi_{k_1}\phi_{k_2}) &amp;= \overline{k_1 k_2} \\
+                             &amp;= \overline{k_1}\,\overline{k_2} \\
+                             &amp;= \psi(\phi_{k_1})\,\psi(\phi_{k_2}).
+\end{aligned}$$
+$\therefore\ \psi$ is a group homomorphism.
+
+
+
+  
+
+
+
+$$\begin{aligned}
+  \phi_{k_1}(\overline{1}) &amp;= \overline{k_1} \\
+  \phi_{k_2}(\overline{1}) &amp;= \overline{k_2} \\
+  (\phi_{k_1}\phi_{k_2})(\overline{1}) &amp;= \phi_{k_1}(\overline{k_2}) \\
+                                       &amp;= \phi_{k_1}(\underbrace{\overline{1} + \cdots + \overline{1}}_{k_2\text{-times}}) \\
+                                       &amp;= k_2 \overline{k_1} = \overline{k_1 k_2}
+\end{aligned}$$
+
+
+
+
+ 
+For any $\overline{k} \in U_n$, we have $\psi(\phi_k) = \overline{k}$, and therefore $\phi_k$ is pre-image of $\overline{k}$ under $\psi$.
+
+This implies that $\psi$ is surjective.
+
+Since $\psi$ is surjective &amp; $|\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z})| = |U_n|$, hence $\psi$ is injective.
+
+Thus $\psi$ <span class="ednote">[Ed.: Original omits “$\psi$” after “Thus”.]</span> is a group isomorphism.
+
+Hence, $\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \cong U_n$. <span class="qed">□</span></div>
+        </section><section id="4-commutator-subgroup" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">4. Commutator Subgroup</span><a class="sec-link" href="#4-commutator-subgroup" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Let $G$ be a group &amp; $x, y \in G$. Then the “commutator of $x$ &amp; $y$” is the element $xyx^{-1}y^{-1}$ and is denoted by $[x,y]$.</div>
+<div class="thm-box"><strong>Definition.</strong> Let $G$ be a group and $G'$ be a subgroup of $G$ generated by the elements of the form $xyx^{-1}y^{-1}$ where $x, y \in G$. This subgroup $G'$ is called “the commutator subgroup” of $G$ &amp; denoted by $[G,G]$.</div>
+<div class="thm-box"><strong>Remark.</strong> <span class="boxed">
+Let $G$ be a group &amp; $A$ be a subset of $G$. Then the subgroup generated by the set $A$ is the smallest subgroup of $G$ containing $A$:
+\[
+  \langle A \rangle = \left\{ a_1^{e_1} a_2^{e_2} \cdots a_n^{e_n} \;\middle|\; a_i \in A;\; e_i = \pm 1;\; i = 1,2,\dots,n;\; n = 1,2,\dots \right\}.
+\]
+</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $G' \triangleleft G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x, y \in G$ &amp; consider $xyx^{-1}y^{-1} \in G'$.
+
+Let $g \in G$.
+
+Now,
+$$\begin{aligned}
+  g(xyx^{-1}y^{-1})g^{-1} &amp;= (gxg^{-1})(gyg^{-1})(gx^{-1}g^{-1})(gy^{-1}g^{-1}) \\
+                          &amp;= (gxg^{-1})(gyg^{-1})(gxg^{-1})^{-1}(gyg^{-1})^{-1} \\
+                          &amp;= [gxg^{-1}, gyg^{-1}] \in G'.
+\end{aligned}$$
+Let $z \in G'$. Then
+\[
+  z = a_1^{e_1} a_2^{e_2} \cdots a_n^{e_n} \quad \text{for some } a_i \text{ of the form } xyx^{-1}y^{-1}.
+\]
+
+
+
+Now,
+$$\begin{aligned}
+  gzg^{-1} &amp;= g(a_1^{e_1} a_2^{e_2} \cdots a_n^{e_n})g^{-1} \\
+           &amp;= (ga_1^{e_1}g^{-1})(ga_2^{e_2}g^{-1}) \cdots (ga_n^{e_n}g^{-1}) \\
+           &amp;\in G'.
+\end{aligned}$$
+$\therefore\ G'' \triangleleft G$. <span class="ednote">[Ed.: Slip in original: wrote $G''$ instead of $G'$.]</span> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $G / G'$ is Abelian.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $xG'$ &amp; $yG' \in G/G'$.
+
+Since $x^{-1}y^{-1}xy \in G'$, <span class="ednote">[Ed.: Here $x^{-1}y^{-1}xy = [x^{-1}, y^{-1}] \in G'$.]</span> we have
+$$\begin{aligned}
+  (yx)^{-1}(xy) &amp;\in G' \\
+  \implies xyG' &amp;= yxG' \\
+  \implies (xG')(yG') &amp;= (yG')(xG') \quad \forall\, xG', yG' \in G/G'.
+\end{aligned}$$
+$\therefore\ G/G'$ is Abelian. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $G' = \{e\}$ if &amp; only if $G$ is Abelian.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Assume that $G' = \{e\}$.
+
+For any $x, y \in G$, we have
+$$\begin{aligned}
+  xyx^{-1}y^{-1} &amp;\in G' = \{e\} \\
+  \implies xyx^{-1}y^{-1} &amp;= e \\
+  \implies xy &amp;= yx \quad \forall\, x, y \in G.
+\end{aligned}$$
+$\therefore\ G$ is Abelian.
+
+
+
+
+Conversely suppose $G$ is Abelian. Then
+$$\begin{aligned}
+  xy &amp;= yx \quad \forall\, x, y \in G \\
+  \implies xyx^{-1}y^{-1} &amp;= e \quad \forall\, x, y \in G \\
+  \implies G' &amp;\text{ is trivial because } G' \text{ is generated by all the elements of the form } xyx^{-1}y^{-1}.
+\end{aligned}$$
+$\therefore\ G' = \{e\}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> $G'$ is a characteristic subgroup of $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi \in \mathrm{Aut}(G)$.
+
+For any $x, y \in G$, the element $[x,y] = xyx^{-1}y^{-1} \in G'$.
+
+Then
+$$\begin{aligned}
+  \phi([x,y]) &amp;= \phi(xyx^{-1}y^{-1}) \\
+              &amp;= \phi(x)\phi(y)\phi(x^{-1})\phi(y^{-1}) &amp;&amp; [\phi \text{ is homomorphism}] \\
+              &amp;= \phi(x)\phi(y)\phi(x)^{-1}\phi(y)^{-1} &amp;&amp; [\because \phi \text{ is homomorphism}] \\
+              &amp;= [\phi(x), \phi(y)] \in G'.
+\end{aligned}$$
+Since $G'$ is generated by the elements $[x,y]$ &amp; $\phi([x,y]) \in G' \ \forall\, x, y \in G$, we conclude that $\phi(G') = G'$. <span class="ednote">[Ed.: This directly yields $\phi(G') \subseteq G'$; applying the same argument to $\phi^{-1} \in \mathrm{Aut}(G)$ gives $G' \subseteq \phi(G')$, hence $\phi(G') = G'$.]</span>
+
+Hence $G' \ \mathrm{char}\ G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> Since characteristic subgroups are normal, we conclude that $G' \triangleleft G$.</div>
+<div class="thm-box"><strong>Theorem.</strong> $G' \subseteq N$ if &amp; only if $N \triangleleft G$ and $G/N$ is Abelian, where $N$ is a subgroup of $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Assume that $G' \subseteq N$.
+
+Take $g \in G$ &amp; $n \in N$.
+
+Now,
+$$\begin{aligned}
+  gng^{-1}n^{-1} &amp;\in G' \subseteq N \\
+  \implies gng^{-1}n^{-1} &amp;\in N \\
+  \implies (gng^{-1}n^{-1})n &amp;\in N \\
+  \implies gng^{-1} &amp;\in N \\
+  \implies N &amp;\triangleleft G.
+\end{aligned}$$
+Let $xN, yN \in G/N$.
+
+Now,
+$$\begin{aligned}
+  x^{-1}y^{-1}xy &amp;\in G' \subseteq N \\
+  \implies x^{-1}y^{-1}xy &amp;\in N \\
+  \implies (yx)^{-1}xy &amp;\in N \\
+  \implies xyN &amp;= yxN \\
+  \implies xNyN &amp;= yNxN \quad \forall\, xN, yN \in G/N.
+\end{aligned}$$
+$\therefore\ G/N$ is Abelian.
+
+Conversely suppose, $N \triangleleft G$ &amp; $G/N$ is Abelian.
+
+Let $x, y \in G$. Then $xN, yN \in G/N$.
+
+Since $G/N$ is Abelian,
+$$\begin{aligned}
+  xNyN &amp;= yNxN \\
+
+
+
+  \implies xyN &amp;= yxN \\
+  \implies (yx)^{-1}xy &amp;\in N \\
+  \implies x^{-1}y^{-1}xy &amp;\in N \quad \forall\, x, y \in G.
+\end{aligned}$$
+Since $G'$ is generated by the commutator of pair of elements of $G$, so $G' \subseteq N$. <span class="ednote">[Ed.: Replacing $x, y$ by $x^{-1}, y^{-1}$ gives $[x,y] = xyx^{-1}y^{-1} \in N$ for all $x, y \in G$, whence $G' \subseteq N$.]</span> <span class="qed">□</span></div>
+        </section><section id="5-center-of-a-quotient-group-when-g-cap-n-e" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">5. Center of a Quotient Group When $G' \cap N = {e\</span><a class="sec-link" href="#5-center-of-a-quotient-group-when-g-cap-n-e" aria-label="Link to this section">#</a></h2>
+          <p>$</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $N \triangleleft G$ be such that $G' \cap N = \{e\}$. Then $N \subseteq Z(G)$ and $Z(G)/N = Z(G/N)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Take $n \in N$ and $x \in G$.
+
+We have to show that $nx = xn$.
+
+Since $N \triangleleft G$,
+$$\begin{aligned}
+  xnx^{-1} &amp;\in N \\
+  \implies xnx^{-1}n^{-1} &amp;\in N.
+\end{aligned}$$
+Again, $xnx^{-1}n^{-1} = [x,n] \in G'$.
+$$\begin{aligned}
+  \therefore\ xnx^{-1}n^{-1} &amp;\in N \cap G' = \{e\} \\
+  \implies xnx^{-1}n^{-1} &amp;= e \\
+  \implies xn &amp;= nx \quad \forall\, x \in G.
+\end{aligned}$$
+$\therefore\ n \in Z(G)$.
+
+So, $N \subseteq Z(G)$.
+
+Now, we prove that $Z(G)/N = Z(G/N)$.
+
+Take $xN \in Z(G)/N$ where $x \in Z(G)$.
+
+To prove $Z(G)/N \subseteq Z(G/N)$, we have to prove for $yN \in G/N$, $xN$ commutes with $yN$.
+
+
+
+
+Since $x \in Z(G)$, then $xy = yx$.
+
+Hence
+$$\begin{aligned}
+  xyN &amp;= yxN \\
+  \implies xNyN &amp;= yNxN \\
+  \implies xN &amp;\text{ commutes with } yN.
+\end{aligned}$$
+Since $yN$ is arbitrary, we have
+\[
+  xN \in Z(G/N).
+\]
+Hence
+\[
+  Z(G)/N \subseteq Z(G/N) \qquad \text{(I)}
+\]
+Now, it remains to prove that $Z(G/N) \subseteq Z(G)/N$.
+
+Let $xN \in Z(G/N)$. Then for any $yN \in G/N$, we have
+$$\begin{aligned}
+  xNyN &amp;= yNxN \\
+  \implies xyN &amp;= yxN \\
+  \implies (yx)^{-1}xy &amp;\in N \\
+  \implies x^{-1}y^{-1}xy &amp;\in N.
+\end{aligned}$$
+But $x^{-1}y^{-1}xy \in G'$.
+$$\begin{aligned}
+  \therefore\ x^{-1}y^{-1}xy &amp;\in N \cap G' = \{e\} \\
+  \implies x^{-1}y^{-1}xy &amp;= e \\
+  \implies xy &amp;= yx.
+\end{aligned}$$
+Since $y \in G$ is arbitrary, we have $x \in Z(G)$
+\[
+  \implies xN \in Z(G)/N.
+\]
+\[
+  \therefore\ Z(G/N) \subseteq Z(G)/N \qquad \text{(II)}
+\]
+From (I) &amp; (II) $\implies$
+\[
+  Z(G)/N = Z(G/N). 
+\] <span class="qed">□</span></div>
+        </section>

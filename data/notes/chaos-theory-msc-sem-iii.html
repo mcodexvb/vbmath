@@ -1,0 +1,669 @@
+<section id="conjugacy-of-maps" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Conjugacy of Maps</span><a class="sec-link" href="#conjugacy-of-maps" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Homeomorphism).</strong> A function $f : X \to Y$ is said to be a <em>homeomorphism</em> if it is continuous, invertible, and has a continuous inverse, i.e., it is a bijective and bi-continuous map ($f$ and $f^{-1}$ are both continuous).</div>
+<div class="thm-box"><strong>Definition (Topological Conjugacy).</strong> Let $f : X \to X$ and $g : Y \to Y$ be two maps. A map $h : Y \to X$ is said to be a <em>topological conjugacy map</em> (or <em>conjugacy</em>) if it satisfies the following properties:
+
+
+<ol class="note-list"><li>$h$ is a homeomorphism.</li><li>$f \circ h = h \circ g$.</li></ol>
+
+
+If we can find a homeomorphic map $h$ between $f$ and $g$, then $f$ and $g$ are called <em>topologically conjugate</em>, and $h$ is called a conjugacy map from $g$ to $f$.</div>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig1.svg" alt="Topological conjugacy diagram: f  h = h  g." width="194" height="118" loading="lazy" decoding="async"><figcaption>Topological conjugacy diagram: $f \circ h = h \circ g$.</figcaption></figure>
+<p>There is no systematic procedure for finding such a conjugate map $h$. It can be obtained by some tricks.</p>
+<div class="thm-box"><strong>Remark (Note 1).</strong> Conjugacy is an equivalence relation:
+
+
+<ul class="note-list"><li>Reflexive: $f \sim f$ (the notes list $f \stackrel{c}{\sim} f$, $g \stackrel{c}{\sim} g$ [written $g \stackrel{c}{\sim} f$]).</li><li>Symmetric: $g \stackrel{c}{\sim} f \implies f \stackrel{c}{\sim} g$.</li><li>Transitive: $g \stackrel{c}{\sim} f$ and $p \stackrel{c}{\sim} g \implies p \stackrel{c}{\sim} f$.</li></ul></div>
+<div class="thm-box"><strong>Example.</strong> Suppose $f : \mathbb{R} \to \mathbb{R}$, $g : \mathbb{R} \to \mathbb{R}$ are given by $f(x) = 8x$ and $g(x) = 2x$. Check the conjugacy between $f$ and $g$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> To check conjugacy, we have to find a bijective homeomorphic map $h : \mathbb{R} \to \mathbb{R}$ such that $f \circ h = h \circ g$, i.e., $f(h(x)) = h(g(x))$.
+
+Let $h(x) = x^n$. Then $f(h(x)) = 8x^n$ and $h(g(x)) = (2x)^n$. If $f$ and $g$ are conjugate, then
+$$\begin{aligned}
+  8x^n &amp;= 2^n x^n \\
+  \implies 2^n &amp;= 2^3 \\
+  \implies n &amp;= 3.
+\end{aligned}$$
+Thus $h(x) = x^3$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $f : \mathbb{R}^+ \to \mathbb{R}^+$ and $g : \mathbb{R}^+ \to \mathbb{R}^+$ be given by $f(x) = x/2$ and $g(x) = x/4$. Check the conjugacy between $f$ and $g$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $h(x) = x^n$. Then
+$$\begin{aligned}
+  f \circ h &amp;= h \circ g \\
+  \implies f(h(x)) &amp;= h(g(x)) \\
+  \implies \frac{x^n}{2} &amp;= \frac{x^n}{4^n} \\
+  \implies 4^n &amp;= 2 \\
+  \implies 2^{2n} &amp;= 2^1 \\
+  \implies 2n &amp;= 1 \\
+  \implies n &amp;= \frac{1}{2}.
+\end{aligned}$$
+Thus $h(x) = \sqrt{x}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Note 1).</strong> In this case, we can also define $C^r$-conjugacy.</div>
+<div class="thm-box"><strong>Definition (Diffeomorphism).</strong> A function $f : X \to Y$ is said to be a <em>$C^r$-diffeomorphism</em> if it is a homeomorphism and $f, f^{-1}$ are $C^r$ functions. (Margin note: $C^r \implies$ continuity up to the $r$-th derivative.)</div>
+<div class="thm-box"><strong>Example.</strong> Let $f : \mathbb{R} \to \mathbb{R}$ with $f(x) = x^3$. Check if $f$ is a diffeomorphism.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> $f$ is a homeomorphism, but not a diffeomorphism, because $f^{-1}(x) = x^{1/3}$ exists but is not differentiable at $0$.
+
+(Side note: $y = x^3 \implies x = y^{1/3} \implies y = x^{1/3}$, i.e., $f^{-1}(x) = x^{1/3}$.) <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $f : \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \to \mathbb{R}$ with $f(x) = \tan x$. Check if $f$ is a diffeomorphism.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <ul class="note-list"><li>$f(x) = \tan x$ is continuous on $(-\pi/2, \pi/2)$.</li><li>$f'(x) = \sec^2 x &gt; 0$ for all $x \in (-\pi/2, \pi/2)$, so $f$ is strictly increasing and hence one-one.</li><li>$\lim_{x \to \frac{\pi}{2}^-} \tan x = \infty$ and $\lim_{x \to -\frac{\pi}{2}^+} \tan x = -\infty$ [written in the notes as $\lim_{x \to \frac{\pi}{2}^+} \tan x = \infty$, $\lim_{x \to -\frac{\pi}{2}^-} \tan x = -\infty$]. Since $f = \tan x$ is continuous and increasing on $(-\pi/2, \pi/2)$, it must pass through every real number in between. Thus $f$ is onto.</li><li>$f^{-1}(y) = \tan^{-1}(y)$ for all $y \in \mathbb{R}$, and $(f^{-1})'(y) = \frac{1}{1+y^2}$; $f^{-1}$ is continuous on $\mathbb{R}$.</li></ul>
+
+
+Thus $f, f^{-1} \in C^r \implies f$ is a diffeomorphism. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Show that the map $T : [-1, 1] \to [-1, 1]$ defined by
+\[
+  T(x) = \begin{cases}
+    1 + 2x, &amp; -1 \le x \le 0, \\
+    1 - 2x, &amp; 0 \le x \le 1
+  \end{cases}
+\]
+is topologically conjugate to the map $Q_2(x) = 1 - 2x^2$, $-1 \le x \le 1$, via $h(x) = \sin\!\left(\frac{\pi x}{2}\right)$, $x \in [-1, 1]$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $h(x) = \sin\!\left(\frac{\pi x}{2}\right)$, $x \in [-1, 1]$. (Margin note: $\sin\frac{\pi x_1}{2} = \sin\frac{\pi x_2}{2} \implies \frac{\pi x_1}{2} = \frac{\pi x_2}{2}$.)
+
+We first show that $Q_2 \circ h = h \circ T$. Now,
+\[
+  Q_2(h(x)) = 1 - 2\sin^2\!\left(\frac{\pi x}{2}\right) = \cos(\pi x), \quad x \in [-1, 1].
+\]
+For $-1 \le x \le 0$:
+$$\begin{aligned}
+  h(T(x)) &amp;= h(1 + 2x) \\
+          &amp;= \sin\!\left(\frac{\pi(1 + 2x)}{2}\right) \\
+          &amp;= \sin\!\left(\frac{\pi}{2} + \pi x\right) \\
+          &amp;= \cos(\pi x).
+\end{aligned}$$
+For $0 \le x \le 1$:
+$$\begin{aligned}
+  h(T(x)) &amp;= h(1 - 2x) \\
+          &amp;= \sin\!\left(\frac{\pi}{2} - \pi x\right) \\
+          &amp;= \cos(\pi x).
+\end{aligned}$$
+Thus $Q_2 \circ h = h \circ T$.
+
+
+<ul class="note-list"><li>$h$ is continuous everywhere, and $h^{-1}(y) = \frac{2}{\pi}\sin^{-1}(y)$ [written $\frac{2}{x}\sin^{-1}(y)$ in the notes] is continuous on $[-1, 1]$ [written $[0,1]$ in the notes].</li><li>$h'(x) = \frac{\pi}{2}\cos\!\left(\frac{\pi x}{2}\right) \ge 0$, so $h$ is strictly increasing and hence one-one. Moreover, $h(-1) = -1$, $h(0) = 0$, $h(1) = 1 \implies h$ is onto.</li></ul>
+
+
+Thus $h$ is a homeomorphism, and $T$ is topologically conjugate to $Q_2$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Show that the tent map $T : [0, 1] \to [0, 1]$ is topologically conjugate to the map $Q_2(x) = 1 - 2x^2$, $x \in [-1, 1]$ (quadratic map).</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> The tent map is
+\[
+  T(x) = \begin{cases}
+    2x, &amp; 0 \le x \le \frac{1}{2}, \\
+    2(1 - x), &amp; \frac{1}{2} \le x \le 1.
+  \end{cases}
+\]
+Let $h : [0, 1] \to [-1, 1]$ be defined by $h(x) = -\cos(\pi x)$. Now, for $x \in [0, 1]$,
+\[
+  Q_2(h(x)) = 1 - 2\cos^2(\pi x) = -\cos(2\pi x).
+\]
+For $0 \le x \le \frac{1}{2}$:
+$$\begin{aligned}
+  h(T(x)) &amp;= h(2x) \\
+          &amp;= -\cos(2\pi x).
+\end{aligned}$$
+For $\frac{1}{2} \le x \le 1$:
+$$\begin{aligned}
+  h(T(x)) &amp;= h(2(1 - x)) \\
+          &amp;= -\cos(\pi \cdot 2(1 - x)) \\
+          &amp;= -\cos(2\pi - 2\pi x) \\
+          &amp;= -\cos(2\pi x).
+\end{aligned}$$
+Thus $Q_2 \circ h = h \circ T$.
+
+
+<ul class="note-list"><li>$h$ is a continuous function on $[0, 1]$.</li><li>Setting $y = -\cos(\pi x)$ gives $x = \frac{1}{\pi}\cos^{-1}(-y)$ for $y \in [-1, 1]$. Thus $h^{-1} : [-1, 1] \to [0, 1]$ is also continuous.</li><li>$h'(x) = \pi\sin(\pi x) \ge 0$. Thus $h(x)$ is strictly increasing on $[0, 1]$, so $h(x)$ is one-one.</li><li>At $x = 0$, $h(0) = -\cos 0 = -1$; at $x = 1$, $h(1) = -\cos \pi = 1$. Since $h(x)$ is continuous and increasing, by the Intermediate Value Theorem it takes all values between $-1$ and $1$. Thus $h$ is onto.</li></ul>
+
+
+Therefore $h$ is a homeomorphism. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> If $x$ is a periodic-$k$ point of the tent map $T : [0, 1] \to [0, 1]$, prove that $C(x)$ is also a periodic-$k$ point of the map $G(x) = 4x(1 - x)$, $x \in [0, 1]$, where $C$ is the conjugacy map.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Since $x$ is a periodic-$k$ point of the tent map $T$, $k$ is the least positive integer such that $T^k(x) = x$.
+
+Again, since $T$ is topologically conjugate to $G$ through the conjugacy map $C$, we have $G \circ C = C \circ T$. Thus,
+$$\begin{aligned}
+  G^2 \circ C &amp;= (G \circ G) \circ C = G \circ (G \circ C) = G \circ (C \circ T) = (G \circ C) \circ T = (C \circ T) \circ T \\
+  \implies G^2 \circ C &amp;= C \circ T^2.
+\end{aligned}$$
+Similarly, $G^3 \circ C = C \circ T^3$, and in general,
+\[
+  G^k \circ C = C \circ T^k.
+\]
+Thus $G^k(C(x)) = C(T^k(x)) = C(x)$. Moreover, $k$ is the least positive integer such that $G^k(C(x)) = C(x)$ (since $C$ is injective). Hence $C(x)$ is a periodic-$k$ point of the map $G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Calculate a piecewise linear map on the interval $[0, 1]$ which is topologically conjugate to the map $g(x) = 4x^3 - 3x$, $-1 \le x \le 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let the piecewise linear map $f : [0, 1] \to [0, 1]$ be defined as
+\[
+  f(x) = \begin{cases}
+    3x, &amp; 0 \le x \le \frac{1}{3}, \\
+    2 - 3x, &amp; \frac{1}{3} \le x \le \frac{2}{3}, \\
+    3x - 2, &amp; \frac{2}{3} \le x \le 1.
+  \end{cases}
+\]
+Now consider the map $h : [0, 1] \to [-1, 1]$ defined by $h(x) = \cos(\pi x)$, $x \in [0, 1]$. Here $h$ is one-one, onto, and $h^{-1}$ is continuous. So $h$ is a homeomorphism.
+
+Now for all $x \in [0, 1]$,
+\[
+  g(h(x)) = 4\cos^3(\pi x) - 3\cos(\pi x) = \cos(3\pi x).
+\]
+Checking $h(f(x))$ on each subinterval:
+
+
+<ul class="note-list"><li>For $0 \le x \le \frac{1}{3}$: $h(f(x)) = \cos(3\pi x)$.</li><li>For $\frac{1}{3} \le x \le \frac{2}{3}$: $h(f(x)) = \cos(\pi(2 - 3x)) = \cos(3\pi x)$.</li><li>For $\frac{2}{3} \le x \le 1$: $h(f(x)) = \cos(\pi(3x - 2)) = \cos(3\pi x)$.</li></ul>
+
+
+Thus $g \circ h = h \circ f$. Hence $f$ is conjugate to $g$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Find the relation between $c$ and $r$ ($r &gt; 0$) such that the logistic map $f(x) = rx(1 - x)$ is topologically conjugate to the quadratic map $g(x) = x^2 + c$. Also find the conjugacy map.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let us consider a linear conjugacy map of the form $h(x) = \alpha x + \beta$, where $\alpha$ and $\beta$ are constants to be determined. Since $f$ and $g$ are conjugate through $h$, we have $h \circ f = g \circ h$. Now,
+$$\begin{aligned}
+  h(f(x)) &amp;= g(h(x)) \\
+  \implies h(rx(1 - x)) &amp;= g(\alpha x + \beta) \\
+  \implies \alpha(rx - rx^2) + \beta &amp;= (\alpha x + \beta)^2 + c \\
+  \implies \alpha r x - \alpha r x^2 + \beta &amp;= \alpha^2 x^2 + 2\alpha\beta x + \beta^2 + c.
+\end{aligned}$$
+Comparing coefficients on both sides:
+\[
+  \alpha^2 = -\alpha r \implies \alpha = -r, \qquad
+  \alpha r = 2\alpha\beta \implies \beta = \frac{r}{2}, \qquad
+  \beta = \beta^2 + c.
+\]
+Then
+$$\begin{aligned}
+  \frac{r}{2} &amp;= \frac{r^2}{2^2} + c \\
+  \implies c &amp;= \frac{r}{2} - \frac{r^2}{4} = \frac{r}{4}(2 - r).
+\end{aligned}$$
+This is the required relation between $r$ and $c$. The conjugacy map is given by
+\[
+  h(x) = -rx + \frac{r}{2}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Semi-conjugacy Map).</strong> Let $f : X \to X$ and $g : Y \to Y$ be two maps. A map $h : Y \to X$ is said to be a <em>topological semi-conjugacy map</em> (or <em>semi-conjugacy</em>) if $h$ satisfies the following properties:
+
+
+<ol class="note-list"><li>$h$ is continuous.</li><li>$h$ is onto.</li><li>$f \circ h = h \circ g$.</li></ol></div>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig2.svg" alt="Commutative diagram for topological semi-conjugacy (note: the bottom arrow in the notes is drawn from right to left as labeled by f, alongside the relation f  h" width="139" height="109" loading="lazy" decoding="async"><figcaption>Commutative diagram for topological semi-conjugacy (note: the bottom arrow in the notes is drawn from right to left as labeled by $f$, alongside the relation $f \circ h = h \circ g$).</figcaption></figure>
+<div class="thm-box"><strong>Example.</strong> Show that the shift map $f(x) = 2x \pmod{1}$, $x \in [0, 1]$, and the logistic map $g(x) = 4x(1 - x)$, $x \in [0, 1]$, are topologically semi-conjugate.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Consider the map $h : [0, 1] \to [0, 1]$ defined by
+\[
+  h(x) = \frac{1 - \cos(2\pi x)}{2} = \frac{1}{2} \cdot 2\sin^2(\pi x) = \sin^2(\pi x).
+\]
+For all $x \in [0, 1]$,
+$$\begin{aligned}
+  g(h(x)) &amp;= 4\sin^2(\pi x)\bigl(1 - \sin^2(\pi x)\bigr) \\
+          &amp;= 4\sin^2(\pi x)\cos^2(\pi x) \\
+          &amp;= \bigl(2\sin(\pi x)\cos(\pi x)\bigr)^2 \\
+          &amp;= \sin^2(2\pi x),
+\end{aligned}$$
+and
+\[
+  h(f(x)) = h(2x) = \sin^2(2\pi x).
+\]
+Thus $g \circ h = h \circ f$.
+
+(Margin note: Write $h = (q \circ p)(x)$ [written $(p \circ q)(x)$] with $p(x) = \cos(2\pi x)$ and $q(x) = \frac{1 - x}{2}$. Since $p : [0, 1] \xrightarrow{\text{onto}} [-1, 1]$ and $q : [-1, 1] \xrightarrow{\text{one-one, onto}} [0, 1]$, $h$ is onto. Since $p, q$ are continuous, $h$ is continuous.) <span class="qed">□</span></div>
+        </section><section id="theory-of-bifurcations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Theory of Bifurcations</span><a class="sec-link" href="#theory-of-bifurcations" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Bifurcation).</strong> The dynamics of a continuous system $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}, \mu)$ depends on a parameter $\mu \in \mathbb{R}$. It is often found that as $\mu$ crosses a critical value, the properties of the dynamical evolution (its stability, fixed points, periodicity, etc.) may change. Moreover, a completely new orbit may be created. Basically, a structurally unstable system is termed a <em>bifurcation</em>.</div>
+        </section><section id="saddle-node-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Saddle-Node Bifurcation</span><a class="sec-link" href="#saddle-node-bifurcation" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">System 1: $\dot{x}(t) = f(x, \mu) = \mu + x^2$</h4>
+<p>Consider the one-dimensional continuous system
+$$
+  \dot{x}(t) = f(x, \mu) = \mu + x^2, \qquad x \in \mathbb{R},
+$$
+with $\mu$ as the parameter. (Margin note: $\dot{x} = f(x) = x^2$ is not parameter dependent; $\dot{x} = f(x, \mu) = \mu + x^2$ is parameter dependent. Also a note asks: fixed point $f(x) - x = 0$?)</p>
+<p>Equilibrium points are obtained from
+\[
+  f(x, \mu) = 0 \implies \mu + x^2 = 0 \implies x^2 = -\mu \implies x^* = \pm\sqrt{-\mu} \quad \text{[written } x^2 = \sqrt{-\mu}\text{]}.
+\]</p>
+<p><strong class="para-h">Case 1: $\mu &lt; 0$.</strong>
+Then $-\mu &gt; 0$, so there are two fixed points: $x_1^* = +\sqrt{-\mu}$ and $x_2^* = -\sqrt{-\mu}$.</p>
+<p>The system $\dot{x} = f(x, \mu)$ represents a vector field $f(x, \mu)$ on the real line and gives the velocity vector $\dot{x}$ at each position $x$ of the flow:</p>
+<ul class="note-list"><li>If $f = \dot{x} &gt; 0$, arrows point to the right.</li><li>If $f = \dot{x} &lt; 0$, arrows point to the left.</li></ul>
+<p>At the points where $\dot{x} = 0$, there is no flow; such points are called fixed points or equilibrium points.</p>
+<p>Mathematically,
+\[
+  f(x, \mu) = \mu + x^2, \qquad f'(x, \mu) = 2x,
+\]
+\[
+  \left.f'(x, \mu)\right|_{x=+\sqrt{-\mu}} = 2\sqrt{-\mu} &gt; 0, \qquad
+  \left.f'(x, \mu)\right|_{x=-\sqrt{-\mu}} = -2\sqrt{-\mu} &lt; 0.
+\]
+Thus $x_1^* = +\sqrt{-\mu}$ is an <em>unstable</em> fixed point and $x_2^* = -\sqrt{-\mu}$ is a <em>stable</em> fixed point.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig3.svg" alt="Phase portrait of {x} =  + x^2 for  &amp;lt; 0." width="231" height="200" loading="lazy" decoding="async"><figcaption>Phase portrait of $\dot{x} = \mu + x^2$ for $\mu &lt; 0$.</figcaption></figure>
+<p><strong class="para-h">Case 2: $\mu \to 0$.</strong>
+As $\mu \to 0$, the parabola moves up and the two fixed points move toward each other and merge at $x = 0$ when $\mu = 0$ (written “when $x=0$”). The point $x^* = 0$ is <em>semistable</em>.</p>
+<p><strong class="para-h">Case 3: $\mu &gt; 0$.</strong>
+There are no fixed points.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig4.svg" alt="Phase portraits of {x} =  + x^2 for  = 0 and  &amp;gt; 0." width="427" height="140" loading="lazy" decoding="async"><figcaption>Phase portraits of $\dot{x} = \mu + x^2$ for $\mu = 0$ and $\mu &gt; 0$.</figcaption></figure>
+<div class="thm-box"><strong>Definition (Bifurcation Diagram and Bifurcation Point).</strong> The diagram of the parameter $\mu$ versus the fixed point $x^*$ is known as the <em>bifurcation diagram</em> of the system.
+
+$\mu = 0$ is called the <em>bifurcation point</em> or the <em>turning point</em> of the trajectory of the system.</div>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig5.svg" alt="Bifurcation diagram for {x} =  + x^2 (note: the label on the notes writes  &amp;gt; 0, x^* = {-} as a slip for  &amp;lt; 0)." width="315" height="201" loading="lazy" decoding="async"><figcaption>Bifurcation diagram for $\dot{x} = \mu + x^2$ (note: the label on the notes writes $\mu &gt; 0, x^* = \pm\sqrt{-\mu}$ as a slip for $\mu &lt; 0$).</figcaption></figure>
+<h4 class="note-h4">System 2: $\dot{x}(t) = f(x, \mu) = \mu - x^2$</h4>
+<p>Consider
+$$
+  \dot{x}(t) = f(x, \mu) = \mu - x^2, \qquad x, \mu \in \mathbb{R},
+$$
+where $\mu$ is the parameter. Equilibrium points are obtained as
+\[
+  f(x, \mu) = 0 \implies \mu = x^2 \implies x = \pm\sqrt{\mu}, \qquad f'(x, \mu) = -2x.
+\]</p>
+<ul class="note-list"><li><strong>Case 1:</strong> $\mu &lt; 0$, there are no fixed points.</li><li><strong>Case 2:</strong> $\mu &gt; 0$, there are two fixed points $+\sqrt{\mu}$ and $-\sqrt{\mu}$. Here $+\sqrt{\mu}$ is <em>stable</em> ($f'(\sqrt{\mu}) = -2\sqrt{\mu} &lt; 0$) and $-\sqrt{\mu}$ is <em>unstable</em> ($f'(-\sqrt{\mu}) = +2\sqrt{\mu} &gt; 0$) [note: the handwritten notes swap the words “unstable” and “stable” for $+\sqrt{\mu}$ and $-\sqrt{\mu}$ and sketch an upward parabola].</li><li><strong>Case 3:</strong> $\mu = 0$, then $x^* = 0$. The two equilibrium points $+\sqrt{\mu}$ and $-\sqrt{\mu}$ merge at $x^* = 0$ and disappear for $\mu &lt; 0$. Thus the qualitative behavior of the system changes as $\mu$ passes through the origin. Hence $\mu = 0$ is the bifurcation point.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig6.svg" alt="Phase portrait of {x} =  - x^2 for  &amp;gt; 0 (corrected downward-opening parabola matching f(x,) =  - x^2)." width="189" height="143" loading="lazy" decoding="async"><figcaption>Phase portrait of $\dot{x} = \mu - x^2$ for $\mu &gt; 0$ (corrected downward-opening parabola matching $f(x,\mu) = \mu - x^2$).</figcaption></figure>
+        </section><section id="pitchfork-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Pitchfork Bifurcation</span><a class="sec-link" href="#pitchfork-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the one-dimensional system
+$$
+  \dot{x}(t) = f(x, \mu) = \mu x - x^3, \qquad x, \mu \in \mathbb{R}.
+$$
+Substituting $x \mapsto -x$ gives
+\[
+  -\dot{x} = -\mu x + x^3 \implies \dot{x} = \mu x - x^3.
+\]
+Thus the system is invariant under the transformation $x \mapsto -x$.</p>
+<p>The equilibrium points are obtained as
+\[
+  f(x, \mu) = 0 \implies \mu x - x^3 = 0 \implies x = 0, \pm\sqrt{\mu}.
+\]</p>
+<p><strong class="para-h">Case 1: $\mu = 0$.</strong>
+The system has only one equilibrium point $x^* = 0$ and it is stable.</p>
+<p><strong class="para-h">Case 2: $\mu &gt; 0$.</strong>
+There are three fixed points: $0$, $+\sqrt{\mu}$, and $-\sqrt{\mu}$. Here $+\sqrt{\mu}$ and $-\sqrt{\mu}$ are stable fixed points, and $0$ is an unstable fixed point.</p>
+<p>Sample table for $\mu = 2$ (from margin notes):</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th></tr><tr><td>$f = \mu x - x^3$</td><td>$0$</td><td>$\mu - 1 = 1$</td><td>$2\mu - 8 = -4$</td><td>$3\mu - 27$ [notes write $3\mu-9 = -3$]</td></tr></table></div>
+<p><strong class="para-h">Case 3: $\mu &lt; 0$.</strong>
+The system has only one equilibrium point at the origin, which is stable.</p>
+<p>Again, $f'(x, \mu) = \mu - 3x^2$. Therefore,
+\[
+  \left.f'(x, \mu)\right|_{x=\pm\sqrt{\mu}} = \mu - 3\mu = -2\mu &lt; 0 \quad (\mu &gt; 0),
+\]
+so $+\sqrt{\mu}, -\sqrt{\mu}$ are stable fixed points and $0$ is an unstable fixed point ($f'(0,\mu) = \mu &gt; 0$) when $\mu &gt; 0$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig7.svg" alt="Phase portraits for the pitchfork bifurcation {x} =  x - x^3." width="485" height="176" loading="lazy" decoding="async"><figcaption>Phase portraits for the pitchfork bifurcation $\dot{x} = \mu x - x^3$.</figcaption></figure>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig8.svg" alt="Bifurcation diagram for the pitchfork bifurcation {x} =  x - x^3.  = 0 is the bifurcation point." width="298" height="165" loading="lazy" decoding="async"><figcaption>Bifurcation diagram for the pitchfork bifurcation $\dot{x} = \mu x - x^3$. $\mu = 0$ is the bifurcation point.</figcaption></figure>
+<div class="thm-box"><strong>Remark (Note 1).</strong> A pitchfork bifurcation in a system appears when the system has symmetry between the left and right directions ($x \mapsto -x$).</div>
+        </section><section id="transcritical-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Transcritical Bifurcation</span><a class="sec-link" href="#transcritical-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the one-dimensional system
+$$
+  \dot{x} = f(x, \mu) = \mu x - x^2, \qquad x \in \mathbb{R},
+$$
+where $\mu \in \mathbb{R}$ is the parameter. The equilibrium points of the system are obtained as
+\[
+  f(x, \mu) = 0 \implies \mu x - x^2 = 0 \implies x = 0, \mu.
+\]
+Now, $f'(x, \mu) = \mu - 2x$, so
+\[
+  \left.f'\right|_{x=0} = \mu, \qquad \left.f'\right|_{x=\mu} = -\mu \begin{cases} &gt; 0, &amp; \mu &lt; 0, \\ &lt; 0, &amp; \mu &gt; 0. \end{cases}
+\]</p>
+<p><strong class="para-h">Case 1: $\mu = 0$.</strong>
+The system has only one equilibrium point at $x^* = 0$, which is <em>non-hyperbolic</em> ($\dot{x} = f = -x^2$).</p>
+<p><strong class="para-h">Case 2: $\mu &gt; 0$.</strong>
+$0$ and $\mu$ are fixed points. $0$ is <em>unstable</em> and $\mu$ is <em>stable</em>.</p>
+<p><strong class="para-h">Case 3: $\mu &lt; 0$.</strong>
+$\mu$ is an <em>unstable</em> fixed point and $0$ is a <em>stable</em> fixed point.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig9.svg" alt="Phase portraits for the transcritical bifurcation {x} =  x - x^2." width="469" height="153" loading="lazy" decoding="async"><figcaption>Phase portraits for the transcritical bifurcation $\dot{x} = \mu x - x^2$.</figcaption></figure>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig10.svg" alt="Bifurcation diagram for the transcritical bifurcation {x} =  x - x^2." width="214" height="172" loading="lazy" decoding="async"><figcaption>Bifurcation diagram for the transcritical bifurcation $\dot{x} = \mu x - x^2$.</figcaption></figure>
+        </section><section id="implicit-function-theorem-and-saddle-node-condition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Implicit Function Theorem and Saddle-Node Condition</span><a class="sec-link" href="#implicit-function-theorem-and-saddle-node-condition" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Implicit Function Theorem).</strong> (Marked <em>V.V. Imp.</em> in the margin.) Let $F(x, y) \in C^1$ in a neighborhood of $(x_0, y_0)$ such that
+
+
+<ol class="note-list"><li>$F(x_0, y_0) = 0$,</li><li>$\dfrac{\partial F}{\partial y}(x_0, y_0) \neq 0$.</li></ol>
+
+
+Then there exists a unique function $y = f(x) \in C^1$ in a neighborhood of $x_0$ such that
+
+
+<ol class="note-list"><li>$f(x_0) = y_0$,</li><li>$F(x, f(x)) = 0$ for all $x$ near $x_0$,</li><li>$f'(x) = -\dfrac{\frac{\partial F}{\partial x}(x, f(x))}{\frac{\partial F}{\partial y}(x, f(x))}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have $\frac{\partial F}{\partial y}(x_0, y_0) \neq 0$. Without loss of generality, assume $\frac{\partial F}{\partial y}(x_0, y_0) &gt; 0$. Since $F \in C^1$, $\frac{\partial F}{\partial y}$ is continuous, so $\frac{\partial F}{\partial y} &gt; 0$ in a neighborhood of $(x_0, y_0)$.
+
+Thus $F$ is monotonically strictly increasing in $y$, and $F(x_0, y_0) = 0$. So there exist $y_1 &lt; y_0 &lt; y_2$ such that
+\[
+  F(x_0, y_1) &lt; 0 &lt; F(x_0, y_2).
+\]
+Since $F$ is also continuous in $x$, for all $x$ in a sufficiently small neighborhood of $x_0$,
+\[
+  F(x, y_1) &lt; 0 &lt; F(x, y_2),
+\]
+i.e., $F(x, y_2) &gt; 0$ and $F(x, y_1) &lt; 0$. Then by the Intermediate Value Theorem [written MVT in the notes], for each such $x$ there exists a unique $y$ such that $F(x, y) = 0$. Denote $y = f(x)$. Thus
+$$
+  F(x, f(x)) = 0 \quad \forall x \text{ near } x_0.
+$$
+Differentiating with respect to $x$,
+\[
+  \frac{\partial F}{\partial x} \cdot 1 + \frac{\partial F}{\partial y} \cdot f'(x) = 0
+  \implies f'(x) = -\frac{\frac{\partial F}{\partial x}}{\frac{\partial F}{\partial y}}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Conditions to Identify a Saddle-Node Bifurcation).</strong> Suppose the system $\dot{x} = f(x, \mu)$, $x, \mu \in \mathbb{R}$, has an equilibrium point at $(0, 0)$ (i.e., $x = 0, \mu = 0$) satisfying
+
+
+<ol class="note-list"><li>$f(0, 0) = 0$,</li><li>$\dfrac{\partial f}{\partial x}(0, 0) = 0$.</li></ol>
+
+
+Then the system has a saddle-node bifurcation if
+
+
+<ol class="note-list"><li>$\dfrac{\partial f}{\partial \mu}(0, 0) \neq 0$,</li><li>$\dfrac{\partial^2 f}{\partial x^2}(0, 0) \neq 0$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us consider the one-dimensional family $\dot{x} = f(x, \mu)$, where $(0, 0)$ is a fixed point, so $f(0, 0) = 0$. Suppose the fixed point is not hyperbolic, i.e., $\frac{\partial f}{\partial x}(0, 0) = 0$ [margin note: “elliptic”]. Let $\frac{\partial f}{\partial \mu}(0, 0) \neq 0$.
+
+Then by the Implicit Function Theorem, there exists a unique function $\mu = \mu(x)$ such that $\mu(0) = 0$ and $f(x, \mu(x)) = 0$. Differentiating with respect to $x$,
+\[
+  \frac{\partial f}{\partial x} \cdot 1 + \frac{\partial f}{\partial \mu} \cdot \frac{d\mu}{dx} = 0
+  \implies \frac{d\mu}{dx} = -\frac{\frac{\partial f}{\partial x}}{\frac{\partial f}{\partial \mu}}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Consider the two-dimensional system
+$$\begin{aligned}
+  \dot{x} &amp;= \mu x - y - x(x^2 + y^2), \\
+  \dot{y} &amp;= x + \mu y - y(x^2 + y^2).
+\end{aligned}$$</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <ul class="note-list"><li>To solve: convert $(x, y) \to (r, \theta)$.</li><li>Linearized form:
+  \[
+    \begin{cases}
+      \dot{x} = \mu x - y, \\
+      \dot{y} = x + \mu y,
+    \end{cases}
+  \]
+  which gives the eigenvalues.</li><li>When $\mu = 0$: $A = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}$. Then
+  \[
+    \begin{vmatrix} -\lambda &amp; -1 \\ 1 &amp; -\lambda \end{vmatrix} = 0 \implies \lambda = \pm i \implies \text{stable center}.
+  \]</li><li>When $\mu &gt; 0$: spiral (for the nonlinear part, it goes to a limit cycle).</li></ul> <span class="qed">□</span></div>
+        </section><section id="chaos" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Chaos</span><a class="sec-link" href="#chaos" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Invariant Set).</strong> Let $f : X \to X$ be a map. A set $A \subseteq X$ is said to be <em>invariant</em> under the map $f$ if for any $x \in A$, $f^n(x) \in A$ for all $n$.
+
+
+<ul class="note-list"><li>$A$ is invariant if $f(A) = A$.</li><li>$f(A) \subset A \implies$ <em>positively invariant</em>.</li><li>$f(A) = A \implies$ <em>strictly positively invariant</em>.</li></ul></div>
+<div class="thm-box"><strong>Definition (Dense Set).</strong> In a topological space $(X, \tau)$, a subset $A$ of $X$ is said to be a <em>dense set</em> if $\overline{A} = X$. Equivalently, $A$ is dense if for any $x \in X$, every neighborhood of $x$ contains at least one point of $A$.</div>
+<div class="thm-box"><strong>Definition (Perfect System).</strong> A dynamical system $(X, f)$ is said to be a <em>perfect system</em> if every point of $X$ is a limit point of $X$.</div>
+<div class="thm-box"><strong>Definition (Regular System).</strong> A dynamical system $(X, f)$ is said to be <em>regular</em> if the set of periodic points of $f$ is dense in $X$.</div>
+<div class="thm-box"><strong>Definition (Sensitive Dependence on Initial Conditions (SDIC)).</strong> An attribute of a chaotic system is to exhibit exponentially fast separation of nearby trajectories for infinitesimally changed initial conditions.
+
+A map $f : X \to X$ is said to have the <em>SDIC property</em> if there exists $\delta &gt; 0$ such that for any $x \in X$ and any neighborhood $N_\epsilon(x) = (x - \epsilon, x + \epsilon)$ of $x$, there exist $y \in N_\epsilon(x)$ and an integer $k &gt; 0$ such that
+\[
+  |f^k(x) - f^k(y)| &gt; \delta.
+\]
+This relation indicates that for $x \in X$, there are points in $X$ arbitrarily close to $x$ which separate from $x$ by at least $\delta$ under iterations of the map $f$.</div>
+<div class="thm-box"><strong>Example (Doubling Map).</strong> Consider the doubling map $g : S \to S$ on the unit circle $S$ defined by $g(\theta) = 2\theta$. Let $\theta_1 \in S$ and $N_\epsilon(\theta_1) = [\theta_1 - \epsilon, \theta_1 + \epsilon]$ be any neighborhood of $\theta_1$. Let $\delta &gt; 0$. Then there exist $\theta_2 \in N_\epsilon(\theta_1)$ and $k &gt; 0$ such that
+\[
+  |g^k(\theta_1) - g^k(\theta_2)| = |2^k \theta_1 - 2^k \theta_2| = 2^k |\theta_1 - \theta_2| &gt; \delta.
+\]
+(Note: the notes write $\forall \theta_1, \theta_2 \in N_\epsilon(\theta_1)$, though strictly $\theta_2 \neq \theta_1$.) Thus $g$ has SDIC.</div>
+<div class="thm-box"><strong>Definition (Topological Transitivity).</strong> A map $f : X \to X$ is said to be <em>topologically transitive</em> on $X$ if for any two open sets $U, V \subset X$, there exists $k \in \mathbb{N}$ such that
+\[
+  f^k(U) \cap V \neq \emptyset.
+\]
+The function $f$ is called <em>totally transitive</em> when the composition $f^n$ is topologically transitive for every integer $n \ge 1$.</div>
+<div class="thm-box"><strong>Definition (Chaotic Map).</strong> A map $f : X \to X$ (where $X$ is either a topological space or a metric space) is said to be a <em>chaotic map</em> on an invariant subset $A \subseteq X$ if the following hold:
+
+
+<ol class="note-list"><li>$f$ has sensitive dependence on initial conditions on $A$.</li><li>$f$ is topologically transitive on $A$.</li><li>The periodic points of $f$ are dense in $A$.</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> Check SDIC for the tent map at any point:
+\[
+  T(x) = \begin{cases}
+    2x, &amp; 0 \le x \le \frac{1}{2}, \\
+    2(1 - x), &amp; \frac{1}{2} \le x \le 1.
+  \end{cases}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $x \in [0, 1]$ [written $S$] and let $N_\epsilon(x) = (x - \epsilon, x + \epsilon)$ be any neighborhood of $x$. Let $\delta &gt; 0$. Then there exist $y \in N_\epsilon(x)$ and $k &gt; 0$ such that
+\[
+  |T^k(x) - T^k(y)| = |2^k x - 2^k y| = |2^k| |x - y| &gt; \delta, \qquad 0 \le x, y \le \frac{1}{2}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Show that the doubling map on the unit circle is topologically transitive.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $g : S \to S$ with $g(\theta) = 2\theta$, $\theta \in S$, where $S$ is the unit circle. Consider an open arc $A$ of the unit circle $S$ of length $l$. Since $g$ doubles arc length in every iteration, we can find $k \in \mathbb{N}$ such that $g^k(A)$ covers the entire circumference of the circle $S$. Thus, for any two open sets $U$ and $V$ of $S$, we can find $k \in \mathbb{N}$ such that $g^k(U) \cap V \neq \emptyset$. Hence $g$ is topologically transitive. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Strongly Transitive).</strong> A map $f : X \to X$ is said to be <em>strongly transitive</em> if for all $x, y \in X$ and all $r &gt; 0$, there exist $n \in \mathbb{N}$ and $z \in (x - r, x + r)$ such that $f^n(z) = y$.
+
+That is, for every $x, y \in X$, we can find at least one point $z$ very close to $x$ that moves under iteration to $y$ (or a small neighborhood of $y$).</div>
+<div class="thm-box"><strong>Remark (Note 1).</strong> If $X$ is compact, then one can easily prove that topological transitivity and strong transitivity are equivalent.</div>
+<div class="thm-box"><strong>Definition (Topologically Mixing).</strong> A map $f : X \to X$ is said to be <em>topologically mixing</em> on $X$ if for any two open sets $U, V \subset X$ with $U \cap V = \emptyset$, there exists a positive integer $N$ such that
+\[
+  f^n(U) \cap V \neq \emptyset \qquad \forall n \ge N.
+\]
+Topological mixing is a stronger notion than topological transitivity.</div>
+        </section><section id="dynamics-of-the-logistic-map" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Dynamics of the Logistic Map</span><a class="sec-link" href="#dynamics-of-the-logistic-map" aria-label="Link to this section">#</a></h3>
+          <p>Consider the logistic map
+\[
+  x_{n+1} = r x_n(1 - x_n), \qquad x_n \in [0, 1], \quad 0 \le r \le 4.
+\]
+Finding fixed points:
+\[
+  r x(1 - x) - x = 0 \implies x(r - rx - 1) = 0 \implies x_1^* = 0, \quad x_2^* = \frac{r - 1}{r}.
+\]</p>
+<ol class="note-list"><li>The origin $x_1^* = 0$ is an equilibrium point for all values of $r$.</li><li>$x_2^* = \frac{r - 1}{r}$ is an equilibrium point in $[0, 1]$ that exists for $r &gt; 1$.</li><li>From linear stability analysis, $|f'(x_1^*)| = |r|$, so the origin is <em>stable</em> for $0 \le r &lt; 1$ and <em>unstable</em> for $r &gt; 1$.</li><li>$x_2^* = \frac{r - 1}{r}$ is <em>stable</em> for $1 &lt; r &lt; 3$ and <em>unstable</em> for $r \ge 3$ (since $f'(x_2^*) = 2 - r$).</li></ol>
+<p>Therefore, there is an exchange of stability as the parameter $r$ passes through the value $1$, resulting in a bifurcation known as the <em>transcritical bifurcation</em>.</p>
+<p>Further bifurcations:</p>
+<ul class="note-list"><li>The period-1 solution, i.e., the equilibrium solution at $x_2^* = \frac{r - 1}{r}$, is unstable for $r &gt; 3$ and the slope is $f' = -1$ at $r = 3$.</li><li>The period-2 solution is born at $r = 3$ and exists in the range $3 \le r &lt; 1 + \sqrt{6} = 3.449\ldots$</li><li>This results in the birth of a period-4 solution at $r = 3.449\ldots \approx 3.5$. The period-4 bifurcation exists in the range $(1 + \sqrt{6}) &lt; r &lt; 3.544091$.</li><li>A period-8 bifurcation occurs in the range $3.544091 &lt; r &lt; 3.564408$.</li></ul>
+<div class="thm-box"><strong>Remark (Note 1).</strong> At $r = 4$, the bifurcation becomes chaotic (it reaches infinite period).</div>
+<div class="thm-box"><strong>Example.</strong> Suppose $r = 4$. Let $x_n = \sin^2(2^n)$, $n = 0, 1, 2, \ldots$. Then
+$$\begin{aligned}
+  r x_n(1 - x_n) &amp;= 4\sin^2(2^n)\bigl(1 - \sin^2(2^n)\bigr) \\
+                 &amp;= \bigl(2\sin(2^n)\cos(2^n)\bigr)^2 \\
+                 &amp;= \sin^2(2^{n+1}) \\
+                 &amp;= x_{n+1}.
+\end{aligned}$$
+Hence $\sin^2(2^n)$ [written $\sin(2^n)$] is a solution of the logistic iterative scheme. This solution is bounded; hence this chaotic phenomenon is bounded.</div>
+        </section><section id="lyapunov-exponent" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Lyapunov Exponent</span><a class="sec-link" href="#lyapunov-exponent" aria-label="Link to this section">#</a></h2>
+          <p>The idea of the <em>Lyapunov exponent</em> is to measure the rate of attraction or repulsion of nearby trajectories of a fixed point. This gives an average measure of the exponential rate at which nearby orbits of the map $f : X \to X$ move apart. If the map possesses SDIC, then neighboring orbits should move apart exponentially, for which a positive value of the Lyapunov exponent (L.E.) is needed. This is a signature of chaos, though it is not the only criterion for a map to be chaotic.</p>
+        </section><section id="derivation-for-one-dimensional-maps" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Derivation for One-Dimensional Maps</span><a class="sec-link" href="#derivation-for-one-dimensional-maps" aria-label="Link to this section">#</a></h3>
+          <p>Let us consider a one-dimensional map $f : X \to X$ defined by $x_{n+1} = f(x_n)$. We take $x_0$ and $x_0 + \epsilon$ to be two neighboring points, where $\epsilon$ is small. After the $N$-th iteration, $x_0$ moves to $f^N(x_0)$ and $x_0 + \epsilon$ moves to $f^N(x_0 + \epsilon)$.</p>
+<p>So $|f^N(x_0 + \epsilon) - f^N(x_0)|$ is the distance between these two points after the $N$-th iteration. The distance per unit initial length is
+\[
+  \frac{|f^N(x_0 + \epsilon) - f^N(x_0)|}{\epsilon}.
+\]
+Let us assume that these two neighboring trajectories diverge exponentially and there exists $\lambda$ quantifying the rate of separation. Then
+\[
+  e^{N\lambda} = \frac{|f^N(x_0 + \epsilon) - f^N(x_0)|}{\epsilon}.
+\]
+Letting $N \to \infty$,
+\[
+  \lim_{N \to \infty} e^{N\lambda} = \lim_{N \to \infty} \frac{|f^N(x_0 + \epsilon) - f^N(x_0)|}{\epsilon}.
+\]
+This $\lambda$ is called the <em>Lyapunov exponent</em>:</p>
+<ul class="note-list"><li>If $\lambda &gt; 0$, it is <em>chaotic</em>.</li><li>If $\lambda \le 0$, the map is <em>regular</em>.</li></ul>
+<p>Thus
+$$\begin{aligned}
+  \lambda &amp;= \lim_{\substack{N \to \infty \\ \epsilon \to 0}} \frac{1}{N} \log \left|\frac{f^N(x_0 + \epsilon) - f^N(x_0)}{\epsilon}\right| \\
+          &amp;= \lim_{N \to \infty} \frac{1}{N} \log \left|\frac{d}{dx}\bigl(f^N(x_0)\bigr)\right| \\
+          &amp;= \lim_{N \to \infty} \frac{1}{N} \log \bigl|(f^N)'(x_0)\bigr|.
+\end{aligned}$$
+By the chain rule,
+$$\begin{aligned}
+  (f^N)'(x_0) &amp;= \bigl(f(f^{N-1})\bigr)'(x_0) \\
+              &amp;= f'\bigl(f^{N-1}(x_0)\bigr) \cdot (f^{N-1})'(x_0) \\
+              &amp;\;\;\vdots \\
+              &amp;= f'\bigl(f^{N-1}(x_0)\bigr) \cdot f'\bigl(f^{N-2}(x_0)\bigr) \cdots f'(x_0).
+\end{aligned}$$
+Since $f^k(x_0) = x_k$ (with $f(x_0) = x_1$, $f(x_1) = f^2(x_0) = x_2$, $\ldots$),
+\[
+  (f^N)'(x_0) = f'(x_{N-1}) \cdot f'(x_{N-2}) \cdots f'(x_0) = \prod_{k=0}^{N-1} f'(x_k).
+\]
+Then
+\[
+  \lambda = \lim_{N \to \infty} \frac{1}{N} \log \left|\prod_{k=0}^{N-1} f'(x_k)\right|
+  = \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \log |f'(x_i)|.
+\]
+The value of $\lambda$ depends on the initial value $x_0$.</p>
+        </section><section id="examples-of-lyapunov-exponents" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Examples of Lyapunov Exponents</span><a class="sec-link" href="#examples-of-lyapunov-exponents" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Stable Periodic and Superstable Cycles).</strong> Find the Lyapunov exponent for stable periodic and superstable cycles.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $f$ be a 1-D map with a stable $k$-cycle containing the initial point $x_0$. Since $x_0$ is an element of the $k$-cycle, it must be a fixed point of $f^k$. Since the cycle is stable, $|(f^k)'(x_0)| &lt; 1$, so
+\[
+  \log |(f^k)'(x_0)| &lt; \log 1 = 0 \implies \log |(f^k)'(x_0)| &lt; 0.
+\]
+Thus
+$$\begin{aligned}
+  \lambda &amp;= \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \log |f'(x_i)| \\
+          &amp;= \frac{1}{k} \sum_{i=0}^{k-1} \log |f'(x_i)| \\
+          &amp;= \frac{1}{k} \log |(f^k)'(x_0)| &lt; 0.
+\end{aligned}$$
+Since the Lyapunov exponent is less than $0$, the stable periodic cycle is <em>regular</em> (i.e., not chaotic).
+
+For a superstable cycle, $|(f^k)'(x_0)| = 0$, so
+\[
+  \log |(f^k)'(x_0)| = \log 0 = -\infty.
+\]
+Hence a superstable cycle is also regular. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Tent Map).</strong> Consider the tent map
+\[
+  T(x) = \begin{cases}
+    2rx, &amp; 0 \le x \le \frac{1}{2}, \\
+    2r(1 - x), &amp; \frac{1}{2} \le x \le 1,
+  \end{cases}
+\]
+where $0 \le r \le 1$. Then
+\[
+  T'(x) = \begin{cases}
+    2r, &amp; 0 \le x &lt; \frac{1}{2}, \\
+    -2r, &amp; \frac{1}{2} &lt; x \le 1.
+  \end{cases}
+\]
+Hence $|T'(x)| = 2r$ except at $x = \frac{1}{2}$, where $T(x)$ is non-differentiable. Thus the Lyapunov exponent of the tent map is
+$$\begin{aligned}
+  \lambda &amp;= \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \log |T'(x_i)| \\
+          &amp;= \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \log(2r) \\
+          &amp;= \lim_{N \to \infty} \frac{1}{N} \cdot N \log(2r) \\
+          &amp;= \log(2r).
+\end{aligned}$$
+As $0 \le r \le 1$, we have $\log 0 \le \log(2r) \le \log 2$, i.e., $-\infty \le \log(2r) \le \log 2$. Thus it is <em>chaotic</em> for $r &gt; \frac{1}{2}$ (where $\lambda &gt; \log(2 \cdot \frac{1}{2}) = 0$) and <em>non-chaotic</em> for $r \le \frac{1}{2}$.</div>
+<div class="thm-box"><strong>Example (Bernoulli's Shift Map).</strong> Consider Bernoulli's shift map
+\[
+  B(x) = \begin{cases}
+    2x, &amp; 0 \le x \le \frac{1}{2}, \\
+    2x - 1, &amp; \frac{1}{2} \le x \le 1.
+  \end{cases}
+\]
+(Margin note: $\sin(\sqrt{2}x) \to$ quasi-periodic.)
+
+Here $B'(x) = 2$ for all $x$ except $x = \frac{1}{2}$. Now,
+$$\begin{aligned}
+  \lambda &amp;= \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \log |B'(x_i)| \\
+          &amp;= \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \log 2 \\
+          &amp;= \lim_{N \to \infty} \frac{1}{N} \cdot N \log 2 \\
+          &amp;= \log 2.
+\end{aligned}$$
+Since the Lyapunov exponent is positive, Bernoulli's shift map is chaotic.</div>
+        </section><section id="classification-of-dynamical-behaviors-by-lyapunov-exponents-4-d-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Classification of Dynamical Behaviors by Lyapunov Exponents (4-D System)</span><a class="sec-link" href="#classification-of-dynamical-behaviors-by-lyapunov-exponents-4-d-system" aria-label="Link to this section">#</a></h3>
+          <p>(Marked <em>V.V. Imp.</em> in the margin.) Depending on the signs of the Lyapunov exponents $\lambda_1, \lambda_2, \lambda_3, \lambda_4$, the following typical dynamical behaviors in a 4-D system may arise:</p>
+<ol class="note-list"><li>$\lambda_i &lt; 0$ for all $i = 1, 2, 3, 4 \longrightarrow$ steady state (or equilibrium point).</li><li>$\lambda_1 = 0$, $\lambda_i &lt; 0$ for all $i = 2, 3, 4 \longrightarrow$ periodic.</li><li>Quasi-periodic:
+  
+
+<ol class="note-list"><li>$\lambda_1 = \lambda_2 = 0$; $\lambda_3, \lambda_4 &lt; 0 \longrightarrow$ 2-torus in phase space.</li><li>$\lambda_1 = \lambda_2 = \lambda_3 = 0$; $\lambda_4 &lt; 0 \longrightarrow$ 3-torus in phase space.</li></ol></li><li>Chaotic / Hyperchaotic:
+  
+
+<ol class="note-list"><li>$\lambda_i &gt; 0$ for at least one $i \longrightarrow$ chaotic.</li><li>$\lambda_1, \lambda_2 &gt; 0$, $\lambda_3 = 0$, $\lambda_4 &lt; 0 \longrightarrow$ hyperchaotic (strong condition).</li></ol></li></ol>
+        </section><section id="fractal-dimension" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Fractal Dimension</span><a class="sec-link" href="#fractal-dimension" aria-label="Link to this section">#</a></h2>
+          <p>A <em>fractal dimension</em> describes the space-filling properties of an object. The value of the fractal dimension gives a quantitative measure of the self-similarity of an object. There are many ways to find the fractal dimension of an object, each characterizing a different way of filling space, for instance:</p>
+<ol class="note-list"><li>Self-similar dimension.</li><li>Box dimension.</li><li>Hausdorff dimension.</li><li>Correlation dimension.</li></ol>
+        </section><section id="self-similar-dimension" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Self-Similar Dimension</span><a class="sec-link" href="#self-similar-dimension" aria-label="Link to this section">#</a></h3>
+          <p>Self-similar dimension can be obtained by observing non-fractal objects like a square, cube, line, etc.</p>
+<ul class="note-list"><li>We divide a square by a factor of $2$ in each side length into $4$ smaller squares which are similar to each other and to the whole. Hence the scaling factor is $2$.</li><li>If $r$ is the scaling factor, then the total number of small squares will be $r^2$.</li><li>If $r$ is the scaling factor, then the total number of small cubes will be $r^3$.</li><li>In general, for all self-similar fractal objects, the number of copies depends on the scale factor and dimension of the object.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig11.svg" alt="Dividing a square by a scaling factor r = 2 yields m = 4 = 2^2 smaller squares." width="92" height="92" loading="lazy" decoding="async"><figcaption>Dividing a square by a scaling factor $r = 2$ yields $m = 4 = 2^2$ smaller squares.</figcaption></figure>
+<p>Thus
+\[
+  m = r^d,
+\]
+where $m$ is the number of copies, $r$ is the scale factor, and $d$ is the dimension of the object. Taking logarithms,
+\[
+  \log m = d \log r \implies d = \frac{\log m}{\log r}
+\]
+is the <em>self-similar dimension</em> or <em>fractal dimension</em>.</p>
+<p>We shall now calculate the self-similar dimension for a few important fractals.</p>
+<h4 class="note-h4">(a) Cantor Set</h4>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig12.svg" alt="First three stages S_0, S_1, S_2 of the middle-third Cantor set." width="692" height="118" loading="lazy" decoding="async"><figcaption>First three stages $S_0, S_1, S_2$ of the middle-third Cantor set.</figcaption></figure>
+<ul class="note-list"><li>At step $0$, $S_0 = [0, 1]$.</li><li>We divide the line into three equal line segments, each of length $1/3$, and remove the middle open segment $(1/3, 2/3)$ to get $S_1 = [0, 1/3] \cup [2/3, 1]$.</li><li>Again we divide each closed interval $[0, 1/3]$ and $[2/3, 1]$ into $3$ line segments, each of length $1/9 = 1/3^2$, and delete $(1/9, 2/9)$ and $(7/9, 8/9)$ [notes write $(1/3, 2/9), (7/9, 8/9)$] to get $S_2$.</li><li>Continuing this process, we get $C = S_\infty$, and $C$ is called the <em>Cantor set</em>.</li></ul>
+<p>So at each step, the number of copies is $m = 2$ [Bengali margin note: “(how many pieces remain)”] with the scale factor $r = 3$ [Bengali margin note: “(into how many parts it is divided)”]. Hence the self-similar or similarity dimension of the Cantor set is
+\[
+  d = \frac{\log m}{\log r} = \frac{\log 2}{\log 3} \approx 0.6309.
+\]</p>
+<h4 class="note-h4">(b) Fifth-Order Cantor Set</h4>
+<p>Divide the unit interval into $r = 5$ equal parts and keep $m = 3$ of them (the 1st, 3rd, and 5th segments).</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig13.svg" alt="Construction step of the fifth-order Cantor set (r = 5, m = 3)." width="351" height="56" loading="lazy" decoding="async"><figcaption>Construction step of the fifth-order Cantor set ($r = 5$, $m = 3$).</figcaption></figure>
+<p>For the fifth-order Cantor set, the self-similar dimension is
+\[
+  d = \frac{\log 3}{\log 5} \approx 0.682606.
+\]</p>
+<h4 class="note-h4">(c) von Koch Curve</h4>
+<p>Let us consider a line segment of length $L_0$, divide it into three equal parts each of length $L_0/3$, remove the middle part, and replace it with an equilateral triangle without a base, each side of length $L_0/3$, to obtain $S_1$. Continue this process to obtain $S_2, S_3, \ldots$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig14.svg" alt="Stages S_0, S_1, S_2 of the von Koch curve." width="356" height="168" loading="lazy" decoding="async"><figcaption>Stages $S_0, S_1, S_2$ of the von Koch curve.</figcaption></figure>
+<p>At each step, $m = 4$ and $r = 3$. Thus
+\[
+  d = \frac{\log 4}{\log 3} \approx 1.26.
+\]</p>
+<h4 class="note-h4">(d) Sierpinski Gasket</h4>
+<p>Let us consider an equilateral triangle $S_0$. We divide it into $4$ smaller equilateral triangles by connecting the midpoints of the three sides of the original triangle and remove the middle triangle to get $S_1$. Similarly, this process is continued to get $S_2, \ldots$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig15.svg" alt="Stages S_0, S_1, S_2 of the Sierpinski gasket." width="409" height="111" loading="lazy" decoding="async"><figcaption>Stages $S_0, S_1, S_2$ of the Sierpinski gasket.</figcaption></figure>
+<p>At each step, the total number of copies is $m = 3$, with scale factor $r = 2$. Thus the self-similar dimension of the Sierpinski gasket is
+\[
+  d = \frac{\log 3}{\log 2} \approx 1.58496.
+\]</p>
+<h4 class="note-h4">(f) Cantor Dust</h4>
+<p>(Numbered “(f)” in the handwritten notes, skipping “(e)”.)</p>
+<p><strong class="para-h">Case 1: $4 \times 4$ grid.</strong>
+Let us consider a unit square $S_0$. We divide it into $16$ smaller squares each of side length $1/4$. Among these we keep only the $4$ corner squares and discard the remaining ones to get $S_1$. We repeat this process in the remaining $4$ squares to get $S_2$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig16.svg" alt="Cantor dust on a 4  4 grid (m = 4, r = 4): stages S_0, S_1, S_2." width="400" height="115" loading="lazy" decoding="async"><figcaption>Cantor dust on a $4 \times 4$ grid ($m = 4, r = 4$): stages $S_0, S_1, S_2$.</figcaption></figure>
+<p>So at each step the total number of copies is $m = 4$ with scale factor $r = 4$. Thus the self-similar dimension is
+\[
+  d = \frac{\log m}{\log r} = \frac{\log 4}{\log 4} = 1.
+\]</p>
+<p><strong class="para-h">Case 2: $3 \times 3$ grid.</strong>
+When the unit square is divided into nine smaller squares, retaining $4^k$ squares of side length $3^{-k}$ at the $k$-th stage:</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig17.svg" alt="Cantor dust on a 3  3 grid (m = 4, r = 3): stages S_0, S_1, S_2." width="414" height="120" loading="lazy" decoding="async"><figcaption>Cantor dust on a $3 \times 3$ grid ($m = 4, r = 3$): stages $S_0, S_1, S_2$.</figcaption></figure>
+<p>Here $m = 4$ and $r = 3$. Thus
+\[
+  d = \frac{\log 4}{\log 3} \approx 1.2618.
+\]</p>
+        </section><section id="box-dimension" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Box Dimension</span><a class="sec-link" href="#box-dimension" aria-label="Link to this section">#</a></h3>
+          <p>We need <em>box dimension</em> because not all fractals are self-similar. For finding the dimension of non-self-similar objects, the idea of measurement at a scale $\epsilon$ has been introduced.</p>
+<p>Let $N(\epsilon)$ be the total number of boxes covering the object at scale $\epsilon$, which depends on $\epsilon$ and the dimension $d$ of the object. Naturally,
+\[
+  N(\epsilon) \propto \frac{1}{\epsilon^d}.
+\]
+Taking logarithms,
+\[
+  \log N(\epsilon) = d \log(1/\epsilon) \implies d = \frac{\log N(\epsilon)}{\log(1/\epsilon)}.
+\]
+As $\epsilon \to 0$, $d$ is called the <em>capacity dimension</em> or <em>box dimension</em>:
+\[
+  d = \lim_{\epsilon \to 0} \frac{\log N(\epsilon)}{\log(1/\epsilon)}.
+\]</p>
+<h4 class="note-h4">(a) Box Dimension of the Cantor Set</h4>
+<p>In the Cantor set, $S_1$ consists of $2$ intervals each of length $1/3$. $S_2$ consists of $2^2 = 4$ intervals each of length $1/3^2 = 1/9$. In this way, after the $n$-th step, $S_n$ consists of $N(\epsilon) = 2^n$ intervals each of length $\epsilon = 1/3^n$. Hence the box dimension of the Cantor set is
+$$\begin{aligned}
+  d &amp;= \lim_{\epsilon \to 0} \frac{\log N(\epsilon)}{\log(1/\epsilon)} \\
+    &amp;= \lim_{n \to \infty} \frac{\log(2^n)}{\log(3^n)} \qquad (\text{since } \epsilon \to 0 \implies n \to \infty) \\
+    &amp;= \lim_{n \to \infty} \frac{n \log 2}{n \log 3} = \frac{\log 2}{\log 3} \approx 0.6309.
+\end{aligned}$$</p>
+<h4 class="note-h4">(b) Box Dimension of the Sierpinski Triangle</h4>
+<p>$S_1$ is covered by $N = 3$ small equal equilateral triangles each of side $\epsilon = 1/2$.
+$S_2$ is covered by $N = 3^2$ small equal equilateral triangles each of side $\epsilon = 1/2^2$.
+In general, $S_n$ is covered by $N = 3^n$ small equal equilateral triangles each of side $\epsilon = 1/2^n$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig18.svg" alt="Stages S_0, S_1, S_2 of the Sierpinski triangle for box-dimension calculation." width="237" height="74" loading="lazy" decoding="async"><figcaption>Stages $S_0, S_1, S_2$ of the Sierpinski triangle for box-dimension calculation.</figcaption></figure>
+<p>Hence the box dimension of the Sierpinski triangle is
+\[
+  d = \lim_{\epsilon \to 0} \frac{\log(3^n)}{\log(2^n)} = \lim_{n \to \infty} \frac{\log 3^n}{\log 2^n} = \frac{\log 3}{\log 2} \approx 1.58.
+\]</p>
+<h4 class="note-h4">(c) Box Dimension of the Sierpinski Carpet</h4>
+<p>In the construction of the Sierpinski carpet, at the $n$-th stage we get $N(\epsilon) = 8^n$ small squares each of side length $\epsilon = \frac{1}{3^n}$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig19.svg" alt="Stages S_0, S_1, S_2 of the Sierpinski carpet (crossed squares removed)." width="405" height="120" loading="lazy" decoding="async"><figcaption>Stages $S_0, S_1, S_2$ of the Sierpinski carpet (crossed squares removed).</figcaption></figure>
+<p>Thus the fractal (box) dimension of the Sierpinski carpet is
+\[
+  d = \lim_{\epsilon \to 0} \frac{\log N}{\log(1/\epsilon)} = \lim_{n \to \infty} \frac{\log 8^n}{\log 3^n} = \frac{\log 8}{\log 3} \approx 1.89.
+\]</p>
+<h4 class="note-h4">(d) von Koch Curve</h4>
+<p>According to the construction of the von Koch curve, the minimum number of cells to cover the curve at the $n$-th iteration is $N(\epsilon) = 4^n$, where the length of the cells is $\epsilon = \frac{L_0}{3^n}$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig20.svg" alt="von Koch curve schematic S_0, S_1, S_2." width="161" height="80" loading="lazy" decoding="async"><figcaption>von Koch curve schematic $S_0, S_1, S_2$.</figcaption></figure>
+<p>Then the box dimension of the von Koch curve with $L_0 = 1$ is
+\[
+  d = \lim_{\epsilon \to 0} \frac{\log N}{\log(1/\epsilon)} = \lim_{n \to \infty} \frac{\log 4^n}{\log 3^n} = \frac{\log 4}{\log 3} \approx 1.26.
+\]</p>
+<h4 class="note-h4">(e) von Koch Snowflake Curve</h4>
+<p>Consider an equilateral triangle $S_0$ of side length $L_0$. To generate $S_1$, divide each of its three sides into three equal line segments and replace the middle segment by an equilateral triangle without a base. $S_1$ contains twelve ($3 \times 4$) line segments, each of length $\frac{L_0}{3}$. Total length $= 3 \cdot 4 \cdot \frac{L_0}{3}$.</p>
+<figure class="note-fig"><img src="/notes/svg/chaos-theory-msc-sem-iii_fig21.svg" alt="Stages S_0, S_1, S_2 of the von Koch snowflake curve." width="380" height="113" loading="lazy" decoding="async"><figcaption>Stages $S_0, S_1, S_2$ of the von Koch snowflake curve.</figcaption></figure>
+<p>Thus at the $n$-th step, $N = 3 \times 4^n$ and $\epsilon = \frac{1}{3^n}$ (taking $L_0 = 1$). Then
+$$\begin{aligned}
+  d &amp;= \lim_{\epsilon \to 0} \frac{\log N}{\log(1/\epsilon)} \\
+    &amp;= \lim_{n \to \infty} \frac{\log(3 \cdot 4^n)}{\log(3^n)} \\
+    &amp;= \lim_{n \to \infty} \left(\frac{1}{n}\frac{\log 3}{\log 3} + \frac{\log 4}{\log 3}\right) \\
+    &amp;= \frac{\log 4}{\log 3} \approx 1.26.
+\end{aligned}$$</p>
+        </section>

@@ -1,0 +1,708 @@
+<section id="examples-of-ring-homomorphisms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Examples of ring homomorphisms</span><a class="sec-link" href="#examples-of-ring-homomorphisms" aria-label="Link to this section">#</a></h2>
+          <p> Ring Homomorphism<br>
+   Transcribed from <em>Ring Homomorphism (I).pdf</em> (23 pages)</p>
+
+<div class="thm-box"><strong>Definition.</strong> Let $R_1$ and $R_2$ be two rings. A function $\phi : R_1 \to R_2$ is said to be a <em>ring homomorphism</em> if
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\phi(x+y) = \phi(x) + \phi(y) \quad \forall\, x,y \in R_1$,</li><li><strong>(ii)</strong> $\phi(xy) = \phi(x)\phi(y) \quad \forall\, x,y \in R_1$,</li><li><strong>(iii)</strong> $\phi(1_{R_1}) = 1_{R_2}$.</li></ol></div>
+<div class="thm-box"><strong>Proposition.</strong> There exists a unique ring homomorphism from $\mathbb{Z}$ to $R$, for any ring $R$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi : \mathbb{Z} \to R$ be a ring homomorphism.
+
+Then,
+\[
+  \phi(1) = 1_R
+\]
+$$\begin{aligned}
+  \phi(2) &amp;= \phi(1+1) = \phi(1) + \phi(1) \\
+          &amp;= 1_R + 1_R.
+\end{aligned}$$
+By induction on $n$, we conclude that
+\[
+  \phi(n) =
+  \begin{cases}
+    \underbrace{1_R + 1_R + \cdots + 1_R}_{n\text{ times}} &amp; \text{if } n &gt; 0, \\[10pt]
+    \underbrace{(-1_R) + \cdots + (-1_R)}_{|n|\text{ times}} &amp; \text{if } n &lt; 0.
+  \end{cases}
+\]
+<span class="ednote">[Ed.: The case $n=0$, where $\phi(0)=0_R$, is omitted in the original piecewise formula.]</span>
+
+So, $\phi$ is unique. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition.</strong> Let $\phi : R_1 \to R_2$ be a ring homomorphism. The <em>kernel</em> of $\phi$ is defined to be the set
+\[
+  \ker\phi = \{ x \in R_1 \mid \phi(x) = 0 \}.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> $\ker\phi$ is an ideal of $R_1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x, y \in \ker\phi$. Then $\phi(x) = 0 = \phi(y)$.
+
+Now,
+$$\begin{aligned}
+  \phi(x - y) &amp;= \phi(x + (-y)) \\
+              &amp;= \phi(x) + \phi(-y) \quad [\phi\text{ is a homomorphism}] \\
+              &amp;= \phi(x) - \phi(y) \quad [\phi\text{ is a homomorphism}] \\
+              &amp;= 0 - 0 = 0 \\
+  \implies x - y &amp;\in \ker\phi.
+\end{aligned}$$
+$\therefore\ \ker\phi$ is an additive subgroup of $R_1$.
+
+Let $r_1 \in R_1$ and $x \in \ker\phi$.
+
+Now,
+$$\begin{aligned}
+  \phi(r_1 x) &amp;= \phi(r_1)\phi(x) \\
+              &amp;= \phi(r_1) \cdot 0 \quad [\because\, x \in \ker\phi,\ \phi(x) = 0] \\
+              &amp;= 0 \\
+  \implies r_1 x &amp;\in \ker\phi.
+\end{aligned}$$
+<span class="ednote">[Ed.: Only left absorption ($r_1 x \in \ker\phi$) is checked; for non-commutative rings, right absorption ($x r_1 \in \ker\phi$) also follows from $\phi(x r_1) = \phi(x)\phi(r_1) = 0 \cdot \phi(r_1) = 0$.]</span>
+
+$\therefore\ \ker\phi$ is an ideal of $R_1$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> A ring homomorphism $\phi : R_1 \to R_2$ is injective if and only if $\ker\phi = \{0\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Assume that $\phi : R_1 \to R_2$ is injective.
+
+We know that $\phi(0) = 0$.
+
+Then $\nexists\ x\, (\neq 0) \in R_1$ such that $\phi(x) = 0$.
+
+So, $\ker\phi = \{0\}$.
+
+
+Conversely, suppose $\ker\phi = \{0\}$.
+
+Let $\phi(x) = \phi(y)$ for some $x, y \in R_1$.
+$$\begin{aligned}
+  &amp;\implies \phi(x) - \phi(y) = 0 \\
+  &amp;\implies \phi(x) + (-\phi(y)) = 0 \\
+  &amp;\implies \phi(x) + \phi(-y) = 0 \quad [\phi\text{ is ring homomorphism}] \\
+  &amp;\implies \phi(x - y) = 0 \quad [\phi\text{ is ring homomorphism}] \\
+  &amp;\implies x - y \in \ker\phi = \{0\} \\
+  &amp;\implies x - y = 0 \\
+  &amp;\implies x = y.
+\end{aligned}$$
+Hence $\phi$ is injective. <span class="qed">□</span></div><ol class="note-list custom-list"><li><strong>(1)</strong> Let $R$ be a ring and $I$ be an ideal of $R$.
+
+  Define $\pi : R \to R/I$ by
+  \[
+    \pi(r) = r + I \quad \forall\, r \in R.
+  \]
+  $$\begin{aligned}
+    \pi(r_1 + r_2) &amp;= r_1 + r_2 + I \\
+                   &amp;= (r_1 + I) + (r_2 + I) \\
+                   &amp;= \pi(r_1) + \pi(r_2) \quad \forall\, r_1, r_2 \in R.
+  \end{aligned}$$
+  $$\begin{aligned}
+    \pi(r_1 r_2) &amp;= r_1 r_2 + I \\
+                 &amp;= (r_1 + I) \cdot (r_2 + I) \\
+                 &amp;= \pi(r_1) \cdot \pi(r_2) \quad \forall\, r_1, r_2 \in R.
+  \end{aligned}$$
+  
+  And,
+  \[
+    \pi(1) = 1 + I.
+  \]
+  Therefore $\pi$ is indeed a ring homomorphism.
+
+  <div class="thm-box thm-note"><strong>Note.</strong> 
+  This homomorphism $\pi$ is called “natural homomorphism” or “canonical homomorphism”.
+  </div></li><li><strong>(2)</strong> Let $R$ be a ring. Define
+  \[
+    R[x] = \bigl\{ a_0 + a_1 x + \cdots + a_n x^n \;\big|\; n \ge 1,\ a_i \in R \bigr\}.
+  \]
+  <span class="ednote">[Ed.: Original notes write $n \ge 1$; to include constant polynomials directly, this should be $n \ge 0$. Also, for the evaluation map $\phi_r$ to be a ring homomorphism, $R$ is implicitly assumed commutative.]</span>
+
+  For any $r \in R$, define $\phi_r : R[x] \to R$ by
+  \[
+    \phi_r(f(x)) = f(r) \quad \forall\, f(x) \in R[x].
+  \]
+  $$\begin{aligned}
+    \phi_r(f(x) + g(x)) &amp;= \phi_r\bigl((f+g)(x)\bigr) \\
+                        &amp;= (f+g)(r) \\
+                        &amp;= f(r) + g(r) \\
+                        &amp;= \phi_r(f(x)) + \phi_r(g(x)).
+  \end{aligned}$$
+  $$\begin{aligned}
+    \phi_r(f(x)g(x)) &amp;= \phi_r\bigl((fg)(x)\bigr) \\
+                     &amp;= (fg)(r) \\
+                     &amp;= f(r)g(r) \\
+                     &amp;= \phi_r(f(x)) \cdot \phi_r(g(x)).
+  \end{aligned}$$
+  \[
+    \phi_r(1) = 1.
+  \]
+  So, $\phi_r$ is a ring homomorphism.</li></ol>
+<div class="thm-box"><strong>Theorem.</strong> Let $\phi : R_1 \to R_2$ be a ring homomorphism where $R_1$ is a field. Then $\phi$ is injective.<span class="ednote">[Ed.: Requires the implicit assumption that $R_2$ is a non-zero ring ($1_{R_2} \neq 0_{R_2}$).]</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have to show that $\ker\phi = \{0\}$.
+
+Since $\ker\phi$ is an ideal of $R_1$ which is a field, we conclude that
+\[
+  \ker\phi = \{0\} \quad \text{or} \quad \ker\phi = R_1.
+\]
+If $\ker\phi = R_1$, then $\phi(r_1) = 0 \ \forall\, r_1 \in R_1$.
+
+In particular, $\phi(1_{R_1}) = 0$, which contradicts the assumption that $\phi(1_{R_1}) = 1_{R_2}$.
+
+Hence $\ker\phi \neq R_1$ and thus $\ker\phi = \{0\}$.
+
+$\therefore\ \phi$ is injective. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $\phi : R_1 \to R_2$ be a ring homomorphism and let $I_2$ be an ideal of $R_2$. Then
+\[
+  \phi^{-1}(I_2) = \{ r_1 \in R_1 \mid \phi(r_1) \in I_2 \}
+\]
+is an ideal of $R_1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $I_2$ is an ideal, $0 \in I_2$ and we know that $\phi(0) = 0 \in I_2$, i.e., $0 \in \phi^{-1}(I_2)$.
+
+$\therefore\ \phi^{-1}(I_2)$ is non-empty.
+
+Take $x, y \in \phi^{-1}(I_2)$. Then $\phi(x), \phi(y) \in I_2$.
+
+
+Since $I_2$ is an ideal,
+$$\begin{aligned}
+  \phi(x) - \phi(y) &amp;\in I_2 \\
+  \implies \phi(x) + (-\phi(y)) &amp;\in I_2 \\
+  \implies \phi(x) + \phi(-y) &amp;\in I_2 \quad [\phi\text{ is ring homomorphism}] \\
+  \implies \phi(x - y) &amp;\in I_2 \quad [\phi\text{ is ring homomorphism}] \\
+  \implies x - y &amp;\in \phi^{-1}(I_2).
+\end{aligned}$$
+$\phi^{-1}(I_2)$ is an additive subgroup of $R_1$.
+
+Take $r_1 \in R_1$, then $\phi(r_1) \in R_2$.
+
+Take $x \in \phi^{-1}(I_2)$, then $\phi(x) \in I_2$.
+
+Since $\phi$<span class="ednote">[Ed.: Slip in original notes for $I_2$.]</span> is an ideal,
+$$\begin{aligned}
+  \phi(r_1)\phi(x) &amp;\in I_2 \\
+  \implies \phi(r_1 x) &amp;\in I_2 \quad [\phi\text{ is ring homomorphism}] \\
+  \implies r_1 x &amp;\in \phi^{-1}(I_2) \quad \forall\, r_1 \in R_1 \ \&amp; \ \forall\, x \in \phi^{-1}(I_2).
+\end{aligned}$$
+<span class="ednote">[Ed.: Only left absorption ($r_1 x \in \phi^{-1}(I_2)$) is shown; right absorption ($x r_1 \in \phi^{-1}(I_2)$) follows identically.]</span>
+
+$\therefore\ \phi^{-1}(I_2)$ is an ideal of $R_1$. <span class="qed">□</span></div>
+<p> <strong>Q.</strong> Give an example of a ring homomorphism $\phi : R_1 \to R_2$ and an ideal $I_1 \subseteq R_1$ such that $\phi(I_1)$ is not an ideal of $R_2$.</p>
+<p> 
+ <strong>$\Rightarrow$</strong> Take
+$$\begin{aligned}
+  R_1 &amp;= \mathbb{Z}, \\
+  R_2 &amp;= \mathbb{Q}, \\
+  I_1 &amp;= 2\mathbb{Z} \subseteq \mathbb{Z}.
+\end{aligned}$$</p>
+<p>Define $\phi : \mathbb{Z} \to \mathbb{Q}$ by
+\[
+  \phi(n) = n \quad \forall\, n \in \mathbb{Z}.
+\]
+Hence
+$$\begin{aligned}
+  \phi(2\mathbb{Z}) &amp;= \{ \phi(n) \mid n \in 2\mathbb{Z} \} \\
+                    &amp;= \{ n \mid n \in 2\mathbb{Z} \} \\
+                    &amp;= 2\mathbb{Z}.
+\end{aligned}$$
+Now, $2 \in 2\mathbb{Z}$ and $\frac{1}{3} \in \mathbb{Q}$, but $2 \cdot \frac{1}{3} \notin 2\mathbb{Z}$.</p>
+<p>Hence $\phi(2\mathbb{Z})$ is not an ideal of $\mathbb{Q}$.</p>
+<div class="thm-box"><strong>Theorem (Isomorphism Theorem).</strong> Let $\phi : R_1 \to R_2$ be a ring homomorphism. Then
+\[
+  R_1 / \ker\phi \cong \operatorname{Im}(\phi).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\psi : R_1 / \ker\phi \to R_2$<span class="ednote">[Ed.: The codomain is restricted to $\operatorname{Im}(\phi)$ at the end of the proof, onto which $\psi$ is surjective by definition of $\operatorname{Im}(\phi)$.]</span> by
+\[
+  \psi(r_1 + \ker\phi) = \phi(r_1) \quad \forall\, r_1 + \ker\phi \in R_1 / \ker\phi.
+\]
+
+ <u>Well-definedness:</u> Let $r_1 + \ker\phi = r_1' + \ker\phi$.
+$$\begin{aligned}
+  &amp;\implies r_1 - r_1' \in \ker\phi \\
+  &amp;\implies \phi(r_1 - r_1') = 0 \\
+  &amp;\implies \phi(r_1) - \phi(r_1') = 0 \quad [\phi\text{ is ring homomorphism}] \\
+  &amp;\implies \phi(r_1) = \phi(r_1') \\
+  &amp;\implies \psi(r_1 + \ker\phi) = \psi(r_1' + \ker\phi).
+\end{aligned}$$
+
+So, $\psi$ is well-defined.
+
+ 
+ <u>Homomorphism:</u> Take $x + \ker\phi,\, y + \ker\phi \in R_1 / \ker\phi$.
+
+Now,
+$$\begin{aligned}
+  \psi\bigl((x + \ker\phi) + (y + \ker\phi)\bigr)
+    &amp;= \psi(x + y + \ker\phi) \\
+    &amp;= \phi(x + y) \\
+    &amp;= \phi(x) + \phi(y) \quad [\phi\text{ is ring homomorphism}] \\
+    &amp;= \psi(x + \ker\phi) + \psi(y + \ker\phi).
+\end{aligned}$$
+$$\begin{aligned}
+  \psi\bigl((x + \ker\phi) \cdot (y + \ker\phi)\bigr)
+    &amp;= \psi(xy + \ker\phi) \\
+    &amp;= \phi(xy) = \phi(x) \cdot \phi(y) \quad [\phi\text{ is a ring homomorphism}] \\
+    &amp;= \psi(x + \ker\phi) \cdot \psi(y + \ker\phi).
+\end{aligned}$$
+And,
+\[
+  \psi(1 + \ker\phi) = \phi(1) = 1_{R_2} \quad [\phi\text{ is ring homomorphism}].
+\]
+
+ 
+ <u>Injectivity:</u> Let $x + \ker\phi \in \ker\psi$.
+$$\begin{aligned}
+  &amp;\implies \psi(x + \ker\phi) = 0 \\
+  &amp;\implies \phi(x) = 0 \\
+  &amp;\implies x \in \ker\phi \\
+  &amp;\implies x + \ker\phi = \ker\phi.
+\end{aligned}$$
+$\therefore\ \ker\psi = \{\ker\phi\}$.
+
+
+$\therefore\ \psi$ is injective.
+
+So, $\psi : R_1 / \ker\phi \to \operatorname{Im}(\phi)$ is an isomorphism.
+
+Hence, $R_1 / \ker\phi \cong \operatorname{Im}(\phi)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition.</strong> Let $R$ be a ring and let $a \in R$. The set $aR = \{ ax \mid x \in R \}$ is called the <em>principal ideal generated by $a$</em>. Sometimes, $aR$ is denoted by $\langle a \rangle$ or $(a)$.</div>
+<div class="thm-box"><strong>Definition.</strong> An integral domain $R$ is said to be a <em>principal ideal domain</em> if every ideal of $R$ is principal.</div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathbb{Z}[x] / \langle x \rangle \cong \mathbb{Z}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : \mathbb{Z}[x] \to \mathbb{Z}$ by
+\[
+  \phi(f(x)) = f(0) \quad \forall\, f(x) \in \mathbb{Z}[x].
+\]
+Then clearly $\phi$ is a ring homomorphism.
+
+For any $n \in \mathbb{Z}$, $\exists\ g(x) = x + n \in \mathbb{Z}[x]$ such that
+\[
+  \phi(g(x)) = \phi(x + n) = n.
+\]
+Therefore $\phi$ is surjective.
+
+Now, it remains to prove that $\ker\phi = \langle x \rangle$.
+
+Note that $x \in \ker\phi$ and hence $x f(x) \in \ker\phi \ \forall\, f(x) \in \mathbb{Z}[x]$.
+
+
+\[
+  \implies \langle x \rangle \subseteq \ker\phi \qquad \text{--- (1)}
+\]
+Let $g(x) \in \ker\phi$ where $g(x) = a_0 + a_1 x + \cdots + a_k x^k \in \mathbb{Z}[x]$.
+$$\begin{aligned}
+  &amp;\implies \phi(g(x)) = 0 \\
+  &amp;\implies g(0) = 0 \\
+  &amp;\implies a_0 = 0.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+  g(x) &amp;= a_1 x + \cdots + a_k x^k \\
+       &amp;= x(a_1 + a_2 x + \cdots + a_k x^{k-1}) \\
+       &amp;\in \langle x \rangle.
+\end{aligned}$$
+\[
+  \therefore\ \ker\phi \subseteq \langle x \rangle \qquad \text{--- (2)}
+\]
+From (1) &amp; (2), we have
+\[
+  \ker\phi = \langle x \rangle.
+\]
+Now by 1st isomorphism theorem,
+\[
+  \mathbb{Z}[x] / \ker\phi \cong \mathbb{Z}, \quad \text{i.e.,} \quad \mathbb{Z}[x] / \langle x \rangle \cong \mathbb{Z}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $\mathbb{Z}[i] / \langle 2 + i \rangle \cong \mathbb{Z} / 5\mathbb{Z}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : \mathbb{Z} \to \mathbb{Z}[i] / \langle 2 + i \rangle$ by
+\[
+  \phi(n) = n + \langle 2 + i \rangle \quad \forall\, n \in \mathbb{Z}.
+\]
+For $m, n \in \mathbb{Z}$,
+$$\begin{aligned}
+  \phi(m + n) &amp;= m + n + \langle 2 + i \rangle \\
+              &amp;= (m + \langle 2 + i \rangle) + (n + \langle 2 + i \rangle) \\
+  
+              &amp;= \phi(m) + \phi(n).
+\end{aligned}$$
+$$\begin{aligned}
+  \phi(mn) &amp;= mn + \langle 2 + i \rangle \\
+           &amp;= (m + \langle 2 + i \rangle) \cdot (n + \langle 2 + i \rangle) \\
+           &amp;= \phi(m)\phi(n).
+\end{aligned}$$
+And $\phi(1) = 1 + \langle 2 + i \rangle$.
+
+So, $\phi$ is a ring homomorphism.
+
+Now, $(2 + i)(2 - i) = 5 \in \langle 2 + i \rangle$
+$$\begin{aligned}
+  &amp;\implies 5 + \langle 2 + i \rangle = \langle 2 + i \rangle \\
+  &amp;\implies \phi(5) = \langle 2 + i \rangle.
+\end{aligned}$$
+For any $5k$ ($k \in \mathbb{Z}$) $\in 5\mathbb{Z}$,
+$$\begin{aligned}
+  \phi(5k) &amp;= \phi(5)\phi(k) \\
+           &amp;= \langle 2 + i \rangle \phi(k) \\
+           &amp;= \langle 2 + i \rangle \\
+  \implies 5k &amp;\in \ker\phi.
+\end{aligned}$$
+\[
+  \therefore\ 5\mathbb{Z} \subseteq \ker\phi. \qquad \text{--- (1)}
+\]
+Take $n \in \ker\phi \implies \phi(n) = \langle 2 + i \rangle \implies n + \langle 2 + i \rangle = \langle 2 + i \rangle$
+$$\begin{aligned}
+  &amp;\implies n \in \langle 2 + i \rangle \\
+  &amp;\implies n = (2 + i)(a + ib) \quad \text{where } a + ib \in \mathbb{Z}[i].
+\end{aligned}$$
+Taking complex conjugation on both sides, we have
+\[
+  n = (2 - i)(a - ib).
+\]
+
+Now,
+$$\begin{aligned}
+  n^2 &amp;= (2 + i)(2 - i)(a + ib)(a - ib) \\
+      &amp;= 5(a^2 + b^2) \\
+  &amp;\implies 5 \mid n^2 \implies 5 \mid n \quad (\because\, 5\text{ is prime}) \\
+  &amp;\implies n = 5\mathbb{Z} \\
+  &amp;\implies \ker\phi \subseteq 5\mathbb{Z}. \qquad \text{--- (2)}
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Slip in original notes for $n \in 5\mathbb{Z}$.]</span>
+From (1) &amp; (2), we have
+\[
+  \ker\phi = 5\mathbb{Z}.
+\]
+
+ 
+
+
+
+Take $a + ib + \langle 2 + i \rangle \in \mathbb{Z}[i]/\langle 2 + i \rangle$. Then we have
+$$\begin{aligned}
+  \phi(a - 2b) &amp;= a - 2b + \langle 2 + i \rangle \\
+               &amp;= a + ib + \langle 2 + i \rangle.
+\end{aligned}$$
+Therefore $\phi$ is surjective.
+
+Then by 1st isomorphism theorem,
+\[
+  \mathbb{Z}[i] / \langle 2 + i \rangle \cong \mathbb{Z} / 5\mathbb{Z}.
+\]
+
+
+
+  
+
+
+
+
+Let $\phi(n) = a + ib + \langle 2 + i \rangle$
+$$\begin{aligned}
+  a + ib + \langle 2 + i \rangle &amp;= n + \langle 2 + i \rangle \\
+  \implies a - n + ib &amp;\in \langle 2 + i \rangle \\
+  \implies a - n + ib &amp;= (2 + i)(+b) \\
+  \implies a - n + ib &amp;= 2b + ib \\
+  \implies a - n &amp;= 2b \\
+  \implies n &amp;= a - 2b.
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be a ring and let $I_1$ &amp; $I_2$ be two ideals of $R$ with $I_1 \subseteq I_2$. Then
+\[
+  \bigl(R / I_1\bigr) \big/ \bigl(I_2 / I_1\bigr) \cong R / I_2.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : R / I_1 \to R / I_2$ by
+\[
+  \phi(x + I_1) = x + I_2 \quad \forall\, x + I_1 \in R / I_1.
+\]
+
+ <u>Well-definedness:</u> Let $x + I_1 = y + I_1$.
+$$\begin{aligned}
+  &amp;\implies x - y \in I_1 \subseteq I_2 \\
+  &amp;\implies x - y \in I_2 \\
+  &amp;\implies x + I_2 = y + I_2 \\
+  &amp;\implies \phi(x + I_1) = \phi(y + I_1).
+\end{aligned}$$
+$\therefore\ \phi$ is well-defined.
+
+ 
+ <u>Homomorphism:</u>
+$$\begin{aligned}
+  \phi\bigl((x + I_1) + (y + I_1)\bigr)
+    &amp;= \phi(x + y + I_1) \\
+    &amp;= x + y + I_2 \\
+    &amp;= (x + I_2) + (y + I_2) \\
+    &amp;= \phi(x + I_1) + \phi(y + I_1).
+\end{aligned}$$
+$$\begin{aligned}
+  \phi\bigl((x + I_1)(y + I_1)\bigr)
+    &amp;= \phi(xy + I_1) \\
+    &amp;= xy + I_2 \\
+    &amp;= (x + I_2)(y + I_2) \\
+    &amp;= \phi(x + I_1)\phi(y + I_1).
+\end{aligned}$$
+And $\phi(1 + I_1) = 1 + I_2$.
+
+So, $\phi$ is a ring homomorphism.
+
+
+ 
+ <u>Surjectivity:</u> Let $x + I_2 \in R / I_2$. Then $\exists\ x + I_1 \in R / I_1$ such that $\phi(x + I_1) = x + I_2$.
+
+Therefore $\phi$ is surjective.
+$$\begin{aligned}
+  \ker\phi &amp;= \{ x + I_1 \in R / I_1 \mid \phi(x + I_1) = I_2 \} \\
+           &amp;= \{ x + I_1 \in R / I_1 \mid x + I_2 = I_2 \} \\
+           &amp;= \{ x + I_1 \in R / I_1 \mid x \in I_2 \} \\
+           &amp;= I_2 / I_1.
+\end{aligned}$$
+Hence by 1st isomorphism theorem $\implies$
+\[
+  \bigl(R / I_1\bigr) \big/ \bigl(I_2 / I_1\bigr) \cong R / I_2. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $\phi : R_1 \to R_2$ be a surjective ring homomorphism. Let $I_1 \subseteq R_1$ be an ideal of $R_1$. Then $\phi(I_1) \subseteq R_2$ is an ideal of $R_2$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $0 \in I_1$, then $\phi(0) = 0 \in \phi(I_1)$.
+
+Take $\phi(x), \phi(y) \in \phi(I_1)$ where $x, y \in I_1$.
+
+Since $I_1$ is an ideal of $R_1$, we have
+$$\begin{aligned}
+  x - y &amp;\in I_1 \\
+  \implies \phi(x - y) &amp;\in I_1 \\
+  \implies \phi(x) - \phi(y) &amp;\in I_1 \quad [\because\, \phi\text{ is a ring homomorphism}].
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Slip in original notes for $\phi(I_1)$ (occurs on the next four lines as well).]</span>
+
+$\therefore\ \phi(I_1)$ is an additive subgroup of $R_2$.
+
+Let $r_2 \in R_2$ and $\phi(x) \in \phi(I_1)$ where $x \in I_1$.
+
+Since $\phi$ is surjective, then $\exists\ r_1 \in R_1$ such that $\phi(r_1) = r_2$.
+
+Since $I_1$ is an ideal of $R_1$, then
+$$\begin{aligned}
+  r_1 x &amp;\in I_1 \\
+  \implies \phi(r_1 x) &amp;\in I_1 \\
+  \implies \phi(r_1)\phi(x) &amp;\in I_1 \quad [\because\, \phi\text{ is a ring homomorphism}] \\
+  \implies r_2 \phi(x) &amp;\in I_1 \quad \forall\, r_2 \in R_2 \ \&amp; \ \phi(x) \in \phi(I_1).
+\end{aligned}$$
+<span class="ednote">[Ed.: All three lines above should read $\in \phi(I_1)$, not $\in I_1$. Only left absorption is checked; right absorption follows identically.]</span>
+
+Hence $\phi(I_1)$ is an ideal of $R_2$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be a ring &amp; $I$ be an ideal of $R$. Then there is a one-one correspondence between the ideals of $R / I$ and the ideals of $R$ containing $I$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $J$ be an ideal of $R$ containing $I$.
+
+We know that $\pi : R \to R / I$ defined by
+\[
+  \pi(r) = r + I \quad \forall\, r \in R
+\]
+is a surjective ring homomorphism.
+$$\begin{aligned}
+  \pi(J) &amp;= \{ \pi(r) \mid r \in J \} \\
+  
+         &amp;= \{ r + I \mid r \in J \} \\
+         &amp;= J / I.
+\end{aligned}$$
+Since $J$ is an ideal of $R$, then $\phi(J)$<span class="ednote">[Ed.: Slip in original notes for $\pi(J)$.]</span> $= J / I$ is an ideal of $R / I$.
+
+Let $T$ be an ideal of $R / I$. Therefore $\pi^{-1}(T)$ is an ideal of $R$. Call $J = \pi^{-1}(T)$.
+
+It remains to prove that $I \subseteq \pi^{-1}(T)$.
+
+Let $i \in I$. Then
+\[
+  \pi(i) = i + I = I.
+\]
+Since $T$ is an ideal of $R / I$ &amp; $I$ is additive identity of $R / I$, then $I \in T$.
+
+$\therefore\ \pi(i) \in T \implies i \in \pi^{-1}(T)$.
+
+Hence, $I \subseteq \pi^{-1}(T) = J$.
+
+Now it remains to prove that for ideals $J_1, J_2$ of $R$ containing $I$, we have
+\[
+  J_1 = J_2 \iff J_1 / I = J_2 / I.
+\]
+Clearly, $J_1 = J_2$ implies $J_1 / I = J_2 / I$.
+
+Conversely suppose, $J_1 / I = J_2 / I$.
+
+Take $j_1 \in J_1$, then
+$$\begin{aligned}
+  j_1 + I &amp;\in J_1 / I = J_2 / I \\
+  \implies j_1 + I &amp;\in J_2 / I \\
+  
+  \implies j_1 + I &amp;= j_2 + I \quad \text{for some } j_2 \in J_2 \\
+  \implies j_1 - j_2 &amp;\in I \subseteq J_2.
+\end{aligned}$$
+Now, $j_1 = j_2 + (j_1 - j_2) \in J_2$.
+
+So, $J_1 \subseteq J_2$.
+
+Again, take $j_2 \in J_2$, then
+$$\begin{aligned}
+  j_2 + I &amp;\in J_2 / I = J_1 / I \\
+  \implies j_2 + I &amp;\in J_1 / I \\
+  \implies j_2 + I &amp;= j_1 + I \\
+  \implies j_2 - j_1 &amp;\in I \subseteq J_1.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: For some $j_1 \in J_1$.]</span>
+Now, $j_2 = j_1 + (j_2 - j_1) \in J_1$.
+
+So, $J_2 \subseteq J_1$.
+
+Hence $J_1 = J_2$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Give an example of a ring with exactly one proper non-zero ideal.</div>
+<p> <strong>$\Rightarrow$</strong> Take $R = \mathbb{Z} / p^2\mathbb{Z}$ for a prime number $p$.</p>
+<p>An ideal of $R$ is of the form $J / p^2\mathbb{Z}$ where $J$ is an ideal of $\mathbb{Z}$ containing $p^2\mathbb{Z}$.</p>
+<p>Since $J \subseteq \mathbb{Z}$ is an ideal of $\mathbb{Z}$, then $J = n\mathbb{Z}$ for some $n \in \mathbb{Z}$.</p>
+<p>Again, since $J \supseteq p^2\mathbb{Z}$, then
+$$\begin{aligned}
+  p^2 &amp;\in p^2\mathbb{Z} \subseteq J = n\mathbb{Z} \\
+  \implies p^2 &amp;= nk \quad \text{for some } k \in \mathbb{Z} \\
+  \implies n &amp;\mid p^2.
+\end{aligned}$$
+Since $J / p^2\mathbb{Z}$ is a proper non-zero ideal of $\mathbb{Z} / p^2\mathbb{Z}$, we have $n = p$.<span class="ednote">[Ed.: Strictly $n = \pm p$, both of which generate the same ideal $p\mathbb{Z}$.]</span></p>
+<p>Hence $p\mathbb{Z} / p^2\mathbb{Z}$ is the unique proper non-zero ideal of $\mathbb{Z} / p^2\mathbb{Z}$.</p>
+<p> 
+ <strong>#</strong> Let $R_1$ &amp; $R_2$ be two rings. Then $R_1 \times R_2$ is a ring with coordinatewise addition &amp; multiplication.</p>
+<p> 
+ <u>Addition:</u>
+\[
+  (r_1, r_2) + (r_1', r_2') = (r_1 + r_1',\, r_2 + r_2') \quad \forall\, (r_1, r_2),\, (r_1', r_2') \in R_1 \times R_2.
+\]
+ <u>Multiplication:</u>
+\[
+  (r_1, r_2) \cdot (r_1', r_2') = (r_1 r_1',\, r_2 r_2') \quad \forall\, (r_1, r_2),\, (r_1', r_2') \in R_1 \times R_2.
+\]</p>
+<ul class="note-list"><li>$(0_{R_1}, 0_{R_2})$ is the additive identity of $R_1 \times R_2$.</li><li>$(1_{R_1}, 1_{R_2})$ is the multiplicative identity or unity of $R_1 \times R_2$.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> Let $R_1$ &amp; $R_2$ be two rings. Then any ideal $I$ of $R_1 \times R_2$ is of the form $I_1 \times I_2$ where $I_1$ is an ideal of $R_1$ and $I_2$ is an ideal of $R_2$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <span class="ednote">[Ed.: The proof first verifies the converse direction: if $I_1, I_2$ are ideals of $R_1, R_2$ respectively, then $I_1 \times I_2$ is an ideal of $R_1 \times R_2$ (checking left absorption only).]</span>
+$I_1$ &amp; $I_2$ are ideals of $R_1$ &amp; $R_2$ respectively.
+
+Clearly, $(0, 0) \in I_1 \times I_2$.
+
+Take $(i_1, i_2) \in I_1 \times I_2$ &amp; $(i_1', i_2') \in I_1 \times I_2$.
+
+Now,
+\[
+  (i_1, i_2) - (i_1', i_2') = (i_1 - i_1',\, i_2 - i_2') \in I_1 \times I_2
+  \quad [\because\, i_1 - i_1' \in I_1 \ \&amp; \ i_2 - i_2' \in I_2].
+\]
+Take $(r_1, r_2) \in R_1 \times R_2$ &amp; $(i_1, i_2) \in I_1 \times I_2$.
+
+Now,
+\[
+  (r_1, r_2)(i_1, i_2) = (r_1 i_1,\, r_2 i_2) \in I_1 \times I_2
+  \quad [\because\, I_1, I_2\text{ are ideals, then } r_1 i_1 \in I_1 \ \&amp; \ r_2 i_2 \in I_2].
+\]
+So, $I_1 \times I_2$ is an ideal of $R_1 \times R_2$.
+
+Now, let $I$ be an ideal of $R_1 \times R_2$.
+
+Note that $\pi_1 : R_1 \times R_2 \to R_1$ defined by
+\[
+  \pi_1\bigl((r_1, r_2)\bigr) = r_1 \quad \forall\, (r_1, r_2) \in R_1 \times R_2
+\]
+&amp; $\pi_2 : R_1 \times R_2 \to R_2$ defined by
+\[
+  \pi_2\bigl((r_1, r_2)\bigr) = r_2 \quad \forall\, (r_1, r_2) \in R_1 \times R_2
+\]
+are surjective ring homomorphisms.
+
+Then $\pi_1(I)$ is an ideal of $R_1$ &amp; $\pi_2(I)$ is an ideal of $R_2$.
+
+ <u>Claim:</u> $I = \pi_1(I) \times \pi_2(I)$.
+
+
+Let $(x, y) \in I$. Then
+$$\begin{aligned}
+  \pi_1\bigl((x, y)\bigr) &amp;\in \pi_1(I) \quad \text{i.e., } x \in \pi_1(I), \\
+  \text{\&amp;} \quad \pi_2\bigl((x, y)\bigr) &amp;\in \pi_2(I) \quad \text{i.e., } y \in \pi_2(I).
+\end{aligned}$$
+So, $(x, y) \in \pi_1(I) \times \pi_2(I)$.
+\[
+  \implies I \subseteq \pi_1(I) \times \pi_2(I). \qquad \text{--- (1)}
+\]
+Let $(a, b) \in \pi_1(I) \times \pi_2(I)$. Then $a \in \pi_1(I)$ &amp; $b \in \pi_2(I)$.
+
+So, $a = \pi_1\bigl((i_1, i_2)\bigr)$ &amp; $b = \pi_2\bigl((i_1', i_2')\bigr)$ where $(i_1, i_2), (i_1', i_2') \in I$.
+\[
+  \implies a = i_1 \quad \text{\&amp;} \quad b = i_2'.
+\]
+Now,
+$$\begin{aligned}
+  (a, b) &amp;= (i_1, i_2') = (i_1, i_2)(1, 0) + (i_1', i_2')(0, 1) \\
+         &amp;\in I \quad [\because\, I\text{ is an ideal of } R_1 \times R_2].
+\end{aligned}$$
+\[
+  \therefore\ \pi_1(I) \times \pi_2(I) \subseteq I. \qquad \text{--- (2)}
+\]
+From (1) &amp; (2), we have
+\[
+  I = \pi_1(I) \times \pi_2(I). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $I$ &amp; $J$ be two ideals of $R$ such that $I + J = R$. Then
+\[
+  R / (I \cap J) \cong R / I \times R / J.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : R \to R / I \times R / J$ by setting
+\[
+  \phi(r) = (r + I,\, r + J) \quad \forall\, r \in R.
+\]
+Now,
+$$\begin{aligned}
+  \phi(r_1 + r_2) &amp;= (r_1 + r_2 + I,\, r_1 + r_2 + J) \\
+                  &amp;= \bigl((r_1 + I) + (r_2 + I),\, (r_1 + J) + (r_2 + J)\bigr) \\
+                  &amp;= (r_1 + I,\, r_1 + J) + (r_2 + I,\, r_2 + J) \\
+                  &amp;= \phi(r_1) + \phi(r_2).
+\end{aligned}$$
+$$\begin{aligned}
+  \phi(r_1 r_2) &amp;= (r_1 r_2 + I,\, r_1 r_2 + J) \\
+                &amp;= \bigl((r_1 + I)(r_2 + I),\, (r_1 + J)(r_2 + J)\bigr) \\
+                &amp;= (r_1 + I,\, r_1 + J)(r_2 + I,\, r_2 + J) \\
+                &amp;= \phi(r_1)\phi(r_2).
+\end{aligned}$$
+\[
+  \phi(1) = (1 + I,\, 1 + J).
+\]
+So, $\phi$ is a ring homomorphism.
+$$\begin{aligned}
+  \ker\phi &amp;= \{ r \in R \mid \phi(r) = (I, J) \} \\
+           &amp;= \{ r \in R \mid (r + I,\, r + J) = (I, J) \} \\
+           &amp;= \{ r \in R \mid r + I = I \text{ and } r + J = J \} \\
+           &amp;= \{ r \in R \mid r \in I \text{ and } r \in J \} \\
+           &amp;= I \cap J.
+\end{aligned}$$
+
+
+We only need to show that the ring homomorphism $\phi$ is surjective.
+
+Let $(r_1 + I,\, r_2 + J) \in R / I \times R / J$.
+
+Since $I + J = R$, then
+$$\begin{aligned}
+  r_1 &amp;= i_{r_1} + j_{r_1} \quad \text{where } i_{r_1} \in I \ \&amp; \ j_{r_1} \in J, \\
+  \text{\&amp;} \quad r_2 &amp;= i_{r_2} + j_{r_2} \quad \text{where } i_{r_2} \in I \ \&amp; \ j_{r_2} \in J.
+\end{aligned}$$
+Then
+$$\begin{aligned}
+  \phi(i_{r_2} + j_{r_1}) &amp;= (i_{r_2} + j_{r_1} + I,\, i_{r_2} + j_{r_1} + J) \\
+                          &amp;= (j_{r_1} + I,\, i_{r_2} + J) \quad [\because\, i_{r_2} \in I \ \&amp; \ j_{r_1} \in J] \\
+                          &amp;= (r_1 + I,\, r_2 + J).
+\end{aligned}$$
+So, $\phi$ is surjective.
+
+Hence by 1st isomorphism theorem $\implies$
+\[
+  R / (I \cap J) \cong R / I \times R / J. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Show that $\mathbb{Z} / 15\mathbb{Z} \cong \mathbb{Z} / 3\mathbb{Z} \times \mathbb{Z} / 5\mathbb{Z}$.</div>
+<p> <strong>$\Rightarrow$</strong> Let $R = \mathbb{Z}$ &amp; $I = 3\mathbb{Z},\, J = 5\mathbb{Z}$ be two ideals of $R = \mathbb{Z}$.</p>
+<p>Now,
+$$\begin{aligned}
+  I \cap J &amp;= 3\mathbb{Z} \cap 5\mathbb{Z} \\
+           &amp;= 15\mathbb{Z}.
+\end{aligned}$$</p>
+<p> <u>Claim:</u> $3\mathbb{Z} + 5\mathbb{Z} = \mathbb{Z}$.</p>
+<p>Clearly, $1 = 3 \cdot (2) + 5(-1) \in 3\mathbb{Z} + 5\mathbb{Z}$.</p>
+<p>Then for any $k \in \mathbb{Z}$,
+\[
+  k = 3(2k) + 5(-k) \in 3\mathbb{Z} + 5\mathbb{Z}.
+\]
+So, $3\mathbb{Z} + 5\mathbb{Z} = \mathbb{Z}$.</p>
+<p>Hence,
+\[
+  \mathbb{Z} / (3\mathbb{Z} \cap 5\mathbb{Z}) \cong \mathbb{Z} / 3\mathbb{Z} \times \mathbb{Z} / 5\mathbb{Z},
+\]
+i.e.,
+\[
+  \mathbb{Z} / 15\mathbb{Z} \cong \mathbb{Z} / 3\mathbb{Z} \times \mathbb{Z} / 5\mathbb{Z}.
+\]</p>
+        </section>

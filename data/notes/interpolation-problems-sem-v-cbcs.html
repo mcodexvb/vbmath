@@ -1,0 +1,554 @@
+<section id="finite-difference-operator-identities" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Finite-Difference Operator Identities</span><a class="sec-link" href="#finite-difference-operator-identities" aria-label="Link to this section">#</a></h2>
+          <p>Interpolation (Problems)<br>
+   Numerical Analysis — B.Sc. Semester V (CBCS)<br>
+   Visva-Bharati University<br>
+  <br>
+   Faithful LaTeX transcription of handwritten lecture/problem notes (31 scanned pages).<br>
+  No Bengali margin notes appear in the source scan; clerical typos are corrected with inline remarks.</p>
+<h4 class="prob-h">Problem 1</h4><p>PDF pp. 1–5</p>
+<p>Prove the following finite-difference operator identities, where $E$ is the shift operator, $\Delta$ the forward difference operator, $\nabla$ the backward difference operator, $\delta$ the central difference operator, and $\mu$ the averaging operator.</p>
+<ol class="note-list"><li><strong>Prove that $\delta \equiv \nabla(1-\nabla)^{-1/2}$.</strong>    [p. 1]
+
+  For any function $f(x)$ with step size $h$,
+  $$\begin{aligned}
+    (1 - \nabla)f(x) &amp;= f(x) - \nabla f(x) \\
+                     &amp;= f(x) - \bigl[f(x) - f(x-h)\bigr] \\
+                     &amp;= f(x-h) \\
+                     &amp;= E^{-1} f(x).
+  \end{aligned}$$
+  Hence,
+  \[
+    1 - \nabla \equiv E^{-1} \implies E \equiv (1-\nabla)^{-1} \implies E^{1/2} \equiv (1-\nabla)^{-1/2}.
+  \]
+  Now,
+  $$\begin{aligned}
+    \bigl(\nabla E^{1/2}\bigr) f(x) &amp;= \nabla f\!\left(x + \frac{h}{2}\right) \\
+                                    &amp;= f\!\left(x + \frac{h}{2}\right) - f\!\left(x - \frac{h}{2}\right) \\
+                                    &amp;= \delta f(x).
+  \end{aligned}$$
+  Therefore,
+  \[
+    \delta \equiv \nabla E^{1/2} \equiv \nabla (1 - \nabla)^{-1/2}.
+  \]</li><li><strong>Prove that $\mu \equiv \sqrt{1 + \dfrac{\delta^2}{4}}$.</strong>    [p. 2]
+
+  By definition, $\mu \equiv \dfrac{1}{2}\bigl(E^{1/2} + E^{-1/2}\bigr)$ and $\delta \equiv E^{1/2} - E^{-1/2}$. Thus,
+  $$\begin{aligned}
+    1 + \frac{\delta^2}{4} &amp;\equiv 1 + \frac{1}{4}\bigl(E^{1/2} - E^{-1/2}\bigr)^2 \\
+                           &amp;\equiv 1 + \frac{1}{4}\bigl(E + E^{-1} - 2\bigr) \\
+                           &amp;\equiv \frac{1}{4}\bigl(E + E^{-1}\bigr) + \frac{1}{2} \\
+                           &amp;\equiv \left\{\frac{1}{2}\bigl(E^{1/2} + E^{-1/2}\bigr)\right\}^2 \\
+                           &amp;\equiv \mu^2.
+  \end{aligned}$$
+  Therefore,
+  \[
+    \mu \equiv \sqrt{1 + \frac{\delta^2}{4}}.
+  \]</li><li><strong>Prove that $\displaystyle\sum_{k=0}^{n-1} \Delta^2 f_k = \Delta f_n - \Delta f_0$.</strong>    [p. 2]
+
+  $$\begin{aligned}
+    \sum_{k=0}^{n-1} \Delta^2 f_k &amp;= \sum_{k=0}^{n-1} \Delta(\Delta f_k) \\
+                                  &amp;= \sum_{k=0}^{n-1} \bigl(\Delta f_{k+1} - \Delta f_k\bigr) \\
+                                  &amp;= (\Delta f_1 - \Delta f_0) + (\Delta f_2 - \Delta f_1) + \cdots + (\Delta f_n - \Delta f_{n-1}) \\
+                                  &amp;= \Delta f_n - \Delta f_0.
+  \end{aligned}$$
+  <span class="ednote"><span class="ednote-lbl">Note:</span> In line 2 of the scan, $\sum_{k=0}^{n-1} \Delta(f_{k+1}) - \Delta f_k$ is a minor clerical slip for $\sum_{k=0}^{n-1} (\Delta f_{k+1} - \Delta f_k)$; the telescoping expansion on lines 3–4 is correct.</span></li><li><strong>Prove that $\Delta\!\left(\dfrac{1}{f_i}\right) = -\dfrac{\Delta f_i}{f_i f_{i+1}}$.</strong>    [p. 3]
+
+  $$\begin{aligned}
+    \Delta\!\left(\frac{1}{f_i}\right) &amp;= \frac{1}{f_{i+1}} - \frac{1}{f_i} \\
+                                       &amp;= -\left(\frac{f_{i+1} - f_i}{f_i f_{i+1}}\right) \\
+                                       &amp;= -\frac{\Delta f_i}{f_i f_{i+1}}.
+  \end{aligned}$$</li><li><strong>Prove that $1 + \delta^2 \mu^2 \equiv \left(1 + \dfrac{\delta^2}{2}\right)^2$.</strong>    [p. 4]
+
+  Starting with the left-hand side:
+  $$\begin{aligned}
+    1 + \delta^2 \mu^2 &amp;\equiv 1 + \bigl(E^{1/2} - E^{-1/2}\bigr)^2 \cdot \frac{1}{4}\bigl(E^{1/2} + E^{-1/2}\bigr)^2 \\
+                       &amp;\equiv 1 + \frac{1}{4}\bigl(E - E^{-1}\bigr)^2.
+  \end{aligned}$$
+  Now expanding the right-hand side:
+  $$\begin{aligned}
+    \left(1 + \frac{\delta^2}{2}\right)^2 &amp;\equiv \left\{1 + \frac{1}{2}\bigl(E^{1/2} - E^{-1/2}\bigr)^2\right\}^2 \\
+                                          &amp;\equiv \left\{1 + \frac{1}{2}\bigl(E + E^{-1} - 2\bigr)\right\}^2 \\
+                                          &amp;\equiv \left\{\frac{1}{2}\bigl(E + E^{-1}\bigr)\right\}^2 \\
+                                          &amp;\equiv \frac{1}{4}\bigl(E - E^{-1}\bigr)^2 + \frac{1}{4}\cdot 4 E E^{-1} \\
+                                          &amp;\equiv 1 + \frac{1}{4}\bigl(E - E^{-1}\bigr)^2.
+  \end{aligned}$$
+  Hence,
+  \[
+    1 + \delta^2 \mu^2 \equiv \left(1 + \frac{\delta^2}{2}\right)^2.
+  \]</li><li><strong>Prove that $\mu\delta \equiv \dfrac{\Delta + \nabla}{2}$.</strong>    [p. 5]
+
+  $$\begin{aligned}
+    (\mu\delta) f(x) &amp;= \mu\bigl[f(x + h/2) - f(x - h/2)\bigr] \\
+                     &amp;= \frac{1}{2}\bigl\{f(x+h) + f(x) - f(x) - f(x-h)\bigr\} \\
+                     &amp;= \frac{1}{2}\bigl[f(x+h) - f(x-h)\bigr].
+  \end{aligned}$$
+  On the other hand,
+  $$\begin{aligned}
+    \left(\frac{\Delta + \nabla}{2}\right) f(x) &amp;= \frac{\bigl[f(x+h) - f(x)\bigr] + \bigl[f(x) - f(x-h)\bigr]}{2} \\
+                                                 &amp;= \frac{1}{2}\bigl[f(x+h) - f(x-h)\bigr].
+  \end{aligned}$$
+  Therefore,
+  \[
+    \mu\delta \equiv \frac{\Delta + \nabla}{2}.
+  \]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (p. 5), the middle term was expanded with a sign error as $\frac{1}{2}\{f(x+h)-f(x)-f(x)+f(x-h)\}$, which equals $\frac{1}{2}\delta^2 f(x)$ rather than $\mu\delta f(x)$. The corrected expansion above gives $\frac{1}{2}[f(x+h)-f(x-h)]$, confirming $\mu\delta \equiv \frac{\Delta+\nabla}{2}$.</span></li></ol>
+<h4 class="prob-h">Problem 2</h4><p>PDF pp. 5–6</p>
+<p>Evaluate $\left(\dfrac{\Delta^2}{E}\right)(x^2)$.</p>
+<p>Let $f(x) = x^2$, so that $f(x-h) = (x-h)^2$. Then
+$$\begin{aligned}
+  \left(\frac{\Delta^2}{E}\right) f(x) &amp;= \Delta^2 E^{-1} f(x) = \Delta^2 f(x-h) \\
+                                       &amp;= \Delta\bigl[f(x) - f(x-h)\bigr] \\
+                                       &amp;= \bigl[f(x+h) - f(x)\bigr] - \bigl[f(x) - f(x-h)\bigr] \\
+                                       &amp;= f(x+h) + f(x-h) - 2f(x) \\
+                                       &amp;= (x+h)^2 + (x-h)^2 - 2x^2 \\
+                                       &amp;= (x^2 + 2hx + h^2) + (x^2 - 2hx + h^2) - 2x^2 \\
+                                       &amp;= 2h^2.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem (Unnumbered / labelled 4 on p. 6)</h4><p>PDF p. 6</p>
+<p>Show that
+\[
+  e^{-x}\left(u_0 + x\Delta u_0 + \frac{x^2}{2!}\Delta^2 u_0 + \cdots\right) = u_0 + x u_1 + \frac{x^2}{2!} u_2 + \cdots.
+\]</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Expanding the forward differences in terms of $u_0, u_1, u_2, u_3, \dots$ using $\Delta^k u_0 = (E - 1)^k u_0$:
+$$\begin{aligned}
+  u_0 + x\Delta u_0 + \frac{x^2}{2!}\Delta^2 u_0 + \frac{x^3}{3!}\Delta^3 u_0 + \cdots
+  &amp;= u_0 + x(u_1 - u_0) + \frac{x^2}{2!}(u_2 - 2u_1 + u_0) \\
+  &amp;\quad + \frac{x^3}{3!}(u_3 - 3u_2 + 3u_1 - u_0) + \cdots \\
+  &amp;= \left(u_0 - x u_0 + u_0\frac{x^2}{2!} - u_0\frac{x^3}{3!} + \cdots\right) \\
+  &amp;\quad + \left(x u_1 - 2\cdot\frac{x^2}{2!}u_1 + 3\cdot\frac{x^3}{3!}u_1 - \cdots\right) \\
+  &amp;\quad + \left(\frac{x^2}{2!}u_2 - 3\cdot\frac{x^3}{3!}u_2 + \cdots\right) + \cdots \\
+  &amp;= u_0\!\left(1 - x + \frac{x^2}{2!} - \frac{x^3}{3!} + \cdots\right) \\
+  &amp;\quad + x u_1\!\left(1 - x + \frac{x^2}{2!} - \cdots\right) \\
+  &amp;\quad + \frac{x^2}{2!}u_2\!\left(1 - x + \frac{x^2}{2!} - \cdots\right) + \cdots \\
+  &amp;= e^{-x}\left(u_0 + x u_1 + \frac{x^2}{2!}u_2 + \cdots\right).
+\end{aligned}$$
+Hence,
+\[
+  u_0 + x\Delta u_0 + \frac{x^2}{2!}\Delta^2 u_0 + \cdots = e^{-x}\!\left(u_0 + x u_1 + \frac{x^2}{2!}u_2 + \cdots\right).
+\] <span class="qed">□</span></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> Clerical note (p. 6): The algebraic expansion rigorously proves $u_0 + x\Delta u_0 + \frac{x^2}{2!}\Delta^2 u_0 + \cdots = e^{-x}\bigl(u_0 + x u_1 + \frac{x^2}{2!}u_2 + \cdots\bigr)$; in the scan's final conclusion line, the factor $e^{-x}$ was inadvertently placed on the left-hand side instead of the right-hand side.</span></p>
+<h4 class="prob-h">Problem 3</h4><p>PDF p. 7</p>
+<p>Establish the operator relations connecting $D$, $E$, $\Delta$, $\nabla$, and $\mu\delta$ (where $D \equiv \dfrac{d}{dx}$).</p>
+<p>By Taylor's theorem,
+$$\begin{aligned}
+  E f(x) &amp;= f(x+h) \\
+         &amp;= f(x) + h f'(x) + \frac{h^2}{2!} f''(x) + \cdots \\
+         &amp;= \left[1 + hD + \frac{h^2 D^2}{2!} + \cdots\right] f(x) \\
+         &amp;= e^{hD} f(x).
+\end{aligned}$$
+Therefore,
+\[
+  E \equiv e^{hD} \implies hD \equiv \log E.
+\]
+Again,
+$$\begin{aligned}
+  \Delta f(x) &amp;= f(x+h) - f(x) = (E - I)f(x) \implies \Delta \equiv E - I \implies E \equiv I + \Delta, \\
+  \nabla f(x) &amp;= f(x) - f(x-h) = (I - E^{-1})f(x) \implies \nabla \equiv I - E^{-1} \implies E^{-1} \equiv I - \nabla.
+\end{aligned}$$
+Thus,
+\[
+  hD \equiv \log E \equiv \log(I + \Delta),
+\]
+and
+\[
+  hD \equiv \log E \equiv -\log E^{-1} \equiv -\log(I - \nabla).
+\]
+Furthermore,
+\[
+  \mu\delta \equiv \frac{1}{2}(E - E^{-1}) \equiv \frac{1}{2}\bigl(e^{hD} - e^{-hD}\bigr) \equiv \sinh(hD) \implies hD \equiv \sinh^{-1}(\mu\delta).
+\]</p>
+<h4 class="prob-h">Problem 4</h4><p>PDF p. 8</p>
+<p>Express $f_i$ in terms of $f_0$ and forward differences of $f_0$ for equally spaced nodes $x_i = x_0 + ih$.</p>
+<p>$$\begin{aligned}
+  f_i &amp;= f(x_i) = f(x_0 + ih) = E^i f(x_0) = E^i f_0 \\
+      &amp;= (1 + \Delta)^i f_0 \\
+      &amp;= f_0 + \binom{i}{1}\Delta f_0 + \binom{i}{2}\Delta^2 f_0 + \cdots + \binom{i}{i}\Delta^i f_0 \\
+      &amp;= \sum_{j=0}^{i} \binom{i}{j} \Delta^j f_0.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 5</h4><p>PDF p. 8</p>
+<p>Evaluate $\Delta^{10}(2x^{10} - 3)$ with step size $h = 1$.</p>
+<p>Since $\Delta \equiv E - 1$ and $E \equiv e^{hD}$, we have
+$$\begin{aligned}
+  \Delta &amp;\equiv e^{hD} - 1 = \left(1 + hD + \frac{h^2 D^2}{2!} + \cdots\right) - 1 = hD + \frac{h^2 D^2}{2!} + \cdots.
+\end{aligned}$$
+Raising to the 10th power:
+\[
+  \Delta^{10} \equiv \left(hD + \frac{h^2 D^2}{2!} + \cdots\right)^{10} \equiv h^{10} D^{10} + (\text{higher-order powers of } D).
+\]
+Applying this to $f(x) = 2x^{10} - 3$ (whose derivatives of order $&gt; 10$ vanish):
+$$\begin{aligned}
+  \Delta^{10} f(x) &amp;= h^{10} D^{10}(2x^{10} - 3) \\
+                   &amp;= h^{10} \cdot 2 \cdot 10! \\
+                   &amp;= 2 \cdot 10! \qquad (\text{since } h = 1).
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 6</h4><p>PDF p. 9</p>
+<p>Compute $\Delta^4 u_0$ given $u_0 = 3$, $u_1 = 12$, $u_2 = 81$, $u_3 = 200$, $u_4 = 100$.</p>
+<p>Since $\Delta^4 \equiv (E - 1)^4 = E^4 - \binom{4}{1}E^3 + \binom{4}{2}E^2 - \binom{4}{3}E + \binom{4}{4}$,
+$$\begin{aligned}
+  \Delta^4 u_0 &amp;= u_4 - \binom{4}{1} u_3 + \binom{4}{2} u_2 - \binom{4}{3} u_1 + \binom{4}{4} u_0 \\
+               &amp;= 100 - 4(200) + 6(81) - 4(12) + 1(3) \\
+               &amp;= 100 - 800 + 486 - 48 + 3 \\
+               &amp;= -259.
+\end{aligned}$$</p>
+        </section><section id="missing-terms-in-tables" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Missing Terms in Tables</span><a class="sec-link" href="#missing-terms-in-tables" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 7</h4><p>PDF pp. 10–11</p>
+<p>Find the missing value in the following table:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th></tr><tr><td>$f(x)$</td><td>$1$</td><td>$3$</td><td>$9$</td><td>—</td><td>$81$</td></tr></table></div>
+<p>We are given $4$ values of $f(x)$, so we assume $f(x)$ is a polynomial of degree $3$. Hence the 4th-order differences of $f(x)$ vanish:
+$$\begin{aligned}
+  \Delta^4 f(x) = 0 &amp;\implies (E - 1)^4 f(x) = 0 \qquad (\text{since } \Delta \equiv E - I) \\
+                    &amp;\implies \bigl(E^4 - 4E^3 + 6E^2 - 4E + 1\bigr) f(x) = 0 \\
+                    &amp;\implies E^4 f(x) - 4E^3 f(x) + 6E^2 f(x) - 4E f(x) + f(x) = 0 \\
+                    &amp;\implies f(x+4) - 4f(x+3) + 6f(x+2) - 4f(x+1) + f(x) = 0 \qquad (h = 1).
+\end{aligned}$$
+Putting $x = 0$:
+$$\begin{aligned}
+  f(4) - 4f(3) + 6f(2) - 4f(1) + f(0) &amp;= 0 \\
+  81 - 4f(3) + 6(9) - 4(3) + 1 &amp;= 0 \\
+  4f(3) &amp;= 81 + 54 - 12 + 1 = 124 \\
+  \therefore\; f(3) &amp;= 31.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 9</h4><p>PDF pp. 11–12</p>
+<p>Find the two missing values in the following table:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th></tr><tr><td>$f(x)$</td><td>$-5$</td><td>$1$</td><td>—</td><td>$25$</td><td>—</td><td>$105$</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> Problem 8 is skipped in the numbering of the source PDF.</span></p>
+<p>Here we are given $4$ values of $f(x)$, so we assume $f(x)$ is a polynomial of degree $3$. Therefore the 4th differences of $f(x)$ vanish:
+\[
+  \Delta^4 f(x) = 0 \implies (E - 1)^4 f(x) = 0 \implies f(x+4) - 4f(x+3) + 6f(x+2) - 4f(x+1) + f(x) = 0 \quad (h = 1).
+\]
+Putting $x = 1$:
+\begin{align*}
+  f(5) - 4f(4) + 6f(3) - 4f(2) + f(1) &amp;= 0  \\
+  105 - 4f(4) + 6(25) - 4f(2) + 1 &amp;= 0  \\
+  4f(4) + 4f(2) &amp;= 256  \\
+  f(4) + f(2) &amp;= 64. \tag{1}
+\end{align*}
+Putting $x = 0$:
+\begin{align*}
+  f(4) - 4f(3) + 6f(2) - 4f(1) + f(0) &amp;= 0  \\
+  f(4) + 6f(2) &amp;= 4(25) + 4(1) + 5 = 109. \tag{2}
+\end{align*}
+Subtracting $(1)$ from $(2)$:
+\[
+  5f(2) = 45 \implies f(2) = 9.
+\]
+From $(1)$,
+\[
+  f(4) = 64 - 9 = 55.
+\]</p>
+        </section><section id="interpolation-error-bounds" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Interpolation Error Bounds</span><a class="sec-link" href="#interpolation-error-bounds" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 12</h4><p>PDF pp. 13–14</p>
+<p>Find the maximum error bound for linear Lagrange polynomial interpolation on $[x_0, x_1]$.</p>
+<p>Take two interpolating nodes $x_0, x_1$ with $f(x_0) = y_0$ and $f(x_1) = y_1$. Lagrange's linear interpolation polynomial is
+\[
+  \phi_1(x) = \frac{x - x_1}{x_0 - x_1} y_0 + \frac{x - x_0}{x_1 - x_0} y_1.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (p. 13), the linear interpolant is denoted $\phi_n(x)$ rather than $\phi_1(x)$.</span></p>
+<p>The function value is written as
+\[
+  f(x) = \phi_1(x) + R_2(x) = \phi_1(x) + \frac{(x - x_0)(x - x_1)}{2!} f''(\xi), \qquad \xi \in (x_0, x_1).
+\]
+The maximum error on $[x_0, x_1]$ is bounded by
+\[
+  E_L = \max_{x_0 \le x \le x_1} |R_2(x)| \le \max_{x_0 \le x \le x_1} \frac{1}{2}\bigl|(x - x_0)(x - x_1)\bigr|\,\bigl|f''(\xi)\bigr|.
+\]
+Let $\Omega(x) = (x - x_0)(x - x_1)$. Setting its derivative to zero:
+\[
+  \Omega'(x) = (x - x_0) + (x - x_1) = 0 \implies x = \frac{x_0 + x_1}{2}.
+\]
+Thus, the maximum value of $|(x - x_0)(x - x_1)|$ occurs at the midpoint $x = \dfrac{1}{2}(x_0 + x_1)$, where
+\[
+  \left|\Omega\!\left(\frac{x_0 + x_1}{2}\right)\right| = \left|\frac{x_1 - x_0}{2} \cdot \left(-\frac{x_1 - x_0}{2}\right)\right| = \frac{(x_1 - x_0)^2}{4}.
+\]
+Hence, with $h = x_1 - x_0$ and $M_2 = \displaystyle\max_{x_0 \le x \le x_1} |f''(x)|$,
+\[
+  E_L \le \frac{1}{8}(x_1 - x_0)^2 |f''(\xi)| \le \frac{1}{8} h^2 M_2.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The scan writes equality ($=$) for the upper bound $E_L$; strictly it is an inequality ($\le$) since $|f''(\xi)| \le M_2$.</span></p>
+<figure class="note-fig"><img src="/notes/svg/interpolation-problems-sem-v-cbcs_fig1.svg" alt="Figure 1 in Interpolation Problems" width="297" height="193" loading="lazy" decoding="async"></figure><p>  Illustrative diagram (not in scan): $|\Omega(x)| = |(x-x_0)(x-x_1)|$ attains its maximum $h^2/4$ at the midpoint.</p>
+<h4 class="prob-h">Problem 10</h4><p>PDF p. 14</p>
+<p>Given $f(-1) = -1$, $f(0) = 0$, $f(1) = 1$, $f(2) = 8$, and $f(3) = 27$, find $f(4)$ assuming the 3rd-order differences of $f$ are constant.</p>
+<p>Since the 3rd-order differences of $f$ are constant, the 4th-order differences vanish:
+\[
+  \Delta^4 f(x) = 0 \implies f(x+4) - 4f(x+3) + 6f(x+2) - 4f(x+1) + f(x) = 0.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (p. 14), the last term was written with a minus sign ($-f(x)$ instead of $+f(x)$). Since $f(0) = 0$, the final result $f(4) = 64$ is unaffected.</span></p>
+<p>Putting $x = 0$:
+$$\begin{aligned}
+  f(4) - 4f(3) + 6f(2) - 4f(1) + f(0) &amp;= 0 \\
+  f(4) &amp;= 4(27) - 6(8) + 4(1) - 0 \\
+       &amp;= 108 - 48 + 4 \\
+       &amp;= 64.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 11</h4><p>PDF p. 15</p>
+<p>Show that for equally spaced nodes $x_k = a + (k-1)h$ ($k = 1, 2, \dots, n+1$) with $h = \dfrac{b-a}{n}$, the nodal polynomial $N(x) = (x - x_1)(x - x_2)\cdots(x - x_{n+1})$ satisfies
+\[
+  |N(x)| \le n!\, h^{n+1} \qquad \text{for } x_1 \le x \le x_2.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/interpolation-problems-sem-v-cbcs_fig2.svg" alt="Figure 2 in Interpolation Problems" width="501" height="71" loading="lazy" decoding="async"></figure><p>  Figure faithfully recreated from handwritten sketch on PDF p. 15.</p>
+<p>Here $h = \dfrac{b-a}{n}$ and $x_k = a + (k-1)h$ for $k = 1, 2, \dots, n+1$. For $x \in [x_1, x_2]$, we have $|x - x_1| \le |x_1 - x_2| = h$ and $|x - x_k| \le |x_1 - x_k| = (k-1)h$ for $k = 2, 3, \dots, n+1$. Thus,
+$$\begin{aligned}
+  |N(x)| &amp;= |x - x_1|\,|x - x_2|\,|x - x_3|\cdots|x - x_{n+1}| \\
+         &amp;\le |x_1 - x_2|\,|x_1 - x_2|\,|x_1 - x_3|\cdots|x_1 - x_{n+1}| \\
+         &amp;= h \cdot h \cdot 2h \cdots n h \\
+         &amp;= h^{n+1} \cdot n!.
+\end{aligned}$$
+Therefore,
+\[
+  |N(x)| \le n!\, h^{n+1}, \qquad x_1 \le x \le x_2.
+\]</p>
+        </section><section id="newton-s-forward-and-backward-difference-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Newton's Forward and Backward Difference Interpolation</span><a class="sec-link" href="#newton-s-forward-and-backward-difference-interpolation" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 13</h4><p>PDF pp. 16–17</p>
+<p>Using Newton's forward difference interpolation formula, evaluate $f(0.612)$ from the table of $f(x) = e^x$ below, and find an upper bound for the truncation error.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$f(x) = y$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th><th>$\Delta^4 y$</th></tr><tr><td>$0.61$</td><td>$1.840431$</td><td>$0.018497$</td><td>$0.000185$</td><td>$0.000004$</td><td>$-0.000004$</td></tr><tr><td>$0.62$</td><td>$1.858928$</td><td>$0.018682$</td><td>$0.000189$</td><td>$0$</td><td></td></tr><tr><td>$0.63$</td><td>$1.877610$</td><td>$0.018871$</td><td>$0.000189$</td><td></td><td></td></tr><tr><td>$0.64$</td><td>$1.896481$</td><td>$0.019060$</td><td></td><td></td><td></td></tr><tr><td>$0.65$</td><td>$1.915541$</td><td></td><td></td><td></td><td></td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (p. 16), the table header lists an extra column $\Delta^5 y$, though the last entry $-0.000004$ is $\Delta^4 y_0$ (with $5$ nodes, differences exist up to $\Delta^4 y$). Also, the formula is misnamed “Lagrange's forward interpolation formula” in the scan; it is Newton's forward difference interpolation formula.</span></p>
+<p>With $h = 0.01$ and $x_0 = 0.61$,
+\[
+  u = \frac{x - x_0}{h} = \frac{0.612 - 0.61}{0.01} = 0.2.
+\]
+Newton's forward difference interpolation formula is
+\[
+  f(x) \simeq \phi_4(x) = y_0 + u\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \frac{u(u-1)(u-2)}{3!}\Delta^3 y_0 + \frac{u(u-1)(u-2)(u-3)}{4!}\Delta^4 y_0.
+\]
+Substituting $u = 0.2$:
+$$\begin{aligned}
+  f(0.612) &amp;\simeq 1.840431 + 0.2 \times 0.018497 \\
+           &amp;\quad + \frac{0.2 \times (-0.8)}{2} \times 0.000185 \\
+           &amp;\quad + \frac{0.2 \times (-0.8) \times (-1.8)}{6} \times 0.000004 \\
+           &amp;\quad + \frac{0.2 \times (-0.8) \times (-1.8) \times (-2.8)}{24} \times (-0.000004) \\
+           &amp;= 1.840431 + 0.0036994 - 0.0000148 + 0.000000192 + 0.000000134 \\
+           &amp;\simeq 1.844116.
+\end{aligned}$$</p>
+<p><strong>Truncation Error Bound:</strong>
+\[
+  R_5(x) = \frac{u(u-1)(u-2)(u-3)(u-4)}{5!}\, h^5 f^{(5)}(\xi), \qquad 0.61 &lt; \xi &lt; 0.65.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 17, the scan initially wrote $0.62 &lt; \xi &lt; 0.65$ (a clerical slip corrected two lines below to $0.61 \le x \le 0.65$).</span></p>
+<p>Since $f(x) = e^x$, we have $f^{(5)}(x) = e^x \le e^{0.65}$ for $0.61 \le x \le 0.65$. Therefore,
+$$\begin{aligned}
+  |R_5(0.612)| &amp;\le \frac{0.2 \times 0.8 \times 1.8 \times 2.8 \times 3.8}{5!} \times (0.01)^5 \times e^{0.65} \\
+               &amp;= 4.89152506 \times 10^{-12}.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 14</h4><p>PDF pp. 17–19</p>
+<p>Estimate $f(1955)$ from the following data using both Newton's forward and Newton's backward difference interpolation formulas, and verify that both yield the same result.</p>
+<p><strong>(a) Forward Difference Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th><th>$\Delta^4 y$</th></tr><tr><td>$1921$</td><td>$46$</td><td>$20$</td><td>$-5$</td><td>$2$</td><td>$-3$</td></tr><tr><td>$1931$</td><td>$66$</td><td>$15$</td><td>$-3$</td><td>$-1$</td><td></td></tr><tr><td>$1941$</td><td>$81$</td><td>$12$</td><td>$-4$</td><td></td><td></td></tr><tr><td>$1951$</td><td>$93$</td><td>$8$</td><td></td><td></td><td></td></tr><tr><td>$1961$</td><td>$101$</td><td></td><td></td><td></td><td></td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (pp. 18–19), the formulas are mislabelled “Lagrange's forward/backward interpolation formula”; they are Newton's forward and backward difference interpolation formulas.</span></p>
+<p>With $x_0 = 1921$ and $h = 10$:
+\[
+  u = \frac{x - x_0}{h} = \frac{1955 - 1921}{10} = 3.4.
+\]
+By Newton's forward difference interpolation formula:
+$$\begin{aligned}
+  f(1955) &amp;\simeq y_0 + u\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \frac{u(u-1)(u-2)}{3!}\Delta^3 y_0 + \frac{u(u-1)(u-2)(u-3)}{4!}\Delta^4 y_0 \\
+          &amp;= 46 + (3.4)(20) + \frac{(3.4)(2.4)}{2}(-5) + \frac{(3.4)(2.4)(1.4)}{6}(2) \\
+          &amp;\quad + \frac{(3.4)(2.4)(1.4)(0.4)}{24}(-3) \\
+          &amp;= 46 + 68 - 20.4 + 3.808 - 0.5712 \\
+          &amp;= 96.8368.
+\end{aligned}$$</p>
+<p><strong>(b) Backward Difference Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th><th>$\nabla y$</th><th>$\nabla^2 y$</th><th>$\nabla^3 y$</th><th>$\nabla^4 y$</th></tr><tr><td>$1921$</td><td>$46$</td><td></td><td></td><td></td><td></td></tr><tr><td>$1931$</td><td>$66$</td><td>$20$</td><td></td><td></td><td></td></tr><tr><td>$1941$</td><td>$81$</td><td>$15$</td><td>$-5$</td><td></td><td></td></tr><tr><td>$1951$</td><td>$93$</td><td>$12$</td><td>$-3$</td><td>$2$</td><td></td></tr><tr><td>$1961$</td><td>$101$</td><td>$8$</td><td>$-4$</td><td>$-1$</td><td>$-3$</td></tr></table></div>
+<p>With $x_4 = 1961$ and $h = 10$:
+\[
+  u = \frac{x - x_4}{h} = \frac{1955 - 1961}{10} = -0.6.
+\]
+By Newton's backward difference interpolation formula:
+$$\begin{aligned}
+  f(1955) &amp;\simeq y_4 + u\nabla y_4 + \frac{u(u+1)}{2!}\nabla^2 y_4 + \frac{u(u+1)(u+2)}{3!}\nabla^3 y_4 + \frac{u(u+1)(u+2)(u+3)}{4!}\nabla^4 y_4 \\
+          &amp;= 101 + (-0.6)(8) + \frac{(-0.6)(0.4)}{2}(-4) + \frac{(-0.6)(0.4)(1.4)}{6}(-1) \\
+          &amp;\quad + \frac{(-0.6)(0.4)(1.4)(2.4)}{24}(-3) \\
+          &amp;= 101 - 4.8 + 0.48 + 0.056 + 0.1008 \\
+          &amp;= 96.8368.
+\end{aligned}$$
+Both results are identical: $f(1955) \simeq 96.8368$.</p>
+        </section><section id="lagrange-interpolation-theory-and-applications" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Lagrange Interpolation Theory and Applications</span><a class="sec-link" href="#lagrange-interpolation-theory-and-applications" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 15</h4><p>PDF pp. 20–21</p>
+<p>Show that the form of the Lagrange fundamental polynomials $l_i(x)$ remains unchanged under a linear transformation $x = az + b$ ($a \ne 0$).</p>
+<p>The Lagrange fundamental polynomial is
+\[
+  l_i(x) = \frac{(x - x_0)\cdots(x - x_n)}{(x - x_i)\,\Omega'(x_i)} = \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)},
+\]
+where $\Omega(x) = (x - x_0)(x - x_1)\cdots(x - x_n)$.</p>
+<p>Let $x = az + b$, so that $x_i = az_i + b$ for $i = 0, 1, \dots, n$. Then
+$$\begin{aligned}
+  \Omega(x) &amp;= (x - x_0)(x - x_1)\cdots(x - x_n) \\
+            &amp;= \bigl[(az + b) - (az_0 + b)\bigr]\bigl[(az + b) - (az_1 + b)\bigr]\cdots\bigl[(az + b) - (az_n + b)\bigr] \\
+            &amp;= a^{n+1}(z - z_0)(z - z_1)\cdots(z - z_n) = a^{n+1}\,\tilde{\Omega}(z),
+\end{aligned}$$
+where $\tilde{\Omega}(z) = (z - z_0)(z - z_1)\cdots(z - z_n)$. Also,
+$$\begin{aligned}
+  \Omega'(x_i) &amp;= (x_i - x_0)(x_i - x_1)\cdots(x_i - x_{i-1})(x_i - x_{i+1})\cdots(x_i - x_n) \\
+               &amp;= a^n (z_i - z_0)(z_i - z_1)\cdots(z_i - z_{i-1})(z_i - z_{i+1})\cdots(z_i - z_n) \\
+               &amp;= a^n\,\tilde{\Omega}'(z_i).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (p. 21), $(x_i - x_{i+1})$ was written as $(x_i + x_{i+1})$ and the same symbol $\Omega$ was reused for the polynomial in $z$.</span></p>
+<p>Since $x - x_i = a(z - z_i)$, substituting into $l_i(x)$ yields
+\[
+  l_i(x) = \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)}
+         = \frac{a^{n+1}\,\tilde{\Omega}(z)}{a(z - z_i)\cdot a^n\,\tilde{\Omega}'(z_i)}
+         = \frac{a^{n+1}\,\tilde{\Omega}(z)}{a^{n+1}(z - z_i)\,\tilde{\Omega}'(z_i)}
+         = \frac{\tilde{\Omega}(z)}{(z - z_i)\,\tilde{\Omega}'(z_i)}.
+\]
+Thus, the form of the Lagrangian fundamental polynomials remains unchanged under the linear transformation $x = az + b$.</p>
+<h4 class="prob-h">Problem 16</h4><p>PDF pp. 21–22</p>
+<p>Prove that $\displaystyle\sum_{i=0}^{n} l_i(x) = 1$ using partial fraction decomposition.</p>
+<p>Let $\Omega(x) = (x - x_0)(x - x_1)\cdots(x - x_n)$. Decomposing $\dfrac{1}{\Omega(x)}$ into partial fractions:
+\[
+  \frac{1}{\Omega(x)} = \frac{1}{(x - x_0)\cdots(x - x_n)} = \frac{A_0}{x - x_0} + \frac{A_1}{x - x_1} + \cdots + \frac{A_r}{x - x_r} + \cdots + \frac{A_n}{x - x_n}.
+\]
+Multiplying both sides by $\Omega(x)$:
+$$
+  A_0(x - x_1)\cdots(x - x_n) + A_1(x - x_0)(x - x_2)\cdots(x - x_n) + \cdots \\
+  + A_r(x - x_0)\cdots(x - x_{r-1})(x - x_{r+1})\cdots(x - x_n) + \cdots + A_n(x - x_0)\cdots(x - x_{n-1}) = 1. \tag{1}
+$$
+Putting $x = x_0, x_1, \dots, x_r, \dots, x_n$ in succession yields
+$$\begin{aligned}
+  A_0 &amp;= \frac{1}{(x_0 - x_1)\cdots(x_0 - x_n)}, \\
+  A_1 &amp;= \frac{1}{(x_1 - x_0)\cdots(x_1 - x_n)}, \\
+      &amp;\;\;\vdots \\
+  A_r &amp;= \frac{1}{(x_r - x_0)\cdots(x_r - x_{r-1})(x_r - x_{r+1})\cdots(x_r - x_n)}, \\
+      &amp;\;\;\vdots \\
+  A_n &amp;= \frac{1}{(x_n - x_0)\cdots(x_n - x_{n-1})}.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 22, the scan has a minor sign typo writing $(x_r + x_{r+1})$ instead of $(x_r - x_{r+1})$ in the expression for $A_r$.</span></p>
+<p>Substituting these coefficients back into $(1)$ gives
+\[
+  \frac{(x - x_1)\cdots(x - x_n)}{(x_0 - x_1)\cdots(x_0 - x_n)}
+  + \frac{(x - x_0)(x - x_2)\cdots(x - x_n)}{(x_1 - x_0)\cdots(x_1 - x_n)}
+  + \cdots
+  + \frac{(x - x_0)\cdots(x - x_{n-1})}{(x_n - x_0)\cdots(x_n - x_{n-1})} = 1,
+\]
+that is,
+\[
+  \sum_{i=0}^{n} l_i(x) = 1.
+\]</p>
+<h4 class="prob-h">Problem 17</h4><p>PDF p. 23</p>
+<p>Find the interpolating polynomial fitting the following table using Newton's forward difference formula:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$-1$</th><th>$0$</th><th>$1$</th><th>$2$</th></tr><tr><td>$f(x)$</td><td>$1$</td><td>$1$</td><td>$1$</td><td>$-3$</td></tr></table></div>
+<p><strong>Forward Difference Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$f(x) = y$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th></tr><tr><td>$-1$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-4$</td></tr><tr><td>$0$</td><td>$1$</td><td>$0$</td><td>$-4$</td><td></td></tr><tr><td>$1$</td><td>$1$</td><td>$-4$</td><td></td><td></td></tr><tr><td>$2$</td><td>$-3$</td><td></td><td></td><td></td></tr></table></div>
+<p>With $x_0 = -1$ and $h = 1$, we have $u = \dfrac{x - (-1)}{1} = x + 1$. Thus,
+$$\begin{aligned}
+  f(x) \simeq \phi_3(x) &amp;= 1 + (x+1)\cdot 0 + \frac{(x+1)x}{2!}\cdot 0 + \frac{(x+1)x(x-1)}{3!}\cdot (-4) \\
+                        &amp;= 1 - \frac{2}{3}x(x^2 - 1) \\
+                        &amp;= \frac{2}{3}(x - x^3) + 1.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical fix (p. 23): The scan writes $\frac{2}{3}(x - x^3) - 1$ on the final line; the constant term must be $+1$, as confirmed by $\phi_3(0) = 1$ and $\phi_3(2) = -3$.</span></p>
+<h4 class="prob-h">Problem 18</h4><p>PDF pp. 24–25</p>
+<p>Using Lagrange's interpolation formula, find $f(0.5)$ from the following table:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$0.0$</th><th>$0.2$</th><th>$0.4$</th><th>$0.6$</th></tr><tr><td>$f(x)$</td><td>$0.5403$</td><td>$0.3624$</td><td>$0.1700$</td><td>$-0.0292$</td></tr></table></div>
+<p>Lagrange's cubic interpolation polynomial is
+$$\begin{aligned}
+  f(x) \simeq \phi_3(x) &amp;= \frac{(x - 0.2)(x - 0.4)(x - 0.6)}{(0.0 - 0.2)(0.0 - 0.4)(0.0 - 0.6)}\times 0.5403 \\
+                        &amp;\quad + \frac{(x - 0.0)(x - 0.4)(x - 0.6)}{(0.2 - 0.0)(0.2 - 0.4)(0.2 - 0.6)}\times 0.3624 \\
+                        &amp;\quad + \frac{(x - 0.0)(x - 0.2)(x - 0.6)}{(0.4 - 0.0)(0.4 - 0.2)(0.4 - 0.6)}\times 0.1700 \\
+                        &amp;\quad + \frac{(x - 0.0)(x - 0.2)(x - 0.4)}{(0.6 - 0.0)(0.6 - 0.2)(0.6 - 0.4)}\times (-0.0292) \\
+                        &amp;= -\frac{(x - 0.2)(x - 0.4)(x - 0.6)}{0.048}\times 0.5403
+                         + \frac{x(x - 0.4)(x - 0.6)}{0.016}\times 0.3624 \\
+                        &amp;\quad + \frac{x(x - 0.2)(x - 0.6)}{-0.016}\times 0.1700
+                         + \frac{x(x - 0.2)(x - 0.4)}{0.048}\times (-0.0292).
+\end{aligned}$$
+Putting $x = 0.5$:
+$$\begin{aligned}
+  f(0.5) &amp;\simeq -\frac{0.3 \times 0.1 \times (-0.1)}{0.048}\times 0.5403
+          + \frac{0.5 \times 0.1 \times (-0.1)}{0.016}\times 0.3624 \\
+         &amp;\quad + \frac{0.5 \times 0.3 \times (-0.1)}{-0.016}\times 0.1700
+          + \frac{0.5 \times 0.3 \times 0.1}{0.048}\times (-0.0292) \\
+         &amp;= 0.03376875 - 0.11325 + 0.159375 - 0.009125 \\
+         &amp;\simeq 0.07077.
+\end{aligned}$$</p>
+        </section><section id="inverse-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Inverse Interpolation</span><a class="sec-link" href="#inverse-interpolation" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 21</h4><p>PDF pp. 25–26</p>
+<p>Find the value of $x$ corresponding to $y = 0.531$ using Lagrange's inverse interpolation formula:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$1$</th><th>$2$</th><th>$4$</th><th>$7$</th></tr><tr><td>$y$</td><td>$0$</td><td>$0.301$</td><td>$0.602$</td><td>$0.845$</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> Problem 20 is skipped in the source PDF numbering, and Problem 19 appears after Problem 22 (on pp. 30–31).</span></p>
+<p>Treating $x$ as a function of $y$, $x = F(y)$:
+$$\begin{aligned}
+  x = F(y) &amp;\simeq \frac{(y - 0.301)(y - 0.602)(y - 0.845)}{(0 - 0.301)(0 - 0.602)(0 - 0.845)}\times 1 \\
+           &amp;\quad + \frac{(y - 0)(y - 0.602)(y - 0.845)}{(0.301 - 0)(0.301 - 0.602)(0.301 - 0.845)}\times 2 \\
+           &amp;\quad + \frac{(y - 0)(y - 0.301)(y - 0.845)}{(0.602 - 0)(0.602 - 0.301)(0.602 - 0.845)}\times 4 \\
+           &amp;\quad + \frac{(y - 0)(y - 0.301)(y - 0.602)}{(0.845 - 0)(0.845 - 0.301)(0.845 - 0.602)}\times 7.
+\end{aligned}$$
+Substituting $y = 0.531$:
+$$\begin{aligned}
+  x = F(0.531) &amp;\simeq \frac{0.23 \times (-0.071) \times (-0.314)}{(-0.301)(-0.602)(-0.845)}
+                + \frac{0.531 \times (-0.071) \times (-0.314)}{0.301 \times (-0.301) \times (-0.544)}\times 2 \\
+               &amp;\quad + \frac{0.531 \times 0.23 \times (-0.314)}{0.602 \times 0.301 \times (-0.243)}\times 4
+                + \frac{0.531 \times 0.23 \times (-0.071)}{0.845 \times 0.544 \times 0.243}\times 7 \\
+               &amp;= -0.033488534 + 0.480375249 + 3.483715943 - 0.543396533 \\
+               &amp;\simeq 3.387206125.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Full-precision sum of the four rounded terms above is $3.387206125$; the unrounded exact value is $3.387206124$.</span></p>
+<h4 class="prob-h">Problem 22</h4><p>PDF pp. 27–29</p>
+<p>Find $x$ corresponding to $y = 6.303$ from the following table using successive approximation with Newton's backward difference formula.</p>
+<p><strong>Backward Difference Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y$</th><th>$\nabla y$</th><th>$\nabla^2 y$</th><th>$\nabla^3 y$</th><th>$\nabla^4 y$</th><th>$\nabla^5 y$</th><th>$\nabla^6 y$</th></tr><tr><td>$0.1$</td><td>$2.631$</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>$0.2$</td><td>$3.328$</td><td>$0.697$</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>$0.3$</td><td>$4.097$</td><td>$0.769$</td><td>$0.072$</td><td></td><td></td><td></td><td></td></tr><tr><td>$0.4$</td><td>$4.944$</td><td>$0.847$</td><td>$0.078$</td><td>$0.006$</td><td></td><td></td><td></td></tr><tr><td>$0.5$</td><td>$5.875$</td><td>$0.931$</td><td>$0.084$</td><td>$0.006$</td><td>$0$</td><td></td><td></td></tr><tr><td>$0.6$</td><td>$6.836$</td><td>$0.961$</td><td>$0.030$</td><td>$-0.054$</td><td>$-0.06$</td><td>$-0.06$</td><td></td></tr><tr><td>$0.7$</td><td>$8.013$</td><td>$1.177$</td><td>$0.216$</td><td>$0.186$</td><td>$0.24$</td><td>$0.30$</td><td>$0.36$</td></tr></table></div>
+<p>Let $u = \dfrac{x - x_6}{h}$, so that $x = x_6 + uh$, where $x_6 = 0.7$, $y_6 = 8.013$, and $h = 0.1$.</p>
+<p>Rearranging Newton's backward difference formula gives the iteration scheme:
+$$\begin{aligned}
+  u^{(1)} &amp;= \frac{y - y_6}{\nabla y_6} = \frac{6.303 - 8.013}{1.177} \simeq -1.452846. \\[0.4em]
+  u^{(2)} &amp;= u^{(1)} - \frac{u^{(1)}(u^{(1)}+1)}{2!}\cdot\frac{\nabla^2 y_6}{\nabla y_6} \\
+          &amp;= -1.452846 - \frac{(-1.452846)(-0.452846)}{2}\cdot\frac{0.216}{1.177} \\
+          &amp;= -1.513215. \\[0.4em]
+  u^{(3)} &amp;= u^{(1)} - \frac{u^{(2)}(u^{(2)}+1)}{2!}\cdot\frac{\nabla^2 y_6}{\nabla y_6}
+                     - \frac{u^{(2)}(u^{(2)}+1)(u^{(2)}+2)}{3!}\cdot\frac{\nabla^3 y_6}{\nabla y_6} \\
+          &amp;= -1.452846 - \frac{(-1.513215)(-0.513215)}{2}\cdot\frac{0.216}{1.177} \\
+          &amp;\quad - \frac{(-1.513215)(-0.513215)(0.486785)}{6}\cdot\frac{0.186}{1.177} \\
+          &amp;= -1.452846 - 0.071260238 - 0.009956859 \\
+          &amp;= -1.534063. \\[0.4em]
+  u^{(4)} &amp;= u^{(1)} - \frac{u^{(3)}(u^{(3)}+1)}{2!}\cdot\frac{\nabla^2 y_6}{\nabla y_6}
+                     - \frac{u^{(3)}(u^{(3)}+1)(u^{(3)}+2)}{3!}\cdot\frac{\nabla^3 y_6}{\nabla y_6} \\
+          &amp;\quad - \frac{u^{(3)}(u^{(3)}+1)(u^{(3)}+2)(u^{(3)}+3)}{4!}\cdot\frac{\nabla^4 y_6}{\nabla y_6} \\
+          &amp;= -1.542831. \\[0.4em]
+  u^{(5)} &amp;= u^{(1)} - \frac{u^{(4)}(u^{(4)}+1)}{2!}\cdot\frac{\nabla^2 y_6}{\nabla y_6}
+                     - \frac{u^{(4)}(u^{(4)}+1)(u^{(4)}+2)}{3!}\cdot\frac{\nabla^3 y_6}{\nabla y_6} \\
+          &amp;\quad - \frac{u^{(4)}(u^{(4)}+1)(u^{(4)}+2)(u^{(4)}+3)}{4!}\cdot\frac{\nabla^4 y_6}{\nabla y_6} \\
+          &amp;\quad - \frac{u^{(4)}(u^{(4)}+1)(u^{(4)}+2)(u^{(4)}+3)(u^{(4)}+4)}{5!}\cdot\frac{\nabla^5 y_6}{\nabla y_6} \\
+          &amp;= -1.547168. \\[0.4em]
+  u^{(6)} &amp;= -1.550259.
+\end{aligned}$$
+Therefore,
+\[
+  x = x_6 + u^{(6)} h = 0.7 + (-1.550259)\times 0.1 = 0.5449741.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the scan (p. 29), the minus sign before $1.550259$ was omitted when writing $0.7 + (1.550259)\times 0.1 = 0.5449741$. Also note that in the scan on p. 28, $\nabla y_6$ was momentarily omitted from the denominator of the formula line for $u^{(2)}$ though included in the numerical substitution. Recomputing strictly from the table without intermediate rounding gives $u^{(5)} \approx -1.547430$, $u^{(6)} \approx -1.550309$, and $x \approx 0.5449691$.</span></p>
+        </section><section id="partial-fraction-decomposition-via-lagrange-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Partial Fraction Decomposition via Lagrange Interpolation</span><a class="sec-link" href="#partial-fraction-decomposition-via-lagrange-interpolation" aria-label="Link to this section">#</a></h2>
+          <h4 class="prob-h">Problem 19</h4><p>PDF pp. 30–31</p>
+<p>Resolve the rational function
+\[
+  f(x) = \frac{x^2 + 6x + 1}{x^4 - 10x^3 + 23x^2 + 10x - 24}
+\]
+into partial fractions using Lagrange's interpolation formula.</p>
+<p>Let $q(x) = x^4 - 10x^3 + 23x^2 + 10x - 24$. Factoring $q(x)$:
+$$\begin{aligned}
+  q(x) &amp;= x^3(x - 1) - 9x^2(x - 1) + 14x(x - 1) + 24(x - 1) \\
+       &amp;= (x - 1)(x^3 - 9x^2 + 14x + 24) \\
+       &amp;= (x - 1)\bigl\{x^2(x + 1) - 10x(x + 1) + 24(x + 1)\bigr\} \\
+       &amp;= (x - 1)(x + 1)(x^2 - 10x + 24) \\
+       &amp;= (x - 1)(x + 1)(x - 6)(x - 4).
+\end{aligned}$$
+Let $g(x) = x^2 + 6x + 1$. Evaluating $g(x)$ at the four roots $-1, 1, 4, 6$ of $q(x)$:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$-1$</th><th>$1$</th><th>$4$</th><th>$6$</th></tr><tr><td>$g(x)$</td><td>$-4$</td><td>$8$</td><td>$41$</td><td>$73$</td></tr></table></div>
+<p>Since $\deg g(x) = 2 &lt; 3$, Lagrange's interpolation formula reproduces $g(x)$ exactly:
+$$\begin{aligned}
+  g(x) &amp;= \frac{(x - 1)(x - 4)(x - 6)}{(-2)(-5)(-7)}(-4)
+        + \frac{(x + 1)(x - 4)(x - 6)}{(2)(-3)(-5)}(8) \\
+       &amp;\quad + \frac{(x + 1)(x - 1)(x - 6)}{(5)(3)(-2)}(41)
+        + \frac{(x + 1)(x - 1)(x - 4)}{(7)(5)(2)}(73) \\
+       &amp;= \frac{4}{70}(x - 1)(x - 4)(x - 6)
+        + \frac{4}{15}(x + 1)(x - 4)(x - 6) \\
+       &amp;\quad - \frac{41}{30}(x + 1)(x - 1)(x - 6)
+        + \frac{73}{70}(x + 1)(x - 1)(x - 4).
+\end{aligned}$$
+Dividing both sides by $q(x) = (x + 1)(x - 1)(x - 4)(x - 6)$ yields
+\[
+  f(x) = \frac{4}{70(x + 1)} + \frac{4}{15}\cdot\frac{1}{x - 1} - \frac{41}{30}\cdot\frac{1}{x - 4} + \frac{73}{70}\cdot\frac{1}{x - 6}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Note that $\dfrac{4}{70} = \dfrac{2}{35}$ in lowest terms.</span></p>
+        </section>

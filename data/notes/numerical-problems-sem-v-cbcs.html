@@ -1,0 +1,226 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Numerical Problems</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> Numerical Analysis — Solved Problems<br>
+   Visva-Bharati University $\cdot$ B.Sc. Semester V (CBCS)<br>
+  </p>
+<h4 class="prob-h">Problem 1</h4><p>Find the decimal equivalent to the following floating-point machine numbers:</p>
+<ol class="note-list"><li>$0\;\; 01111111111\;\; 0101001100\cdots 0000$   (IEEE 754 double precision, 11-bit exponent with bias $1023$)
+
+  <strong>Solution.</strong>Here the sign bit is $s = 0$, the biased exponent is
+  $$\begin{aligned}
+    c &amp;= 0\times 2^{10} + 1\times 2^{9} + 1\times 2^{8} + 1\times 2^{7} + 1\times 2^{6} \\
+      &amp;\quad + 1\times 2^{5} + 1\times 2^{4} + 1\times 2^{3} + 1\times 2^{2} + 1\times 2^{1} + 1\times 2^{0} \\
+      &amp;= 512 + 256 + 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 1023.
+  \end{aligned}$$
+  The fractional (mantissa) part is
+  $$\begin{aligned}
+    f &amp;= 0\times 2^{-1} + 1\times 2^{-2} + 0\times 2^{-3} + 1\times 2^{-4} + 0\times 2^{-5} \\
+      &amp;\quad + 0\times 2^{-6} + 1\times 2^{-7} + 1\times 2^{-8} + 0 \\
+      &amp;= \frac{1}{4} + \frac{1}{16} + \frac{1}{128} + \frac{1}{256} = 0.32421875.
+  \end{aligned}$$
+  Hence the equivalent decimal number is
+  \[
+    (-1)^{0} \times 2^{c - 1023} \times (1 + f) = 2^{0} \times 1.32421875 = 1.32421875.
+  \]</li><li>$1\;\; 10000100\;\; 10100001111000\cdots 000$   (IEEE 754 single precision, 8-bit exponent with bias $127$)
+
+  <strong>Solution.</strong>Here the sign bit is $s = 1$, the biased exponent is
+  $$\begin{aligned}
+    c &amp;= 1\times 2^{7} + 0\times 2^{6} + 0\times 2^{5} + 0\times 2^{4} + 0\times 2^{3} \\
+      &amp;\quad + 1\times 2^{2} + 0\times 2^{1} + 0\times 2^{0} \\
+      &amp;= 128 + 4 = 132.
+  \end{aligned}$$
+  The fractional (mantissa) part is
+  $$\begin{aligned}
+    f &amp;= 1\times 2^{-1} + 0\times 2^{-2} + 1\times 2^{-3} + 0\times 2^{-4} + 0\times 2^{-5} \\
+      &amp;\quad + 0\times 2^{-6} + 0\times 2^{-7} + 1\times 2^{-8} + 1\times 2^{-9} \\
+      &amp;\quad + 1\times 2^{-10} + 1\times 2^{-11} + 0 \\
+      &amp;= 0.632324218.
+  \end{aligned}$$
+  Hence the equivalent decimal number is
+  $$\begin{aligned}
+    (-1)^{1} \times 2^{132 - 127} \times (1 + f)
+      &amp;= (-1) \times 2^{5} \times 1.632324218 \\
+      &amp;= -52.23437498.
+  \end{aligned}$$
+  <span class="ednote"><span class="ednote-lbl">Remark:</span> Using the exact value $f = 0.63232421875$ (without truncating the last two digits), the exact decimal equivalent is $-32 \times 1.63232421875 = -52.234375$.</span></li></ol>
+<h4 class="prob-h">Problem 2</h4><p>Round off the following to $5$ significant digits:</p>
+<p><strong>Solution.</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Given Number</strong></th><th><strong>Rounded (5 sig. figs.)</strong></th></tr><tr><td>$46.2187$</td><td>$46.219$</td></tr><tr><td>$0.02625254$</td><td>$0.026253$</td></tr><tr><td>$0.00345261$</td><td>$0.0034526$</td></tr><tr><td>$-100.537$</td><td>$-100.54$</td></tr><tr><td>$2.015780$</td><td>$2.0158$</td></tr></table></div>
+<h4 class="prob-h">Problem 3</h4><p>Evaluate the following differences of square roots:</p>
+<ol class="note-list"><li>Find the value of $\sqrt{2.07} - \sqrt{1.75}$ correct to three significant figures.
+
+  <strong>Solution.</strong>
+  \[
+    \sqrt{2.07} - \sqrt{1.75} = 1.438749457 - 1.322875656 = 0.115873801.
+  \]
+  Rounding to $3$ significant digits gives $0.116$.</li><li>Calculate $\sqrt{203} - \sqrt{197}$ correct to four significant figures giving the necessary steps.
+
+  <strong>Solution.</strong>
+  \[
+    \sqrt{203} - \sqrt{197} = 14.24780685 - 14.03566885 = 0.212138.
+  \]
+  Rounding this number to $4$ significant digits gives $0.2121$.</li></ol>
+<h4 class="prob-h">Problem 4</h4><p>Find the absolute, relative, and percentage error if $\dfrac{4}{3}$ is approximated by $1.333$.</p>
+<p><strong>Solution.</strong>Let the true value be $x_T = \dfrac{4}{3}$ and the approximate value be $x_A = 1.333$.
+$$\begin{aligned}
+  \text{Absolute error, } E_A &amp;= |x_T - x_A| = \left|\frac{4}{3} - 1.333\right| = 3.333333333 \times 10^{-4}. \\[4pt]
+  \text{Relative error, } E_R &amp;= \frac{E_A}{|x_T|} = \frac{3.333333333 \times 10^{-4}}{4/3} = 2.5 \times 10^{-4}. \\[4pt]
+  \text{Percentage error}       &amp;= E_R \times 100 = 2.5 \times 10^{-4} \times 100 = 0.025\%.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 5</h4><p>If the value of $\pi$ is taken as $3.14$ in place of $\dfrac{22}{7}$, find the absolute, relative, and percentage errors.</p>
+<p><strong>Solution.</strong>Let $x_T = \dfrac{22}{7}$ and $x_A = 3.14$.
+$$\begin{aligned}
+  \text{Absolute error, } E_A &amp;= |x_T - x_A| = \left|\frac{22}{7} - 3.14\right| = 2.857142857 \times 10^{-3}. \\[4pt]
+  \text{Relative error, } E_R &amp;= \frac{2.857142857 \times 10^{-3}}{22/7} = 9.090909091 \times 10^{-4}. \\[4pt]
+  \text{Percentage error}       &amp;= 9.090909091 \times 10^{-4} \times 100 = 0.09090909\%.
+\end{aligned}$$</p>
+<h4 class="prob-h">Problem 7</h4><p>Find the number of significant figures in $40.129$, given its absolute error is $0.5 \times 10^{-1}$.</p>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> This problem appears immediately before Problem 6 in the original handwritten notes.</span></p>
+<p><strong>Solution.</strong>Given
+\[
+  E_A = 0.5 \times 10^{-1} = \frac{1}{2} \times 10^{-1} \le \frac{1}{2} \times 10^{-1}.
+\]
+Using the bound $E_A \le \dfrac{1}{2} \times 10^{m - n + 1}$, where $m$ is the place value of the leading nonzero digit ($m = 1$ for the tens digit $4$ in $40.129$):
+\[
+  m - n + 1 = -1 \implies 1 - n + 1 = -1 \implies n = 3.
+\]
+Therefore, the correct number of significant figures is $3$.</p>
+<h4 class="prob-h">Problem 6</h4><p>Round off the number $4.5126$ to four significant figures and find the relative percentage error.</p>
+<p><strong>Solution.</strong>Rounding $4.5126$ to $4$ significant digits gives $4.513$.
+$$\begin{aligned}
+  E_A &amp;= |4.5126 - 4.513| = 4 \times 10^{-4}. \\[4pt]
+  E_R &amp;= \frac{4 \times 10^{-4}}{|4.5126|} = 8.864069494 \times 10^{-5}. \\[4pt]
+  \text{Relative percentage error} &amp;= 8.864069494 \times 10^{-5} \times 100 = 8.864069494 \times 10^{-3}\%.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The original handwritten line omits the $\%$ sign after $8.864069494 \times 10^{-3}$.</span></p>
+<h4 class="prob-h">Problem 8</h4><p>Determine the number of correct digits in the number $1.2506$ with given relative error $0.1$.</p>
+<p><strong>Solution.</strong>We have
+\[
+  E_R = 0.1 = 1 \times 10^{-1} \le \frac{1}{1} \times \left(\frac{1}{10}\right)^{1}.
+\]
+Using the criterion $E_R \le \dfrac{1}{d_1} \times \left(\dfrac{1}{10}\right)^{n-1}$ (where $d_1 = 1$ is the first significant digit of $1.2506$):
+\[
+  n - 1 = 1 \implies n = 2.
+\]
+Hence the number of correct significant digits is $2$.</p>
+<h4 class="prob-h">Problem 9</h4><p>If a number $0.00012$ is approximated by $0.00008$, then find the number of significant digits for such approximation.</p>
+<p><strong>Solution.</strong>The absolute error is
+\[
+  E_A = |0.00012 - 0.00008| = 4 \times 10^{-5}.
+\]
+The relative error is
+\[
+  E_R = \frac{4 \times 10^{-5}}{0.00012} = 0.33 = 0.033 \times 10 &lt; \frac{1}{8} \times \left(\frac{1}{10}\right)^{-1},
+\]
+where $8$ is the first significant digit of the approximate number $0.00008$. Comparing with $E_R \le \dfrac{1}{d_1} \times \left(\dfrac{1}{10}\right)^{n-1}$ gives
+\[
+  n - 1 = -1 \implies n = 0.
+\]
+Hence the number of correct significant digits is $0$.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Exact value: $E_R = 1/3 \approx 0.3333$. Since $\frac{1}{8}\times 10^{1-n}$ equals $0.125 &lt; 0.3333$ for $n=1$ and $1.25 &gt; 0.3333$ for $n=0$, the conclusion $n = 0$ holds. Crossed-out intermediate scratchwork from the original page is omitted.</span></p>
+<h4 class="prob-h">Problem 10</h4><p>Calculate the relative error in computation of $x - y$ for $x = 8.31$, $y = 5.23$ having absolute errors $\Delta x = 0.003$ and $\Delta y = 0.002$.</p>
+<p><strong>Solution.</strong>In the handwritten solution, the absolute error in computing $x - y$ is taken as
+\[
+  \Delta x - \Delta y = 0.003 - 0.002 = 0.001,
+\]
+giving the relative error
+\[
+  \frac{0.001}{x - y} = \frac{0.001}{8.31 - 5.23} = \frac{0.001}{3.08} = 3.246753247 \times 10^{-4}.
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> For the <em>maximum</em> (worst-case) error bound in a difference, absolute errors add: $|\Delta(x - y)|_{\max} = |\Delta x| + |\Delta y| = 0.003 + 0.002 = 0.005$, yielding a maximum relative error of $0.005 / 3.08 \approx 1.6234 \times 10^{-3}$.</span></p>
+<h4 class="prob-h">Problem 11</h4><p>If $u = \dfrac{x^2 y^3}{z}$ and errors in $x, y, z$ are $0.005$, $0.001$, $0.002$ respectively at $x = y = z = 0.1$, compute the maximum absolute and relative errors for evaluating $u$.</p>
+<p><strong>Solution.</strong>Let $f(x, y, z) = u = \dfrac{x^2 y^3}{z}$. Computing the partial derivatives at $x = y = z = 0.1$:
+$$\begin{aligned}
+  \frac{\partial f}{\partial x} &amp;= \frac{2xy^3}{z}
+    &amp;&amp;\implies \left.\frac{\partial f}{\partial x}\right|_{(0.1,0.1,0.1)} = \frac{2(0.1)(0.1)^3}{0.1} = 2 \times 10^{-3}, \\[4pt]
+  \frac{\partial f}{\partial y} &amp;= \frac{3x^2 y^2}{z}
+    &amp;&amp;\implies \left.\frac{\partial f}{\partial y}\right|_{(0.1,0.1,0.1)} = \frac{3(0.1)^2(0.1)^2}{0.1} = 3 \times 10^{-3}, \\[4pt]
+  \frac{\partial f}{\partial z} &amp;= -\frac{x^2 y^3}{z^2}
+    &amp;&amp;\implies \left.\frac{\partial f}{\partial z}\right|_{(0.1,0.1,0.1)} = -\frac{(0.1)^2(0.1)^3}{(0.1)^2} = -1 \times 10^{-3}.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The original handwritten line drops the minus sign when writing $\partial f/\partial z = 1\times 10^{-3}$, though the absolute value $|\partial f/\partial z| = 1\times 10^{-3}$ is used correctly below.</span></p>
+<p>The maximum absolute error is bounded by
+$$\begin{aligned}
+  |\Delta u| &amp;\le |\Delta x|\left|\frac{\partial f}{\partial x}\right| + |\Delta y|\left|\frac{\partial f}{\partial y}\right| + |\Delta z|\left|\frac{\partial f}{\partial z}\right| \\
+             &amp;= (0.005 \times 2 \times 10^{-3}) + (0.001 \times 3 \times 10^{-3}) + (0.002 \times 10^{-3}) \\
+             &amp;= 1 \times 10^{-5} + 3 \times 10^{-6} + 2 \times 10^{-6} \\
+             &amp;= 1 \times 10^{-5} + 0.3 \times 10^{-5} + 0.2 \times 10^{-5} = 1.5 \times 10^{-5}.
+\end{aligned}$$
+The maximum relative error is bounded by
+$$\begin{aligned}
+  \left|\frac{\Delta u}{u}\right| &amp;\le 2\left|\frac{\Delta x}{x}\right| + 3\left|\frac{\Delta y}{y}\right| + \left|\frac{\Delta z}{z}\right| \\
+                                  &amp;= 2 \times 0.05 + 3 \times 0.01 + 0.02 \\
+                                  &amp;= 0.1 + 0.03 + 0.02 = 0.15.
+\end{aligned}$$
+Thus, the maximum absolute error is $1.5 \times 10^{-5}$ and the maximum relative error is $0.15$.</p>
+<h4 class="prob-h">Problem 12</h4><p>Find the error in calculating the area of a circle of radius $5$ when the error in the radius is $0.1$.</p>
+<p><strong>Solution.</strong>The area of a circle of radius $r$ is $A = \pi r^2$, so $\dfrac{dA}{dr} = 2\pi r$. Using the first-order differential approximation:
+\[
+  |\Delta A| = \left|\frac{dA}{dr}\right| |\Delta r| = |2\pi \times 5| \times 0.1 = \pi.
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The handwritten page also contains a crossed-out exact difference computation $|25\pi - 24.01\pi| = 0.99\pi \approx 3.1114$ (using $\pi \approx 22/7$).</span></p>
+<h4 class="prob-h">Problem 13</h4><p>Suppose $F$ is a function of four different measurable quantities $x, y, u, v$ such that $F = \dfrac{x^p y^q}{u^r v^s}$. Find an upper limit of the relative error in the measure of $F$. Verify the formula for $W = x^3 y^{-3/2}$, where $x_0, y_0$ are the approximate values of $x, y$ respectively and $\Delta x_0, \Delta y_0$ are the absolute errors in them.</p>
+<p><strong>Solution.</strong>Given $F = \dfrac{x^p y^q}{u^r v^s}$, taking logarithms on both sides gives
+\[
+  \log F = p\log x + q\log y - r\log u - s\log v.
+\]
+Taking differentials and applying the triangle inequality yields the upper limit of the relative error:
+\[
+  \left|\frac{\Delta F}{F}\right| \le \left|p\frac{\Delta x}{x}\right| + \left|q\frac{\Delta y}{y}\right| + \left|r\frac{\Delta u}{u}\right| + \left|s\frac{\Delta v}{v}\right|.
+\]
+<em>Verification for $W = x^3 y^{-3/2}$:</em> Taking logarithms gives
+\[
+  \log W = 3\log x - \frac{3}{2}\log y.
+\]
+Differentiating:
+\[
+  \frac{\Delta W}{W} = 3\frac{\Delta x}{x} - \frac{3}{2}\frac{\Delta y}{y}.
+\]
+Applying the triangle inequality at $(x_0, y_0)$:
+\[
+  \left|\frac{\Delta W}{W}\right| \le 3\left|\frac{\Delta x_0}{x_0}\right| + \frac{3}{2}\left|\frac{\Delta y_0}{y_0}\right|.
+\]
+This matches the general formula with $p = 3$, $q = -\frac{3}{2}$, and $r = s = 0$.</p>
+<h4 class="prob-h">Problem 14</h4><p>Approximate arithmetic operations:</p>
+<ol class="note-list"><li>Find the sum of the approximate numbers $4.5627$, $1.253$, $2.56$, $1.0534$, which are correct to the significant digits given.
+
+  <strong>Solution.</strong>Rounding the numbers with more than three decimal places to three decimal places:
+  \[
+    4.563,\quad 1.253,\quad 1.053,\quad (\text{keeping } 2.56).
+  \]
+  Adding the numbers:
+  \[
+    4.563 + 1.253 + 1.053 + 2.56 = 9.429.
+  \]
+  Rounding off the obtained sum to one decimal place (one fewer than the least number of decimal places, $2$):
+  \[
+    9.4.
+  \]</li><li>Obtain the product of the approximate numbers $17.2835$, $0.03546$, $7.99$, which are correct up to the indicated number of digits.
+
+  <strong>Solution.</strong>Rounding off the first two numbers to three decimal places gives $17.284$ and $0.035$. Multiplying them:
+  \[
+    17.284 \times 0.035 \times 7.99 = 4.8334706.
+  \]
+  Rounding off the obtained number to one decimal place gives $4.8$.
+  <span class="ednote"><span class="ednote-lbl">Remark:</span> Rounding $0.03546$ to three decimal places ($0.035$) discards a significant digit; the unrounded product is $17.2835 \times 0.03546 \times 7.99 \approx 4.8969 \approx 4.9$.</span></li><li>Find the approximate value of $517.187 \div 17.22$.
+
+  <strong>Solution.</strong>Rounding off $517.187$ to two decimal places gives $517.19$. Now,
+  \[
+    517.19 \div 17.22 \approx 30.03.
+  \]</li></ol>
+<h4 class="prob-h">Problem 15</h4><p>Find the smaller root of $0.001x^2 + 100.1x + 1000 = 0$ using the usual formula and round off to six significant figures, and compare with the correct answer $x = -100.0$.</p>
+<p><strong>Solution.</strong>For $0.001x^2 + 100.1x + 1000 = 0$, the quadratic formula gives
+$$\begin{aligned}
+  x &amp;= \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \\
+    &amp;= \frac{-100.1 \pm \sqrt{10020.01 - 4}}{2 \times 0.001} \\
+    &amp;= \frac{-100.1 \pm \sqrt{10016.01}}{0.002} \\
+    &amp;= \frac{-100.1 \pm 100.080018}{0.002}.
+\end{aligned}$$
+Smaller root:
+\[
+  x = \frac{-100.1 - 100.080018}{0.002} = -100090.009.
+\]
+Rounding off to six significant digits gives $-100090$.</p>
+<p>Comparing with the stated correct answer $x = -100.0$, we see that the error is very high.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> For $0.001x^2 + 100.1x + 1000 = 0$, the two exact roots are $x_1 = (-100.1 + 100.080018)/0.002 \approx -9.9910$ (smaller in magnitude) and $x_2 = (-100.1 - 100.080018)/0.002 \approx -100090.009$ (more negative). The stated comparison value $x = -100.0$ in the handwritten prompt appears to be a clerical typo for $-10.0$ (or from a related equation).</span></p>
+        </section>

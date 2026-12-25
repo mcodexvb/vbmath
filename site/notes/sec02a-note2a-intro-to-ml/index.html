@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Introduction to Machine Learning (Note 2A) · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Introduction to Machine Learning (Note 2A): typed notes for Visva-Bharati B.Sc. NEP · Semester II, with maths and figures. Covers Where classical methods fail?, Formal Definition, AI, ML, and Deep Learning, Why does ML work?, Is ML your best friend?, Types of Machine Learning.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/sec02a-note2a-intro-to-ml/">
+<meta property="og:title" content="Introduction to Machine Learning (Note 2A) · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Introduction to Machine Learning (Note 2A): typed notes for Visva-Bharati B.Sc. NEP · Semester II, with maths and figures. Covers Where classical methods fail?, Formal Definition, AI, ML, and Deep Learning, Why does ML work?, Is ML your best friend?, Types of Machine Learning.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/sec02a-note2a-intro-to-ml/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Introduction to Machine Learning (Note 2A) · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Introduction to Machine Learning (Note 2A)", "url": "https://vbmath.pages.dev/notes/sec02a-note2a-intro-to-ml/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Programming", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="sec02a-note2a-intro-to-ml">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=2">B.Sc. NEP · Semester II</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(11)</span></summary><ol><li class="toc-l3"><a href="#where-classical-methods-fail"><span class="toc-num">1</span><span>Where classical methods fail?</span></a></li><li class="toc-l2"><a href="#formal-definition"><span class="toc-num">1</span><span>Formal Definition</span></a></li><li class="toc-l2"><a href="#ai-ml-and-deep-learning"><span class="toc-num">2</span><span>AI, ML, and Deep Learning</span></a></li><li class="toc-l2"><a href="#why-does-ml-work"><span class="toc-num">3</span><span>Why does ML work?</span></a></li><li class="toc-l2"><a href="#is-ml-your-best-friend"><span class="toc-num">4</span><span>Is ML your best friend?</span></a></li><li class="toc-l2"><a href="#types-of-machine-learning"><span class="toc-num">5</span><span>Types of Machine Learning</span></a></li><li class="toc-l3"><a href="#supervised-learning"><span class="toc-num">5.1</span><span>Supervised Learning</span></a></li><li class="toc-l3"><a href="#unsupervised-learning"><span class="toc-num">5.2</span><span>Unsupervised Learning</span></a></li><li class="toc-l3"><a href="#reinforcement-learning"><span class="toc-num">5.3</span><span>Reinforcement Learning</span></a></li><li class="toc-l3"><a href="#semi-supervised-learning-and-self-supervised-learning"><span class="toc-num">5.4</span><span>Semi-Supervised Learning and Self-Supervised Learning</span></a></li><li class="toc-l3"><a href="#when-to-use-which-type"><span class="toc-num">5.5</span><span>When to use which type</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. NEP · Semester II · Programming</div>
+<h1>Introduction to Machine Learning (Note 2A)</h1>
+<p class="note-meta">11 sections · 7 figures · about 17 min read</p>
+<div class="note-tools"><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+
+</header>
+<div class="note-body">
+<section id="where-classical-methods-fail" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Where classical methods fail?</span><a class="sec-link" href="#where-classical-methods-fail" aria-label="Link to this section">#</a></h3>
+          <p> Introduction to Machine Learning<br>
+   Note No: SEC02A_Note2(A)<br>
+   Department of Mathematics, Visva-Bharati, Santiniketan</p>
+
+<p>Before machine learning, programming worked like this: a human wrote down every single rule a computer needed to follow. This is called rule-based programming or traditional programming. Want to build a spam filter? You would sit down and write rules like:</p>
+<ul class="note-list"><li>If the email contains the word ‘FREE MONEY’, mark it as spam.</li><li>If the sender is not in the contact list and the subject has exclamation marks, mark it as spam.</li><li>If the email mentions ‘Lottery’, definitely mark it as spam.</li></ul>
+<p>This works, for a while. But here is the problem. Spammers are clever. They start writing ‘FR33 M0N3Y’ instead of ‘FREE MONEY’. They learn to avoid your rules. So you add more rules. They adapt again. You adapt back. It becomes an arms race between your rules and the spammer's creativity, and you are always playing catch-up. Now imagine trying to write rules for face recognition. How would you write a rule that describes what a face looks like? You could say two eyes, a nose, a mouth, roughly oval shape. But what about faces in profile? What about faces half in shadow? What about the faces of babies versus those of elderly people? What about faces partially blocked by a hat or glasses? The rules explode in complexity, and they still fail constantly. This is the fundamental limitation of the traditional way. It requires human experts to anticipate every possible case and code every rule. For simple problems, it works. For the rich, messy complexity of the real world, it falls apart completely.</p><p>There are several well-identified failure modes of classical rule-based programming in complex domains.</p>
+<ul class="note-list"><li><strong>Complexity of the decision boundary.</strong> In image classification, the boundary between ‘cat’ and ‘not cat’ in pixel space is an extraordinarily complicated nonlinear surface. No finite set of explicit rules can describe it.</li><li><strong>Variability in the input.</strong> Speech recognition must work across accents, microphones, background noise, and speaking rates. The space of valid inputs is huge and continuously varying.</li><li><strong>Implicit knowledge.</strong> Much of what humans do depends on implicit knowledge that is very hard to articulate. A radiologist can look at an X-ray and notice something off without being able to say, at first, exactly what feature triggered the response. This kind of tacit expertise is difficult to extract and encode as rules.</li><li><strong>Brittleness.</strong> Rule-based systems tend to fail catastrophically at the boundary of their design assumptions, rather than gracefully degrading as conditions change.</li></ul>
+<p>Machine learning completely changes the entire script. Instead of writing rules by ourselves, we present the computer with thousands of examples and let it figure out the rules on its own. For a spam filter, instead of writing rules, we would collect ten thousand emails, label each one as ‘spam’ or ‘not spam’, and show them to a machine learning algorithm. The algorithm looks at all those emails, notices patterns (certain words, certain senders, certain structures) that correlate with spam, and builds its own model. Notice that we never wrote the rule if the email says ‘FR33 M0N3Y’. The machine found that pattern by itself. For face recognition, we should provide the algorithm millions of labelled images (this is a face, that is not a face). The algorithm learns, at a level far more detailed than any human could describe in words, what patterns of pixels tend to mean ‘face’. It would find patterns in eyes, in the distribution of light and shadow across skin, in the curve of a jawline.</p>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+<em>“Machine learning is essentially a form of applied statistics with increased emphasis on statistical estimation and decreased emphasis on hypothesis testing.”</em> – Ian Goodfellow, from <em>‘Deep Learning’</em> (2016)
+</div>
+        </section><section id="formal-definition" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Formal Definition</span><a class="sec-link" href="#formal-definition" aria-label="Link to this section">#</a></h2>
+          <p>The most famous formal definition of machine learning comes from Arthur Samuel, who coined the term in 1959:</p>
+<div class="thm-box"><strong>Defbox.</strong> 
+<em>“Machine learning is the field of study that gives computers the ability to learn without being explicitly programmed.”</em> – Arthur Samuel (1959)
+</div>
+<p>A more precise definition, often cited in textbooks, comes from Tom Mitchell:</p>
+<div class="thm-box"><strong>Defbox.</strong> 
+<em>“A computer program is said to learn from experience $E$ with respect to some class of tasks $T$ and performance measure $P$, if its performance at tasks in $T$, as measured by $P$, improves with experience $E$.”</em> – Tom Mitchell (1997)
+</div>
+<p>Let us break it down with an example. Suppose you want to build a system that recognizes handwritten digits:</p>
+<ul class="note-list"><li><strong>Task (T):</strong> Recognize handwritten digits from 0 to 9.</li><li><strong>Experience (E):</strong> Thousands of labeled images of handwritten digits.</li><li><strong>Performance (P):</strong> The percentage of digits the system gets right.</li></ul>
+<p>As you give the system more images (more experience), its accuracy (performance measure) at recognizing digits (the task) improves. That is machine learning, plain and simple.</p>
+<div class="thm-box thm-notebox"><strong>Note.</strong> 
+Arthur Samuel, the man who coined the term ‘machine learning’, demonstrated it in 1959 by building a checkers-playing program that improved with experience. The program eventually became good enough to beat a reasonably strong amateur player. He did this on an IBM 701 computer, which had less processing power than a modern digital thermometer.
+</div>
+        </section><section id="ai-ml-and-deep-learning" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">AI, ML, and Deep Learning</span><a class="sec-link" href="#ai-ml-and-deep-learning" aria-label="Link to this section">#</a></h2>
+          <p>People throw around terms like ‘Artificial Intelligence’, ‘Machine Learning’, and ‘Deep Learning’ as if they are synonyms. They are not.</p>
+<p><strong>Artificial Intelligence (AI)</strong> is the broadest concept. It refers to any technique that enables machines to mimic human intelligence. This includes rule-based systems, search algorithms, logic systems, and yes, machine learning.</p>
+<p><strong>Machine Learning (ML)</strong> is a subset of AI. It specifically refers to the family of techniques where machines learn from data rather than following hand-coded rules. All machine learning is AI, but not all AI is machine learning. A traditional chess program that uses search trees and heuristics is AI but not ML. A modern chess engine like AlphaZero that learned to play by playing millions of games against itself is both AI and ML.</p>
+<p><strong>Deep Learning (DL)</strong> is a subset of ML. It refers specifically to machine learning methods that use deep neural networks, which are loosely inspired by the structure of the human brain. Deep learning has driven most of the spectacular AI breakthroughs of the past decade including image recognition, voice assistants, ChatGPT, and self-driving cars all of which rely heavily on deep learning. But deep learning is not the only kind of ML, and for many practical problems, simpler ML methods work better.</p>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig1.svg" alt="Relationship between Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL): {AI}  {ML}  {DL}." width="256" height="256" loading="lazy" decoding="async"><figcaption>Relationship between Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL): $\mathrm{AI} \supset \mathrm{ML} \supset \mathrm{DL}$.</figcaption></figure>
+  
+        </section><section id="why-does-ml-work" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Why does ML work?</span><a class="sec-link" href="#why-does-ml-work" aria-label="Link to this section">#</a></h2>
+          <p>Machine learning is not a new idea. Many of the core algorithms we use today were developed in the 1950s, 1960s, and 1980s. So why is it only now, in the 2020s, that ML is transforming every industry. Three things changed:</p>
+<ul class="note-list"><li><strong>Big sample size of data</strong></li></ul>
+<p>ML algorithms get better with more data, and we now have staggering amounts of data. In 2023, humanity generated approximately 2.5 quintillion bytes of data every single day. Every photograph you take, every Google search you make, every like you give on Instagram, every Uber ride you take – all of it becomes data. In 1959, when Arthur Samuel was playing checkers on his IBM 701, he had access to a tiny trickle of data. Today's ML researchers drink from a firehose.</p>
+<div class="thm-box thm-histbox"><strong>History.</strong> 
+Google Translate processes over 100 billion words per day across 133 languages. The reason it keeps improving is that every time a bilingual human user corrects a translation, that correction becomes training data for the system. The system literally learns from its mistakes in real time.
+</div>
+<ul class="note-list"><li><strong>Computing power</strong></li></ul>
+<p>Training a large ML model requires doing billions or trillions of mathematical operations. Modern computers, especially Graphics Processing Units (GPUs) repurposed for ML, can do these operations at speeds that would have been unimaginable two decades ago. A modern NVIDIA GPU can perform thousands of operations through parallel computing. The same deep learning model that would have taken years to train on a 2000-era computer can be trained in hours today.</p>
+<div class="thm-box thm-histbox"><strong>History.</strong> 
+The GPU was originally invented to render video game graphics, because games need to compute millions of pixel colors simultaneously. It turns out that training neural networks requires the same kind of massive parallel computation. When researchers realized this in the early 2010s, it set off the modern deep learning revolution.
+</div>
+<ul class="note-list"><li><strong>Better algorithms, open documentation and availability</strong></li></ul>
+<p>The algorithms themselves have improved enormously. Researchers have found smarter ways to train models, avoid common failure modes, and transfer knowledge from one problem to another. Equally important, a culture of open publication means that breakthroughs spread quickly. When a team at Google discovers an important new technique, they often publish a paper that the whole world can read and build upon. The ML community is remarkably open compared to many other fields.</p>
+<div class="thm-box thm-notebox"><strong>Note.</strong> 
+For a gripping account of the deep learning revolution, read <em>‘The Deep Learning Revolution’</em> by Terrence Sejnowski (2018). Sejnowski was one of the pioneers of neural networks and he writes about the field as a resident who lived through the winters and the summers.
+</div>
+        </section><section id="is-ml-your-best-friend" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Is ML your best friend?</span><a class="sec-link" href="#is-ml-your-best-friend" aria-label="Link to this section">#</a></h2>
+          <p>Before we go any further into theory, let us just spend a moment appreciating how thoroughly ML has already woven itself into everyday life. You probably used machine learning before you finished brushing your teeth this morning.</p>
+<ul class="note-list"><li><strong>Checked your phone?</strong> Face ID or fingerprint recognition is ML-powered biometric authentication.</li><li><strong>Scrolled Instagram?</strong> The order of posts you see is determined by a recommendation algorithm trained on millions of users' behavior.</li><li><strong>Googled something?</strong> Google's search ranking algorithm uses ML to decide which pages are most relevant to your query.</li><li><strong>Received an email?</strong> The spam filter that kept your inbox mostly clean used ML to classify messages.</li><li><strong>Listened to music?</strong> Spotify's Discover Weekly uses collaborative filtering (an ML technique) to recommend songs based on listening patterns of users similar to you.</li><li><strong>Ordered food?</strong> The estimated delivery time on Swiggy or Zomato is a machine learning prediction based on traffic, restaurant load, and historical delivery times.</li></ul>
+<p>And, still we have not even moved to medicine, climate science, fraud detection, or autonomous vehicles. Machine learning is not coming. It is already here, already making millions of tiny decisions that shape your day. The question is no longer whether it matters. The question is whether you understand it well enough to use it wisely.</p>
+        </section><section id="types-of-machine-learning" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Types of Machine Learning</span><a class="sec-link" href="#types-of-machine-learning" aria-label="Link to this section">#</a></h2>
+          <figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig2.svg" alt="Taxonomy of Machine Learning: Unsupervised, Reinforcement, and Supervised Learning with representative tasks and applications." width="696" height="234" loading="lazy" decoding="async"><figcaption>Taxonomy of Machine Learning: Unsupervised, Reinforcement, and Supervised Learning with representative tasks and applications.</figcaption></figure>
+  
+<p>We now discuss about the fundamentally different ways machines can learn, and we meet supervised learning, unsupervised learning, and reinforcement learning – three strategies as different from each other as studying with a teacher, exploring the world alone, and learning through trial and error.</p>
+<p>Imagine you are teaching a child to recognize animals. You could do it three ways:</p>
+<p><strong>Method 1 (Supervised):</strong> You show the child a hundred pictures. For each one, you tell them what it is. `This is a cat. This is a dog. This is a parrot.' After enough examples, the child learns to recognize animals on their own. You supervised the learning by providing labels.</p>
+<p><strong>Method 2 (Unsupervised):</strong> You put a hundred pictures on the floor and leave. The child groups them based on similarities they notice. They may form a group of furry things, a group of feathered things, and a group of scaly things. They do not know names like ‘cat’ or ‘dog’, but they have still found patterns in the data.</p>
+<p><strong>Method 3 (Reinforcement):</strong> A child is placed in a room with different animals. When the child behaves correctly, like gently petting a dog, there is a reward. When the child behaves incorrectly, like trying to touch a lion, there is a penalty. Over time, the child learns by trial and error to choose actions that give more reward. (This has been a serious example, the penalty can be so harsh that the subject may not get a second chance to learn – imagine touching a Cobra.)</p>
+<p>These three strategies map almost perfectly onto the three major types of machine learning.</p>
+        </section><section id="supervised-learning" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Supervised Learning</span><a class="sec-link" href="#supervised-learning" aria-label="Link to this section">#</a></h3>
+          <p>Supervised learning is by far the most commonly used type of machine learning in practical applications today. The word ‘supervised’ refers to the fact that during training, the algorithm has access to labeled examples: inputs paired with their correct outputs. In supervised learning, you have a dataset where each example consists of</p>
+<ul class="note-list"><li><strong>Input features ($X$):</strong> The information you give the model. For example, the size of a house, the number of bedrooms, the neighborhood.</li><li><strong>Output label ($y$):</strong> The correct answer you want the model to learn. For example, the price of the house.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig3.svg" alt="Workflow of supervised learning: labeled training data trains the learning algorithm to produce a predictive model, which maps new unseen data to predictions." width="469" height="225" loading="lazy" decoding="async"><figcaption>Workflow of supervised learning: labeled training data trains the learning algorithm to produce a predictive model, which maps new unseen data to predictions.</figcaption></figure>
+  
+<p>The algorithm's job is to find a function $f$ such that $f(X)$ is approximately equal to $y$. In other words, it is trying to learn the mapping from inputs to outputs. There are two main objectives of supervised learning, and the distinction depends on the nature of the output:</p>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig4.svg" alt="Regression: fitting a continuous function (best-fit line) to observed input&amp;ndash;output data points (x, y)." width="225" height="173" loading="lazy" decoding="async"><figcaption>Regression: fitting a continuous function (best-fit line) to observed input–output data points $(x, y)$.</figcaption></figure>
+  
+<h4 class="note-h4">Regression – Predicting Numbers</h4>
+<p>When the output $y$ is a continuous value, the problem is called regression. The name comes from the statistical technique of linear regression.</p>
+<div class="thm-box thm-examplebox"><strong>Example (Example).</strong> 
+Predicting house prices is a classic regression problem. Your input features might be: square footage (1500), number of bedrooms (3), number of bathrooms (2), age of house (10 years), neighborhood quality score (7/10). Your output is a number: the price, say Rs. 20,00,000. The model learns from thousands of past house sales and can then predict the price of a new house.
+</div>
+<p>Other regression examples can be</p>
+<ul class="note-list"><li>Predicting tomorrow's temperature given today's weather data.</li><li>Predicting a patient's blood sugar level given their diet and exercise data.</li><li>Predicting a company's quarterly revenue given economic indicators.</li><li>Predicting the delivery time for a food order based on distance, restaurant, and traffic.</li><li>Predicting the box office revenue of a movie given its genre, cast, and marketing budget.</li></ul>
+<h4 class="note-h4">Classification – Predicting Categories</h4>
+<p>When the output $y$ is a category or class rather than a continuous number, the problem is called classification.</p>
+<div class="thm-box thm-examplebox"><strong>Example (Example).</strong> 
+Email spam detection is a classic binary classification problem. Input features might include words in the email, the sender's email address, the number of links, and the time of sending. Output: ‘spam’ or ‘not spam’. The model learns to classify emails into one of two categories.
+</div>
+<p>Classification can involve two classes (binary classification) or more than two classes (multi-class classification).</p>
+<ul class="note-list"><li><strong>Binary classification:</strong> Spam vs. not spam. Cancerous vs. benign tumor. Fraud transaction vs. legitimate.</li><li><strong>Multi-class classification:</strong> Handwriting recognition (is this digit 0, 1, 2, …, 9?). Animal recognition (cat, dog, bird, fish, …). Sentiment analysis (positive, negative, or neutral?).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig5.svg" alt="Comparison of binary classification (two classes separated by a single decision boundary) and multi-class classification (three classes separated by multiple de" width="464" height="177" loading="lazy" decoding="async"><figcaption>Comparison of binary classification (two classes separated by a single decision boundary) and multi-class classification (three classes separated by multiple decision boundaries).</figcaption></figure>
+  
+        </section><section id="unsupervised-learning" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Unsupervised Learning</span><a class="sec-link" href="#unsupervised-learning" aria-label="Link to this section">#</a></h3>
+          <p>Unsupervised learning works with raw, unlabeled data. The goal is not to predict an output, but to find patterns in the data and group similar items together.</p>
+<h4 class="note-h4">Clustering</h4>
+<p>Imagine you run an online business with a million customers. You have data on each customer: what they bought, how often they shop, how much they spend, what time of day they shop. After being trained in ML, you run a clustering algorithm on this data which identifies five distinct customer types: (a) bargain hunters who only buy on sale, (b) regulars who buy weekly, (c) big spenders who buy rarely but expensively, (d) occasional buyers who browse more but rarely buy, and (e) new customers just starting. You never instructed the algorithm about these categories. It found them by noticing patterns in the data.</p>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig6.svg" alt="Unsupervised clustering: unlabeled data points are automatically grouped into distinct clusters based on similarity in feature space." width="237" height="195" loading="lazy" decoding="async"><figcaption>Unsupervised clustering: unlabeled data points are automatically grouped into distinct clusters based on similarity in feature space.</figcaption></figure>
+  
+<p>So, clustering algorithms group data based on similarity and are not instructed in prior how many groups are present or what those groups represent. Instead, they find these groups on their own by identifying patterns in the data.</p>
+<p>Instagram uses clustering to group users according to similar viewing preferences. Doctors use clustering to group patients into subtypes who might respond differently to treatment.</p>
+<h4 class="note-h4">Dimensionality Reduction</h4>
+<p>Imagine analyzing music. Each song can be described by hundreds of features: tempo, key, loudness, danceability, acousticness, energy, etc. With dimensionality reduction, it can be found that most of the variation between songs can be captured in just two or three ‘super-features’. So, real-world data comprises hundreds or thousands of features (dimensions). Dimensionality reduction techniques are used to represent the same data with fewer dimensions while preserving as much of the important information as possible (We'll discuss this in detail in the note SEC02A_Note3). The most famous dimensionality reduction technique is Principal Component Analysis (PCA), which we will explore later. It is used in face recognition, genomics, finance, and countless other fields.</p>
+        </section><section id="reinforcement-learning" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Reinforcement Learning</span><a class="sec-link" href="#reinforcement-learning" aria-label="Link to this section">#</a></h3>
+          <p>Reinforcement learning (RL) is the most biologically inspired type of machine learning. It was directly inspired by behavioral psychology, specifically by how animals and humans learn through reward and punishment. In reinforcement learning, there is:</p>
+<ul class="note-list"><li><strong>An agent:</strong> The thing that takes actions. A robot, a game-playing program, a trading algorithm.</li><li><strong>An environment:</strong> The world the agent operates in. A game board, a physical space, a financial market.</li><li><strong>A state:</strong> The current situation the agent finds itself in.</li><li><strong>Actions:</strong> Things the agent can do.</li><li><strong>Rewards:</strong> Numerical signals the environment gives back after each action, indicating how good or bad that action was.</li></ul>
+<p>The agent's goal is to learn a policy or a strategy for choosing actions that maximizes the total reward it receives over time. It learns by trial and error, gradually figuring out which actions lead to good outcomes.</p>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note2a-intro-to-ml_fig7.svg" alt="The Reinforcement Learning feedback loop: an agent interacts with an environment by taking actions and receiving updated states and numerical rewards." width="450" height="172" loading="lazy" decoding="async"><figcaption>The Reinforcement Learning feedback loop: an agent interacts with an environment by taking actions and receiving updated states and numerical rewards.</figcaption></figure>
+  
+<div class="thm-box thm-examplebox"><strong>Example (Example).</strong> 
+Consider AlphaGo, the AI that beat the world champion at the ancient game of Go in 2016. Go has more possible board states than there are atoms in the observable universe, so it cannot be solved by brute-force search. AlphaGo used reinforcement learning to improve, playing millions of games against versions of itself. When it made a move that eventually led to winning the game, that path of moves got reinforced. When it made a move that led to a loss, those moves got penalized. Over millions of games, it learned a strategy that was better than any human had ever devised. In fact, when AlphaGo played the world champion Lee Sedol in 2016, it made a move in game 2 that commentators called a strange and wrong move. None had ever seen a move like that in years of Go history. It was not a mistake. It turned out to be a brilliantly creative move that eventually won AlphaGo the game. The machine had discovered a strategy no human had ever thought of.
+</div>
+<p>Reinforcement learning has applications far beyond games:</p>
+<ul class="note-list"><li>Teaching robots to walk, grasp objects, and navigate physical spaces</li><li>Training autonomous vehicles to navigate traffic</li><li>Drug discovery: learning which molecular structures to explore for new medicines</li><li>Personalized education: adapting the difficulty of exercises to keep students in the learning zone</li></ul>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+The story of AlphaGo is told in a fantastic documentary simply called <em>‘AlphaGo’</em> (2017), available on YouTube for free. It is one of the best introductions to what AI can do when unleashed.
+</div>
+        </section><section id="semi-supervised-learning-and-self-supervised-learning" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Semi-Supervised Learning and Self-Supervised Learning</span><a class="sec-link" href="#semi-supervised-learning-and-self-supervised-learning" aria-label="Link to this section">#</a></h3>
+          <p>In real situations, things are not so clean. The usual categories like supervised and unsupervised learning do not always fit perfectly. One important idea is semi-supervised learning. Semi-supervised learning uses a small amount of labeled data and a large amount of unlabeled data. This is useful because labels take time and effort to create, but unlabeled data is cheap and abundant. Many modern ML systems use semi-supervised approaches.</p>
+<p>Self-supervised learning is a clever approach where the labels are generated from the data itself. The language model behind ChatGPT was trained using self-supervised learning: given a sequence of text, predict the next word. The ‘labels’ are just the next words in existing text, which are freely available in any book or webpage. This allows models to be trained on essentially unlimited data without any human labeling.</p>
+<div class="thm-box thm-examplebox"><strong>Example (Example).</strong> 
+Medical imaging is a perfect case for semi-supervised learning. Getting an expert radiologist to label thousands of X-rays as ‘tumor’ or ‘no tumor’ is expensive and takes a lot of time. But large numbers of unlabeled X-rays are often available. Semi-supervised learning uses the small labeled set to guide the model, while the large unlabeled set helps it learn the overall patterns in X-ray images.
+</div>
+<div class="thm-box thm-histbox"><strong>History.</strong> 
+Self-supervised learning is behind most of the ‘large language models’ such as GPT-4, Claude, Gemini, LLaMA. All these models learn by predicting text. So when someone says that AI has read the internet, it is roughly true. These models are trained on very large amounts of text from websites, books, and code.
+</div>
+        </section><section id="when-to-use-which-type" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">When to use which type</span><a class="sec-link" href="#when-to-use-which-type" aria-label="Link to this section">#</a></h3>
+          <p>Choosing the right type of ML is pivotal for different instances and datasets an ML practitioner must develop.</p>
+<ul class="note-list"><li><strong>Supervised learning</strong> is used when labeled data is available and there is a clear prediction task.</li><li><strong>Unsupervised learning</strong> is used to understand the structure of data, especially when labels are not available or when hidden patterns need to be discovered.</li><li><strong>Reinforcement learning</strong> is used when an agent learns by interacting with an environment, where the goal is to make a sequence of decisions over time rather than predict a single answer.</li></ul>
+<div class="thm-box thm-notebox"><strong>Note.</strong> 
+In practice, these categories are not strictly separate. Real machine learning systems often combine different approaches. For example, you may first use clustering to group customers based on patterns in the data, and then use classification to predict which group a new customer belongs to.
+</div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

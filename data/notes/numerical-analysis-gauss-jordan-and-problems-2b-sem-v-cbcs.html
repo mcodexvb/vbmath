@@ -1,0 +1,358 @@
+<section id="textcolor-primary" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§1.</span> 
+ <em>Source: <code>Gauss-Jordan (Operation Count).pdf</code></em> (4 pages).
+</h2><p> 
+  Consider the system of $n$ linear equations represented by the augmented matrix
+\[
+  \left(\begin{array}{cccc|c}
+    a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} &amp; b_{1} \\
+    a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} &amp; b_{2} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn} &amp; b_{n}
+  \end{array}\right).
+\]</p>
+        <section id="textcolor-primary-2" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.1.</span> 
+Let $a_{11} \neq 0$. Replacing $a_{i1}$ by $0$ and applying the elementary row operations
+\[
+  R_i' = R_i + m_{i1} R_1, \qquad \text{where } m_{i1} = -\frac{a_{i1}}{a_{11}} \quad (i = 2, 3, \dots, n),
+\]
+the augmented matrix becomes
+\[
+  \left(\begin{array}{cccc|c}
+    a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} &amp; b_{1} \\
+    0 &amp; a_{22}^{(1)} &amp; \cdots &amp; a_{2n}^{(1)} &amp; b_{2}^{(1)} \\
+    0 &amp; a_{32}^{(1)} &amp; \cdots &amp; a_{3n}^{(1)} &amp; b_{3}^{(1)} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    0 &amp; a_{n2}^{(1)} &amp; \cdots &amp; a_{nn}^{(1)} &amp; b_{n}^{(1)}
+  \end{array}\right).
+\]
+</h3><p> <strong>Operation count for Step I:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>No. of add./sub.</strong></th><th></th><th><strong>No. of div./mult.</strong></th><th></th></tr><tr><td>Row $2$:</td><td>$n$</td><td>Row $2$:</td><td>$n + 1$</td></tr><tr><td>Row $3$:</td><td>$n$</td><td>Row $3$:</td><td>$n + 1$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>Row $n$:</td><td>$n$</td><td>Row $n$:</td><td>$n + 1$</td></tr><tr><td><strong>Total:</strong></td><td>$(n - 1)n$</td><td><strong>Total:</strong></td><td>$(n - 1)(n + 1)$</td></tr></table></div>
+<p> <em>Explanation:</em> For each of the $(n-1)$ rows $i = 2, \dots, n$, computing $m_{i1}$ requires $1$ division, and updating the $n$ remaining entries (columns $2, \dots, n$ plus the RHS column) requires $n$ multiplications and $n$ additions/subtractions.</p>
+        <section id="textcolor-primary-3" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.2.</span> 
+Let $a_{22}^{(1)} \neq 0$. Replacing $a_{i2}^{(1)}$ ($i = 3, \dots, n$) by $0$ and replacing $a_{12}$ by $0$, and applying the operations
+\[
+  R_i' = R_i + m_{i2} R_2 \quad (i = 3, \dots, n), \qquad R_1' = R_1 + m_{12} R_2,
+\]
+where
+\[
+  m_{i2} = -\frac{a_{i2}^{(1)}}{a_{22}^{(1)}} \quad (i = 3, \dots, n)
+  \qquad \text{and} \qquad
+  m_{12} = -\frac{a_{12}}{a_{22}^{(1)}},
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The original manuscript writes $R_1 = R_1 + m_{12} R_2$ without a prime on the left-hand side; it is transcribed above as $R_1' = R_1 + m_{12} R_2$ for consistency.</span>
+</h3><p>  the augmented matrix becomes
+\[
+  \left(\begin{array}{cccc|c}
+    a_{11}^{(1)} &amp; 0 &amp; a_{13}^{(1)} \;\cdots &amp; a_{1n}^{(1)} &amp; b_{1}^{(1)} \\
+    0 &amp; a_{22}^{(1)} &amp; \cdots &amp; a_{2n}^{(1)} &amp; b_{2}^{(1)} \\
+    0 &amp; 0 &amp; a_{33}^{(2)} \;\cdots &amp; a_{3n}^{(2)} &amp; b_{3}^{(2)} \\
+    \vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; a_{n3}^{(2)} \;\cdots &amp; a_{nn}^{(2)} &amp; b_{n}^{(2)}
+  \end{array}\right).
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The $(1,1)$ entry $a_{11}$ is unaffected by adding a multiple of Row $2$ (whose first entry is $0$), though the manuscript labels Row $1$ entries with superscript $(1)$ (or overwritten $(2)$) to denote the updated row.</span></p>
+<p> <strong>Operation count for Step II:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>No. of add./sub.</strong></th><th></th><th><strong>No. of mult./div.</strong></th><th></th></tr><tr><td>Row $1$:</td><td>$n - 1$</td><td>Row $1$:</td><td>$(n - 1) + 1$</td></tr><tr><td>Row $3$:</td><td>$n - 1$</td><td>Row $3$:</td><td>$(n - 1) + 1$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>Row $n$:</td><td>$n - 1$</td><td>Row $n$:</td><td>$(n - 1) + 1$</td></tr><tr><td><strong>Total:</strong></td><td>$(n - 1)(n - 1)$</td><td><strong>Total:</strong></td><td>$n(n - 1)$</td></tr></table></div>
+        <section id="textcolor-primary-4" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.3.</span> 
+Similarly, suppose $a_{nn}^{(n-1)} \neq 0$. Replacing $a_{in}^{(n-2)}$ by $0$ and applying the operations
+\[
+  R_i' = R_i + m_{in} R_n, \qquad \text{where } m_{in} = -\frac{a_{in}^{(n-2)}}{a_{nn}^{(n-1)}} \quad (i = 1, 2, \dots, n - 1),
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The manuscript has a minor pen slip in the superscript of $a_{in}^{(n-2)}$ that resembles $(6-2)$; it denotes $(n-2)$.</span>
+</h3><p>  the augmented matrix becomes
+\[
+  \left(\begin{array}{ccccc|c}
+    a_{11}^{(n-1)} &amp; 0 &amp; 0 &amp; \cdots &amp; 0 &amp; b_{1}^{(n-1)} \\
+    0 &amp; a_{22}^{(n-1)} &amp; 0 &amp; \cdots &amp; 0 &amp; b_{2}^{(n-1)} \\
+    0 &amp; 0 &amp; a_{33}^{(n-1)} &amp; \cdots &amp; 0 &amp; b_{3}^{(n-1)} \\
+    \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; 0 &amp; \cdots &amp; a_{nn}^{(n-1)} &amp; b_{n}^{(n-1)}
+  \end{array}\right).
+\]</p>
+<p> <strong>Operation count for the $n$-th step:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>No. of add./sub.</strong></th><th></th><th><strong>No. of div./mult.</strong></th><th></th></tr><tr><td>Row $1$:</td><td>$1$</td><td>Row $1$:</td><td>$2$</td></tr><tr><td>Row $2$:</td><td>$1$</td><td>Row $2$:</td><td>$2$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>Row $n-1$:</td><td>$1$</td><td>Row $n-1$:</td><td>$2$</td></tr><tr><td><strong>Total:</strong></td><td>$(n - 1)$</td><td><strong>Total:</strong></td><td>$2(n - 1)$</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> In the manuscript, the addition/subtraction total at the bottom of the column is overwritten and appears close to $(n-1)n$ or $(n+1)n$; summing $1$ over the $(n-1)$ rows gives $(n-1)\cdot 1 = n - 1$, which matches the term used in the grand total below.</span></p>
+        <section id="textcolor-primary-5" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.4.</span> 
+Replacing $a_{ii}^{(n-1)}$ by $1$ and applying the operation
+\[
+  R_i' = R_i \times \frac{1}{a_{ii}^{(n-1)}} \qquad (i = 1, 2, \dots, n),
+\]
+the augmented matrix becomes
+\[
+  \left(\begin{array}{cccc|c}
+    1 &amp; 0 &amp; \cdots &amp; 0 &amp; b_{1}^{(n)} \\
+    0 &amp; 1 &amp; \cdots &amp; 0 &amp; b_{2}^{(n)} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; b_{n}^{(n)}
+  \end{array}\right).
+\]
+This final step requires $n$ divisions (or multiplications by reciprocals) and $0$ additions/subtractions.
+        <section id="textcolor-primary-6" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.5.</span> 
+ <strong>Total number of additions/subtractions:</strong>
+$$\begin{aligned}
+  A(n) &amp;= (n - 1)n + (n - 1)(n - 1) + (n - 1)(n - 2) + \cdots + (n - 1)\cdot 1 \\
+       &amp;= (n - 1)\bigl[1 + 2 + \cdots + n\bigr] \\
+       &amp;= (n - 1)\,\frac{n(n + 1)}{2} \\
+       &amp;= \frac{n(n^2 - 1)}{2} = \frac{n^3 - n}{2}.
+\end{aligned}$$
+If $n$ is large, then $n$ is small compared to $n^3$, so
+\[
+  A(n) \approx \frac{n^3}{2}.
+\]
+</h3><p> <strong>Total number of multiplications/divisions:</strong>
+$$\begin{aligned}
+  M(n) &amp;= \bigl[(n + 1)(n - 1) + n(n - 1) + \cdots + 2(n - 1)\bigr] + n \\
+       &amp;= \bigl[(n + 1)(n - 1) + n(n - 1) + \cdots + 2(n - 1) + (n - 1)\bigr] + 1 \\
+       &amp;= (n - 1)\bigl[1 + 2 + \cdots + (n + 1)\bigr] + 1 \\
+       &amp;= (n - 1)\,\frac{(n + 1)(n + 2)}{2} + 1 \\
+       &amp;= \frac{(n^2 - 1)(n + 2)}{2} + 1 \\
+       &amp;= \frac{n^3 - n + 2n^2 - 2 + 2}{2} \\
+       &amp;= \frac{n^3 + 2n^2 - n}{2}.
+\end{aligned}$$
+If $n$ is large, then $n^2$ and $n$ are small compared to $n^3$, so
+\[
+  M(n) \approx \frac{n^3}{2}.
+\]</p>
+        <section id="textcolor-primary-7" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§2.</span> 
+ <em>Source: <code>Numerical Problems (2B).pdf</code></em> (15 pages). Problems are transcribed in the exact order they appear in the manuscript.
+        <section id="textcolor-primary-8" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.1.</span> 
+ <strong>Question:</strong> Show that $g(x) = \dfrac{x^2 - 1}{3}$ has a unique fixed point on the interval $[-1, 1]$.
+</h3><p> <strong>Solution:</strong>
+For all $x \in [-1, 1]$, we have $0 \le x^2 \le 1$, so $-\frac{1}{3} \le \frac{x^2 - 1}{3} \le 0$. Hence
+\[
+  g(x) = \frac{x^2 - 1}{3} \in [-1, 1] \qquad \forall\, x \in [-1, 1].
+\]
+Differentiating,
+\[
+  g'(x) = \frac{2x}{3},
+\]
+which exists for all $x \in (-1, 1)$. Now,
+\[
+  |g'(x)| = \left|\frac{2x}{3}\right| \le \frac{2}{3} &lt; 1 \qquad \forall\, x \in (-1, 1).
+\]
+Therefore, by the Fixed-Point Theorem (Banach Contraction Principle), $g$ has a unique fixed point in $[-1, 1]$.</p>
+        <section id="textcolor-primary-9" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.2.</span> 
+ <strong>Question:</strong> Compute the real root of:
+<ol class="note-list"><li>$x + \log x - 2 = 0$,</li><li>$3x - \cos x - 1 = 0$,</li><li>$2^x + x - 4 = 0$.</li></ol>
+<h4 class="note-h4">(a) $x + \log x - 2 = 0$</h4></h3><p>
+Let $f(x) = x + \log x - 2$ (where $\log$ denotes the natural logarithm $\ln$). Then:
+$$\begin{aligned}
+  f(1) &amp;= 1 + 0 - 2 = -1 &lt; 0, \\
+  f(2) &amp;= \log 2 \approx 0.6932 &gt; 0.
+\end{aligned}$$
+Hence a real root $\alpha$ lies in $(1, 2)$.</p>
+<p> 
+ <em>Note on crossed-out drafts:</em> The manuscript first tests $x = 2 - \log x$ (with $\phi'(x) = -1/x$) and $\log x = 2 - x \implies x = e^{2-x}$ (with $\phi'(x) = -e^{2-x}$), both of which are crossed out.</p>
+<p> 
+  Instead, rewrite $f(x) = 0$ in the relaxation form
+\[
+  x = x + \alpha(x + \log x - 2) = \phi(x) \quad \text{(say)}.
+\]
+Then
+\[
+  \phi'(x) = 1 + \alpha\left(1 + \frac{1}{x}\right).
+\]
+For convergence near $x = 1$, require $|\phi'(1)| &lt; 1$:
+\[
+  |1 + 2\alpha| &lt; 1 \implies -1 &lt; 1 + 2\alpha &lt; 1 \implies -1 &lt; \alpha &lt; 0.
+\]
+Choose $\alpha = -\dfrac{1}{2}$. Then
+\[
+  \phi(x) = x - \frac{1}{2}(x + \log x - 2) = 1 + \frac{1}{2}x - \frac{1}{2}\log x.
+\]</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$n$</th><th>$x_n$</th><th>$\phi(x_n)$</th></tr><tr><td>$0$</td><td>$1$</td><td>$3/2$</td></tr><tr><td>$1$</td><td>$3/2$</td><td>$1.5473$</td></tr><tr><td>$2$</td><td>$1.5473$</td><td>$1.5554$</td></tr><tr><td>$3$</td><td>$1.5554$</td><td>$1.5568$</td></tr><tr><td>$4$</td><td>$1.5568$</td><td>$1.5571$</td></tr><tr><td>$5$ (check)</td><td>$1.5571$</td><td>$1.55713$</td></tr></table></div>
+<p>  Manuscript concludes: $\therefore\; 1.55$ is the root of the equation.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Clerical rounding typo in manuscript: since the iterates converge to $1.55714\ldots$, the root rounded to $2$ decimal places is $1.56$ (and to $3$ decimal places is $1.557$).</span></p>
+<h4 class="note-h4">(b) $3x - \cos x - 1 = 0$</h4><p>
+Let $f(x) = 3x - \cos x - 1$. Rewrite as
+\[
+  x = x + \alpha(3x - \cos x - 1) = \phi(x),
+\]
+so that
+\[
+  \phi'(x) = 1 + \alpha(3 + \sin x).
+\]
+Checking the sign change:
+$$\begin{aligned}
+  f(0) &amp;= 3(0) - \cos 0 - 1 = -2 &lt; 0, \\
+  f(1) &amp;= 3(1) - \cos 1 - 1 &gt; 0.
+\end{aligned}$$
+Hence the root $\alpha$ lies in $(0, 1)$. Requiring $|\phi'(0)| &lt; 1$:
+\[
+  |1 + 3\alpha| &lt; 1 \implies -1 &lt; 1 + 3\alpha &lt; 1 \implies -\frac{2}{3} &lt; \alpha &lt; 0.
+\]
+Choose $\alpha = -\dfrac{1}{3}$ (overwritten from $-\frac{1}{2}$ in the manuscript). Then
+\[
+  \phi(x) = x - \frac{1}{3}(3x - \cos x - 1) = \frac{\cos x + 1}{3}.
+\]</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$n$</th><th>$x_n$</th><th>$\phi(x_n)$</th></tr><tr><td>$0$</td><td>$0$</td><td>$0.6667$</td></tr><tr><td>$1$</td><td>$0.6667$</td><td>$0.5953$</td></tr><tr><td>$2$</td><td>$0.5953$</td><td>$0.6093$</td></tr><tr><td>$3$</td><td>$0.6093$</td><td>$0.6067$</td></tr><tr><td>$4$</td><td>$0.6067$</td><td>$0.6072$</td></tr><tr><td>$5$</td><td>$0.6072$</td><td>$0.6071$</td></tr><tr><td>$6$ (check)</td><td>$0.6071$</td><td>$0.60710$</td></tr></table></div>
+<p>  Therefore, $0.607$ is a root (correct to $3$ decimal places).</p>
+<h4 class="note-h4">(c) $2^x + x - 4 = 0$</h4><p>
+Let $f(x) = 2^x + x - 4$. Since $f(1) = 2 + 1 - 4 = -1 &lt; 0$ and $f(2) = 4 + 2 - 4 = 2 &gt; 0$, the root $\alpha$ lies in $(1, 2)$.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> At the top of page 6 of the manuscript, there is a stray/abandoned inequality $|1 + \alpha(2\log 2 + 1)| &lt; 1$ from an initial relaxation attempt before switching to the direct logarithmic rearrangement below.</span></p>
+<p>  Rewriting $2^x = 4 - x$, take logarithms:
+\[
+  x \log 2 = \log(4 - x) \implies x = \frac{\log(4 - x)}{\log 2} = \phi(x).
+\]
+Differentiating:
+\[
+  \phi'(x) = \frac{1}{(x - 4)\log 2}.
+\]
+Now $|\phi'(x)| &lt; 1$ on $[1, 2]$ because
+\[
+  \max\bigl\{|\phi'(1)|,\, |\phi'(2)|\bigr\} = \max\{0.48,\, 0.72\} &lt; 1.
+\]</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$n$</th><th>$x_n$</th><th>$\phi(x_n)$</th></tr><tr><td>$0$</td><td>$1$</td><td>$1.585$</td></tr><tr><td>$1$</td><td>$1.585$</td><td>$1.272$</td></tr><tr><td>$2$</td><td>$1.272$</td><td>$1.448$</td></tr><tr><td>$3$</td><td>$1.448$</td><td>$1.352$</td></tr><tr><td>$4$</td><td>$1.352$</td><td>$1.405$</td></tr><tr><td>$5$</td><td>$1.405$</td><td>$1.375$</td></tr><tr><td>$6$</td><td>$1.375$</td><td>$1.392$</td></tr><tr><td>$7$</td><td>$1.392$</td><td>$1.383$</td></tr><tr><td>$8$</td><td>$1.383$</td><td>$1.388$</td></tr><tr><td>$9$</td><td>$1.388$</td><td>$1.385$</td></tr><tr><td>$10$ (check)</td><td>$1.385$</td><td>$1.387$</td></tr></table></div>
+<p>  Therefore, $1.39$ is a root (correct to $2$ decimal places; exact value $\approx 1.3863$).
+<span class="ednote"><span class="ednote-lbl">Remark:</span> At $n = 5$, $\phi(1.405) = 1.3757\ldots$, which rounds to $1.376$ (manuscript writes $1.375$); the final root rounded to $2$ decimal places is unaffected ($1.39$).</span></p>
+        <section id="textcolor-primary-10" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.3.</span> 
+ <em>(Note: Numbering in the manuscript skips from 2 to 4; Problem 3 appears at the end on page 15.)</em>
+</h3><p> <strong>Question:</strong> The following expression
+\[
+  x_{n+1} = \frac{3x_n^2 + 2}{8}
+\]
+is an iteration scheme to find a root of the equation $f(x) = 0$. Find the function $f(x)$.</p>
+<p> <strong>Solution:</strong>
+The iteration scheme is given by
+\[
+  x_{n+1} = \frac{3x_n^2 + 2}{8} = \phi(x_n), \qquad n = 0, 1, 2, \dots,
+\]
+where $\phi(x_n) = \dfrac{3x_n^2 + 2}{8}$, i.e., $\phi(x) = \dfrac{3x^2 + 2}{8}$.
+The corresponding equation is given by $x = \phi(x)$:
+\[
+  x = \frac{3x^2 + 2}{8} \implies 3x^2 - 8x + 2 = 0.
+\]
+Therefore, $f(x) = 3x^2 - 8x + 2$.</p>
+        <section id="textcolor-primary-11" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.4.</span> 
+ <strong>Question:</strong> Let $f(x) = (2a + 5)x + b$ for $a, b \in \mathbb{R}$. Find the range of $a$ such that the iteration $x_{n+1} = f(x_n)$, starting from any given $x_0$, converges for $n \ge 0$.
+</h3><p> <strong>Solution:</strong>
+We have
+\[
+  x_{n+1} = f(x_n) = (2a + 5)x_n + b.
+\]
+For $f(x)$ to be a suitable iteration function, we require
+\[
+  |f'(x)| &lt; 1 \implies |2a + 5| &lt; 1 \implies -1 &lt; 2a + 5 &lt; 1 \implies -6 &lt; 2a &lt; -4 \implies -3 &lt; a &lt; -2.
+\]</p>
+        <section id="textcolor-primary-12" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.5.</span> 
+ <strong>Question:</strong> The equation $x^2 + ax + b = 0$ has two real roots $\alpha$ and $\beta$. Show that the iteration method
+\[
+  x_{k+1} = -\frac{1}{a}(x_k^2 + b), \qquad k = 0, 1, 2, \dots,
+\]
+is convergent near $x = \alpha$ if $2|\alpha| &lt; |\alpha + \beta|$.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The manuscript begins this question with a crossed-out clause “How should the constant $k$ be chosen to ensure the…” before stating the actual problem above.</span>
+</h3><p> <strong>Solution:</strong>
+Let $\phi(x) = -\dfrac{1}{a}(x^2 + b)$.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The manuscript writes $\phi(x) = -\frac{1}{a}(x_k^2 + b)$, a clerical typo using $x_k$ instead of $x$.</span></p>
+<p>  The iteration method is convergent if $|\phi'(x)| &lt; 1$, i.e.,
+\[
+  \left|\frac{2x}{a}\right| &lt; 1.
+\]
+In particular, at $x = \alpha$:
+\[
+  |\phi'(\alpha)| &lt; 1 \implies \left|\frac{2\alpha}{a}\right| &lt; 1 \implies 2|\alpha| &lt; |a|. \tag{1}
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> The manuscript omits the negative sign inside $|\phi'(x)| = |-\frac{2x}{a}| = |\frac{2x}{a}|$, which does not change the magnitude.</span></p>
+<p>  Since $\alpha, \beta$ are the roots of the given equation,
+\begin{align*}
+  \alpha^2 + a\alpha + b &amp;= 0, \tag{2} \\
+  \beta^2 + a\beta + b &amp;= 0. \tag{3}
+\end{align*}
+Subtracting $(3)$ from $(2)$:
+\[
+  (\alpha^2 - \beta^2) + a(\alpha - \beta) = 0 \implies (\alpha + \beta) + a = 0 \quad (\because\, \alpha \neq \beta)
+\]
+\[
+  \implies a = -(\alpha + \beta) \implies |a| = |\alpha + \beta|.
+\]
+Substituting into $(1)$, we obtain
+\[
+  2|\alpha| &lt; |\alpha + \beta|.
+\]</p>
+        <section id="textcolor-primary-13" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.6.</span> 
+ <em>(Note: Numbering in the manuscript skips from 6 to 8.)</em>
+</h3><p> <strong>Question:</strong> Let $f \colon [0, 1] \to [0, 1]$ be a continuously twice-differentiable function with a unique fixed point $f(x^*) = x^*$. For a given $x_0 \in (0, 1)$, consider the iteration $x_{n+1} = f(x_n)$ for $n \ge 0$. Suppose $L = \max_{x \in [0, 1]} |f'(x)|$. If $e_n = x_n - x^*$ denotes the error, then show that $|e_{n+1}| &lt; L|e_n|$.</p>
+<p> <strong>Solution:</strong>
+By the Mean Value Theorem,
+$$\begin{aligned}
+  |e_{n+1}| &amp;= |x_{n+1} - x^*| \\
+            &amp;= |f(x_n) - f(x^*)| \\
+            &amp;= |x_n - x^*|\,|f'(\xi_n)|,
+\end{aligned}$$
+where $\min\{x_n, x^*\} &lt; \xi_n &lt; \max\{x_n, x^*\}$, i.e., $\xi_n \in (0, 1)$.</p>
+<p>  Again, since $L = \max_{x \in [0, 1]} |f'(x)|$, we have $|f'(\xi_n)| &lt; L$ (in general $\le L$). So,
+\[
+  |e_{n+1}| = |x_n - x^*|\,|f'(\xi_n)| &lt; L|x_n - x^*| \implies |e_{n+1}| &lt; L|e_n|.
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Strictly speaking, from $L = \max_{x\in[0,1]} |f'(x)|$ alone, one obtains the non-strict inequality $|e_{n+1}| \le L|e_n|$ (equality holds if $|f'(\xi_n)| = L$ or $e_n = 0$).</span></p>
+        <section id="textcolor-primary-14" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.7.</span> 
+ <strong>Question:</strong> Find all the roots of the polynomial $x^3 - 6x^2 + 11x - 6 = 0$ using Graeffe's root squaring method.
+</h3><p> <strong>Solution:</strong>
+Using the root-squaring scheme for $p(x) = a_0 x^3 + a_1 x^2 + a_2 x + a_3$ with $b_0 = a_0^2$, $b_1 = -a_1^2 + 2a_0 a_2$, $b_2 = a_2^2 - 2a_1 a_3$, and $b_3 = -a_3^2$:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$m$</th><th>$x^3$</th><th>$x^2$</th><th>$x$</th><th>$1$</th></tr><tr><td>$1$</td><td>$1$</td><td>$-6$</td><td>$11$</td><td>$-6$</td></tr><tr><td></td><td>$+1$</td><td>$+6$</td><td>$+11$</td><td>$+6$</td></tr><tr><td></td><td>$1$</td><td>$-36$</td><td>$121$</td><td>$-36$</td></tr><tr><td></td><td></td><td>$+22$</td><td>$-72$</td><td></td></tr><tr><td>$2$</td><td>$1$</td><td>$-14$</td><td>$49$</td><td>$-36$</td></tr><tr><td></td><td>$1$</td><td>$+14$</td><td>$49$</td><td>$36$</td></tr><tr><td></td><td>$1$</td><td>$-196$</td><td>$2401$</td><td>$-1296$</td></tr><tr><td></td><td></td><td>$+98$</td><td>$-1008$</td><td></td></tr><tr><td>$4$</td><td>$1$</td><td>$-98$</td><td>$1393$</td><td>$-1296$</td></tr><tr><td></td><td>$1$</td><td>$98$</td><td>$1393$</td><td>$1296$</td></tr><tr><td></td><td>$1$</td><td>$-9604$</td><td>$1940449$</td><td>$-1679616$</td></tr><tr><td></td><td></td><td>$+2786$</td><td>$-254016$</td><td></td></tr><tr><td>$8$</td><td>$1$</td><td>$-6818$</td><td>$1686433$</td><td>$-1679616$</td></tr><tr><td></td><td>$1$</td><td>$6818$</td><td>$1686433$</td><td>$1679616$</td></tr><tr><td></td><td>$1$</td><td>$-46485124$</td><td>$2.844\times 10^{12}$</td><td>$-2.821\times 10^{12}$</td></tr><tr><td></td><td></td><td>$+3372866$</td><td>$-2.2903\times 10^{10}$</td><td></td></tr><tr><td>$16$</td><td>$1$</td><td>$-43112258$</td><td>$2.82109\times 10^{12}$</td><td>$-2.821\times 10^{12}$</td></tr><tr><td></td><td>$1$</td><td>$43112258$</td><td>$2.82109\times 10^{12}$</td><td>$2.821\times 10^{12}$</td></tr><tr><td></td><td>$1$</td><td>$-1.8587\times 10^{15}$</td><td>$7.9585\times 10^{24}$</td><td>$-7.9580\times 10^{24}$</td></tr><tr><td></td><td></td><td>$+0.00564\times 10^{15}$</td><td>$-0.00024\times 10^{24}$</td><td></td></tr><tr><td>$32$</td><td>$1$</td><td>$-1.85306\times 10^{15}$</td><td>$7.95826\times 10^{24}$</td><td>$-7.9580\times 10^{24}$</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> Minor intermediate rounding discrepancies exist in the manuscript at $m=16$ and $m=32$: exact values are $2.82115\times 10^{12}$ (vs. $2.82109\times 10^{12}$) at $m=16$, and $-1.85302\times 10^{15}$, $7.95866\times 10^{24}$, and $-7.95866\times 10^{24}$ at $m=32$. These do not affect the final rounded roots.</span></p>
+<p>  All the double products vanish (become negligible). Therefore:
+$$\begin{aligned}
+  |\alpha_1| &amp;= \bigl[1.85306 \times 10^{15}\bigr]^{1/32} = 3.000002014 \approx 3.000, \\
+  |\alpha_2| &amp;= \left[\frac{7.95826 \times 10^{24}}{1.85306 \times 10^{15}}\right]^{1/32} = 1.9999955 \approx 2.000, \\
+  |\alpha_3| &amp;= \left[\frac{7.9580 \times 10^{24}}{7.95826 \times 10^{24}}\right]^{1/32} = 0.999999 \approx 1.000.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Substituting $x = \pm 3, \pm 2, \pm 1$ into $x^3 - 6x^2 + 11x - 6 = 0$ confirms all three roots are positive: $3, 2, 1$.</span></p>
+        <section id="textcolor-primary-15" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.8.</span> 
+ <em>(Placed at page 15 of the manuscript, after Problem 9.)</em>
+</h3><p> <strong>Question:</strong> For the equation $3x^3 + 4x^2 + 4x + 1 = 0$, show that $\phi(x) = -\dfrac{1}{4}(3x^3 + 4x^2 + 1)$ is an iteration function on $(-1, 0)$.</p>
+<p> <strong>Solution:</strong>
+From $3x^3 + 4x^2 + 4x + 1 = 0$, we obtain
+\[
+  x = -\frac{1}{4}(3x^3 + 4x^2 + 1) = \phi(x) \quad \text{(say)}.
+\]
+Now,
+\[
+  \phi'(x) = -\frac{1}{4}(9x^2 + 8x).
+\]
+Evaluating at the endpoints:
+\[
+  \phi'(-1) = -\frac{1}{4}(9 - 8) = -\frac{1}{4}, \qquad \phi'(0) = 0.
+\]
+Hence
+\[
+  \max\bigl\{|\phi'(-1)|,\, |\phi'(0)|\bigr\} = \frac{1}{4} &lt; 1.
+\]
+Again, at $x = -\dfrac{1}{2}$:
+\[
+  \left|\phi'\!\left(-\frac{1}{2}\right)\right| = \left|-\frac{1}{4}\left(\frac{9}{4} - 4\right)\right| = \frac{7}{16} &lt; 1.
+\]
+So, $\phi(x)$ is an iteration function on $(-1, 0)$.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Checking endpoints and the midpoint alone is not strictly sufficient for a non-monotonic derivative; the true maximum of $|\phi'(x)|$ on $[-1, 0]$ occurs at the critical point $x = -\frac{4}{9}$, where $|\phi'(-\frac{4}{9})| = \frac{4}{9} \approx 0.4444 &lt; 1$, rigorously confirming $|\phi'(x)| &lt; 1$ for all $x \in (-1, 0)$.</span></p>
+        
+      </div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></h2></div></section></div></section></h3></div></section></div></section></div></section></div></section></div></section>

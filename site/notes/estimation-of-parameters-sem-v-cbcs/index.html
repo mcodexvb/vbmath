@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Estimation of Parameters · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Estimation of Parameters: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Method of Maximum Likelihood, Suppose X is discrete, Suppose X is continuous, For Maximising the function L, Application to Different Populations, (1) Binomial (N, p) population.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/estimation-of-parameters-sem-v-cbcs/">
+<meta property="og:title" content="Estimation of Parameters · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Estimation of Parameters: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Method of Maximum Likelihood, Suppose X is discrete, Suppose X is continuous, For Maximising the function L, Application to Different Populations, (1) Binomial (N, p) population.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/estimation-of-parameters-sem-v-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Estimation of Parameters · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Estimation of Parameters", "url": "https://vbmath.pages.dev/notes/estimation-of-parameters-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Probability & statistics", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="estimation-of-parameters-sem-v-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=5">B.Sc. CBCS · Semester V</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(12)</span></summary><ol><li class="toc-l2"><a href="#method-of-maximum-likelihood"><span class="toc-num">1</span><span>Method of Maximum Likelihood</span></a></li><li class="toc-l3"><a href="#suppose-x-is-discrete"><span class="toc-num">1.1</span><span>Suppose $X$ is discrete</span></a></li><li class="toc-l3"><a href="#suppose-x-is-continuous"><span class="toc-num">1.2</span><span>Suppose $X$ is continuous</span></a></li><li class="toc-l3"><a href="#for-maximising-the-function-l"><span class="toc-num">1.3</span><span>For Maximising the function $L$</span></a></li><li class="toc-l2"><a href="#application-to-different-populations"><span class="toc-num">2</span><span>Application to Different Populations</span></a></li><li class="toc-l3"><a href="#1-binomial-np-population"><span class="toc-num">2.1</span><span>(1) Binomial $(N, p)$ population</span></a></li><li class="toc-l3"><a href="#2-poisson-mu-population"><span class="toc-num">2.2</span><span>(2) Poisson-$\mu$ population</span></a></li><li class="toc-l3"><a href="#3-normal-msigma-population"><span class="toc-num">2.3</span><span>(3) Normal $(m, \sigma)$ population</span></a></li><li class="toc-l2"><a href="#interval-estimation"><span class="toc-num">3</span><span>Interval Estimation</span></a></li><li class="toc-l2"><a href="#normal-texorpdfstring-msigma"><span class="toc-num">4</span><span>Normal $(m, \sigma)$</span></a></li><li class="toc-l3"><a href="#case-i-sigma-is-known"><span class="toc-num">4.1</span><span>Case-I: $\sigma$ is known</span></a></li><li class="toc-l3"><a href="#case-ii-if-sigma-is-unknown"><span class="toc-num">4.2</span><span>Case-II: If $\sigma$ is unknown</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester V · Probability &amp; statistics</div>
+<h1>Estimation of Parameters</h1>
+<p class="note-meta">12 sections · about 8 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1NNMG2VjZ7xnc3MmOANG73lGr7387PtZA/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=4#nep.mjma10.u1">MJMA10 (Unit I) · Mathematical Probability &amp; Statistics</a></div></div>
+</header>
+<div class="note-body">
+<section id="method-of-maximum-likelihood" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Method of Maximum Likelihood</span><a class="sec-link" href="#method-of-maximum-likelihood" aria-label="Link to this section">#</a></h2>
+          <p><strong>Estimation of Parameters</strong><br>
+     Visva-Bharati University – B.Sc. Semester V (CBCS) Statistics<br>
+    <em>Faithful transcription of handwritten lecture notes (14 pages)</em></p>
+<p>Suppose $X$ be the population random variable. Suppose $x_1, x_2, \dots, x_n$ be a sample of size $n$ drawn from the population. Suppose $X$ depends on $k$ parameters $\theta_1, \theta_2, \dots, \theta_k$.</p>
+        </section><section id="suppose-x-is-discrete" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Suppose $X$ is discrete</span><a class="sec-link" href="#suppose-x-is-discrete" aria-label="Link to this section">#</a></h3>
+          <p>The event that the sample $x_1, x_2, \dots, x_n$ has been drawn is $(X_1 = x_1, X_2 = x_2, \dots, X_n = x_n)$. Now the probability of the event is a function of the sample values $x_1, \dots, x_n$ &amp; the parameters $\theta_1, \theta_2, \dots, \theta_k$ is defined to be the likelihood function of the sample denoted by $L(x_1, \dots, x_n; \theta_1, \theta_2, \dots, \theta_k)$, i.e.,
+$$\begin{aligned}
+    L(x_1, \dots, x_n; \theta_1, \theta_2, \dots, \theta_k)
+    &amp;= P(X_1 = x_1, X_2 = x_2, \dots, X_n = x_n) \\
+    &amp;= P(X_1 = x_1) P(X_2 = x_2) \cdots P(X_n = x_n) \\
+    &amp;\qquad\qquad\qquad\qquad \bigl[\because\, X_1, \dots, X_n \text{ are linearly independent}\bigr] \\
+    &amp;= f_{x_1}(\theta_1, \dots, \theta_k) \cdots f_{x_n}(\theta_1, \dots, \theta_k).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The source literally writes “linearly independent” (meaning statistically/mutually independent) and writes the first factor's subscript as $x_i$ as a minor pen slip for $x_1$.</span></p>
+        </section><section id="suppose-x-is-continuous" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Suppose $X$ is continuous</span><a class="sec-link" href="#suppose-x-is-continuous" aria-label="Link to this section">#</a></h3>
+          <p>The event that the sample has been drawn is
+\[
+    (x_1 &lt; X_1 \le x_1 + dx_1, \dots, x_n &lt; X_n \le x_n + dx_n);
+\]
+the probability of this event is $f(x_1, \dots, x_n)\,dx_1 \cdots dx_n$ where $f(x_1, \dots, x_n)$ is the density function of the sample point. The density function of $x$ is defined to be the likelihood function:
+\[
+    L(x_1, \dots, x_n; \theta_1, \theta_2, \dots, \theta_k) = f(x_1, \dots, x_n).
+\]
+If $f(x; \theta_1, \dots, \theta_k)$ denotes the density function of the population, then
+\[
+    L(x_1, \dots, x_n; \theta_1, \dots, \theta_k)
+    = f(x_1; \theta_1, \dots, \theta_k) \cdots f(x_n; \theta_1, \dots, \theta_k).
+\]</p>
+        </section><section id="for-maximising-the-function-l" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">For Maximising the function $L$</span><a class="sec-link" href="#for-maximising-the-function-l" aria-label="Link to this section">#</a></h3>
+          <p>\[
+    \log L = \log f_1 + \log f_2 + \cdots + \log f_n.
+\]
+For maximum value of $L$,
+\[
+    \frac{\partial \log L}{\partial \theta_1} = 0, \quad
+    \frac{\partial \log L}{\partial \theta_2} = 0, \quad
+    \dots, \quad
+    \frac{\partial \log L}{\partial \theta_k} = 0.
+\]
+These are called the likelihood equations.</p>
+<p>Suppose, $\dfrac{\partial \log L}{\partial \hat{\theta}_i} = 0$, then $\hat{\theta}_1, \hat{\theta}_2, \dots, \hat{\theta}_k$, which are functions of the sample values $x_1, \dots, x_n$, are called maximum likelihood estimates of $\theta_1, \dots, \theta_k$ respectively.</p>
+        </section><section id="application-to-different-populations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Application to Different Populations</span><a class="sec-link" href="#application-to-different-populations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="1-binomial-np-population" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">(1) Binomial $(N, p)$ population</span><a class="sec-link" href="#1-binomial-np-population" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the population random variable $X$ is Binomial $(N, p)$ variate, &amp; $x_1, \dots, x_n$ be a sample of size $n$ drawn from the population.</p>
+<p>The population has two parameters $N$ &amp; $p$, but $N$ is usually known, only the unknown parameter is $p$.
+\[
+    f_{x_i} = \binom{N}{x_i} p^{x_i} (1 - p)^{N - x_i}.
+\]
+Now, the likelihood function is given by
+$$\begin{aligned}
+    L(x_1, \dots, x_n; p)
+    &amp;= f_{x_1}(x_1; p) \cdots f_{x_n}(x_n; p) \\
+    &amp;= \binom{N}{x_1} \cdots \binom{N}{x_n} p^{x_1 + \cdots + x_n} (1 - p)^{nN - (x_1 + \cdots + x_n)}.
+\end{aligned}$$
+$$\begin{aligned}
+    \Rightarrow \log L
+    &amp;= (x_1 + \cdots + x_n)\log p
+       + \bigl[nN - (x_1 + \cdots + x_n)\bigr]\log(1 - p) \\
+    &amp;\quad + \text{terms independent of } p.
+\end{aligned}$$
+Likelihood equations are,
+$$\begin{aligned}
+    \frac{\partial \log L}{\partial p} &amp;= 0 \\
+    \Rightarrow \frac{x_1 + \cdots + x_n}{p} + \frac{nN - (x_1 + \cdots + x_n)}{1 - p} &amp;= 0 \\
+    \Rightarrow \frac{n\bar{x}}{p} - \frac{nN - n\bar{x}}{1 - p} &amp;= 0
+    \qquad \left[\frac{x_1 + \cdots + x_n}{n} = \bar{x} \Rightarrow x_1 + \cdots + x_n = n\bar{x}\right] \\
+    \Rightarrow (1 - p)\bar{x} - (N - \bar{x})p &amp;= 0 \\
+    \Rightarrow \bar{x} - pN &amp;= 0 \\
+    \Rightarrow p &amp;= \frac{\bar{x}}{N},
+\end{aligned}$$
+i.e.,
+\[
+    \hat{p} = \frac{\bar{x}}{N}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the second line above, the manuscript wrote “$+$” before $\frac{nN - (x_1 + \cdots + x_n)}{1-p}$ and immediately used the correct “$-$” sign in the next line.</span></p>
+<p>We know that the statistic sample mean is a consistent &amp; unbiased estimate of the population mean, i.e., $N\hat{p}$ is consistent &amp; unbiased estimate of $Np$ &amp; hence it follows that $\hat{p}$ is a consistent &amp; unbiased estimate of $p$.</p>
+<div class="thm-box"><strong>Note:</strong> If instead of a sample of size $n$, we consider a single observed value $\nu$ of the parent variable $X$, which may be regarded as a sample of size $1$, then we have
+\[
+    \hat{p} = \nu / N.
+\]
+We know that the number of successes in a Bernoullian sequence of $N$ trials with probability of success $p$ is Binomial $(N, p)$, and the above result states that the maximum likelihood estimate of the probability of success is the observed value of the frequency ratio of the success.</div>
+<div class="thm-box"><strong>Remark:</strong> $E\!\left(\dfrac{X}{N}\right) = p$ &amp; Bernoulli's theorem states that $X/N \to p$ in $p$ as $N \to \infty$. These show that for large $N$, $\hat{p} = \dfrac{\nu}{N}$ is a good estimate of the parameter $p$.</div>
+        </section><section id="2-poisson-mu-population" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">(2) Poisson-$\mu$ population</span><a class="sec-link" href="#2-poisson-mu-population" aria-label="Link to this section">#</a></h3>
+          <p>Let the population random variable $X$ be Poisson-$\mu$ variate. Here the population parameter is $\mu$. The probability mass function is given by
+\[
+    f_{x_i}(\mu) = e^{-\mu} \frac{\mu^{x_i}}{x_i!}, \quad x_i = 0, 1, 2, \dots
+\]
+Likelihood function is given by
+$$\begin{aligned}
+    L &amp;= f_{x_1}(\mu) f_{x_2}(\mu) \cdots f_{x_n}(\mu) \\
+      &amp;= e^{-n\mu} \frac{\mu^{x_1 + \cdots + x_n}}{x_1!\, x_2! \cdots x_n!}.
+\end{aligned}$$
+\[
+    \Rightarrow \log L = -n\mu + n\bar{x}\log\mu + \text{terms independent of } \mu.
+    \qquad \left[\bar{x} = \frac{x_1 + \cdots + x_n}{n}\right]
+\]
+Likelihood equation:
+$$\begin{aligned}
+    \frac{\partial \log L}{\partial \mu} = 0
+    &amp;\Rightarrow \frac{n\bar{x}}{\mu} - n = 0 \\
+    &amp;\Rightarrow \bar{x} = \mu \Rightarrow \mu = \bar{x}.
+\end{aligned}$$
+\[
+    \therefore\; \hat{\mu} = \bar{x}.
+\]
+Since $\mu$ is the mean of the population, and we know that the sample mean $\bar{x}$ is an unbiased &amp; consistent estimate of $\mu$. So, the maximum likelihood estimate $\hat{\mu}$ is both consistent &amp; unbiased.</p>
+        </section><section id="3-normal-msigma-population" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">(3) Normal $(m, \sigma)$ population</span><a class="sec-link" href="#3-normal-msigma-population" aria-label="Link to this section">#</a></h3>
+          <p>Let the population random variable $X$ be normal $(m, \sigma)$ variate. Let $x_1, \dots, x_n$ be a sample of size $n$ drawn from the population. Then the probability density function is given by
+\[
+    f(x) = \frac{1}{\sqrt{2\pi}\,\sigma} e^{-\frac{(x - m)^2}{2\sigma^2}}; \quad -\infty &lt; x &lt; \infty.
+\]
+Likelihood function is given by
+$$\begin{aligned}
+    L &amp;= f(x_1) f(x_2) \cdots f(x_n) \\
+      &amp;= \frac{1}{(\sqrt{2\pi})^n \sigma^n} \times e^{-\frac{(x_1 - m)^2}{2\sigma^2}} \cdot e^{-\frac{(x_2 - m)^2}{2\sigma^2}} \cdots e^{-\frac{(x_n - m)^2}{2\sigma^2}}.
+\end{aligned}$$
+\[
+    \Rightarrow \log L = -n\log\sigma - \frac{1}{2\sigma^2}(x_1 - m)^2 - \frac{1}{2\sigma^2}(x_2 - m)^2 - \cdots - \frac{1}{2\sigma^2}(x_n - m)^2.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The additive constant $-n\log\sqrt{2\pi}$ is omitted in the manuscript since it vanishes upon differentiation.</span></p>
+<p>Likelihood equations are
+$$\begin{aligned}
+    \frac{\partial \log L}{\partial m} &amp;= 0 \\
+    \Rightarrow \frac{1}{2\sigma^2}\,2(x_1 - m) + \frac{1}{2\sigma^2}\,2(x_2 - m) + \cdots + \frac{1}{2\sigma^2}(x_n - m) &amp;= 0 \\
+    \Rightarrow x_1 + x_2 + \cdots + x_n &amp;= nm \\
+    \Rightarrow m &amp;= \frac{x_1 + \cdots + x_n}{n} = \bar{x} \\
+    \therefore\; \hat{m} &amp;= \bar{x},
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The source omitted the factor of $2$ on the final term $\frac{1}{2\sigma^2}\cdot 2(x_n - m)$ in the second line, which cancels out in the following line.</span></p>
+<p>&amp;
+$$\begin{aligned}
+    \frac{\partial \log L}{\partial \sigma} &amp;= 0 \\
+    \Rightarrow -\frac{n}{\sigma} + \frac{1}{\sigma^3}\sum(x_i - m)^2 &amp;= 0 \\
+    \Rightarrow \sigma^2 &amp;= \frac{1}{n}\sum(x_i - m)^2 \\
+                       &amp;= \frac{1}{n}\sum(x_i - \bar{x})^2 \\
+                       &amp;= s^2.
+\end{aligned}$$
+Hence, $\hat{m} = \bar{x}$, sample mean &amp; $\hat{\sigma}^2 = s^2$, sample variance.</p>
+<p>We know that sample mean is an unbiased &amp; consistent estimate of $m$. So, $\hat{m}$ is an unbiased &amp; consistent estimate of $m$. The estimate $\hat{\sigma}^2$ is a consistent but biased estimate of $\sigma^2$.</p>
+        </section><section id="interval-estimation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Interval Estimation</span><a class="sec-link" href="#interval-estimation" aria-label="Link to this section">#</a></h2>
+          <p>Let $\alpha$ be a population parameter and $\varepsilon$ ($0 &lt; \varepsilon &lt; 1$) a given number. If there exists two statistics
+\[
+    a = a(x_1, x_2, \dots, x_n) \quad \text{and} \quad b = b(x_1, \dots, x_n)
+\]
+such that
+\[
+    P(A &lt; \alpha &lt; B) = 1 - \varepsilon,
+\]
+where $A = a(X_1, \dots, X_n)$ &amp; $B = b(X_1, X_2, \dots, X_n)$ are the random variables corresponding to the statistics $a$ &amp; $b$ respectively, then the interval $(a, b)$ is called an interval estimate or a confidence interval, for $\alpha$ with confidence coefficient $1 - \varepsilon$.</p>
+<p>The statistics $a$ &amp; $b$ are called the lower &amp; upper confidence limit.</p>
+        </section><section id="normal-texorpdfstring-msigma" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Normal $(m, \sigma)$</span><a class="sec-link" href="#normal-texorpdfstring-msigma" aria-label="Link to this section">#</a></h2>
+          <p>(m, sigma) Population: Confidence Interval for $m$</p>
+        </section><section id="case-i-sigma-is-known" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Case-I: $\sigma$ is known</span><a class="sec-link" href="#case-i-sigma-is-known" aria-label="Link to this section">#</a></h3>
+          <p>Choose the statistic
+\[
+    u = \frac{\sqrt{n}(\bar{x} - m)}{\sigma},
+\]
+whose sampling distribution is normal $(0, 1)$.</p>
+<p>Take two points $\pm u_\varepsilon$ symmetrically about the origin such that
+$$\begin{aligned}
+    P(-u_\varepsilon &lt; U &lt; u_\varepsilon) &amp;= 1 - \varepsilon \\
+    \Rightarrow P\!\left(-u_\varepsilon &lt; \frac{\sqrt{n}(\bar{X} - m)}{\sigma} &lt; u_\varepsilon\right) &amp;= 1 - \varepsilon \\
+    \Rightarrow P\!\left(-\sigma u_\varepsilon &lt; \sqrt{n}(\bar{X} - m) &lt; \sigma u_\varepsilon\right) &amp;= 1 - \varepsilon \\
+    \Rightarrow P\!\left(-\frac{\sigma u_\varepsilon}{\sqrt{n}} &lt; \bar{X} - m &lt; \frac{\sigma u_\varepsilon}{\sqrt{n}}\right) &amp;= 1 - \varepsilon \\
+    \Rightarrow P\!\left(\bar{X} - \frac{\sigma u_\varepsilon}{\sqrt{n}} &lt; m &lt; \bar{X} + \frac{\sigma u_\varepsilon}{\sqrt{n}}\right) &amp;= 1 - \varepsilon.
+\end{aligned}$$
+Confidence interval for $m$ having confidence coefficients $(1 - \varepsilon)$ is
+\[
+    \left(\bar{x} - \frac{\sigma u_\varepsilon}{\sqrt{n}},\; \bar{x} + \frac{\sigma u_\varepsilon}{\sqrt{n}}\right),
+\]
+where $u_\varepsilon$ is given by
+\[
+    P(-u_\varepsilon &lt; U &lt; u_\varepsilon) = 1 - \varepsilon.
+\]
+Or, from the symmetry of the standard normal distribution,
+\[
+    P(U &gt; u_\varepsilon) = \frac{1}{2}\varepsilon.
+\]</p>
+        </section><section id="case-ii-if-sigma-is-unknown" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Case-II: If $\sigma$ is unknown</span><a class="sec-link" href="#case-ii-if-sigma-is-unknown" aria-label="Link to this section">#</a></h3>
+          <p>In this consider the statistic
+\[
+    t = \frac{\sqrt{n}(\bar{x} - m)}{s},
+\]
+the sampling distribution of which is $t$-distributed with $(n - 1)$ degrees of freedom.</p>
+<p>Take two points $\pm t_\varepsilon$ by
+$$\begin{aligned}
+    P(-t_\varepsilon &lt; t &lt; t_\varepsilon) &amp;= 1 - \varepsilon \\
+    \Rightarrow P\!\left(-t_\varepsilon &lt; \frac{\sqrt{n}(\bar{X} - m)}{s} &lt; t_\varepsilon\right) &amp;= 1 - \varepsilon \\
+    \Rightarrow P\!\left(\bar{X} - \frac{s t_\varepsilon}{\sqrt{n}} &lt; m &lt; \bar{X} + \frac{s t_\varepsilon}{\sqrt{n}}\right) &amp;= 1 - \varepsilon,
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the second line above, the manuscript shows a minor slip/overwrite in the denominator before proceeding with $s$ in the next line.</span>
+which shows that
+\[
+    \left(\bar{x} - \frac{s t_\varepsilon}{\sqrt{n}},\; \bar{x} + \frac{s t_\varepsilon}{\sqrt{n}}\right)
+\]
+is an interval estimate or confidence interval for $m$. Here $t_\varepsilon$ is given by
+\[
+    P(-t_\varepsilon &lt; t &lt; t_\varepsilon) = 1 - \varepsilon
+\]
+or,
+\[
+    P(t &gt; t_\varepsilon) = \frac{1}{2}\varepsilon.
+\]</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

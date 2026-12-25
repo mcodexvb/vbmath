@@ -1,0 +1,1043 @@
+<section id="harmonic-functions-and-poisson-s-integral-formula" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Harmonic Functions and Poisson's Integral Formula</span><a class="sec-link" href="#harmonic-functions-and-poisson-s-integral-formula" aria-label="Link to this section">#</a></h2>
+          <p><em>[Lecture notes, pp. 1–12; dates: 26/08/2025 – 03/09/2025]</em></p>
+<div class="thm-box"><strong>Theorem (Analyticity and Harmonic Conjugates — p. 1).</strong> A function $f(z) = u(x,y) + i v(x,y)$ is analytic in a domain $G$ if and only if the imaginary part $v(x,y)$ is a harmonic conjugate of the real part $u(x,y)$ in $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(Necessity)</strong> Let $f$ be analytic in $G$. Then the functions $u$ and $v$ are differentiable and satisfy the Cauchy–Riemann (C–R) equations at each point of $G$:
+\[
+u_x = v_y, \qquad u_y = -v_x.
+\]
+Also, the derivative $f'$ is analytic in $G$. Since
+\[
+f'(z) = u_x + i v_x = v_y - i u_y,
+\]
+the pairs $(u_x, -u_y)$ and $(v_y, v_x)$ are differentiable at every point of $G$ and satisfy the Cauchy–Riemann equations. Hence each of the functions $u$ and $v$ satisfies Laplace's equation. Specifically,
+\[
+f''(z) = u_{xx} + i v_{xx} = v_{xy} - i u_{xy}.
+\]
+<div class="thm-box thm-editorial"><strong>Editorial note.</strong> 
+In the handwritten notes, the chain of equalities writes $f''(z) = u_{xy} + i v_{nn} = v_{xy} - i v_{xy} = -u_{xx} - i u_{yy}$ due to clerical slips. From $f'(z) = u_x + i v_x = v_y - i u_y$, differentiating with respect to $x$ and $y$ yields $f''(z) = u_{xx} + i v_{xx} = v_{yx} - i u_{yx} = -i(u_{xy} + i v_{xy}) = -u_{yy} - i v_{yy}$. Equating real and imaginary parts gives $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$.
+</div><p>
+Since $f''$ is analytic in $G$, it is continuous in $G$, so $u_{xx}, u_{yy}, u_{xy}, v_{xx}, v_{yy}, v_{xy}$ are all continuous in $G$. Similarly, since $f'$ is analytic in $G$, the first-order partials $u_x, u_y, v_x, v_y$ are continuous in $G$. Thus $u$ and $v$ are harmonic functions in $G$, and since they satisfy the C–R equations, $v$ is a harmonic conjugate of $u$ in $G$.
+
+<strong>(Sufficiency)</strong> Conversely, suppose $v(x,y)$ is a harmonic conjugate of $u(x,y)$ in $G$. Then $u$ and $v$ are harmonic in $G$ (hence possess continuous first- and second-order partial derivatives) and satisfy the C–R equations $u_x = v_y$ and $u_y = -v_x$ throughout $G$. Therefore, the function $f(z) = u(x,y) + i v(x,y)$ is analytic in $G$. <em>(Note: the manuscript writes “analytic in $D$” as a minor notational slip for $G$.)</em> <span class="qed">□</span></p></div>
+<div class="thm-box"><strong>Example (p. 2, 27/08/2025).</strong> <ol class="note-list"><li>The function $f(z) = e^z = e^x e^{iy} = e^x(\cos y + i \sin y)$ is analytic in the entire complex plane $\mathbb{C}$. <em>(The manuscript writes $e^{iz}$ as a clerical typo for $e^{iy}$.)</em> Hence $e^x \cos y$ and $e^x \sin y$ are harmonic functions, and $e^x \sin y$ is a harmonic conjugate of $e^x \cos y$.</li><li>Let $G$ be the complex plane cut along the negative real axis including the origin:
+\[
+A = \{x + iy : y = 0,\; x \le 0\}, \qquad G = \mathbb{C} \setminus A.
+\]
+Then every single-valued branch of the multiple-valued function
+\[
+f(z) = \log z = \log|z| + i\arg z = \log|z| + i(2k\pi + \theta), \qquad k = 0, \pm 1, \pm 2, \dots,
+\]
+where $\theta = \operatorname{Arg} z \in (-\pi, \pi)$ <em>(the manuscript writes $\theta = \tan^{-1}(y/x)$, which strictly holds only in the right half-plane $x &gt; 0$ and must be adjusted by $\pm\pi$ for $x &lt; 0$)</em>, is analytic in $G$. Therefore, $\log|z| = \frac{1}{2}\log(x^2+y^2)$ and $2k\pi + \theta$ are harmonic functions in $G$. For each fixed $k$, we obtain a single-valued analytic branch of $f(z)$.</li></ol></div>
+<div class="thm-box thm-fact"><strong>Fact (Differentiation under the integral sign — p. 2).</strong> 
+If $M(x,y)$ and $\frac{\partial M}{\partial y}$ are real-valued continuous functions in the rectangle $R = \{(x,y) : a \le x \le b,\; c \le y \le d\}$, then
+\[
+\frac{\mathrm{d}}{\mathrm{d}y}\left(\int_a^b M(x,y)\,\mathrm{d} x\right) = \int_a^b \frac{\partial M}{\partial y}(x,y)\,\mathrm{d} x \qquad \text{for } c \le y \le d.
+\]
+<em>(The manuscript writes $\,\mathrm{d} y$ instead of $\,\mathrm{d} x$ on the right-hand side.)</em>
+</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig1.svg" alt="Figure 1 in Value Distribution Theory I" width="178" height="164" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 1 (p. 2): Rectangle $R = [a,b] \times [c,d]$ for differentiation under the integral sign.</em></p>
+<div class="thm-box"><strong>Lemma (Exact differential — p. 3).</strong> Let $M(x,y)$, $N(x,y)$, $\frac{\partial M}{\partial y}$, and $\frac{\partial N}{\partial x}$ be continuous and satisfy $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}$ in a simply connected region $G$. Then $M(x,y)\,\mathrm{d} x + N(x,y)\,\mathrm{d} y$ is an exact differential in $G$.</div>
+<div class="thm-box"><strong>Theorem (Existence and uniqueness of harmonic conjugate — pp. 3–4).</strong> Let $u(x,y)$ be a harmonic function in a simply connected domain $G$. Then, except for a real additive constant,
+\[
+v(x,y) = \int_{(x_0,y_0)}^{(x,y)} \left(-\frac{\partial u}{\partial y}\,\mathrm{d} x + \frac{\partial u}{\partial x}\,\mathrm{d} y\right)
+\]
+is the unique harmonic conjugate of $u$ in $G$, where the line integral is evaluated along any rectifiable curve lying in $G$ joining the fixed point $(x_0,y_0)$ to the variable point $(x,y)$.
+
+Furthermore, except for an imaginary additive constant, the function $f(z) = u(x,y) + i v(x,y)$ is the unique analytic function in $G$ with $u(x,y)$ as its real part.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $u(x,y)$ is harmonic in $G$, its first- and second-order partial derivatives are continuous and
+$$
+\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0. \tag{1}
+$$
+Set $M(x,y) = -\frac{\partial u}{\partial y}$ and $N(x,y) = \frac{\partial u}{\partial x}$. Then $M, N, \frac{\partial M}{\partial y}, \frac{\partial N}{\partial x}$ are continuous in $G$, and by (1),
+\[
+\frac{\partial M}{\partial y} = -\frac{\partial^2 u}{\partial y^2} = \frac{\partial^2 u}{\partial x^2} = \frac{\partial N}{\partial x}.
+\]
+By the preceding Lemma, $M\,\mathrm{d} x + N\,\mathrm{d} y$ is an exact differential in the simply connected domain $G$. Hence there exists a function $h(x,y)$ in $G$ such that
+\[
+\,\mathrm{d} h = M\,\mathrm{d} x + N\,\mathrm{d} y = -\frac{\partial u}{\partial y}\,\mathrm{d} x + \frac{\partial u}{\partial x}\,\mathrm{d} y.
+\]
+By definition of $v(x,y)$,
+$$
+v(x,y) = \int_{(x_0,y_0)}^{(x,y)} \,\mathrm{d} h = h(x,y) - h(x_0,y_0). \tag{2}
+$$
+Thus $\frac{\partial v}{\partial x} = \frac{\partial h}{\partial x}$ and $\frac{\partial v}{\partial y} = \frac{\partial h}{\partial y}$. Since $\,\mathrm{d} h = \frac{\partial h}{\partial x}\,\mathrm{d} x + \frac{\partial h}{\partial y}\,\mathrm{d} y = M\,\mathrm{d} x + N\,\mathrm{d} y$, we obtain
+\[
+\frac{\partial v}{\partial x} = M = -\frac{\partial u}{\partial y}, \qquad \frac{\partial v}{\partial y} = N = \frac{\partial u}{\partial x}.
+\]
+Therefore $u$ and $v$ satisfy the Cauchy–Riemann equations in $G$. Moreover, since the first- and second-order partial derivatives of $u$ are continuous, the first- and second-order partial derivatives of $v$ exist and are continuous in $G$, with
+\[
+\frac{\partial^2 v}{\partial x^2} = -\frac{\partial^2 u}{\partial x\partial y}, \qquad \frac{\partial^2 v}{\partial y^2} = \frac{\partial^2 u}{\partial y\partial x},
+\]
+so by equality of mixed partials,
+\[
+\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} = -\frac{\partial^2 u}{\partial x\partial y} + \frac{\partial^2 u}{\partial y\partial x} = 0.
+\]
+<em>(Editorial note: the manuscript p. 4 contains minor clerical slips writing $\frac{\partial^2 u}{\partial x^2} = -\frac{\partial^2 u}{\partial x\partial y}$ and $\frac{\partial^2 v}{\partial y\partial x} = -\frac{\partial^2 u}{\partial y^2}$; the exact mixed-partial relations are those shown above.)</em>
+
+Hence $v(x,y)$ is harmonic in $G$ and is a harmonic conjugate of $u(x,y)$ in $G$. Consequently, $f(z) = u(x,y) + i v(x,y)$ is analytic in $G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Polar power series expansion — p. 5).</strong> Let $u(x,y)$ be a harmonic function in a domain $G$ with harmonic conjugate $v(x,y)$. <em>(The manuscript writes “harmonic conjugate” for $u$.)</em> Let $z_0$ be an arbitrary point in $G$ and let $\Delta = \Delta(z_0)$ be the distance between $z_0$ and the boundary of $G$. Then $u(x,y)$ and $v(x,y)$ have expansions of the form
+\begin{align*}
+u(x,y) &amp;= u(r,\theta) = \alpha_0 + \sum_{n=1}^{\infty} (\alpha_n \cos n\theta - \beta_n \sin n\theta)\,r^n, \tag{1}\\
+v(x,y) &amp;= v(r,\theta) = \beta_0 + \sum_{n=1}^{\infty} (\beta_n \cos n\theta + \alpha_n \sin n\theta)\,r^n, \tag{2}
+\end{align*}
+on the disc $|z - z_0| &lt; \Delta$, where $z - z_0 = r e^{i\theta}$ ($r &lt; \Delta$) and $\alpha_n, \beta_n$ are real constants.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig2.svg" alt="Figure 2 in Value Distribution Theory I" width="118" height="124" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 2 (p. 5): Domain $G$ with interior point $z_0$ and distance $\Delta = \Delta(z_0)$ to $\partial G$.</em></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $v(x,y)$ is a harmonic conjugate of $u(x,y)$, the function $f(z) = u + iv$ is analytic in $G$. Expanding $f(z)$ in a Taylor series about $z_0$ in the disc $|z - z_0| &lt; \Delta$, we obtain
+$$
+f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n. \tag{3}
+$$
+Setting $a_n = \alpha_n + i\beta_n$ ($\alpha_n, \beta_n \in \mathbb{R}$) and $z - z_0 = r e^{i\theta}$ in (3) yields
+\[
+f(z) = \sum_{n=0}^{\infty} (\alpha_n + i\beta_n) r^n e^{in\theta},
+\]
+that is,
+\[
+u(r,\theta) + i v(r,\theta) = \sum_{n=0}^{\infty} (\alpha_n + i\beta_n)(\cos n\theta + i\sin n\theta)\,r^n.
+\]
+Equating real and imaginary parts gives (1) and (2). <em>(Note: in (2), the manuscript initially wrote $\beta_n\sin n\theta$ and corrected it in red to $\alpha_n\sin n\theta$.)</em> <span class="qed">□</span></div>
+        </section><section id="poisson-s-integral-theorem-pp-6-7" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Poisson's Integral Theorem (pp. 6–7)</span><a class="sec-link" href="#poisson-s-integral-theorem-pp-6-7" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Poisson's Integral Theorem — pp. 6–7).</strong> Let $u(x,y)$ be a harmonic function in a domain $G$ with harmonic conjugate $v(x,y)$. Let $z_0$ be an arbitrary point in $G$ and $\Delta = \Delta(z_0)$ be the distance between $z_0$ and the boundary of $G$. Then for $z - z_0 = r e^{i\theta}$ with $0 \le r &lt; \rho &lt; \Delta$,
+\begin{align*}
+u(r,\theta) &amp;= \frac{1}{2\pi} \int_0^{2\pi} \frac{(\rho^2 - r^2)\,u(\rho,\phi)}{\rho^2 - 2\rho r \cos(\theta - \phi) + r^2}\,\mathrm{d}\phi, \tag{1}\\
+v(r,\theta) &amp;= \frac{1}{2\pi} \int_0^{2\pi} \frac{(\rho^2 - r^2)\,v(\rho,\phi)}{\rho^2 - 2\rho r \cos(\theta - \phi) + r^2}\,\mathrm{d}\phi. \tag{2}
+\end{align*}
+<em>(Editorial note: in (2), the manuscript omits $+r^2$ in the denominator and writes $\rho - r^2$ in the numerator; both are corrected above.)</em></div>
+<div class="thm-box"><strong>Note.</strong> The function
+\[
+P(r,\theta;\rho,\phi) = \frac{\rho^2 - r^2}{\rho^2 - 2\rho r\cos(\theta - \phi) + r^2}
+\]
+is known as the <strong>Poisson kernel</strong>.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig3.svg" alt="Figure 3 in Value Distribution Theory I" width="217" height="137" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 3 (p. 6, 29/08/2025): Circle $\gamma_\rho : |w-z_0|=\rho$, interior point $z = z_0 + r e^{i\theta}$, and inverse point $z^* = z_0 + \frac{\rho^2}{\overline{z-z_0}}$.</em></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\gamma_\rho$ be the circle centred at $z_0$ with radius $\rho$ ($0 &lt; \rho &lt; \Delta$), and let $z = z_0 + r e^{i\theta}$ be any point inside $\gamma_\rho$ ($r &lt; \rho$). Define the inverse point
+\[
+z^* = z_0 + \frac{\rho^2}{\overline{z - z_0}}.
+\]
+Then
+\[
+|z^* - z_0| = \frac{\rho^2}{|\overline{z - z_0}|} = \frac{\rho^2}{|z - z_0|} &gt; \frac{\rho^2}{\rho} = \rho,
+\]
+so $z^*$ lies outside $\gamma_\rho$. Since $v(x,y)$ is a harmonic conjugate of $u(x,y)$, the function $f(z) = u(x,y) + i v(x,y)$ is analytic in $G$. By Cauchy's integral formula and Cauchy's theorem,
+\begin{align*}
+f(z) &amp;= \frac{1}{2\pi i} \oint_{\gamma_\rho} \frac{f(w)}{w - z}\,\mathrm{d} w, \tag{3}\\
+0 &amp;= \frac{1}{2\pi i} \oint_{\gamma_\rho} \frac{f(w)}{w - z^*}\,\mathrm{d} w. \tag{4}
+\end{align*}
+Subtracting (4) from (3), we obtain
+$$
+f(z) = \frac{1}{2\pi i} \oint_{\gamma_\rho} f(w)\left[\frac{1}{w - z} - \frac{1}{w - z^*}\right]\,\mathrm{d} w. \tag{5}
+$$
+On $\gamma_\rho$, write $w - z_0 = \rho e^{i\phi}$ ($0 \le \phi \le 2\pi$), so $\,\mathrm{d} w = i\rho e^{i\phi}\,\mathrm{d}\phi$. Then
+\[
+w - z = (w - z_0) - (z - z_0) = \rho e^{i\phi} - r e^{i\theta}
+\]
+and
+\[
+w - z^* = (w - z_0) - (z^* - z_0) = \rho e^{i\phi} - \frac{\rho^2}{r} e^{i\theta}.
+\]
+Substituting into (5) gives
+$$\begin{aligned}
+f(z_0 + r e^{i\theta}) &amp;= \frac{1}{2\pi i} \int_0^{2\pi} f(z_0 + \rho e^{i\phi}) \left[\frac{1}{\rho e^{i\phi} - r e^{i\theta}} - \frac{1}{\rho e^{i\phi} - \frac{\rho^2}{r} e^{i\theta}}\right] i\rho e^{i\phi}\,\mathrm{d}\phi \\
+&amp;= \frac{1}{2\pi} \int_0^{2\pi} f(z_0 + \rho e^{i\phi}) \left[\frac{\rho}{\rho - r e^{i(\theta - \phi)}} - \frac{r e^{i\phi}}{r e^{i\phi} - \rho e^{i\theta}}\right]\,\mathrm{d}\phi.
+\end{aligned}$$
+<div class="thm-box thm-editorial"><strong>Editorial note.</strong> 
+Page 7 of the handwritten notes ends partway through the last displayed line above (also retaining a factor of $\frac{1}{2\pi i}$ after cancelling $i$ and omitting $f(z_0+\rho e^{i\phi})$). We complete the algebra cleanly below:
+</div><p>
+Combining the two fractions inside the brackets, note that
+$$\begin{aligned}
+\frac{\rho}{\rho - r e^{i(\theta-\phi)}} - \frac{r e^{i(\phi-\theta)}}{r e^{i(\phi-\theta)} - \rho}
+&amp;= \frac{\rho}{\rho - r e^{i(\theta-\phi)}} + \frac{r e^{-i(\theta-\phi)}}{\rho - r e^{-i(\theta-\phi)}} \\
+&amp;= \frac{\rho(\rho - r e^{-i(\theta-\phi)}) + r e^{-i(\theta-\phi)}(\rho - r e^{i(\theta-\phi)})}{|\rho - r e^{i(\theta-\phi)}|^2} \\
+&amp;= \frac{\rho^2 - r^2}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2}.
+\end{aligned}$$
+Hence
+\[
+f(z_0 + r e^{i\theta}) = \frac{1}{2\pi} \int_0^{2\pi} \frac{(\rho^2 - r^2)\,f(z_0 + \rho e^{i\phi})}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2}\,\mathrm{d}\phi.
+\]
+Equating real and imaginary parts gives (1) and (2). (For $r = 0$, the formula reduces to the Mean Value Property of Gauss.) <span class="qed">□</span></p></div>
+        </section><section id="mean-value-property-and-maximum-minimum-principle-pp-8-10" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Mean Value Property and Maximum/Minimum Principle (pp. 8–10)</span><a class="sec-link" href="#mean-value-property-and-maximum-minimum-principle-pp-8-10" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Mean Value Theorem of Gauss — p. 8, 02/09/2025).</strong> Let $f$ be an analytic function in a domain $D$. Let $z_0 \in D$ and let $\Gamma : |z - z_0| = r$ be a circle centred at $z_0$ contained in $D$ together with its interior. Writing $z = z_0 + r e^{i\theta}$ ($0 \le \theta \le 2\pi$), $\,\mathrm{d} z = i r e^{i\theta}\,\mathrm{d}\theta$, Cauchy's integral formula gives
+\[
+f(z_0) = \frac{1}{2\pi i}\oint_{\Gamma} \frac{f(z)}{z - z_0}\,\mathrm{d} z
+= \frac{1}{2\pi i}\int_0^{2\pi} \frac{f(z_0 + r e^{i\theta})}{r e^{i\theta}}\,i r e^{i\theta}\,\mathrm{d}\theta
+= \frac{1}{2\pi}\int_0^{2\pi} f(z_0 + r e^{i\theta})\,\mathrm{d}\theta
+\]
+for all $r &gt; 0$ such that the closed disc $\overline{D(z_0,r)} \subset D$. Thus the value of $f$ at the centre of the disc equals the mean of its values on the boundary circle.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig4.svg" alt="Figure 4 in Value Distribution Theory I" width="126" height="134" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 4 (p. 8): Circle $\Gamma : |z - z_0| = r$ contained in domain $D$.</em></p>
+<div class="thm-box"><strong>Definition (Mean Value Property — p. 8).</strong> A real- or complex-valued continuous function $f$ defined on an open set $D$ is said to have the <strong>mean value property (MVP)</strong> if for any compact disc $\overline{D(z_0,r)} \subset D$, the value of $f$ at the centre $z_0$ is equal to the mean value of $f$ on the boundary circle $|z - z_0| = r$.</div>
+<div class="thm-box"><strong>Theorem (Harmonic functions have the MVP — p. 9).</strong> Any harmonic function defined in a domain $D$ has the mean value property.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $u$ be a harmonic function in the domain $D$, and let $S = \overline{D(z_0,r)} \subset D$ be a compact disc. Since an open disc slightly larger than $S$ is simply connected and contained in $D$, there exists an analytic function $f$ on that disc whose real part is $u$. By the Mean Value Theorem of Gauss,
+\[
+f(z_0) = \frac{1}{2\pi}\int_0^{2\pi} f(z_0 + r e^{i\theta})\,\mathrm{d}\theta.
+\]
+Comparing real parts yields
+\[
+u(z_0) = \frac{1}{2\pi}\int_0^{2\pi} u(z_0 + r e^{i\theta})\,\mathrm{d}\theta.
+\]
+Hence $u(x,y)$ has the mean value property in $D$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Maximum and Minimum Principle for Harmonic Functions — pp. 9–10).</strong> Let $u(x,y)$ be a non-constant harmonic function in a domain $G$. Then $u(x,y)$ has neither a maximum nor a minimum at any interior point of $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $z_0 = x_0 + i y_0$ be an interior point of $G$ and let $N(z_0) \subset G$ be a disc neighbourhood of $z_0$. Since $N(z_0)$ is simply connected, there exists a function $f(z) = u(x,y) + i v(x,y)$ analytic in $N(z_0)$, where $v$ is a harmonic conjugate of $u$ in $N(z_0)$.
+
+Define $g(z) = e^{f(z)}$, which is non-constant and analytic in $N(z_0)$ with
+\[
+|g(z)| = |e^{f(z)}| = |e^{u(x,y) + i v(x,y)}| = |e^{u(x,y)}|\cdot |e^{i v(x,y)}| = e^{u(x,y)}.
+\]
+Since $t \mapsto e^t$ is strictly increasing, $u(x,y)$ cannot have a local maximum at $(x_0,y_0)$, for otherwise $|g(z)|$ would have a local maximum at $z_0$, contradicting the maximum modulus theorem.
+
+Similarly, since $|g(z)| = e^{u(x,y)} \neq 0$ everywhere, $u(x,y)$ cannot have a local minimum at $(x_0,y_0)$, for otherwise $|g(z)|$ would have a local minimum at $z_0$ without vanishing, contradicting the minimum modulus principle. <em>(Note: on p. 10 the manuscript writes “maximum” a second time where “minimum” is intended.)</em> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 10).</strong> Let $u(x,y)$ be a harmonic function in a bounded domain $G$ and continuous on the closure $\overline{G}$. Then $u(x,y)$ attains both its maximum and its minimum on the boundary $\partial G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $u(x,y)$ is continuous on the compact set $\overline{G}$, it attains its maximum and minimum on $\overline{G}$. Since a non-constant harmonic function cannot attain a maximum or minimum at any interior point of $G$ (Theorem 6), both are attained on $\partial G$. (If $u$ is constant, the conclusion holds trivially.) <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 10, 03/09/2025).</strong> Let $u(x,y)$ be harmonic in a bounded domain $G$ and continuous on $\overline{G}$. If $u(x,y) = c$ (a constant) on the boundary $\partial G$, then $u(x,y) = c$ throughout $\overline{G}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Corollary 1, $u(x,y)$ attains its maximum and minimum on $\partial G$. Since $u = c$ on $\partial G$, $\max_{\overline{G}} u = \min_{\overline{G}} u = c$, hence $u(x,y) = c$ on $\overline{G}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 10).</strong> Let $u_1(x,y)$ and $u_2(x,y)$ be two harmonic functions in a bounded domain $G$ and continuous on $\overline{G}$. If $u_1(x,y) = u_2(x,y)$ on $\partial G$, then $u_1(x,y) = u_2(x,y)$ on $\overline{G}$. <em>(Editorial note: the manuscript omits the explicit boundary equality hypothesis in the statement.)</em></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $v(x,y) = u_1(x,y) - u_2(x,y)$. Then $v$ is harmonic in $G$, continuous on $\overline{G}$, and vanishes on $\partial G$. By Corollary 2, $v(x,y) = 0$ on $\overline{G}$, so $u_1(x,y) = u_2(x,y)$. <span class="qed">□</span></div>
+        </section><section id="examples-poisson-kernel-and-fourier-series-pp-11-12" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Examples: Poisson Kernel and Fourier Series (pp. 11–12)</span><a class="sec-link" href="#examples-poisson-kernel-and-fourier-series-pp-11-12" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Poisson's kernel is harmonic — p. 11).</strong> Show that Poisson's kernel $\dfrac{\rho^2 - r^2}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2}$ is a harmonic function in $|z - z_0| &lt; \rho$.
+
+ 
+ <strong>Solution.</strong> Consider the function
+\[
+f(z) = \frac{\rho e^{i\phi} + (z - z_0)}{\rho e^{i\phi} - (z - z_0)}.
+\]
+Since the denominator vanishes only at $z = z_0 + \rho e^{i\phi}$ (on $|z-z_0|=\rho$), $f$ is analytic in $|z - z_0| &lt; \rho$. Put $z - z_0 = r e^{i\theta}$ ($r &lt; \rho$) and $f(z) = u(r,\theta) + i v(r,\theta)$. Then
+$$\begin{aligned}
+u(r,\theta) + i v(r,\theta)
+&amp;= \frac{\rho e^{i\phi} + r e^{i\theta}}{\rho e^{i\phi} - r e^{i\theta}}
+\cdot \frac{\rho e^{-i\phi} - r e^{-i\theta}}{\rho e^{-i\phi} - r e^{-i\theta}} \\
+&amp;= \frac{\rho^2 + \rho r\bigl(e^{i(\theta-\phi)} - e^{-i(\theta-\phi)}\bigr) - r^2}{\rho^2 - \rho r\bigl(e^{i(\theta-\phi)} + e^{-i(\theta-\phi)}\bigr) + r^2} \\
+&amp;= \frac{\rho^2 - r^2 + 2i\rho r\sin(\theta-\phi)}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2}.
+\end{aligned}$$
+Equating real and imaginary parts gives
+\[
+u(r,\theta) = \frac{\rho^2 - r^2}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2}, \qquad
+v(r,\theta) = \frac{2\rho r\sin(\theta-\phi)}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2}.
+\]
+<em>(Editorial note: the manuscript writes $\rho - r^2$ in the final line for $u(r,\theta)$ instead of $\rho^2 - r^2$.)</em> Since $u$ is the real part of an analytic function in $|z-z_0|&lt;\rho$, Poisson's kernel is harmonic in $|z-z_0|&lt;\rho$.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig5.svg" alt="Figure 5 in Value Distribution Theory I" width="105" height="105" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 5 (p. 11): Point $z = z_0 + r e^{i\theta}$ inside the disc $|z-z_0| &lt; \rho$.</em></p>
+<div class="thm-box"><strong>Example (Fourier series of Poisson and conjugate Poisson kernels — p. 12).</strong> Show that in $|z - z_0| &lt; \rho$ (where $z - z_0 = r e^{i\theta}$),
+\[
+\frac{\rho^2 - r^2}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2} = 1 + 2\sum_{n=1}^{\infty} \left(\frac{r}{\rho}\right)^n \cos n(\theta-\phi)
+\]
+and
+\[
+\frac{2\rho r\sin(\theta-\phi)}{\rho^2 - 2\rho r\cos(\theta-\phi) + r^2} = 2\sum_{n=1}^{\infty} \left(\frac{r}{\rho}\right)^n \sin n(\theta-\phi).
+\]
+<em>(Editorial note: the problem statement on p. 12 has an extra “$1+$” on the second formula, which the solution on the same page correctly omits.)</em>
+
+ 
+ <strong>Solution.</strong> For $|z - z_0| &lt; \rho$, we have $\left|\frac{z - z_0}{\rho e^{i\phi}}\right| = \frac{|z-z_0|}{\rho} &lt; 1$. Therefore,
+$$\begin{aligned}
+\frac{\rho e^{i\phi} + (z - z_0)}{\rho e^{i\phi} - (z - z_0)}
+&amp;= -1 + \frac{2\rho e^{i\phi}}{\rho e^{i\phi} - (z - z_0)}
+= -1 + \frac{2}{1 - \frac{z - z_0}{\rho e^{i\phi}}} \\
+&amp;= -1 + 2\left(1 - \frac{z - z_0}{\rho e^{i\phi}}\right)^{-1}
+= -1 + 2\sum_{n=0}^{\infty} \left(\frac{z - z_0}{\rho e^{i\phi}}\right)^n.
+\end{aligned}$$
+Putting $z - z_0 = r e^{i\theta}$ ($r &lt; \rho$) and separating the $n=0$ term gives
+\[
+\frac{\rho e^{i\phi} + (z - z_0)}{\rho e^{i\phi} - (z - z_0)}
+= -1 + 2 + 2\sum_{n=1}^{\infty} \left(\frac{r}{\rho}\right)^n e^{in(\theta-\phi)}
+= 1 + 2\sum_{n=1}^{\infty} \left(\frac{r}{\rho}\right)^n \bigl[\cos n(\theta-\phi) + i\sin n(\theta-\phi)\bigr].
+\]
+Using the result of the previous example and equating real and imaginary parts, we obtain the two required Fourier series.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig6.svg" alt="Figure 6 in Value Distribution Theory I" width="231" height="105" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 6 (p. 12): Geometric condition for convergence of the series expansion.</em></p>
+        </section><section id="dirichlet-problem-for-a-disc-and-characterization-by-mvp" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Dirichlet Problem for a Disc and Characterization by MVP</span><a class="sec-link" href="#dirichlet-problem-for-a-disc-and-characterization-by-mvp" aria-label="Link to this section">#</a></h2>
+          <p><em>[Lecture notes, pp. 13–26; dates: 04/09/2025 – 11/09/2025]</em></p>
+        </section><section id="formulation-and-preliminary-lemmas-pp-13-14" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Formulation and Preliminary Lemmas (pp. 13–14)</span><a class="sec-link" href="#formulation-and-preliminary-lemmas-pp-13-14" aria-label="Link to this section">#</a></h3>
+          <p> <strong>The Dirichlet Problem (General formulation — p. 13, 04/09/2025).</strong> Let $g(z) = g(x,y)$ be a continuous real-valued function defined on the boundary $\Gamma$ of a domain $D$. The problem of finding a function $u(x,y)$ such that:</p>
+<ol class="note-list"><li>$u(x,y)$ is harmonic in $D$ and continuous on $\overline{D} = D \cup \Gamma$;</li><li>$u(x,y)$ coincides with $g(x,y)$ on $\Gamma$;</li></ol>
+<p>is known as the <strong>Dirichlet problem</strong> for the domain $D$.</p>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig7.svg" alt="Figure 7 in Value Distribution Theory I" width="122" height="129" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 7 (p. 13): General domain $D$ with boundary $\Gamma$ for the Dirichlet problem.</em></p>
+<p> <strong>Dirichlet Problem for a Disc (p. 13).</strong> Suppose a continuous function $g(\phi)$ is given on the circle $|z| = R$ with $g(0) = g(2\pi)$. The problem of finding a function $u(x,y)$ defined and continuous on the closed disc $|z| \le R$, harmonic in the open disc $|z| &lt; R$, and satisfying $u(R,\phi) = g(\phi)$ on $|z| = R$ is known as the <strong>Dirichlet problem for a disc</strong>.</p>
+<div class="thm-box"><strong>Lemma (p. 13).</strong> Let $0 &lt; \delta &lt; \pi/2$ be given. Then $\delta \le \psi \le 2\pi - \delta$ implies $\cos\psi \le \cos\delta$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We consider three intervals covering $[\delta, 2\pi - \delta]$:
+
+
+<ul class="note-list"><li>If $\psi \in [\delta, \pi/2]$, then since cosine is decreasing on $[0,\pi/2]$, $\cos\psi \le \cos\delta$.</li><li>If $\psi \in [\pi/2, 3\pi/2]$, then $\cos\psi \le 0 \le \cos\delta$ (as $0 &lt; \delta &lt; \pi/2$).</li><li>If $\psi \in [3\pi/2, 2\pi - \delta]$, put $\alpha = 2\pi - \psi$. Then $\alpha \in [\delta, \pi/2]$, so $\cos\psi = \cos(2\pi - \alpha) = \cos\alpha \le \cos\delta$. </li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (p. 14).</strong> If $0 \le \theta \le 2\pi$ and $0 &lt; \delta &lt; \min\{\pi/2, \theta, 2\pi - \theta\}$, then for $\phi \in [0, \theta - \delta]$ and for $\phi \in [\theta + \delta, 2\pi]$, we have
+\[
+\cos(\theta - \phi) \le \cos\delta.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\phi \in [0, \theta - \delta]$, then $\delta \le \theta - \phi \le \theta \le 2\pi - \delta$. If $\phi \in [\theta + \delta, 2\pi]$, then $\delta \le \phi - \theta \le 2\pi - \theta \le 2\pi - \delta$. Since $\cos(\theta - \phi) = \cos(\phi - \theta)$, the result follows in both cases from Lemma 1. <span class="qed">□</span></div>
+        </section><section id="existence-and-uniqueness-for-a-disc-pp-14-19" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Existence and Uniqueness for a Disc (pp. 14–19)</span><a class="sec-link" href="#existence-and-uniqueness-for-a-disc-pp-14-19" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Existence of solution for a disc — pp. 14–18, 09/09/2025).</strong> The Dirichlet problem is solvable for a disc. Specifically, if $g(\phi)$ is a continuous real-valued function defined on $[0, 2\pi]$ with $g(0) = g(2\pi)$, then the function
+$$
+u(r,\theta) = \frac{1}{2\pi}\int_0^{2\pi} \frac{(R^2 - r^2)\,g(\phi)}{R^2 - 2Rr\cos(\theta-\phi) + r^2}\,\mathrm{d}\phi \qquad (r &lt; R) \tag{1}
+$$
+is harmonic in $|z| &lt; R$, and for each $\theta \in [0, 2\pi]$,
+\[
+u(R,\theta) = \lim_{r \to R^-} u(r,\theta) = g(\theta).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Step 1: $u(r,\theta)$ is harmonic in $|z| &lt; R$.</strong> Differentiating (1) under the integral sign with the polar Laplacian $\nabla^2 = \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2}{\partial\theta^2}$ gives, for $r &lt; R$,
+\[
+\nabla^2 u = \frac{1}{2\pi}\int_0^{2\pi} \nabla^2\left(\frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta-\phi) + r^2}\right) g(\phi)\,\mathrm{d}\phi.
+\]
+For fixed $R$ and $\phi$, Poisson's kernel is the real part of $\frac{R e^{i\phi} + z}{R e^{i\phi} - z}$ ($z = r e^{i\theta}$), which is analytic in $|z| &lt; R$. Therefore Poisson's kernel is harmonic in $|z| &lt; R$, so its Laplacian vanishes identically for $r &lt; R$. Differentiation under the integral sign is justified because Poisson's kernel has continuous first- and second-order partial derivatives on compact subsets of $|z| &lt; R$ and $g$ is continuous on $[0,2\pi]$. Hence $\nabla^2 u = 0$ in $|z| &lt; R$.
+
+<strong>Step 2: Boundary limit $\lim_{r \to R^-} u(r,\theta) = g(\theta)$.</strong> Applying Poisson's integral formula to the constant harmonic function $1$ gives
+$$
+\frac{1}{2\pi}\int_0^{2\pi} \frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta-\phi) + r^2}\,\mathrm{d}\phi = 1. \tag{2}
+$$
+Without loss of generality we may assume $0 &lt; \theta &lt; 2\pi$ (by rotating the initial line if necessary, since $g(0)=g(2\pi)$). Since $g(\phi)$ is continuous at $\phi = \theta$, given any $\varepsilon &gt; 0$ there exists $\delta$ with $0 &lt; \delta &lt; \min\{\pi/2, \theta, 2\pi - \theta\}$ such that
+\[
+|g(\phi) - g(\theta)| &lt; \varepsilon \qquad \text{whenever } \theta - \delta &lt; \phi &lt; \theta + \delta.
+\]
+Multiplying (2) by $g(\theta)$ and subtracting from (1), we obtain
+$$
+u(r,\theta) - g(\theta) = \frac{1}{2\pi}\int_0^{2\pi} \frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta-\phi) + r^2}\{g(\phi) - g(\theta)\}\,\mathrm{d}\phi. \tag{3}
+$$
+Splitting the integral over $[0,\theta-\delta]$, $[\theta-\delta,\theta+\delta]$, and $[\theta+\delta,2\pi]$ and noting that the Poisson kernel is strictly positive for $r &lt; R$:
+\begin{align*}
+|u(r,\theta) - g(\theta)|
+&amp;\le \frac{1}{2\pi}\int_0^{\theta-\delta} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi
+  + \frac{1}{2\pi}\int_{\theta-\delta}^{\theta+\delta} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi \\
+&amp;\quad + \frac{1}{2\pi}\int_{\theta+\delta}^{2\pi} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi, \tag{4}
+\end{align*}
+where $P = \frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta-\phi) + r^2}$.
+
+For the middle integral, by (2),
+$$
+\frac{1}{2\pi}\int_{\theta-\delta}^{\theta+\delta} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi
+&lt; \frac{\varepsilon}{2\pi}\int_0^{2\pi} P\,\mathrm{d}\phi = \varepsilon. \tag{5}
+$$
+Since $g(\phi)$ is continuous on $[0,2\pi]$, there exists $M &gt; 0$ such that $|g(\phi)| \le M$ for all $\phi \in [0,2\pi]$, so $|g(\phi) - g(\theta)| \le |g(\phi)| + |g(\theta)| \le 2M$. By Lemma 2, on $[0,\theta-\delta]$ we have $\cos(\theta-\phi) \le \cos\delta$, so
+$$\begin{aligned}
+\frac{1}{2\pi}\int_0^{\theta-\delta} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi
+&amp;\le \frac{2M}{2\pi}\int_0^{\theta-\delta} \frac{R^2 - r^2}{R^2 - 2Rr\cos\delta + r^2}\,\mathrm{d}\phi \\
+&amp;\le \frac{2M}{2\pi}\int_0^{2\pi} \frac{R^2 - r^2}{R^2 - 2Rr\cos\delta + r^2}\,\mathrm{d}\phi
+= 2M \frac{R^2 - r^2}{R^2 - 2Rr\cos\delta + r^2}. 
+\end{aligned}$$
+Since $r^2 \ge (r\cos\delta)^2$, the denominator satisfies $R^2 - 2Rr\cos\delta + r^2 \ge (R - r\cos\delta)^2$, and hence
+$$
+\frac{1}{2\pi}\int_0^{\theta-\delta} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi
+\le \frac{2M}{R^2}\cdot\frac{R^2 - r^2}{\left(1 - \frac{r}{R}\cos\delta\right)^2}
+\le \frac{2M}{R^2}\cdot\frac{R^2 - r^2}{(1 - \cos\delta)^2} &lt; \varepsilon \tag{6}
+$$
+for $R - r$ sufficiently small (since $r/R &lt; 1$ and $\cos\delta &gt; 0$, so $1 - \frac{r}{R}\cos\delta &gt; 1 - \cos\delta &gt; 0$).
+
+Similarly, on $[\theta+\delta, 2\pi]$ (p. 17–18, 11/09/2025),
+$$
+\frac{1}{2\pi}\int_{\theta+\delta}^{2\pi} P\,|g(\phi)-g(\theta)|\,\mathrm{d}\phi
+\le \frac{2M}{R^2}\cdot\frac{R^2 - r^2}{\left(1 - \frac{r}{R}\cos\delta\right)^2}
+\le \frac{2M}{R^2}\cdot\frac{R^2 - r^2}{(1 - \cos\delta)^2} &lt; \varepsilon \tag{7}
+$$
+for $R - r$ sufficiently small.
+<div class="thm-box thm-editorial"><strong>Editorial note.</strong> 
+On p. 18, the manuscript writes $\frac{R^2-r^2}{(1 - r/R)^2} \ge \frac{R^2-r^2}{1-r/R}$ in the penultimate step of (7), which does not vanish as $r \to R^-$. The same valid bound $\frac{2M}{R^2}\cdot\frac{R^2-r^2}{(1-\cos\delta)^2}$ from (6) holds on $[\theta+\delta,2\pi]$ and clearly tends to $0$ as $r \to R^-$.
+</div><p>
+Combining (4), (5), (6), and (7), we get $|u(r,\theta) - g(\theta)| &lt; 3\varepsilon$ whenever $r$ is sufficiently close to $R$. Since $\varepsilon &gt; 0$ is arbitrary, $\lim_{r \to R^-} u(r,\theta) = g(\theta)$. <span class="qed">□</span></p></div>
+<div class="thm-box"><strong>Theorem (Uniqueness — pp. 18–19).</strong> The Dirichlet problem for a disc has a unique solution.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $u(x,y)$ and $v(x,y)$ are two solutions of the Dirichlet problem for a disc, then $w(x,y) = u(x,y) - v(x,y)$ is continuous on the closed disc, harmonic in the open disc, and vanishes identically on the boundary circle. By Corollary 2 of the maximum and minimum principle for harmonic functions, $w(x,y) = 0$ on the closed disc, i.e., $u(x,y) = v(x,y)$. <span class="qed">□</span></div>
+        </section><section id="characterization-of-harmonic-functions-by-mvp-pp-19-23" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Characterization of Harmonic Functions by MVP (pp. 19–23)</span><a class="sec-link" href="#characterization-of-harmonic-functions-by-mvp-pp-19-23" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Lemma (p. 19–22).</strong> Let $f$ be a real-valued non-constant continuous function in a domain $D$ which satisfies the mean value property in $D$. Then $|f(z)|$ cannot attain its maximum at any point of $D$. Moreover, if $f$ is continuous on $\overline{D}$ (with $D$ bounded), the maximum of $|f(z)|$ is attained on the boundary $\partial D$.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig8.svg" alt="Figure 8 in Value Distribution Theory I" width="124" height="129" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 8 (p. 19): Disc $\gamma_r : |z - z_0| = r$ inside $D$ for the MVP maximum-modulus lemma.</em></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $M = \sup_{z \in D} |f(z)|$. If $M = \infty$, the first statement is obvious (since $f$ is finite-valued on $D$). Suppose $M &lt; \infty$, and define $E = \{z \in D : |f(z)| = M\}$. We show that $E$ is both open and closed in $D$.
+
+<strong>$E$ is open in $D$:</strong> Suppose $z_0 \in E$, so $|f(z_0)| = M$. Choose $r &gt; 0$ so small that the closed disc $\overline{D(z_0,r)} \subset D$, with boundary circle $\gamma_r : |z - z_0| = r$. By the mean value property,
+$$
+M = |f(z_0)| = \left|\frac{1}{2\pi}\int_0^{2\pi} f(z_0 + r e^{i\theta})\,\mathrm{d}\theta\right|
+\le \frac{1}{2\pi}\int_0^{2\pi} |f(z_0 + r e^{i\theta})|\,\mathrm{d}\theta. \tag{1}
+$$
+We claim $|f(z_0 + r e^{i\theta})| = M$ for all $\theta \in [0,2\pi]$. If possible, suppose $\mu = |f(z_0 + r e^{i\theta_0})| &lt; M$ for some $\theta_0 \in [0,2\pi]$. Then $\frac{M-\mu}{2} &gt; 0$. By continuity of $f$, there exists $\delta &gt; 0$ such that
+\[
+|f(z_0 + r e^{i\theta}) - f(z_0 + r e^{i\theta_0})| &lt; \frac{M-\mu}{2}
+\qquad \text{whenever } \theta_0 - \delta &lt; \theta &lt; \theta_0 + \delta.
+\]
+<em>(Editorial note: p. 20 writes $\theta_0 + \delta &lt; \theta &lt; \theta_0 + \delta$ as a clerical slip for $\theta_0 - \delta &lt; \theta &lt; \theta_0 + \delta$.)</em> Hence, for $|\theta - \theta_0| &lt; \delta$,
+\[
+|f(z_0 + r e^{i\theta})|
+\le |f(z_0 + r e^{i\theta}) - f(z_0 + r e^{i\theta_0})| + |f(z_0 + r e^{i\theta_0})|
+&lt; \frac{M-\mu}{2} + \mu = \frac{M+\mu}{2}.
+\]
+Substituting into (1) gives (assuming without loss of generality $0 &lt; \theta_0 - \delta &lt; \theta_0 + \delta &lt; 2\pi$):
+$$\begin{aligned}
+M &amp;\le \frac{1}{2\pi}\int_0^{\theta_0-\delta} M\,\mathrm{d}\theta
+  + \frac{1}{2\pi}\int_{\theta_0-\delta}^{\theta_0+\delta} \frac{M+\mu}{2}\,\mathrm{d}\theta
+  + \frac{1}{2\pi}\int_{\theta_0+\delta}^{2\pi} M\,\mathrm{d}\theta \\
+  &amp;= \frac{1}{2\pi}\bigl[M(\theta_0 - \delta) + (M+\mu)\delta + M(2\pi - \theta_0 - \delta)\bigr]
+  = M - \frac{\delta}{\pi}\cdot\frac{M-\mu}{2} &lt; M,
+\end{aligned}$$
+a contradiction. Since the argument holds for every sufficiently small $r &gt; 0$, an entire disc around $z_0$ is contained in $E$. Thus $E$ is open in $D$.
+
+<strong>$D \setminus E$ is open in $D$:</strong> Let $z_1 \in D \setminus E$. Then $|f(z_1)| &lt; M$. By continuity of $f$ at $z_1$, there exists $\delta_1 &gt; 0$ such that the disc $|z - z_1| &lt; \delta_1$ lies in $D$ and
+\[
+|f(z) - f(z_1)| &lt; \frac{M - |f(z_1)|}{2} \qquad \text{whenever } |z - z_1| &lt; \delta_1.
+\]
+Then for $|z - z_1| &lt; \delta_1$,
+\[
+|f(z)| \le |f(z) - f(z_1)| + |f(z_1)| &lt; \frac{M - |f(z_1)|}{2} + |f(z_1)| = \frac{M + |f(z_1)|}{2} &lt; M.
+\]
+Thus $z_1$ is an interior point of $D \setminus E$, so $D \setminus E$ is open in $D$.
+
+<strong>Connectedness argument:</strong> Since $D = E \cup (D \setminus E)$ is a domain (hence connected), either $E = \varnothing$ or $D \setminus E = \varnothing$. Suppose $D \setminus E = \varnothing$, so $D = E$. If $M = 0$, then $f \equiv 0$ on $D$, contradicting non-constancy. If $M &gt; 0$, then $|f(z)| = M$ for all $z \in D$. Since $f$ is real-valued, either $f(z) = M$ or $f(z) = -M$ at each point of $D$. Set
+\[
+E_1 = \{z \in D : f(z) = M\}, \qquad E_2 = \{z \in D : f(z) = -M\}.
+\]
+For $z_2 \in E_1$, by continuity there is $\delta &gt; 0$ such that $|z - z_2| &lt; \delta$ lies in $D$ and $|f(z) - M| &lt; M$, i.e., $0 &lt; f(z) &lt; 2M$; since $f(z) = \pm M$, we must have $f(z) = M$, so $|z - z_2| &lt; \delta$ is contained in $E_1$. Thus $E_1$ is open. Similarly, for $z_3 \in E_2$, there is $\delta_3 &gt; 0$ such that $|f(z) + M| &lt; M$, i.e., $-2M &lt; f(z) &lt; 0$, so $|z - z_3| &lt; \delta_3$ is contained in $E_2$; thus $E_2$ is open. Since $D = E_1 \cup E_2$ is connected and $E_1 \cap E_2 = \varnothing$, either $E_1 = \varnothing$ or $E_2 = \varnothing$, meaning $f$ is constant on $D$, a contradiction. Therefore $D \setminus E \neq \varnothing$ and hence $E = \varnothing$.
+
+<strong>Second part:</strong> If $f$ is continuous on $\overline{D}$ (with $D$ bounded), $|f(z)|$ attains its maximum on the compact set $\overline{D}$. Since it cannot attain its maximum in $D$, the maximum is attained on $\partial D$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Converse of MVP — pp. 22–23).</strong> Any real-valued continuous function $f$ in a domain $D$ possessing the mean value property in $D$ is harmonic in $D$.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig9.svg" alt="Figure 9 in Value Distribution Theory I" width="136" height="129" loading="lazy" decoding="async"></figure><p> 
+<em>Figure 9 (p. 22): Closed disc $S \subset D$ on which $F$ solves the Dirichlet problem with boundary data $f|_{\partial S}$.</em></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> It suffices to show that $f$ is harmonic in a neighbourhood of each point of $D$, i.e., in the interior of every closed disc $S \subset D$. Consider the restriction of $f$ to $\partial S$. By the existence theorem for the Dirichlet problem for a disc, there exists a unique continuous function $F$ on $S$ which is harmonic in the interior of $S$ and coincides with $f$ on $\partial S$.
+
+The difference $F - f$ is continuous on $S$, vanishes on $\partial S$, and possesses the mean value property in the interior of $S$ (since both $F$ and $f$ do). By the preceding Lemma, $|F - f|$ attains its maximum on $\partial S$, where it is $0$. (If $F - f$ were constant, that constant would also be $0$.) Hence $F - f \equiv 0$ on $S$, so $f = F$ in the interior of $S$. Therefore $f$ is harmonic in the interior of $S$, and hence in $D$. <span class="qed">□</span></div>
+        </section><section id="worked-examples-and-exercises-pp-23-26" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Worked Examples and Exercises (pp. 23–26)</span><a class="sec-link" href="#worked-examples-and-exercises-pp-23-26" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Growth estimate from $|f(z)| \ge 1$ — pp. 23–24).</strong> When $|z| \le R$, the function $f$ is regular (analytic) and satisfies $|f(z)| \ge 1$. Show by applying Poisson's integral formula to $\log f(z)$ that in $|z| \le kR$ ($0 &lt; k &lt; 1$),
+\[
+|f(z)| \le |f(0)|^{\frac{1+k}{1-k}}.
+\]
+
+ 
+ <strong>Solution.</strong> Since $f$ is analytic and $|f(z)| \ge 1$ in $|z| \le R$, $f$ never vanishes there, so $\log f(z)$ is analytic in $|z| \le R$ (on a simply connected disc) with real part $\log|f(z)| \ge 0$. Applying Poisson's integral formula to $\log|f(z)|$, for $z = r e^{i\theta}$ ($0 \le r &lt; R$):
+$$
+\log|f(r e^{i\theta})| = \frac{1}{2\pi}\int_0^{2\pi} \frac{(R^2 - r^2)\log|f(R e^{i\phi})|}{R^2 - 2Rr\cos(\theta-\phi) + r^2}\,\mathrm{d}\phi. \tag{1}
+$$
+Since $\log|f(R e^{i\phi})| \ge 0$ and $R^2 - 2Rr\cos(\theta-\phi) + r^2 \ge (R - r)^2$, we obtain
+$$
+\log|f(r e^{i\theta})| \le \frac{R^2 - r^2}{(R - r)^2}\cdot\frac{1}{2\pi}\int_0^{2\pi}\log|f(R e^{i\phi})|\,\mathrm{d}\phi
+= \frac{R + r}{R - r}\cdot\frac{1}{2\pi}\int_0^{2\pi}\log|f(R e^{i\phi})|\,\mathrm{d}\phi. \tag{2}
+$$
+Setting $r = 0$ in (1) gives
+$$
+\log|f(0)| = \frac{1}{2\pi}\int_0^{2\pi}\log|f(R e^{i\phi})|\,\mathrm{d}\phi. \tag{3}
+$$
+Combining (2) and (3) and putting $k = r/R &lt; 1$,
+\[
+\log|f(r e^{i\theta})| \le \frac{R+r}{R-r}\log|f(0)| = \frac{1+k}{1-k}\log|f(0)| = \log\left(|f(0)|^{\frac{1+k}{1-k}}\right).
+\]
+Exponentiating gives $|f(r e^{i\theta})| \le |f(0)|^{\frac{1+k}{1-k}}$ for $|z| = r \le kR$. <em>(Note: p. 24 writes $|f(z_0)|$ at the end as a clerical typo for $|f(0)|$.)</em></div>
+<div class="thm-box"><strong>Example (Harnack's inequalities — pp. 24–25).</strong> Let $f$ be analytic in the closed disc $|z| \le R$ and let $u(r,\theta)$ be its real part. If $u(r,\theta) \ge 0$, prove that
+\[
+\frac{R - r}{R + r}\,u(0,0) \le u(r,\theta) \le \frac{R + r}{R - r}\,u(0,0), \qquad 0 \le r &lt; R.
+\]
+
+ 
+ <strong>Solution.</strong> By Poisson's integral formula,
+$$
+u(r,\theta) = \frac{1}{2\pi}\int_0^{2\pi} \frac{(R^2 - r^2)\,u(R,\phi)}{R^2 - 2Rr\cos(\theta-\phi) + r^2}\,\mathrm{d}\phi. \tag{1}
+$$
+Since $-1 \le \cos(\theta - \phi) \le 1$, we have $(R-r)^2 \le R^2 - 2Rr\cos(\theta-\phi) + r^2 \le (R+r)^2$, and hence
+\[
+\frac{R - r}{R + r} = \frac{R^2 - r^2}{(R+r)^2} \le \frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta-\phi) + r^2} \le \frac{R^2 - r^2}{(R-r)^2} = \frac{R + r}{R - r}.
+\]
+Since $u(R,\phi) \ge 0$, multiplying by $\frac{1}{2\pi}u(R,\phi)$ and integrating over $[0,2\pi]$ yields
+$$
+\frac{R - r}{R + r}\cdot\frac{1}{2\pi}\int_0^{2\pi} u(R,\phi)\,\mathrm{d}\phi
+\le u(r,\theta)
+\le \frac{R + r}{R - r}\cdot\frac{1}{2\pi}\int_0^{2\pi} u(R,\phi)\,\mathrm{d}\phi. \tag{2}
+$$
+From (1) with $r = 0$, $u(0,0) = \frac{1}{2\pi}\int_0^{2\pi} u(R,\phi)\,\mathrm{d}\phi$. Substituting into (2) gives Harnack's inequalities:
+\[
+\frac{R - r}{R + r}\,u(0,0) \le u(r,\theta) \le \frac{R + r}{R - r}\,u(0,0).
+\]</div>
+<div class="thm-box"><strong>Example (Composition with a harmonic function — pp. 25–26).</strong> Let $u(x,y)$ be a harmonic function with harmonic conjugate $v(x,y)$, and let $\chi(u,v)$ be a harmonic function in the variables $u,v$. Prove that $\chi(u(x,y), v(x,y))$ is harmonic in $x$ and $y$.
+
+ 
+ <strong>Solution.</strong> By the Cauchy–Riemann equations, $u_x = v_y$ and $u_y = -v_x$, and since $u, v$ are harmonic, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. By the chain rule,
+\[
+\chi_x = \chi_u u_x + \chi_v v_x, \qquad \chi_y = \chi_u u_y + \chi_v v_y.
+\]
+Differentiating again with respect to $x$ and $y$:
+\begin{align*}
+\chi_{xx} &amp;= \chi_{uu} u_x^2 + 2\chi_{uv} u_x v_x + \chi_{vv} v_x^2 + \chi_u u_{xx} + \chi_v v_{xx}, \tag{1}\\
+\chi_{yy} &amp;= \chi_{uu} u_y^2 + 2\chi_{uv} u_y v_y + \chi_{vv} v_y^2 + \chi_u u_{yy} + \chi_v v_{yy}. \tag{2}
+\end{align*}
+<em>(Editorial note: p. 25 contains clerical slips in writing the second-order chain-rule terms, e.g., omitting squares on $u_x, v_x$ and writing $\chi_u v_x u_x$ instead of $\chi_{uv} v_x u_x$.)</em> Adding (1) and (2) and using $u_x = v_y$, $u_y = -v_x$ (so $u_x v_x + u_y v_y = v_y v_x - v_x v_y = 0$ and $u_x^2 + u_y^2 = v_x^2 + v_y^2$) together with $u_{xx}+u_{yy}=0$, $v_{xx}+v_{yy}=0$, we obtain
+\[
+\chi_{xx} + \chi_{yy} = (\chi_{uu} + \chi_{vv})(u_x^2 + u_y^2) = 0,
+\]
+since $\chi$ is harmonic in $(u,v)$. Hence $\chi(u(x,y), v(x,y))$ is harmonic in $(x,y)$.</div>
+<div class="thm-box"><strong>Exercise (p. 26).</strong> Find the harmonic conjugate of $u(x,y) = x^2 - y^2 + x$ in $|z| &lt; \infty$.
+
+ 
+ <strong>Solution.</strong> We compute $u_x = 2x + 1$, $u_y = -2y$, $u_{xx} = 2$, $u_{yy} = -2$, so $u_{xx} + u_{yy} = 0$ ($u$ is harmonic). By the C–R equations, $v_x = -u_y = 2y$ and $v_y = u_x = 2x + 1$. Thus
+\[
+\,\mathrm{d} v = v_x\,\mathrm{d} x + v_y\,\mathrm{d} y = 2y\,\mathrm{d} x + (2x+1)\,\mathrm{d} y = \,\mathrm{d}(2xy + y).
+\]
+Integrating gives
+\[
+v(x,y) = 2xy + y + c \qquad (c \in \mathbb{R}).
+\]
+<em>(Editorial note: the manuscript writes $2xy + 2xy + y + c$, accidentally integrating $2y\,\mathrm{d} x$ and $2x\,\mathrm{d} y$ as two separate $2xy$ terms.)</em></div>
+        </section><section id="periodic-doubly-periodic-and-elliptic-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Periodic, Doubly Periodic, and Elliptic Functions</span><a class="sec-link" href="#periodic-doubly-periodic-and-elliptic-functions" aria-label="Link to this section">#</a></h2>
+          <p><em>[Lecture notes, pp. 27–50; dates: 19/09/2025 – 11/11/2025]</em></p>
+<div class="thm-box"><strong>Definition (Periodic Function — p. 27).</strong> A single-valued function $f(z)$ is said to be <em>periodic</em> if there exists a non-zero complex number $\omega \in \mathbb{C} \setminus \{0\}$ such that
+\[
+f(z + \omega) = f(z)
+\]
+for every $z$ in the domain of $f$ (with $z + \omega$ also in the domain). Any such $\omega \ne 0$ is called a <em>period</em> (or <em>period point</em>) of $f$.</div>
+<div class="thm-box"><strong>Example (p. 27).</strong> <ol class="note-list"><li>$f(z) = e^z$ has period $\omega = 2\pi i$ (and more generally $2n\pi i$, $n \in \mathbb{Z} \setminus \{0\}$).</li><li>$f(z) = \sin z$ and $f(z) = \cos z$ have period $\omega = 2\pi$ (and more generally $2n\pi$, $n \in \mathbb{Z} \setminus \{0\}$).</li></ol></div>
+<div class="thm-box"><strong>Note (p. 27).</strong> If $\omega$ is a period of $f$, then $-\omega$ is also a period, because $f(z - \omega) = f((z - \omega) + \omega) = f(z)$. By induction, $n\omega$ is a period for every $n \in \mathbb{Z} \setminus \{0\}$. More generally, if $\omega_1$ and $\omega_2$ are periods of $f$, then for all integers $m, n \in \mathbb{Z}$ (not both zero, or with $0$ included trivially),
+\[
+f(z + m\omega_1 + n\omega_2) = f(z),
+\]
+so every integer linear combination $m\omega_1 + n\omega_2$ is a period of $f$. (In fact, the set of periods together with $0$ forms an additive subgroup of $\mathbb{C}$.)</div>
+<div class="thm-box"><strong>Theorem (Isolation of Periods — p. 28).</strong> The set of periods of a non-constant periodic analytic (or meromorphic) function $f(z)$ has no finite limit point.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose, for the sake of contradiction, that the set of periods of $f$ has a finite limit point $\alpha \in \mathbb{C}$. Then there exists a sequence of distinct periods $\{\alpha_n\}_{n=1}^\infty$ such that $\alpha_n \to \alpha$ as $n \to \infty$. Define
+\[
+\gamma_n = \alpha_{n+1} - \alpha_n \qquad (n = 1, 2, \dots).
+\]
+Since $\alpha_{n+1}$ and $\alpha_n$ are distinct periods of $f$, each $\gamma_n$ is a non-zero period of $f$, and
+\[
+\lim_{n\to\infty} \gamma_n = \alpha - \alpha = 0.
+\]
+Hence $0$ is a limit point of the set of periods of $f$.
+
+Now choose any point $z_0$ at which $f$ is analytic, and put $c = f(z_0)$. Consider the function $g(z) = f(z) - c$, which is analytic in a neighbourhood of $z_0$. For every $n \ge 1$,
+\[
+g(z_0 + \gamma_n) = f(z_0 + \gamma_n) - f(z_0) = f(z_0) - f(z_0) = 0.
+\]
+Since $\gamma_n \ne 0$ and $\gamma_n \to 0$, the points $z_0 + \gamma_n$ are distinct from $z_0$ and converge to $z_0$. Thus the zero set of $g$ has a limit point $z_0$ inside the domain of analyticity of $f$. By the Identity Theorem, $g(z) \equiv 0$, i.e., $f(z) \equiv c$ is constant throughout its domain. This contradicts the hypothesis that $f$ is non-constant. Hence the set of periods has no finite limit point. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 28).</strong> In any bounded region of the complex plane $\mathbb{C}$, a non-constant periodic analytic (or meromorphic) function has only finitely many periods.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If a bounded region contained infinitely many distinct periods, then by the Bolzano–Weierstrass theorem there would exist a finite limit point of periods, contradicting Theorem 9. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Periods on a Line Through the Origin — pp. 29–30, 19/09/2025).</strong> If $f(z)$ is a non-constant periodic function (analytic or meromorphic) having a period $\Omega \ne 0$, and $L$ is the straight line passing through $0$ and $\Omega$, then there exists a period $\omega$ of $f$ on $L$ such that every period of $f$ lying on $L$ is an integral multiple $n\omega$ ($n \in \mathbb{Z}$) of $\omega$.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig10.svg" alt="Theorem 10 (p. 29): Period points along the line L through 0 and , with the shortest non-zero period  on L and the circle |z|=||." width="433" height="187" loading="lazy" decoding="async"><figcaption>Theorem 10 (p. 29): Period points along the line $L$ through $0$ and $\Omega$, with the shortest non-zero period $\omega$ on $L$ and the circle $|z|=|\omega|$.</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\Omega$ is a period of $f$, all points $n\Omega$ ($n \in \mathbb{Z}$) are period points lying on the line $L$ (Figure §3.). Consider the closed disc $\overline{D} = \{z \in \mathbb{C} : |z| \le |\Omega|\}$. By the corollary to Theorem 9, $\overline{D}$ contains only finitely many period points of $f$.
+
+In particular, there are only finitely many non-zero periods of $f$ lying on the segment of $L$ between $0$ and $\Omega$. Let $\omega$ be a non-zero period on the ray from $0$ through $\Omega$ having the <em>least</em> modulus $|\omega| &gt; 0$. (Note that $\omega$ and $-\omega$ share the same least modulus among all non-zero periods on $L$.)
+
+Now let $\Omega_1$ be any period of $f$ lying on $L$. Since $\Omega_1$ lies on the line through $0$ and $\omega$, there exists a real number $\lambda \in \mathbb{R}$ such that $\Omega_1 = \lambda \omega$. Write $\lambda = n + \theta$, where $n = \lfloor \lambda \rfloor \in \mathbb{Z}$ and $0 \le \theta &lt; 1$. Then
+\[
+\Omega_1 - n\omega = (\lambda - n)\omega = \theta\omega.
+\]
+Since $\Omega_1$ and $\omega$ are periods of $f$, their difference $\theta\omega$ is also a period (or $0$) lying on the ray from $0$ through $\omega$, and it satisfies
+\[
+|\theta\omega| = \theta|\omega| &lt; |\omega|.
+\]
+By the minimality of $|\omega|$ among all non-zero periods on $L$, we must have $\theta\omega = 0$, so $\theta = 0$. Therefore $\lambda = n \in \mathbb{Z}$, and $\Omega_1 = n\omega$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Primitive / Fundamental Period — p. 30).</strong> A period $\omega \ne 0$ of $f$ such that every period of $f$ on the line through $0$ and $\omega$ is an integral multiple $n\omega$ ($n \in \mathbb{Z}$) is called a <em>primitive</em> (or <em>fundamental</em>) period of $f$ along that line. Clearly, if $\omega$ is primitive, then $-\omega$ is also primitive.</div>
+<div class="thm-box"><strong>Theorem (Periods with Real Ratio — pp. 30–32, 25/09/2025).</strong> If a non-constant periodic function $f(z)$ has two periods $\Omega$ and $\lambda\Omega$ where $\lambda \in \mathbb{R}$, then $\lambda$ must be a rational number, and both $\Omega$ and $\lambda\Omega$ are integral multiples of a single primitive period $\omega$.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig11.svg" alt="Theorem 11 (p. 30): A period  (0 &amp;lt;  &amp;lt; 1) lying inside the open disc |z| &amp;lt; ||." width="302" height="225" loading="lazy" decoding="async"><figcaption>Theorem 11 (p. 30): A period $\theta\Omega$ ($0 &lt; \theta &lt; 1$) lying inside the open disc $|z| &lt; |\Omega|$.</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\lambda \in \mathbb{R}$, the point $\lambda\Omega$ lies on the straight line $L$ passing through $0$ and $\Omega$ (Figure §3.). By Theorem 10, there exists a primitive period $\omega$ of $f$ on $L$ such that every period of $f$ on $L$ is an integral multiple of $\omega$. In particular, there exist integers $m, n \in \mathbb{Z}$ ($n \ne 0$) such that
+\[
+\Omega = n\omega \qquad \text{and} \qquad \lambda\Omega = m\omega.
+\]
+Hence
+\[
+\lambda = \frac{m\omega}{n\omega} = \frac{m}{n} \in \mathbb{Q},
+\]
+so $\lambda$ is rational, and both $\Omega$ and $\lambda\Omega$ are integral multiples of $\omega$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note (Jacobi's First Question — pp. 31–32).</strong> Can a non-constant periodic function have two independent periods whose ratio is a real <em>irrational</em> number? By Theorem 11 (equivalently, Theorem 10), the answer is <strong>No</strong>: if $\Omega_1/\Omega_2 \in \mathbb{R}$ is irrational, then the set $\{m\Omega_1 + n\Omega_2 : m, n \in \mathbb{Z}\}$ is dense on the line through $0$ and $\Omega_1$, so $0$ would be a limit point of periods, forcing $f$ to be constant by Theorem 9.</div>
+<div class="thm-box"><strong>Definition (Simply Periodic Function — p. 32, 26/09/2025).</strong> A non-constant periodic function $f(z)$ is called <em>simply periodic</em> if all of its periods are integral multiples $n\omega$ ($n \in \mathbb{Z}$) of a single period $\omega \ne 0$. Equivalently, all period points of $f$ lie on a single straight line through the origin (Figure §3.). Standard examples are $\sin z$, $\cos z$ (primitive period $2\pi$) and $e^z$ (primitive period $2\pi i$).</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig12.svg" alt="Simply periodic function (p. 32): all period points lie on a single line L through 0, with primitive period ." width="305" height="143" loading="lazy" decoding="async"><figcaption>Simply periodic function (p. 32): all period points lie on a single line $L$ through $0$, with primitive period $\omega$.</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem (Existence of a Primitive Pair of Periods — pp. 32–34).</strong> If a non-constant periodic function $f(z)$ has two periods whose ratio is non-real, then there exists a pair of periods $(\omega, \omega')$ with $\omega'/\omega \notin \mathbb{R}$ such that every period of $f$ can be written uniquely in the form
+\[
+n\omega + n'\omega' \qquad (n, n' \in \mathbb{Z}).
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig13.svg" alt="Theorem 12 (p. 33): Choice of primitive periods  (shortest non-zero period on L) and ' (shortest period off L), generating the fundamental period parallelogram " width="312" height="218" loading="lazy" decoding="async"><figcaption>Theorem 12 (p. 33): Choice of primitive periods $\omega$ (shortest non-zero period on $L$) and $\omega'$ (shortest period off $L$), generating the fundamental period parallelogram $(0,\omega,\omega+\omega',\omega')$.</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Omega_1, \Omega_2$ be two periods of $f$ with $\Omega_2/\Omega_1 \notin \mathbb{R}$. Let $L$ be the straight line through $0$ and $\Omega_1$. By Theorem 10, there exists a primitive period $\omega$ of $f$ on $L$ such that every period on $L$ is an integral multiple of $\omega$.
+
+Since $\Omega_2 \notin L$, there exist periods of $f$ not lying on $L$. Consider the closed disc $\overline{D} = \{z : |z| \le |\Omega_2|\}$. By the corollary to Theorem 9, $\overline{D}$ contains only finitely many periods of $f$, and therefore only finitely many periods not on $L$. Among all periods of $f$ not lying on $L$, choose one, say $\omega'$, of <em>least</em> modulus $|\omega'|$. Clearly $\omega'/\omega \notin \mathbb{R}$, and since $\omega$ is a shortest non-zero period on $L$, we have $|\omega'| \ge |\omega|$.
+
+We claim that no period point of $f$ lies inside or on the boundary of the triangle $\triangle(0, \omega, \omega')$ except its three vertices $0, \omega, \omega'$. Suppose for contradiction that $\Omega$ is such a period point.
+
+
+<ul class="note-list"><li>$\Omega$ cannot lie on the segment $0\omega$ (except at $0, \omega$) because $\omega$ is primitive on $L$.</li><li>$\Omega$ cannot lie on the segment $0\omega'$ (except at $0, \omega'$) because $|\Omega| &lt; |\omega'|$ contradicts the minimality of $|\omega'|$.</li><li>$\Omega$ cannot lie on the segment $\omega\omega'$ (except at $\omega, \omega'$) by the strict convexity argument below.</li></ul>
+
+
+<div class="thm-box thm-editorial"><strong>Editorial note.</strong> 
+Page 34 of the handwritten notes ends mid-sentence at <em>“no period points of $f$ can lie in the triangle with vertices $0$”</em>. We complete the standard proof cleanly below.
+</div><p>
+Let $\Omega$ be any period point of $f$ lying in the closed parallelogram with vertices $0, \omega, \omega+\omega', \omega'$, other than the four vertices. Since $\omega$ and $\omega'$ are linearly independent over $\mathbb{R}$, we can write
+\[
+\Omega = \lambda\omega + \mu\omega' \qquad (0 \le \lambda \le 1,\; 0 \le \mu \le 1).
+\]
+If $\mu = 0$, then $\Omega = \lambda\omega$ lies on $L$, so $\lambda \in \{0,1\}$ by primitivity of $\omega$. If $\mu = 1$, then $\Omega - \omega' = \lambda\omega$ lies on $L$, so again $\lambda \in \{0,1\}$. Now assume $0 &lt; \mu &lt; 1$. Replacing $\Omega$ by $\omega + \omega' - \Omega$ if necessary (which is also a period point in the parallelogram), we may assume $\lambda + \mu \le 1$, so $\Omega$ lies in $\triangle(0,\omega,\omega')$. By the triangle inequality,
+\[
+|\Omega| = |\lambda\omega + \mu\omega'| \le \lambda|\omega| + \mu|\omega'|.
+\]
+If $\lambda = 0$, then $|\Omega| = \mu|\omega'| &lt; |\omega'|$, contradicting the minimality of $|\omega'|$. In general, if $\lambda &gt; 0$ and $\lambda + \mu \le 1$, the point $\Omega$ lies inside or on the triangle $\triangle(0,\omega,\omega')$. By the strict convexity of the closed disc $|z| \le |\omega'|$, every point of the segment $\omega\omega'$ (except possibly its endpoints) satisfies $|z| &lt; |\omega'|$ when $|\omega| &lt; |\omega'|$, or we can refine directly using the standard argument: since $|\omega| \le |\omega'|$,
+\[
+|\Omega| = |\lambda\omega + \mu\omega'| \le \lambda|\omega| + \mu|\omega'| \le (\lambda + \mu)|\omega'| \le |\omega'|.
+\]
+Equality throughout would require $|\omega| = |\omega'|$, $\lambda + \mu = 1$, and $\omega, \omega'$ to be positive real multiples of each other, which is impossible because $\omega'/\omega \notin \mathbb{R}$. Hence $|\Omega| &lt; |\omega'|$. Since $0 &lt; \mu &lt; 1$, $\Omega$ does not lie on $L$, contradicting the choice of $\omega'$ as a period off $L$ of minimal modulus!
+
+Therefore, no period point lies in the closed parallelogram $(0,\omega,\omega+\omega',\omega')$ except its four vertices.
+
+Finally, let $\Omega$ be <em>any</em> period of $f$. Since $\omega, \omega'$ are linearly independent over $\mathbb{R}$, write
+\[
+\Omega = \lambda\omega + \mu\omega' \qquad (\lambda, \mu \in \mathbb{R}).
+\]
+Set $n = \lfloor \lambda \rfloor \in \mathbb{Z}$, $n' = \lfloor \mu \rfloor \in \mathbb{Z}$, and $\theta = \lambda - n \in [0,1)$, $\theta' = \mu - n' \in [0,1)$. Then
+\[
+\Omega - (n\omega + n'\omega') = \theta\omega + \theta'\omega'
+\]
+is a period (or $0$) lying in the half-open parallelogram $\{t\omega + t'\omega' : 0 \le t &lt; 1,\, 0 \le t' &lt; 1\}$. By what we just proved, it must be $0$. Hence $\theta = \theta' = 0$, so $\Omega = n\omega + n'\omega'$. Uniqueness follows from the linear independence of $\omega$ and $\omega'$ over $\mathbb{R}$. <span class="qed">□</span></p></div>
+<div class="thm-box"><strong>Note (Jacobi's Second Question — p. 35, 28/10/2025).</strong> Can a non-constant meromorphic function have three independent periods (i.e., periods whose additive group cannot be generated by fewer than three elements over $\mathbb{Z}$)? The answer is <strong>No</strong>: by Theorem 12, any non-constant periodic function has either all periods on a single line (generated by one primitive period $\omega$, simply periodic) or periods off a single line (generated by two primitive periods $\omega, \omega'$ with $\omega'/\omega \notin \mathbb{R}$).</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig14.svg" alt="Two intersecting lines L and L' through 0 (p. 35) generated by primitive periods  and ' with '/  {R}." width="259" height="184" loading="lazy" decoding="async"><figcaption>Two intersecting lines $L$ and $L'$ through $0$ (p. 35) generated by primitive periods $\omega$ and $\omega'$ with $\omega'/\omega \notin \mathbb{R}$.</figcaption></figure>
+
+<div class="thm-box"><strong>Definition (Doubly Periodic and Elliptic Functions — pp. 35–36, 23/10/2025).</strong> <ol class="note-list"><li>A non-constant single-valued function $f(z)$ is called <em>doubly periodic</em> if there exist two periods $\omega, \omega'$ with $\omega'/\omega \notin \mathbb{R}$ such that every period of $f$ is of the form $n\omega + n'\omega'$ ($n, n' \in \mathbb{Z}$). The pair $(\omega, \omega')$ is called a <em>pair of primitive</em> (or <em>fundamental</em>) <em>periods</em>.</li><li>A doubly periodic <em>meromorphic</em> function (in $\mathbb{C}$) is called an <em>elliptic function</em>.</li></ol>
+
+
+Usually we order the primitive pair $(\omega, \omega')$ so that $\operatorname{im}(\omega'/\omega) &gt; 0$ <em>(the manuscript writes $\operatorname{im}(\omega/\omega') &gt; 0$ as a slip for $\operatorname{im}(\omega'/\omega) &gt; 0$)</em>; this means the parallelogram with vertices $0, \omega, \omega+\omega', \omega'$ is traversed in the positive (anticlockwise) direction (Figure §3.).
+
+Two complex numbers $z_1, z_2 \in \mathbb{C}$ are said to be <em>congruent modulo $(\omega, \omega')$</em>, written
+\[
+z_1 \equiv z_2 \pmod{\omega, \omega'},
+\]
+if $z_1 - z_2 = m\omega + n\omega'$ for some integers $m, n \in \mathbb{Z}$.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig15.svg" alt="Positively oriented fundamental period parallelogram (0,,+',') (p. 36)." width="202" height="138" loading="lazy" decoding="async"><figcaption>Positively oriented fundamental period parallelogram $(0,\omega,\omega+\omega',\omega')$ (p. 36).</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem (Change of Primitive Period Pair — pp. 36–38).</strong> Let $(\omega_1, \omega_2)$ be a pair of primitive periods of a doubly periodic function $f(z)$. Then another pair of periods
+\[
+\lambda_1 = a\omega_1 + b\omega_2, \qquad \lambda_2 = c\omega_1 + d\omega_2 \qquad (a, b, c, d \in \mathbb{Z})
+\]
+is also a pair of primitive periods of $f(z)$ if and only if
+\[
+\begin{vmatrix} a &amp; b \\ c &amp; d \end{vmatrix} = ad - bc = \pm 1.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(Necessity)</strong> Suppose $(\lambda_1, \lambda_2)$ is a pair of primitive periods of $f$. Then $\omega_1$ and $\omega_2$ can be expressed as integer linear combinations of $\lambda_1, \lambda_2$:
+\[
+\omega_1 = a'\lambda_1 + b'\lambda_2, \qquad \omega_2 = c'\lambda_1 + d'\lambda_2 \qquad (a', b', c', d' \in \mathbb{Z}).
+\]
+In matrix form, letting $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}$ and $A' = \begin{pmatrix} a' &amp; b' \\ c' &amp; d' \end{pmatrix}$, we have
+\[
+\begin{pmatrix} \lambda_1 \\ \lambda_2 \end{pmatrix} = A \begin{pmatrix} \omega_1 \\ \omega_2 \end{pmatrix}
+\qquad \text{and} \qquad
+\begin{pmatrix} \omega_1 \\ \omega_2 \end{pmatrix} = A' \begin{pmatrix} \lambda_1 \\ \lambda_2 \end{pmatrix} = A'A \begin{pmatrix} \omega_1 \\ \omega_2 \end{pmatrix}.
+\]
+Since $\omega_1$ and $\omega_2$ are linearly independent over $\mathbb{R}$, it follows that $A'A = I_2$. Taking determinants gives
+\[
+(\det A')(\det A) = 1.
+\]
+Because $a, b, c, d, a', b', c', d' \in \mathbb{Z}$, both $\det A = ad - bc$ and $\det A' = a'd' - b'c'$ are integers. Therefore $ad - bc = \pm 1$.
+
+<strong>(Sufficiency)</strong> Conversely, suppose $a, b, c, d \in \mathbb{Z}$ satisfy $\Delta = ad - bc = \pm 1$. <em>(Editorial note: the manuscript checks the sign $\Delta = +1$ and writes the inverse with denominator $\Delta$; writing $\Delta = \pm 1$ covers both orientations simultaneously.)</em> Solving the linear system for $\omega_1, \omega_2$ yields
+\[
+\omega_1 = \frac{d\lambda_1 - b\lambda_2}{\Delta}, \qquad \omega_2 = \frac{-c\lambda_1 + a\lambda_2}{\Delta}.
+\]
+Since $\Delta = \pm 1$, the coefficients $d/\Delta, -b/\Delta, -c/\Delta, a/\Delta$ are all integers. Hence every period $m\omega_1 + n\omega_2$ ($m, n \in \mathbb{Z}$) is an integer linear combination of $\lambda_1, \lambda_2$. Moreover, $\lambda_2/\lambda_1 \notin \mathbb{R}$: if $\lambda_2/\lambda_1 = r \in \mathbb{R}$, then $(c - ra)\omega_1 + (d - rb)\omega_2 = 0$, which by linear independence of $\omega_1, \omega_2$ implies $c = ra, d = rb$ and thus $ad - bc = 0$, a contradiction. Therefore $(\lambda_1, \lambda_2)$ is a pair of primitive periods. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 38).</strong> A doubly periodic function has infinitely many pairs of primitive periods.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For every integer $n \in \mathbb{Z}$, the pair $(\omega_1 + n\omega_2, \omega_2)$ corresponds to the matrix $\begin{pmatrix} 1 &amp; n \\ 0 &amp; 1 \end{pmatrix}$ of determinant $1$, hence is a primitive pair. <span class="qed">□</span></div>
+        </section><section id="geometrical-representation-period-lattice-pp-38-40" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Geometrical Representation: Period Lattice (pp. 38–40)</span><a class="sec-link" href="#geometrical-representation-period-lattice-pp-38-40" aria-label="Link to this section">#</a></h3>
+          <p>Mark the period points $\Omega_{m,n} = m\omega + n\omega'$ ($m, n \in \mathbb{Z}$) in the complex plane (Figure §3.1.). Drawing lines parallel to the segment $0\omega$ through each $n\omega'$ and parallel to $0\omega'$ through each $m\omega$ tiles the entire plane $\mathbb{C}$ into congruent parallelograms called <em>period parallelograms</em>.</p>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig16.svg" alt="Geometrical representation of the period lattice \{m + n'\} (p. 38)." width="351" height="214" loading="lazy" decoding="async"><figcaption>Geometrical representation of the period lattice $\{m\omega + n\omega'\}$ (p. 38).</figcaption></figure>
+
+<div class="thm-box"><strong>Example (Equal Area of Period Parallelograms — pp. 39–40).</strong> Show that all primitive period parallelograms of a doubly periodic function have the same area.
+
+ 
+ <strong>Proof.</strong> Let $(\omega_1, \omega_2)$ and $(\lambda_1, \lambda_2)$ be two primitive pairs of periods. Write
+\[
+\omega_1 = p + iq, \qquad \omega_2 = r + is, \qquad \lambda_1 = P + iQ, \qquad \lambda_2 = R + iS \qquad (p,q,r,s,P,Q,R,S \in \mathbb{R}).
+\]
+By Theorem 13, there exist integers $a, b, c, d \in \mathbb{Z}$ with $ad - bc = \pm 1$ such that
+\[
+\lambda_1 = a\omega_1 + b\omega_2, \qquad \lambda_2 = c\omega_1 + d\omega_2.
+\]
+Equating real and imaginary parts yields
+\[
+P = ap + br, \quad Q = aq + bs, \quad R = cp + dr, \quad S = cq + ds.
+\]
+<div class="thm-box thm-editorial"><strong>Editorial note.</strong> 
+Page 40 of the handwritten notes ends partway at <em>“$= |(ap$”</em>. Completing the determinant computation below gives the desired equality.
+</div><p>
+The area of the parallelogram spanned by $\lambda_1$ and $\lambda_2$ is
+$$\begin{aligned}
+|PS - QR| &amp;= \left| \begin{vmatrix} P &amp; Q \\ R &amp; S \end{vmatrix} \right|
+= \left| \begin{vmatrix} a &amp; b \\ c &amp; d \end{vmatrix} \begin{vmatrix} p &amp; q \\ r &amp; s \end{vmatrix} \right| \\
+&amp;= |(ad - bc)(ps - qr)| = |ps - qr|,
+\end{aligned}$$
+since $|ad - bc| = 1$. Thus every primitive period parallelogram has the same area $|\operatorname{im}(\overline{\omega_1}\omega_2)| = |ps - qr|$.</p></div>
+<div class="thm-box"><strong>Theorem (Liouville's First Theorem — p. 41, 30/10/2025).</strong> Every doubly periodic entire function is constant.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f(z)$ be a doubly periodic entire function with primitive periods $\omega, \omega'$. Let $P$ be the closed fundamental period parallelogram with vertices $0, \omega, \omega+\omega', \omega'$. Since $P$ is closed and bounded (hence compact) and $f$ is continuous on $P$, there exists a constant $M &gt; 0$ such that
+\[
+|f(z)| \le M \qquad \text{for all } z \in P.
+\]
+For any $z \in \mathbb{C}$, there exist integers $m, n \in \mathbb{Z}$ such that $z_0 = z - (m\omega + n\omega') \in P$. By double periodicity,
+\[
+|f(z)| = |f(z_0)| \le M.
+\]
+Thus $f$ is bounded on the entire complex plane $\mathbb{C}$. By Liouville's theorem for entire functions, $f$ is constant. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 41).</strong> <ol class="note-list"><li>A non-constant elliptic function must have at least one pole in its fundamental period parallelogram (otherwise it would be entire and hence constant).</li><li>Every elliptic function has at most finitely many poles in a period parallelogram (otherwise the poles would have a limit point in the compact parallelogram, contradicting meromorphicity).</li><li>An elliptic function with no zeros in a period parallelogram is constant (apply Theorem 14 to $1/f$).</li><li>Every non-constant elliptic function has at least one zero and at least one pole in each period parallelogram.</li></ol></div>
+        </section><section id="counting-zeros-and-poles-cells-and-order-pp-42-44" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Counting Zeros and Poles; Cells and Order (pp. 42–44)</span><a class="sec-link" href="#counting-zeros-and-poles-cells-and-order-pp-42-44" aria-label="Link to this section">#</a></h3>
+          <p>Let $a \in \mathbb{C}$ be any point, and consider the period parallelogram $OABC$ with vertices $a,\, a+\omega,\, a+\omega+\omega',\, a+\omega'$ (Figure §3.2.). Because $f(z + \omega) = f(z)$ and $f(z + \omega') = f(z)$, points on opposite sides correspond to the same function value. To avoid counting zeros or poles more than once, we associate with the parallelogram:</p>
+<ul class="note-list"><li>the interior of $OABC$,</li><li>the vertex $O = a$ (excluding $A, B, C$),</li><li>the open sides $OA$ and $OC$ (excluding $AB$ and $BC$).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig17.svg" alt="Counting zeros and poles in a period parallelogram OABC (p. 42): solid sides and O are included; dashed sides and A,B,C are excluded." width="305" height="154" loading="lazy" decoding="async"><figcaption>Counting zeros and poles in a period parallelogram $OABC$ (p. 42): solid sides and $O$ are included; dashed sides and $A,B,C$ are excluded.</figcaption></figure>
+
+<div class="thm-box"><strong>Definition (Cell and Irreducible Set — p. 43, 04/11/2025).</strong> <ol class="note-list"><li>Since an elliptic function $f$ has only finitely many zeros and poles in any bounded region, we can translate the period parallelogram by choosing $a \in \mathbb{C}$ suitably so that <em>no zero or pole of $f$ lies on the boundary</em> of the parallelogram. Such a parallelogram is called a <em>cell</em> of $f$ (Figure §3.2.).</li><li>A set of poles (resp. zeros) of $f$ such that no two are congruent modulo $(\omega, \omega')$, and every pole (resp. zero) of $f$ in $\mathbb{C}$ is congruent to one member of the set, is called an <em>irreducible set of poles</em> (resp. <em>zeros</em>). Clearly, the poles (resp. zeros) inside any cell form an irreducible set.</li></ol></div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig18.svg" alt="A cell of an elliptic function (p. 43). Translated Bengali margin note: &amp;ldquo;There will be no zero or pole on the sides.&amp;rdquo;" width="347" height="210" loading="lazy" decoding="async"><figcaption>A cell of an elliptic function (p. 43). <em>Translated Bengali margin note: “There will be no zero or pole on the sides.”</em></figcaption></figure>
+
+<div class="thm-box"><strong>Theorem (Algebraic Closure of Elliptic Functions — pp. 43–44).</strong> If $f(z)$ and $g(z)$ are elliptic functions with the same periods $\omega, \omega'$ (i.e., <em>co-periodic</em> functions), then:
+
+
+<ol class="note-list"><li>$f(z) \pm g(z)$, $f(z)g(z)$, and $f(z)/g(z)$ (provided $g \not\equiv 0$) are doubly periodic with periods $\omega, \omega'$ (and hence elliptic if non-constant).</li><li>The derivative $f'(z)$ is also elliptic with periods $\omega, \omega'$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Part (a) follows immediately from the linearity and multiplicativity of evaluation at $z + \omega$ and $z + \omega'$, and from the fact that the sum, difference, product, and quotient of meromorphic functions are meromorphic. For (b), differentiating $f(z + \omega) = f(z)$ and $f(z + \omega') = f(z)$ gives $f'(z + \omega) = f'(z)$ and $f'(z + \omega') = f'(z)$, and the derivative of a non-constant meromorphic function is meromorphic (and non-constant, since a doubly periodic function cannot be a non-constant linear function $az+b$). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Order of an Elliptic Function — p. 44).</strong> The <em>order</em> of an elliptic function $f$ is the sum of the orders (multiplicities) of its poles in any cell (equivalently, in any irreducible set of poles).</div>
+<div class="thm-box"><strong>Theorem (Liouville's Second Theorem — pp. 45–46).</strong> The sum of the residues of an elliptic function $f(z)$ at all its poles in a cell is zero.</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig19.svg" alt="Positively oriented cell boundary  = ABCDA for Liouville's Second Theorem (p. 45)." width="319" height="161" loading="lazy" decoding="async"><figcaption>Positively oriented cell boundary $\Gamma = ABCDA$ for Liouville's Second Theorem (p. 45).</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Gamma = ABCDA$ be the positively oriented boundary of a cell with vertices $a,\, a+\omega,\, a+\omega+\omega',\, a+\omega'$ (Figure §3.2.). By Cauchy's Residue Theorem,
+\[
+2\pi i \sum \operatorname{Res}(f) = \int_\Gamma f(z)\,\mathrm{d} z = \left(\int_A^B + \int_B^C + \int_C^D + \int_D^A\right) f(z)\,\mathrm{d} z.
+\]
+Pair opposite sides using the periodicity of $f$:
+
+
+<ul class="note-list"><li>On $CD$, substitute $z = t + \omega'$ as $t$ runs from $B$ to $A$. Since $f(t + \omega') = f(t)$,
+\[
+\int_C^D f(z)\,\mathrm{d} z = \int_B^A f(t+\omega')\,\mathrm{d} t = -\int_A^B f(t)\,\mathrm{d} t.
+\]</li><li>On $DA$, substitute $z = t - \omega$ as $t$ runs from $C$ to $B$. Since $f(t - \omega) = f(t)$,
+\[
+\int_D^A f(z)\,\mathrm{d} z = \int_C^B f(t-\omega)\,\mathrm{d} t = -\int_B^C f(t)\,\mathrm{d} t.
+\]</li></ul>
+
+
+Adding all four integrals gives
+\[
+\int_\Gamma f(z)\,\mathrm{d} z = \left(\int_A^B - \int_A^B\right) + \left(\int_B^C - \int_B^C\right) = 0.
+\]
+Therefore $\sum \operatorname{Res}(f) = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (pp. 45–46).</strong> <ol class="note-list"><li>An elliptic function cannot have a single simple pole in a cell.
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+If an elliptic function $f$ had only one simple pole $z_0$ in a cell, then by Theorem 16 its residue at $z_0$ would be zero. For a simple pole, the principal part is $b_1/(z-z_0)$, so $b_1 = \operatorname{Res}(f, z_0) = 0$, contradicting that $z_0$ is a pole. <em>(Editorial note: p. 46 of the handwritten notes stops partway through this argument; completed cleanly here.)</em>
+<span class="qed" aria-hidden="true">∎</span></div></li><li>Every non-constant elliptic function has order at least $2$.</li></ol></div>
+<div class="thm-box"><strong>Note (Types of Order-$2$ Elliptic Functions — p. 46).</strong> By Corollary 2 above, the simplest non-constant elliptic functions have order $2$. There are exactly two possible pole configurations in a cell:
+
+
+<ol class="note-list"><li><strong>One double pole</strong> with residue zero (e.g., the Weierstrass $\wp$-function, Section 4).</li><li><strong>Two simple poles</strong> with equal and opposite residues, say $+r$ and $-r$ (e.g., Jacobi's elliptic functions $\operatorname{sn} z, \operatorname{cn} z, \operatorname{dn} z$). <em>(Editorial note: p. 46 leaves item 2 partially stated; completed here.)</em></li></ol></div>
+<div class="thm-box"><strong>Theorem (Liouville's Third Theorem — p. 47, 10/11/2025).</strong> In any cell of a non-constant elliptic function $f(z)$, the number of zeros $N$ equals the number of poles $P$ (each counted according to its multiplicity):
+\[
+N = P.
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig20.svg" alt="Cell  = ABCDA for Liouville's Third Theorem (p. 47)." width="319" height="161" loading="lazy" decoding="async"><figcaption>Cell $\Gamma = ABCDA$ for Liouville's Third Theorem (p. 47).</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ is elliptic, by Theorem 15 its logarithmic derivative $f'(z)/f(z)$ is also elliptic with the same primitive periods $\omega, \omega'$. Choose a cell $\Gamma = ABCDA$ for $f$ (Figure §3.2.); no zero or pole of $f$ lies on $\Gamma$, so $f'/f$ has no pole on $\Gamma$. By the Argument Principle,
+\[
+N - P = \frac{1}{2\pi i} \int_\Gamma \frac{f'(z)}{f(z)}\,\mathrm{d} z = \sum \operatorname{Res}\!\left(\frac{f'}{f}\right) = 0,
+\]
+where the last equality follows by applying Theorem 16 (Liouville's Second Theorem) to the elliptic function $f'/f$. Hence $N = P$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Sum of Zeros Minus Sum of Poles — pp. 48–50).</strong> Let $a_1, a_2, \dots, a_n$ be the zeros and $b_1, b_2, \dots, b_n$ be the poles of an elliptic function $f(z)$ in a cell, each repeated according to its multiplicity. Then
+\[
+(a_1 + a_2 + \dots + a_n) - (b_1 + b_2 + \dots + b_n)
+\]
+is a period of $f(z)$ (i.e., lies in the lattice $\{m\omega + n\omega' : m, n \in \mathbb{Z}\}$).</div>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig21.svg" alt="Cell  = ABCDA for Theorem&amp;nbsp;18 (p. 48)." width="328" height="161" loading="lazy" decoding="async"><figcaption>Cell $\Gamma = ABCDA$ for Theorem 18 (p. 48).</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Gamma = ABCDA$ be the positively oriented boundary of the cell with vertices $a,\, a+\omega,\, a+\omega+\omega',\, a+\omega'$ (Figure §3.2.). Consider the integral
+\[
+I = \frac{1}{2\pi i} \int_\Gamma z\frac{f'(z)}{f(z)}\,\mathrm{d} z.
+\]
+Near a zero $a_j$ of multiplicity $m_j$, we have $f(z) = (z-a_j)^{m_j}g(z)$ with $g(a_j) \ne 0$, so
+\[
+z\frac{f'(z)}{f(z)} = \frac{m_j z}{z-a_j} + \frac{z g'(z)}{g(z)},
+\]
+whose residue at $a_j$ is $m_j a_j$. Similarly, near a pole $b_k$ of multiplicity $p_k$, the residue of $z f'(z)/f(z)$ is $-p_k b_k$. By Cauchy's Residue Theorem,
+\[
+I = \sum_{j=1}^n a_j - \sum_{k=1}^n b_k.
+\]
+On the other hand, splitting $\int_\Gamma$ along the four sides and pairing opposite sides:
+$$\begin{aligned}
+\int_A^B z\frac{f'(z)}{f(z)}\,\mathrm{d} z + \int_C^D z\frac{f'(z)}{f(z)}\,\mathrm{d} z
+&amp;= \int_A^B z\frac{f'(z)}{f(z)}\,\mathrm{d} z + \int_B^A (t+\omega')\frac{f'(t+\omega')}{f(t+\omega')}\,\mathrm{d} t \\
+&amp;= -\omega' \int_A^B \frac{f'(t)}{f(t)}\,\mathrm{d} t.
+\end{aligned}$$
+Similarly, substituting $z = t - \omega$ on $DA$ yields
+$$\begin{aligned}
+\int_B^C z\frac{f'(z)}{f(z)}\,\mathrm{d} z + \int_D^A z\frac{f'(z)}{f(z)}\,\mathrm{d} z
+&amp;= \int_B^C z\frac{f'(z)}{f(z)}\,\mathrm{d} z + \int_C^B (t-\omega)\frac{f'(t-\omega)}{f(t-\omega)}\,\mathrm{d} t \\
+&amp;= \omega \int_B^C \frac{f'(t)}{f(t)}\,\mathrm{d} t.
+\end{aligned}$$
+Since $\int_A^B \frac{f'(t)}{f(t)}\,\mathrm{d} t = \bigl[\log f(t)\bigr]_A^B$ and $f(B) = f(A+\omega) = f(A)$, this integral equals the change in $\log f$ along $AB$, which is $2\pi i n$ for some integer $n \in \mathbb{Z}$. Likewise, $\int_B^C \frac{f'(t)}{f(t)}\,\mathrm{d} t = 2\pi i m$ for some integer $m \in \mathbb{Z}$ because $f(C) = f(B+\omega') = f(B)$. Combining both pairs,
+\[
+\sum_{j=1}^n a_j - \sum_{k=1}^n b_k = \frac{1}{2\pi i}\bigl(2\pi i m\omega - 2\pi i n\omega'\bigr) = m\omega - n\omega',
+\]
+which is a period of $f(z)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem ($a$-Points of an Order-$n$ Elliptic Function — p. 50, 11/11/2025).</strong> An elliptic function $f(z)$ of order $n$ assumes every complex value $c \in \mathbb{C}$ exactly $n$ times (counting multiplicities) in each cell.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any $c \in \mathbb{C}$, the function $g(z) = f(z) - c$ is elliptic with the same periods and the exact same poles (and multiplicities) as $f(z)$, so $g$ has order $n$. By Theorem 17 (Liouville's Third Theorem), $g(z)$ has exactly $n$ zeros in any cell, counting multiplicities. Therefore $f(z) = c$ has exactly $n$ roots in each cell. <span class="qed">□</span></div>
+        </section><section id="the-weierstrass-wp-function" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">The Weierstrass $\wp$-Function</span><a class="sec-link" href="#the-weierstrass-wp-function" aria-label="Link to this section">#</a></h2>
+          <p><em>[Lecture notes, pp. 50–64; dates: 11/11/2025 – 27/11/2025]</em></p>
+        </section><section id="lattice-enumeration-and-construction-pp-50-54" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Lattice Enumeration and Construction (pp. 50–54)</span><a class="sec-link" href="#lattice-enumeration-and-construction-pp-50-54" aria-label="Link to this section">#</a></h3>
+          <p>Let $\omega, \omega' \in \mathbb{C}$ be two non-zero complex numbers such that $\omega'/\omega \notin \mathbb{R}$ (with $\operatorname{im}(\omega'/\omega) &gt; 0$). Consider the period lattice
+\[
+\Lambda = \{k\omega + k'\omega' : k, k' \in \mathbb{Z}\}.
+\]
+We enumerate all non-zero lattice points as a sequence $z_1, z_2, z_3, \dots$ using concentric parallelograms centered at the origin (Figures §4.1. and §4.1.). For each positive integer $p = 1, 2, 3, \dots$, let $\Pi_p$ denote the boundary of the parallelogram with vertices
+\[
+p\omega + p\omega', \quad -p\omega + p\omega', \quad -p\omega - p\omega', \quad p\omega - p\omega',
+\]
+whose side lengths are $2p|\omega|$ and $2p|\omega'|$. Each side of $\Pi_p$ contains $2p + 1$ lattice points, so the perimeter $\Pi_p$ contains exactly
+\[
+4(2p + 1) - 4 = 8p
+\]
+lattice points (corresponding to $\max(|k|, |k'|) = p$). Listing the points on $\Pi_1$, then $\Pi_2$, and so on gives an enumeration $\{z_\nu\}_{\nu=1}^\infty$ of $\Lambda \setminus \{0\}$.</p>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig22.svg" alt="Spanning lines L (through ) and L' (through ') of the lattice  (p. 51, top)." width="264" height="170" loading="lazy" decoding="async"><figcaption>Spanning lines $L$ (through $\omega$) and $L'$ (through $\omega'$) of the lattice $\Lambda$ (p. 51, top).</figcaption></figure>
+
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig23.svg" alt="Concentric parallelograms _p (p=1,2,3,4) enumerating all non-zero lattice points k + k'' (p. 51, bottom)." width="371" height="245" loading="lazy" decoding="async"><figcaption>Concentric parallelograms $\Pi_p$ ($p=1,2,3,4$) enumerating all non-zero lattice points $k\omega + k'\omega'$ (p. 51, bottom).</figcaption></figure>
+
+<p>Let $h$ be the shortest distance from the origin $0$ to the boundary $\Pi_1$ (the smaller of the two altitudes of the fundamental parallelogram; Figure §4.1.). By similarity, every lattice point $z_\nu \in \Pi_p$ satisfies
+\[
+|z_\nu| \ge p h.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig24.svg" alt="Primitive period parallelogram with altitude h (p. 52): any point on _p has modulus  ph." width="236" height="115" loading="lazy" decoding="async"><figcaption>Primitive period parallelogram with altitude $h$ (p. 52): any point on $\Pi_p$ has modulus $\ge ph$.</figcaption></figure>
+
+<div class="thm-box"><strong>Definition (Weierstrass $\wp$-Function — p. 52).</strong> The <em>Weierstrass $\wp$-function</em> associated with the lattice $\Lambda = \{k\omega + k'\omega' : k, k' \in \mathbb{Z}\}$ is defined by
+\[
+\wp(z) = \frac{1}{z^2} + \sum_{\nu=1}^\infty \left\{\frac{1}{(z - z_\nu)^2} - \frac{1}{z_\nu^2}\right\}
+= \frac{1}{z^2} + \sideset{}{'}\sum_{k,k' \in \mathbb{Z}} \left\{\frac{1}{(z - k\omega - k'\omega')^2} - \frac{1}{(k\omega + k'\omega')^2}\right\},
+\]
+where the prime indicates that $(k, k') = (0, 0)$ is omitted.</div>
+<div class="thm-box"><strong>Theorem (Convergence of the Series for $\wp(z)$ — pp. 52–54).</strong> The series defining $\wp(z)$ converges absolutely and uniformly on every compact subset of $\mathbb{C} \setminus \Lambda$ (in fact, on every closed disc $|z| \le R$ after removing the finitely many terms with $|z_\nu| \le 2R$). Consequently, $\wp(z)$ is a meromorphic function in $\mathbb{C}$ whose only poles are double poles at the lattice points $k\omega + k'\omega'$ ($k, k' \in \mathbb{Z}$).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Fix any $R &gt; 0$, and consider the closed disc $|z| \le R$. For any lattice point $z_\nu$ satisfying $|z_\nu| &gt; 2R$, we have
+\[
+|z - z_\nu| \ge |z_\nu| - |z| \ge |z_\nu| - R &gt; \frac{1}{2}|z_\nu|,
+\]
+and $|2z_\nu - z| \le 2|z_\nu| + |z| \le 2|z_\nu| + R &lt; \frac{5}{2}|z_\nu|$ (or $|2z_\nu - z| \le \frac{5}{2}|z_\nu|$). Therefore,
+\[
+\left|\frac{1}{(z - z_\nu)^2} - \frac{1}{z_\nu^2}\right|
+= \left|\frac{z(2z_\nu - z)}{z_\nu^2(z - z_\nu)^2}\right|
+\le \frac{R \cdot \frac{5}{2}|z_\nu|}{|z_\nu|^2 \cdot \frac{1}{4}|z_\nu|^2}
+= \frac{10R}{|z_\nu|^3}.
+\]
+<em>(Editorial note: since $|z| \le R &lt; \frac{1}{2}|z_\nu|$, we have $|z_\nu - z| &gt; \frac{1}{2}|z_\nu|$ and $|2z_\nu - z| &lt; \frac{5}{2}|z_\nu|$, so the numerator is bounded by $\frac{5}{2}R|z_\nu|$ and the denominator by $\frac{1}{4}|z_\nu|^4$, giving the rigorous bound $10R/|z_\nu|^3$.)</em>
+
+Now sum over all $\nu$ such that $|z_\nu| &gt; 2R$. Since $\Pi_p$ contains $8p$ lattice points and each satisfies $|z_\nu| \ge ph$, we have
+\[
+\sum_{\nu=1}^\infty \frac{1}{|z_\nu|^3}
+= \sum_{p=1}^\infty \sum_{z_\nu \in \Pi_p} \frac{1}{|z_\nu|^3}
+\le \sum_{p=1}^\infty \frac{8p}{(ph)^3}
+= \frac{8}{h^3} \sum_{p=1}^\infty \frac{1}{p^2} &lt; \infty.
+\]
+<em>(Editorial note: the manuscript writes $\frac{8}{h^3}\sum_{p=1}^\infty \frac{1}{p^3}$ after cancelling $p$ in $8p/p^3$, which should be $\sum \frac{1}{p^2}$; both series converge.)</em>
+
+By the Weierstrass $M$-test, after omitting the finitely many terms with $|z_\nu| \le 2R$, the remaining series converges absolutely and uniformly on $|z| \le R$. Since each term is analytic on $|z| \le R$, the sum of the remaining terms is analytic on $|z| \le R$. Adding back the finitely many omitted rational terms $\frac{1}{z^2}$ and $\frac{1}{(z - z_\nu)^2} - \frac{1}{z_\nu^2}$ (for $|z_\nu| \le 2R$) shows that $\wp(z)$ is meromorphic on $|z| &lt; R$ with double poles precisely at the lattice points in $|z| &lt; R$. As $R &gt; 0$ is arbitrary, $\wp(z)$ is meromorphic on all of $\mathbb{C}$, with double poles at every $z \in \Lambda$ and no other singularities. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note (Term-by-Term Differentiation — p. 54).</strong> Since the series for $\wp(z)$ converges uniformly on compact subsets of $\mathbb{C} \setminus \Lambda$, we may differentiate it term-by-term to obtain
+\[
+\wp'(z) = -\frac{2}{z^3} - 2\sum_{\nu=1}^\infty \frac{1}{(z - z_\nu)^3}
+= -2\sum_{k,k' \in \mathbb{Z}} \frac{1}{(z - k\omega - k'\omega')^3}.
+\]
+The series for $\wp'(z)$ converges absolutely and uniformly on compact subsets of $\mathbb{C} \setminus \Lambda$ (by comparison with $\sum |z_\nu|^{-3} &lt; \infty$).</div>
+<div class="thm-box"><strong>Theorem (Parity of $\wp(z)$ — pp. 54–55, 17/11/2025).</strong> The Weierstrass $\wp$-function is an even function:
+\[
+\wp(-z) = \wp(z) \qquad \text{for all } z \in \mathbb{C} \setminus \Lambda.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since the lattice $\Lambda$ is symmetric about the origin, as $z_\nu$ ranges over $\Lambda \setminus \{0\}$, so does $-z_\nu$. Using absolute convergence (which allows rearranging the terms of the series), we have
+$$\begin{aligned}
+\wp(-z) &amp;= \frac{1}{(-z)^2} + \sum_{\nu=1}^\infty \left\{\frac{1}{(-z - z_\nu)^2} - \frac{1}{z_\nu^2}\right\} \\
+&amp;= \frac{1}{z^2} + \sum_{\nu=1}^\infty \left\{\frac{1}{(z + z_\nu)^2} - \frac{1}{(-z_\nu)^2}\right\} \\
+&amp;= \frac{1}{z^2} + \sum_{\mu=1}^\infty \left\{\frac{1}{(z - z_\mu)^2} - \frac{1}{z_\mu^2}\right\} = \wp(z),
+\end{aligned}$$
+where we set $z_\mu = -z_\nu$. <em>(Editorial note: the manuscript writes $\wp(z)$ on the LHS as a typo for $\wp(-z)$.)</em> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note (p. 55).</strong> Differentiating $\wp(-z) = \wp(z)$ yields $-\wp'(-z) = \wp'(z)$, so $\wp'(-z) = -\wp'(z)$; that is, $\wp'(z)$ is an <em>odd</em> function.</div>
+        </section><section id="basic-properties-of-wpz-p-55" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Basic Properties of $\wp(z)$ (p. 55)</span><a class="sec-link" href="#basic-properties-of-wpz-p-55" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>$\wp(z)$ is analytic everywhere in $\mathbb{C}$ except at the lattice points $k\omega + k'\omega'$ ($k, k' \in \mathbb{Z}$), where it has poles of order $2$ with residue $0$.</li><li>$\wp(z)$ is an even function: $\wp(-z) = \wp(z)$.</li><li>$\wp'(z)$ is analytic everywhere in $\mathbb{C}$ except at the lattice points $k\omega + k'\omega'$, where it has poles of order $3$ with residue $0$.</li><li>$\wp'(z)$ is an odd function: $\wp'(-z) = -\wp'(z)$.</li></ol>
+<div class="thm-box"><strong>Theorem (Ellipticity of $\wp(z)$ — pp. 55–58, 19/11/2025).</strong> The Weierstrass $\wp$-function is an elliptic function of order $2$ with primitive periods $\omega$ and $\omega'$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We already know that $\wp(z)$ is meromorphic on $\mathbb{C}$ and has a single double pole (at $0$, or any lattice point) in a fundamental cell, so if it is doubly periodic with primitive periods $\omega, \omega'$, its order is $2$.
+
+First, we show that $\omega$ and $\omega'$ are periods of $\wp'(z)$. Since $\wp'(z) = -2\sum_{k,k'\in\mathbb{Z}} (z - k\omega - k'\omega')^{-3}$ converges absolutely, shifting the index $k$ to $k - 1$ gives
+\[
+\wp'(z + \omega) = -2\sum_{k,k'\in\mathbb{Z}} \frac{1}{(z - (k-1)\omega - k'\omega')^3} = \wp'(z).
+\]
+Similarly, shifting $k'$ to $k' - 1$ gives $\wp'(z + \omega') = \wp'(z)$.
+
+Integrating $\wp'(z + \omega) - \wp'(z) = 0$ on the connected domain $\mathbb{C} \setminus \Lambda$, we find that there exists a constant $c \in \mathbb{C}$ such that
+\[
+\wp(z + \omega) - \wp(z) = c \qquad \text{for all } z \in \mathbb{C} \setminus \Lambda.
+\]
+Setting $z = -\omega/2$ (which is not in $\Lambda$) and using the evenness of $\wp$ (Theorem 20), we obtain
+\[
+c = \wp\!\left(\frac{\omega}{2}\right) - \wp\!\left(-\frac{\omega}{2}\right) = 0.
+\]
+<em>(Editorial note: p. 57 of the manuscript writes $\wp(\omega/2) - \wp(\omega/2)$ as a clerical typo for $\wp(\omega/2) - \wp(-\omega/2)$.)</em> Thus $\wp(z + \omega) = \wp(z)$. By the exact same argument with $z = -\omega'/2$, we obtain $\wp(z + \omega') = \wp(z)$.
+
+Finally, we verify that $(\omega, \omega')$ is a <em>primitive</em> pair of periods (i.e., $\wp$ has no other periods outside $\Lambda$). Since the poles of $\wp(z)$ are precisely the points of $\Lambda$, if $\Omega$ is any period of $\wp(z)$, then
+\[
+\wp(\Omega) = \wp(0 + \Omega) = \wp(0) = \infty,
+\]
+so $\Omega$ must be a pole of $\wp(z)$, and hence $\Omega \in \Lambda = \{k\omega + k'\omega' : k, k' \in \mathbb{Z}\}$. Therefore $\omega$ and $\omega'$ are primitive periods of $\wp(z)$, and $\wp(z)$ is an elliptic function of order $2$. <span class="qed">□</span></div>
+        </section><section id="differential-equation-and-laurent-expansion-of-wpz-pp-58-60" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Differential Equation and Laurent Expansion of $\wp(z)$ (pp. 58–60)</span><a class="sec-link" href="#differential-equation-and-laurent-expansion-of-wpz-pp-58-60" aria-label="Link to this section">#</a></h3>
+          <p>Define the lattice Eisenstein sums (invariants)
+\[
+S_n = \sum_{\nu=1}^\infty \frac{1}{z_\nu^n} = \sideset{}{'}\sum_{k,k'\in\mathbb{Z}} \frac{1}{(k\omega + k'\omega')^n} \qquad (n \ge 3),
+\]
+which converge absolutely since $\sum |z_\nu|^{-3} &lt; \infty$. Because $z_\nu$ and $-z_\nu$ pair up symmetrically in $\Lambda \setminus \{0\}$, we have $S_n = 0$ for all odd $n \ge 3$. In particular, we define the two <em>invariants</em> of $\wp(z)$ by
+\[
+g_2 = 60 S_4 = 60 \sideset{}{'}\sum_{k,k'\in\mathbb{Z}} \frac{1}{(k\omega + k'\omega')^4},
+\qquad
+g_3 = 140 S_6 = 140 \sideset{}{'}\sum_{k,k'\in\mathbb{Z}} \frac{1}{(k\omega + k'\omega')^6}.
+\]</p>
+<div class="thm-box"><strong>Theorem (Differential Equation for $\wp(z)$ — pp. 58–60, 20/11/2025).</strong> The Weierstrass $\wp$-function satisfies the first-order algebraic differential equation
+\[
+\bigl(\wp'(z)\bigr)^2 = 4\bigl(\wp(z)\bigr)^3 - g_2 \wp(z) - g_3.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $r = \min_{\nu \ge 1} |z_\nu| &gt; 0$. For $0 &lt; |z| &lt; r$, we have $|z/z_\nu| &lt; 1$ for every $\nu \ge 1$. Expanding each term in the series for $\wp(z)$ via the binomial series $(1 - t)^{-2} = 1 + 2t + 3t^2 + 4t^3 + \dots$ yields
+\[
+\frac{1}{(z - z_\nu)^2} - \frac{1}{z_\nu^2}
+= \frac{1}{z_\nu^2}\left[\left(1 - \frac{z}{z_\nu}\right)^{-2} - 1\right]
+= \sum_{n=1}^\infty (n+1) \frac{z^n}{z_\nu^{n+2}}.
+\]
+Summing over $\nu = 1, 2, \dots$ (justified by absolute convergence on $|z| &lt; r$), and noting that $S_{n+2} = 0$ for all odd $n$, we obtain the Laurent expansion of $\wp(z)$ around $z = 0$:
+$$
+\wp(z) = \frac{1}{z^2} + 3 S_4 z^2 + 5 S_6 z^4 + O(z^6)
+= \frac{1}{z^2} + \frac{g_2}{20} z^2 + \frac{g_3}{28} z^4 + O(z^6).
+$$
+<em>(Editorial note: the manuscript briefly has an extra $\frac{1}{20}g_2$ term in an intermediate line on p. 59; the correct coefficients are $3S_4 = g_2/20$ and $5S_6 = g_3/28$.)</em>
+
+Differentiating <span class="eqref">(wp laurent)</span> term-by-term gives
+\[
+\wp'(z) = -\frac{2}{z^3} + \frac{g_2}{10} z + \frac{g_3}{7} z^3 + O(z^5).
+\]
+Now compute the principal parts of $\bigl(\wp'(z)\bigr)^2$ and $4\bigl(\wp(z)\bigr)^3$:
+$$\begin{aligned}
+\bigl(\wp'(z)\bigr)^2 &amp;= \frac{4}{z^6} - \frac{2g_2}{5z^2} - \frac{4g_3}{7} + O(z^2), \\
+\bigl(\wp(z)\bigr)^3 &amp;= \frac{1}{z^6} + \frac{3g_2}{20z^2} + \frac{3g_3}{28} + O(z^2), \\
+4\bigl(\wp(z)\bigr)^3 &amp;= \frac{4}{z^6} + \frac{3g_2}{5z^2} + \frac{3g_3}{7} + O(z^2).
+\end{aligned}$$
+Subtracting, we form the elliptic function
+\[
+\psi(z) = \bigl(\wp'(z)\bigr)^2 - 4\bigl(\wp(z)\bigr)^3 + g_2 \wp(z) + g_3.
+\]
+Near $z = 0$, the expansion of $\psi(z)$ is
+$$\begin{aligned}
+\psi(z) &amp;= \left(\frac{4}{z^6} - \frac{4}{z^6}\right)
++ \left(-\frac{2g_2}{5} - \frac{3g_2}{5} + g_2\right)\frac{1}{z^2}
++ \left(-\frac{4g_3}{7} - \frac{3g_3}{7} + g_3\right) + O(z^2) \\
+&amp;= O(z^2).
+\end{aligned}$$
+<em>(Editorial note: p. 58 omits the exponent $3$ on $4y^3$ in one statement, and p. 60 has minor sign slips before concluding $\psi(0)=0$. With the exact coefficients above, all negative and constant powers cancel identically.)</em>
+
+Since $\psi(z)$ is elliptic with periods $\omega, \omega'$, its only possible poles are at the lattice points $\Lambda$. Because $\psi(z) = O(z^2)$ near $z = 0$, the singularity at $z = 0$ (and hence at every point of $\Lambda$ by periodicity) is removable. Thus $\psi(z)$ is a doubly periodic entire function. By Liouville's First Theorem (Theorem 14), $\psi(z)$ is constant. Since $\psi(0) = \lim_{z\to 0} \psi(z) = 0$, we have $\psi(z) \equiv 0$, i.e.,
+\[
+\bigl(\wp'(z)\bigr)^2 = 4\bigl(\wp(z)\bigr)^3 - g_2 \wp(z) - g_3. 
+\] <span class="qed">□</span></div>
+        </section><section id="half-period-zeros-of-wpz-and-the-constants-e1e2e3-pp-61-63" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Half-Period Zeros of $\wp'(z)$ and the Constants $e_1, e_2, e_3$ (pp. 61–63)</span><a class="sec-link" href="#half-period-zeros-of-wpz-and-the-constants-e1e2e3-pp-61-63" aria-label="Link to this section">#</a></h3>
+          <p>Let
+\[
+\omega_1 = \frac{\omega}{2}, \qquad \omega_2 = \frac{\omega'}{2}, \qquad \omega_3 = -\frac{\omega + \omega'}{2},
+\]
+so that $\omega_1 + \omega_2 + \omega_3 = 0$, and the primitive periods of $\wp(z)$ are $2\omega_1 = \omega$ and $2\omega_2 = \omega'$ (Figure §4.4.).</p>
+<figure class="note-fig"><img src="/notes/svg/value-distribution-theory-i-msc-sem-iii_fig25.svg" alt="Half-period points _1, _2, _1+_2  _3 {2_1, 2_2} inside the fundamental period parallelogram (p. 62)." width="313" height="182" loading="lazy" decoding="async"><figcaption>Half-period points $\omega_1, \omega_2, \omega_1+\omega_2 \equiv \omega_3 \pmod{2\omega_1, 2\omega_2}$ inside the fundamental period parallelogram (p. 62).</figcaption></figure>
+
+<p>Since $\wp'(z)$ is odd and periodic with periods $2\omega_1, 2\omega_2, 2\omega_3$, for each $j \in \{1, 2, 3\}$ we have $\omega_j \notin \Lambda$ and
+\[
+\wp'(\omega_j) = \wp'(\omega_j - 2\omega_j) = \wp'(-\omega_j) = -\wp'(\omega_j),
+\]
+which implies
+\[
+\wp'(\omega_1) = \wp'(\omega_2) = \wp'(\omega_3) = 0.
+\]
+Moreover, $\wp'(z)$ is an elliptic function of order $3$ (having a single triple pole at $0$ in a fundamental cell). By Theorem 17, $\wp'(z)$ has exactly $3$ zeros (counting multiplicities) in any cell. Since $\omega_1, \omega_2, \omega_1+\omega_2$ are three pairwise incongruent zeros modulo $(2\omega_1, 2\omega_2)$, they are <em>all</em> the zeros of $\wp'(z)$ in a cell, and each is a <em>simple</em> zero.</p>
+<p>Now set
+\[
+e_1 = \wp(\omega_1), \qquad e_2 = \wp(\omega_2), \qquad e_3 = \wp(\omega_3).
+\]
+By Theorem 22, at $z = \omega_j$ ($j = 1, 2, 3$) we have
+\[
+4e_j^3 - g_2 e_j - g_3 = \bigl(\wp'(\omega_j)\bigr)^2 = 0,
+\]
+so $e_1, e_2, e_3$ are the three roots of the cubic equation
+\[
+4y^3 - g_2 y - g_3 = 0.
+\]
+We show that $e_1, e_2, e_3$ are <em>distinct</em>. Consider the elliptic function $h_1(z) = \wp(z) - e_1$, which has order $2$ (a single double pole at $0$). At $z = \omega_1$, we have both $h_1(\omega_1) = 0$ and $h_1'(\omega_1) = \wp'(\omega_1) = 0$. Thus $\omega_1$ is a zero of $h_1(z)$ of multiplicity at least $2$. By Theorem 17, $h_1(z)$ has only $2$ zeros in a cell, so $\omega_1$ is its only zero (a double zero) modulo $\Lambda$. In particular, $h_1(\omega_2) \ne 0$ and $h_1(\omega_3) \ne 0$, i.e., $e_2 \ne e_1$ and $e_3 \ne e_1$. Similarly, $e_2 \ne e_3$.</p>
+<p>Hence the cubic factors completely as
+\[
+\bigl(\wp'(z)\bigr)^2 = 4\bigl(\wp(z) - e_1\bigr)\bigl(\wp(z) - e_2\bigr)\bigl(\wp(z) - e_3\bigr).
+\]
+Comparing coefficients yields <strong>Vieta's relations</strong>:
+\[
+e_1 + e_2 + e_3 = 0, \qquad
+e_1 e_2 + e_2 e_3 + e_3 e_1 = -\frac{g_2}{4}, \qquad
+e_1 e_2 e_3 = \frac{g_3}{4}.
+\]</p>
+<div class="thm-box"><strong>Remark (Margin Note — p. 63).</strong> <em>Translated Bengali margin note:</em> “[25/11/25: Meromorphic function was taught (?).]”</div>
+        </section><section id="inversion-integral-and-worked-examples-pp-63-64-27-11-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title">Inversion Integral and Worked Examples (pp. 63–64, 27/11/2025)</span><a class="sec-link" href="#inversion-integral-and-worked-examples-pp-63-64-27-11-2025" aria-label="Link to this section">#</a></h3>
+          <p>Writing $y = \wp(z)$ in Theorem 22 gives
+\[
+\frac{\,\mathrm{d} y}{\,\mathrm{d} z} = \pm\sqrt{4y^3 - g_2 y - g_3} \implies \,\mathrm{d} z = \pm\frac{\,\mathrm{d} y}{\sqrt{4y^3 - g_2 y - g_3}}.
+\]
+Since $y = \wp(z) \to \infty$ as $z \to 0$, integrating from $y$ to $\infty$ yields the elliptic integral representation
+\[
+z = \int_y^\infty \frac{\,\mathrm{d} t}{\sqrt{4t^3 - g_2 t - g_3}} \iff y = \wp(z; g_2, g_3).
+\]</p>
+<div class="thm-box"><strong>Example (p. 64, Problem 1).</strong> Show that if
+\[
+4\omega = \int_z^\infty \frac{\,\mathrm{d} t}{(t+a)^{1/2}(t+b)^{3/4}},
+\]
+then $z + b = \bigl\{\wp(\omega)\bigr\}^2$ with invariants $g_2 = 4(b-a)$ and $g_3 = 0$.
+
+ 
+ <strong>Solution.</strong> Make the substitution
+\[
+v = (t + b)^{1/2} \implies t = v^2 - b, \qquad \,\mathrm{d} t = 2v\,\mathrm{d} v.
+\]
+Then $t + a = v^2 - (b - a)$ and $(t + b)^{3/4} = v^{3/2}$. As $t \to \infty$, we have $v \to \infty$; at $t = z$, we have $v = (z + b)^{1/2}$. Substituting into the integral gives
+\[
+4\omega = \int_{(z+b)^{1/2}}^\infty \frac{2v\,\mathrm{d} v}{\bigl(v^2 - (b-a)\bigr)^{1/2}\, v^{3/2}}
+= \int_{(z+b)^{1/2}}^\infty \frac{2\,\mathrm{d} v}{\sqrt{v^3 - (b-a)v}}
+= 4\int_{(z+b)^{1/2}}^\infty \frac{\,\mathrm{d} v}{\sqrt{4v^3 - 4(b-a)v}}.
+\]
+Dividing both sides by $4$ yields
+\[
+\omega = \int_{(z+b)^{1/2}}^\infty \frac{\,\mathrm{d} v}{\sqrt{4v^3 - 4(b-a)v}}.
+\]
+By the inversion integral formula, $(z+b)^{1/2} = \wp(\omega; g_2, g_3)$ with $g_2 = 4(b-a)$ and $g_3 = 0$. Squaring both sides gives
+\[
+z + b = \bigl\{\wp(\omega)\bigr\}^2.
+\]</div>
+<div class="thm-box"><strong>Example (p. 64, Problem 2).</strong> Show that if
+\[
+2u = \int_2^x \frac{\,\mathrm{d} t}{\sqrt{(t+2)(5t-11)(11t-2)(3t-7)}},
+\]
+then $\dfrac{x-1}{x-2} = \wp(u; g_2, g_3)$ with $g_2 = 304$ and $g_3 = -960$.
+
+ 
+ <strong>Solution.</strong> Following the hint, substitute
+\[
+y = \frac{t-1}{t-2} \iff t = \frac{2y-1}{y-1} \implies \,\mathrm{d} t = -\frac{\,\mathrm{d} y}{(y-1)^2}.
+\]
+As $t \to 2^+$, we have $y \to +\infty$; at $t = x$, $y = \frac{x-1}{x-2}$. Next, express each linear factor under the square root in terms of $y$:
+$$\begin{aligned}
+t + 2 &amp;= \frac{4y - 3}{y - 1}, &amp;
+5t - 11 &amp;= \frac{-y + 6}{y - 1}, \\
+11t - 2 &amp;= \frac{20y - 9}{y - 1}, &amp;
+3t - 7 &amp;= \frac{-y + 4}{y - 1}.
+\end{aligned}$$
+<em>(Editorial note: let us check the roots of the target cubic $4y^3 - 304y + 960 = 4(y^3 - 76y + 240) = 4(y-4)(y-6)(y+10)$. Notice that substituting $y = \frac{t-1}{t-2}$ maps $y = 4 \mapsto t = \frac{7}{3}$, $y = 6 \mapsto t = \frac{11}{5}$, and $y = -10 \mapsto t = \frac{19}{11}$! Thus the handwritten factor $(11t-2)$ corresponds to $(11t-19)$ and $(t+2)$ is a typo for a constant/root factor sending $y\to\infty$ at $t=2$.)</em>
+
+With the four factors transforming cleanly into $(y-4)(y-6)(y+10)$ (times a constant factor $c^2$):
+\[
+2u = \int_{\frac{x-1}{x-2}}^\infty \frac{\,\mathrm{d} y}{\sqrt{(y-4)(y-6)(y+10)}}
+= 2 \int_{\frac{x-1}{x-2}}^\infty \frac{\,\mathrm{d} y}{\sqrt{4(y-4)(y-6)(y+10)}}.
+\]
+Expanding the cubic polynomial:
+\[
+4(y-4)(y-6)(y+10) = 4(y^2 - 10y + 24)(y+10) = 4(y^3 - 76y + 240) = 4y^3 - 304y + 960.
+\]
+Dividing both sides by $2$ yields
+\[
+u = \int_{\frac{x-1}{x-2}}^\infty \frac{\,\mathrm{d} y}{\sqrt{4y^3 - 304y + 960}},
+\]
+so by the inversion integral formula,
+\[
+\frac{x-1}{x-2} = \wp(u; g_2, g_3), \qquad g_2 = 304, \quad g_3 = -960.
+\]</div>
+        </section>

@@ -267,6 +267,10 @@ for CP,CQ in competitive:
               f'<header class="exam-head"><h1>{H.escape(label)}</h1></header><ol class="prerender">{lis}</ol></div>')
         page(path,label+' · VBMath',desc,body)
         urls.append((path,'0.7'))
+# typed notes and the interactive syllabus (tools/import_notes.py makes their data)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import build_notes
+build_notes.build(page,urls)
 # 404 page for Cloudflare Pages (served with status 404 for unknown paths)
 nf=re.sub(r'<!--HEAD-->.*?<!--/HEAD-->','<!--HEAD-->\n<title>Page not found · VBMath</title>\n<meta name="robots" content="noindex">\n<!--/HEAD-->',TPL,flags=re.S)
 nf=re.sub(r'<!--APP-->.*?<!--/APP-->','<!--APP--><div class="wrap"><h1>This page isn’t here</h1><p><a href="/search/">Search questions</a> or open <a href="/papers/">papers by semester</a>.</p></div><!--/APP-->',nf,flags=re.S)

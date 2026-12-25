@@ -1,0 +1,1465 @@
+<section id="meromorphic-functions-and-mittag-leffler-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Meromorphic Functions and Mittag-Leffler's Theorem</span><a class="sec-link" href="#meromorphic-functions-and-mittag-leffler-s-theorem" aria-label="Link to this section">#</a></h2>
+          <p><span class="boxed">
+<strong>Contents overview.</strong> Complete page-by-page transcription of <em>Advance Complex Analysis II (DB Sir).pdf</em> (36 pages), covering: Meromorphic Functions &amp; Mittag-Leffler's Theorem; Jensen's Theorem &amp; Poisson–Jensen Formula; Nevanlinna Characteristic Function &amp; First Fundamental Theorem; Cartan's Identity; Orders, Types &amp; Comparison with $\log^+ M(r,f)$; Nevanlinna's Second Fundamental Theorem &amp; Deficiency Theory; Value Sharing; Milloux's Theorem; and Elliptic Functions. Obvious handwritten clerical slips are corrected with brief inline remarks.
+</span></p><div class="thm-box"><strong>Definition (Meromorphic Function).</strong> A <strong>meromorphic function</strong> is an analytic function whose only singularities (with the possible exception of the point at infinity) are poles.
+
+If $f(z)$ is analytic or has a pole at infinity, then $f(z)$ is said to be meromorphic in the <strong>extended complex plane</strong> $\mathbb{C}_\infty = \mathbb{C} \cup \{\infty\}$.</div>
+<div class="thm-box"><strong>Example.</strong> Polynomials, rational functions, $\tan z$, $e^z$, etc.</div>
+<div class="thm-box"><strong>Note.</strong> A function meromorphic in the open complex plane $\mathbb{C}$ may have infinitely many poles and zeros, but there is only a finite number of them in any finite domain. Otherwise, there would exist at least one limit point of poles or zeros not at infinity, and this would be an essential singularity.
+
+Now two cases may arise:
+
+
+<ol class="note-list"><li>The point at infinity is a regular point or a pole. In this case the function has a finite number of poles.</li><li>The point at infinity is an essential singularity. The function may have an infinite number of zeros or poles which accumulate around the point at infinity.</li></ol>
+
+
+The simplest meromorphic functions are rational functions; we now see that a rational function can be expressed in a simple way by means of partial fractions.</div>
+<div class="thm-box"><strong>Theorem (Characterization of Rational Functions).</strong> A rational function has no other singularities than poles, and conversely a single-valued analytic function which has no other singularities than poles (including the point at infinity) is a rational function.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We only prove the converse. Let $f(z)$ be a single-valued analytic function which has no other singularities than poles (including the point at infinity).
+
+Since $f(z)$ is assumed to have at most a pole at infinity, it is regular everywhere outside a sufficiently large circle, i.e., in a certain neighbourhood of the point at infinity except possibly at infinity itself. Hence all singular points which may lie in the finite plane lie within an assignable circle. There can be only a finite number of such points; otherwise, there would be a limit point of these singular points in this closed circle, which could not be a pole since a pole is necessarily isolated. If there is no singular point in the finite plane, then $f(z)$ is a polynomial.
+
+Suppose then that the poles of $f(z)$ in the finite plane are at $d_1, d_2, \dots, d_k$ of respective orders $n_1, n_2, \dots, n_k$, and let the principal part of its expansion at the pole $d_r$ be
+\[
+\frac{a_{r,1}}{z-d_r} + \frac{a_{r,2}}{(z-d_r)^2} + \dots + \frac{a_{r,n_r}}{(z-d_r)^{n_r}}.
+\]
+Let the principal part of its expansion at the pole at infinity be $a_1 z + a_2 z^2 + \dots + a_m z^m$. If there is no pole at infinity, then all these coefficients are zero.
+
+Consider the function
+\[
+g(z) = f(z) - \sum_{r=1}^{k} \left( \frac{a_{r,1}}{z-d_r} + \frac{a_{r,2}}{(z-d_r)^2} + \dots + \frac{a_{r,n_r}}{(z-d_r)^{n_r}} \right) - (a_1 z + a_2 z^2 + \dots + a_m z^m).
+\]
+The function $g(z)$ is evidently regular everywhere in the whole complex plane, including the point at infinity, and is therefore a constant $c$, say. Hence,
+\[
+f(z) = c + \sum_{r=1}^{k} \left( \frac{a_{r,1}}{z-d_r} + \frac{a_{r,2}}{(z-d_r)^2} + \dots + \frac{a_{r,n_r}}{(z-d_r)^{n_r}} \right) + (a_1 z + a_2 z^2 + \dots + a_m z^m),
+\]
+which is clearly a rational function of $z$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> In the handwritten notes (p. 2), the summation index and pole subscript are both written $n$ (and $a_{n,1},\dots,a_{n,n_n}$); we use $r$ for the summation index and $n_r$ for the order of the pole $d_r$ for clarity.</div>
+<div class="thm-box"><strong>Corollary.</strong> A meromorphic function other than a rational function must have an essential singularity at infinity.</div>
+        </section><section id="expansion-of-a-meromorphic-function-mittag-leffler-s-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Expansion of a Meromorphic Function: Mittag-Leffler's Theorem</span><a class="sec-link" href="#expansion-of-a-meromorphic-function-mittag-leffler-s-theorem" aria-label="Link to this section">#</a></h3>
+          <p>We have seen that a rational meromorphic function can be expressed by means of partial fractions. We shall now obtain a similar expansion for a more general class of meromorphic functions.</p>
+<div class="thm-box"><strong>Theorem (Mittag-Leffler's Theorem).</strong> Let $f(z)$ be a function whose only singularities, except at infinity, are poles. We suppose for simplicity that all these poles are simple. Let $a_1, a_2, \dots, a_n, \dots$ be the poles of $f(z)$, where
+\[
+0 &lt; |a_1| \le |a_2| \le |a_3| \le \cdots,
+\]
+and let the residues at the poles be $b_1, b_2, \dots, b_n, \dots$ respectively. Suppose that there is a sequence of closed contours $C_n$ such that $C_n$ includes $a_1, a_2, \dots, a_n$ but no other poles, such that the minimum distance $R_n$ of $C_n$ from the origin tends to infinity with $n$, while $L_n$, the length of $C_n$, is $O(R_n)$, and such that on $C_n$, $|f(z)| = o(R_n)$ (in particular, this last condition is satisfied if $f(z)$ is bounded on the system of contours $C_n$ taken as a whole).
+
+Under these conditions,
+\[
+f(z) = f(0) + \sum_{n=1}^{\infty} b_n \left[ \frac{1}{z-a_n} + \frac{1}{a_n} \right],
+\]
+for all values of $z$ except the poles.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider the integral
+\[
+I_n = \frac{1}{2\pi i} \oint_{C_n} \frac{f(w)}{w(w-z)}\, dw,
+\]
+taken in the positive sense, where $z$ is a point inside $C_n$ not coinciding with any pole. We also suppose that $z \ne 0$, because if $z = 0$ the expansion obviously holds.
+
+The integrand $\dfrac{f(w)}{w(w-z)}$ is regular for all $w$ inside and on $C_n$ excepting the points $a_1, a_2, \dots, a_n, 0, z$, where it has simple poles.
+
+
+<ul class="note-list"><li>The residue at $w = a_m$ ($m = 1, 2, \dots, n$) is
+    \[
+    \lim_{w\to a_m} (w-a_m)\frac{f(w)}{w(w-z)} = \left[\lim_{w\to a_m}(w-a_m)f(w)\right]\frac{1}{a_m(a_m-z)} = \frac{b_m}{a_m(a_m-z)}.
+    \]</li><li>The residue at $w = z$ is
+    \[
+    \lim_{w\to z} (w-z)\frac{f(w)}{w(w-z)} = \frac{f(z)}{z}.
+    \]</li><li>The residue at $w = 0$ is
+    \[
+    \lim_{w\to 0} w\frac{f(w)}{w(w-z)} = -\frac{f(0)}{z}.
+    \]</li></ul>
+
+
+In particular, when $f(z) = 0$ and $f(0) = 0$, the last two residues vanish.
+
+Hence, by Cauchy's Residue Theorem,
+\[
+I_n = \frac{1}{2\pi i}\cdot 2\pi i \left[\text{sum of residues of } \frac{f(w)}{w(w-z)} \text{ at } a_1, a_2, \dots, a_n, 0, z\right] = \sum_{m=1}^{n} \frac{b_m}{a_m(a_m-z)} - \frac{f(0)}{z} + \frac{f(z)}{z}.
+\]
+On the other hand, on $C_n$,
+\[
+\left|\frac{f(w)}{w(w-z)}\right| \le \frac{\max_{C_n}|f(w)|}{R_n(R_n - |z|)}.
+\]
+Therefore,
+\[
+|I_n| \le \frac{1}{2\pi} \cdot \frac{\max_{C_n}|f(w)|}{R_n(R_n - |z|)} L_n \le \frac{1}{2\pi} \cdot \frac{L_n}{R_n} \cdot \frac{\max_{C_n}\frac{|f(w)|}{R_n}}{1 - \frac{|z|}{R_n}},
+\]
+which tends to zero as $n \to \infty$ under the conditions stated. (Here $L_n/R_n = O(1)$, $|z|/R_n \to 0$, and $\max_{C_n}|f(w)|/R_n \to 0$.)
+
+Hence $\lim_{n\to\infty} |I_n| = 0$, and we obtain
+\[
+\sum_{m=1}^{\infty} \frac{b_m}{a_m(a_m-z)} - \frac{f(0)}{z} + \frac{f(z)}{z} = 0,
+\]
+i.e.,
+\[
+f(z) = f(0) - \sum_{m=1}^{\infty} \frac{b_m z}{a_m(a_m-z)} = f(0) + \sum_{m=1}^{\infty} b_m \left(\frac{1}{z-a_m} + \frac{1}{a_m}\right)
+\]
+for all values of $z$ except the poles. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Extension for $|f(z)| = o(R_n^{p+1})$).</strong> A more important extension can be made to functions which do not satisfy the condition $f(z) = o(R_n)$ on $C_n$. Suppose now that there is a positive integer $p$ such that $|f(z)| = O(R_n^p)$ or more generally $|f(z)| = o(R_n^{p+1})$ on $C_n$. Consider the integral
+\[
+I_n = \frac{1}{2\pi i} \oint_{C_n} \frac{f(w)}{w^{p+1}(w-z)}\, dw.
+\]
+The calculations proceed as before, except that the residue at $w = 0$ is now
+\[
+-\frac{1}{z}\left\{\frac{f(0)}{z^p} + \frac{f'(0)}{z^{p-1}} + \dots + \frac{f^{(p)}(0)}{p!}\right\}
+\]
+(Wait: note the order of powers from $\frac{1}{p!}\frac{d^p}{dw^p}\!\left[\frac{f(w)}{w-z}\right]_{w=0}$ using $\frac{1}{w-z} = -\frac{1}{z}\sum_{j=0}^\infty (w/z)^j$, giving $-\sum_{q=0}^p \frac{f^{(q)}(0)}{q!\, z^{p+1-q}}$.)
+
+The integral again tends to zero as $n \to \infty$, and we obtain
+\[
+f(z) = f(0) + z f'(0) + \dots + \frac{z^p f^{(p)}(0)}{p!} + \sum_{n=1}^{\infty} \frac{b_n z^{p+1}}{a_n^{p+1}(z-a_n)},
+\]
+or equivalently,
+\[
+f(z) = \sum_{q=0}^{p} \frac{f^{(q)}(0) z^q}{q!} + \sum_{n=1}^{\infty} b_n \left(\frac{1}{z-a_n} + \frac{1}{a_n} + \frac{z}{a_n^2} + \dots + \frac{z^p}{a_n^{p+1}}\right).
+\]
+<em>Clerical fix:</em> On p. 4 of the notes, the sum starts at $n=0$ instead of $n=1$; since the poles are $a_1, a_2, \dots$, the correct lower limit is $n=1$.</div>
+        </section><section id="applications-to-trigonometric-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Applications to Trigonometric Functions</span><a class="sec-link" href="#applications-to-trigonometric-functions" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Partial Fraction Expansion of $\csc z$).</strong> Consider the function
+\[
+f(z) = \begin{cases}
+\csc z - \dfrac{1}{z}, &amp; z \ne 0, \\[6pt]
+0, &amp; z = 0.
+\end{cases}
+\]
+At the point $z = n\pi$, where $n$ is any positive or negative integer, $\sin z$ has a simple zero, so $f(z)$ has a simple pole. Putting $w = z - n\pi$, the residue at $z = n\pi$ is
+\[
+\lim_{z\to n\pi} (z-n\pi)\left[\csc z - \frac{1}{z}\right] = \lim_{z\to n\pi} \frac{z-n\pi}{\sin z} = \lim_{w\to 0} \frac{w}{\sin(n\pi+w)} = \lim_{w\to 0} \frac{w}{(-1)^n \sin w} = (-1)^n.
+\]
+There is no singularity at $z = 0$.
+
+If we can show the existence of a sequence of contours $\{C_n\}$ such that $|f(z)|$ is bounded on $C_n$ and $L_n = O(R_n)$ (where $L_n$ is the length of $C_n$, $R_n$ is the shortest distance of $C_n$ from the origin, and $R_n \to \infty$ as $n \to \infty$), then since $f(0) = 0$,
+\[
+f(z) = \dots - \left(\frac{1}{z+\pi} + \frac{1}{-\pi}\right) - \left(\frac{1}{z-\pi} + \frac{1}{\pi}\right) + \left(\frac{1}{z+2\pi} + \frac{1}{-2\pi}\right) + \left(\frac{1}{z-2\pi} + \frac{1}{2\pi}\right) + \cdots,
+\]
+i.e.,
+\[
+\csc z = \frac{1}{z} + \sideset{}{'}\sum_{n=-\infty}^{\infty} (-1)^n \left(\frac{1}{z-n\pi} + \frac{1}{n\pi}\right),
+\]
+where the prime ($'$) indicates that the term $n = 0$ is omitted from the sum.
+
+Let $C_n$ be the square with corners at the points $\left(n+\frac{1}{2}\right)\pi(\pm 1 \pm i)$. Hence the length of $C_n$ is $L_n = 8\left(n+\frac{1}{2}\right)\pi$ and the shortest distance from the origin is $R_n = \left(n+\frac{1}{2}\right)\pi$. Therefore,
+\[
+\frac{L_n}{R_n} = 8 \quad \text{and} \quad R_n \to \infty \text{ as } n \to \infty.
+\]
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/advanced-complex-analysis-ii-db-msc-sem-iv_fig1.svg" alt="Figure 1 in Advanced Complex Analysis II" width="361" height="303" loading="lazy" decoding="async"></figure>The function $1/z$ is certainly bounded on these squares. To prove that $\csc z$ is bounded on $C_n$, consider separately the regions:
+\[
+\text{(a) } y &gt; \frac{\pi}{2}, \qquad \text{(b) } y &lt; -\frac{\pi}{2}, \qquad \text{(c) } -\frac{\pi}{2} \le y \le \frac{\pi}{2}.
+\]
+Writing $z = x + iy$, we have
+$$\begin{aligned}
+|\csc z| &amp;= \left|\frac{2}{e^{iz} - e^{-iz}}\right| = \frac{2}{|e^{ix-y} - e^{-ix+y}|} \\
+&amp;= \frac{2}{|e^{-y}(\cos x + i\sin x) - e^{y}(\cos x - i\sin x)|} \\
+&amp;= \frac{2}{|\cos x(e^{-y}-e^{y}) + i\sin x(e^{-y}+e^{y})|} \\
+&amp;= \frac{2}{\sqrt{(e^{-y}-e^y)^2 \cos^2 x + (e^{-y}+e^y)^2 \sin^2 x}} \\
+&amp;= \frac{2}{\sqrt{(e^{2y}+e^{-2y}-2)\cos^2 x + (e^{2y}+e^{-2y}+2)\sin^2 x}} \\
+&amp;= \frac{2}{\sqrt{e^{2y}+e^{-2y}-2\cos 2x}}.
+\end{aligned}$$
+Therefore,
+\[
+|\csc z|^2 = \frac{4}{e^{2y}+e^{-2y}-2\cos 2x} \le \frac{4}{e^{2y}+e^{-2y}-2} = \frac{4}{(e^y - e^{-y})^2},
+\]
+so that
+\[
+|\csc z| \le \frac{2}{e^{|y|} - e^{-|y|}}.
+\]
+
+
+<ul class="note-list"><li>In region <strong>(a)</strong> ($y &gt; \frac{\pi}{2}$), we have $e^{|y|} &gt; e^{\pi/2}$ and $-e^{-|y|} &gt; -e^{-\pi/2}$, so
+    \[
+    |\csc z| \le \frac{2}{e^{\pi/2} - e^{-\pi/2}}.
+    \]</li><li>A similar argument holds for <strong>(b)</strong> ($y &lt; -\frac{\pi}{2}$) by writing $y = -t$ so that $t &gt; \frac{\pi}{2}$.</li><li>For <strong>(c)</strong> ($-\frac{\pi}{2} \le y \le \frac{\pi}{2}$), let $XY$ be the line segment joining the two points $\frac{\pi}{2} \pm i\frac{\pi}{2}$. Since $|\sin z| = (\cosh^2 y - \cos^2 x)^{1/2}$, on $XY$ we have $x = \frac{\pi}{2}$, so $|\sin z| = \cosh y \ge 1$, giving $|\csc z| \le 1$. Since $|\csc z|$ has period $\pi$, it is bounded on all the lines joining $\left(n+\frac{1}{2}\right)\pi - i\frac{\pi}{2}$ and $\left(n+\frac{1}{2}\right)\pi + i\frac{\pi}{2}$, and hence $\csc z$ is bounded on the parts of $C_n$ which lie in region (c).</li></ul>
+
+
+Thus $\csc z$ is bounded on all squares $C_n$. Hence, by Mittag-Leffler's expansion theorem applied to $\csc z - \frac{1}{z}$,
+\[
+\csc z = \frac{1}{z} + \sideset{}{'}\sum_{n=-\infty}^{\infty} (-1)^n \left\{\frac{1}{z-n\pi} + \frac{1}{n\pi}\right\},
+\]
+where the prime ($'$) indicates that the term $n = 0$ is omitted from the sum.</div>
+<div class="thm-box"><strong>Example (Partial Fraction Expansion of $\cot z$).</strong> Show that
+\[
+\cot z = \frac{1}{z} + \sideset{}{'}\sum_{n=-\infty}^{\infty} \left(\frac{1}{z-n\pi} + \frac{1}{n\pi}\right),
+\]
+where the prime ($'$) indicates that the term $n = 0$ is omitted from the sum.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider $f(z) = \cot z - \frac{1}{z}$ for $z \ne 0$, and $f(0) = 0$. At $z = n\pi$ ($n \in \mathbb{Z} \setminus \{0\}$), $\sin z$ has a simple zero, so $f(z)$ has a simple pole. Putting $w = z - n\pi$, the residue is
+$$\begin{aligned}
+\lim_{z\to n\pi}(z-n\pi)\left[\cot z - \frac{1}{z}\right]
+&amp;= \lim_{z\to n\pi}(z-n\pi)\frac{\cos z}{\sin z}
+= \lim_{w\to 0} w\frac{\cos(n\pi+w)}{\sin(n\pi+w)} \\
+&amp;= \lim_{w\to 0} w\frac{(-1)^n \cos w}{(-1)^n \sin w}
+= \lim_{w\to 0} \frac{w}{\sin w}\cos w = 1.
+\end{aligned}$$
+There is no singularity at $z = 0$ (and $f(0) = 0$).
+
+Let $C_n$ be the square with corners at $\left(n+\frac{1}{2}\right)\pi(\pm 1 \pm i)$, so $L_n = 8\left(n+\frac{1}{2}\right)\pi$, $R_n = \left(n+\frac{1}{2}\right)\pi$, $L_n/R_n = 8$, and $R_n \to \infty$ as $n \to \infty$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/advanced-complex-analysis-ii-db-msc-sem-iv_fig2.svg" alt="Figure 2 in Advanced Complex Analysis II" width="346" height="286" loading="lazy" decoding="async"></figure>The function $1/z$ is bounded on these squares. To prove that $\cot z$ is bounded on $C_n$, consider separately the regions (a) $y &gt; \frac{\pi}{2}$, (b) $y &lt; -\frac{\pi}{2}$, (c) $-\frac{\pi}{2} \le y \le \frac{\pi}{2}$. We have
+$$\begin{aligned}
+|\cot z| &amp;= \left|\frac{e^{iz} + e^{-iz}}{e^{iz} - e^{-iz}}\right| = \left|\frac{e^{ix-y} + e^{-ix+y}}{e^{ix-y} - e^{-ix+y}}\right| \\
+&amp;= \left|\frac{e^{-y}(\cos x + i\sin x) + e^{y}(\cos x - i\sin x)}{e^{-y}(\cos x + i\sin x) - e^{y}(\cos x - i\sin x)}\right| \\
+&amp;= \left|\frac{(e^{-y}+e^y)\cos x + i\sin x(e^{-y}-e^y)}{(e^{-y}-e^y)\cos x + i\sin x(e^{-y}+e^y)}\right| \\
+&amp;= \frac{\sqrt{(e^{-y}+e^y)^2\cos^2 x + (e^{-y}-e^y)^2\sin^2 x}}{\sqrt{(e^{-y}-e^y)^2\cos^2 x + (e^{-y}+e^y)^2\sin^2 x}} \\
+&amp;= \frac{\sqrt{(e^{-2y}+e^{2y}+2)\cos^2 x + (e^{-2y}+e^{2y}-2)\sin^2 x}}{\sqrt{(e^{-2y}+e^{2y}-2)\cos^2 x + (e^{-2y}+e^{2y}+2)\sin^2 x}} \\
+&amp;= \frac{\sqrt{e^{-2y}+e^{2y}+2\cos 2x}}{\sqrt{e^{-2y}+e^{2y}-2\cos 2x}}.
+\end{aligned}$$
+Hence
+\[
+|\cot z|^2 = \frac{e^{-2y}+e^{2y}+2\cos 2x}{e^{-2y}+e^{2y}-2\cos 2x} \le \frac{e^{-2y}+e^{2y}+2}{e^{-2y}+e^{2y}-2} = \left(\frac{e^y + e^{-y}}{e^y - e^{-y}}\right)^2,
+\]
+i.e.,
+\[
+|\cot z| \le \frac{e^{|y|} + e^{-|y|}}{e^{|y|} - e^{-|y|}}.
+\]
+In region <strong>(a)</strong> ($y &gt; \frac{\pi}{2}$), we have $|\cot z| \le \dfrac{e^{\pi/2} + e^{-\pi/2}}{e^{\pi/2} - e^{-\pi/2}}$, and a similar argument holds for <strong>(b)</strong> ($y &lt; -\frac{\pi}{2}$) by setting $y = -t$ with $t &gt; \frac{\pi}{2}$. For <strong>(c)</strong> ($-\frac{\pi}{2} \le y \le \frac{\pi}{2}$), left blank in the handwritten notes (p. 6), on $XY$ ($x = \frac{\pi}{2}$, $|y| \le \frac{\pi}{2}$) we have $|\cos z| = (\cosh^2 y - \sin^2 x)^{1/2} = \sinh|y| \le \sinh(\pi/2)$ and $|\sin z| = \cosh y \ge 1$, so $|\cot z| = |\tanh y| \le \tanh(\pi/2) &lt; 1$; by $\pi$-periodicity, $|\cot z|$ is bounded on all vertical sides in (c).
+
+Applying Mittag-Leffler's Theorem yields
+\[
+\cot z = \frac{1}{z} + \sideset{}{'}\sum_{n=-\infty}^{\infty} \left(\frac{1}{z-n\pi} + \frac{1}{n\pi}\right). 
+\] <span class="qed">□</span></div>
+        </section><section id="jensen-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Jensen's Theorem</span><a class="sec-link" href="#jensen-s-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Jensen's Theorem).</strong> Let $f(z)$ be analytic in $|z| &lt; R$. Suppose that $f(0) \ne 0$ and let $r_1, r_2, \dots, r_n, \dots$ be the moduli of the zeros of $f(z)$ in $|z| &lt; R$, arranged as a non-decreasing sequence (a zero of order $p$ being counted $p$ times). Then for $r_n \le r &lt; r_{n+1}$,
+\[
+\log \frac{|f(0)|\, r^n}{r_1 r_2 \cdots r_n} = \frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})|\, d\theta.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We obtain the result in a number of stages:
+
+ 
+ <strong>(i) No zeros in $|z| \le r$.</strong> If $f(z)$ has no zeros in $|z| \le r$, then $\log f(z)$ is analytic in $|z| \le r$, and by Cauchy's integral formula,
+\[
+\log f(0) = \frac{1}{2\pi i} \oint_{|z|=r} \frac{\log f(z)}{z - 0}\, dz = \frac{1}{2\pi i} \int_0^{2\pi} \frac{\log f(re^{i\theta})}{re^{i\theta}}\, r e^{i\theta}\, i\, d\theta = \frac{1}{2\pi} \int_0^{2\pi} \log f(re^{i\theta})\, d\theta.
+\]
+Taking the real part, we obtain
+\[
+\log |f(0)| = \frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})|\, d\theta.
+\]
+
+ 
+ <strong>(ii) A single zero $a_1 = r_1 e^{i\theta_1}$ with $0 &lt; r_1 &lt; r$.</strong> Then the point $w = \dfrac{1}{\overline{a_1}}$ is outside the circle $|w| = \dfrac{1}{r}$ (since $\left|\frac{1}{\overline{a_1}}\right| = \frac{1}{r_1} &gt; \frac{1}{r}$). By Cauchy's integral formula, with $\log(1 - w\overline{a_1})$ taking its principal value,
+\[
+0 = \frac{1}{2\pi i} \oint_{|w|=1/r} \frac{\log(1 - w\overline{a_1})}{w}\, dw.
+\]
+Using the identity $1 - z = \left(1 - \frac{1}{z}\right)\left(-\frac{1}{z}\right)^{-1}$, we write with suitable determinations of the logarithms:
+\[
+\log(1 - w\overline{a_1}) = \log\!\left(1 - \frac{1}{w\overline{a_1}}\right) - \log\!\left(-\frac{1}{w\overline{a_1}}\right).
+\]
+Thus
+\[
+0 = \frac{1}{2\pi i} \oint_{|w|=1/r} \frac{\log\!\left(1 - \frac{1}{w\overline{a_1}}\right)}{w}\, dw - \frac{1}{2\pi i} \oint_{|w|=1/r} \frac{\log\!\left(-\frac{1}{w\overline{a_1}}\right)}{w}\, dw.
+\]
+Evaluating the second integral (writing $\log w = u$, so $\frac{dw}{w} = du$, with $\arg w$ running from $0$ to $2\pi$):
+$$\begin{aligned}
+\frac{1}{2\pi i} \oint_{|w|=1/r} \frac{\log\!\left(-\frac{1}{w\overline{a_1}}\right)}{w}\, dw
+&amp;= \frac{1}{2\pi i} \left[\log\!\left(-\frac{1}{\overline{a_1}}\right) \oint_{|w|=1/r} \frac{dw}{w} - \oint_{|w|=1/r} \frac{\log w}{w}\, dw\right] \\
+&amp;= \frac{1}{2\pi i} \left[\log\!\left(-\frac{1}{\overline{a_1}}\right) \cdot 2\pi i - \frac{1}{2}\left[\left(\log\frac{1}{r} + 2\pi i\right)^2 - \left(\log\frac{1}{r}\right)^2\right]\right] \\
+&amp;= \log\!\left(-\frac{1}{\overline{a_1}}\right) - \frac{1}{4\pi i}\left[4\pi i \log\frac{1}{r} - 4\pi^2\right] \\
+&amp;= \log\!\left(-\frac{1}{\overline{a_1}}\right) - \log\frac{1}{r} - \pi i.
+\end{aligned}$$
+Therefore,
+\[
+\frac{1}{2\pi i} \oint_{|w|=1/r} \frac{\log\!\left(1 - \frac{1}{w\overline{a_1}}\right)}{w}\, dw = \log\!\left(-\frac{1}{\overline{a_1}}\right) - \log\frac{1}{r} - \pi i.
+\]
+Putting $w = \frac{1}{r} e^{i\theta}$ and $a_1 = r_1 e^{i\theta_1}$ so that $\frac{dw}{w} = i\, d\theta$ and $\frac{1}{w\overline{a_1}} = \frac{r}{r_1} e^{i(\theta_1 - \theta)}$, we obtain
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log\!\left(1 - \frac{r}{r_1} e^{i(\theta_1 - \theta)}\right) d\theta = \log\!\left(-\frac{e^{i\theta_1}}{r_1}\right) - \log\frac{1}{r} - \pi i.
+\]
+Taking the real part gives
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log\!\left|1 - \frac{r}{r_1} e^{i(\theta-\theta_1)}\right| d\theta = \log\frac{1}{r_1} - \log\frac{1}{r} = \log\frac{r}{r_1}.
+\]
+(Note: $\left|1 - \frac{r}{r_1}e^{i(\theta_1-\theta)}\right| = \left|1 - \frac{r}{r_1}e^{i(\theta-\theta_1)}\right|$ by conjugation.) This is Jensen's formula for $f(z) = 1 - \frac{z}{a_1}$ when $|a_1| = r_1 &lt; r$.
+
+ 
+ <strong>(iii) Boundary zero $|a_1| = r_1 = r$.</strong> The above result may be extended to the case $r_1 = r$ by applying Cauchy's theorem to the circle $|w| = \frac{1}{r}$ with a small circular indentation so that the point $w = \frac{1}{\overline{a_1}}$ is excluded. The integral round the indentation tends to zero with the radius, and the proof concludes as before.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/advanced-complex-analysis-ii-db-msc-sem-iv_fig3.svg" alt="Figure 3 in Advanced Complex Analysis II" width="360" height="142" loading="lazy" decoding="async"></figure><em>Remark on p. 7:</em> The handwritten circle (i) is labeled $|w| = r$, while the derivation uses $|w| = \frac{1}{r}$ so that $\left|\frac{1}{r}\right| = \frac{1}{|\overline{a_1}|} = \frac{1}{|a_1|} = \frac{1}{r_1} = \frac{1}{r}$.
+
+ 
+ <strong>(iv) General case.</strong> Let
+\[
+f(z) = \left(1 - \frac{z}{a_1}\right)\left(1 - \frac{z}{a_2}\right)\cdots\left(1 - \frac{z}{a_n}\right) F(z),
+\]
+where $F(z)$ is not zero for $|z| \le r_{n+1}$ (with $0 &lt; |a_1| \le \dots \le |a_n| \le r &lt; r_{n+1}$) and $F(0) = f(0)$. Then
+\[
+\log |f(re^{i\theta})| = \sum_{k=1}^{n} \log\!\left|1 - \frac{r e^{i\theta}}{r_k e^{i\theta_k}}\right| + \log |F(re^{i\theta})|.
+\]
+Integrating from $0$ to $2\pi$, dividing by $2\pi$, and applying cases (i), (ii), (iii), we obtain
+\[
+\frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})|\, d\theta = \log\frac{r}{r_1} + \log\frac{r}{r_2} + \dots + \log\frac{r}{r_n} + \log|f(0)| = \log\frac{r^n |f(0)|}{r_1 r_2 \cdots r_n}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note (Note 1).</strong> The interest of this formula is that it connects the modulus of the function with the moduli of the zeros.</div>
+<div class="thm-box"><strong>Note (Note 2: Integral Form).</strong> It can be put in another form, in some ways more useful. Let $n(x)$ denote the number of zeros of $f(z)$ in $|z| \le x$. Then if $r_n \le r &lt; r_{n+1}$,
+$$\begin{aligned}
+\log\frac{r^n}{r_1 r_2 \cdots r_n} &amp;= \log r^n - \sum_{m=1}^{n} \log r_m = n\log r - \sum_{m=1}^{n} \log r_m \\
+&amp;= \sum_{m=1}^{n-1} m(\log r_{m+1} - \log r_m) + n(\log r - \log r_n) \\
+&amp;= \sum_{m=1}^{n-1} m \int_{r_m}^{r_{m+1}} \frac{dx}{x} + n \int_{r_n}^{r} \frac{dx}{x} \\
+&amp;= \lim_{\varepsilon\to 0^+}\left[\int_0^{r_1-\varepsilon} \frac{n(x)}{x}\, dx + \sum_{m=1}^{n-1} \int_{r_m}^{r_{m+1}-\varepsilon} \frac{n(x)}{x}\, dx + \int_{r_n}^{r+\varepsilon} \frac{n(x)}{x}\, dx\right] \\
+&amp;= \int_0^{r} \frac{n(x)}{x}\, dx,
+\end{aligned}$$
+since $n(x) = m$ for $r_m \le x &lt; r_{m+1}$ and $n(x) = n$ for $r_n \le x &lt; r$. Thus Jensen's formula takes the form
+\[
+\int_0^{r} \frac{n(x)}{x}\, dx = \frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})|\, d\theta - \log |f(0)|.
+\]</div>
+<div class="thm-box"><strong>Note (Note 3: Extension with Poles).</strong> The theorem may be extended at once to a function which has poles as well as zeros. Let $f(z)$ satisfy the same conditions as before, but now let $a_1, a_2, \dots, a_m$ be the zeros and $b_1, b_2, \dots, b_n$ be the poles of $f(z)$ with moduli not exceeding $r$. Then
+\[
+\log\left|\frac{b_1 b_2 \cdots b_n}{a_1 a_2 \cdots a_m}\, f(0)\cdot r^{m-n}\right| = \frac{1}{2\pi} \int_0^{2\pi} \log |f(re^{i\theta})|\, d\theta.
+\]
+<em>Solution.</em> Write
+\[
+f(z) = \frac{g(z)}{\left(1 - \frac{z}{b_1}\right)\left(1 - \frac{z}{b_2}\right)\cdots\left(1 - \frac{z}{b_n}\right)} = \frac{g(z)}{h(z)}, \quad \text{say.}
+\]
+Applying Jensen's formula to $g(z)$ (which has zeros $a_1,\dots,a_m$ and no poles) and to $h(z)$ (which has zeros $b_1,\dots,b_n$ and $|h(0)| = 1$):
+\[
+\log\frac{|g(0)|\, r^m}{|a_1 a_2 \cdots a_m|} = \frac{1}{2\pi}\int_0^{2\pi} \log|g(re^{i\theta})|\, d\theta, \qquad
+\log\frac{r^n}{|b_1 b_2 \cdots b_n|} = \frac{1}{2\pi}\int_0^{2\pi} \log|h(re^{i\theta})|\, d\theta.
+\]
+Since $|g(0)| = |f(0)|$, subtracting the second equation from the first yields
+\[
+\log\left|\frac{b_1 b_2 \cdots b_n}{a_1 a_2 \cdots a_m}\, f(0)\cdot r^{m-n}\right| = \frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\theta})|\, d\theta.
+\]</div>
+        </section><section id="poisson-s-integral-formula-and-the-poisson-jensen-formula" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Poisson's Integral Formula and the Poisson–Jensen Formula</span><a class="sec-link" href="#poisson-s-integral-formula-and-the-poisson-jensen-formula" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Poisson's Integral Formula).</strong> Let $f(z)$ be analytic in a region including the disc $|z| \le R$ and let $u(r,\theta)$ be its real part. Then for $0 \le r &lt; R$,
+\[
+u(r,\theta) = \frac{1}{2\pi} \int_0^{2\pi} \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta-\phi) + r^2}\, u(R,\phi)\, d\phi.
+\]
+There is a similar formula for the imaginary part $v(r,\theta)$ of $f(z)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $z = re^{i\theta}$ and $f(z) = \sum_{n=0}^{\infty} a_n z^n = u(r,\theta) + i v(r,\theta)$, $|z| \le R$, with $a_n = \alpha_n + i\beta_n$ ($\alpha_n, \beta_n \in \mathbb{R}$). Then
+$$
+u(r,\theta) = \sum_{n=0}^{\infty} (\alpha_n \cos n\theta - \beta_n \sin n\theta) r^n,
+$$
+and in particular $u(R,\phi) = \sum_{n=0}^{\infty} (\alpha_n \cos n\phi - \beta_n \sin n\phi) R^n$. Since the series converges uniformly with respect to $\phi$, we may multiply by $\cos n\phi$ or $\sin n\phi$ and integrate term by term:
+\[
+\int_0^{2\pi} u(R,\phi)\cos n\phi\, d\phi = \int_0^{2\pi} R^n \alpha_n \cos^2 n\phi\, d\phi = \pi \alpha_n R^n \implies \alpha_n R^n = \frac{1}{\pi}\int_0^{2\pi} u(R,\phi)\cos n\phi\, d\phi.
+\]
+Similarly, for $n &gt; 0$,
+\[
+-\beta_n R^n = \frac{1}{\pi}\int_0^{2\pi} u(R,\phi)\sin n\phi\, d\phi, \qquad \text{while } \alpha_0 = \frac{1}{2\pi}\int_0^{2\pi} u(R,\phi)\, d\phi.
+\]
+Substituting into <span class="eqref">(poisson u)</span> gives
+$$\begin{aligned}
+u(r,\theta) &amp;= \alpha_0 + \sum_{n=1}^{\infty} (\alpha_n R^n \cos n\theta - \beta_n R^n \sin n\theta)\left(\frac{r}{R}\right)^n \\
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} u(R,\phi)\, d\phi + \frac{1}{\pi}\sum_{n=1}^{\infty}\left(\frac{r}{R}\right)^n \int_0^{2\pi} u(R,\phi)(\cos n\phi\cos n\theta + \sin n\phi\sin n\theta)\, d\phi \\
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} u(R,\phi)\left[1 + 2\sum_{n=1}^{\infty}\left(\frac{r}{R}\right)^n \cos n(\theta-\phi)\right] d\phi. 
+\end{aligned}$$
+Now consider the function $\dfrac{Re^{i\phi}+z}{Re^{i\phi}-z}$, which in $|z| &lt; R$ has the expansion
+\[
+\frac{Re^{i\phi}+z}{Re^{i\phi}-z} = -1 + \frac{2Re^{i\phi}}{Re^{i\phi}-z} = -1 + \frac{2}{1 - \frac{z}{Re^{i\phi}}} = -1 + 2\sum_{n=0}^{\infty}\left(\frac{z}{Re^{i\phi}}\right)^n = 1 + 2\sum_{n=1}^{\infty}\frac{r^n}{R^n} e^{in(\theta-\phi)}.
+\]
+On the other hand,
+\[
+\frac{Re^{i\phi} + re^{i\theta}}{Re^{i\phi} - re^{i\theta}} = \frac{(R^2 - r^2) + i 2Rr\sin(\theta-\phi)}{(R^2 + r^2) - 2Rr\cos(\theta-\phi)}.
+\]
+Equating real parts yields
+\[
+\frac{R^2 - r^2}{R^2 + r^2 - 2Rr\cos(\theta-\phi)} = 1 + 2\sum_{n=1}^{\infty}\left(\frac{r}{R}\right)^n \cos n(\theta-\phi).
+\]
+Substituting this into <span class="eqref">(poisson series)</span> gives Poisson's integral formula:
+\[
+u(r,\theta) = \frac{1}{2\pi}\int_0^{2\pi} \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta-\phi) + r^2}\, u(R,\phi)\, d\phi. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (The Poisson–Jensen Formula).</strong> Let $f(z)$ have zeros at the points $a_1, a_2, \dots, a_m$ and poles at $b_1, b_2, \dots, b_n$ inside the circle $|z| = R$ (counted with multiplicity), and be analytic elsewhere inside and on the circle. Then if $z = re^{i\theta}$ ($0 \le r &lt; R$) and $f(z) \ne 0, \infty$, we have
+$$
+\begin{aligned}
+\log|f(re^{i\theta})| &amp;= \frac{1}{2\pi}\int_0^{2\pi} \frac{R^2-r^2}{R^2-2rR\cos(\theta-\phi)+r^2}\,\log|f(Re^{i\phi})|\, d\phi \\
+&amp;\qquad - \sum_{\mu=1}^{m}\log\left|\frac{R^2 - \overline{a_\mu}re^{i\theta}}{R(re^{i\theta}-a_\mu)}\right| + \sum_{\nu=1}^{n}\log\left|\frac{R^2 - \overline{b_\nu}re^{i\theta}}{R(re^{i\theta}-b_\nu)}\right|.
+\end{aligned}
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Abbreviate the Poisson kernel by
+\[
+P = \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta-\phi) + r^2}
+\]
+throughout the proof.
+
+ 
+ <strong>Case I.</strong> Let $f(z)$ be analytic and have no zeros or poles in $|z| \le R$. Then each branch of $\log f(z)$ is analytic in $|z| \le R$, and by Poisson's integral formula,
+\[
+\operatorname{Re}\{\log f(re^{i\theta})\} = \log|f(re^{i\theta})| = \frac{1}{2\pi}\int_0^{2\pi} P \log|f(Re^{i\phi})|\, d\phi.
+\]
+
+ 
+ <strong>Case II.</strong> Let $f(z) = z - a$, where $|a| &lt; R$. We have to prove that
+\[
+\log|re^{i\theta} - a| = \frac{1}{2\pi}\int_0^{2\pi} P \log|Re^{i\phi} - a|\, d\phi - \log\left|\frac{R^2 - \overline{a}re^{i\theta}}{R(re^{i\theta}-a)}\right|,
+\]
+i.e.,
+\[
+\log\left|R - \frac{\overline{a}re^{i\theta}}{R}\right| = \frac{1}{2\pi}\int_0^{2\pi} P \log|Re^{i\phi} - a|\, d\phi.
+\]
+But this is equivalent to Poisson's integral formula for the real part of $\log\!\left(R - \overline{a}\frac{z}{R}\right)$, which is analytic and non-zero in $|z| \le R$ (since its only zero is at $z = R^2/\overline{a}$, where $|z| = R^2/|a| &gt; R$). Indeed, for $z = re^{i\theta}$, the real part is $\log\left|R - \frac{\overline{a}re^{i\theta}}{R}\right|$, and on $|z| = R$ ($z = Re^{i\phi}$),
+\[
+\log\left|R - \overline{a}e^{i\phi}\right| = \log\left|\overline{R - \overline{a}e^{i\phi}}\right| = \log\left|R - a e^{-i\phi}\right| = \log\left|R e^{i\phi} - a\right|.
+\]
+
+ 
+ <strong>Case III.</strong> Let $f(z) = \dfrac{1}{z - b}$, where $|b| &lt; R$. Then $f(z)$ has a simple pole at $z = b$. We have to prove that
+\[
+\log\left|\frac{1}{re^{i\theta}-b}\right| = \frac{1}{2\pi}\int_0^{2\pi} P \log\left|\frac{1}{Re^{i\phi}-b}\right| d\phi + \log\left|\frac{R^2 - \overline{b}re^{i\theta}}{R(re^{i\theta}-b)}\right|,
+\]
+i.e.,
+\[
+\log\left|R - \frac{\overline{b}re^{i\theta}}{R}\right| = -\frac{1}{2\pi}\int_0^{2\pi} P \log\left|\frac{1}{Re^{i\phi}-b}\right| d\phi = \frac{1}{2\pi}\int_0^{2\pi} P \log|Re^{i\phi}-b|\, d\phi.
+\]
+As in Case II, this is Poisson's integral formula for the real part of $\log\!\left(R - \overline{b}\frac{z}{R}\right)$, which is analytic and non-zero in $|z| \le R$ since its zero $z = R^2/\overline{b}$ satisfies $|z| &gt; R$.
+
+ 
+ <strong>Case IV (General case).</strong> Write
+\[
+f(z) = \frac{(z-a_1)(z-a_2)\cdots(z-a_m)}{(z-b_1)(z-b_2)\cdots(z-b_n)}\, F(z),
+\]
+where $F(z)$ is regular and non-zero within and on $|z| = R$. Taking $\log|\cdot|$ at $z = re^{i\theta}$ and applying Cases I, II, III:
+$$\begin{aligned}
+\log|f(re^{i\theta})| &amp;= \sum_{\mu=1}^{m}\log|re^{i\theta}-a_\mu| + \sum_{\nu=1}^{n}\log\left|\frac{1}{re^{i\theta}-b_\nu}\right| + \log|F(re^{i\theta})| \\
+&amp;= \sum_{\mu=1}^{m}\left[\frac{1}{2\pi}\int_0^{2\pi} P\log|Re^{i\phi}-a_\mu|\, d\phi - \log\left|\frac{R^2-\overline{a_\mu}re^{i\theta}}{R(re^{i\theta}-a_\mu)}\right|\right] \\
+&amp;\quad + \sum_{\nu=1}^{n}\left[\frac{1}{2\pi}\int_0^{2\pi} P\log\left|\frac{1}{Re^{i\phi}-b_\nu}\right| d\phi + \log\left|\frac{R^2-\overline{b_\nu}re^{i\theta}}{R(re^{i\theta}-b_\nu)}\right|\right] \\
+&amp;\quad + \frac{1}{2\pi}\int_0^{2\pi} P\log|F(Re^{i\phi})|\, d\phi \\
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} P\log|f(Re^{i\phi})|\, d\phi - \sum_{\mu=1}^{m}\log\left|\frac{R^2-\overline{a_\mu}re^{i\theta}}{R(re^{i\theta}-a_\mu)}\right| + \sum_{\nu=1}^{n}\log\left|\frac{R^2-\overline{b_\nu}re^{i\theta}}{R(re^{i\theta}-b_\nu)}\right|. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Deduction.</strong> 
+As a special case, taking $r = 0$ in <span class="eqref">(pj)</span> we obtain (for $f(0) \ne 0, \infty$)
+$$
+\log|f(0)| = \frac{1}{2\pi}\int_0^{2\pi} \log|f(Re^{i\phi})|\, d\phi - \sum_{\mu=1}^{m}\log\frac{R}{|a_\mu|} + \sum_{\nu=1}^{n}\log\frac{R}{|b_\nu|}.
+$$
+The relation <span class="eqref">(gen jensen)</span> is known as the <strong>general Jensen formula</strong>. The theory of meromorphic functions depends largely on <span class="eqref">(gen jensen)</span>.
+</div>
+<div class="thm-box"><strong>Note.</strong> If there are no poles, the formula <span class="eqref">(gen jensen)</span> reduces to ordinary Jensen's formula (in this case only $f(0) \ne 0$ is needed).</div>
+<div class="thm-box"><strong>Example.</strong> Let $f(z)$ be regular and $|f(z)| \le M$ in $|z| \le R$, and suppose that $f(0) \ne 0$. Then the number of zeros of $f(z)$ in $|z| \le \delta R$, where $0 &lt; \delta &lt; 1$, does not exceed
+\[
+\frac{1}{\log(1/\delta)} \log\frac{M}{|f(0)|}.
+\]
+<em>Verification (not written out in the notes):</em> By Jensen's formula,
+\[
+n(\delta R)\log\frac{1}{\delta} = \int_{\delta R}^{R} \frac{n(\delta R)}{x}\, dx \le \int_0^R \frac{n(x)}{x}\, dx = \frac{1}{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\, d\theta - \log|f(0)| \le \log\frac{M}{|f(0)|}.
+\]</div>
+        </section><section id="the-nevanlinna-characteristic-function" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">The Nevanlinna Characteristic Function</span><a class="sec-link" href="#the-nevanlinna-characteristic-function" aria-label="Link to this section">#</a></h2>
+          <p>First of all, we introduce the positive logarithmic function.</p>
+<div class="thm-box"><strong>Definition (Positive Logarithm $\log^+ x$).</strong> For $x &gt; 0$, we define
+\[
+\log^+ x = \max\{\log x, 0\} = \begin{cases}
+\log x, &amp; x &gt; 1, \\
+0, &amp; 0 &lt; x \le 1.
+\end{cases}
+\]</div>
+<p>The following properties are evident:</p>
+<ol class="note-list"><li>$\log^+ x \ge 0$ if $x &gt; 0$;</li><li>$\log^+ x \ge \log x$ if $x &gt; 0$;</li><li>$\log^+ x \ge \log^+ y$ if $x \ge y &gt; 0$;</li><li>$\log x = \log^+ x - \log^+\dfrac{1}{x}$ if $x &gt; 0$.</li></ol>
+<p>Let $f(z)$ be a function meromorphic and not constant in the disc $|z| \le R$ ($0 &lt; R &lt; \infty$).</p>
+<div class="thm-box"><strong>Definition (Proximity Function).</strong> For $0 &lt; r \le R$, Nevanlinna defines the <strong>proximity function</strong> by
+\[
+m(r, f) = \frac{1}{2\pi}\int_0^{2\pi} \log^+ |f(re^{i\theta})|\, d\theta.
+\]
+Sometimes we write $m(r, f)$ as $m(r, f = \infty)$ or $m(r, \infty)$; it is the average of the positive logarithm of $|f(z)|$ on the circle $|z| = r$.</div>
+<div class="thm-box"><strong>Definition (Counting Function).</strong> Let $f(z)$ be meromorphic and not constant in the complex plane with zeros $a_1, a_2, \dots, a_m, \dots$ and poles $b_1, b_2, \dots, b_n, \dots$ (other than $0$) with non-decreasing moduli. Let $r_1, r_2, \dots, r_N$ be the moduli of the poles $b_1, b_2, \dots, b_N$ of $f(z)$ in $|z| &lt; R$. Write $n(t, f)$ for the number of poles of $f(z)$ in $|z| \le t$, multiple poles being counted according to their multiplicities. Then
+\[
+N(R, f) = \sum_{\nu=1}^{N} \log\frac{R}{|b_\nu|} = \int_0^{R} \frac{n(t, f)}{t}\, dt
+\]
+is called the <strong>counting function of poles</strong> of $f(z)$, which can also be written as $N(R, f = \infty)$ or $N(R, \infty)$.
+
+Since the poles of $1/f(z)$ are the zeros of $f(z)$, if $a_1, a_2, \dots, a_M$ are the zeros of $f(z)$ in $|z| &lt; R$, then
+\[
+N\!\left(R, \frac{1}{f}\right) = \sum_{\mu=1}^{M} \log\frac{R}{|a_\mu|} = \int_0^{R} \frac{n(t, 1/f)}{t}\, dt.
+\]</div>
+<p>Now, from property (iv) of $\log^+$,
+\[
+\frac{1}{2\pi}\int_0^{2\pi} \log|f(Re^{i\phi})|\, d\phi = \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(Re^{i\phi})|\, d\phi - \frac{1}{2\pi}\int_0^{2\pi} \log^+\frac{1}{|f(Re^{i\phi})|}\, d\phi = m(R, f) - m\!\left(R, \frac{1}{f}\right).
+\]
+With these notations, the general Jensen formula <span class="eqref">(gen jensen)</span> becomes
+\[
+\log|f(0)| = m(R, f) - m\!\left(R, \frac{1}{f}\right) + N(R, f) - N\!\left(R, \frac{1}{f}\right),
+\]
+i.e.,
+$$
+m(R, f) + N(R, f) = m\!\left(R, \frac{1}{f}\right) + N\!\left(R, \frac{1}{f}\right) + \log|f(0)|, \qquad f(0) \ne 0, \infty.
+$$</p>
+<div class="thm-box"><strong>Definition (Nevanlinna Characteristic Function).</strong> The function
+\[
+T(r, f) = N(r, f) + m(r, f)
+\]
+is called the <strong>Nevanlinna characteristic function</strong> of $f(z)$. We often write $T(r, f) = T(r)$. It plays a cardinal role in the whole theory of meromorphic functions.</div>
+<p>With this definition, formula <span class="eqref">(nevanlinna balance)</span> becomes simply
+$$
+T(R, f) = T\!\left(R, \frac{1}{f}\right) + \log|f(0)|, \qquad f(0) \ne 0, \infty.
+$$</p>
+<div class="thm-box"><strong>Note.</strong> <ol class="note-list"><li>Formula <span class="eqref">(T inv)</span> states that the characteristic functions of $f(z)$ and $1/f(z)$ differ only by a constant.</li><li>If $f(z)$ is an entire function, then $N(r, f) = 0$ and so
+    \[
+    T(r, f) = m(r, f) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(re^{i\theta})|\, d\theta \le \frac{1}{2\pi}\int_0^{2\pi} \log^+ M(r, f)\, d\theta = \log^+ M(r, f),
+    \]
+    where $M(r, f) = \max_{|z|=r} |f(z)|$.</li><li>Since $m(r, f) \ge 0$, we have $T(r, f) \ge N(r, f) \ge 0$; i.e., $T(r, f)$ is non-negative.</li></ol></div>
+<p>Let $a$ be a finite complex number. Clearly $\dfrac{1}{f(z)-a}$ is meromorphic in the disc $|z| \le R$. Similarly to the definitions above, Nevanlinna defines:
+$$\begin{aligned}
+m\!\left(r, \frac{1}{f-a}\right) &amp;= \frac{1}{2\pi}\int_0^{2\pi} \log^+\left|\frac{1}{f(re^{i\theta})-a}\right| d\theta \quad \bigl(\text{also written } m(r, f=a) \text{ or } m(r, a)\bigr), \\
+N\!\left(r, \frac{1}{f-a}\right) &amp;= \int_0^{r} \frac{n\!\left(t, \frac{1}{f-a}\right)}{t}\, dt \quad \bigl(\text{also written } N(r, f=a) \text{ or } N(r, a)\bigr),
+\end{aligned}$$
+where $n\!\left(t, \frac{1}{f-a}\right)$ (also written $n(t, f=a)$ or $n(t, a)$) denotes the number of zeros of $f(z) - a$ in $|z| \le t$ counting multiplicities, and
+\[
+T\!\left(r, \frac{1}{f-a}\right) = N\!\left(r, \frac{1}{f-a}\right) + m\!\left(r, \frac{1}{f-a}\right).
+\]</p>
+        </section><section id="elementary-inequalities-for-mnt" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Elementary Inequalities for $m, N, T$</span><a class="sec-link" href="#elementary-inequalities-for-mnt" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Subadditivity and Product Inequalities).</strong> If $f_1(z), f_2(z), \dots, f_p(z)$ are $p$ meromorphic functions in $|z| &lt; R$, then:
+
+
+<ol class="note-list"><li>$m\!\left(r, \displaystyle\sum_{\nu=1}^{p} f_\nu(z)\right) \le \displaystyle\sum_{\nu=1}^{p} m(r, f_\nu(z)) + \log p$,   and   $m\!\left(r, \displaystyle\prod_{\nu=1}^{p} f_\nu(z)\right) \le \displaystyle\sum_{\nu=1}^{p} m(r, f_\nu(z))$;</li><li>$N\!\left(r, \displaystyle\sum_{\nu=1}^{p} f_\nu(z)\right) \le \displaystyle\sum_{\nu=1}^{p} N(r, f_\nu(z))$,   and   $N\!\left(r, \displaystyle\prod_{\nu=1}^{p} f_\nu(z)\right) \le \displaystyle\sum_{\nu=1}^{p} N(r, f_\nu(z))$;</li><li>$T\!\left(r, \displaystyle\sum_{\nu=1}^{p} f_\nu(z)\right) \le \displaystyle\sum_{\nu=1}^{p} T(r, f_\nu(z)) + \log p$,   and   $T\!\left(r, \displaystyle\prod_{\nu=1}^{p} f_\nu(z)\right) \le \displaystyle\sum_{\nu=1}^{p} T(r, f_\nu(z))$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> To prove the theorem, we need the following elementary lemma.
+
+
+
+<div class="thm-box"><strong>Lemma.</strong> Let $a_1, a_2, \dots, a_p$ be any complex numbers. Then:
+
+
+<ol class="note-list"><li>$\log^+\!\left|\displaystyle\prod_{\nu=1}^{p} a_\nu\right| \le \displaystyle\sum_{\nu=1}^{p} \log^+|a_\nu|$;</li><li>$\log^+\!\left|\displaystyle\sum_{\nu=1}^{p} a_\nu\right| \le \log^+\!\left(p \cdot \max_{\nu=1,\dots,p} |a_\nu|\right) \le \displaystyle\sum_{\nu=1}^{p} \log^+|a_\nu| + \log p$.</li></ol></div>
+
+
+
+ 
+ <strong>Proof of (a):</strong> By definition,
+$$\begin{aligned}
+m\!\left(r, \sum_{\nu=1}^{p} f_\nu(z)\right)
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\sum_{\nu=1}^{p} f_\nu(re^{i\theta})\right| d\theta \\
+&amp;\le \frac{1}{2\pi}\int_0^{2\pi} \left[\sum_{\nu=1}^{p} \log^+|f_\nu(re^{i\theta})| + \log p\right] d\theta \qquad \text{(by Lemma (ii))} \\
+&amp;= \sum_{\nu=1}^{p} \frac{1}{2\pi}\int_0^{2\pi} \log^+|f_\nu(re^{i\theta})|\, d\theta + \frac{1}{2\pi}\int_0^{2\pi} \log p\, d\theta \\
+&amp;= \sum_{\nu=1}^{p} m(r, f_\nu) + \log p.
+\end{aligned}$$
+Similarly,
+$$\begin{aligned}
+m\!\left(r, \prod_{\nu=1}^{p} f_\nu(z)\right)
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\prod_{\nu=1}^{p} f_\nu(re^{i\theta})\right| d\theta \\
+&amp;\le \frac{1}{2\pi}\int_0^{2\pi} \sum_{\nu=1}^{p} \log^+|f_\nu(re^{i\theta})|\, d\theta \qquad \text{(by Lemma (i))} \\
+&amp;= \sum_{\nu=1}^{p} \frac{1}{2\pi}\int_0^{2\pi} \log^+|f_\nu(re^{i\theta})|\, d\theta \\
+&amp;= \sum_{\nu=1}^{p} m(r, f_\nu) = \sum_{\nu=1}^{p} m(r, f_\nu(z)).
+\end{aligned}$$
+
+ <strong>Proof of (b):</strong> By definition,
+\[
+N(r, f) = \int_0^r \frac{n(t, f)}{t}\, dt.
+\]
+Evidently, if $f(z)$ is the sum or product of the functions $f_\nu(z)$, then the order of a pole of $f(z)$ at any point $\alpha$ is at most equal to the sum of the orders of the poles of $f_\nu(z)$ at $\alpha$. Thus it follows that
+\[
+N\!\left(r, \sum_{\nu=1}^{p} f_\nu(z)\right) \le \sum_{\nu=1}^{p} N(r, f_\nu(z))
+\qquad\text{and}\qquad
+N\!\left(r, \prod_{\nu=1}^{p} f_\nu(z)\right) \le \sum_{\nu=1}^{p} N(r, f_\nu(z)).
+\]
+
+ <strong>Proof of (c):</strong> By definition and using parts (a) and (b),
+$$\begin{aligned}
+T\!\left(r, \sum_{\nu=1}^{p} f_\nu(z)\right)
+&amp;= m\!\left(r, \sum_{\nu=1}^{p} f_\nu(z)\right) + N\!\left(r, \sum_{\nu=1}^{p} f_\nu(z)\right) \\
+&amp;\le \sum_{\nu=1}^{p} m(r, f_\nu(z)) + \log p + \sum_{\nu=1}^{p} N(r, f_\nu(z)) \\
+&amp;= \sum_{\nu=1}^{p} T(r, f_\nu(z)) + \log p.
+\end{aligned}$$
+Likewise,
+$$\begin{aligned}
+T\!\left(r, \prod_{\nu=1}^{p} f_\nu(z)\right)
+&amp;= m\!\left(r, \prod_{\nu=1}^{p} f_\nu(z)\right) + N\!\left(r, \prod_{\nu=1}^{p} f_\nu(z)\right) \\
+&amp;\le \sum_{\nu=1}^{p} m(r, f_\nu(z)) + \sum_{\nu=1}^{p} N(r, f_\nu(z)) \\
+&amp;= \sum_{\nu=1}^{p} T(r, f_\nu(z)). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<h4 class="note-h4">Deductions</h4>
+<ol class="note-list"><li>In particular, taking $p = 2$, $f_1(z) = f(z)$, and $f_2(z) = a$ (constant) in part (c), we have
+    \[
+    T(r, f+a) \le T(r, f) + T(r, a) + \log 2.
+    \]
+    Since $N(r, a) = 0$, we have
+    \[
+    T(r, a) = m(r, a) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|a|\, d\theta = \log^+|a|.
+    \]
+    Hence
+    \[
+    T(r, f+a) \le T(r, f) + \log^+|a| + \log 2.
+    \]
+    Replacing $f+a, f$ by $f, f-a$ and $a$ by $-a$ respectively gives
+    \[
+    T(r, f) \le T(r, f-a) + \log^+|a| + \log 2
+    \qquad\text{and}\qquad
+    T(r, f-a) \le T(r, f) + \log^+|a| + \log 2.
+    \]
+    Combining these two inequalities yields
+    $$
+    \bigl|T(r, f) - T(r, f-a)\bigr| \le \log^+|a| + \log 2.
+    $$</li><li>For $|k| \ge 1$ (in fact for any nonzero constant $k$):
+    \[
+    \bigl|T(r, kf) - T(r, f)\bigr| \le \log^+|k|.
+    \]
+    <em>Proof:</em> Taking $p = 2$, $f_1(z) = f(z)$, and $f_2(z) = k$ in part (c), we get
+    \[
+    T(r, kf) \le T(r, f) + T(r, k).
+    \]
+    Since $N(r, k) = 0$, we have $T(r, k) = m(r, k) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|k|\, d\theta = \log^+|k|$, so
+    \[
+    T(r, kf) \le T(r, f) + \log^+|k|.
+    \]
+    Again, for $|k| \ge 1$ we have $\log^+|1/k| = 0$, so
+    \[
+    T(r, f) = T\!\left(r, kf \cdot \frac{1}{k}\right) \le T(r, kf) + T\!\left(r, \frac{1}{k}\right) = T(r, kf) + \log^+\!\left|\frac{1}{k}\right| = T(r, kf).
+    \]
+    <em>(Remark: For general $k \neq 0$, the symmetric bound is $|T(r, kf) - T(r, f)| \le |\log|k||$ $= \max\{\log^+|k|, \log^+|1/k|\}$.)</em></li></ol>
+        </section><section id="worked-examples-on-trf" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Worked Examples on $T(r, f)$</span><a class="sec-link" href="#worked-examples-on-trf" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Find $T(r, f)$ when $f(z) = \dfrac{1}{z - 2}$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> We have
+\[
+m(r, f) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(re^{i\theta})|\, d\theta = \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\frac{1}{re^{i\theta} - 2}\right| d\theta.
+\]
+Since $\left|\dfrac{1}{re^{i\theta}-2}\right| \le \dfrac{1}{r-2} \to 0$ as $r \to \infty$, we have for all large $r$ (specifically $r \ge 3$):
+\[
+\log^+\!\left|\frac{1}{re^{i\theta} - 2}\right| = 0, \qquad\text{and so}\qquad m(r, f) = 0.
+\]
+Also, $f$ has a single simple pole at $z = 2$, so for $r &gt; 2$:
+\[
+N(r, f) = \int_2^r \frac{1}{t}\, dt = \log\frac{r}{2}.
+\]
+<em>(Clerical fix: the handwritten notes wrote $\frac{\log r}{2}$ instead of $\log\frac{r}{2}$.)</em>
+Hence for all large $r$,
+\[
+T(r, f) = m(r, f) + N(r, f) = \log\frac{r}{2} = \log r + O(1).
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Find $T(r, f)$ for:
+
+
+<ol class="note-list"><li>$f(z) = \dfrac{1}{z^2 - 1}$,</li><li>$f(z) = \dfrac{z^2}{z - 1}$ <em>(left as exercise)</em>,</li><li>$f(z) = z - 2$ (computing $T(r, 1/f)$),</li><li>$f(z) = \dfrac{z}{z^2 + 1}$ <em>(left as exercise)</em>,</li><li>$f(z) = e^z,\, e^{nz}$ (and similarly $e^{z^2},\, e^{z^n}$).</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <strong>(i)</strong> For $f(z) = \dfrac{1}{z^2 - 1}$:
+\[
+m(r, f) = \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\frac{1}{(re^{i\theta})^2 - 1}\right| d\theta.
+\]
+Since $\left|\dfrac{1}{(re^{i\theta})^2 - 1}\right| \le \dfrac{1}{r^2 - 1} \to 0$ as $r \to \infty$, for all large $r$ we have $\log^+\!\left|\frac{1}{(re^{i\theta})^2 - 1}\right| = 0$, and hence $m(r, f) = 0$.
+
+Also, $f$ has two simple poles at $z = \pm 1$ (both on $|z|=1$), so for $r &gt; 1$:
+\[
+N(r, f) = \log r + \log r = 2\log r.
+\]
+Therefore, $T(r, f) = m(r, f) + N(r, f) = 2\log r$ for all large $r$.
+
+ 
+ <strong>(iii)</strong> For $f(z) = z - 2$, we have $\dfrac{1}{f(z)} = \dfrac{1}{z - 2}$. Then
+\[
+m\!\left(r, \frac{1}{f}\right) = \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\frac{1}{f(re^{i\theta})}\right| d\theta = \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\frac{1}{re^{i\theta} - 2}\right| d\theta.
+\]
+Since $\left|\dfrac{1}{re^{i\theta} - 2}\right| \le \dfrac{1}{r - 2} \to 0$ as $r \to \infty$, we have $\log^+\!\left|\dfrac{1}{re^{i\theta} - 2}\right| = 0$ for all large $r$, so $m(r, 1/f) = 0$. Also, $N(r, 1/f) = \log\frac{r}{2}$ for $r &gt; 2$. Hence
+\[
+T\!\left(r, \frac{1}{f}\right) = m\!\left(r, \frac{1}{f}\right) + N\!\left(r, \frac{1}{f}\right) = \log\frac{r}{2} = \log r - \log 2 = \log r + O(1)
+\]
+for all large $r$. (Since $f(0) = -2$, $T(r, f) = T(r, 1/f) + \log 2 = \log r$ for all large $r$.)
+
+ 
+ <strong>(v)</strong> For $f(z) = e^z$ (and more generally $f(z) = e^{nz}$ for $n \in \mathbb{N}$):
+\[
+m(r, e^{nz}) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|e^{nre^{i\theta}}|\, d\theta = \frac{1}{2\pi}\int_0^{2\pi} \log^+(e^{nr\cos\theta})\, d\theta.
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/advanced-complex-analysis-ii-db-msc-sem-iv_fig4.svg" alt="Figure 4 in Advanced Complex Analysis II" width="429" height="51" loading="lazy" decoding="async"></figure>Since $\cos\theta \ge 0$ on $[0, \pi/2] \cup [3\pi/2, 2\pi]$ and $\cos\theta \le 0$ on $[\pi/2, 3\pi/2]$, we get
+$$\begin{aligned}
+m(r, e^{nz})
+&amp;= \frac{1}{2\pi}\left[\int_0^{\pi/2} \log^+(e^{nr\cos\theta})\, d\theta + \int_{3\pi/2}^{2\pi} \log^+(e^{nr\cos\theta})\, d\theta\right] \\
+&amp;= \frac{1}{2\pi}\left[\int_0^{\pi/2} nr\cos\theta\, d\theta + \int_{3\pi/2}^{2\pi} nr\cos\theta\, d\theta\right] \\
+&amp;= \frac{1}{2\pi}\Bigl[nr[\sin\theta]_0^{\pi/2} + nr[\sin\theta]_{3\pi/2}^{2\pi}\Bigr]
+= \frac{nr}{2\pi}[1 + 1] = \frac{nr}{\pi}.
+\end{aligned}$$
+In particular, for $n = 1$, $m(r, e^z) = \dfrac{r}{\pi}$, and since $e^z$ is entire ($N(r, e^z) = 0$), $T(r, e^z) = \dfrac{r}{\pi}$. For general $n = \pm 1, \pm 2, \dots$, $m(r, e^{nz}) = T(r, e^{nz}) = \dfrac{|n|r}{\pi}$. <span class="qed">□</span></div>
+        </section><section id="nevanlinna-s-first-fundamental-theorem-cartan-s-identity" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Nevanlinna's First Fundamental Theorem &amp; Cartan's Identity</span><a class="sec-link" href="#nevanlinna-s-first-fundamental-theorem-cartan-s-identity" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="nevanlinna-s-first-fundamental-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Nevanlinna's First Fundamental Theorem</span><a class="sec-link" href="#nevanlinna-s-first-fundamental-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Nevanlinna's First Fundamental Theorem).</strong> Let $f(z)$ be a meromorphic and non-constant function in $|z| &lt; R$ ($\le \infty$), and let $a$ be any finite complex number with $f(0) \neq a$. Then
+$$
+m\!\left(r, \frac{1}{f-a}\right) + N\!\left(r, \frac{1}{f-a}\right) = T(r, f) - \log|f(0) - a| + \varepsilon(a, r),
+$$
+where $|\varepsilon(a, r)| \le \log^+|a| + \log 2$ (for $0 &lt; r &lt; R$).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By definition and the inversion identity <span class="eqref">(T inv)</span> applied to $f(z) - a$ (assuming $f(0) \neq a$),
+$$\begin{aligned}
+m\!\left(r, \frac{1}{f-a}\right) + N\!\left(r, \frac{1}{f-a}\right)
+&amp;= T\!\left(r, \frac{1}{f-a}\right) \\
+&amp;= T(r, f-a) - \log|f(0) - a| \\
+&amp;= T(r, f) - \log|f(0) - a| + \varepsilon(a, r),
+\end{aligned}$$
+where $\varepsilon(a, r) = T(r, f-a) - T(r, f)$. By inequality <span class="eqref">(T shift)</span>,
+\[
+|\varepsilon(a, r)| = |T(r, f-a) - T(r, f)| \le \log^+|a| + \log 2. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Alternative Form of Nevanlinna's First Fundamental Theorem).</strong> If we allow $a$ to vary (holding $a$ fixed as $r \to \infty$), the First Fundamental Theorem can be written simply as
+\[
+m(r, a) + N(r, a) = T(r, f) + O(1)
+\]
+for every $a$, finite or infinite, where the term $O(1)$ is bounded by a constant independent of $r$.</div>
+        </section><section id="worked-examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Worked Examples</span><a class="sec-link" href="#worked-examples" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Find $T(r, f)$ where $f(z) = c\,\dfrac{z^p + a_1 z^{p-1} + \cdots + a_p}{z^q + b_1 z^{q-1} + \cdots + b_q}$ ($c \neq 0$) is a rational function.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> We consider three cases.
+
+<strong>Case I ($p &gt; q$):</strong> For any finite $a$,
+\[
+f(z) - a = \frac{cz^p + \cdots + (ca_p - ab_q)}{z^q + \cdots + b_q},
+\qquad
+\frac{1}{f(z) - a} = \frac{z^q + \cdots + b_q}{cz^p + \cdots + (ca_p - ab_q)}.
+\]
+Thus
+\[
+m(r, a) = \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\frac{1}{f(re^{i\theta}) - a}\right| d\theta
+\le \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left[\frac{r^q + \cdots + |b_q|}{|c|r^p - (\cdots)}\right] d\theta = 0
+\]
+for all large $r$, so $m(r, a) = O(1)$. The equation $f(z) = a$ has $p$ roots (counting multiplicities), so $n(t, a) = p$ for $t &gt; t_0$, giving
+\[
+N(r, a) = \int_0^r \frac{n(t, a)}{t}\, dt = p\log r + O(1).
+\]
+Hence by the First Fundamental Theorem, $T(r, f) = p\log r + O(1)$.
+
+<strong>Case II ($p &lt; q$):</strong> For $a \neq 0$,
+\[
+f(z) - a = \frac{-az^q + \cdots + (ca_p - ab_q)}{z^q + \cdots + b_q},
+\qquad
+\frac{1}{f(z) - a} = \frac{z^q + \cdots + b_q}{-az^q + \cdots + (ca_p - ab_q)}.
+\]
+Thus
+\[
+m(r, a) = \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left|\frac{1}{f(re^{i\theta}) - a}\right| d\theta
+\le \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left[\frac{r^q + \cdots + |b_q|}{|a|r^q - (|a_{q-1}'|r^{q-1} + \cdots)}\right] d\theta = O(1).
+\]
+Here $f(z) = a$ has $q$ roots, so $n(t, a) = q$ for $t &gt; t_0$, giving $N(r, a) = q\log r + O(1)$. Therefore $T(r, f) = q\log r + O(1)$.
+
+<strong>Case III ($p = q$):</strong> For $a \neq c$,
+\[
+f(z) - a = \frac{(c-a)z^p + \cdots + (ca_p - ab_q)}{z^q + \cdots + b_q},
+\]
+and as before
+\[
+m(r, a) \le \frac{1}{2\pi}\int_0^{2\pi} \log^+\!\left[\frac{r^p + \cdots + |b_q|}{|c-a|r^p - (\cdots)}\right] d\theta = O(1).
+\]
+Here $f(z) = a$ has $p$ ($=q$) roots, so $n(t, a) = p$ for $t &gt; t_0$, giving $N(r, a) = p\log r + O(1)$. Therefore $T(r, f) = p\log r + O(1)$.
+
+Putting all three cases together, if $a \neq f(\infty)$, then $m(r, a) = O(1)$, $N(r, a) = d\log r + O(1)$, and
+\[
+T(r, f) = d\log r + O(1), \qquad\text{where } d = \max\{p, q\} = \deg f.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Show that if $f(z)$ is meromorphic in $|z| &lt; R$ and $g(z) = \dfrac{af(z)+b}{cf(z)+d}$ where $a, b, c, d$ are constants such that $ad - bc \neq 0$ and $f(0) \neq \infty$, $g(0) \neq \infty$, then
+\[
+T(r, g) = T(r, f) + O(1).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> If $c = 0$, then $g(z) = \frac{a}{d}f(z) + \frac{b}{d}$ with $a, d \neq 0$, and the result follows immediately from the shift and scaling bounds. If $c \neq 0$, define the sequence of functions:
+$$\begin{aligned}
+f_0 &amp;= f, \\
+f_1 &amp;= f_0 + \frac{d}{c} = f + \frac{d}{c} = \frac{cf + d}{c}, \\
+f_2 &amp;= cf_1 = cf + d, \\
+f_3 &amp;= \frac{1}{f_2} = \frac{1}{cf + d}, \\
+f_4 &amp;= \frac{bc - ad}{c}\, f_3 = \frac{bc - ad}{c(cf + d)}, \\
+g = f_5 &amp;= f_4 + \frac{a}{c} = \frac{bc - ad}{c(cf + d)} + \frac{a}{c} = \frac{bc - ad + acf + ad}{c(cf + d)} = \frac{bc + acf}{c(cf + d)} = \frac{af + b}{cf + d}.
+\end{aligned}$$
+Since each step is either adding a constant, multiplying by a nonzero constant, or taking a reciprocal, we have $T(r, f_{\nu+1}) = T(r, f_\nu) + O(1)$ for $\nu = 0, 1, 2, 3, 4$. Chaining these together gives $T(r, g) = T(r, f) + O(1)$. <span class="qed">□</span></div>
+        </section><section id="cartan-s-identity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Cartan's Identity</span><a class="sec-link" href="#cartan-s-identity" aria-label="Link to this section">#</a></h3>
+          <p>In order to prove some fundamental properties of the characteristic function, we need an identity due to Cartan.</p>
+<div class="thm-box"><strong>Lemma.</strong> For any finite complex number $a$,
+\[
+\frac{1}{2\pi}\int_0^{2\pi} \log|a - e^{i\theta}|\, d\theta = \log^+|a|.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider three cases:
+
+
+<ul class="note-list"><li>If $a = 0$, then $\log|{-e^{i\theta}}| = \log 1 = 0$, and $\log^+ 0 = 0$; the result holds trivially.</li><li>If $|a| \ge 1$, applying Jensen's formula to $g(z) = a - z$ on $|z| \le 1$ (which has no zeros in $|z| &lt; 1$ and no poles; if $|a|=1$, by stage (iii) the boundary zero contributes $0$), we obtain
+    \[
+    \log|a| = \frac{1}{2\pi}\int_0^{2\pi} \log|a - e^{i\theta}|\, d\theta.
+    \]</li><li>If $0 &lt; |a| &lt; 1$, then $g(z) = a - z$ has no poles and a single simple zero at $z = a$. By Jensen's formula on $|z| \le 1$,
+    \[
+    \log|a| = \frac{1}{2\pi}\int_0^{2\pi} \log|a - e^{i\theta}|\, d\theta - \log\frac{1}{|a|}
+    \implies \frac{1}{2\pi}\int_0^{2\pi} \log|a - e^{i\theta}|\, d\theta = 0.
+    \]</li></ul>
+
+
+Combining all three cases gives $\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \log|a - e^{i\theta}|\, d\theta = \log^+|a|$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Cartan's Identity).</strong> Suppose $f(z)$ is meromorphic in $|z| &lt; R$ and $f(0) \neq \infty$. Then for $0 &lt; r &lt; R$,
+\[
+T(r, f) = \frac{1}{2\pi}\int_0^{2\pi} N(r, e^{i\theta})\, d\theta + \log^+|f(0)|.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Applying the general Jensen formula to $f(z) - e^{i\theta}$ in $|z| \le r$ (note that the poles of $f(z) - e^{i\theta}$ coincide with those of $f(z)$), we obtain
+$$\begin{aligned}
+\log|f(0) - e^{i\theta}|
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\phi}) - e^{i\theta}|\, d\phi + N(r, f - e^{i\theta}) - N\!\left(r, \frac{1}{f - e^{i\theta}}\right) \\
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\phi}) - e^{i\theta}|\, d\phi + N(r, f) - N(r, e^{i\theta}).
+\end{aligned}$$
+Integrating both sides with respect to $\theta$ over $[0, 2\pi]$, dividing by $2\pi$, and changing the order of integration in the double integral on the right-hand side, we obtain
+\[
+\frac{1}{2\pi}\int_0^{2\pi} \log|f(0) - e^{i\theta}|\, d\theta
+= \frac{1}{2\pi}\int_0^{2\pi} \left[\frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\phi}) - e^{i\theta}|\, d\theta\right] d\phi
++ N(r, f) - \frac{1}{2\pi}\int_0^{2\pi} N(r, e^{i\theta})\, d\theta.
+\]
+Applying the preceding lemma to the inner integral on the right and to the integral on the left gives
+\[
+\log^+|f(0)| = \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(re^{i\phi})|\, d\phi + N(r, f) - \frac{1}{2\pi}\int_0^{2\pi} N(r, e^{i\theta})\, d\theta.
+\]
+Rearranging,
+\[
+T(r, f) = m(r, f) + N(r, f) = \frac{1}{2\pi}\int_0^{2\pi} N(r, e^{i\theta})\, d\theta + \log^+|f(0)|. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> $\displaystyle\frac{1}{2\pi}\int_0^{2\pi} m(r, e^{i\theta})\, d\theta \le \log 2$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Nevanlinna's First Fundamental Theorem <span class="eqref">(NFT1)</span> with $a = e^{i\theta}$,
+\[
+T(r, f) = m(r, e^{i\theta}) + N(r, e^{i\theta}) + \log|f(0) - e^{i\theta}| + G(\theta),
+\]
+where $|G(\theta)| \le \log^+|e^{i\theta}| + \log 2 = \log 2$ (note: handwritten notes wrote $\log^+|f(0)-e^{i\theta}|$ instead of $\log|f(0)-e^{i\theta}|$; the lemma uses $\log|f(0)-e^{i\theta}|$). Integrating both sides with respect to $\theta$, dividing by $2\pi$, and applying the lemma and Cartan's identity:
+\[
+T(r, f) = \frac{1}{2\pi}\int_0^{2\pi} m(r, e^{i\theta})\, d\theta + \underbrace{\bigl(T(r, f) - \log^+|f(0)|\bigr)}_{\frac{1}{2\pi}\int_0^{2\pi} N(r, e^{i\theta})\, d\theta} + \log^+|f(0)| + \frac{1}{2\pi}\int_0^{2\pi} G(\theta)\, d\theta.
+\]
+Canceling $T(r, f)$ and $\log^+|f(0)|$,
+\[
+\frac{1}{2\pi}\int_0^{2\pi} m(r, e^{i\theta})\, d\theta = -\frac{1}{2\pi}\int_0^{2\pi} G(\theta)\, d\theta \le \frac{1}{2\pi}\int_0^{2\pi} |G(\theta)|\, d\theta \le \frac{1}{2\pi}\int_0^{2\pi} \log 2\, d\theta = \log 2. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> $T(r, f)$ is a non-decreasing function of $r$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> This follows immediately from Cartan's identity, since $N(r, e^{i\theta})$ is a non-decreasing function of $r$ for every $\theta$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Convexity Theorem).</strong> $T(r, f)$ is a convex function of $\log r$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any $a$,
+\[
+\frac{d}{d(\log r)} N(r, a) = r\frac{d}{dr}\int_0^r \frac{n(t, a)}{t}\, dt = n(r, a),
+\]
+which is non-negative and non-decreasing in $r$ (and hence in $\log r$). Thus for any $a$, $N(r, a)$ is an increasing convex function of $\log r$. By Cartan's identity,
+$$\begin{aligned}
+\frac{d}{d(\log r)} T(r, f)
+&amp;= r\frac{d}{dr}\left[\frac{1}{2\pi}\int_0^{2\pi} N(r, e^{i\theta})\, d\theta + \log^+|f(0)|\right] \\
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} r\frac{d}{dr} N(r, e^{i\theta})\, d\theta
+= \frac{1}{2\pi}\int_0^{2\pi} n(r, e^{i\theta})\, d\theta,
+\end{aligned}$$
+which is non-negative and non-decreasing. Hence $T(r, f)$ is a convex function of $\log r$. <span class="qed">□</span></div>
+        </section><section id="orders-types-and-comparative-growth" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Orders, Types, and Comparative Growth</span><a class="sec-link" href="#orders-types-and-comparative-growth" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="orders-and-types-of-increasing-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Orders and Types of Increasing Functions</span><a class="sec-link" href="#orders-and-types-of-increasing-functions" aria-label="Link to this section">#</a></h3>
+          <p>Let $S(r)$ be a real, non-negative, non-decreasing function for $r_0 &lt; r &lt; \infty$ (where $r_0 &gt; 0$). The <strong>order</strong> $k$ and <strong>lower order</strong> $\lambda$ of $S(r)$ are defined as
+\[
+k = \limsup_{r \to \infty} \frac{\log S(r)}{\log r},
+\qquad
+\lambda = \liminf_{r \to \infty} \frac{\log S(r)}{\log r}.
+\]
+The order and lower order always satisfy $0 \le \lambda \le k \le \infty$.</p>
+<p>If $0 &lt; k &lt; \infty$, we set $c = \limsup_{r\to\infty} \dfrac{S(r)}{r^k}$ and distinguish the following classes:</p>
+<ol class="note-list"><li>$S(r)$ is of <strong>maximal type</strong> if $c = +\infty$;</li><li>$S(r)$ is of <strong>mean type</strong> if $0 &lt; c &lt; +\infty$;</li><li>$S(r)$ is of <strong>minimal type</strong> if $c = 0$;</li><li>$S(r)$ belongs to the <strong>convergence class</strong> if $\displaystyle\int_{r_0}^{\infty} \frac{S(t)}{t^{k+1}}\, dt$ converges (otherwise to the <strong>divergence class</strong>).</li></ol>
+<p>Notice that if $S(r)$ is of finite order $k$ ($0 &lt; k &lt; \infty$), then for every $\varepsilon &gt; 0$:</p>
+<ul class="note-list"><li>$S(r) &lt; r^{k+\varepsilon}$ for all sufficiently large $r$, and</li><li>$S(r) &gt; r^{k-\varepsilon}$ for a sequence of values $r = r_n \to \infty$.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> If $S(r)$ is of order $k$ ($0 &lt; k &lt; \infty$) and belongs to the convergence class (d), then it is of minimal type (c).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\int_{r_0}^{\infty} \frac{S(t)}{t^{k+1}}\, dt$ converges, given any $\varepsilon &gt; 0$, there exists $r_0(\varepsilon)$ such that
+\[
+\int_r^{2r} \frac{S(t)}{t^{k+1}}\, dt &lt; \varepsilon \qquad \text{for all } r &gt; r_0(\varepsilon).
+\]
+Since $S(t)$ is non-decreasing, for $t \in [r, 2r]$ we have $S(t) \ge S(r)$ and $t^{k+1} \le (2r)^{k+1}$, so
+\[
+\int_r^{2r} \frac{S(t)}{t^{k+1}}\, dt \ge \int_r^{2r} \frac{S(r)}{(2r)^{k+1}}\, dt = \frac{S(r)}{(2r)^{k+1}} \cdot r = \frac{S(r)}{2^{k+1} r^k}.
+\]
+Thus $\dfrac{S(r)}{r^k} &lt; \varepsilon \cdot 2^{k+1}$ for all $r &gt; r_0(\varepsilon)$. Since $\varepsilon &gt; 0$ is arbitrary,
+\[
+c = \limsup_{r \to \infty} \frac{S(r)}{r^k} = 0. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> The converse is <em>not</em> true: a function of minimal type does not always belong to the convergence class, as shown by the following example.</div>
+<div class="thm-box"><strong>Example.</strong> The function $S(r) = r^\lambda (\log r)^\mu$ ($\lambda &gt; 0$) is of order $\lambda$ for every real $\mu$; it is of maximal type for $\mu &gt; 0$, mean type for $\mu = 0$, and minimal type for $\mu &lt; 0$. Moreover, $S(r)$ belongs to the divergence class for $-1 \le \mu &lt; 0$ (indeed for all $\mu \ge -1$) and to the convergence class for $\mu &lt; -1$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> We have
+\[
+k = \limsup_{r \to \infty} \frac{\log S(r)}{\log r}
+= \limsup_{r \to \infty} \frac{\lambda\log r + \mu\log(\log r)}{\log r}
+= \lambda + \mu \limsup_{r \to \infty} \frac{\log(\log r)}{\log r}
+= \lambda + \mu \cdot 0 = \lambda.
+\]
+Hence $S(r)$ is of order $\lambda$ for every $\mu$. Next,
+\[
+c = \limsup_{r \to \infty} \frac{S(r)}{r^\lambda}
+= \limsup_{r \to \infty} (\log r)^\mu
+= \begin{cases}
+\infty, &amp; \mu &gt; 0 \quad (\text{maximal type}), \\
+1, &amp; \mu = 0 \quad (\text{mean type}), \\
+0, &amp; \mu &lt; 0 \quad (\text{minimal type}).
+\end{cases}
+\]
+Now consider the integral
+\[
+\int_{r_0}^{\infty} \frac{S(t)}{t^{\lambda+1}}\, dt
+= \int_{r_0}^{\infty} \frac{t^\lambda (\log t)^\mu}{t^{\lambda+1}}\, dt
+= \int_{r_0}^{\infty} \frac{(\log t)^\mu}{t}\, dt.
+\]
+By the substitution $u = \log t$ ($du = dt/t$), this becomes $\int_{\log r_0}^\infty u^\mu\, du$, which converges if and only if $\mu &lt; -1$ and diverges if and only if $\mu \ge -1$.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/advanced-complex-analysis-ii-db-msc-sem-iv_fig5.svg" alt="Figure 5 in Advanced Complex Analysis II" width="298" height="93" loading="lazy" decoding="async"></figure><span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If $k' &gt; k$, where $k$ ($0 &lt; k &lt; \infty$) is the order of $S(r)$, then $\displaystyle\int_{r_0}^{\infty} \frac{S(r)}{r^{k'+1}}\, dr$ converges; and if $k' &lt; k$, then $\displaystyle\int_{r_0}^{\infty} \frac{S(r)}{r^{k'+1}}\, dr$ diverges.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $S(r)$ is of order $k$ ($0 &lt; k &lt; \infty$), given any $\varepsilon &gt; 0$:
+
+
+<ol class="note-list"><li>$S(r) &lt; r^{k+\varepsilon}$ for all sufficiently large $r$;</li><li>$S(r) &gt; r^{k-\varepsilon}$ for a sequence of values $r = r_n \to \infty$.</li></ol>
+
+
+<strong>First part ($k' &gt; k$):</strong> Suppose first that $0 &lt; k &lt; k' &lt; \infty$. Set $k' = k + 2\varepsilon$ ($\varepsilon &gt; 0$). By (i), for all large $r$,
+\[
+\frac{S(r)}{r^{k'+1}} &lt; \frac{r^{k+\varepsilon}}{r^{k+2\varepsilon+1}} = \frac{1}{r^{1+\varepsilon}}.
+\]
+Since $\int_{r_0}^\infty r^{-(1+\varepsilon)}\, dr$ converges, $\int_{r_0}^\infty \frac{S(r)}{r^{k'+1}}\, dr$ converges. When $k' = \infty$, the integral evidently converges.
+
+<strong>Second part ($k' &lt; k$):</strong> First consider $0 &lt; k' &lt; k &lt; \infty$. Setting $k' = k - \varepsilon$ ($\varepsilon &gt; 0$), by (ii) we have $S(r) &gt; r^{k'}$ for a sequence $r = r_n \to \infty$. The integral $\int_{r_0}^\infty \frac{S(r)}{r^{k'+1}}\, dr$ must diverge: for if it converged, then by the previous theorem (with $k'$ in place of $k$), $\limsup_{r\to\infty} \frac{S(r)}{r^{k'}} = 0$, so $S(r) &lt; r^{k'}$ for all large $r$, contradicting $S(r_n) &gt; r_n^{k'}$.
+
+Next, let $k' \le 0$ ($k' \neq -\infty$). Since $S(r) \to \infty$ as $r \to \infty$, we have $S(r) \ge 1$ for all large $r$, and hence $\frac{S(r)}{r^{k'+1}} \ge \frac{1}{r}$ for all large $r$. Therefore the integral diverges.
+
+Finally, if $k' = -\infty$, then $\frac{1}{r^{k'+1}} &gt; \frac{1}{r}$ for all large $r$, and the integral again diverges. Thus $\int_{r_0}^\infty \frac{S(r)}{r^{k'+1}}\, dr$ diverges for all $k' &lt; k$. <span class="qed">□</span></div>
+        </section><section id="comparison-of-trf-and-logmrf" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Comparison of $T(r, f)$ and $\log^+ M(r, f)$</span><a class="sec-link" href="#comparison-of-trf-and-logmrf" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem.</strong> Suppose $f(z)$ is regular in $|z| \le R$ and $M(r, f) = \max_{|z|=r} |f(z)|$. Then
+$$
+T(r, f) \le \log^+ M(r, f) \le \frac{R + r}{R - r}\, T(R, f) \qquad (0 \le r &lt; R).
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f(z)$ is regular in $|z| \le R$, we have $N(r, f) = 0$, so
+\[
+T(r, f) = m(r, f) = \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(re^{i\theta})|\, d\theta \le \log^+ M(r, f).
+\]
+This proves the first inequality.
+
+For the second inequality, the result is trivial if $M(r, f) \le 1$. Suppose $M(r, f) &gt; 1$ and choose $z_0 = re^{i\theta}$ such that $|f(z_0)| = M(r, f)$. Since $f(z)$ has no poles in $|z| \le R$, Poisson–Jensen's formula gives
+\[
+\log^+ M(r, f) = \log M(r, f) = \log|f(z_0)|
+= \frac{1}{2\pi}\int_0^{2\pi} \frac{(R^2 - r^2)\log|f(Re^{i\phi})|}{R^2 - 2rR\cos(\theta - \phi) + r^2}\, d\phi
++ \sum_{\mu=1}^{m} \log\left|\frac{R(z_0 - a_\mu)}{R^2 - \overline{a_\mu} z_0}\right|.
+\]
+Consider $\Phi(z) = \dfrac{R(z - a_\mu)}{R^2 - \overline{a_\mu} z}$ ($|a_\mu| &lt; R$), which is regular in $|z| \le R$. On $|z| = R$ (so $z\overline{z} = R^2$),
+\[
+|\Phi(z)| = \left|\frac{R(z - a_\mu)}{z\overline{z} - \overline{a_\mu} z}\right|
+= \left|\frac{R(z - a_\mu)}{z(\overline{z - a_\mu})}\right|
+= \frac{|R|}{|z|} = 1.
+\]
+By the Maximum Modulus Principle, $|\Phi(z)| &lt; 1$ in $|z| &lt; R$. Hence each term in the sum is negative for $|z_0| = r &lt; R$. Furthermore,
+\[
+R^2 - 2rR\cos(\theta - \phi) + r^2 \ge (R - r)^2,
+\]
+and therefore
+$$\begin{aligned}
+\log^+ M(r, f)
+&amp;\le \frac{1}{2\pi}\int_0^{2\pi} \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta - \phi) + r^2} \log|f(Re^{i\phi})|\, d\phi \\
+&amp;\le \frac{1}{2\pi}\int_0^{2\pi} \frac{R^2 - r^2}{(R - r)^2} \log^+|f(Re^{i\phi})|\, d\phi \\
+&amp;= \frac{R + r}{R - r}\cdot \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(Re^{i\phi})|\, d\phi
+= \frac{R + r}{R - r}\, m(R, f)
+= \frac{R + r}{R - r}\, T(R, f),
+\end{aligned}$$
+since $N(R, f) = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> For an entire function $f(z)$, setting $R = 2r$ gives
+\[
+T(r, f) \le \log^+ M(r, f) \le 3T(2r, f) \qquad \text{for all } r &gt; 0.
+\]</div>
+<div class="thm-box"><strong>Theorem (Theorem 4).</strong> If $f(z)$ is an integral (entire) function, then $S_1(r) = \log^+ M(r, f)$ and $S_2(r) = T(r, f)$ have the same order. Moreover, if the common order $k$ satisfies $0 &lt; k &lt; \infty$, then $S_1(r)$ and $S_2(r)$ belong to the same classes (a), (b), (c), (d).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Setting $R = 2r$ in <span class="eqref">(T vs M)</span> gives
+\[
+S_2(r) \le S_1(r) \le 3 S_2(2r).
+\]
+Taking logarithms and dividing by $\log r$ (and noting $\log(2r)/\log r \to 1$ as $r \to \infty$), we immediately obtain equality of the orders $k_1 = k_2 = k$. For $0 &lt; k &lt; \infty$, dividing by $r^k$ yields
+\[
+\frac{S_2(r)}{r^k} \le \frac{S_1(r)}{r^k} \le 3 \cdot 2^k \frac{S_2(2r)}{(2r)^k},
+\]
+so $c_2 \le c_1 \le 3 \cdot 2^k c_2$, showing that $S_1$ and $S_2$ belong to the same type class (a), (b), or (c). Finally,
+\[
+\int_{r_0}^{\infty} \frac{S_2(t)}{t^{k+1}}\, dt \le \int_{r_0}^{\infty} \frac{S_1(t)}{t^{k+1}}\, dt \le 3 \int_{r_0}^{\infty} \frac{S_2(2t)}{t^{k+1}}\, dt = 3 \cdot 2^k \int_{2r_0}^{\infty} \frac{S_2(u)}{u^{k+1}}\, du,
+\]
+so both integrals converge or diverge together (class (d)). <span class="qed">□</span></div>
+        </section><section id="order-of-a-meromorphic-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Order of a Meromorphic Function</span><a class="sec-link" href="#order-of-a-meromorphic-function" aria-label="Link to this section">#</a></h3>
+          <p>Let $f(z)$ be meromorphic and non-constant in the complex plane $\mathbb{C}$. We say that $f(z)$ has <strong>order</strong> $\rho$ (and is of maximal, minimal, mean type, or convergence class) if its characteristic function $T(r, f)$ has these properties. Accordingly, the order of $f(z)$ is
+\[
+\rho = \limsup_{r \to \infty} \frac{\log T(r, f)}{\log r}.
+\]
+Thus if $f$ is of finite order $\rho$, then for every $\varepsilon &gt; 0$:
+\[
+T(r, f) &lt; r^{\rho+\varepsilon} \text{ for all large } r,
+\qquad\text{and}\qquad
+T(r, f) &gt; r^{\rho-\varepsilon} \text{ for a sequence } r \to \infty.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Determine the order of: (i) $\dfrac{1}{z-2}$ ($\rho = 0$), (ii) $\dfrac{z^2}{z-1}$ ($\rho = 0$), (iii) a rational function $f(z)$ ($\rho = 0$), (iv) $e^z$ ($\rho = 1$), (v) $\dfrac{e^z}{z-1}$ ($\rho = 1$), (vi) $e^{e^z}$ ($\rho = \infty$).</div>
+<div class="thm-box"><strong>Theorem.</strong> If $\rho_1$ and $\rho_2$ are the orders of the meromorphic functions $f_1(z)$ and $f_2(z)$ respectively, then:
+
+
+<ol class="note-list"><li>$\operatorname{order}(f_1 \pm f_2) \le \max\{\rho_1, \rho_2\}$;</li><li>$\operatorname{order}(f_1 \cdot f_2) \le \max\{\rho_1, \rho_2\}$;</li><li>$\operatorname{order}(f_1 / f_2) \le \max\{\rho_1, \rho_2\}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality assume $\rho_1 \le \rho_2$. If $\rho_2 = \infty$ there is nothing to prove, so assume $\rho_1, \rho_2 &lt; \infty$. For each $\varepsilon &gt; 0$ and all large $r$,
+\[
+T(r, f_1) = O(r^{\rho_1 + \varepsilon}), \qquad T(r, f_2) = O(r^{\rho_2 + \varepsilon}).
+\]
+<strong>(i)</strong> By subadditivity,
+\[
+T(r, f_1 \pm f_2) \le T(r, f_1) + T(r, f_2) + \log 2 = O(r^{\rho_1+\varepsilon}) + O(r^{\rho_2+\varepsilon}) + O(1) = O(r^{\rho_2+\varepsilon}).
+\]
+Hence $\operatorname{order}(f_1 \pm f_2) \le \rho_2 + \varepsilon$. Since $\varepsilon &gt; 0$ is arbitrary, $\operatorname{order}(f_1 \pm f_2) \le \rho_2 = \max\{\rho_1, \rho_2\}$.
+
+<strong>(ii)</strong> Similarly,
+\[
+T(r, f_1 f_2) \le T(r, f_1) + T(r, f_2) = O(r^{\rho_1+\varepsilon}) + O(r^{\rho_2+\varepsilon}) = O(r^{\rho_2+\varepsilon}),
+\]
+so $\operatorname{order}(f_1 f_2) \le \rho_2 = \max\{\rho_1, \rho_2\}$.
+
+<strong>(iii)</strong> Since $T(r, 1/f_2) = T(r, f_2) + O(1)$, we have $\operatorname{order}(1/f_2) = \rho_2$, so applying (ii) to $f_1 \cdot (1/f_2)$ yields $\operatorname{order}(f_1/f_2) \le \max\{\rho_1, \rho_2\}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> If $\rho_1 &lt; \rho_2$, then <em>equality</em> holds: $\operatorname{order}(f_1 f_2) = \rho_2$ (and similarly for $f_1/f_2$ and $f_1 \pm f_2$). Indeed, let $\rho = \operatorname{order}(f_1 f_2)$. By (ii), $\rho \le \rho_2$. On the other hand, writing $f_2 = (f_1 f_2)/f_1$ and applying (iii), we get $\rho_2 \le \max\{\rho, \rho_1\}$. Since $\rho_1 &lt; \rho_2$, this forces $\rho_2 \le \rho$. Hence $\rho = \rho_2 = \max\{\rho_1, \rho_2\}$.</div>
+        </section><section id="comparative-growth-of-trf-and-logmrf" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Comparative Growth of $T(r, f)$ and $\log^+ M(r, f)$</span><a class="sec-link" href="#comparative-growth-of-trf-and-logmrf" aria-label="Link to this section">#</a></h3>
+          <p>Let $f(z)$ be an entire function of finite order $k &gt; 0$, and let
+\[
+c_1 = \limsup_{r \to \infty} \frac{T(r, f)}{r^k},
+\qquad
+c_2 = \limsup_{r \to \infty} \frac{\log^+ M(r, f)}{r^k}.
+\]
+Although $c_1, c_2$ are zero, finite, or infinite together, they need not have the same value. For example, for $f(z) = e^z$ ($k = 1$), we have $T(r, f) = r/\pi$ and $\log^+ M(r, f) = r$, so
+\[
+c_1 = \frac{1}{\pi} \qquad\text{and}\qquad c_2 = 1.
+\]
+Since $T(r, f) \le \log^+ M(r, f)$, we always have $c_1 \le c_2$. On the other hand, using
+\[
+\log^+ M(r, f) \le \frac{R + r}{R - r}\, T(R, f) \qquad (0 \le r &lt; R)
+\]
+and setting $R = r\!\left(1 + \dfrac{1}{k}\right)$, if $c_1$ is finite then for every $\varepsilon &gt; 0$ and all large $r$,
+\[
+\log^+ M(r, f) \le \frac{r(2 + \frac{1}{k})}{r/k} (c_1 + \varepsilon)\left(1 + \frac{1}{k}\right)^k r^k
+= (2k + 1)\left(1 + \frac{1}{k}\right)^k (c_1 + \varepsilon) r^k.
+\]
+Dividing by $r^k$, taking $\limsup_{r\to\infty}$, letting $\varepsilon \to 0$, and using $\left(1 + \frac{1}{k}\right)^k &lt; e$, we obtain
+\[
+c_2 \le (2k + 1)\left(1 + \frac{1}{k}\right)^k c_1 \le (2k + 1) e\, c_1.
+\]</p>
+<p>For a function of <strong>infinite order</strong>, it is possible that $\dfrac{T(r, f)}{\log^+ M(r, f)} \to 0$ as $r \to \infty$.</p>
+<div class="thm-box"><strong>Example.</strong> Take $f(z) = e^{e^z}$, which is entire of infinite order. On $|z| = r$,
+\[
+\log^+|f(re^{i\theta})| = \log^+|e^{e^{re^{i\theta}}}| = \max\{0, \operatorname{Re}(e^{re^{i\theta}})\} \le |e^{re^{i\theta}}| = e^{r\cos\theta}.
+\]
+Since $f(z)$ is entire, $N(r, f) = 0$, so
+$$\begin{aligned}
+T(r, f) = m(r, f)
+&amp;= \frac{1}{2\pi}\int_0^{2\pi} \log^+|f(re^{i\theta})|\, d\theta
+\le \frac{1}{2\pi}\int_0^{2\pi} e^{r\cos\theta}\, d\theta \\
+&amp;= \frac{1}{\pi}\int_0^{\pi} e^{r\cos\theta}\, d\theta
+= \frac{e^r}{\pi}\int_0^{\pi} e^{-r(1 - \cos\theta)}\, d\theta.
+\end{aligned}$$
+For $0 \le \theta \le \pi$, we have $0 \le \theta/2 \le \pi/2$, and using $\sin x \ge \frac{2}{\pi} x$ on $[0, \pi/2]$ gives
+\[
+1 - \cos\theta = 2\sin^2\!\left(\frac{\theta}{2}\right) \ge \frac{2\theta^2}{\pi^2}.
+\]
+Hence
+\[
+T(r, f) \le \frac{e^r}{\pi}\int_0^{\pi} e^{-2r\theta^2/\pi^2}\, d\theta
+&lt; \frac{e^r}{\pi}\int_0^{\infty} e^{-2r\theta^2/\pi^2}\, d\theta.
+\]
+Substituting $x = \dfrac{\sqrt{2r}\,\theta}{\pi}$ ($d\theta = \dfrac{\pi}{\sqrt{2r}}\, dx$), we get
+\[
+T(r, f) \le \frac{e^r}{\pi}\cdot \frac{\pi}{\sqrt{2r}}\int_0^{\infty} e^{-x^2}\, dx
+= \frac{e^r}{\sqrt{2r}}\cdot \frac{\sqrt{\pi}}{2}
+= e^r \sqrt{\frac{\pi}{8r}}.
+\]
+On the other hand, $\log^+ M(r, f) = e^r$. Therefore,
+\[
+0 \le \frac{T(r, f)}{\log^+ M(r, f)} \le \sqrt{\frac{\pi}{8r}} \to 0 \qquad \text{as } r \to \infty.
+\]</div>
+<div class="thm-box"><strong>Theorem (Theorem 5).</strong> Let $f(z)$ be a meromorphic function of finite order $\rho$. Then for every $a$ (finite or infinite) and every $\varepsilon &gt; 0$:
+
+
+<ol class="note-list"><li>$m(r, a) = O(r^{\rho+\varepsilon})$;</li><li>$N(r, a) = O(r^{\rho+\varepsilon})$;</li><li>$n(r, a) = O(r^{\rho+\varepsilon})$;</li><li>$\displaystyle\sum_{n} \left[\frac{1}{r_n(a)}\right]^\alpha$ converges for every $\alpha &gt; \rho$, where $r_1(a), r_2(a), \dots$ are the moduli of the $a$-points of $f(z)$ ordered by increasing magnitude.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i) and (ii):</strong> Since $f(z)$ is of order $\rho$, by definition $T(r, f) = O(r^{\rho+\varepsilon})$ for every $\varepsilon &gt; 0$ and all large $r$. By Nevanlinna's First Fundamental Theorem, $m(r, a) \le T(r, f) + O(1)$ and $N(r, a) \le T(r, f) + O(1)$, so (i) and (ii) follow immediately.
+
+<strong>(iii):</strong> By (ii), $N(r, a) &lt; K r^{\rho+\varepsilon}$ for all large $r$, where $K$ is a constant independent of $r$. Since $n(t, a)$ is a non-decreasing function of $t$,
+\[
+\frac{n(r, a)}{2} = \int_r^{2r} \frac{n(r, a)}{2r}\, dt \le \int_r^{2r} \frac{n(t, a)}{t}\, dt \le \int_0^{2r} \frac{n(t, a)}{t}\, dt = N(2r, a) &lt; K (2r)^{\rho+\varepsilon}
+\]
+for all large $r$. Hence $n(r, a) &lt; K \cdot 2^{\rho+\varepsilon+1} r^{\rho+\varepsilon}$, i.e., $n(r, a) = O(r^{\rho+\varepsilon})$.
+
+<strong>(iv):</strong> <em>(Clerical fix: the handwritten notes wrote $\alpha &lt; \rho$ on the first line of the proof while correctly proving $\alpha &gt; \rho$ at the end.)</em> Let $\alpha &gt; \rho$ and choose $\beta$ with $\rho &lt; \beta &lt; \alpha$. By (iii), $n(r, a) &lt; K r^\beta$ for all large $r$. Setting $r = r_n(a)$ gives $n \le n(r_n(a), a) &lt; K [r_n(a)]^\beta$, so
+\[
+\frac{1}{[r_n(a)]^\alpha} &lt; K^{\alpha/\beta} \cdot \frac{1}{n^{\alpha/\beta}}.
+\]
+Since $\alpha/\beta &gt; 1$, the $p$-series $\sum n^{-\alpha/\beta}$ converges, and by comparison $\sum [1/r_n(a)]^\alpha$ converges for every $\alpha &gt; \rho$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> An equivalent statement of (iv) is that the series $\sum [1/r_n(a)]^\mu$ converges for every $a$ provided $\mu &gt; \rho$, where $\rho$ is the order of $f(z)$.</div>
+        </section><section id="nevanlinna-s-second-fundamental-theorem-deficient-values" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Nevanlinna's Second Fundamental Theorem &amp; Deficient Values</span><a class="sec-link" href="#nevanlinna-s-second-fundamental-theorem-deficient-values" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="nevanlinna-s-second-fundamental-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Nevanlinna's Second Fundamental Theorem</span><a class="sec-link" href="#nevanlinna-s-second-fundamental-theorem" aria-label="Link to this section">#</a></h3>
+          <p>In order to prove the Second Fundamental Theorem, we first introduce a lemma which is important in itself and is frequently used later.</p>
+<div class="thm-box"><strong>Lemma.</strong> Suppose that $f(z)$ is a non-constant meromorphic function in $|z| &lt; R$ and $a_j$ ($j = 1, 2, \dots, q$) are $q$ distinct finite complex numbers. Then
+\[
+m\!\left(r, \sum_{j=1}^{q} \frac{1}{f - a_j}\right) = \sum_{j=1}^{q} m\!\left(r, \frac{1}{f - a_j}\right) + O(1)
+\]
+holds for $0 &lt; r &lt; R$ (stated as $0 &lt; r &lt; \infty$ in the lecture notes).</div>
+<div class="thm-box"><strong>Theorem (Nevanlinna's Second Fundamental Theorem — Theorem 1).</strong> Suppose that $f(z)$ is a non-constant meromorphic function in $|z| &lt; R$ and $a_j$ ($j = 1, 2, \dots, q$) are $q$ distinct finite complex numbers. Then for $0 &lt; r &lt; R$,
+$$
+m(r, f) + \sum_{j=1}^{q} m\!\left(r, \frac{1}{f - a_j}\right) \le 2T(r, f) - N_1(r) + S(r, f),
+$$
+where
+\[
+N_1(r) = 2N(r, f) - N(r, f') + N\!\left(r, \frac{1}{f'}\right)
+\]
+and
+\[
+S(r, f) = m\!\left(r, \frac{f'}{f}\right) + m\!\left(r, \sum_{j=1}^{q} \frac{f'}{f - a_j}\right) + O(1).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $F(z) = \displaystyle\sum_{j=1}^{q} \frac{1}{f(z) - a_j}$. Then by the preceding lemma,
+$$
+m(r, F) = \sum_{j=1}^{q} m\!\left(r, \frac{1}{f - a_j}\right) + O(1).
+$$
+On the other hand, writing $F = (f'F)\cdot \frac{1}{f'}$ and using the First Fundamental Theorem for $f'$, we obtain
+$$\begin{aligned}
+m(r, F)
+&amp;\le m(r, f'F) + m\!\left(r, \frac{1}{f'}\right)  \\
+&amp;\le m(r, f'F) + T(r, f') - N\!\left(r, \frac{1}{f'}\right) + O(1). 
+\end{aligned}$$
+Furthermore, since $f' = f \cdot \frac{f'}{f}$,
+$$\begin{aligned}
+T(r, f')
+&amp;= m(r, f') + N(r, f')  \\
+&amp;\le m(r, f) + m\!\left(r, \frac{f'}{f}\right) + N(r, f')  \\
+&amp;= T(r, f) - N(r, f) + m\!\left(r, \frac{f'}{f}\right) + N(r, f'). 
+\end{aligned}$$
+Now combining <span class="eqref">(NFT2 i)</span>, <span class="eqref">(NFT2 ii)</span>, and <span class="eqref">(NFT2 iii)</span>, we obtain
+$$\begin{aligned}
+m(r, f) + \sum_{j=1}^{q} m\!\left(r, \frac{1}{f - a_j}\right) + O(1)
+&amp;= m(r, f) + m(r, F) \\
+&amp;\le m(r, f) + m(r, f'F) + T(r, f') - N\!\left(r, \frac{1}{f'}\right) + O(1) \\
+&amp;\le m(r, f) + m(r, f'F) + \left[T(r, f) - N(r, f) + m\!\left(r, \frac{f'}{f}\right) + N(r, f')\right] \\
+&amp;\qquad - N\!\left(r, \frac{1}{f'}\right) + O(1) \\
+&amp;= T(r, f) + \underbrace{m(r, f) + N(r, f)}_{T(r, f)} - 2N(r, f) + N(r, f') - N\!\left(r, \frac{1}{f'}\right) \\
+&amp;\qquad + m\!\left(r, \frac{f'}{f}\right) + m(r, f'F) + O(1) \\
+&amp;= 2T(r, f) - \left[2N(r, f) - N(r, f') + N\!\left(r, \frac{1}{f'}\right)\right] \\
+&amp;\qquad + m\!\left(r, \frac{f'}{f}\right) + m\!\left(r, \sum_{j=1}^{q} \frac{f'}{f - a_j}\right) + O(1) \\
+&amp;= 2T(r, f) - N_1(r) + S(r, f). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> The quantity $S(r, f)$ in general plays the role of an unimportant error term. The Second Fundamental Theorem shows that the sum of any number of proximity functions $m(r, a_j)$ cannot in general be much larger than $2T(r, f)$. For instance, if $f(z) \neq 0, 1, \infty$, then $N(r, a) = 0$ and hence $m(r, a) = T(r, f) + O(1)$ for $a = 0, 1, \infty$, so
+\[
+m(r, \infty) + m(r, 0) + m(r, 1) = 3T(r, f) + O(1),
+\]
+which contradicts <span class="eqref">(NFT2)</span> (Picard's Little Theorem).</div>
+        </section><section id="the-estimation-of-srf" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">The Estimation of $S(r, f)$</span><a class="sec-link" href="#the-estimation-of-srf" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Theorem 2).</strong> Let $f(z)$ be a non-constant meromorphic function in the complex plane and let $S(r, f)$ be defined as in the Second Fundamental Theorem.
+
+
+<ul class="note-list"><li>If the order of $f(z)$ is finite, then $S(r, f) = O(\log r)$ as $r \to \infty$.</li><li>If the order of $f(z)$ is infinite, then $S(r, f) = O\bigl(\log(r\, T(r, f))\bigr)$ as $r \to \infty$, $r \notin E$, where $E$ is a set of finite linear measure.</li></ul></div>
+<div class="thm-box"><strong>Remark.</strong> Consequently, for any non-constant transcendental meromorphic function $f(z)$ <em>(clerical fix: the handwritten notes wrote $O(T(r,f))$ for the little-$o$ bound $o(T(r,f))$, while the proof explicitly establishes $S(r,f)/T(r,f) \to 0$)</em>:
+
+
+<ul class="note-list"><li>If the order of $f(z)$ is finite, then $S(r, f) = o(T(r, f))$ as $r \to \infty$.</li><li>If the order of $f(z)$ is infinite, then $S(r, f) = o(T(r, f))$ as $r \to \infty$, $r \notin E$, where $E$ is a set of finite linear measure.</li></ul>
+
+
+Indeed, if $f(z)$ is of finite order $\rho$ (with $\log r = o(T(r,f))$),
+\[
+\frac{S(r, f)}{T(r, f)} = \frac{S(r, f)}{\log r} \cdot \frac{\log r}{T(r, f)} = O(1) \cdot \frac{\log r}{T(r, f)} \to 0 \qquad \text{as } r \to \infty.
+\]
+If $f(z)$ is of infinite order, then for $r \notin E$,
+$$\begin{aligned}
+\frac{S(r, f)}{T(r, f)}
+&amp;= \frac{S(r, f)}{\log r + \log T(r, f)} \cdot \frac{\log r + \log T(r, f)}{T(r, f)} \\
+&amp;= O(1)\left\{\frac{\log r}{T(r, f)} + \frac{\log T(r, f)}{T(r, f)}\right\} \to 0 \qquad \text{as } r \to \infty,\; r \notin E.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Theorem (Theorem 3).</strong> Suppose that $f(z)$ is a non-constant meromorphic function in the complex plane and $a_1, a_2, \dots, a_q$ are $q$ ($\ge 3$) distinct values in the extended complex plane. Then
+\[
+(q - 2) T(r, f) \le \sum_{j=1}^{q} N\!\left(r, \frac{1}{f - a_j}\right) - N_1(r) + S(r, f),
+\]
+where $N_1(r)$ is defined as in the Second Fundamental Theorem and $S(r, f)$ has the same properties as in Theorem 2.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $m\!\left(r, \frac{1}{f - a_j}\right) = T(r, f) - N\!\left(r, \frac{1}{f - a_j}\right) + O(1)$ holds for every finite value $a_j$ (and similarly $m(r, f) = T(r, f) - N(r, f)$ for $a_j = \infty$), substituting into <span class="eqref">(NFT2)</span> gives
+\[
+m(r, f) + \sum_{j=1}^{q} \left[T(r, f) - N\!\left(r, \frac{1}{f - a_j}\right) + O(1)\right] \le 2T(r, f) - N_1(r) + S(r, f).
+\]
+Rearranging (and absorbing $O(1)$ into $S(r, f)$) gives
+\[
+(q - 2) T(r, f) \le \sum_{j=1}^{q} N\!\left(r, \frac{1}{f - a_j}\right) - N_1(r) + S(r, f). 
+\] <span class="qed">□</span></div>
+        </section><section id="a-more-precise-form-of-the-second-fundamental-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">A More Precise Form of the Second Fundamental Theorem</span><a class="sec-link" href="#a-more-precise-form-of-the-second-fundamental-theorem" aria-label="Link to this section">#</a></h3>
+          <p>Let $\overline{n}(t, a)$ denote the number of <em>distinct</em> $a$-points of $f(z)$ in $|z| \le t$ (ignoring multiplicities), and let $\overline{N}(r, a) = \int_0^r \frac{\overline{n}(t, a)}{t}\, dt$ be the reduced counting function.</p>
+<div class="thm-box"><strong>Theorem (Theorem 4).</strong> Suppose that $f(z)$ is a non-constant meromorphic function in the complex plane and $a_1, a_2, \dots, a_q$ are $q$ ($\ge 3$) distinct values in the extended complex plane. Then
+$$
+(q - 2) T(r, f) \le \sum_{j=1}^{q} \overline{N}\!\left(r, \frac{1}{f - a_j}\right) + S(r, f),
+$$
+where $S(r, f)$ is the remainder term with the same properties as in Theorem 2.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From Theorem 3, we have
+$$
+(q - 2) T(r, f) \le \sum_{j=1}^{q} N\!\left(r, \frac{1}{f - a_j}\right) - N_1(r) + S(r, f).
+$$
+Let $n_1(t) = 2n(t, f) - n(t, f') + n\!\left(t, \frac{1}{f'}\right)$.
+
+
+<ul class="note-list"><li>If $z_0$ is a <strong>pole</strong> of $f(z)$ of order $k$ in $|z| \le t$, then $f'$ has a pole of order $k+1$ at $z_0$, so $z_0$ is counted $2k - (k+1) = k - 1$ times by $n_1(t)$.</li><li>Similarly, for a finite value $a$, if $z_0$ is a <strong>zero</strong> of $f(z) - a$ of order $k$ in $|z| \le t$, then $f'$ has a zero of order $k-1$ at $z_0$, so $z_0$ is counted $0 - 0 + (k-1) = k - 1$ times by $n_1(t)$.</li></ul>
+
+
+Thus at every $a_j$-point of multiplicity $k$, the net contribution to $\sum_j n(t, a_j) - n_1(t)$ is $k - (k-1) = 1$, while at any point that is not an $a_j$-point the contribution is $-n_1(t) \le 0$. Integrating gives
+$$
+\sum_{j=1}^{q} N\!\left(r, \frac{1}{f - a_j}\right) - N_1(r) \le \sum_{j=1}^{q} \overline{N}\!\left(r, \frac{1}{f - a_j}\right).
+$$
+From <span class="eqref">(T4 i)</span> and <span class="eqref">(T4 ii)</span>, we obtain <span class="eqref">(NFT2 precise)</span> immediately. <span class="qed">□</span></div>
+        </section><section id="nevanlinna-s-theory-of-deficient-values" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Nevanlinna's Theory of Deficient Values</span><a class="sec-link" href="#nevanlinna-s-theory-of-deficient-values" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Deficiency and Deficient Value).</strong> Let $f(z)$ be a non-constant meromorphic function in the complex plane and let $a$ be any complex number (or $\infty$). The <strong>deficiency</strong> of $a$ with respect to $f(z)$ is defined by
+\[
+\delta(a) = \delta(a, f) = \liminf_{r \to \infty} \frac{m(r, a)}{T(r, f)} = 1 - \limsup_{r \to \infty} \frac{N(r, a)}{T(r, f)}.
+\]
+Clearly $0 \le \delta(a, f) \le 1$. If $\delta(a, f) &gt; 0$, then $a$ is called a <strong>deficient value</strong> of $f$ (or an <strong>exceptional value in the sense of Nevanlinna</strong>).</div>
+<div class="thm-box"><strong>Definition (Ramification Index and Index of Multiplicity).</strong> Let $f(z)$ be a non-constant meromorphic function in the complex plane and let $a$ be any complex number (or $\infty$). We define the <strong>ramification index</strong>
+\[
+\Theta(a) = \Theta(a, f) = 1 - \limsup_{r \to \infty} \frac{\overline{N}(r, a)}{T(r, f)}
+\]
+and the <strong>index of multiplicity</strong>
+\[
+\theta(a) = \theta(a, f) = \liminf_{r \to \infty} \frac{N(r, a) - \overline{N}(r, a)}{T(r, f)}.
+\]
+Clearly $0 \le \Theta(a, f) \le 1$ and $0 \le \theta(a, f) \le 1$.</div>
+<p>Moreover,
+$$\begin{aligned}
+\delta(a, f) + \theta(a, f)
+&amp;= \liminf_{r \to \infty} \frac{m(r, a)}{T(r, f)} + \liminf_{r \to \infty} \frac{N(r, a) - \overline{N}(r, a)}{T(r, f)} \\
+&amp;\le \liminf_{r \to \infty} \frac{m(r, a) + N(r, a) - \overline{N}(r, a)}{T(r, f)} \\
+&amp;= \liminf_{r \to \infty} \frac{T(r, f) + O(1) - \overline{N}(r, a)}{T(r, f)} \\
+&amp;= \liminf_{r \to \infty} \left[1 - \frac{\overline{N}(r, a)}{T(r, f)}\right]
+= 1 - \limsup_{r \to \infty} \frac{\overline{N}(r, a)}{T(r, f)} = \Theta(a, f),
+\end{aligned}$$
+that is,
+\[
+\delta(a, f) + \theta(a, f) \le \Theta(a, f).
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> $\theta(a)$ is called the index of multiplicity. Evidently $\delta(a)$ is positive only if there are relatively few roots of the equation $f(z) = a$, while $\theta(a)$ is positive if there are relatively many multiple roots.</div>
+<div class="thm-box"><strong>Theorem (Nevanlinna's Deficiency Relation).</strong> Suppose that $f(z)$ is a non-constant meromorphic function in the complex plane. Then the set of values of $a$ (in the extended complex plane) for which $\Theta(a, f) &gt; 0$ is countable, and summing over all such values $a$,
+\[
+\sum_{a} \bigl\{\delta(a, f) + \theta(a, f)\bigr\} \le \sum_{a} \Theta(a, f) \le 2.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $a_1, a_2, \dots, a_q$ are $q$ ($\ge 3$) distinct values in the extended complex plane, then by Theorem 4,
+\[
+(q - 2) T(r, f) \le \sum_{j=1}^{q} \overline{N}(r, a_j) + S(r, f),
+\]
+where $S(r, f) = o(T(r, f))$ as $r \to \infty$ (outside a set $E$ of finite linear measure if $f$ has infinite order). Dividing by $T(r, f)$ and taking $\limsup$ as $r \to \infty$ ($r \notin E$),
+\[
+(q - 2) \le \limsup_{r \to \infty} \sum_{j=1}^{q} \frac{\overline{N}(r, a_j)}{T(r, f)} \le \sum_{j=1}^{q} \limsup_{r \to \infty} \frac{\overline{N}(r, a_j)}{T(r, f)} = \sum_{j=1}^{q} \bigl[1 - \Theta(a_j, f)\bigr].
+\]
+Therefore,
+\[
+\sum_{j=1}^{q} \Theta(a_j, f) \le 2.
+\]
+This shows that for every positive integer $n$, $\Theta(a, f) &gt; \frac{1}{n}$ for at most $2n - 1$ distinct values of $a$. Thus the values of $a$ for which $\Theta(a, f) &gt; 0$ may be arranged in a countable sequence $\{a_j\}$ in decreasing order of $\Theta(a, f)$ (taking first those with $\Theta(a, f) = 1$, then those with $\Theta(a, f) &gt; 1/2$, then those with $\Theta(a, f) &gt; 1/3$, and so on). Since $\sum_{j=0}^{q} \Theta(a_j, f) \le 2$ for every finite $q$, it follows that
+\[
+\sum_{a} \bigl\{\delta(a, f) + \theta(a, f)\bigr\} \le \sum_{a} \Theta(a, f) \le 2. 
+\] <span class="qed">□</span></div>
+<h4 class="note-h4">Deductions</h4>
+<ol class="note-list"><li>Suppose that the equation $f(z) = a$ has no roots (or more generally $N(r, a) = o(T(r, f))$). Then $\delta(a, f) = 1$. By the Deficiency Relation, there can be at most two distinct such values $a$ (Picard's Theorem), or more generally at most two distinct values $a$ for which $\delta(a, f) &gt; \frac{2}{3}$.</li><li>Suppose that the value $a$ is such that the equation $f(z) = a$ has only multiple roots. Then $\overline{N}(r, a) \le \frac{1}{2} N(r, a) \le \frac{1}{2} T(r, f) + O(1)$, so
+    \[
+    \limsup_{r \to \infty} \frac{\overline{N}(r, a)}{T(r, f)} \le \frac{1}{2}
+    \implies \Theta(a, f) = 1 - \limsup_{r \to \infty} \frac{\overline{N}(r, a)}{T(r, f)} \ge \frac{1}{2}.
+    \]
+    By the Deficiency Relation, there can be at most $4$ distinct such values $a$.</li></ol>
+        </section><section id="deficient-functions-and-small-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.5</span> <span class="sec-title">Deficient Functions and Small Functions</span><a class="sec-link" href="#deficient-functions-and-small-functions" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Small Function and Deficient Function).</strong> Let $f(z)$ and $a(z)$ be meromorphic functions in the complex plane, with $f(z)$ transcendental. If $T(r, a) = S(r, f)$ (i.e., $T(r, a) = o(T(r, f))$ as $r \to \infty$, possibly outside a set of finite linear measure), then $a(z)$ is called a <strong>small function</strong> of $f(z)$. We denote the deficiency of $a(z)$ with respect to $f(z)$ by
+\[
+\delta(a, f) = \liminf_{r \to \infty} \frac{m\!\left(r, \frac{1}{f - a}\right)}{T(r, f)}.
+\]
+If $\delta(a, f) &gt; 0$, then $a(z)$ is called a <strong>deficient function</strong> of $f(z)$.</div>
+<p>Clearly $0 \le \delta(a, f) \le 1$. Indeed,
+\[
+m\!\left(r, \frac{1}{f - a}\right) \le T(r, f - a) + O(1) \le T(r, f) + T(r, a) + O(1) = T(r, f)\bigl[1 + o(1)\bigr] + O(1),
+\]
+so dividing by $T(r, f)$ and taking $\liminf_{r\to\infty}$ yields $\delta(a, f) \le 1$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Suppose $f(z)$ is a transcendental meromorphic function in the complex plane. Then $f(z)$ has at most countably many deficient functions, and
+\[
+\delta(\infty, f) + \sum_{a(z) \not\equiv \infty} \delta(a, f) \le 2,
+\]
+where the sum is taken over all small functions $a(z)$ of $f(z)$.</div>
+        </section><section id="idea-of-value-sharing" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Idea of Value Sharing</span><a class="sec-link" href="#idea-of-value-sharing" aria-label="Link to this section">#</a></h2>
+          <p>Let $f(z)$ and $g(z)$ be two non-constant meromorphic functions and let $a$ be a finite value.</p>
+<ul class="note-list"><li>We say that $f$ and $g$ <strong>share the value $a$ CM</strong> (counting multiplicities) provided that $f - a$ and $g - a$ have the same zeros with the same multiplicities.</li><li>We say that $f$ and $g$ <strong>share the value $a$ IM</strong> (ignoring multiplicities) provided that $f - a$ and $g - a$ have the same zeros ignoring multiplicities.</li><li>We say that $f$ and $g$ <strong>share $\infty$ CM</strong> (resp. <strong>IM</strong>) if $\frac{1}{f}$ and $\frac{1}{g}$ share $0$ CM (resp. IM).</li></ul>
+<div class="thm-box"><strong>Theorem (Theorem 1).</strong> Let $f$ and $g$ be two non-constant polynomials and let $a$ be a finite complex number. If $f$ and $g$ share $a$ CM, then there exists a non-zero constant $k$ such that
+\[
+f - a \equiv k(g - a).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider the function $H = \dfrac{f - a}{g - a}$. Clearly $H$ has neither zeros nor poles anywhere in $\mathbb{C}$ (and is a rational function). Hence $H$ is a constant, say $k$. Since $f$ is not constant, $k \neq 0$. Therefore $f - a \equiv k(g - a)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> Let $f$ and $g$ be two non-constant polynomials and let $a$ be a finite complex number. If $f$ and $g$ share $a$ CM, and if there exists a point $\alpha$ such that $f(\alpha) = g(\alpha) \neq a$, then $f \equiv g$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the previous theorem, $f - a \equiv k(g - a)$. Evaluating at $\alpha$ gives $f(\alpha) - a = k(g(\alpha) - a)$. Since $f(\alpha) = g(\alpha) \neq a$, we obtain $k = 1$, and hence $f \equiv g$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 2).</strong> Let $f$ and $g$ be two non-constant polynomials and let $a, b$ be distinct finite complex numbers. If $f$ and $g$ share $a$ and $b$ IM, then $f \equiv g$.</div>
+<p> <em>Proof sketch (as begun in lecture notes):</em> Without loss of generality assume $p = \deg(f) \ge \deg(g) = q$ and consider the polynomial $H = f'(f - g)$. <em>(The handwritten notes continue on p. 32 directly to the five-value sharing reduction below.)</em></p>
+        </section><section id="reduction-for-five-value-sharing-im" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Reduction for Five-Value Sharing (IM)</span><a class="sec-link" href="#reduction-for-five-value-sharing-im" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $f$ and $g$ share five distinct values $a_1, a_2, a_3, a_4, a_5 = \infty$ IM (choose a finite value $a \notin \{a_1, a_2, a_3, a_4\}$). Define
+\[
+F(z) = \frac{1}{f(z) - a}, \qquad G(z) = \frac{1}{g(z) - a}, \qquad b_j = \frac{1}{a_j - a} \;\; (j = 1, 2, 3, 4), \qquad b_5 = 0.
+\]
+Then $F$ and $G$ share the five finite values $b_j$ ($j = 1, 2, 3, 4, 5$) IM:</p>
+<ul class="note-list"><li>$F(z)$ and $G(z)$ share $b_j$ ($j = 1, 2, 3, 4$) if and only if $\frac{1}{f-a}$ and $\frac{1}{g-a}$ share $\frac{1}{a_j - a}$, i.e., if and only if $f = a_j$ and $g = a_j$ have the same solutions.</li><li>$F$ and $G$ share $b_5 = 0$ if and only if $\frac{F}{1+Fa}$ and $\frac{G}{1+Ga}$ share $0$, i.e., if and only if $\frac{1+Fa}{F} = \frac{1}{F} + a$ and $\frac{1+Ga}{G} = \frac{1}{G} + a$ share $\infty$, i.e., if and only if $f$ and $g$ share $\infty$.</li></ul>
+<p>By the five-value theorem for finite values, $F(z) \equiv G(z)$, and hence $f(z) \equiv g(z)$.</p>
+<div class="thm-box"><strong>Remark.</strong> The condition that $f$ and $g$ share <em>five</em> values IM in Nevanlinna's Five-Value Theorem cannot be weakened to <em>four</em> values IM. For example, $f(z) = e^z$ and $g(z) = e^{-z}$ share the four values $0, 1, -1, \infty$ IM, yet $f(z) \not\equiv g(z)$.</div>
+        </section><section id="milloux-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Milloux's Theorem</span><a class="sec-link" href="#milloux-s-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Lemma (Lemma on the Logarithmic Derivative).</strong> Let $f(z)$ be a non-constant meromorphic function in the complex plane.
+
+
+<ul class="note-list"><li>If the order of $f(z)$ is finite, then $m\!\left(r, \dfrac{f'}{f}\right) = O(\log r)$ as $r \to \infty$.</li><li>If the order of $f(z)$ is infinite, then $m\!\left(r, \dfrac{f'}{f}\right) = O\bigl(\log(r\, T(r, f))\bigr)$ as $r \to \infty$, $r \notin E_0$, where $E_0$ is a set whose linear measure is not greater than $2$.</li></ul></div>
+<div class="thm-box"><strong>Theorem (Milloux's Theorem).</strong> Suppose $f(z)$ is a non-constant meromorphic function in the complex plane, $\ell$ is a positive integer, and
+\[
+\psi(z) = \sum_{i=0}^{\ell} a_i(z) f^{(i)}(z),
+\]
+where $a_0(z), a_1(z), \dots, a_\ell(z)$ are small functions of $f(z)$. Then
+\[
+m\!\left(r, \frac{\psi}{f}\right) = S(r, f)
+\qquad\text{and}\qquad
+T(r, \psi) \le (\ell + 1) T(r, f) + S(r, f).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We first consider the special case $\psi(z) = f^{(\ell)}(z)$ and prove the result by induction on $\ell$.
+
+For $\ell = 1$, we already have $m\!\left(r, \frac{f'}{f}\right) = S(r, f)$ by the lemma above.
+
+Suppose inductively that we have proved $m\!\left(r, \frac{f^{(\ell)}}{f}\right) = S(r, f)$ for some positive integer $\ell$. Then
+\[
+m(r, f^{(\ell)}) \le m\!\left(r, \frac{f^{(\ell)}}{f}\right) + m(r, f) = S(r, f) + m(r, f).
+\]
+Also, if $f(z)$ has a pole of order $k$ at $\alpha$, then $f^{(\ell)}(z)$ has a pole of order $k + \ell \le (\ell + 1)k$ at $\alpha$, so
+\[
+N(r, f^{(\ell)}) \le (\ell + 1) N(r, f).
+\]
+Hence
+$$\begin{aligned}
+T(r, f^{(\ell)})
+&amp;= m(r, f^{(\ell)}) + N(r, f^{(\ell)}) \\
+&amp;\le m(r, f) + S(r, f) + (\ell + 1) N(r, f) \\
+&amp;\le (\ell + 1) m(r, f) + (\ell + 1) N(r, f) + S(r, f) \\
+&amp;= (\ell + 1) T(r, f) + S(r, f).
+\end{aligned}$$
+This proves the second inequality for $\psi(z) = f^{(\ell)}(z)$. Now, by the lemma applied to $f^{(\ell)}$,
+\[
+m\!\left(r, \frac{f^{(\ell+1)}}{f^{(\ell)}}\right) = S(r, f^{(\ell)}) = o\bigl(T(r, f^{(\ell)})\bigr) = o\bigl(T(r, f)\bigr) = S(r, f),
+\]
+since $T(r, f^{(\ell)}) \le (\ell + 1)T(r, f) + o(T(r, f))$. Therefore,
+\[
+m\!\left(r, \frac{f^{(\ell+1)}}{f}\right) \le m\!\left(r, \frac{f^{(\ell+1)}}{f^{(\ell)}}\right) + m\!\left(r, \frac{f^{(\ell)}}{f}\right) = S(r, f) + S(r, f) = S(r, f).
+\]
+This completes the induction for the case $\psi(z) = f^{(\ell)}(z)$.
+
+ 
+ <strong>General case:</strong> For $\psi(z) = \sum_{i=0}^{\ell} a_i(z) f^{(i)}(z)$, we have
+$$\begin{aligned}
+m\!\left(r, \frac{\psi(z)}{f}\right)
+&amp;\le \sum_{i=0}^{\ell} m\!\left(r, \frac{a_i f^{(i)}(z)}{f}\right) + \log(\ell + 1) \\
+&amp;\le \sum_{i=0}^{\ell} \left[m(r, a_i(z)) + m\!\left(r, \frac{f^{(i)}}{f}\right)\right] + \log(\ell + 1) \\
+&amp;= \sum_{i=0}^{\ell} S(r, f) + O(1) = S(r, f).
+\end{aligned}$$
+Further,
+\[
+m(r, \psi) \le m\!\left(r, \frac{\psi}{f}\right) + m(r, f) = S(r, f) + m(r, f).
+\]
+Also, if $f(z)$ has a pole of order $k$ at $\alpha$ and $a_i(z)$ has a pole of order at most $q$ there, then $\psi(z)$ has a pole of order at most $(k + \ell) + q \le (\ell + 1)k + q$ at $\alpha$. Hence
+\[
+N(r, \psi) \le (\ell + 1) N(r, f) + \sum_{i=0}^{\ell} N(r, a_i) \le (\ell + 1) N(r, f) + S(r, f).
+\]
+Adding the bounds for $m(r, \psi)$ and $N(r, \psi)$ yields
+\[
+T(r, \psi) = m(r, \psi) + N(r, \psi) \le m(r, f) + S(r, f) + (\ell + 1) N(r, f) + S(r, f) \le (\ell + 1) T(r, f) + S(r, f). 
+\] <span class="qed">□</span></div>
+        </section><section id="milloux-s-second-fundamental-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Milloux's Second Fundamental Theorem</span><a class="sec-link" href="#milloux-s-second-fundamental-theorem" aria-label="Link to this section">#</a></h3>
+          <p>Milloux showed that in the Second Fundamental Theorem we can replace counting functions for certain roots of $f(z) = a$ by roots of $\psi(z) = b$, where $\psi(z) = \sum_{i=0}^{\ell} a_i(z) f^{(i)}(z)$.</p>
+<div class="thm-box"><strong>Theorem (Milloux's Second Fundamental Theorem).</strong> Suppose that $f(z)$ is meromorphic and non-constant in the plane and $\psi(z) = \sum_{i=0}^{\ell} a_i(z) f^{(i)}(z)$ is non-constant (with $a_i$ small functions of $f$). Then
+\[
+T(r, f) \le \overline{N}(r, f) + N\!\left(r, \frac{1}{f}\right) + \overline{N}\!\left(r, \frac{1}{\psi - 1}\right) - N_0\!\left(r, \frac{1}{\psi'}\right) + S(r, f),
+\]
+where in $N_0\!\left(r, \frac{1}{\psi'}\right)$ only zeros of $\psi'(z)$ not corresponding to repeated roots of $\psi(z) = 1$ are counted.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Applying the Second Fundamental Theorem to $\psi(z)$ with the values $\infty, 0, 1$, we obtain
+$$
+m(r, \psi) + m\!\left(r, \frac{1}{\psi}\right) + m\!\left(r, \frac{1}{\psi - 1}\right) \le 2T(r, \psi) - N_1(r, \psi) + S(r, \psi).
+$$
+Now, by the First Fundamental Theorem applied to $\psi$ and $\psi - 1$,
+$$\begin{aligned}
+2T(r, \psi) - N_1(r, \psi)
+&amp;= \bigl[m(r, \psi) + N(r, \psi)\bigr] + \left[m\!\left(r, \frac{1}{\psi - 1}\right) + N\!\left(r, \frac{1}{\psi - 1}\right) + O(1)\right]  \\
+&amp;\qquad - 2N(r, \psi) + N(r, \psi') - N\!\left(r, \frac{1}{\psi'}\right). 
+\end{aligned}$$
+Since at a pole of $\psi(z)$ of order $k$, $\psi'(z)$ has a pole of order $k + 1$, we have
+$$
+N(r, \psi') - N(r, \psi) = \overline{N}(r, \psi) \le \overline{N}(r, f) + \sum_{i=0}^{\ell} \overline{N}(r, a_i) \le \overline{N}(r, f) + S(r, f).
+$$
+Further, at a zero of $\psi(z) - 1$ of order $l$, $\psi'(z)$ has a zero of order $l - 1$, so that
+$$
+N\!\left(r, \frac{1}{\psi - 1}\right) - N\!\left(r, \frac{1}{\psi'}\right) = \overline{N}\!\left(r, \frac{1}{\psi - 1}\right) - N_0\!\left(r, \frac{1}{\psi'}\right).
+$$
+Also, since $T(r, \psi) \le (\ell + 1)T(r, f) + S(r, f)$,
+$$
+S(r, \psi) = o\bigl(T(r, \psi)\bigr) = o\bigl(T(r, f)\bigr) = S(r, f).
+$$
+Combining <span class="eqref">(milloux i)</span>–<span class="eqref">(milloux v)</span> yields
+$$\begin{aligned}
+m\!\left(r, \frac{1}{\psi}\right)
+&amp;\le N\!\left(r, \frac{1}{\psi - 1}\right) - N\!\left(r, \frac{1}{\psi'}\right) + N(r, \psi') - N(r, \psi) + S(r, \psi) \\
+&amp;\le \overline{N}\!\left(r, \frac{1}{\psi - 1}\right) - N_0\!\left(r, \frac{1}{\psi'}\right) + \overline{N}(r, f) + S(r, f).
+\end{aligned}$$
+Finally, by the First Fundamental Theorem and Milloux's Theorem,
+$$\begin{aligned}
+T(r, f)
+&amp;= T\!\left(r, \frac{1}{f}\right) + O(1)
+= m\!\left(r, \frac{1}{f}\right) + N\!\left(r, \frac{1}{f}\right) + O(1) \\
+&amp;\le m\!\left(r, \frac{1}{\psi}\right) + m\!\left(r, \frac{\psi}{f}\right) + N\!\left(r, \frac{1}{f}\right) + O(1) \\
+&amp;\le \overline{N}\!\left(r, \frac{1}{\psi - 1}\right) - N_0\!\left(r, \frac{1}{\psi'}\right) + \overline{N}(r, f) + S(r, f) + S(r, f) + N\!\left(r, \frac{1}{f}\right) + O(1) \\
+&amp;= \overline{N}(r, f) + N\!\left(r, \frac{1}{f}\right) + \overline{N}\!\left(r, \frac{1}{\psi - 1}\right) - N_0\!\left(r, \frac{1}{\psi'}\right) + S(r, f). 
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="elliptic-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Elliptic Functions</span><a class="sec-link" href="#elliptic-functions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Periodic Function).</strong> Let $f(z)$ be a single-valued analytic function. If there exists a non-zero constant $\omega$ (real or complex) such that for every $z$ in the domain of regularity of $f(z)$, $z + \omega$ also belongs to the domain and
+\[
+f(z + \omega) = f(z),
+\]
+then $f(z)$ is said to be <strong>periodic</strong>, and the number $\omega$ is called a <strong>period</strong> of $f(z)$.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$\sin z$ and $\cos z$ are periodic with period $2\pi$ in the entire complex plane.</li><li>$e^z$ is periodic with period $2\pi i$.</li></ol></div>
+<div class="thm-box"><strong>Remark.</strong> If $\omega$ is a period of $f(z)$, then so is $n\omega$ ($n = \pm 1, \pm 2, \dots$; in particular $-\omega$). If $\omega_1$ and $\omega_2$ are any two periods of $f(z)$, then $\omega_1 + \omega_2$ is also a period, and more generally $m\omega_1 + n\omega_2$ is a period for all integers $m, n \in \mathbb{Z}$.</div>
+<div class="thm-box"><strong>Definition (Primitive (Fundamental) Period).</strong> If $\omega$ is a period of $f(z)$ such that no submultiple of $\omega$ is a period of $f(z)$, then $\omega$ is called a <strong>fundamental</strong> (or <strong>primitive</strong>) <strong>period</strong> of $f(z)$.</div>
+<p>For example, $\sin z$ has the fundamental period $2\pi$, and $e^z$ has the fundamental period $2\pi i$ <em>(clerical fix: the handwritten notes wrote $2\pi$ instead of $2\pi i$ for $e^z$)</em>.</p>
+<div class="thm-box"><strong>Definition (Simple Periodic Function).</strong> A periodic function which has only one primitive (fundamental) period (up to sign) is said to be a <strong>simple periodic function</strong>. For example, $\sin z$ and $\cos z$ are simple periodic functions with primitive period $2\pi$.</div>
+<div class="thm-box"><strong>Definition (Congruent Points — Simple Periodic Case).</strong> Let $\omega$ be the primitive period of a simple periodic function $f(z)$. Two points $z_1$ and $z_2$ are called <strong>congruent points</strong> if their difference satisfies $z_1 - z_2 = n\omega$ for some integer $n$. In this case,
+\[
+f(z_1) = f(z_2 + n\omega) = f(z_2),
+\]
+i.e., at congruent points the functional values are equal.</div>
+<div class="thm-box"><strong>Definition (Doubly Periodic Function).</strong> A single-valued analytic function having two periods whose ratio is not real is called a <strong>doubly periodic function</strong>. That is, there exist two non-zero complex numbers $\omega_1, \omega_2$ such that $\operatorname{Im}(\omega_1/\omega_2) \neq 0$ and
+\[
+f(z + \omega_1) = f(z), \qquad f(z + \omega_2) = f(z)
+\]
+for all $z$ in the domain of $f(z)$. (Constant functions are trivially regarded as doubly periodic.)</div>
+<div class="thm-box"><strong>Definition (Primitive Pair of Periods).</strong> If $\omega_1$ and $\omega_2$ are two periods of a doubly periodic function $f(z)$ (with non-real ratio) such that every other period of $f(z)$ can be expressed as an integral linear combination $m\omega_1 + n\omega_2$ ($m, n \in \mathbb{Z}$), then $(\omega_1, \omega_2)$ is called a <strong>primitive</strong> (or <strong>fundamental</strong>) <strong>pair of periods</strong>.</div>
+<div class="thm-box"><strong>Definition (Elliptic Function).</strong> An analytic function $f(z)$ is said to be an <strong>elliptic function</strong> if:
+
+
+<ol class="note-list"><li>$f(z)$ is doubly periodic, and</li><li>$f(z)$ has no singular points other than poles in the finite complex plane (i.e., $f$ is meromorphic in $\mathbb{C}$).</li></ol>
+
+
+For example, every constant function is trivially an elliptic function.</div>
+<div class="thm-box"><strong>Definition (Congruent Points — Elliptic Case).</strong> Let $(\omega_1, \omega_2)$ be a pair of primitive periods of an elliptic function $f(z)$. We say that $z_2$ is <strong>congruent to $z_1$ modulo $(\omega_1, \omega_2)$</strong>, and write $z_2 \equiv z_1 \pmod{\omega_1, \omega_2}$, if
+\[
+z_2 - z_1 = m\omega_1 + n\omega_2
+\]
+for some integers $m, n \in \mathbb{Z}$. Equivalently, $z_2 = z_1 + m\omega_1 + n\omega_2$, and hence
+\[
+f(z_2) = f(z_1 + m\omega_1 + n\omega_2) = f(z_1),
+\]
+i.e., at congruent points the functional values are equal.</div>
+        </section><section id="geometrical-representation-of-periodicity-of-a-doubly-periodic-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Geometrical Representation of Periodicity of a Doubly Periodic Function</span><a class="sec-link" href="#geometrical-representation-of-periodicity-of-a-doubly-periodic-function" aria-label="Link to this section">#</a></h3>
+          <p>Let $(\omega_1, \omega_2)$ be a pair of primitive periods of a doubly periodic function $f(z)$, labeled so that $\operatorname{Im}(\omega_2/\omega_1) &gt; 0$. The numbers $n\omega_1$ ($n = 0, \pm 1, \pm 2, \dots$) are all periods of $f(z)$ lying on the line $L_1$ joining the origin $O$ and $\omega_1$. Similarly, the numbers $m\omega_2$ ($m = 0, \pm 1, \pm 2, \dots$) are all periods of $f(z)$ lying on the line $L_2$ joining the origin $O$ and $\omega_2$. Since $\operatorname{Im}(\omega_2/\omega_1) \neq 0$, the lines $L_1$ and $L_2$ are distinct.</p>
+<p>Through the points $n\omega_1$ draw lines parallel to $L_2$, and through the points $m\omega_2$ draw lines parallel to $L_1$. These two families of parallel lines intersect at the lattice points
+\[
+\Omega = n\omega_1 + m\omega_2 \qquad (n, m \in \mathbb{Z}),
+\]
+which are all periods of $f(z)$.</p>
+<figure class="note-fig"><img src="/notes/svg/advanced-complex-analysis-ii-db-msc-sem-iv_fig6.svg" alt="Figure 6 in Advanced Complex Analysis II" width="421" height="281" loading="lazy" decoding="async"></figure><p>The $z$-plane is thus divided by these lines into congruent parallelograms whose vertices are the period points of $f(z)$. Each such parallelogram is called a <strong>period parallelogram</strong>. When a point $z$ describes the fundamental parallelogram $OABC$ with vertices $0, \omega_1, \omega_1 + \omega_2, \omega_2$, the point $z + \Omega$ (where $\Omega = n\omega_1 + m\omega_2$) describes the parallelogram $PQRS$ with vertices
+\[
+\Omega, \qquad \Omega + \omega_1, \qquad \Omega + \omega_1 + \omega_2, \qquad \Omega + \omega_2.
+\]
+If $\alpha$ is a point in the parallelogram $OABC$, then $\alpha + \Omega$ lies in $PQRS$. This means that to any point $\beta$ in any one of the parallelograms there corresponds a congruent point $\alpha$ in $OABC$ (or in any other period parallelogram) such that $\beta - \alpha$ is a period of $f(z)$, and hence $f(z)$ assumes the same value (or exhibits the same singularity) at corresponding points in different parallelograms.</p>
+<p>Therefore, the behavior of an elliptic function $f(z)$ is completely determined by the knowledge of its values in one such parallelogram, say $OABC$ with vertices $0, \omega_1, \omega_1 + \omega_2, \omega_2$, which is called the <strong>fundamental period parallelogram</strong>.</p>
+        </section>

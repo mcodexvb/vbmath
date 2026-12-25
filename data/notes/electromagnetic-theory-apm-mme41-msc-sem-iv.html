@@ -1,0 +1,389 @@
+<section id="electrostatics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Electrostatics</span><a class="sec-link" href="#electrostatics" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="coulomb-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Coulomb's Law</span><a class="sec-link" href="#coulomb-s-law" aria-label="Link to this section">#</a></h3>
+          <p>Coulomb's law is the fundamental equation of electrostatics and describes the force between two point charges.</p>
+<p> <strong>Statement:</strong> The electric force between two point charges (repulsive for like charges and attractive for unlike charges, acting along the line joining them) is directly proportional to the product of the charges and inversely proportional to the square of the distance between them.</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig1.svg" alt="Figure 1 in Electromagnetic Theory" width="324" height="118" loading="lazy" decoding="async"></figure><p>If two point charges $q_1$ and $q_2$ are located at $\vec{r}_1$ and $\vec{r}_2$ with respect to the origin $O$, the force between them is
+\[
+  \vec{F}_c = k_e\,\frac{q_1 q_2}{|\vec{r}_2 - \vec{r}_1|^2}\,\hat{e},
+  \qquad \hat{e} = \frac{\vec{r}_2 - \vec{r}_1}{|\vec{r}_2 - \vec{r}_1|}.
+\]</p>
+<ul class="note-list"><li>In Gaussian units: $k_e = 1$.</li><li>In SI units: $k_e = \dfrac{1}{4\pi\epsilon_0} = 9 \times 10^9\;\text{N}\cdot\text{m}^2\text{C}^{-2}$, where $\epsilon_0 = 8.854 \times 10^{-12}\;\text{C}^2/\text{N}\cdot\text{m}^2$ (notes write $8.845 \times 10^{-12}$) is the permittivity of free space.</li></ul>
+<div class="thm-box"><strong>Remark (Continuous and Discrete Charge Distributions).</strong> For a volume charge density $\rho(\vec{r}') = n(\vec{r}')e$ (with $n$ the number of charges per unit volume centered at $\vec{r}'$), the force on a test charge $q$ at $\vec{r}$ is
+\[
+  \vec{F}_c = \frac{q}{4\pi\epsilon_0} \int_V \frac{\rho(\vec{r}')\,(\vec{r}-\vec{r}')}{|\vec{r}-\vec{r}'|^3}\,d^3 r'.
+\]
+Similarly, for a finite number of point charges $q_1,\dots,q_n$:
+\[
+  \vec{F}_c = \frac{q}{4\pi\epsilon_0} \sum_{i=1}^n \frac{q_i\,(\vec{r}-\vec{r}_i)}{|\vec{r}-\vec{r}_i|^3}.
+\]</div>
+        </section><section id="electric-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Electric Field</span><a class="sec-link" href="#electric-field" aria-label="Link to this section">#</a></h3>
+          <p>A charged particle feels a force due to a local <em>influence</em> (field) created by all other charged particles, which exists independently of the test charge $q$. The electric field is defined as the force per unit charge:
+\[
+  \vec{E}(\vec{r}) = \frac{\vec{F}(\vec{r})}{q} \iff \vec{F} = q\vec{E}.
+\]
+Using Coulomb's law:
+\[
+  \vec{E}(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int_V \frac{\rho(\vec{r}')\,(\vec{r}-\vec{r}')}{|\vec{r}-\vec{r}'|^3}\,d^3 r'.
+\]
+For static charges, time derivatives vanish ($\partial/\partial t = 0$).</p>
+        </section><section id="gauss-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Gauss's Law</span><a class="sec-link" href="#gauss-s-law" aria-label="Link to this section">#</a></h3>
+          <p>For a closed surface $S$ enclosing a total charge $q$, Gauss's law states:
+\[
+  \boxed{\oint_S \vec{E}(\vec{r}) \cdot d\vec{S}(\vec{r}) = \frac{q}{\epsilon_0}} \qquad \text{(Integral form)},
+\]
+where $d\vec{S}$ is the outward-drawn normal area element on $S$.</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig2.svg" alt="Figure 2 in Electromagnetic Theory" width="201" height="117" loading="lazy" decoding="async"></figure><p>Writing $q = \int_V \rho\,dV$ and applying Gauss's divergence theorem:
+\[
+  \int_V (\nabla\cdot\vec{E})\,dV = \int_V \frac{\rho}{\epsilon_0}\,dV.
+\]
+Since the volume $V$ is arbitrary, we obtain the differential form:
+\[
+  \boxed{\nabla\cdot\vec{E} = \frac{\rho}{\epsilon_0}} \qquad \text{(Differential form)}.
+\]</p>
+        </section><section id="electrostatic-scalar-potential-poisson-and-laplace-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Electrostatic Scalar Potential, Poisson and Laplace Equations</span><a class="sec-link" href="#electrostatic-scalar-potential-poisson-and-laplace-equations" aria-label="Link to this section">#</a></h3>
+          <p>Using $\nabla\!\left(\frac{1}{r}\right) = -\frac{\vec{r}}{r^3}$, we rewrite the electric field as
+\[
+  \vec{E}(\vec{r})
+  = \frac{1}{4\pi\epsilon_0}\int_V \rho(\vec{r}')\frac{\vec{r}-\vec{r}'}{|\vec{r}-\vec{r}'|^3}\,d^3 r'
+  = -\frac{1}{4\pi\epsilon_0}\int_V \rho(\vec{r}')\,\nabla\!\left(\frac{1}{|\vec{r}-\vec{r}'|}\right) d^3 r'.
+\]
+Since $\nabla$ acts only on the unprimed coordinates $\vec{r}$, it commutes with the integral:
+\[
+  \vec{E} = -\nabla\left[\frac{1}{4\pi\epsilon_0}\int_V \frac{\rho(\vec{r}')}{|\vec{r}-\vec{r}'|}\,d^3 r'\right].
+\]
+Thus we define the electrostatic scalar potential $\phi$:
+\[
+  \boxed{\vec{E} = -\nabla\phi,} \qquad \boxed{\phi(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int_V \frac{\rho(\vec{r}')}{|\vec{r}-\vec{r}'|}\,d^3 r'.}
+\]
+Substituting into Gauss's law $\nabla\cdot\vec{E} = \rho/\epsilon_0$ yields <strong>Poisson's equation</strong>:
+\[
+  \boxed{\nabla^2\phi = -\frac{\rho}{\epsilon_0}.}
+\]
+In free space (no charge, $\rho = 0$), this reduces to <strong>Laplace's equation</strong>:
+\[
+  \boxed{\nabla^2\phi = 0.}
+\]</p>
+        </section><section id="applications-of-gauss-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Applications of Gauss's Law</span><a class="sec-link" href="#applications-of-gauss-s-law" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Uniformly Charged Solid Sphere).</strong> Find the electric field outside a uniformly charged solid sphere of radius $R$ and total charge $q$.</div>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig3.svg" alt="Figure 3 in Electromagnetic Theory" width="262" height="154" loading="lazy" decoding="async"></figure><p>Consider a concentric spherical Gaussian surface $S$ of radius $r &gt; R$. By symmetry, $\vec{E}$ is uniform in magnitude and directed radially outward:
+\[
+  \oint_S \vec{E}\cdot d\vec{S} = E \oint_S dS = E\,(4\pi r^2) = \frac{q}{\epsilon_0}
+  \implies E = \frac{q}{4\pi\epsilon_0 r^2}, \qquad
+  \vec{E} = \frac{q}{4\pi\epsilon_0}\frac{\vec{r}}{r^3}.
+\]
+Hence the field outside behaves as if the entire charge were concentrated at the center.</p>
+<div class="thm-box"><strong>Example (Potential and Field on the Axis of a Circular Disc).</strong> Find the potential $\phi$ at a height $(0,0,z)$ above the center of a circular disc of radius $a$ carrying a charge $q$ uniformly distributed over its top surface.</div>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig4.svg" alt="Figure 4 in Electromagnetic Theory" width="191" height="166" loading="lazy" decoding="async"></figure><p>The charge density is $\rho = \frac{q}{\pi a^2}\delta(z')$ for $x^2+y^2\le a^2$, and $0$ elsewhere. Thus
+$$\begin{aligned}
+  \phi(0,0,z)
+  &amp;= \frac{1}{4\pi\epsilon_0}\int_0^a \int_0^{2\pi} \frac{q}{\pi a^2}\frac{r'\,dr'\,d\phi'}{\sqrt{r'^2+z^2}} \\
+  &amp;= \frac{2\pi q}{4\pi\epsilon_0\pi a^2}\left[\sqrt{r'^2+z^2}\right]_0^a
+   = \frac{q}{2\pi\epsilon_0 a^2}\!\left(\sqrt{a^2+z^2} - z\right).
+\end{aligned}$$
+The axial electric field is
+\[
+  E_z = -\frac{\partial\phi}{\partial z} = \frac{q}{2\pi\epsilon_0 a^2}\!\left(1 - \frac{z}{\sqrt{a^2+z^2}}\right).
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 6):</span>The handwritten notes mistakenly write $\sqrt{a^2-z^2}$ inside the denominator of $E_z$; the correct derivative of $\sqrt{a^2+z^2}$ gives $\sqrt{a^2+z^2}$. As $z\to\infty$, $E_z \to \frac{q}{4\pi\epsilon_0 z^2}$ (point charge).</p>
+<div class="thm-box"><strong>Example (Exponential Charge Cloud).</strong> The total charge within a sphere of radius $r$ in a charge cloud is given by
+\[
+  Q(r) = q\,\frac{r^2}{a^2}\!\left(e^{-r/a} - e^{-2r/a}\right).
+\]
+Determine the electric field $\vec{E}$, potential $\phi$, and charge density $\rho$.</div>
+<p> <strong>Electric field:</strong> By Gauss's law,
+\[
+  E(r)\,(4\pi r^2) = \frac{Q(r)}{\epsilon_0}
+  \implies E(r) = \frac{q}{4\pi\epsilon_0 a^2}\!\left(e^{-r/a} - e^{-2r/a}\right)\quad (\text{directed along }\hat{r}).
+\]
+<strong>Potential:</strong> Integrating from $\infty$ to $r$,
+\[
+  \phi(r) = -\int_\infty^r E\,dr
+  = -\frac{q}{4\pi\epsilon_0 a^2}\left[-a e^{-r/a} + \frac{a}{2}e^{-2r/a}\right]_\infty^r
+  = \frac{q}{4\pi\epsilon_0 a}\!\left(e^{-r/a} - \frac{1}{2}e^{-2r/a}\right).
+\]
+<strong>Charge density:</strong> Using $\nabla\cdot\vec{E} = \rho/\epsilon_0$ in spherical coordinates:
+\[
+  \rho(r) = \frac{\epsilon_0}{r^2}\frac{\partial}{\partial r}\!\left(r^2 E_r\right)
+  = \frac{q}{4\pi a^2 r}\left[\left(\frac{2}{r}-\frac{1}{a}\right)e^{-r/a} - \left(\frac{2}{r}-\frac{2}{a}\right)e^{-2r/a}\right].
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (pp. 7–8):</span>The handwritten notes use $\frac{1}{r}\frac{\partial}{\partial r}(r E_r)$ (missing a factor of $r$ in the spherical divergence) and obtain $\frac{q}{4\pi a^2}\bigl[e^{-r/a}(\frac{1}{r}-\frac{1}{a}) + e^{-2r/a}(\frac{2}{a}-\frac{1}{r})\bigr]$. Both $\vec{E}\to 0$ and $\phi\to 0$ as $r\to\infty$; $Q(r)\to 0$ as $r\to 0$.</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig5.svg" alt="Figure 5 in Electromagnetic Theory" width="268" height="179" loading="lazy" decoding="async"></figure></section><section id="electric-dipole" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Electric Dipole</span><a class="sec-link" href="#electric-dipole" aria-label="Link to this section">#</a></h2>
+          <p>An electric dipole consists of two equal and opposite charges $+q$ and $-q$ separated by a displacement $\vec{d}$ (from $-q$ to $+q$) that is small compared to the observation distance $D$ ($d \ll D$). The <em>electric dipole moment</em> is
+\[
+  \vec{p} = q\vec{d} \qquad (\text{SI unit: C}\cdot\text{m}).
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig6.svg" alt="Figure 6 in Electromagnetic Theory" width="328" height="32" loading="lazy" decoding="async"></figure></section><section id="torque-on-a-dipole" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Torque on a Dipole</span><a class="sec-link" href="#torque-on-a-dipole" aria-label="Link to this section">#</a></h3>
+          <p>In a spatially uniform electric field $\vec{E}$, the torque on the dipole is
+\[
+  \vec{\tau} = \vec{p}\times\vec{E} = q\vec{d}\times\vec{E} = \vec{d}\times(q\vec{E}) = \vec{d}\times\vec{F}.
+\]
+The torque tends to align $\vec{p}$ with $\vec{E}$ (orientation of lower potential energy).</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig7.svg" alt="Figure 7 in Electromagnetic Theory" width="123" height="86" loading="lazy" decoding="async"></figure><p>For a continuous charge distribution in a volume $V$, the dipole moment relative to observation point $\vec{r}$ is
+\[
+  \vec{p}(\vec{r}) = \int_V \rho(\vec{r}_0)\,(\vec{r}_0 - \vec{r})\,d^3 r_0.
+\]</p>
+        </section><section id="potential-and-field-of-an-electric-dipole" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Potential and Field of an Electric Dipole</span><a class="sec-link" href="#potential-and-field-of-an-electric-dipole" aria-label="Link to this section">#</a></h3>
+          <p>Place $-q$ at the origin $O$ and $+q$ at $\vec{d}$. At point $P$ (position $\vec{r}$):</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig8.svg" alt="Figure 8 in Electromagnetic Theory" width="174" height="110" loading="lazy" decoding="async"></figure><p>The potential at $P$ is
+\[
+  \phi(\vec{r}) = \frac{q}{4\pi\epsilon_0}\left(\frac{1}{|\vec{r}-\vec{d}|} - \frac{1}{|\vec{r}|}\right).
+\]
+Since $|\vec{d}| \ll |\vec{r}|$,
+\[
+  |\vec{r}-\vec{d}|^{-1} = \frac{1}{r}\left(1 + \frac{d^2}{r^2} - \frac{2\vec{r}\cdot\vec{d}}{r^2}\right)^{-1/2}
+  \approx \frac{1}{r}\left(1 + \frac{\vec{r}\cdot\vec{d}}{r^2}\right).
+\]
+Therefore,
+\[
+  \boxed{\phi(\vec{r}) \approx \frac{q}{4\pi\epsilon_0}\frac{\vec{r}\cdot\vec{d}}{r^3}
+  = \frac{\vec{p}\cdot\vec{r}}{4\pi\epsilon_0 r^3}
+  = -\vec{p}\cdot\nabla\!\left(\frac{1}{4\pi\epsilon_0 r}\right).}
+\]
+The dipole potential falls off as $1/r^2$, faster than the $1/r$ potential of a point charge. The corresponding electric field is
+\[
+  \vec{E} = -\nabla\phi = -\frac{1}{4\pi\epsilon_0}\nabla\!\left(\frac{\vec{p}\cdot\vec{r}}{r^3}\right)
+  = \frac{1}{4\pi\epsilon_0 r^3}\left[\frac{3(\vec{p}\cdot\vec{r})}{r^2}\vec{r} - \vec{p}\right].
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 12):</span>The notes write $\nabla(\vec{p}\cdot\vec{r}) = p\cos\theta\,\nabla(r)$; since $\vec{p}$ is constant, $\nabla(\vec{p}\cdot\vec{r}) = \vec{p}$ directly, giving the exact dipole field above.</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig9.svg" alt="Figure 9 in Electromagnetic Theory" width="321" height="65" loading="lazy" decoding="async"></figure></section><section id="electrostatics-in-dielectrics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Electrostatics in Dielectrics</span><a class="sec-link" href="#electrostatics-in-dielectrics" aria-label="Link to this section">#</a></h2>
+          <p>A <em>dielectric</em> is an electrical insulator containing no free charges that can be polarized by an applied electric field. Positive charges shift slightly with the field and negative charges opposite to it, inducing a net dipole moment per unit volume. The <em>polarization vector</em> is defined as
+\[
+  \boxed{\vec{P} = \lim_{\Delta V \to 0} \frac{\Delta\vec{p}}{\Delta V}.}
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> Wave polarization describes the orientation of oscillation (transverse waves such as light and gravitational waves exhibit polarization; longitudinal sound waves in fluids do not).</div>
+        </section><section id="gauss-s-law-in-dielectrics" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Gauss's Law in Dielectrics</span><a class="sec-link" href="#gauss-s-law-in-dielectrics" aria-label="Link to this section">#</a></h3>
+          <p>The bound (polarization) charge density is
+\[
+  \boxed{\rho_b = -\nabla\cdot\vec{P}.}
+\]
+With free charge density $\rho_f$, the total charge density is $\rho_{\text{total}} = \rho_b + \rho_f$. Gauss's law becomes
+\[
+  \nabla\cdot\vec{E} = \frac{\rho_b + \rho_f}{\epsilon_0} = \frac{\rho_f}{\epsilon_0} - \frac{\nabla\cdot\vec{P}}{\epsilon_0}
+  \implies \nabla\cdot(\vec{P} + \epsilon_0\vec{E}) = \rho_f.
+\]
+Defining the <em>electric displacement vector</em> $\vec{D} = \vec{P} + \epsilon_0\vec{E}$:
+\[
+  \boxed{\nabla\cdot\vec{D} = \rho_f,} \qquad \boxed{\vec{D} = \vec{P} + \epsilon_0\vec{E}.}
+\]</p>
+        </section><section id="poisson-and-laplace-equations-in-dielectrics" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Poisson and Laplace Equations in Dielectrics</span><a class="sec-link" href="#poisson-and-laplace-equations-in-dielectrics" aria-label="Link to this section">#</a></h3>
+          <p>For a linear, isotropic, homogeneous dielectric of permittivity $\epsilon$, $\vec{D} = \epsilon\vec{E}$. Hence
+\[
+  \nabla\cdot\vec{E} = \frac{\rho_f}{\epsilon} \implies \boxed{\nabla^2\phi = -\frac{\rho_f}{\epsilon}.}
+\]
+If there is no free charge ($\rho_f = 0$), $\nabla^2\phi = 0$.</p>
+<div class="thm-box"><strong>Example (Derivation of Poisson's Equation from $\phi(\vec{r})$).</strong> Starting from $\phi(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int_V \frac{\rho(\vec{r}_0)}{|\vec{r}-\vec{r}_0|}\,dV_0$, obtain $\nabla^2\phi = -\rho/\epsilon_0$.</div>
+<p> <strong>Proof:</strong> Taking $\vec{r}_0$ close to $\vec{r}$ so $\rho(\vec{r}_0) \simeq \rho(\vec{r})$ and $dV_0 \approx dV$:
+\[
+  \nabla\phi(\vec{r}) = -\frac{1}{4\pi\epsilon_0}\int_V \rho(\vec{r}_0)\frac{\vec{r}-\vec{r}_0}{|\vec{r}-\vec{r}_0|^3}\,dV_0.
+\]
+Taking the divergence and applying Gauss's divergence theorem:
+\[
+  \nabla^2\phi = -\frac{\rho}{4\pi\epsilon_0}\oint_S \frac{\vec{r}-\vec{r}_0}{|\vec{r}-\vec{r}_0|^3}\cdot\hat{n}\,dS
+  = -\frac{\rho}{4\pi\epsilon_0}(4\pi) = -\frac{\rho}{\epsilon_0},
+\]
+since the solid angle subtended by a closed surface at an interior point is $4\pi$.</p>
+        </section><section id="electrostatic-energy" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Electrostatic Energy</span><a class="sec-link" href="#electrostatic-energy" aria-label="Link to this section">#</a></h2>
+          <p>The work done in moving a test charge $q$ from $\vec{a}$ to $\vec{b}$ in a static electric field is
+\[
+  W = \int_{\vec{a}}^{\vec{b}} \vec{F}\cdot d\vec{l}
+    = -q\int_{\vec{a}}^{\vec{b}} \vec{E}\cdot d\vec{l}
+    = q\bigl[\phi(\vec{b}) - \phi(\vec{a})\bigr],
+\]
+which is path-independent, showing $\vec{E}$ is conservative. Setting $\phi(\infty)=0$, the work to bring $q$ from $\infty$ to $\vec{r}$ is $W = q\phi(\vec{r})$.</p>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig10.svg" alt="Figure 10 in Electromagnetic Theory" width="323" height="92" loading="lazy" decoding="async"></figure></section><section id="system-of-texorpdfstring-n" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">System of $n$</span><a class="sec-link" href="#system-of-texorpdfstring-n" aria-label="Link to this section">#</a></h3>
+          <p>n Point Charges
+Assembling charges one by one: $W_1 = 0$, $W_2 = \frac{1}{4\pi\epsilon_0}\frac{q_1 q_2}{r_{12}}$, $W_3 = \frac{q_3}{4\pi\epsilon_0}\bigl(\frac{q_1}{r_{13}} + \frac{q_2}{r_{23}}\bigr)$, etc. For $n$ charges (factor $\frac{1}{2}$ avoids double counting):
+\[
+  W = \frac{1}{2}\cdot\frac{1}{4\pi\epsilon_0}\sum_{i=1}^n \sum_{\substack{j=1\\ j\ne i}}^n \frac{q_i q_j}{r_{ij}}
+    = \frac{1}{2}\sum_{i=1}^n q_i\,\phi(\vec{r}_i).
+\]</p>
+        </section><section id="continuous-charge-distribution" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Continuous Charge Distribution</span><a class="sec-link" href="#continuous-charge-distribution" aria-label="Link to this section">#</a></h3>
+          <p>\[
+  U = \frac{1}{2}\int_V \rho(\vec{r})\phi(\vec{r})\,dV
+    = \frac{\epsilon_0}{2}\int_V (\nabla\cdot\vec{E})\phi\,dV
+    = \frac{\epsilon_0}{2}\int_V \nabla\cdot(\phi\vec{E})\,dV - \frac{\epsilon_0}{2}\int_V \vec{E}\cdot(\nabla\phi)\,dV.
+\]
+By the divergence theorem, the surface integral $\oint_S \phi\vec{E}\cdot d\vec{S}$ vanishes as $S \to \infty$. Since $\vec{E}=-\nabla\phi$:
+\[
+  \boxed{U = \frac{\epsilon_0}{2}\int_V |\vec{E}|^2\,dV,}
+  \qquad \text{energy density: } u_E = \frac{dU}{dV} = \frac{1}{2}\epsilon_0 |\vec{E}|^2.
+\]</p>
+        </section><section id="magnetostatics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Magnetostatics</span><a class="sec-link" href="#magnetostatics" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="steady-current-and-equation-of-continuity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Steady Current and Equation of Continuity</span><a class="sec-link" href="#steady-current-and-equation-of-continuity" aria-label="Link to this section">#</a></h3>
+          <p>For slowly moving charges in a steady state, the current flowing into a volume $V$ bounded by $S$ is
+\[
+  I = \frac{dQ}{dt} = -\oint_S \rho\vec{v}\cdot d\vec{S} = -\oint_S \vec{J}\cdot d\vec{S},
+\]
+where $\vec{J} = \rho\vec{v}$ is the current density. By the divergence theorem,
+\[
+  \int_V (\nabla\cdot\vec{J})\,dV = -\frac{\partial}{\partial t}\int_V \rho\,dV
+  \implies \boxed{\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) = 0.}
+\]
+In steady state ($\partial\rho/\partial t = 0$), $\nabla\cdot\vec{J} = 0$.</p>
+        </section><section id="ohm-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Ohm's Law</span><a class="sec-link" href="#ohm-s-law" aria-label="Link to this section">#</a></h3>
+          <p>For a uniform conductor of length $l$, cross-sectional area $a$, and resistivity $\rho_c$:
+\[
+  V = IR, \qquad R = \frac{\rho_c l}{a}, \qquad E = \frac{V}{l} = \frac{\rho_c I}{a} = \rho_c |\vec{J}|.
+\]
+Hence, for an isotropic homogeneous conductor (electric field is <em>longitudinal</em> along the wire):
+\[
+  \boxed{\vec{J} = \sigma_c \vec{E},} \qquad \sigma_c = \frac{1}{\rho_c}\;\text{(conductivity)}.
+\]
+In steady state ($\nabla\cdot\vec{J}=0$), Ohm's law implies $\nabla\cdot\vec{E}=0 \implies \nabla^2\phi=0$.</p>
+        </section><section id="magnetic-force-lorentz-force" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Magnetic Force (Lorentz Force)</span><a class="sec-link" href="#magnetic-force-lorentz-force" aria-label="Link to this section">#</a></h3>
+          <p>When a charge $q$ moves with velocity $\vec{v}$ in a magnetic field $\vec{B}$, the magnetic (Lorentz) force is $\vec{F}_m = q\vec{v}\times\vec{B}$ (SI). The total electromagnetic force is:
+\[
+  \vec{F} = q(\vec{E} + \vec{v}\times\vec{B}) \;\text{[SI]}, \qquad
+  \vec{F} = q\!\left(\vec{E} + \frac{1}{c}\vec{v}\times\vec{B}\right) \;\text{[Gaussian]}.
+\]</p>
+        </section><section id="amp-ere-s-circuital-law-and-maxwell-s-extension" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Amp‘ere’s Circuital Law and Maxwell's Extension</span><a class="sec-link" href="#amp-ere-s-circuital-law-and-maxwell-s-extension" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig11.svg" alt="Figure 11 in Electromagnetic Theory" width="357" height="120" loading="lazy" decoding="async"></figure><p>For steady currents (no time-varying $\vec{E}$):
+\[
+  \boxed{\nabla\times\vec{B} = \mu_0\vec{J}} \;\text{(differential)}, \qquad
+  \boxed{\oint_C \vec{B}\cdot d\vec{l} = \mu_0 \int_S \vec{J}\cdot\hat{n}\,dS} \;\text{(integral, by Stokes' theorem)}.
+\]
+<strong>Limitations of original Amp‘ere’s law:</strong></p>
+<ol class="note-list"><li>Taking divergence gives $\nabla\cdot(\nabla\times\vec{B}) = 0 \implies \nabla\cdot\vec{J} = 0$, contradicting the continuity equation $\nabla\cdot\vec{J} = -\partial\rho/\partial t \ne 0$ in general.</li><li>In free space ($\vec{J}=0$), electromagnetic waves satisfy $\nabla\times\vec{B} = \frac{1}{c^2}\frac{\partial\vec{E}}{\partial t} = \mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t} \ne 0$.</li></ol>
+<p>Maxwell resolved this by adding the <em>displacement current</em> term:
+\[
+  \boxed{\nabla\times\vec{B} = \mu_0\vec{J} + \mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t}
+  = \mu_0\vec{J} + \frac{1}{c^2}\frac{\partial\vec{E}}{\partial t}} \qquad \text{(Maxwell--Amp\`ere law)}.
+\]</p>
+        </section><section id="magnetic-vector-potential-texorpdfstring-vec-a" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">Magnetic Vector Potential $\vec{A</span><a class="sec-link" href="#magnetic-vector-potential-texorpdfstring-vec-a" aria-label="Link to this section">#</a></h3>
+          <p>$ and Coulomb Gauge
+Since $\nabla\cdot\vec{B} = 0$ (no magnetic monopoles), we define the magnetic vector potential $\vec{A}$ by
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Substituting into Amp\`ere's law: $\nabla\times(\nabla\times\vec{A}) = \nabla(\nabla\cdot\vec{A}) - \nabla^2\vec{A} = \mu_0\vec{J}$. Imposing the <strong>Coulomb gauge condition</strong> $\nabla\cdot\vec{A} = 0$ gives
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+By analogy with Poisson's equation $\nabla^2\phi = -\rho/\epsilon_0$:
+\[
+  \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\int_V \frac{\vec{J}(\vec{r}_0)}{|\vec{r}-\vec{r}_0|}\,dV_0.
+\]</p>
+        </section><section id="biot-savart-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.6</span> <span class="sec-title">Biot–Savart Law</span><a class="sec-link" href="#biot-savart-law" aria-label="Link to this section">#</a></h3>
+          <p>Let $\vec{l} = \vec{r} - \vec{r}_0$, $l = |\vec{l}|$. Taking the curl of $\vec{A}$:
+\[
+  \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi}\int_V \nabla\times\!\left[\frac{\vec{J}(\vec{r}_0)}{l}\right] dV_0
+  = \frac{\mu_0}{4\pi}\int_V \nabla\!\left(\frac{1}{l}\right)\times\vec{J}(\vec{r}_0)\,dV_0
+  = \frac{\mu_0}{4\pi}\int_V \frac{\vec{J}(\vec{r}_0)\times\vec{l}}{l^3}\,dV_0,
+\]
+since $\nabla(1/l) = -\vec{l}/l^3$ and $\nabla\times\vec{J}(\vec{r}_0)=0$.</p>
+<div class="thm-box"><strong>Example (Parabolic Wire carrying Current $I$).</strong> A current $I$ flows through a wire shaped as a parabola of latus rectum $4a$. Calculate the magnetic field at the focus $S$.</div>
+<figure class="note-fig"><img src="/notes/svg/electromagnetic-theory-apm-mme41-msc-sem-iv_fig12.svg" alt="Figure 12 in Electromagnetic Theory" width="175" height="153" loading="lazy" decoding="async"></figure><p>By Biot–Savart for a line current, $\vec{B} = \frac{\mu_0}{4\pi}\int \frac{I\,d\vec{l}_0\times\vec{r}}{r^3}$ (directed out of the plane). Using $\sin\alpha = \frac{r\,d\theta}{dl_0}$ and the polar equation of the parabola $r(1-\cos\theta) = 2a$:
+\[
+  B = \frac{\mu_0 I}{4\pi}\int_0^{2\pi} \frac{d\theta}{r}
+    = \frac{\mu_0 I}{4\pi}\int_0^{2\pi} \frac{1-\cos\theta}{2a}\,d\theta
+    = \frac{\mu_0 I}{4\pi}\cdot\frac{2\pi}{2a}
+    = \boxed{\frac{\mu_0 I}{4a}.}
+\]</p>
+        </section><section id="magnetic-scalar-potential-and-proof-of-texorpdfstring-nabla-cdot-vec-b" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.7</span> <span class="sec-title">Magnetic Scalar Potential and Proof of $\nabla\cdot\vec{B</span><a class="sec-link" href="#magnetic-scalar-potential-and-proof-of-texorpdfstring-nabla-cdot-vec-b" aria-label="Link to this section">#</a></h3>
+          <p>=0$
+In current-free regions ($\vec{J}=0$), $\nabla\times\vec{B} = 0$, so there exists a scalar potential $\phi_m$ such that
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Since $\nabla\cdot\vec{B} = 0$, $\phi_m$ satisfies Laplace's equation $\nabla^2\phi_m = 0$.</p>
+<div class="thm-box"><strong>Example (Show $\nabla\cdot\vec{B}=0$ from Biot–Savart Law).</strong> Using $\nabla\cdot(\vec{A}\times\vec{C}) = -\vec{A}\cdot(\nabla\times\vec{C}) + \vec{C}\cdot(\nabla\times\vec{A})$ with $\vec{A}=\vec{J}(\vec{r}_0)$ and $\vec{C}=\frac{\vec{r}-\vec{r}_0}{|\vec{r}-\vec{r}_0|^3} = -\nabla\!\bigl(\frac{1}{|\vec{r}-\vec{r}_0|}\bigr)$:
+\[
+  \nabla\cdot\vec{B}
+  = \frac{\mu_0}{4\pi}\int_V \left[\vec{J}(\vec{r}_0)\cdot\left(\nabla\times\nabla\frac{1}{|\vec{r}-\vec{r}_0|}\right)
+    + \vec{C}\cdot\bigl(\nabla\times\vec{J}(\vec{r}_0)\bigr)\right] dV_0 = 0,
+\]
+since $\nabla\times\nabla f \equiv 0$ and $\vec{J}(\vec{r}_0)$ is independent of $\vec{r}$.</div>
+        </section><section id="electromagnetic-induction-maxwell-s-equations-and-energy" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Electromagnetic Induction, Maxwell's Equations, and Energy</span><a class="sec-link" href="#electromagnetic-induction-maxwell-s-equations-and-energy" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="faraday-s-law-of-electromagnetic-induction" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Faraday's Law of Electromagnetic Induction</span><a class="sec-link" href="#faraday-s-law-of-electromagnetic-induction" aria-label="Link to this section">#</a></h3>
+          <p>The induced emf $\mathcal{E}$ around a closed circuit $C$ bounding an open surface $S$ is equal to the negative rate of change of magnetic flux $\Phi = \int_S \vec{B}\cdot d\vec{S}$:
+\[
+  \mathcal{E} = -\frac{\partial\Phi}{\partial t}
+  \implies \boxed{\oint_C \vec{E}\cdot d\vec{l} = -\frac{\partial}{\partial t}\int_S \vec{B}\cdot d\vec{S}} \;\text{(integral form)}.
+\]
+By Stokes' theorem, since $S$ is arbitrary:
+\[
+  \boxed{\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}} \;\text{(differential form)}.
+\]</p>
+        </section><section id="maxwell-s-equations-and-time-dependent-potentials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Maxwell's Equations and Time-Dependent Potentials</span><a class="sec-link" href="#maxwell-s-equations-and-time-dependent-potentials" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+  \nabla\cdot\vec{E} &amp;= \frac{\rho}{\epsilon_0} \qquad\bigl(\text{or }\nabla^2\phi = -\rho/\epsilon_0\text{ in electrostatics}\bigr) &amp;&amp; \text{(Gauss's law)} \\
+  \nabla\cdot\vec{B} &amp;= 0 &amp;&amp; \text{(no magnetic monopoles)} \\
+  \nabla\times\vec{E} &amp;= -\frac{\partial\vec{B}}{\partial t} &amp;&amp; \text{(Faraday's law)} \\
+  \nabla\times\vec{B} &amp;= \mu_0\vec{J} + \mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t} = \mu_0\!\left(\vec{J} + \frac{\partial\vec{D}}{\partial t}\right) &amp;&amp; \text{(Amp\`ere--Maxwell law)}
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 31):</span>In equation 1, the parenthetical electrostatic form is written $\nabla\phi = -\rho/\epsilon_0$; the correct form is Poisson's equation $\nabla^2\phi = -\rho/\epsilon_0$.</p>
+<p>For time-dependent fields, $\nabla\cdot\vec{B}=0$ still allows $\vec{B} = \nabla\times\vec{A}$. Substituting into Faraday's law:
+\[
+  \nabla\times\vec{E} = -\frac{\partial}{\partial t}(\nabla\times\vec{A}) = -\nabla\times\frac{\partial\vec{A}}{\partial t}
+  \implies \nabla\times\!\left(\vec{E} + \frac{\partial\vec{A}}{\partial t}\right) = 0.
+\]
+Hence there exists a scalar potential $\phi$ such that
+\[
+  \boxed{\vec{E} = -\nabla\phi - \frac{\partial\vec{A}}{\partial t}.}
+\]</p>
+        </section><section id="magnetic-energy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Magnetic Energy</span><a class="sec-link" href="#magnetic-energy" aria-label="Link to this section">#</a></h3>
+          <p>Consider $n$ current loops with mutual/self-inductances $M_{jk} = M_{kj}$. The flux change in the $j$-th loop is $d\Phi_j = \sum_{k=1}^n M_{jk}\,dI_k$, inducing emf $\mathcal{E}_j = -\sum_{k=1}^n M_{jk}\frac{dI_k}{dt}$ (Lenz's law). The rate of work done on the system is
+\[
+  \frac{dW}{dt} = \sum_{j,k} I_j M_{jk}\frac{dI_k}{dt} = \frac{1}{2}\sum_{j,k} M_{jk}\frac{d}{dt}(I_j I_k).
+\]
+Integrating and using $\Phi_j = \int_{S_j} \vec{B}\cdot d\vec{S}_j = \oint_{C_j} \vec{A}\cdot d\vec{l}_j$:
+\[
+  W = \frac{1}{2}\sum_j \Phi_j I_j = \frac{1}{2}\int_V \vec{A}\cdot\vec{J}\,dV
+    = \frac{1}{2\mu_0}\int_V (\nabla\times\vec{B})\cdot\vec{A}\,dV.
+\]
+Using $(\nabla\times\vec{B})\cdot\vec{A} = \vec{B}\cdot(\nabla\times\vec{A}) - \nabla\cdot(\vec{A}\times\vec{B})$ and the divergence theorem:
+\[
+  W = \frac{1}{2\mu_0}\int_V B^2\,dV - \frac{1}{2\mu_0}\oint_S (\vec{A}\times\vec{B})\cdot d\vec{S}.
+\]
+As $S\to\infty$, $|\vec{A}\times\vec{B}|$ falls off as $l^{-5}$ or faster for a localized source, so the surface integral vanishes as $l^{-3}$ or faster:
+\[
+  \boxed{W = \frac{1}{2\mu_0}\int_V B^2\,dV,}
+  \qquad \text{magnetic energy density: } \boxed{\frac{B^2}{2\mu_0} = \frac{1}{2}\mu_0 H^2\;\;(\vec{B}=\mu_0\vec{H}).}
+\]</p>
+        </section><section id="poynting-s-theorem-and-poynting-vector" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Poynting's Theorem and Poynting Vector</span><a class="sec-link" href="#poynting-s-theorem-and-poynting-vector" aria-label="Link to this section">#</a></h3>
+          <p>The work done by the electromagnetic field on charge $dq = \rho\,dV$ moving with velocity $\vec{v}$ in time $dt$ is $dW = dq(\vec{E} + \vec{v}\times\vec{B})\cdot\vec{v}\,dt$. Since $\vec{v}\cdot(\vec{v}\times\vec{B}) = 0$:
+\[
+  \frac{dW}{dt} = \int_V (\vec{E}\cdot\vec{J})\,dV.
+\]
+Substituting $\vec{J} = \frac{1}{\mu_0}\nabla\times\vec{B} - \epsilon_0\frac{\partial\vec{E}}{\partial t}$ (Maxwell–Amp\`ere law) and using $\vec{E}\cdot(\nabla\times\vec{B}) = -\nabla\cdot(\vec{E}\times\vec{B}) + \vec{B}\cdot(\nabla\times\vec{E})$ together with Faraday's law $\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$:
+\[
+  \vec{E}\cdot\vec{J}
+  = -\frac{1}{2}\frac{\partial}{\partial t}\!\left(\epsilon_0 E^2 + \frac{B^2}{\mu_0}\right)
+    - \nabla\cdot\!\left(\frac{\vec{E}\times\vec{B}}{\mu_0}\right).
+\]
+Integrating over $V$ and applying the divergence theorem yields <strong>Poynting's Theorem</strong>:
+\[
+  \boxed{\frac{dW}{dt} = -\frac{\partial}{\partial t}\int_V \frac{1}{2}\!\left(\epsilon_0 E^2 + \frac{B^2}{\mu_0}\right) dV
+  - \oint_S \left(\frac{\vec{E}\times\vec{B}}{\mu_0}\right)\cdot d\vec{S}.}
+\]
+The vector
+\[
+  \boxed{\vec{S}_p = \frac{\vec{E}\times\vec{B}}{\mu_0}}
+\]
+is the <em>Poynting vector</em>, representing the electromagnetic energy flux (rate of energy transport per unit area) crossing the boundary surface $S$ out of the volume $V$.</p>
+        </section>

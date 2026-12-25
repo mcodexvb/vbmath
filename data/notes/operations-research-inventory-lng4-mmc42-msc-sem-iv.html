@@ -1,0 +1,396 @@
+<section id="model-1-purchase-model-with-instantaneous-replenishment-and-without-shortages" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Model 1: Purchase Model with Instantaneous Replenishment and Without Shortages</span><a class="sec-link" href="#model-1-purchase-model-with-instantaneous-replenishment-and-without-shortages" aria-label="Link to this section">#</a></h2>
+          
+<p> <strong>Overview of Models Covered:</strong></p>
+<ol class="note-list"><li>Purchase model with instantaneous replenishment and without shortages (EOQ).</li><li>Manufacturing model without shortages (finite replenishment rate $K &gt; r$).</li><li>Purchase model with instantaneous replenishment and with shortages (back-ordering).</li><li>Manufacturing model with shortages (finite replenishment rate $K &gt; r$ and back-ordering).</li></ol>
+<p> <em>[Margin note translated from Bengali, p. 1: Refers to models where replenishment/shortage does not occur instantaneously and takes finite time, or where inventory shortages are managed without immediate stock-out.]</em></p><p>Let us consider a manufacturer (or purchaser) who faces the problem of determining an optimum production/order quantity for each run for a single product and the optimum interval between successive runs under the following assumptions:</p>
+<ol class="note-list"><li>The demand is known and uniform, i.e., steady demand throughout the year.</li><li>All demand must be met without delay.</li><li>The planning period is $1$ year.</li><li>$Q$ is the lot size (order quantity) for each production run.</li><li>$D$ is the total number of units produced / supplied per time period (annual demand).</li><li>Production / supply of units is instantaneous (<em>instant/immediate</em>), i.e., replenishment occurs instantaneously whenever an order for replenishment is placed (EOQ).</li><li>$C_s$ is the setup / ordering cost per production run or order (the penalty for frequent replenishment).</li><li>$C_1$ is the holding (carrying) cost per unit in inventory per unit time (the penalty for excessive inventory/production).</li></ol>
+<figure class="note-fig"><img src="/notes/svg/operations-research-inventory-lng4-mmc42-msc-sem-iv_fig1.svg" alt="Fig.&amp;nbsp;1: Purchase model without shortages (instantaneous replenishment, equal cycle lengths t)." width="609" height="216" loading="lazy" decoding="async"><figcaption>Fig. 1: Purchase model without shortages (instantaneous replenishment, equal cycle lengths $t$).</figcaption></figure>
+  
+        </section><section id="mathematical-derivation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Mathematical Derivation</span><a class="sec-link" href="#mathematical-derivation" aria-label="Link to this section">#</a></h3>
+          <p>As soon as the level of inventory reaches zero, the item is replenished instantaneously; thus the cost of shortage is assumed to be infinite. Clearly,
+\[
+  D \cdot T = Q \quad \text{at } t = T, \qquad nt = 1\text{ year} \quad (D = \text{annual demand in units}).
+\]
+Let the total time period of $1$ year be divided into $n$ equal parts of length $t$. Taking quantity $Q$ on the vertical axis and time on the horizontal axis yields Fig. §1.. Since $n$ denotes the total number of runs per year, we have
+\[
+  nt = 1 \qquad \text{and} \qquad nQ = D.
+\]
+Total inventory over the time period $t$ equals the area of each triangle:
+\[
+  \text{Total inventory during } t = \frac{1}{2} Q t.
+\]
+Thus, the average inventory at any time during the period $t$ is
+\[
+  \text{Average inventory} = \frac{\frac{1}{2} Q t}{t} = \frac{1}{2} Q.
+\]
+Since each triangle in Fig. §1. over a period of $1$ year is identical, $\frac{1}{2} Q$ remains the average inventory over the entire year. Therefore:</p>
+<ul class="note-list"><li>Annual inventory holding cost:
+  \[
+    f(Q) = \frac{1}{2} Q C_1 \cdot 1 = \frac{1}{2} Q C_1.
+  \]</li><li>Annual setup (ordering) cost associated with each run:
+  \[
+    g(Q) = n C_s = \frac{D}{Q} C_s.
+  \]</li></ul>
+<p>The total variable inventory cost per year is
+\[
+  C_A(Q) = f(Q) + g(Q) = \frac{1}{2} Q C_1 + \frac{D}{Q} C_s.
+\]
+For an optimum value of $Q$, we set $\dfrac{dC_A}{dQ} = 0$:
+\[
+  \frac{1}{2} C_1 - \frac{D}{Q^2} C_s = 0 \implies Q^2 = \frac{2 D C_s}{C_1} \implies Q^* = \sqrt{\frac{2 D C_s}{C_1}}.
+\]
+Checking the second derivative for a minimum:
+\[
+  \frac{d^2 C_A}{dQ^2} = \frac{2 D C_s}{Q^3}.
+\]
+Evaluating at $Q = Q^* = \sqrt{\frac{2DC_s}{C_1}}$:
+\[
+  \left.\frac{d^2 C_A}{dQ^2}\right|_{Q=Q^*} = \frac{2 D C_s}{\left(\frac{2 D C_s}{C_1}\right)\sqrt{\frac{2 D C_s}{C_1}}} = \frac{C_1^{3/2}}{\sqrt{2 D C_s}} &gt; 0.
+\]
+Hence $C_A$ attains its minimum at $Q^*$. Substituting $Q^*$ into $C_A(Q)$:
+\[
+  C_A^* = \frac{1}{2} C_1 \sqrt{\frac{2 D C_s}{C_1}} + D C_s \sqrt{\frac{C_1}{2 D C_s}} = \frac{1}{2}\sqrt{2 D C_s C_1} + \frac{1}{2}\sqrt{2 D C_s C_1} = \sqrt{2 D C_s C_1}.
+\]
+The optimum number of orders per year $n^*$ and optimum cycle time $t^*$ are:
+\[
+  \frac{1}{t^*} = n^* = \frac{D}{Q^*} = \sqrt{\frac{D C_1}{2 C_s}}, \qquad t^* = \frac{Q^*}{D} = \sqrt{\frac{2 C_s}{D C_1}}.
+\]</p>
+<div class="thm-box thm-algorithmbox"><strong>Algorithm.</strong> Algorithm: Model 1 (EOQ Without Shortages)
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$D$</th><th>Annual demand in units</th></tr><tr><td>$C_s$</td><td>Ordering / setup cost per order</td></tr><tr><td>$C_1$</td><td>Carrying / holding cost per unit per year</td></tr><tr><td>$p$</td><td>Purchase price per unit</td></tr><tr><td>$Q$</td><td>Order size (lot size)</td></tr></table></div>
+<ul class="note-list"><li>Number of orders per year $= \dfrac{D}{Q} = n$,   Average inventory $= \dfrac{Q}{2}$.</li><li>Ordering cost per year $= \dfrac{D}{Q} C_s$,   Carrying cost per year $= \dfrac{Q}{2} C_1$,   Purchase cost per year $= Dp$.</li><li>Optimal order size (EOQ): $Q^* = \sqrt{\dfrac{2 C_s D}{C_1}}$.</li><li>Optimal number of orders per year: $n^* = \dfrac{D}{Q^*}$.</li><li>Time between successive orders: $t^* = \dfrac{Q^*}{D}$.</li></ul>
+</div>
+<div class="thm-box"><strong>Note (Effect of Linear Term in Setup Cost).</strong> In the EOQ problem, if the setup cost is $C_s + pQ$ instead of $C_s$, then there is no change in the optimum order quantity. The total annual cost becomes
+\[
+  C_A(Q) = f(Q) + g(Q) = \frac{1}{2} Q C_1 + \frac{D}{Q}(C_s + pQ) = \frac{1}{2} Q C_1 + \frac{D}{Q} C_s + \underbrace{pD}_{\text{constant}}.
+\]
+Since $pD$ is independent of $Q$, $\dfrac{dC_A}{dQ} = 0$ and $\left.\dfrac{d^2 C_A}{dQ^2}\right|_{Q=Q^*} &gt; 0$ yield the same $Q^* = \sqrt{\dfrac{2 D C_s}{C_1}}$.</div>
+        </section><section id="worked-problems-model-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Worked Problems (Model 1)</span><a class="sec-link" href="#worked-problems-model-1" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem (Goyenka Industry).</strong> Goyenka Industry needs $5400$ units/year of a bought-out component which will be used in its main product. The ordering cost is Rs. $250$/order and the carrying cost per unit per year is Rs. $30$. Find the EOQ, the number of orders per year, and the time between successive orders.</div>
+<p> <strong>Solution.</strong>
+Given $D = 5400$ units/year, $C_s = \text{Rs.~}250$/order, $C_1 = \text{Rs.~}30$/unit/year.
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s D}{C_1}} = \sqrt{\frac{2 \times 250 \times 5400}{30}} = \sqrt{500 \times 180} = \sqrt{90000} = 300\text{ units.} \\
+  \text{No.\ of orders/year} &amp;= \frac{D}{Q^*} = \frac{5400}{300} = 18. \\
+  \text{Time between orders} &amp;= \frac{Q^*}{D} = \frac{1}{18}\text{ year} = \frac{365}{18}\text{ days} \approx 20\text{ days (approx.).}
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Problem (Alpha Industry).</strong> Alpha Industry needs $15{,}000$ units/year of a bought-out component which will be used in its main product. The ordering cost is Rs. $125$/order and the carrying cost per unit per year is $20\%$ of the purchase price per unit. The purchase price per unit is Rs. $75$. Find the EOQ, number of orders per year, and time between successive orders.</div>
+<p> <strong>Solution.</strong>
+We have $D = 15{,}000$ units/year, $C_s = \text{Rs.~}125$/order, $p = \text{Rs.~}75$/unit, and
+\[
+  C_1 = 0.20 \times 75 = \text{Rs.~}15\text{/unit/year.}
+\]
+Therefore:
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s D}{C_1}} = \sqrt{\frac{2 \times 125 \times 15000}{15}} = \sqrt{250000} = 500\text{ units.} \\
+  \text{No.\ of orders/year} &amp;= \frac{D}{Q^*} = \frac{15000}{500} = 30. \\
+  \text{Time between successive orders} &amp;= \frac{Q^*}{D} = \frac{500}{15000} = 0.033\text{ year} = 0.4\text{ month} \approx 12\text{ days.}
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Problem (Textile Mill).</strong> A textile mill buys its raw material from a vendor. The annual demand of the raw material is $9000$ units. The ordering cost is Rs. $100$/order and the carrying cost is $20\%$ of the purchase price per unit per month, whereas the purchase price per unit is Rs. $1$. Find:
+
+
+<ol class="note-list"><li>EOQ,</li><li>Total cost with respect to EOQ,</li><li>Number of orders per year,</li><li>Time between two consecutive orders.</li></ol></div>
+<p> <strong>Solution.</strong>
+Given $D = 9000$ units/year, $C_s = \text{Rs.~}100$/order, $p = \text{Rs.~}1$/unit, and
+\[
+  C_1 = \text{Rs.~}0.2\text{/unit/month} = 12 \times 0.2 = \text{Rs.~}2.4\text{/unit/year.}
+\]</p>
+<ol class="note-list custom-list"><li>$\displaystyle Q^* = \sqrt{\frac{2 C_s D}{C_1}} = \sqrt{\frac{2 \times 100 \times 9000}{2.4}} = \sqrt{750000} = 866.03\text{ units} \approx 866\text{ units.}$</li><li><em>[Clerical correction: The handwritten note writes “$= 8660$ units (approx.)” on one line, which is a slip of an extra zero; the subsequent calculations correctly use $Q^* = 866$.]</em></li><li>$\displaystyle \text{Total cost} = \left(\frac{D}{Q^*}\right)C_s + \left(\frac{Q^*}{2}\right)C_1 + pD = \frac{9000}{866}\times 100 + \frac{866}{2}\times 2.4 + 1\times 9000$
+  \[
+    = 1039.26 + 1039.20 + 9000 = \text{Rs.~}11{,}078.46\text{/year.}
+  \]</li><li>$\displaystyle \text{No.\ of orders/year} = \frac{D}{Q^*} = \frac{9000}{866} = 10.39\text{ orders/year.}$</li><li>Time between two consecutive orders:
+  \[
+    \frac{Q^*}{D} = \frac{866}{9000} = 0.0962\text{ year} = 1.15\text{ months} \approx 34.5\text{ days (at }30\text{ days/month).}
+  \]</li></ol>
+<div class="thm-box"><strong>Problem (Foundry — Cost Comparison).</strong> The annual demand of an item in the stores of a foundry is $9000$ units. Its annual carrying cost is $15\%$ of the purchase price per year, where the purchase price is Rs. $20$/unit. The ordering cost is Rs. $15$/order. Presently the order size of the item is the average monthly demand of that item. Find the EOQ, compare its cost with the present ordering system, and find the corresponding cost advantage if it exists.</div>
+<p> <strong>Solution.</strong>
+Given $D = 9000$ units/year, $C_s = \text{Rs.~}15$/order, $p = \text{Rs.~}20$/unit, $C_1 = 0.15 \times 20 = \text{Rs.~}3$/unit/year.
+\[
+  Q^* = \sqrt{\frac{2 C_s D}{C_1}} = \sqrt{\frac{2 \times 15 \times 9000}{3}} = \sqrt{90000} = 300\text{ units.}
+\]
+Total annual cost under EOQ policy:
+\[
+  TC^* = \left(\frac{D}{Q^*}\right)C_s + \left(\frac{Q^*}{2}\right)C_1 + pD = \frac{9000}{300}\times 15 + \frac{300}{2}\times 3 + 20\times 9000 = \text{Rs.~}1{,}80{,}900\text{/year.}
+\]
+Under the present ordering system, order size $Q = \dfrac{9000}{12} = 750$ units. Total annual cost:
+\[
+  TC_{\text{present}} = \frac{9000}{750}\times 15 + \frac{750}{2}\times 3 + 20\times 9000 = 180 + 1125 + 180000 = \text{Rs.~}1{,}81{,}305\text{/year.}
+\]
+Since the EOQ total cost is less than the present ordering cost, the EOQ policy should be adopted. The cost advantage is
+\[
+  1{,}81{,}305 - 1{,}80{,}900 = \text{Rs.~}405\text{/year.}
+\]</p>
+<div class="thm-box"><strong>Problem (Quantity Discount Offer).</strong> The purchase manager currently follows an EOQ policy for an item in the stores of a company. The annual demand of the item is $1600$ units. Its carrying cost is $40\%$ of the unit cost, where the unit cost is Rs. $400$. The ordering cost is Rs. $500$/order. Recently, the vendor supplying the item offers a discount of $10\%$ on its unit cost if the order size is a minimum of $500$ units.
+
+
+<ol class="note-list"><li>Find the EOQ and the corresponding total cost per year.</li><li>Check whether the discount offer given by the vendor should be considered by the purchase manager.</li></ol></div>
+<p> <strong>Solution.</strong>
+Given $D = 1600$ units/year, $C_s = \text{Rs.~}500$/order, $p = \text{Rs.~}400$/unit.</p>
+<p> 
+ <strong>Current ordering system (no discount):</strong>
+$C_1 = 0.4 \times 400 = \text{Rs.~}160$/unit/year.
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s D}{C_1}} = \sqrt{\frac{2 \times 500 \times 1600}{160}} = \sqrt{10000} = 100\text{ units.} \\
+  TC^* &amp;= \frac{1600}{100}\times 500 + \frac{100}{2}\times 160 + 400\times 1600 = 8000 + 8000 + 640000 = \text{Rs.~}6{,}56{,}000\text{/year.}
+\end{aligned}$$</p>
+<p> <strong>Proposed ordering system (with $10\%$ discount):</strong>
+Minimum order size $Q = 500$ units. Discounted unit price:
+\[
+  p' = 400 - (0.10 \times 400) = \text{Rs.~}360\text{/unit}, \qquad C_1' = 0.4 \times 360 = \text{Rs.~}144\text{/unit/year.}
+\]
+Total annual cost under the proposed system:
+\[
+  TC_{\text{prop}} = \frac{1600}{500}\times 500 + \frac{500}{2}\times 144 + 360\times 1600 = 1600 + 36000 + 576000 = \text{Rs.~}6{,}13{,}600\text{/year.}
+\]
+<strong>Conclusion:</strong> Since $\text{Rs.~}6{,}13{,}600 &lt; \text{Rs.~}6{,}56{,}000$, the purchase manager should avail the $10\%$ discount by ordering $500$ units at a time instead of the EOQ of $100$ units (annual saving of Rs. $42{,}400$).</p>
+        </section><section id="unequal-cycle-lengths-and-general-planning-period" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Unequal Cycle Lengths and General Planning Period</span><a class="sec-link" href="#unequal-cycle-lengths-and-general-planning-period" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Note (Unequal Cycle Lengths).</strong> Consider an EOQ problem with uniform demand and several production runs of unequal lengths. All assumptions are the same as in the fundamental EOQ model except that the demand rate differs across cycles so that the successive cycle lengths are $t_1, t_2, \dots, t_n$, with
+\[
+  t_1 + t_2 + \dots + t_n = 1\text{ year.}
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/operations-research-inventory-lng4-mmc42-msc-sem-iv_fig2.svg" alt="Fig.&amp;nbsp;1(a): Inventory&amp;ndash;time diagram with unequal production cycle lengths t_1, t_2, , t_n." width="640" height="180" loading="lazy" decoding="async"><figcaption>Fig. 1(a): Inventory–time diagram with unequal production cycle lengths $t_1, t_2, \dots, t_n$.</figcaption></figure>
+  
+<p>The annual inventory cost is $C_A = f(Q) + g(Q)$, where
+\[
+  f(Q) = \frac{1}{2} Q C_1 t_1 + \frac{1}{2} Q C_1 t_2 + \dots + \frac{1}{2} Q C_1 t_n = \frac{1}{2} Q C_1 (t_1 + t_2 + \dots + t_n) = \frac{1}{2} Q C_1,
+\]
+and $g(Q) = n C_s = \dfrac{D}{Q} C_s$. Hence
+\[
+  C_A = \frac{1}{2} Q C_1 + \frac{D}{Q} C_s,
+\]
+which is identical to the fundamental EOQ problem. Thus:
+\[
+  Q^* = \sqrt{\frac{2 D C_s}{C_1}}, \qquad n^* = \frac{D}{Q^*} = \sqrt{\frac{D C_1}{2 C_s}}, \qquad t^* = \frac{1}{n^*} = \sqrt{\frac{2 C_s}{D C_1}}.
+\]
+<em>[Clerical correction: On p. 8 of the handwritten notes, $t_1^*$ was written as $\sqrt{DC_1/(2C_s)}$ instead of its reciprocal $\sqrt{2C_s/(DC_1)}$.]</em></p>
+<div class="thm-box"><strong>Corollary (General Planning Period $T$).</strong> If the total planning period is $T$ instead of $1$ year, then $nt = T$ and $nQ = D$. The total inventory cost over $T$ is
+\[
+  C_A = f(Q) + g(Q) = \frac{1}{2} Q C_1 T + \frac{D}{Q} C_s.
+\]
+Setting $\dfrac{dC_A}{dQ} = 0$ gives $\dfrac{1}{2} T C_1 - \dfrac{D C_s}{Q^2} = 0$, so:
+\[
+  Q^* = \sqrt{\frac{2 D C_s}{T C_1}}, \qquad n^* = \frac{D}{Q^*} = \sqrt{\frac{D T C_1}{2 C_s}}, \qquad t^* = \frac{T}{n^*} = \sqrt{\frac{2 C_s T}{D C_1}}.
+\]</div>
+        </section><section id="model-2-manufacturing-model-without-shortages" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Model 2: Manufacturing Model Without Shortages</span><a class="sec-link" href="#model-2-manufacturing-model-without-shortages" aria-label="Link to this section">#</a></h2>
+          <p>If a company manufactures an item which is required for its main product, the corresponding inventory model is called a <strong>manufacturing model</strong>. In this model, shortages are not permitted. The rate of consumption $r$ of the item is assumed to be uniform throughout the year. The item is produced and consumed simultaneously for a portion of the cycle time ($t_1$). During the remaining cycle time ($t_2$), only consumption takes place. The cost of production per unit is constant irrespective of production lot size.</p>
+<p>Unlike Model 1 where replenishment time is zero, here the rate of replenishment (production rate) is finite, say $K$ units per unit time with $K &gt; r$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-inventory-lng4-mmc42-msc-sem-iv_fig3.svg" alt="Fig.&amp;nbsp;2: Manufacturing model without shortages (finite production rate K &amp;gt; r)." width="569" height="225" loading="lazy" decoding="async"><figcaption>Fig. 2: Manufacturing model without shortages (finite production rate $K &gt; r$).</figcaption></figure>
+  
+        </section><section id="mathematical-derivation-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Mathematical Derivation</span><a class="sec-link" href="#mathematical-derivation-2" aria-label="Link to this section">#</a></h3>
+          <p>Each production cycle of length $t$ consists of two parts, $t_1$ and $t_2$, such that:</p>
+<ol class="note-list"><li>During period $t_1$, the item is produced at rate $K$ and simultaneously consumed at rate $r$, so inventory builds up at a constant rate of $(K - r)$ units per unit time.</li><li>During period $t_2$, production is discontinued and only consumption occurs, so inventory decreases at rate $r$ units per unit time.</li></ol>
+<p>Let $S$ be the maximum inventory level attained at the end of $t_1$. From Fig. §2.:
+$$\begin{aligned}
+  S &amp;= (K - r) t_1 \implies t_1 = \frac{S}{K - r}, \\
+  S &amp;= Q - r t_1 = Q - \frac{r S}{K - r} \implies S\left(1 + \frac{r}{K - r}\right) = Q \implies S = \left(\frac{K - r}{K}\right) Q, \\
+  S &amp;= r t_2 \implies t_2 = \frac{S}{r}.
+\end{aligned}$$
+The total inventory over cycle time $t = t_1 + t_2$ is the area of the first triangle: $\frac{1}{2} S (t_1 + t_2) = \frac{1}{2} S t$. Thus the average inventory during $t$ is $\frac{1}{2} S$.</p>
+<p>Hence the annual inventory holding cost is
+\[
+  f(Q) = \frac{1}{2} S C_1 = \frac{1}{2} \left(\frac{K - r}{K}\right) C_1 Q.
+\]
+The total cycle length is
+\[
+  t = t_1 + t_2 = \frac{S}{K - r} + \frac{S}{r} = \frac{S K}{r(K - r)} = \frac{K}{r(K - r)} \cdot \frac{Q(K - r)}{K} = \frac{Q}{r}.
+\]
+The setup cost per unit time is
+\[
+  g(Q) = \frac{C_s}{t_1 + t_2} = \frac{r C_s}{Q}.
+\]
+Therefore, the total annual variable cost is
+\[
+  C_A(Q) = f(Q) + g(Q) = \frac{1}{2}\left(\frac{K - r}{K}\right) C_1 Q + \frac{r C_s}{Q}.
+\]
+For optimum $Q$, set $\dfrac{dC_A}{dQ} = 0$:
+\[
+  \frac{1}{2}\left(\frac{K - r}{K}\right) C_1 - \frac{r C_s}{Q^2} = 0 \implies Q^2 = \frac{2 K r C_s}{(K - r) C_1},
+\]
+\[
+  Q^* = \sqrt{\frac{2 K r C_s}{(K - r) C_1}} = \sqrt{\frac{2 r C_s}{C_1\left(1 - \frac{r}{K}\right)}}.
+\]
+Clearly $\left.\dfrac{d^2 C_A}{dQ^2}\right|_{Q=Q^*} = \dfrac{2 r C_s}{(Q^*)^3} &gt; 0$, confirming a minimum. Furthermore,
+\[
+  n^* = \frac{r}{Q^*} \text{ (setups/year)}, \qquad t^* = \frac{1}{n^*} = \frac{Q^*}{r} \text{ (cycle time)}.
+\]</p>
+<div class="thm-box"><strong>Remark (Limiting Cases).</strong> If $K = r$, demand exactly matches production, so there is no inventory accumulation and no holding or setup cost ($C_1 = C_s = 0$). If $K \to \infty$ (instantaneous production rate), Model 2 reduces directly to Model 1.</div>
+<div class="thm-box thm-algorithmbox"><strong>Algorithm.</strong> Algorithm: Model 2 (Economic Batch Quantity / EBQ)
+Let $r$ = annual demand, $K$ = production rate ($K &gt; r$), $C_s$ = setup cost/setup, $C_1$ = carrying cost/unit/year, $p$ = production cost/unit.
+<ul class="note-list"><li>Economic Batch Quantity: $Q^* = \sqrt{\dfrac{2 r C_s}{C_1\left(1 - \frac{r}{K}\right)}}$.</li><li>Period of simultaneous production and consumption: $t_1^* = \dfrac{Q^*}{K}$.</li><li>Period of consumption only: $t_2^* = \dfrac{Q^*\left(1 - \frac{r}{K}\right)}{r} = \left(\dfrac{K - r}{r}\right) t_1^*$.</li><li>Cycle time: $t^* = t_1^* + t_2^*$.</li><li>Number of setups per year: $n^* = \dfrac{r}{Q^*}$.</li></ul>
+</div>
+        </section><section id="worked-problem-and-exercises-model-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Worked Problem and Exercises (Model 2)</span><a class="sec-link" href="#worked-problem-and-exercises-model-2" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem (Automobile Factory Gear — Worked).</strong> An automobile factory manufactures a particular type of gear within the factory for final assembly. Its demand rate is $14{,}000$ units/year, production rate is $35{,}000$ units/year, setup cost is Rs. $500$/setup, and carrying cost is Rs. $15$/unit/year. Find the EOQ (EBQ) and cycle time.</div>
+<p> <strong>Solution.</strong>
+Given $r = 14{,}000$ units/year, $K = 35{,}000$ units/year, $C_s = \text{Rs.~}500$/setup, $C_1 = \text{Rs.~}15$/unit/year.
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 r C_s}{C_1\left(1 - \frac{r}{K}\right)}} = \sqrt{\frac{2 \times 14000 \times 500}{15\left(1 - \frac{14000}{35000}\right)}} = \sqrt{\frac{14{,}000{,}000}{9}} \approx 1248\text{ units (approx.).} \\
+  t_1^* &amp;= \frac{Q^*}{K} = \frac{1248}{35000}\text{ year} \approx 13\text{ days (approx.).} \\
+  t_2^* &amp;= \left(\frac{K - r}{r}\right) t_1^* = \frac{35000 - 14000}{14000} \times \frac{1248}{35000}\text{ year} \approx 19.5\text{ days} \approx 20\text{ days (approx.).} \\
+  t^* &amp;= t_1^* + t_2^* = 13 + 20 = 33\text{ days (approx.).}
+\end{aligned}$$
+<em>[Clerical corrections: On p. 11 of the handwritten notes, the numerator inside the square root omits one zero ($1400$ instead of $14000$) though the answer $1248$ uses $14000$; also $13 + 20$ is miswritten as $23$ days instead of $33$ days.]</em></p>
+<div class="thm-box"><strong>Problem (Exercise — Low-Cost Bearing).</strong> A company manufactures a low-cost bearing used in its main product line. The demand of the bearing is $10{,}000$ units/month and the production rate is $25{,}000$ units/month (note: handwritten text appears as $15{,}000$ or $25{,}000$; $25{,}000$ gives the stated answer). The carrying cost is Rs. $0.02$/bearing/year and the setup cost is Rs. $18$/setup. Find the EOQ and the cycle time. <em>[Given Ans.: $Q^* = 18{,}974$ units (approx.) and $t^* = 57$ days (approx.).]</em></div>
+<div class="thm-box"><strong>Problem (Exercise — Contractor Bearing Supply).</strong> A contractor has to supply $10{,}000$ bearings/day to an automobile manufacturer. He finds that when he starts a production run, he can produce $25{,}000$ bearings/day. The cost of holding a bearing in stock for $1$ year is $2$ paise and the setup cost of a production run is Rs. $58$. How frequently should a production run be made?</div>
+<div class="thm-box"><strong>Problem (Exercise — Make or Buy Decision).</strong> Consider the following make-or-buy decision problem facing a firm. The demand for a given product can be met by either purchasing from outside or manufacturing within the plant. The demand rate is $20{,}000$ units/year and the inventory holding cost is Rs. $0.20$/unit/year. No shortages are allowed. Remaining parameters are:
+
+
+
+  
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Parameter</th><th>Purchase ($P$)</th><th>Manufacture ($M$)</th></tr><tr><td>Item cost (IC)</td><td>Rs. $7.50$</td><td>Rs. $7.35$</td></tr><tr><td>Procurement / Setup cost (PC)</td><td>Rs. $8.00$</td><td>Rs. $40.00$</td></tr><tr><td>Replenishment rate (RR)</td><td>Instantaneous</td><td>$3000$ units/year$^*$</td></tr></table></div>
+
+
+
+
+
+  Decide which option is better and calculate EOQ. <em>[$^*$Clerical note: Since $K &gt; r$ is required for the manufacturing model, $3000$ units/year in the handwritten note is likely a typo for $30{,}000$ units/year.]</em></div>
+        </section><section id="model-3-purchase-model-with-instantaneous-replenishment-and-with-shortages" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Model 3: Purchase Model with Instantaneous Replenishment and With Shortages</span><a class="sec-link" href="#model-3-purchase-model-with-instantaneous-replenishment-and-with-shortages" aria-label="Link to this section">#</a></h2>
+          <p>In this model, an item on order is received instantaneously and consumed at a constant rate. The purchase price per unit is the same irrespective of order size. If there is no stock when a request arrives, it is assumed that the request is satisfied at a later date with a penalty; this is called <strong>back-ordering</strong>.</p>
+<p>Shortages may be handled in two ways:</p>
+<ol class="note-list"><li>As soon as the desired units arrive in stock, <strong>back-orders</strong> are satisfied immediately (the customer waits).</li><li>Shortages are treated as <strong>lost sales</strong> (the customer moves to another firm).</li></ol>
+<p>Here we consider the first case (back-ordering). Let $C_2$ be the shortage cost per unit per unit time. Divide the $1$-year period into $n$ equal cycles of length $t = t_1 + t_2$, where:</p>
+<ul class="note-list"><li>During $t_1$, demand is satisfied from positive inventory (starts at $Q_1$, drops to $0$).</li><li>During $t_2$, unfulfilled orders accumulate up to maximum stock-out $Q_2$.</li><li>At the end of cycle $t$, quantity $Q = Q_1 + Q_2$ is delivered instantaneously: $Q_2$ satisfies back-orders immediately and $Q_1$ enters inventory.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/operations-research-inventory-lng4-mmc42-msc-sem-iv_fig4.svg" alt="Fig.&amp;nbsp;3: EOQ problem with shortages (Q = Q_1 + Q_2, cycle time t = t_1 + t_2)." width="598" height="246" loading="lazy" decoding="async"><figcaption>Fig. 3: EOQ problem with shortages ($Q = Q_1 + Q_2$, cycle time $t = t_1 + t_2$).</figcaption></figure>
+  
+        </section><section id="mathematical-derivation-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Mathematical Derivation</span><a class="sec-link" href="#mathematical-derivation-3" aria-label="Link to this section">#</a></h3>
+          <p>From similar triangles $\triangle AOB$ and $\triangle AEC$ (with $Q_2 = Q - Q_1$):
+\[
+  \frac{t_1}{t} = \frac{Q_1}{Q}, \qquad \frac{t_2}{t} = \frac{Q_2}{Q} = \frac{Q - Q_1}{Q}.
+\]</p>
+<ul class="note-list"><li>Average inventory during cycle $t$: $\dfrac{\frac{1}{2} Q_1 t_1}{t} = \dfrac{1}{2} Q_1 \dfrac{Q_1}{Q} = \dfrac{Q_1^2}{2Q}$.</li><li>Annual holding cost: $\dfrac{1}{2} C_1 \dfrac{Q_1^2}{Q}$.</li><li>Average shortage during cycle $t$: $\dfrac{\frac{1}{2} Q_2 t_2}{t} = \dfrac{1}{2} Q_2 \dfrac{Q_2}{Q} = \dfrac{(Q - Q_1)^2}{2Q}$.</li><li>Annual shortage cost: $\dfrac{1}{2} C_2 \dfrac{(Q - Q_1)^2}{Q}$.</li><li>Annual setup (ordering) cost: $n C_s = \dfrac{D}{Q} C_s$.</li></ul>
+<p>Therefore, the total annual variable cost is
+\[
+  C_A(Q, Q_1) = \frac{1}{2} C_1 \frac{Q_1^2}{Q} + \frac{1}{2} C_2 \frac{(Q - Q_1)^2}{Q} + \frac{D C_s}{Q}.
+\]
+For optimum values of $Q$ and $Q_1$, we set $\dfrac{\partial C_A}{\partial Q} = 0$ and $\dfrac{\partial C_A}{\partial Q_1} = 0$:</p>
+<p> 
+ <em>First equation:</em>
+\[
+  \frac{\partial C_A}{\partial Q} = -\frac{1}{2} C_1 \frac{Q_1^2}{Q^2} + \frac{1}{2} C_2 \frac{2(Q - Q_1)Q - (Q - Q_1)^2}{Q^2} - \frac{D C_s}{Q^2} = 0.
+\]
+Simplifying the middle numerator: $2(Q-Q_1)Q - (Q-Q_1)^2 = (Q-Q_1)(Q+Q_1) = Q^2 - Q_1^2$. Thus:
+$$
+  C_2 Q^2 - (C_1 + C_2) Q_1^2 - 2 D C_s = 0. 
+$$</p>
+<p> <em>Second equation:</em>
+\[
+  \frac{\partial C_A}{\partial Q_1} = \frac{1}{2} C_1 \frac{2 Q_1}{Q} + \frac{1}{2} C_2 \frac{-2(Q - Q_1)}{Q} = 0 \implies C_1 Q_1 - C_2 Q + C_2 Q_1 = 0,
+\]
+$$
+  Q = \left(\frac{C_1 + C_2}{C_2}\right) Q_1. 
+$$</p>
+<p>Substituting <span class="eqref">(m3 2)</span> into <span class="eqref">(m3 1)</span>:
+\[
+  C_2 \left(\frac{C_1 + C_2}{C_2}\right)^2 Q_1^2 - (C_1 + C_2) Q_1^2 = 2 D C_s \implies Q_1^2 (C_1 + C_2)\left[\frac{C_1 + C_2 - C_2}{C_2}\right] = 2 D C_s,
+\]
+\[
+  Q_1^2 \frac{C_1 (C_1 + C_2)}{C_2} = 2 D C_s \implies Q_1^* = \sqrt{\frac{2 D C_s C_2}{C_1 (C_1 + C_2)}}.
+\]
+Substituting back into <span class="eqref">(m3 2)</span>:
+\[
+  Q^* = \frac{C_1 + C_2}{C_2} \sqrt{\frac{2 D C_s C_2}{C_1 (C_1 + C_2)}} = \sqrt{\frac{2 D C_s (C_1 + C_2)}{C_1 C_2}}, \qquad Q_2^* = Q^* - Q_1^*.
+\]</p>
+<p> <strong>Sufficient (Second-Order) Condition:</strong>
+For $C_A$ to attain a minimum at $(Q^*, Q_1^*)$, the Hessian determinant must be positive:
+\[
+  \left.\left[\frac{\partial^2 C_A}{\partial Q^2}\cdot\frac{\partial^2 C_A}{\partial Q_1^2} - \left(\frac{\partial^2 C_A}{\partial Q\,\partial Q_1}\right)^2\right]\right|_{(Q^*, Q_1^*)} &gt; 0,
+\]
+along with $\left.\dfrac{\partial^2 C_A}{\partial Q^2}\right|_{(Q^*, Q_1^*)} &gt; 0$ (or $\left.\dfrac{\partial^2 C_A}{\partial Q_1^2}\right|_{(Q^*, Q_1^*)} &gt; 0$). <em>[Recall: if $rt - s^2 &lt; 0$, there is a saddle point (no extreme value); if $rt - s^2 = 0$, the case is doubtful and needs further investigation.]</em></p>
+<div class="thm-box thm-algorithmbox"><strong>Algorithm.</strong> Algorithm: Model 3 (EOQ With Back-Ordering)
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s D (C_1 + C_2)}{C_1 C_2}}, &amp;
+  Q_1^* &amp;= \sqrt{\frac{2 C_s D C_2}{C_1 (C_1 + C_2)}}, &amp;
+  Q_2^* &amp;= Q^* - Q_1^*, \\
+  t^* &amp;= \frac{Q^*}{D}, &amp;
+  t_1^* &amp;= \frac{Q_1^*}{D}, &amp;
+  t_2^* &amp;= \frac{Q_2^*}{D}, \\
+  C_A^* &amp;= \sqrt{\frac{2 D C_s C_1 C_2}{C_1 + C_2}}, &amp;
+  n^* &amp;= \frac{D}{Q^*}\text{ orders/period.}
+\end{aligned}$$
+</div>
+        </section><section id="exercises-with-answers-model-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Exercises with Answers (Model 3)</span><a class="sec-link" href="#exercises-with-answers-model-3" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> The annual demand for a component is $7200$ units. The carrying cost is Rs. $500$/unit/year, the ordering cost is Rs. $1500$/order, and the shortage cost is Rs. $2000$/unit/year. Find the optimal values of EOQ, maximum inventory, maximum shortage quantity, cycle time $t$, inventory period $t_1$, and shortage period $t_2$.</div>
+<p> <em>Given Answers:</em> $Q^* \approx 233$ units, $Q_1^* \approx 186$ units, $Q_2^* \approx 47$ units, $t^* \approx 12$ days, $t_1^* \approx 10$ days, $t_2^* \approx 2$ days, no. of orders/year $\approx 30.9$ (handwritten note: $30.7$).</p>
+<div class="thm-box"><strong>Problem.</strong> The demand of an item in a store is $18{,}000$ units/year. The purchase price is Rs. $5$/unit, carrying cost is Rs. $1.2$/unit/year, ordering cost is Rs. $400$/order, and shortage cost is Rs. $5$/unit/year. Find the EOQ, corresponding number of orders/year, maximum inventory, maximum shortage quantity, and total cost of the system.</div>
+<p> <em>Given Answers:</em> $Q^* \approx 3858$ units, $Q_1^* \approx 3111$ units, $Q_2^* \approx 747$ units, $n^* \approx 4.666$ orders/year, shortage quantity/year $= n^* Q_2^* \approx 3486$ units (handwritten label reads “shortage quantity/cycle”). <em>[Clerical note: The handwritten total cost Rs. $1{,}11{,}611.05$/year differs from $C_A^* + pD \approx \text{Rs.~}3{,}732.9 + 90{,}000 = \text{Rs.~}93{,}732.9$/year.]</em></p>
+        </section><section id="model-4-manufacturing-model-with-shortages" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Model 4: Manufacturing Model With Shortages</span><a class="sec-link" href="#model-4-manufacturing-model-with-shortages" aria-label="Link to this section">#</a></h2>
+          <p>In this model, an item is produced at a finite constant rate $K$ ($K &gt; r$) and consumed simultaneously at rate $r$ for a portion of the cycle time. During the remaining cycle time, only consumption occurs. Stock-out (shortage) is permitted and satisfied from future production at a penalty cost $C_2$/unit/unit time (back-ordering).</p>
+<p>Let each cycle of length $t = t_1 + t_2$ be subdivided into four intervals:</p>
+<ul class="note-list"><li>$t_{11}$: production and consumption simultaneously; inventory builds up at rate $K - r$ from $0$ to $Q_1$.</li><li>$t_{12}$: consumption only; inventory falls at rate $r$ from $Q_1$ to $0$.</li><li>$t_{21}$: shortage accumulates at rate $r$ from $0$ to $-Q_2$.</li><li>$t_{22}$: production and consumption simultaneously; back-orders are filled at rate $K - r$ from $-Q_2$ back to $0$.</li></ul>
+<p>Here $t_1 = t_{11} + t_{12}$ and $t_2 = t_{21} + t_{22}$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-inventory-lng4-mmc42-msc-sem-iv_fig5.svg" alt="Fig.&amp;nbsp;4: Manufacturing model with shortages (finite production rate K &amp;gt; r and back-ordering)." width="611" height="266" loading="lazy" decoding="async"><figcaption>Fig. 4: Manufacturing model with shortages (finite production rate $K &gt; r$ and back-ordering).</figcaption></figure>
+  
+        </section><section id="mathematical-derivation-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Mathematical Derivation</span><a class="sec-link" href="#mathematical-derivation-4" aria-label="Link to this section">#</a></h3>
+          <p>From Fig. §4., we have:
+\[
+  Q_1 = t_{11}(K - r) = r t_{12}, \qquad Q_2 = r t_{21} = t_{22}(K - r).
+\]
+Let $Q$ be the production lot size (economic batch quantity). Then:
+\[
+  Q = K(t_{11} + t_{22}), \qquad Q_1 + Q_2 = (K - r)(t_{11} + t_{22}) = \left(\frac{K - r}{K}\right) Q.
+\]
+The durations of the positive-stock and shortage portions are:
+\[
+  t_1 = t_{11} + t_{12} = \frac{Q_1}{K - r} + \frac{Q_1}{r} = \frac{Q_1 K}{r(K - r)}, \qquad
+  t_2 = t_{21} + t_{22} = \frac{Q_2}{r} + \frac{Q_2}{K - r} = \frac{Q_2 K}{r(K - r)},
+\]
+so that the total cycle time is
+\[
+  t = t_1 + t_2 = \frac{K(Q_1 + Q_2)}{r(K - r)} = \frac{K}{r(K - r)} \cdot \frac{K - r}{K} Q = \frac{Q}{r}.
+\]
+Total inventory over $t$ is $\frac{1}{2} Q_1 t_1$; total shortage over $t$ is $\frac{1}{2} Q_2 t_2$; setup cost per unit time is $\frac{C_s}{t} = \frac{r C_s}{Q}$. Thus the total cost per unit time is:
+$$\begin{aligned}
+  C_A &amp;= \frac{\frac{1}{2} Q_1 t_1}{t} C_1 + \frac{\frac{1}{2} Q_2 t_2}{t} C_2 + \frac{r}{Q} C_s \\
+      &amp;= \frac{1}{2Q}\frac{K}{K - r}\left(C_1 Q_1^2 + C_2 Q_2^2\right) + \frac{r}{Q} C_s \\
+      &amp;= \frac{1}{2Q}\frac{K}{K - r}\left[C_1\left(\frac{K - r}{K}Q - Q_2\right)^2 + C_2 Q_2^2\right] + \frac{r}{Q} C_s.
+\end{aligned}$$
+Setting $\dfrac{\partial C_A}{\partial Q} = 0$ and $\dfrac{\partial C_A}{\partial Q_2} = 0$ (and verifying the second-order Hessian conditions $\frac{\partial^2 C_A}{\partial Q^2}\frac{\partial^2 C_A}{\partial Q_2^2} - \left(\frac{\partial^2 C_A}{\partial Q\partial Q_2}\right)^2 &gt; 0$, $\frac{\partial^2 C_A}{\partial Q^2} &gt; 0$, $\frac{\partial^2 C_A}{\partial Q_2^2} &gt; 0$ at $(Q^*, Q_2^*)$) yields:
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s (C_1 + C_2)}{C_1 C_2}\cdot\frac{K r}{K - r}}, \\
+  Q_2^* &amp;= \sqrt{\frac{2 C_1 C_s}{C_2 (C_1 + C_2)}\cdot\frac{r(K - r)}{K}}, \\
+  Q_1^* &amp;= \frac{K - r}{K} Q^* - Q_2^* = \sqrt{\frac{2 C_2 C_s}{C_1 (C_1 + C_2)}\cdot\frac{r(K - r)}{K}}, \\
+  C_A^* &amp;= \sqrt{\frac{2 C_1 C_2 C_s}{C_1 + C_2}\cdot\frac{r(K - r)}{K}}.
+\end{aligned}$$
+<em>[Clerical correction: On p. 16 of the handwritten notes, the formulas for $Q_2^*$ and $Q_1^*$ swap $C_1$ and $C_2$ in the numerator factor; p. 17 writes the correct formula for $Q_1^*$.]</em></p>
+<div class="thm-box thm-algorithmbox"><strong>Algorithm.</strong> Algorithm: Model 4 (Manufacturing Model With Shortages)
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s (C_1 + C_2)}{C_1 C_2}\cdot\frac{K r}{K - r}}, &amp;
+  Q_1^* &amp;= \sqrt{\frac{2 C_2 C_s}{C_1 (C_1 + C_2)}\cdot\frac{r(K - r)}{K}}, &amp;
+  Q_2^* &amp;= \frac{K - r}{K} Q^* - Q_1^*, \\
+  t_{11}^* &amp;= \frac{Q_1^*}{K - r}, &amp;
+  t_{12}^* &amp;= \frac{Q_1^*}{r}, &amp;
+  t_{21}^* &amp;= \frac{Q_2^*}{r}, \\
+  t_{22}^* &amp;= \frac{Q_2^*}{K - r}, &amp;
+  t^* &amp;= \frac{Q^*}{r}.
+\end{aligned}$$
+</div>
+        </section><section id="worked-problem-and-exercise-model-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Worked Problem and Exercise (Model 4)</span><a class="sec-link" href="#worked-problem-and-exercise-model-4" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> The demand for an item is $6000$ units/year. Its production rate is $1000$ units/month. The carrying cost is Rs. $50$/unit/year, the setup cost is Rs. $2000$/setup, and the shortage cost is Rs. $1000$/unit/year. Find the various parameters of the inventory system.</div>
+<p> <strong>Solution.</strong>
+Given $r = 6000$ units/year, $K = 1000 \times 12 = 12{,}000$ units/year, $C_1 = \text{Rs.~}50$/unit/year, $C_s = \text{Rs.~}2000$/setup, $C_2 = \text{Rs.~}1000$/unit/year.
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2 C_s (C_1 + C_2)}{C_1 C_2}\cdot\frac{K r}{K - r}} = \sqrt{\frac{2 \times 2000 \times 1050}{50000} \times \frac{12000 \times 6000}{6000}} \\
+      &amp;= \sqrt{84 \times 12000} = \sqrt{1{,}008{,}000} \approx 1004\text{ units (approx.).}
+\end{aligned}$$
+<em>[Note: The handwritten solution stops midway while computing $Q_1^*$ with a slip replacing $2C_2 C_s$ by $2C_1 C_2$. Completing the calculation cleanly:]</em>
+$$\begin{aligned}
+  Q_1^* &amp;= \sqrt{\frac{2 \times 1000 \times 2000}{50 \times 1050}\cdot\frac{6000 \times 6000}{12000}} = \sqrt{\frac{4{,}000{,}000}{52500}\times 3000} \approx 478\text{ units (approx.),} \\
+  Q_2^* &amp;= \frac{K - r}{K} Q^* - Q_1^* = \frac{1}{2}(1004) - 478 = 24\text{ units (approx.),} \\
+  t^* &amp;= \frac{Q^*}{r} = \frac{1004}{6000}\text{ year} \approx 61.1\text{ days,} \\
+  t_{11}^* &amp;= \frac{478}{6000}\text{ year} \approx 29.1\text{ days}, \qquad t_{12}^* = \frac{478}{6000}\text{ year} \approx 29.1\text{ days,} \\
+  t_{21}^* &amp;= \frac{24}{6000}\text{ year} \approx 1.46\text{ days}, \qquad t_{22}^* = \frac{24}{6000}\text{ year} \approx 1.46\text{ days.}
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Problem (Exercise — Two-Wheeler Pistons).</strong> In a two-wheeler manufacturing company, pistons are fed into the main assembly line from a production line situated in the next bay. The annual demand for the pistons is $8000$ units and the annual production capacity of the line manufacturing the pistons is $12{,}000$ units. The setup cost is Rs. $125$/setup, the carrying cost is Rs. $4$/piston/year, and the shortage cost is Rs. $8$/piston/year. Find $Q^*, Q_1^*, t^*, t_{11}^*, t_{12}^*, t_{21}^*, t_{22}^*$ and the various parameters associated with the inventory system.</div>
+        </section>

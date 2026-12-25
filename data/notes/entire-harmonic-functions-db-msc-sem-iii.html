@@ -1,0 +1,1393 @@
+<section id="maximum-modulus-cauchy-s-inequality-and-the-function-ar" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Maximum Modulus, Cauchy's Inequality, and the Function $A(r)$</span><a class="sec-link" href="#maximum-modulus-cauchy-s-inequality-and-the-function-ar" aria-label="Link to this section">#</a></h2>
+          <p><span class="boxed">
+<strong>Editorial Note.</strong> This document is a faithful, page-by-page transcription of the 52-page handwritten manuscript <em>DB Sir Special .pdf</em>. Lecture dates appearing in the margins are preserved. Every geometric diagram has been recreated in native <span class="sc">TikZ</span>. Obvious handwritten clerical slips (such as missing signs, index typos, or swapped variable names) have been corrected in place with brief inline <em>Remark</em> notes where helpful.
+</span></p><p> <em>(Manuscript pp. 1–15; lecture dates: 19.08.2025 – 28.08.2025)</em></p>
+        </section><section id="maximum-modulus-theorem-and-cauchy-s-inequality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Maximum Modulus Theorem and Cauchy's Inequality</span><a class="sec-link" href="#maximum-modulus-theorem-and-cauchy-s-inequality" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 19.08.2025 (pp. 1–2)</em></p>
+<div class="thm-box"><strong>Theorem (Maximum Modulus Theorem).</strong> If $f(z)$ is an analytic function regular in a region $D$ including its boundary $C$, and if $M$ is the upper bound of $|f(z)|$ in $\overline{D}$, then $|f(z)| &lt; M$ at all interior points of $D$, unless $f(z)$ is constant (in which case $|f(z)| = M$ everywhere).</div>
+<div class="thm-box"><strong>Theorem (Cauchy's Inequality).</strong> Let $f(z)$ be analytic within and on a circle $C$ given by $|z - \alpha| = R$, and suppose $|f(z)| \le M$ for every $z$ on $C$. Then
+\[
+|f^{(n)}(\alpha)| \le M \cdot \frac{n!}{R^n} \qquad (n = 1, 2, 3, \dots).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Cauchy's integral formula for derivatives,
+\[
+f^{(n)}(\alpha) = \frac{n!}{2\pi i} \oint_{C} \frac{f(z)}{(z - \alpha)^{n+1}} \,\mathrm{d} z \qquad (n = 1, 2, 3, \dots).
+\]
+Using the $ML$-inequality on $C : |z - \alpha| = R$ (whose length is $2\pi R$), we obtain
+\[
+|f^{(n)}(\alpha)| \le \frac{n!}{2\pi} \cdot \frac{M}{R^{n+1}} \cdot 2\pi R = \frac{M\, n!}{R^n} \qquad (n = 1, 2, 3, \dots). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> If $f(z)$ is analytic within and on $C : |z - \alpha| = R$, then near $z = \alpha$ it admits the Taylor series expansion
+\[
+f(z) = a_0 + a_1(z - \alpha) + a_2(z - \alpha)^2 + \cdots + a_n(z - \alpha)^n + \cdots,
+\qquad \text{where } a_n = \frac{f^{(n)}(\alpha)}{n!}.
+\]
+From Cauchy's inequality,
+\[
+|a_n| = \frac{|f^{(n)}(\alpha)|}{n!} \le \frac{\max_{|z-\alpha|=R}|f(z)|}{R^n} = \frac{M}{R^n}.
+\]</div>
+<div class="thm-box"><strong>Theorem (Monotonicity of $M(r)$).</strong> Let $f(z)$ be an analytic function regular for $|z| &lt; R$, and let $M(r) = \max_{|z|=r}|f(z)|$. Then $M(r)$ is a strictly (steadily) increasing function of $r$ in $0 \le r &lt; R$, unless $f(z)$ is constant, in which case $M(r)$ is also constant.</div>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript p. 1, the hypothesis is written $|f(z)| &lt; R$, which is a clerical slip for $|z| &lt; R$.</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig1.svg" alt="Figure 1 in Entire Harmonic Functions" width="183" height="183" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Let $0 \le r_1 &lt; r_2 &lt; R$. Since $f(z)$ is regular in $|z| \le r_2$, by the Maximum Modulus Theorem the maximum value $M(r_2)$ of $|f(z)|$ for $|z| \le r_2$ is attained on $|z| = r_2$.
+
+Now $M(r_1)$, the upper bound of $|f(z)|$ on $|z| = r_1$, is attained at one or more points on $|z| = r_1$, say at $z_1$, so that $M(r_1) = |f(z_1)|$. Since $r_1 &lt; r_2$, $z_1$ is an interior point of $|z| &lt; r_2$. Thus, if $f(z)$ is not constant, $|f(z_1)| &lt; M(r_2)$, i.e., $M(r_1) &lt; M(r_2)$.
+
+However, if $f(z)$ is constant, then $M(r)$ is also constant. <span class="qed">□</span></div>
+<p> <em>Date: 20.08.2025 (pp. 2–3)</em></p>
+<div class="thm-box"><strong>Theorem.</strong> If an entire function $f(z)$ is not an absolute constant, then $M(r) \to \infty$ as $r \to \infty$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f(z) = a_0 + a_1 z + \cdots + a_n z^n + \cdots$ be an entire function. Since $M(r)$, the maximum modulus of $f(z)$, is a non-decreasing function of $r$, either there exists a constant $K &gt; 0$ such that $M(r) \le K$ for all $r \ge 0$, or $M(r) \to \infty$ as $r \to \infty$.
+
+Assume the existence of such a $K$. By Cauchy's inequality,
+\[
+|a_n| \le \frac{K}{r^n} \qquad (n = 1, 2, \dots,\ r &gt; 0).
+\]
+For $n \ge 1$, $K/r^n \to 0$ as $r \to \infty$. Since the left-hand side is independent of $r$, we have $|a_n| \le 0$, i.e., $a_n = 0$ for all $n \ge 1$. Thus $f(z) \equiv a_0$, a contradiction. Consequently, if $f(z)$ is non-constant, then $M(r) \to \infty$ as $r \to \infty$. <span class="qed">□</span></div>
+        </section><section id="maximum-modulus-of-some-entire-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Maximum Modulus of Some Entire Functions</span><a class="sec-link" href="#maximum-modulus-of-some-entire-functions" aria-label="Link to this section">#</a></h3>
+          <p> <em>(pp. 3–7)</em></p>
+<div class="thm-box"><strong>Example (Maximum modulus of a polynomial).</strong> Consider a polynomial $P(z) = a_0 + a_1 z + \cdots + a_n z^n$ with $a_n \neq 0$, $n \ge 1$. On $|z| = r$,
+\[
+|P(z)| \le |a_0| + |a_1||z| + \cdots + |a_n||z|^n
+= |a_n|\,r^n \left[1 + \frac{|a_{n-1}|}{|a_n|}\frac{1}{r} + \cdots + \frac{|a_0|}{|a_n|}\frac{1}{r^n}\right].
+\]
+As $r \to \infty$,
+\[
+\frac{|a_{n-1}|}{|a_n|}\frac{1}{r} + \cdots + \frac{|a_0|}{|a_n|}\frac{1}{r^n} \to 0.
+\]
+Hence, for any given $\varepsilon &gt; 0$, there exists $R_0 &gt; 0$ such that for all $r &gt; R_0$,
+\[
+\frac{|a_{n-1}|}{|a_n|}\frac{1}{r} + \cdots + \frac{|a_0|}{|a_n|}\frac{1}{r^n} &lt; \varepsilon,
+\]
+and therefore on $|z| = r &gt; R_0$,
+\[
+M(r, P) = \max_{|z|=r}|P(z)| \le |a_n|(1 + \varepsilon)\,r^n.
+\]
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+In the manuscript p. 3, the intermediate boxed line reads “$|P(z)| &lt; \varepsilon$ for $r &gt; R_0$”, which is crossed out/replaced on the next line by the correct tail sum inequality shown above.
+</div></div>
+<div class="thm-box"><strong>Example (Transcendental entire functions: $e^z, \cos z, \sin z, e^{-z}, e^{nz}, e^{-nz}, e^{z^n}$).</strong> <ol class="note-list"><li><strong>$f(z) = e^z$:</strong> On $|z| = r$, $|f(z)| = |e^z| \le e^{|z|} = e^r$, so $M(r,f) \le e^r$. At $z = r$, $|f(r)| = e^r$. Alternatively, writing $z = r e^{i\theta}$,
+  \[
+  M(r,f) = \max_{\theta} |e^{r\cos\theta + ir\sin\theta}| = \max_{\theta} e^{r\cos\theta} = e^r.
+  \]
+  Hence $M(r, e^z) = e^r$.</li><li><strong>$f(z) = \cos z$:</strong> Writing $\cos z = \frac{e^{iz} + e^{-iz}}{2}$ and $z = re^{i\theta}$,
+  \[
+  |f(z)| = \left|\frac{e^{ir\cos\theta - r\sin\theta} + e^{-ir\cos\theta + r\sin\theta}}{2}\right|
+  \le \frac{e^{-r\sin\theta} + e^{r\sin\theta}}{2} = \cosh(r\sin\theta) \le \cosh r = \frac{e^r + e^{-r}}{2}.
+  \]
+  Setting $F(\theta) = e^{-r\sin\theta} + e^{r\sin\theta}$, we have
+  \[
+  F'(\theta) = r\cos\theta\bigl(e^{r\sin\theta} - e^{-r\sin\theta}\bigr) = 2r\cos\theta\sinh(r\sin\theta) = 0,
+  \]
+  which gives $\cos\theta = 0$ (i.e. $\theta = \pm \frac{\pi}{2}$) or $\sin\theta = 0$.
+  <div class="thm-box thm-remark"><strong>Remark.</strong> 
+  The manuscript p. 5 contains minor algebraic slips while solving $F'(\theta) = 0$ (writing $e^{-r\sin\theta} = -e^{r\sin\theta}$ and $\sin\theta = \frac{\pi}{2}$ instead of $\theta = \pm\frac{\pi}{2}$). At $\theta = \pm\frac{\pi}{2}$, i.e. $z = \pm ir$, we obtain the exact maximum:
+  \[
+  M(r, \cos z) = \frac{e^r + e^{-r}}{2} = \cosh r.
+  \]
+  </div></li><li><strong>$f(z) = \sin z$:</strong> Listed in the manuscript p. 5 without written solution. By the same argument with $\sin z = \frac{e^{iz}-e^{-iz}}{2i}$, on $|z|=r$ we have $|\sin z| \le \frac{e^{-r\sin\theta}+e^{r\sin\theta}}{2} \le \cosh r$, attained at $z = \pm ir$, so $M(r, \sin z) = \cosh r$.</li><li><strong>$f(z) = e^{-z}$:</strong> On $|z| = r$, $|e^{-z}| \le e^{|-z|} = e^r$, and at $z = -r$, $|e^{-(-r)}| = e^r$. Via polar form:
+  \[
+  M(r, e^{-z}) = \max_{\theta} |e^{-r\cos\theta - ir\sin\theta}| = \max_{\theta} e^{-r\cos\theta} = e^r.
+  \]</li><li><strong>$f(z) = e^{nz}$ ($n \in \mathbb{N}$):</strong> On $|z| = r$, $|e^{nz}| \le e^{n|z|} = e^{nr}$, attained at $z = r$ (note: manuscript p. 6 writes “at $|z|=r$” meaning $z=r$). In polar form, $\max_\theta e^{nr\cos\theta} = e^{nr}$.</li><li><strong>$f(z) = e^{-nz}$ ($n \in \mathbb{N}$):</strong> On $|z| = r$, $|e^{-nz}| \le e^{|-nz|} = e^{nr}$, attained at $z = -r$. In polar form, $\max_\theta e^{-nr\cos\theta} = e^{nr}$.</li><li><strong>$f(z) = e^{z^n}$ ($n \in \mathbb{N}$):</strong> On $|z| = r$, $|e^{z^n}| \le e^{|z^n|} = e^{r^n}$, attained at $z = r$. In polar form, writing $z^n = r^n(\cos n\theta + i\sin n\theta)$,
+  \[
+  M(r, e^{z^n}) = \max_{\theta} e^{r^n\cos n\theta} = e^{r^n}.
+  \]
+  <div class="thm-box thm-remark"><strong>Remark.</strong> 
+  The manuscript p. 7 writes $\cos^n\theta$ instead of $\cos(n\theta)$ in the polar expansion of $z^n = r^n e^{in\theta}$; the maximum value $e^{r^n}$ (attained at $\theta = 0$) is unaffected.
+  </div></li></ol></div>
+        </section><section id="polynomial-characterization-and-growth-of-transcendental-entire-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Polynomial Characterization and Growth of Transcendental Entire Functions</span><a class="sec-link" href="#polynomial-characterization-and-growth-of-transcendental-entire-functions" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 21.08.2025 – 22.08.2025 (pp. 8–11)</em></p>
+<div class="thm-box"><strong>Theorem (Polynomial Characterization).</strong> If $f(z)$ is analytic for all finite values of $z$ and for all large values of $|z|$, $|f(z)| &lt; \alpha |z|^k$ ($k &gt; 0$, $\alpha &gt; 0$), then $f(z)$ is a polynomial of degree $\le k$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Choose $r &gt; 0$ sufficiently large and consider the circle $|z| = r$, on which $|f(z)| &lt; \alpha r^k$. Since $f(z)$ is entire, it has the Taylor expansion
+\[
+f(z) = a_0 + a_1 z + \cdots + a_n z^n + \cdots.
+\]
+By Cauchy's inequality, for large $r$ and $n = 1, 2, \dots$,
+\[
+|a_n| \le \frac{\max_{|z|=r}|f(z)|}{r^n} &lt; \frac{\alpha r^k}{r^n} = \frac{\alpha}{r^{n-k}}.
+\]
+Letting $r \to \infty$, we obtain $a_n = 0$ whenever $n &gt; k$. We consider two cases:
+
+
+<ol class="note-list"><li><strong>$k$ is a positive integer:</strong> Then $a_{k+1} = a_{k+2} = \cdots = 0$, so $f(z) = a_0 + a_1 z + \cdots + a_k z^k$, a polynomial of degree $\le k$.</li><li><strong>$k$ lies between two integers:</strong> Let $m &lt; k &lt; m + 1$ where $m$ is a non-negative integer. Then $a_{m+1} = a_{m+2} = \cdots = 0$, so $f(z) = a_0 + a_1 z + \cdots + a_m z^m$, a polynomial of degree $\le m &lt; k$.</li></ol>
+
+
+Therefore, in either case, $f(z)$ is a polynomial of degree at most $k$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> For every transcendental entire function $f(z)$ (i.e. not a polynomial),
+\[
+\limsup_{r\to\infty} \frac{\log M(r)}{\log r} = \infty.
+\]
+<em>Proof.</em> Otherwise, there would exist a positive constant $k$ and an arbitrary $\varepsilon &gt; 0$ such that
+\[
+\frac{\log M(r)}{\log r} &lt; k + \varepsilon \quad \text{for all sufficiently large } r.
+\]
+This gives $\log M(r) &lt; (k + \varepsilon)\log r$, i.e. $|f(z)| \le M(|z|) &lt; |z|^{k+\varepsilon}$ for all large $|z|$. By the polynomial characterization theorem, $f(z)$ is a polynomial of degree at most $k + \varepsilon$, contradicting the assumption that $f(z)$ is transcendental.</div>
+<div class="thm-box"><strong>Example.</strong> Let $f(z)$ be an entire function such that $|f(z)| \le 100 \log|z|$ for every $z$ with $|z| &gt; 2$. Prove that $f(z)$ is constant.
+
+<em>Proof.</em> Expand $f(z) = \sum_{n=0}^{\infty} a_n z^n$. For $r &gt; 2$, by Cauchy's inequality,
+\[
+|a_n| \le \frac{\max_{|z|=r}|f(z)|}{r^n} \le \frac{100 \log r}{r^n} \qquad (n = 1, 2, \dots).
+\]
+Letting $r \to \infty$, since $\frac{\log r}{r^n} \to 0$ for every $n \ge 1$, we get $|a_n| = 0$ for all $n \ge 1$. Hence $f(z) = a_0$ is constant.</div>
+<p> <em>Date: 22.08.2025 (p. 10)</em></p>
+<div class="thm-box"><strong>Example.</strong> Let $f(z)$ be analytic for all finite values of $z$ and let $M(r) = \max_{|z|=r}|f(z)|$. If $\{M(r)\}^{1/\log r}$ is bounded for $r &gt; 2$, deduce that $f(z)$ is a polynomial.
+
+<em>Proof.</em> Since $\{M(r)\}^{1/\log r}$ is bounded for $r &gt; 2$, there exists $\lambda &gt; 0$ such that
+\[
+\{M(r)\}^{1/\log r} &lt; e^{\lambda} \quad \text{for } r &gt; 2.
+\]
+Taking logarithms gives $\frac{1}{\log r}\log M(r) &lt; \lambda$, i.e. $\log M(r) &lt; \lambda \log r$, hence $M(r) &lt; r^{\lambda}$. Thus $|f(z)| &lt; 1 \cdot |z|^{\lambda}$ for all $|z| &gt; 2$. By the polynomial characterization theorem, $f(z)$ is a polynomial of degree at most $\lambda$.</div>
+<div class="thm-box"><strong>Theorem.</strong> If an entire function $f(z)$ is not a polynomial, its maximum modulus increases faster than the maximum modulus of any polynomial $P(z)$, i.e.,
+\[
+\lim_{r\to\infty} \frac{M(r, P)}{M(r, f)} = 0.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $P(z)$ be a polynomial of degree $m$ with leading coefficient $b_m \neq 0$. Given $\varepsilon &gt; 0$, there exists $R &gt; 0$ such that
+\[
+M(r, P) \le |b_m|(1 + \varepsilon)\,r^m \qquad (r &gt; R).
+\]
+Let $f(z) = a_0 + a_1 z + \cdots + a_n z^n + \cdots$. Since $f(z)$ is not a polynomial, we can choose a term $a_p z^p$ with $p \ge m + 1$ and $a_p \neq 0$. By Cauchy's inequality, for $r &gt; 1$,
+\[
+|a_p| \le \frac{M(r, f)}{r^p} \implies M(r, f) \ge |a_p|\,r^p \ge |a_p|\,r^{m+1}.
+\]
+Therefore, for $r &gt; \max\{R, 1\}$,
+\[
+\frac{M(r, P)}{M(r, f)} \le \frac{|b_m|(1 + \varepsilon)\,r^m}{|a_p|\,r^{m+1}} = \frac{|b_m|(1 + \varepsilon)}{|a_p|\,r} \longrightarrow 0 \quad \text{as } r \to \infty.
+\]
+Hence $\lim_{r\to\infty} \frac{M(r, P)}{M(r, f)} = 0$. <span class="qed">□</span></div>
+        </section><section id="the-function-ar-and-its-inequalities" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">The Function $A(r)$ and Its Inequalities</span><a class="sec-link" href="#the-function-ar-and-its-inequalities" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 28.08.2025 (pp. 11–15)</em></p>
+<p>Let $f(z)$ be an entire function. Writing $z = re^{i\theta}$, set $f(re^{i\theta}) = u(r,\theta) + iv(r,\theta)$. Let
+\[
+A(r) = \max_{|z|=r} \operatorname{Re} f(z) = \max_{0 \le \theta \le 2\pi} u(r,\theta)
+\]
+denote the maximum of the real part of $f(z)$ on $|z| = r$. We prove an inequality analogous to Cauchy's inequality involving $A(r)$ instead of $M(r)$.</p>
+<div class="thm-box"><strong>Theorem.</strong> If $f(z) = \sum_{n=0}^{\infty} a_n z^n$ ($|z| &lt; \infty$), then
+\[
+|a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le \max\{4A(r),\, 0\}
+\]
+for all $n \ge 1$ and all $r &gt; 0$.</div>
+<div class="thm-box"><strong>Remark.</strong> The manuscript p. 11 states “for all values of $n &gt; 0$ and $r &gt; 0$” (i.e. $n \ge 1$).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $z = re^{i\theta}$ and $a_n = \alpha_n + i\beta_n$ ($\alpha_n, \beta_n \in \mathbb{R}$). Then
+\[
+u(r,\theta) + iv(r,\theta) = \sum_{n=0}^{\infty} (\alpha_n + i\beta_n)r^n e^{in\theta}
+= \sum_{n=0}^{\infty}\bigl[(\alpha_n\cos n\theta - \beta_n\sin n\theta)r^n + i(\alpha_n\sin n\theta + \beta_n\cos n\theta)r^n\bigr].
+\]
+Equating real parts gives
+\[
+u(r,\theta) = \sum_{n=0}^{\infty} (\alpha_n\cos n\theta - \beta_n\sin n\theta)r^n.
+\]
+This series converges uniformly with respect to $\theta$, so we may multiply by $\cos n\theta$ or $\sin n\theta$ and integrate term by term from $0$ to $2\pi$:
+$$\begin{aligned}
+\int_{0}^{2\pi} u(r,\theta)\,\mathrm{d}\theta &amp;= 2\pi \alpha_0 \implies \alpha_0 = \frac{1}{2\pi}\int_{0}^{2\pi} u(r,\theta)\,\mathrm{d}\theta, \\
+\int_{0}^{2\pi} u(r,\theta)\cos n\theta\,\mathrm{d}\theta &amp;= \alpha_n r^n \int_{0}^{2\pi} \cos^2 n\theta\,\mathrm{d}\theta = \pi \alpha_n r^n \implies \alpha_n r^n = \frac{1}{\pi}\int_{0}^{2\pi} u(r,\theta)\cos n\theta\,\mathrm{d}\theta, \\
+\int_{0}^{2\pi} u(r,\theta)\sin n\theta\,\mathrm{d}\theta &amp;= -\beta_n r^n \int_{0}^{2\pi} \sin^2 n\theta\,\mathrm{d}\theta = -\pi \beta_n r^n \implies -\beta_n r^n = \frac{1}{\pi}\int_{0}^{2\pi} u(r,\theta)\sin n\theta\,\mathrm{d}\theta.
+\end{aligned}$$
+Hence, for $n &gt; 0$,
+\[
+a_n r^n = \alpha_n r^n + i\beta_n r^n = \frac{1}{\pi}\int_{0}^{2\pi} u(r,\theta)(\cos n\theta - i\sin n\theta)\,\mathrm{d}\theta = \frac{1}{\pi}\int_{0}^{2\pi} u(r,\theta)e^{-in\theta}\,\mathrm{d}\theta.
+\]
+Taking moduli yields
+\[
+|a_n|\,r^n \le \frac{1}{\pi}\int_{0}^{2\pi} |u(r,\theta)|\,\mathrm{d}\theta.
+\]
+Since $f(0) = a_0 = \alpha_0 + i\beta_0$, we have $2\operatorname{Re}\{f(0)\} = 2\alpha_0 = \frac{1}{\pi}\int_0^{2\pi} u(r,\theta)\,\mathrm{d}\theta$. Adding gives
+\[
+|a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le \frac{1}{\pi}\int_{0}^{2\pi}\bigl[|u(r,\theta)| + u(r,\theta)\bigr]\,\mathrm{d}\theta.
+\]
+We now consider three cases on $|z| = r$:
+
+
+<ul class="note-list"><li><strong>Case 1:</strong> $u(r,\theta) \ge 0$ everywhere on $|z| = r$. Then $A(r) \ge 0$ and $|u(r,\theta)| + u(r,\theta) = 2u(r,\theta) \le 2A(r)$. Thus
+  \[
+  |a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le \frac{1}{\pi}\int_{0}^{2\pi} 2A(r)\,\mathrm{d}\theta = 4A(r).
+  \]</li><li><strong>Case 2:</strong> $u(r,\theta) \le 0$ everywhere on $|z| = r$. Then $A(r) \le 0$ and $|u(r,\theta)| + u(r,\theta) = 0$. Thus
+  \[
+  |a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le 0.
+  \]</li><li><strong>Case 3:</strong> $u(r,\theta)$ takes both positive and negative values on $|z| = r$. Then $A(r) &gt; 0$. If $u(r,\theta) &lt; 0$, then $|u(r,\theta)| + u(r,\theta) = 0 \le 2A(r)$; if $u(r,\theta) \ge 0$, then $|u(r,\theta)| + u(r,\theta) = 2u(r,\theta) \le 2A(r)$. Hence $|u(r,\theta)| + u(r,\theta) \le 2A(r)$ everywhere on $|z|=r$, giving
+  \[
+  |a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le 4A(r).
+  \]</li></ul>
+
+
+Combining all three cases,
+\[
+|a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le \max\{4A(r),\, 0\}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript p. 12 margin box, $2\operatorname{Re}\{f(0)\} = \alpha_0$ is a minor slip for $2\alpha_0$; the main equation line $|a_n|r^n + 2\operatorname{Re}\{f(0)\} = |a_n|r^n + 2\alpha_0$ is correct.</div>
+<div class="thm-box"><strong>Theorem (Analogue of Liouville's Theorem for $A(r)$).</strong> If $f(z)$ is analytic for all finite values of $z$ and $A(r)$ is bounded above, then $f(z)$ is constant.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $A(r)$ is bounded above, there exists $\lambda &gt; 0$ such that $A(r) \le \lambda$ for all $r \ge 0$. Consider the entire function $\phi(z) = e^{f(z)}$. On $|z| = r$,
+\[
+|\phi(re^{i\theta})| = |e^{u(r,\theta) + iv(r,\theta)}| = e^{u(r,\theta)}\,|e^{iv(r,\theta)}| = e^{u(r,\theta)} \le e^{A(r)} \le e^{\lambda}.
+\]
+Thus $\phi(z)$ is bounded and entire. By Liouville's theorem, $\phi(z)$ is constant. Consequently $f(z)$ must be constant (if $f(z)$ were non-constant, $\phi(z) = e^{f(z)}$ would be non-constant/transcendental, a contradiction). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Landau's big-$O$ notation, p. 14 margin box).</strong> For two functions $f(r)$ and $g(r)$, we write $f(r) = O(g(r))$ as $r \to \infty$ if there exists a constant $K &gt; 0$ such that $|f(r)/g(r)| \le K$ for all sufficiently large $r$.</div>
+<div class="thm-box"><strong>Theorem (Polynomial Characterization via $A(r)$).</strong> If $f(z)$ is analytic for all finite values of $z$ and $A(r) = O(r^k)$ ($k &gt; 0$), i.e. $A(r) &lt; \lambda r^k$ for all large $r$ and some constant $\lambda &gt; 0$, then $f(z)$ must be a polynomial of degree at most $k$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Writing $f(z) = \sum_{n=0}^{\infty} a_n z^n$ ($|z| &lt; \infty$), the previous inequality gives, for $n \ge 1$ and $r &gt; 0$,
+\[
+|a_n|\,r^n + 2\operatorname{Re}\{f(0)\} \le \max\{4A(r),\, 0\}.
+\]
+Hence, for large $r$,
+\[
+|a_n| \le \begin{cases}
+\dfrac{4A(r)}{r^n} - \dfrac{2\operatorname{Re}\{f(0)\}}{r^n} \le \dfrac{4\lambda}{r^{n-k}} - \dfrac{2\operatorname{Re}\{f(0)\}}{r^n}, &amp; \text{if } A(r) &gt; 0, \\[1.5ex]
+-\dfrac{2\operatorname{Re}\{f(0)\}}{r^n}, &amp; \text{if } A(r) \le 0.
+\end{cases}
+\]
+
+
+<ul class="note-list"><li>If $A(r) &gt; 0$ for all sufficiently large $r$, then for $n &gt; k$ the right-hand side of the first inequality tends to $0$ as $r \to \infty$, so $a_n = 0$ for all $n &gt; k$, and $f(z)$ is a polynomial of degree at most $k$.</li><li>If $A(r) \le 0$ for all $r$, letting $r \to \infty$ in the second inequality yields $a_n = 0$ for all $n \ge 1$, so $f(z) = a_0$ is constant.</li><li>If there exists a sequence $r_1, r_2, \dots, r_j, \dots \to \infty$ with $A(r_j) \le 0$, then $|a_n| \le -2\operatorname{Re}\{f(0)\}/r_j^n$ holds for all $j$. Letting $j \to \infty$ gives $a_n = 0$ for all $n \ge 1$, so $f(z) = a_0$ is constant.</li></ul>
+
+
+Thus, in every case, $f(z)$ is a polynomial of degree at most $k$. Note also that $A(r) = \max_{|z|=r}\operatorname{Re} f(z)$ is an increasing function of $r$ (by the maximum principle for harmonic functions). <span class="qed">□</span></div>
+        </section><section id="hadamard-s-three-circles-theorem-and-borel-carath-eodory-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Hadamard's Three Circles Theorem and Borel–Carath\'eodory Theorem</span><a class="sec-link" href="#hadamard-s-three-circles-theorem-and-borel-carath-eodory-theorem" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Manuscript pp. 16–21; lecture dates: 02.09.2025 – 08.09.2025)</em></p>
+        </section><section id="hadamard-s-three-circles-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Hadamard's Three Circles Theorem</span><a class="sec-link" href="#hadamard-s-three-circles-theorem" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 02.09.2025 (pp. 16–18)</em></p>
+<div class="thm-box"><strong>Theorem (Hadamard's Three Circles Theorem).</strong> Let $f(z)$ be an analytic function regular in the annulus $0 &lt; r_1 \le |z| \le r_3$. Let $r_1 &lt; r_2 &lt; r_3$, and let $M_1, M_2, M_3$ denote the maximum values of $|f(z)|$ on $|z| = r_1$, $|z| = r_2$, and $|z| = r_3$ respectively. Then
+\[
+M_2^{\log(r_3/r_1)} \le M_1^{\log(r_3/r_2)} \cdot M_3^{\log(r_2/r_1)}.
+\]
+Equality holds if and only if $f(z)$ is a constant multiple of a power of $z$.</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig2.svg" alt="Figure 2 in Entire Harmonic Functions" width="483" height="222" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Consider the function $\phi(z) = z^{\mu} f(z)$, where $\mu$ is a real constant to be determined later. The function $\phi(z)$ is regular in $r_1 \le |z| \le r_3$ (possibly multi-valued), and $|\phi(z)| = r^{\mu}|f(z)|$ on $|z| = r$.
+
+Denote the doubly connected annulus $r_1 \le |z| \le r_3$ by $G$. We reduce $G$ to a simply connected region $G_1$ by introducing a cut along the line segment $AB$ joining the points where the circles $|z| = r_1$ and $|z| = r_3$ meet the positive real axis. The boundary of $G_1$ consists of: (i) the circle $|z| = r_1$, (ii) the circle $|z| = r_3$, and (iii) both sides of the cut $AB$.
+
+In $G_1$, we may select a single-valued analytic branch of $\phi(z)$, so by the Maximum Modulus Theorem $|\phi(z)|$ attains its maximum on the boundary of $G_1$. We claim this maximum cannot be attained at any point $P$ on either side of $AB$ (excluding $A$ and $B$). Indeed, if it were attained at such a point $P$, we could instead cut $G$ along the segment $CD$ where the circles $|z| = r_1$ and $|z| = r_3$ meet the positive imaginary axis to form a simply connected region $G_2$. In $G_2$, the point $P$ is an interior point, and the single-valued branch of $\phi(z)$ matching on a neighborhood of $P$ would attain its maximum modulus at an interior point, contradicting the Maximum Modulus Theorem (unless $\phi(z)$ is constant).
+
+Hence the maximum of $|\phi(z)|$ occurs on $|z| = r_1$ or $|z| = r_3$, so on $|z| = r_2$ we have
+\[
+|\phi(z)| \le \max\{r_1^{\mu} M_1,\, r_3^{\mu} M_3\},
+\]
+with equality only if $\phi(z)$ is constant, i.e. $f(z) = c\, z^{-\mu}$ is a constant multiple of a power of $z$. Therefore,
+$$
+M_2 r_2^{\mu} \le \max\{r_1^{\mu} M_1,\, r_3^{\mu} M_3\}.
+$$
+We choose $\mu$ so that the two quantities inside the maximum are equal:
+\[
+r_1^{\mu} M_1 = r_3^{\mu} M_3 \implies \mu = \frac{\log(M_3/M_1)}{\log(r_1/r_3)} = \frac{\log(M_1/M_3)}{\log(r_3/r_1)}.
+\]
+With this choice of $\mu$, <span class="eqref">(htct 1)</span> yields
+\[
+\frac{M_2}{M_1} \le \left(\frac{r_1}{r_2}\right)^{\mu}
+= \left(\frac{r_1}{r_2}\right)^{\frac{\log(M_1/M_3)}{\log(r_3/r_1)}}.
+\]
+Raising both sides to the positive power $\log(r_3/r_1)$ and taking logarithms (or rearranging exponents):
+$$\begin{aligned}
+\left(\frac{M_2}{M_1}\right)^{\log(r_3/r_1)}
+&amp;\le \left(\frac{M_1}{M_3}\right)^{\log(r_1/r_2)}
+= \left(\frac{M_3}{M_1}\right)^{\log(r_2/r_1)}.
+\end{aligned}$$
+Multiplying both sides by $M_1^{\log(r_3/r_1)}$ and noting that $\log(r_3/r_1) - \log(r_2/r_1) = \log(r_3/r_2)$, we obtain
+\[
+M_2^{\log(r_3/r_1)} \le M_1^{\log(r_3/r_2)} \cdot M_3^{\log(r_2/r_1)}.
+\]
+Equality occurs only if $\phi(z)$ is constant, i.e. $f(z)$ is a constant multiple of a power of $z$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Convexity Form of Hadamard's Three Circles Theorem).</strong> If $M(r) = \max_{|z|=r}|f(z)|$, then $\log M(r)$ is a convex function of $\log r$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Excluding the case where $f(z)$ is a constant multiple of a power of $z$, Hadamard's Three Circles Theorem gives
+\[
+M_2^{\log(r_3/r_1)} &lt; M_1^{\log(r_3/r_2)} \cdot M_3^{\log(r_2/r_1)}.
+\]
+Taking logarithms and dividing by $\log(r_3/r_1) = \log r_3 - \log r_1 &gt; 0$, we get
+\[
+\log M_2 &lt; \frac{\log r_3 - \log r_2}{\log r_3 - \log r_1}\,\log M_1 + \frac{\log r_2 - \log r_1}{\log r_3 - \log r_1}\,\log M_3.
+\]
+Setting $x = \log r$ and $\Phi(x) = \log M(r) = \log M(e^x)$, with $x_i = \log r_i$ ($i=1,2,3$), this reads
+\[
+\Phi(x_2) &lt; \frac{x_3 - x_2}{x_3 - x_1}\,\Phi(x_1) + \frac{x_2 - x_1}{x_3 - x_1}\,\Phi(x_3).
+\]
+Hence $\Phi(x)$ is a convex function of $x$, i.e. $\log M(r)$ is a convex function of $\log r$. <span class="qed">□</span></div>
+        </section><section id="borel-carath-eodory-theorem-inequality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Borel–Carath\'eodory Theorem (Inequality)</span><a class="sec-link" href="#borel-carath-eodory-theorem-inequality" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 08.09.2025 (pp. 19–21)</em></p>
+<div class="thm-box"><strong>Theorem (Borel–Carath\'eodory Theorem).</strong> Let $f(z)$ be an analytic function regular in $|z| \le R$, and let $M(r)$ and $A(r)$ denote the maximum values of $|f(z)|$ and $\operatorname{Re}\{f(z)\}$ respectively on $|z| = r$. Then for $0 \le r &lt; R$,
+\[
+M(r) \le \frac{2r}{R - r}\,A(R) + \frac{R + r}{R - r}\,|f(0)|.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We consider three cases:
+
+
+<ol class="note-list"><li>$f(z)$ is constant,</li><li>$f(z)$ is not constant and $f(0) = 0$,</li><li>$f(z)$ is not constant and $f(0) \neq 0$.</li></ol>
+
+
+
+<strong>Case (i):</strong> Let $f(z) = \alpha + i\beta$ where $\alpha, \beta \in \mathbb{R}$ are constants. Then $M(r) = |f(0)| = \sqrt{\alpha^2 + \beta^2}$ and $A(R) = \alpha$. Therefore,
+$$\begin{aligned}
+\frac{2r}{R - r}\,A(R) + \frac{R + r}{R - r}\,|f(0)| - M(r)
+&amp;= \frac{2r}{R - r}\,\alpha + \sqrt{\alpha^2 + \beta^2}\left(\frac{R + r}{R - r} - 1\right) \\
+&amp;= \frac{2r}{R - r}\,\alpha + \frac{2r}{R - r}\sqrt{\alpha^2 + \beta^2} \\
+&amp;= \frac{2r}{R - r}\bigl(\alpha + \sqrt{\alpha^2 + \beta^2}\bigr) \ge 0.
+\end{aligned}$$
+Hence $M(r) \le \frac{2r}{R-r}A(R) + \frac{R+r}{R-r}|f(0)|$ for $0 \le r &lt; R$.
+
+<strong>Case (ii):</strong> Suppose $f(z)$ is non-constant and $f(0) = 0$. Then $A(0) = M(0) = 0$, and since $A(r)$ and $M(r)$ are strictly increasing, $A(R) &gt; 0$ and $M(r) &gt; 0$ for $r &gt; 0$. Consider the function
+$$
+\phi(z) = \frac{f(z)}{2A(R) - f(z)}.
+$$
+On $|z| \le R$, $\operatorname{Re}\{2A(R) - f(z)\} = 2A(R) - u \ge A(R) &gt; 0$, so the denominator does not vanish in $|z| \le R$. Hence $\phi(z)$ is regular in $|z| \le R$, and $\phi(0) = 0$. Writing $f(z) = u + iv$ ($u,v \in \mathbb{R}$), we have on $|z| \le R$:
+\[
+|\phi(z)|^2 = \frac{u^2 + v^2}{(2A(R) - u)^2 + v^2}
+= \frac{u^2 + v^2}{4A(R)\bigl(A(R) - u\bigr) + u^2 + v^2} \le 1,
+\]
+since $A(R) &gt; 0$ and $A(R) - u \ge 0$. Thus $|\phi(z)| \le 1$ in $|z| \le R$. By Schwarz's Lemma,
+\[
+|\phi(z)| \le \frac{r}{R} \qquad \text{for } |z| = r &lt; R.
+\]
+From <span class="eqref">(bc phi)</span>, $2A(R)\phi(z) - f(z)\phi(z) = f(z)$, so
+\[
+f(z) = \frac{2A(R)\phi(z)}{1 + \phi(z)}.
+\]
+Hence, for $|z| = r &lt; R$,
+\[
+|f(z)| \le \frac{2A(R)|\phi(z)|}{1 - |\phi(z)|} \le \frac{2A(R)\,(r/R)}{1 - (r/R)} = \frac{2r\,A(R)}{R - r}.
+\]
+Taking the maximum over $|z| = r$ gives
+\[
+M(r) \le \frac{2r\,A(R)}{R - r}.
+\]
+
+<strong>Case (iii):</strong> Suppose $f(z)$ is non-constant and $f(0) \neq 0$. Consider $\psi(z) = f(z) - f(0)$. Then $\psi(0) = 0$, so by Case (ii),
+$$
+\max_{|z|=r}|\psi(z)| \le \frac{2r}{R - r}\max_{|z|=R}\operatorname{Re}\{\psi(z)\}.
+$$
+Now
+\[
+\max_{|z|=r}|\psi(z)| = \max_{|z|=r}|f(z) - f(0)| \ge \max_{|z|=r}\bigl(|f(z)| - |f(0)|\bigr) = M(r) - |f(0)|,
+\]
+and
+\[
+\max_{|z|=R}\operatorname{Re}\{\psi(z)\} = \max_{|z|=R}\operatorname{Re}\{f(z)\} - \operatorname{Re}\{f(0)\} \le A(R) + |f(0)|,
+\]
+since $-\operatorname{Re}\{f(0)\} \le |f(0)|$. Substituting these into <span class="eqref">(bc psi)</span> gives
+\[
+M(r) - |f(0)| \le \frac{2r}{R - r}\bigl[A(R) + |f(0)|\bigr],
+\]
+and therefore
+\[
+M(r) \le \frac{2r}{R - r}\,A(R) + \frac{R + r}{R - r}\,|f(0)| \qquad (0 \le r &lt; R). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Note 1, p. 20).</strong> Under the hypotheses of the Borel–Carath\'eodory theorem, for $0 \le r &lt; R$,
+\[
+M(r) \le \frac{R + r}{R - r}\bigl[A(R) + |f(0)|\bigr] &lt; \frac{2R}{R - r}\bigl[A(R) + |f(0)|\bigr].
+\]
+Indeed, since $r &lt; R$, we have $2r &lt; R + r &lt; 2R$, and $A(R) + |f(0)| \ge \operatorname{Re} f(0) + |f(0)| \ge 0$.</div>
+<div class="thm-box"><strong>Corollary (Note 2: Derivative Estimate, pp. 20–21).</strong> Under the hypotheses of the Borel–Carath\'eodory theorem, for every integer $n \ge 1$ and $0 \le r &lt; R$,
+\[
+\max_{|z|=r} |f^{(n)}(z)| \le \frac{2^{n+2}\,n!\,R}{(R - r)^{n+1}}\bigl[A(R) + |f(0)|\bigr].
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig3.svg" alt="Figure 3 in Entire Harmonic Functions" width="499" height="165" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Fix an arbitrary point $z$ on $|z| = r$ ($r &lt; R$) and consider the circle $C : |w - z| = \frac{1}{2}(R - r)$. For any $w$ on $C$,
+\[
+|w| = |w - z + z| \le |w - z| + |z| = \frac{R - r}{2} + r = \frac{R + r}{2} &lt; R.
+\]
+Hence $C$ lies inside $|w| \le \frac{R+r}{2} \subset |w| &lt; R$. Applying Cauchy's integral formula for derivatives to $\psi(w) = f(w) - f(0)$ on $C$, we obtain
+$$
+f^{(n)}(z) = \psi^{(n)}(z) = \frac{n!}{2\pi i}\oint_{C} \frac{f(w) - f(0)}{(w - z)^{n+1}}\,\mathrm{d} w.
+$$
+Since $\psi(w) = f(w) - f(0)$ is regular in $|w| \le R$ and $\psi(0) = 0$, applying the Borel–Carath\'eodory theorem (Note 1) on $|w| = \frac{R+r}{2}$ gives
+$$
+\max_{|w|=\frac{R+r}{2}}|f(w) - f(0)|
+\le \frac{R + \frac{R+r}{2}}{R - \frac{R+r}{2}} \max_{|w|=R}\operatorname{Re}\{f(w) - f(0)\}
+\le \frac{4R}{R - r}\bigl[A(R) + |f(0)|\bigr],
+$$
+since $R + \frac{R+r}{2} = \frac{3R+r}{2} &lt; 2R$ and $R - \frac{R+r}{2} = \frac{R-r}{2}$.
+
+By the Maximum Modulus Theorem, since $C$ lies inside $|w| \le \frac{R+r}{2}$,
+$$
+\max_{|w-z|=\frac{R-r}{2}}|f(w) - f(0)| \le \max_{|w|=\frac{R+r}{2}}|f(w) - f(0)|.
+$$
+Combining <span class="eqref">(bc deriv 1)</span>, <span class="eqref">(bc deriv 2)</span>, and <span class="eqref">(bc deriv 3)</span> with the $ML$-inequality (length of $C$ is $2\pi \cdot \frac{R-r}{2}$):
+$$\begin{aligned}
+|f^{(n)}(z)| &amp;\le \frac{n!}{2\pi}\cdot \frac{\max_{|w-z|=\frac{R-r}{2}}|f(w)-f(0)|}{\left(\frac{R-r}{2}\right)^{n+1}} \cdot 2\pi\cdot\frac{R-r}{2} \\
+&amp;= \frac{n!\,2^n}{(R - r)^n} \max_{|w-z|=\frac{R-r}{2}}|f(w) - f(0)| \\
+&amp;\le \frac{n!\,2^n}{(R - r)^n}\cdot \frac{4R}{R - r}\bigl[A(R) + |f(0)|\bigr] \\
+&amp;= \frac{2^{n+2}\,n!\,R}{(R - r)^{n+1}}\bigl[A(R) + |f(0)|\bigr].
+\end{aligned}$$
+Taking the maximum over $|z| = r$ completes the proof. <span class="qed">□</span></div>
+        </section><section id="entire-functions-weierstrass-factorization-and-order" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Entire Functions, Weierstrass Factorization, and Order</span><a class="sec-link" href="#entire-functions-weierstrass-factorization-and-order" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Manuscript pp. 22–28; lecture dates: 10.09.2025 – 25.09.2025)</em></p>
+        </section><section id="zero-free-entire-functions-and-weierstrass-factorization-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Zero-Free Entire Functions and Weierstrass Factorization Theorem</span><a class="sec-link" href="#zero-free-entire-functions-and-weierstrass-factorization-theorem" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 10.09.2025 – 11.09.2025 (pp. 22–24)</em></p>
+<div class="thm-box"><strong>Definition (Entire Function).</strong> An analytic function which is regular in every finite region of the $z$-plane is called an <em>entire function</em> or an <em>integral function</em>.</div>
+<div class="thm-box"><strong>Theorem.</strong> The most general integral function with no zeros is of the form $e^{g(z)}$, where $g(z)$ is itself an integral function.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $f(z)$ is an integral function which never vanishes, then $F(z) = \frac{f'(z)}{f(z)}$ is also an integral function. Integrating along any path from a fixed point $z_0$ to $z$, we find
+\[
+\log f(z) = \log f(z_0) + \int_{z_0}^{z} F(\zeta)\,\mathrm{d}\zeta.
+\]
+The right-hand side defines an integral function, say $g(z)$ (since $\mathbb{C}$ is simply connected). Hence $\log f(z) = g(z)$, so $f(z) = e^{g(z)}$. <span class="qed">□</span></div>
+<h4 class="note-h4">Construction of an Integral Function with Given Zeros</h4><p>
+If $f(z)$ is an integral function with only a finite number of zeros $z_1, \dots, z_n$ (repeated according to multiplicity), then $\frac{f(z)}{(z-z_1)\cdots(z-z_n)}$ is a zero-free integral function. Hence
+\[
+f(z) = (z - z_1)\cdots(z - z_n)\,e^{g(z)},
+\]
+where $g(z)$ is an integral function.</p>
+<p>If however an integral function has infinitely many zeros, the set of zeros cannot have a finite limit point (since such a point would be a non-isolated singularity of $f$). Thus the only possible limit point is $\infty$.</p>
+<div class="thm-box"><strong>Theorem (Weierstrass Factor Theorem).</strong> Let $z_1, z_2, z_3, \dots, z_n, \dots$ be any sequence of non-zero complex numbers whose only limit point is $\infty$ (i.e. $|z_n| \to \infty$). Then it is possible to construct an integral function which vanishes at each $z_n$ (with the prescribed multiplicity) and nowhere else.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The construction uses the <em>Weierstrass primary factors</em>:
+\[
+E(z, 0) = 1 - z, \qquad
+E(z, p) = (1 - z)\exp\!\left(z + \frac{z^2}{2} + \frac{z^3}{3} + \cdots + \frac{z^p}{p}\right) \quad (p \ge 1).
+\]
+Each primary factor is an integral function having only one zero, a simple zero at $z = 1$. For $|z| &lt; 1$,
+\[
+E(z, p) = \exp\!\left\{\log(1 - z) + z + \frac{z^2}{2} + \cdots + \frac{z^p}{p}\right\}
+= \exp\!\left\{-\frac{z^{p+1}}{p+1} - \frac{z^{p+2}}{p+2} - \cdots\right\},
+\]
+so taking the principal branch of the logarithm,
+\[
+\log E(z, p) = -\frac{z^{p+1}}{p+1} - \frac{z^{p+2}}{p+2} - \cdots.
+\]
+Hence, whenever $|z| \le \frac{1}{2}$,
+\[
+|\log E(z, p)| \le \frac{|z|^{p+1}}{p+1} + \frac{|z|^{p+2}}{p+2} + \cdots
+\le \frac{|z|^{p+1}}{p+1}\left(1 + \frac{1}{2} + \frac{1}{2^2} + \cdots\right)
+= \frac{2|z|^{p+1}}{p+1} \le 2|z|^{p+1}.
+\]
+
+We may assume $0$ is not in the sequence (if a zero of order $m$ at $0$ is required, we simply multiply the resulting function $G(z)$ by $z^m$). Arrange the zeros $z_1, z_2, \dots$ in order of non-decreasing modulus, repeating multiple zeros according to their orders, and set $r_n = |z_n| \to \infty$.
+
+We can always choose a sequence of positive integers $p_1, p_2, \dots, p_n, \dots$ such that $\sum_{n=1}^{\infty} (r/r_n)^{p_n}$ converges for every $r &gt; 0$. In fact, it suffices to take $p_n = n$, since for any fixed $r &gt; 0$, we have $r/r_n &lt; \frac{1}{2}$ for all sufficiently large $n$.
+
+Fix an arbitrary $R &gt; 0$, and choose $N$ such that $r_N \le 2R &lt; r_{N+1}$. Then for all $n &gt; N$ and $|z| \le R$,
+\[
+\left|\frac{z}{z_n}\right| \le \frac{R}{r_n} \le \frac{R}{r_{N+1}} &lt; \frac{1}{2},
+\]
+and therefore
+\[
+\left|\log E\!\left(\frac{z}{z_n},\, p_n - 1\right)\right| \le 2\left|\frac{z}{z_n}\right|^{p_n} \le 2\left(\frac{R}{r_n}\right)^{p_n}.
+\]
+By the Weierstrass $M$-test, the series $\sum_{n=N+1}^{\infty} \log E\!\left(\frac{z}{z_n}, p_n - 1\right)$ converges absolutely and uniformly on $|z| \le R$. Hence the infinite product
+\[
+\prod_{n=N+1}^{\infty} E\!\left(\frac{z}{z_n},\, p_n - 1\right)
+\]
+converges absolutely and uniformly on $|z| \le R$. Setting
+\[
+G(z) = \prod_{n=1}^{\infty} E\!\left(\frac{z}{z_n},\, p_n - 1\right),
+\]
+we see that $G(z)$ is analytic in $|z| \le R$ and vanishes there precisely at the points $z_1, \dots, z_N$. Since $R &gt; 0$ is arbitrary, $G(z)$ is an integral function vanishing only at $z_1, z_2, \dots$ (with the prescribed multiplicities).
+
+Note that the most general integral function with zeros $z_1, z_2, \dots$ is $G(z)e^{g(z)}$, where $g(z)$ is an integral function. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Weierstrass Factorization Theorem).</strong> If $f(z)$ is an integral function with $f(0) \neq 0$, then
+\[
+f(z) = f(0)\,G(z)\,e^{g(z)},
+\]
+where $G(z)$ is a canonical/Weierstrass product of primary factors formed from the zeros of $f(z)$ and $g(z)$ is an integral function.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Form $G(z)$ as in the previous theorem from the zeros of $f(z)$, noting that $G(0) = 1$. Consider
+\[
+F(z) = \frac{f'(z)}{f(z)} - \frac{G'(z)}{G(z)}.
+\]
+Since the simple poles of $f'(z)/f(z)$ and $G'(z)/G(z)$ occur at the exact same points with the same residues (the multiplicities of the zeros), they cancel, so $F(z)$ is an integral function. Define the integral function
+\[
+g(z) = \int_{0}^{z} F(\zeta)\,\mathrm{d}\zeta = \log f(z) - \log f(0) - \log G(z) + \log G(0).
+\]
+Since $G(0) = 1$, $\log G(0) = 0$, so
+\[
+g(z) = \log\frac{f(z)}{f(0)\,G(z)} \implies f(z) = f(0)\,G(z)\,e^{g(z)}. 
+\] <span class="qed">□</span></div>
+        </section><section id="the-order-of-an-integral-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">The Order of an Integral Function</span><a class="sec-link" href="#the-order-of-an-integral-function" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 15.09.2025 (pp. 24–25)</em></p>
+<div class="thm-box"><strong>Definition (Order of an Integral Function).</strong> An integral function $f(z)$ is said to be of <em>finite order</em> if there exists a real number $k$, independent of $r$, such that its maximum modulus $M(r)$ on $|z| = r$ satisfies
+$$
+\log M(r) &lt; r^k \qquad \text{for all sufficiently large } r.
+$$
+If no such $k$ exists, $f(z)$ is said to be of <em>infinite order</em>.
+
+The infimum $\rho$ of all numbers $k$ satisfying <span class="eqref">(order def)</span> is called the <em>order</em> of $f(z)$:
+\[
+\rho = \inf\{k &gt; 0 : \log M(r) &lt; r^k \text{ for all sufficiently large } r\}
+= \limsup_{r\to\infty} \frac{\log\log M(r)}{\log r}.
+\]</div>
+<p>If $f(z)$ is of finite order and not constant, then any $k$ satisfying <span class="eqref">(order def)</span> must be positive (if $k \le 0$, $M(r)$ would be bounded, so $f$ would be constant by Liouville's theorem). Moreover, if <span class="eqref">(order def)</span> holds for some $k$, it holds for all larger $k$. For any $\varepsilon &gt; 0$:</p>
+<ul class="note-list"><li>There exists a sequence $r_1, r_2, \dots \to \infty$ such that $\log M(r_n) &gt; r_n^{\rho - \varepsilon}$, i.e., $\frac{\log\log M(r_n)}{\log r_n} &gt; \rho - \varepsilon$.</li><li>For all sufficiently large $r$, $\frac{\log\log M(r)}{\log r} &lt; \rho + \varepsilon$.</li></ul>
+<p>Combining these yields $\rho = \limsup_{r\to\infty} \frac{\log\log M(r)}{\log r}$.</p>
+<div class="thm-box"><strong>Example (Order of $e^{z^n}$).</strong> For a positive integer $n$, $M(r) = e^{r^n}$. Hence
+\[
+\rho = \limsup_{r\to\infty} \frac{\log\log(e^{r^n})}{\log r}
+= \limsup_{r\to\infty} \frac{n\log r}{\log r} = n.
+\]</div>
+<div class="thm-box"><strong>Example (Order of $e^{e^z}$).</strong> We have $M(r) = e^{e^r}$. Hence
+\[
+\rho = \limsup_{r\to\infty} \frac{\log\log(e^{e^r})}{\log r}
+= \limsup_{r\to\infty} \frac{\log(e^r)}{\log r}
+= \limsup_{r\to\infty} \frac{r}{\log r} = \infty.
+\]</div>
+<div class="thm-box"><strong>Example (Order of a polynomial).</strong> Let $f(z) = a_n z^n + a_{n-1} z^{n-1} + \cdots + a_1 z + a_0$ with $a_n \neq 0$. For $|z| = r \ge 1$,
+\[
+|f(z)| \le r^n\bigl(|a_n| + |a_{n-1}| + \cdots + |a_1| + |a_0|\bigr) = \lambda r^n,
+\]
+where $\lambda = \sum_{j=0}^{n}|a_j| &gt; 0$. Thus $M(r, f) \le \lambda r^n$ for $r \ge 1$, so
+$$\begin{aligned}
+\rho &amp;= \limsup_{r\to\infty} \frac{\log\log M(r, f)}{\log r}
+\le \limsup_{r\to\infty} \frac{\log(n\log r + \log\lambda)}{\log r} \\
+&amp;= \limsup_{r\to\infty} \frac{\log\log r + \log\!\left(n + \frac{\log\lambda}{\log r}\right)}{\log r}
+= 0 + 0 = 0.
+\end{aligned}$$
+Since $\rho \ge 0$, we conclude $\rho = 0$.</div>
+<div class="thm-box"><strong>Example (Order of $e^{P(z)}$ where $P(z)$ is a polynomial of degree $n$).</strong> Let $P(z) = a_n z^n + a_{n-1} z^{n-1} + \cdots + a_1 z + a_0$ with $a_n \neq 0$, and let $\rho$ be the order of $f(z) = e^{P(z)}$.
+
+<em>Upper bound ($\rho \le n$):</em> For $|z| = r \ge 1$, $|P(z)| \le \lambda r^n$ where $\lambda = \sum_{k=0}^{n}|a_k|$. Thus $|f(z)| \le e^{|P(z)|} \le e^{\lambda r^n}$, so $M(r, f) \le e^{\lambda r^n}$ for $r \ge 1$, which implies $\rho \le n$.
+
+<em>Lower bound ($\rho \ge n$):</em> Write $a_n = \alpha + i\beta$ ($\alpha, \beta \in \mathbb{R}$). Since $a_n \neq 0$, at least one of $\alpha, \beta$ is non-zero. Assume first $\alpha \neq 0$. For $z = r e^{i\theta}$,
+\[
+\operatorname{Re} P(z) = r^n(\alpha\cos n\theta - \beta\sin n\theta) + \sum_{k=0}^{n-1}\operatorname{Re}(a_k z^k)
+\ge r^n(\alpha\cos n\theta - \beta\sin n\theta) - \sum_{k=0}^{n-1}|a_k|\,r^k.
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig4.svg" alt="Figure 4 in Entire Harmonic Functions" width="102" height="102" loading="lazy" decoding="async"></figure>Choose $\theta = 0$ if $\alpha &gt; 0$ and $\theta = \frac{\pi}{n}$ if $\alpha &lt; 0$. In either case, $\alpha\cos n\theta - \beta\sin n\theta = |\alpha|$, so
+\[
+\operatorname{Re} P(z) \ge r^n|\alpha| - \sum_{k=0}^{n-1}|a_k|\,r^k
+= r^n\left[|\alpha| - \left(\frac{|a_{n-1}|}{r} + \frac{|a_{n-2}|}{r^2} + \cdots + \frac{|a_0|}{r^n}\right)\right].
+\]
+Since the sum in parentheses tends to $0$ as $r \to \infty$, there exists $R &gt; 0$ such that for all $r &gt; R$ it is less than $\frac{1}{2}|\alpha|$. Hence for $r &gt; R$,
+\[
+M(r, f) = \max_{|z|=r} e^{\operatorname{Re} P(z)} \ge e^{\frac{1}{2}|\alpha|\,r^n}.
+\]
+Taking double logarithms,
+\[
+\rho = \limsup_{r\to\infty} \frac{\log\log M(r)}{\log r}
+\ge \limsup_{r\to\infty} \frac{n\log r + \log(|\alpha|/2)}{\log r} = n.
+\]
+If $\alpha = 0$ and $\beta \neq 0$, an analogous choice ($\theta = \pm\frac{\pi}{2n}$) yields $\operatorname{Re} P(z) \ge r^n|\beta| - \sum_{k=0}^{n-1}|a_k|r^k$, hence again $\rho \ge n$.
+
+Combining both bounds gives $\rho = n$.</div>
+        </section><section id="sum-product-polynomial-quotient-and-derivative-theorems-for-order" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Sum, Product, Polynomial Quotient, and Derivative Theorems for Order</span><a class="sec-link" href="#sum-product-polynomial-quotient-and-derivative-theorems-for-order" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 17.09.2025 – 25.09.2025 (pp. 26–28)</em></p>
+<div class="thm-box"><strong>Theorem (Product Theorem for Order).</strong> If $\rho_1$ and $\rho_2$ are the orders of the integral functions $f_1(z)$ and $f_2(z)$ respectively, then the order of $f_1(z)\cdot f_2(z)$ is at most $\max\{\rho_1, \rho_2\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality assume $\rho_1 \le \rho_2$. For any $\varepsilon &gt; 0$, there exists $R &gt; 0$ such that for all $r &gt; R$,
+\[
+\log M(r, f_1) &lt; r^{\rho_1 + \varepsilon} \quad \text{and} \quad \log M(r, f_2) &lt; r^{\rho_2 + \varepsilon}.
+\]
+On $|z| = r$, $|f_1(z) f_2(z)| \le M(r, f_1) M(r, f_2)$, so $M(r, f_1 f_2) \le M(r, f_1) M(r, f_2)$. Hence for large $r$,
+\[
+\log M(r, f_1 f_2) \le \log M(r, f_1) + \log M(r, f_2)
+&lt; r^{\rho_1 + \varepsilon} + r^{\rho_2 + \varepsilon}
+\le 2 r^{\rho_2 + \varepsilon} &lt; r^{\rho_2 + 2\varepsilon}.
+\]
+Therefore $\frac{\log\log M(r, f_1 f_2)}{\log r} &lt; \rho_2 + 2\varepsilon$ for large $r$, giving $\rho_{f_1 f_2} \le \rho_2 + 2\varepsilon$. Since $\varepsilon &gt; 0$ is arbitrary, $\rho_{f_1 f_2} \le \rho_2 = \max\{\rho_1, \rho_2\}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Sum Theorem for Order).</strong> If $\rho_1$ and $\rho_2$ are the orders of the integral functions $f_1(z)$ and $f_2(z)$ respectively, then the order of $f_1(z) \pm f_2(z)$ is at most $\max\{\rho_1, \rho_2\}$. Equality holds when $\rho_1 \neq \rho_2$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality assume $\rho_1 \le \rho_2$. Given $\varepsilon &gt; 0$, there exists $R &gt; 0$ such that for $r &gt; R$,
+\[
+M(r, f_1) &lt; e^{r^{\rho_1 + \varepsilon}} \quad \text{and} \quad M(r, f_2) &lt; e^{r^{\rho_2 + \varepsilon}}.
+\]
+Since $|f_1(z) \pm f_2(z)| \le |f_1(z)| + |f_2(z)|$, we have for $r &gt; R$,
+\[
+M(r, f_1 \pm f_2) \le M(r, f_1) + M(r, f_2) &lt; e^{r^{\rho_1 + \varepsilon}} + e^{r^{\rho_2 + \varepsilon}}
+\le 2 e^{r^{\rho_2 + \varepsilon}} &lt; e^{r^{\rho_2 + 2\varepsilon}}
+\]
+for sufficiently large $r$. Taking double logarithms gives $\rho_{f_1 \pm f_2} \le \rho_2 + 2\varepsilon$. Since $\varepsilon &gt; 0$ is arbitrary,
+$$
+\rho_{f_1 \pm f_2} \le \rho_2 = \max\{\rho_1, \rho_2\}.
+$$
+
+Now suppose $\rho_1 &lt; \rho_2$. Choose $\varepsilon &gt; 0$ small enough that $\rho_1 + \varepsilon &lt; \rho_2 - \varepsilon$. Then $M(r, f_1) &lt; e^{r^{\rho_1 + \varepsilon}}$ for all $r &gt; R$, and there exists a sequence $r_n \to \infty$ such that $M(r_n, f_2) &gt; e^{r_n^{\rho_2 - \varepsilon}}$. By the triangle inequality, $|f_2| = |(f_1 \pm f_2) \mp f_1| \le |f_1 \pm f_2| + |f_1|$, so
+\[
+M(r_n, f_1 \pm f_2) \ge M(r_n, f_2) - M(r_n, f_1)
+&gt; e^{r_n^{\rho_2 - \varepsilon}} - e^{r_n^{\rho_1 + \varepsilon}}
+&gt; \tfrac{1}{2} e^{r_n^{\rho_2 - \varepsilon}} &gt; e^{r_n^{\rho_2 - 2\varepsilon}}
+\]
+for all sufficiently large $n$. Thus $\frac{\log\log M(r_n, f_1 \pm f_2)}{\log r_n} &gt; \rho_2 - 2\varepsilon$, giving $\rho_{f_1 \pm f_2} \ge \rho_2 - 2\varepsilon$. Letting $\varepsilon \to 0$ yields $\rho_{f_1 \pm f_2} \ge \rho_2$. Combining with <span class="eqref">(sum order upper)</span> gives $\rho_{f_1 \pm f_2} = \rho_2$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 27).</strong> Equality can fail when $\rho_1 = \rho_2$. For example, let $f_1(z) = e^z + c$ ($c &gt; 0$) and $f_2(z) = -e^z$. Then $M(r, f_1) = e^r + c$ and $M(r, f_2) = e^r$, so $\rho_1 = \rho_2 = 1$; yet $f_1(z) + f_2(z) = c$ has order $\rho = 0$.</div>
+<p> <em>Date: 23.09.2025 (pp. 27–28)</em></p>
+<div class="thm-box"><strong>Theorem.</strong> If $f(z)$ is an entire function of order $\rho$ and $P(z)$ is any non-zero polynomial, then $f(z)P(z)$ is of order $\rho$. Moreover, if the quotient $f(z)/P(z)$ is an entire function, then it is also of order $\rho$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $P(z) = \lambda$ is a non-zero constant, then $M(r, fP) = |\lambda| M(r, f)$, so for non-constant $f$ (where $M(r,f) \to \infty$),
+\[
+\log M(r, fP) = \log M(r, f)\left(1 + \frac{\log|\lambda|}{\log M(r,f)}\right),
+\]
+whence $\rho_{fP} = \rho_f$.
+
+Now suppose $P(z)$ is a non-constant polynomial. Since the order of $P(z)$ is $0$, the Product Theorem gives $\rho_{fP} \le \max\{\rho, 0\} = \rho$. On the other hand, since $|P(z)| &gt; 1$ for all sufficiently large $|z|$, we have $|f(z)P(z)| &gt; |f(z)|$, and hence $M(r, fP) \ge M(r, f)$ for all large $r$. Therefore $\rho_{fP} \ge \rho$. Combining both inequalities gives $\rho_{fP} = \rho$.
+
+Finally, if $h(z) = f(z)/P(z)$ is entire, then $f(z) = P(z)h(z)$, so by the first part $\rho_h = \rho_{Ph} = \rho_f = \rho$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Order of the Derivative, p. 28).</strong> If $f(z)$ is an entire function, then its derivative $f'(z)$ is of the same order as $f(z)$.</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig5.svg" alt="Figure 5 in Entire Harmonic Functions" width="390" height="152" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Integrating $f'$ along the straight line segment from $0$ to $z$ ($|z| = r$),
+\[
+f(z) = \int_{0}^{z} f'(w)\,\mathrm{d} w + f(0).
+\]
+Hence $|f(z)| \le r\,M(r, f') + |f(0)|$ on $|z| = r$, so
+$$
+\frac{M(r, f) - |f(0)|}{r} \le M(r, f').
+$$
+On the other hand, fix $z$ with $|z| = r$ such that $|f'(z)| = M(r, f')$, and take $R &gt; r$. Let $C$ be the circle $|w - z| = R - r$. By Cauchy's integral formula,
+\[
+f'(z) = \frac{1}{2\pi i}\oint_{C} \frac{f(w)}{(w - z)^2}\,\mathrm{d} w.
+\]
+Since $|w| \le |z| + |w-z| = R$ on $C$, the $ML$-inequality gives
+\[
+M(r, f') \le \frac{1}{2\pi}\cdot \frac{M(R, f)}{(R - r)^2}\cdot 2\pi(R - r) = \frac{M(R, f)}{R - r}.
+\]
+Setting $R = 2r$ gives
+$$
+M(r, f') \le \frac{M(2r, f)}{r}.
+$$
+Combining <span class="eqref">(deriv order 1)</span> and <span class="eqref">(deriv order 2)</span>,
+\[
+\frac{M(r, f) - |f(0)|}{r} \le M(r, f') \le \frac{M(2r, f)}{r}.
+\]
+(If $f$ is a polynomial, both $f$ and $f'$ have order $0$. Assume $f$ is transcendental, so $M(r, f) \to \infty$ and $M(r, f') \to \infty$.)
+
+From the left inequality, for sufficiently large $r$,
+\[
+M(r, f) \le r\,M(r, f') + |f(0)| \le 2r\,M(r, f'),
+\]
+so $\log M(r, f) \le \log(2r) + \log M(r, f') \le 2\log M(r, f')$ for large $r$ (since $f$ is transcendental, $\log r = o(\log M(r, f'))$). Thus
+\[
+\frac{\log\log M(r, f)}{\log r} \le \frac{\log\log M(r, f')}{\log r} + \frac{\log 2}{\log r}.
+\]
+Taking $\limsup_{r\to\infty}$ gives $\rho_f \le \rho_{f'}$.
+
+From the right inequality <span class="eqref">(deriv order 2)</span>, for $r \ge 1$, $\log M(r, f') \le \log M(2r, f) - \log r \le \log M(2r, f)$, so
+\[
+\frac{\log\log M(r, f')}{\log r} \le \frac{\log\log M(2r, f)}{\log(2r)} \cdot \frac{\log(2r)}{\log r}.
+\]
+Taking $\limsup_{r\to\infty}$ gives $\rho_{f'} \le \rho_f$. Hence $\rho_f = \rho_{f'}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Big-$O$ Characterization of Order, pp. 28–29).</strong> Show that $\rho$ is the order of a non-constant entire function $f(z)$ if and only if, for every $\varepsilon &gt; 0$,
+
+
+<ol class="note-list"><li>$|f(z)| = O\!\left(e^{r^{\rho + \varepsilon}}\right)$ holds for $|z| = r$, and</li><li>$|f(z)| = O\!\left(e^{r^{\rho - \varepsilon}}\right)$ does <em>not</em> hold for all large $r$.</li></ol>
+
+
+
+<em>Proof.</em> ($\Rightarrow$) Suppose $\rho$ is the order of $f(z)$. For any $\varepsilon &gt; 0$, $\log M(r) &lt; r^{\rho+\varepsilon}$ for all $r &gt; R$, i.e. $|f(z)| \le M(r) &lt; e^{r^{\rho+\varepsilon}}$, so $|f(z)| = O(e^{r^{\rho+\varepsilon}})$.
+
+For (2), if $\rho = 0$, the condition $|f(z)| = O(e^{r^{-\varepsilon}})$ would imply $|f(z)| \le K e^{r^{-\varepsilon}} \le K e$ for large $r$, so $f(z)$ is bounded and hence constant by Liouville's theorem, a contradiction. If $\rho &gt; 0$ and (2) failed for some $0 &lt; \varepsilon &lt; \rho$, then $M(r, f) &lt; K e^{r^{\rho - \varepsilon}} &lt; e^{r^{\rho - \varepsilon/2}}$ for large $r$, giving $\limsup_{r\to\infty} \frac{\log\log M(r, f)}{\log r} \le \rho - \varepsilon/2$, i.e. $\rho \le \rho - \varepsilon/2$, impossible.
+
+($\Leftarrow$) Conversely, if (1) holds, then for large $r$, $M(r, f) &lt; K e^{r^{\rho+\varepsilon}} &lt; e^{r^{\rho+2\varepsilon}}$, so $\rho_f \le \rho + 2\varepsilon$. Since $\varepsilon &gt; 0$ is arbitrary, $\rho_f \le \rho$. If (2) holds, there exists a sequence $r_n \to \infty$ with $M(r_n, f) \ge e^{r_n^{\rho-\varepsilon}}$, so $\limsup_{r\to\infty} \frac{\log\log M(r,f)}{\log r} \ge \rho - \varepsilon$; letting $\varepsilon \to 0$ gives $\rho_f \ge \rho$. Hence $\rho_f = \rho$.</div>
+        </section><section id="jensen-s-inequality-canonical-products-and-hadamard-factorization" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Jensen's Inequality, Canonical Products, and Hadamard Factorization</span><a class="sec-link" href="#jensen-s-inequality-canonical-products-and-hadamard-factorization" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Manuscript pp. 29–33; lecture dates: 26.09.2025 – 07.11.2025)</em></p>
+        </section><section id="jensen-s-inequality-and-the-zero-counting-function-nr" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Jensen's Inequality and the Zero-Counting Function $n(r)$</span><a class="sec-link" href="#jensen-s-inequality-and-the-zero-counting-function-nr" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 26.09.2025 – 29.10.2025 (pp. 29–31)</em></p>
+<div class="thm-box"><strong>Theorem (Jensen's Inequality).</strong> Let $f(z)$ be an integral function which does not vanish at the origin. Let its zeros, arranged in order of non-decreasing modulus (multiple zeros repeated according to multiplicity), be $z_1, z_2, \dots, z_N, \dots$. If $|z_N| \le R &lt; |z_{N+1}|$, then
+\[
+R^N\,|f(0)| \le M(R)\,|z_1 z_2 \cdots z_N|.
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig6.svg" alt="Figure 6 in Entire Harmonic Functions" width="157" height="124" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Define
+\[
+F(z) = f(z)\prod_{n=1}^{N} \frac{R^2 - z\overline{z_n}}{R(z - z_n)}.
+\]
+The zeros of the denominator are precisely the zeros of $f(z)$ in $|z| \le R$ (with the same multiplicities), so they are removable singularities and $F(z)$ is an integral function. For each $s \in \{1, \dots, N\}$ and any $z$ with $|z| = R$ (so $z\overline{z} = R^2$),
+\[
+\left|\frac{R^2 - z\overline{z_s}}{R(z - z_s)}\right|
+= \left|\frac{z\overline{z} - z\overline{z_s}}{R(z - z_s)}\right|
+= \frac{|z|\,|\overline{z - z_s}|}{R|z - z_s|}
+= \frac{|z|}{R} = 1.
+\]
+Thus $|F(z)| = |f(z)| \le M(R)$ on $|z| = R$. By the Maximum Modulus Theorem, $|F(z)| \le M(R)$ for all $|z| \le R$. In particular, at $z = 0$,
+\[
+|F(0)| = |f(0)|\prod_{n=1}^{N}\left|\frac{R^2}{-R z_n}\right|
+= |f(0)|\,\frac{R^N}{|z_1 z_2 \cdots z_N|} \le M(R),
+\]
+whence $R^N |f(0)| \le M(R)\,|z_1 z_2 \cdots z_N|$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript p. 29, the numerator is written $R^2 - z z_n$ in the initial definition of $F(z)$ and then correctly uses the conjugate $R^2 - z\overline{z_s}$ in the modulus calculation.</div>
+<h4 class="note-h4">The Zero-Counting Function $n(r)$</h4><p>
+ <em>Date: 28.10.2025 – 29.10.2025 (pp. 29–31)</em></p>
+<p>Let $f(z)$ be an integral function with zeros $z_1, z_2, \dots$ ($z_1 \neq 0$) arranged in order of non-decreasing modulus, and set $r_n = |z_n|$. Let $n(r)$ denote the number of zeros of $f(z)$ in $|z| \le r$ (counted with multiplicity). Then $n(r)$ is a non-decreasing step function of $r$. Since $f(0) \neq 0$, $n(r) = 0$ for $0 \le r &lt; r_1$; and if $r_n &lt; r_{n+1}$, then $n(r) = n$ for $r_n \le r &lt; r_{n+1}$.</p>
+<div class="thm-box"><strong>Proposition.</strong> Let $R &gt; 0$ satisfy $r_N \le R &lt; r_{N+1}$. Then
+\[
+\int_{0}^{R} \frac{n(t)}{t}\,\mathrm{d} t = \log\frac{R^N}{r_1 r_2 \cdots r_N}.
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig7.svg" alt="Figure 7 in Entire Harmonic Functions" width="335" height="41" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Let $r_1 = \alpha_1 &lt; \alpha_2 &lt; \cdots &lt; \alpha_m = r_N$ be the distinct moduli in $\{r_1, \dots, r_N\}$, with $\alpha_i$ repeated $p_i$ times so that $p_1 + p_2 + \cdots + p_m = N$. Set $S_i = p_1 + p_2 + \cdots + p_i$ ($i = 1, \dots, m$); then $n(t) = 0$ on $[0, \alpha_1)$, $n(t) = S_i$ on $[\alpha_i, \alpha_{i+1})$, and $n(t) = S_m = N$ on $[\alpha_m, R]$.
+
+<strong>Case 1 ($r_N &lt; R$):</strong>
+$$\begin{aligned}
+\int_{0}^{R} \frac{n(t)}{t}\,\mathrm{d} t
+&amp;= \lim_{\varepsilon\to 0^+}\left[
+  \int_{\alpha_1}^{\alpha_2-\varepsilon} \frac{S_1}{t}\,\mathrm{d} t
+  + \int_{\alpha_2}^{\alpha_3-\varepsilon} \frac{S_2}{t}\,\mathrm{d} t
+  + \cdots + \int_{\alpha_{m-1}}^{\alpha_m-\varepsilon} \frac{S_{m-1}}{t}\,\mathrm{d} t
+  + \int_{\alpha_m}^{R-\varepsilon} \frac{S_m}{t}\,\mathrm{d} t
+\right] \\
+&amp;= S_1(\log\alpha_2 - \log\alpha_1) + S_2(\log\alpha_3 - \log\alpha_2) + \cdots + S_m(\log R - \log\alpha_m) \\
+&amp;= N\log R - (p_1\log\alpha_1 + p_2\log\alpha_2 + \cdots + p_m\log\alpha_m) \\
+&amp;= \log\frac{R^N}{\alpha_1^{p_1}\alpha_2^{p_2}\cdots\alpha_m^{p_m}}
+= \log\frac{R^N}{r_1 r_2 \cdots r_N}.
+\end{aligned}$$
+
+<strong>Case 2 ($r_N = R$):</strong> The final term is $\int_{\alpha_m}^{R} \frac{S_m}{t}\,\mathrm{d} t = 0$, and since $\log R = \log\alpha_m$, the telescoping sum yields the exact same expression $\log\frac{R^N}{r_1 r_2 \cdots r_N}$. <span class="qed">□</span></div>
+<p>From Jensen's inequality, $\log\frac{R^N}{r_1 \cdots r_N} \le \log M(R) - \log|f(0)|$, so we obtain the integral form of Jensen's inequality:
+$$
+\int_{0}^{R} \frac{n(t)}{t}\,\mathrm{d} t \le \log M(R) - \log|f(0)|.
+$$</p>
+<div class="thm-box"><strong>Corollary.</strong> If $f(z)$ is an integral function of finite order $\rho$ (with $f(0) \neq 0$), then for every $\varepsilon &gt; 0$,
+\[
+n(r) = O\!\left(r^{\rho + \varepsilon}\right).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Replacing $R$ by $2r$ in <span class="eqref">(jensen integral)</span>, we have
+\[
+\int_{0}^{2r} \frac{n(t)}{t}\,\mathrm{d} t \le \log M(2r) - \log|f(0)|.
+\]
+Since $n(t)$ is non-negative and non-decreasing,
+\[
+\int_{0}^{2r} \frac{n(t)}{t}\,\mathrm{d} t \ge \int_{r}^{2r} \frac{n(t)}{t}\,\mathrm{d} t
+\ge \int_{r}^{2r} \frac{n(r)}{2r}\,\mathrm{d} t = \frac{n(r)}{2}.
+\]
+By the definition of order $\rho$, for any $\varepsilon &gt; 0$ we have $\log M(2r) &lt; (2r)^{\rho+\varepsilon}$ for all sufficiently large $r$. Hence
+\[
+\frac{n(r)}{2} &lt; (2r)^{\rho + \varepsilon} - \log|f(0)| \implies n(r) &lt; K r^{\rho + \varepsilon}
+\]
+for some constant $K &gt; 0$ and all sufficiently large $r$. Thus $n(r) = O(r^{\rho+\varepsilon})$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If $f(z)$ is an integral function of finite order $\rho$ and $r_1, r_2, \dots, r_n, \dots$ are the moduli of the non-zero zeros of $f(z)$, then
+\[
+\sum_{n=1}^{\infty} \frac{1}{r_n^{\alpha}} \qquad \text{converges for every } \alpha &gt; \rho.
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig8.svg" alt="Figure 8 in Entire Harmonic Functions" width="155" height="27" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\beta$ be a number with $\rho &lt; \beta &lt; \alpha$. Putting $\varepsilon = \beta - \rho &gt; 0$ in the previous corollary, there exists $A &gt; 0$ such that $n(r) &lt; A r^{\beta}$ for all sufficiently large $r$. Setting $r = r_n$ (so $n(r_n) \ge n$), we get for all $n &gt; N$:
+\[
+n \le n(r_n) &lt; A r_n^{\beta} \implies \frac{1}{r_n^{\beta}} &lt; \frac{A}{n}
+\implies \frac{1}{r_n^{\alpha}} &lt; \frac{A^{\alpha/\beta}}{n^{\alpha/\beta}}.
+\]
+Since $\alpha/\beta &gt; 1$, the $p$-series $\sum_{n=1}^{\infty} n^{-\alpha/\beta}$ converges. By the comparison test, $\sum_{n=1}^{\infty} r_n^{-\alpha}$ converges for all $\alpha &gt; \rho$. <span class="qed">□</span></div>
+        </section><section id="exponent-of-convergence-canonical-product-and-genus" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Exponent of Convergence, Canonical Product, and Genus</span><a class="sec-link" href="#exponent-of-convergence-canonical-product-and-genus" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 30.10.2025 – 31.10.2025 (pp. 31–32)</em></p>
+<div class="thm-box"><strong>Definition (Exponent of Convergence).</strong> Let $f(z)$ be an integral function and let $r_1, r_2, \dots$ be the moduli of its non-zero zeros. The infimum of all positive numbers $\alpha$ for which the series $\sum_{n=1}^{\infty} \frac{1}{r_n^{\alpha}}$ converges is called the <em>exponent of convergence</em> of the zeros of $f(z)$, denoted by $\rho_1$.</div>
+<p>From the preceding theorem, $\rho_1 \le \rho$. Strict inequality is possible: for $f(z) = e^z$, we have $\rho = 1$ while there are no zeros, so $\rho_1 = 0$. For a non-constant polynomial, $\rho = \rho_1 = 0$.</p>
+<div class="thm-box"><strong>Example (Exponent of convergence and order of $\cos z$ and $\sin z$, pp. 31–32).</strong> <ol class="note-list"><li><strong>$\cos z$:</strong> The zeros are $\pm\frac{\pi}{2}, \pm\frac{3\pi}{2}, \pm\frac{5\pi}{2}, \dots$. Hence
+  \[
+  \sum_{n=1}^{\infty} \frac{1}{r_n^{\alpha}} = 2\left(\frac{2}{\pi}\right)^{\alpha} \sum_{n=0}^{\infty} \frac{1}{(2n+1)^{\alpha}},
+  \]
+  which converges if and only if $\alpha &gt; 1$. Therefore $\rho_1(\cos z) = 1$.</li><li><strong>$\sin z$:</strong> The non-zero zeros are $\pm\pi, \pm 2\pi, \pm 3\pi, \dots$. Hence
+  \[
+  \sum_{n=1}^{\infty} \frac{1}{r_n^{\alpha}} = 2\left(\frac{1}{\pi}\right)^{\alpha} \sum_{n=1}^{\infty} \frac{1}{n^{\alpha}},
+  \]
+  which converges if and only if $\alpha &gt; 1$. Therefore $\rho_1(\sin z) = 1$.</li><li><strong>Order of $\cos z$:</strong> Since $\cos z = \frac{e^{iz} + e^{-iz}}{2}$ and each summand has order $1$, the Sum Theorem gives $\rho \le 1$. Since $\rho_1 = 1 \le \rho$, we conclude $\rho(\cos z) = 1$.</li><li><strong>Order of $\sin z$:</strong> Similarly, $\sin z = \frac{e^{iz} - e^{-iz}}{2i}$ gives $\rho \le 1$, and $\rho_1 = 1 \le \rho$ yields $\rho(\sin z) = 1$.</li></ol></div>
+<h4 class="note-h4">Canonical Product and Genus</h4><p>
+If $f(z)$ is an integral function of finite order $\rho$ with infinitely many non-zero zeros $z_1, z_2, \dots$ ($r_n = |z_n|$), then there exists a non-negative integer $p$ (independent of $n$) such that
+\[
+G(z) = \prod_{n=1}^{\infty} E\!\left(\frac{z}{z_n},\, p\right)
+\]
+converges for all $z \in \mathbb{C}$. Indeed, by the Weierstrass Factor Theorem, the product converges if $\sum_{n=1}^{\infty} (r/r_n)^{p+1}$ converges for all $r &gt; 0$, which certainly holds whenever $p + 1 &gt; \rho_1$. If $p$ is the <em>smallest</em> non-negative integer for which $\sum_{n=1}^{\infty} (1/r_n)^{p+1}$ converges, then $G(z)$ is called the <em>canonical product</em> formed with the zeros of $f(z)$, and $p$ is called its <em>genus</em>.</p>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig9.svg" alt="Figure 9 in Entire Harmonic Functions" width="559" height="39" loading="lazy" decoding="async"></figure><p>The relationship between $p$ and $\rho_1$ is:</p>
+<ol class="note-list"><li>If $\rho_1$ is not an integer, then $p = \lfloor \rho_1 \rfloor$.</li><li>If $\rho_1$ is an integer and $\sum r_n^{-\rho_1}$ diverges, then $p = \rho_1$.</li><li>If $\rho_1$ is an integer and $\sum r_n^{-\rho_1}$ converges, then $p = \rho_1 - 1$.</li></ol>
+<p>Thus, in every case,
+\[
+\boxed{\rho_1 - 1 \le p \le \rho_1 \le \rho.}
+\]</p>
+<div class="thm-box"><strong>Theorem (Borel's First Theorem).</strong> The order of a canonical product is equal to the exponent of convergence of its zeros.</div>
+<p> <em>(Full proof transcribed from manuscript p. 50 in Section <span class="eqref">appendix proofs</span></em>.)</p>
+<div class="thm-box"><strong>Theorem (Borel's Second Theorem).</strong> If $G(z)$ is a canonical product of order $\rho$ and $\varepsilon &gt; 0$ is arbitrary, then there exists an infinite sequence of circles of arbitrarily large radius on each of which
+\[
+|G(z)| &gt; e^{-|z|^{\rho + \varepsilon}}.
+\]</div>
+        </section><section id="picard-s-first-theorem-and-hadamard-s-factorization-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Picard's First Theorem and Hadamard's Factorization Theorem</span><a class="sec-link" href="#picard-s-first-theorem-and-hadamard-s-factorization-theorem" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 06.11.2025 – 07.11.2025 (p. 33)</em></p>
+<div class="thm-box"><strong>Theorem (Picard's First Theorem).</strong> Every non-constant integral function assumes every finite complex value at least once, with at most one possible exception.</div>
+<p>To prove this, we assume the following theorem due to Schottky:</p>
+<div class="thm-box"><strong>Theorem (Schottky's Theorem).</strong> If $f(z)$ is regular and does not take either of the values $0$ or $1$ for $|z| \le R_1$, then for $|z| \le R &lt; R_1$,
+\[
+|f(z)| &lt; \exp\!\left[\frac{S R_1^4}{(R_1 - R)^4}\right],
+\]
+where $S$ is a constant depending only on $f(0)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof of Picard's First Theorem.</span> Suppose for contradiction that a non-constant integral function $f(z)$ omits two distinct values $a$ and $b$ ($a \neq b$). Then
+\[
+g(z) = \frac{f(z) - a}{b - a}
+\]
+is an integral function omitting both $0$ and $1$. Applying Schottky's theorem on $|z| \le R_1$ with $R = R_1/2$, we obtain
+\[
+|g(z)| &lt; \exp\!\left[\frac{S R_1^4}{(R_1/2)^4}\right] = e^{16S} = \lambda \qquad \text{for } |z| \le \frac{R_1}{2},
+\]
+where $\lambda = e^{16S}$ is independent of $R_1$. Since $R_1$ can be chosen arbitrarily large, $g(z)$ is bounded on $\mathbb{C}$. By Liouville's theorem, $g(z)$ is constant, and hence $f(z)$ is constant, a contradiction. Thus a non-constant integral function can omit at most one finite value. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Hadamard's Factorization Theorem).</strong> If $f(z)$ is an integral function of finite order $\rho$ with $f(0) \neq 0$ and non-zero zeros $z_1, z_2, \dots$, then $f(z)$ admits the factorization
+\[
+f(z) = f(0)\,G(z)\,e^{H(z)},
+\]
+where $G(z)$ is the canonical product formed with the zeros of $f(z)$ and $H(z)$ is a polynomial of degree not exceeding $\rho$.</div>
+<p> <em>(Full proof transcribed from manuscript pp. 50–52 in Section <span class="eqref">appendix proofs</span></em>.)</p>
+<div class="thm-box"><strong>Corollary.</strong> If $f(z)$ is an integral function of finite non-integer order $\rho$, then $\rho_1 = \rho$ (in particular, $f(z)$ has infinitely many zeros).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Hadamard's Factorization Theorem, $f(z) = f(0)G(z)e^{H(z)}$, where $G(z)$ is the canonical product of $f$ and $H(z)$ is a polynomial of degree $q \le \rho$. In any case $\rho_1 \le \rho$. Suppose if possible that $\rho_1 &lt; \rho$. By Borel's First Theorem, $G(z)$ has order $\rho_1 &lt; \rho$. Also $e^{H(z)}$ has order $q \le \rho$; since $q$ is an integer and $\rho$ is not an integer, $q &lt; \rho$. By the Product Theorem, $f(z)$ has order at most $\max\{\rho_1, q\} &lt; \rho$, a contradiction. Hence $\rho_1 = \rho$. <span class="qed">□</span></div>
+<p> <em>Date: 07.11.2025 (p. 33)</em></p>
+<div class="thm-box"><strong>Theorem.</strong> If $f(z)$ is an entire function of finite order $\rho$, $g(z)$ is an entire function of order $\rho' \le \rho$, and all zeros of $g(z)$ are also zeros of $f(z)$ (counting multiplicity), then the quotient $F(z) = f(z)/g(z)$ is an entire function of order at most $\rho$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Hadamard's Factorization Theorem (assuming without loss of generality $f(0), g(0) \neq 0$, otherwise factor out powers of $z$), write
+\[
+f(z) = G_1(z)e^{H_1(z)}, \qquad g(z) = G_2(z)e^{H_2(z)},
+\]
+where $G_1, G_2$ are the canonical products of $f, g$ and $H_1, H_2$ are polynomials of degree at most $\rho$ and $\rho' \le \rho$ respectively. Then
+\[
+F(z) = \frac{f(z)}{g(z)} = G(z)\,e^{H_1(z) - H_2(z)},
+\]
+where $G(z) = G_1(z)/G_2(z)$ is the canonical product formed from the zeros of $f$ that are not zeros of $g$ (wait: if $G_1$ and $G_2$ have different genus, $G_1/G_2$ differs from the canonical product of the remaining zeros by an exponential of a polynomial of degree $\le \max\{p_1, p_2\} \le \rho$). Since removing terms from a sequence of zeros cannot increase its exponent of convergence, the order of this canonical product does not exceed $\rho$. Further, $H_1(z) - H_2(z)$ is a polynomial of degree at most $\rho$. By the Product Theorem, $F(z)$ is of order at most $\rho$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Margin example, p. 33).</strong> Let $f$ have zero moduli $r_n = n$ ($n = 1, 2, 3, \dots$) and $g$ have zero moduli $r_k = k^2$ ($k = 1, 4, 9, 16, \dots$ as a subsequence of $\mathbb{N}$). Then
+\[
+\rho_1(f) = \inf\left\{\alpha : \sum_{n=1}^{\infty} \frac{1}{n^{\alpha}} &lt; \infty\right\} = 1, \qquad
+\rho_1(g) = \inf\left\{\alpha : \sum_{k=1}^{\infty} \frac{1}{k^{2\alpha}} &lt; \infty\right\} = \frac{1}{2}.
+\]</div>
+        </section><section id="type-of-entire-functions-and-coefficient-formulas" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Type of Entire Functions and Coefficient Formulas</span><a class="sec-link" href="#type-of-entire-functions-and-coefficient-formulas" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Manuscript pp. 34–40; lecture dates: 13.11.2025 – 19.11.2025)</em></p>
+        </section><section id="definition-and-basic-examples-of-type" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Definition and Basic Examples of Type</span><a class="sec-link" href="#definition-and-basic-examples-of-type" aria-label="Link to this section">#</a></h3>
+          <p> <em>(pp. 34)</em></p>
+<p>For an integral function $f(z)$ of positive finite order $\rho$, the <em>type</em> $\sigma$ of $f(z)$ is defined as the infimum of all positive numbers $K$ such that $M(r) &lt; e^{K r^{\rho}}$ for all sufficiently large $r$. Equivalently, for every $\varepsilon &gt; 0$:</p>
+<ul class="note-list"><li>$M(r) &lt; e^{(\sigma + \varepsilon)r^{\rho}}$ for all $r &gt; R$, and</li><li>there exists a sequence $0 &lt; r_1 &lt; r_2 &lt; \cdots &lt; r_n &lt; \cdots \to \infty$ such that $M(r_n) &gt; e^{(\sigma - \varepsilon)r_n^{\rho}}$ for all $n \ge 1$.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> The type $\sigma$ of an integral function of positive finite order $\rho$ is given by
+\[
+\sigma = \limsup_{r\to\infty} \frac{\log M(r)}{r^{\rho}}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Given $\varepsilon &gt; 0$, there exists $R &gt; 0$ such that $M(r) &lt; e^{(\sigma+\varepsilon)r^{\rho}}$ for all $r &gt; R$, which gives
+$$
+\frac{\log M(r)}{r^{\rho}} &lt; \sigma + \varepsilon \qquad (r &gt; R).
+$$
+Also there exists a sequence $r_n \to \infty$ such that $M(r_n) &gt; e^{(\sigma-\varepsilon)r_n^{\rho}}$, which gives
+$$
+\frac{\log M(r_n)}{r_n^{\rho}} &gt; \sigma - \varepsilon \qquad (n = 1, 2, \dots).
+$$
+Combining <span class="eqref">(type 1)</span> and <span class="eqref">(type 2)</span> yields $\sigma = \limsup_{r\to\infty} \frac{\log M(r)}{r^{\rho}}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Order and type of $f(z) = z^4 e^{3z}$).</strong> On $|z| = r$, $|f(z)| = |z^4|\,|e^{3z}| \le r^4 e^{3r}$, with equality at $z = r$. Thus $M(r, f) = r^4 e^{3r}$.
+\[
+\rho = \limsup_{r\to\infty} \frac{\log\log(r^4 e^{3r})}{\log r}
+= \limsup_{r\to\infty} \frac{\log(4\log r + 3r)}{\log r}
+= \limsup_{r\to\infty} \frac{\log r + \log\!\left(3 + \frac{4\log r}{r}\right)}{\log r} = 1.
+\]
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+In the manuscript p. 34, the final line of the $\rho$ calculation writes $\lim \frac{3\log r}{\log r} = 3$ by a clerical slip; the true order of $z^4 e^{3z}$ is $\rho = 1$ and its type is $\sigma = \lim_{r\to\infty}\frac{4\log r + 3r}{r} = 3$.
+</div></div>
+<div class="thm-box"><strong>Example (Order and type of $f(z) = z^n e^{k z^m}$ ($k &gt; 0, m, n \in \mathbb{N}$)).</strong> Since $e^{k z^m}$ has order $m$ and $z^n$ is a non-zero polynomial, the order of $f(z)$ is $\rho_f = m$. Moreover, on $|z| = r$, $M(r, f) = r^n e^{k r^m}$ (attained at $z = r$). Hence
+\[
+\sigma = \limsup_{r\to\infty} \frac{\log M(r)}{r^m}
+= \limsup_{r\to\infty} \frac{n\log r + k r^m}{r^m}
+= n\lim_{r\to\infty}\frac{\log r}{r^m} + k\lim_{r\to\infty}\frac{r^m}{r^m}
+= 0 + k = k.
+\]
+(If $k \in \mathbb{C}$, the type is $|k|$.)</div>
+        </section><section id="coefficient-formulas-for-type-and-order" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Coefficient Formulas for Type and Order</span><a class="sec-link" href="#coefficient-formulas-for-type-and-order" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 13.11.2025 (pp. 35–36)</em></p>
+<div class="thm-box"><strong>Lemma (Lemma 1).</strong> Let $f(z) = \sum_{n=0}^{\infty} a_n z^n$, and suppose there exist positive numbers $\mu &gt; 0$, $k &gt; 0$ and a positive integer $N$ such that
+\[
+|a_n| &lt; \left(\frac{e \mu k}{n}\right)^{n/\mu} \qquad \text{for all } n &gt; N.
+\]
+Then $f(z)$ is an integral function, and given any $\varepsilon &gt; 0$ there exists $R &gt; 0$ such that
+\[
+M(r) &lt; e^{(k + \varepsilon) r^{\mu}} \qquad \text{for all } r &gt; R.
+\]</div>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript p. 35, Lemma 1 is stated without proof and used immediately to establish the coefficient formula for $\sigma$ and $\rho$.</div>
+<div class="thm-box"><strong>Theorem (Coefficient Formula for Type).</strong> If $f(z) = \sum_{n=0}^{\infty} a_n z^n$ is an integral function of finite positive order $\rho$ and type $\sigma$, then
+\[
+\sigma = \frac{1}{e\rho} \limsup_{n\to\infty} n\,|a_n|^{\rho/n}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>First inequality:</em> For any $k &gt; \sigma$, there exists $R &gt; 0$ such that $M(r) &lt; e^{k r^{\rho}}$ for all $r &gt; R$. By Cauchy's inequality, for $n \ge 1$ and $r &gt; R$,
+\[
+|a_n| \le \frac{M(r)}{r^n} &lt; e^{k r^{\rho}}\,r^{-n}.
+\]
+Consider $F(r) = e^{k r^{\rho}} r^{-n}$. Differentiating with respect to $r$ (or minimizing $\log F(r) = k r^{\rho} - n\log r$) gives
+\[
+k \rho r^{\rho - 1} - \frac{n}{r} = 0 \implies r^{\rho} = \frac{n}{\rho k} \implies r = \left(\frac{n}{\rho k}\right)^{1/\rho}.
+\]
+The minimum value of $e^{k r^{\rho}} r^{-n}$ is therefore
+\[
+e^{n/\rho} \left(\frac{\rho k}{n}\right)^{n/\rho} = \left(\frac{e \rho k}{n}\right)^{n/\rho}.
+\]
+Choose a positive integer $N$ such that $\left(\frac{n}{\rho k}\right)^{1/\rho} &gt; R$ for all $n &gt; N$. Then for all $n &gt; N$,
+\[
+|a_n| &lt; \left(\frac{e \rho k}{n}\right)^{n/\rho}
+\implies |a_n|^{\rho/n}\,\frac{n}{e\rho} &lt; k.
+\]
+Taking $\limsup_{n\to\infty}$ gives $\frac{1}{e\rho}\limsup_{n\to\infty} n\,|a_n|^{\rho/n} \le k$. Since $k &gt; \sigma$ is arbitrary,
+$$
+\frac{1}{e\rho} \limsup_{n\to\infty} n\,|a_n|^{\rho/n} \le \sigma.
+$$
+
+<em>Second inequality:</em> Let $k'$ be any number such that $k' &gt; \frac{1}{e\rho}\limsup_{n\to\infty} n\,|a_n|^{\rho/n}$. Then there exists a positive integer $N$ such that for all $n &gt; N$,
+\[
+\frac{1}{e\rho}\,n\,|a_n|^{\rho/n} &lt; k' \implies |a_n| &lt; \left(\frac{e \rho k'}{n}\right)^{n/\rho}.
+\]
+Applying Lemma 1 with $\mu = \rho$ and $k = k'$, for any $\varepsilon &gt; 0$ there exists $R &gt; 0$ such that $M(r) &lt; e^{(k' + \varepsilon)r^{\rho}}$ for all $r &gt; R$. Hence
+\[
+\sigma = \limsup_{r\to\infty} \frac{\log M(r)}{r^{\rho}} \le k' + \varepsilon.
+\]
+Since $\varepsilon &gt; 0$ is arbitrary, $\sigma \le k'$. Since $k' &gt; \frac{1}{e\rho}\limsup_{n\to\infty} n\,|a_n|^{\rho/n}$ is arbitrary,
+$$
+\sigma \le \frac{1}{e\rho} \limsup_{n\to\infty} n\,|a_n|^{\rho/n}.
+$$
+Combining <span class="eqref">(coeff type 1)</span> and <span class="eqref">(coeff type 2)</span> gives $\sigma = \frac{1}{e\rho}\limsup_{n\to\infty} n\,|a_n|^{\rho/n}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Polynomial Criterion via $\liminf$).</strong> If $f(z)$ is an entire function and, for some non-negative number $\lambda$,
+\[
+\liminf_{r\to\infty} \frac{M(r, f)}{r^{\lambda}} = 0,
+\]
+then $f(z)$ is a polynomial of degree not exceeding $\lambda$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Cauchy's inequality, $|a_n| \le \frac{M(r, f)}{r^n}$ for all $r &gt; 0$ and $n \ge 1$. For $n &gt; \lambda$ and $r \ge 1$,
+\[
+|a_n| \le \liminf_{r\to\infty} \frac{M(r, f)}{r^n} \le \liminf_{r\to\infty} \frac{M(r, f)}{r^{\lambda}} = 0.
+\]
+Hence $a_n = 0$ for all $n &gt; \lambda$, so $f(z)$ is a polynomial of degree at most $\lambda$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (Lemma 2).</strong> If the asymptotic inequality $M(r, f) &lt; e^{A r^k}$ holds for all $r &gt; r_0$ (with $A &gt; 0$, $k &gt; 0$), then there exists an integer $M$ such that
+\[
+|a_n| &lt; \left(\frac{e A k}{n}\right)^{n/k} \qquad \text{for all } n &gt; M.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Cauchy's inequality, for $r &gt; r_0$ and $n \ge 1$,
+\[
+|a_n| \le \frac{M(r, f)}{r^n} &lt; e^{A r^k - n\log r}.
+\]
+Minimizing the exponent $A r^k - n\log r$ with respect to $r$ gives
+\[
+k A r^{k-1} - \frac{n}{r} = 0 \implies r^k = \frac{n}{A k} \implies r = \left(\frac{n}{A k}\right)^{1/k}.
+\]
+Choosing $M$ so that $(n/(Ak))^{1/k} &gt; r_0$ for all $n &gt; M$ and substituting this value of $r$ yields
+\[
+|a_n| &lt; e^{n/k - (n/k)\log(n/(Ak))} = \left(\frac{e A k}{n}\right)^{n/k} \qquad (n &gt; M). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Coefficient Formula for Order, p. 36).</strong> Let $f(z) = \sum_{n=0}^{\infty} a_n z^n$ be an entire function. Its order $\rho$ is given by
+\[
+\rho = \limsup_{n\to\infty} \frac{n\log n}{\log(1/|a_n|)}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the definition of $\rho$, for each $\varepsilon &gt; 0$ there exists $R &gt; 0$ such that $M(r) &lt; e^{r^{\rho+\varepsilon}}$ for all $r &gt; R$. By Lemma 2 (with $A = 1$, $k = \rho + \varepsilon$), there exists $N$ such that
+$$
+|a_n| &lt; \left(\frac{e(\rho + \varepsilon)}{n}\right)^{n/(\rho+\varepsilon)} \qquad \text{for all } n &gt; N.
+$$
+On the other hand, for any $\varepsilon &gt; 0$ (assuming $\rho &gt; 0$ and $\varepsilon &lt; \rho$), there must exist a sequence of values of $n$ (tending to $\infty$) for which
+$$
+|a_n| &gt; \left(\frac{e(\rho - \varepsilon)}{n}\right)^{n/(\rho-\varepsilon)}.
+$$
+Indeed, otherwise $|a_n| \le \left(\frac{e(\rho-\varepsilon)}{n}\right)^{n/(\rho-\varepsilon)}$ for all sufficiently large $n$. Then by Lemma 1 (with $\mu = \rho - \varepsilon$ and $k = 1$), for any $\varepsilon_1 &gt; 0$ there exists $R &gt; 0$ such that $M(r) &lt; e^{(1+\varepsilon_1)r^{\rho-\varepsilon}}$ for all $r &gt; R$. Taking double logarithms gives
+\[
+\limsup_{r\to\infty} \frac{\log\log M(r)}{\log r} \le \rho - \varepsilon,
+\]
+contradicting the fact that $\rho$ is the order of $f(z)$.
+
+Taking logarithms in <span class="eqref">(coeff ord 2)</span>, for a sequence $n \to \infty$,
+\[
+\log\frac{1}{|a_n|} &lt; \frac{n}{\rho - \varepsilon}\bigl[\log n - \log\{e(\rho - \varepsilon)\}\bigr]
+= \frac{n\log n}{\rho - \varepsilon}\bigl[1 + o(1)\bigr],
+\]
+whence
+$$
+\frac{n\log n}{\log(1/|a_n|)} &gt; (\rho - \varepsilon)\bigl[1 + o(1)\bigr]
+$$
+along a sequence $n \to \infty$.
+
+Similarly, taking logarithms in <span class="eqref">(coeff ord 1)</span>, for all $n &gt; N$,
+\[
+\log\frac{1}{|a_n|} &gt; \frac{n}{\rho + \varepsilon}\bigl[\log n - \log\{e(\rho + \varepsilon)\}\bigr]
+= \frac{n\log n}{\rho + \varepsilon}\bigl[1 + o(1)\bigr],
+\]
+whence
+$$
+\frac{n\log n}{\log(1/|a_n|)} &lt; (\rho + \varepsilon)\bigl[1 + o(1)\bigr] \qquad (n &gt; N).
+$$
+From <span class="eqref">(coeff ord 3)</span> and <span class="eqref">(coeff ord 4)</span>, since $\varepsilon &gt; 0$ is arbitrary, we conclude
+\[
+\rho = \limsup_{n\to\infty} \frac{n\log n}{\log(1/|a_n|)}. 
+\] <span class="qed">□</span></div>
+        </section><section id="worked-power-series-examples-and-type-classification" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Worked Power-Series Examples and Type Classification</span><a class="sec-link" href="#worked-power-series-examples-and-type-classification" aria-label="Link to this section">#</a></h3>
+          <p> <em>(pp. 36–39)</em></p>
+<div class="thm-box"><strong>Definition (Minimal, Normal, and Maximal Type, p. 37).</strong> For an entire function of finite positive order $\rho &gt; 0$:
+
+
+<ul class="note-list"><li>If $\sigma = 0$, the function is said to be of <em>minimal type</em>.</li><li>If $0 &lt; \sigma &lt; \infty$, the function is said to be of <em>normal</em> (or <em>mean</em>) <em>type</em>.</li><li>If $\sigma = \infty$, the function is said to be of <em>maximal type</em>.</li></ul></div>
+<div class="thm-box"><strong>Example ($f(z) = \sum_{n=0}^{\infty} \frac{z^n}{(n!)^{\alpha}}$, $\alpha &gt; 0$, pp. 36–37).</strong> Here $a_n = \frac{1}{(n!)^{\alpha}}$, so $\log\frac{1}{|a_n|} = \alpha\log(n!) = \alpha(\log 2 + \log 3 + \cdots + \log n)$. Using the Stolz–Ces\`aro theorem:
+$$\begin{aligned}
+\frac{1}{\rho} = \liminf_{n\to\infty} \frac{\log(1/|a_n|)}{n\log n}
+&amp;= \alpha \lim_{n\to\infty} \frac{\log(n+1)}{(n+1)\log(n+1) - n\log n} \\
+&amp;= \alpha \lim_{n\to\infty} \frac{\log(n+1)}{\log(n+1) + n\log\!\left(1 + \frac{1}{n}\right)} \\
+&amp;= \alpha \lim_{n\to\infty} \frac{1}{1 + \frac{n}{\log(n+1)}\log\!\left(1 + \frac{1}{n}\right)}
+= \frac{\alpha}{1 + 0} = \alpha.
+\end{aligned}$$
+Hence the order is $\rho = \frac{1}{\alpha}$. For the type (using $\lim_{n\to\infty} \frac{n}{(n!)^{1/n}} = e$ by Stirling's formula):
+\[
+\sigma = \frac{1}{e\rho}\limsup_{n\to\infty} n\,|a_n|^{\rho/n}
+= \frac{\alpha}{e}\limsup_{n\to\infty} n\left[\frac{1}{(n!)^{\alpha}}\right]^{\frac{1}{n\alpha}}
+= \frac{\alpha}{e}\lim_{n\to\infty} \frac{n}{(n!)^{1/n}}
+= \frac{\alpha}{e}\cdot e = \alpha.
+\]</div>
+<div class="thm-box"><strong>Example (Minimal type: $f(z) = \sum_{n=2}^{\infty} \left(\frac{e\sigma\rho}{n\log n}\right)^{n/\rho} z^n$, $\rho, \sigma &gt; 0$, pp. 37–38).</strong> Here $a_n = \left(\frac{e\sigma\rho}{n\log n}\right)^{n/\rho}$, so $\log\frac{1}{|a_n|} = \frac{n}{\rho}\bigl[\log n + \log\log n - \log(e\sigma\rho)\bigr]$. Thus
+\[
+\frac{1}{\rho_1} = \liminf_{n\to\infty} \frac{\log(1/|a_n|)}{n\log n}
+= \frac{1}{\rho} + \lim_{n\to\infty}\frac{\log\log n}{\rho\log n} - \lim_{n\to\infty}\frac{\log(e\sigma\rho)}{\rho\log n} = \frac{1}{\rho},
+\]
+so $\rho_1 = \rho$. Its type is
+\[
+\sigma_1 = \frac{1}{e\rho}\limsup_{n\to\infty} n\left(\frac{e\sigma\rho}{n\log n}\right)
+= \frac{1}{e\rho}\lim_{n\to\infty} \frac{e\sigma\rho}{\log n} = 0.
+\]
+Hence $f(z)$ is of order $\rho$ and minimal type.</div>
+<div class="thm-box"><strong>Example (Normal type: $f(z) = \sum_{n=1}^{\infty} \left(\frac{e\sigma\rho}{n}\right)^{n/\rho} z^n$, $0 &lt; \rho, \sigma &lt; \infty$, pp. 38–39).</strong> Here $\log\frac{1}{|a_n|} = \frac{n}{\rho}\bigl[\log n - \log(e\sigma\rho)\bigr]$, so
+\[
+\frac{1}{\rho_1} = \liminf_{n\to\infty} \frac{\frac{n}{\rho}[\log n - \log(e\sigma\rho)]}{n\log n} = \frac{1}{\rho} \implies \rho_1 = \rho.
+\]
+Its type is
+\[
+\sigma_1 = \frac{1}{e\rho}\limsup_{n\to\infty} n\left(\frac{e\sigma\rho}{n}\right) = \frac{1}{e\rho}(e\sigma\rho) = \sigma.
+\]
+Hence $f(z)$ is of order $\rho$ and normal type $\sigma$.</div>
+<div class="thm-box"><strong>Example (Maximal type: $f(z) = \sum_{n=2}^{\infty} \left(\frac{e\rho\log n}{n}\right)^{n/\rho} z^n$, $\rho &gt; 0$, pp. 38–39).</strong> Here $\log\frac{1}{|a_n|} = \frac{n}{\rho}\bigl[\log n - \log(e\rho) - \log\log n\bigr]$, so
+\[
+\frac{1}{\rho_1} = \liminf_{n\to\infty} \frac{\log(1/|a_n|)}{n\log n} = \frac{1}{\rho} \implies \rho_1 = \rho.
+\]
+Its type is
+\[
+\sigma_1 = \frac{1}{e\rho}\limsup_{n\to\infty} n\left(\frac{e\rho\log n}{n}\right) = \lim_{n\to\infty} \log n = \infty.
+\]
+Hence $f(z)$ is of order $\rho$ and maximal type.</div>
+<div class="thm-box"><strong>Example (Infinite order and zero order, pp. 38–39).</strong> <ol class="note-list"><li>$f(z) = \sum_{n=2}^{\infty} \left(\frac{1}{\log n}\right)^n z^n$: Here $a_n = (\log n)^{-n}$, so $\log\frac{1}{|a_n|} = n\log(\log n)$, and
+  \[
+  \frac{1}{\rho} = \liminf_{n\to\infty} \frac{n\log(\log n)}{n\log n} = \lim_{n\to\infty} \frac{\log(\log n)}{\log n} = 0 \implies \rho = \infty.
+  \]
+  Thus $f(z)$ is of infinite order.</li><li>$f(z) = \sum_{n=0}^{\infty} e^{-n^2} z^n$: Here $a_n = e^{-n^2}$, so $\log\frac{1}{|a_n|} = n^2$, and
+  \[
+  \frac{1}{\rho} = \liminf_{n\to\infty} \frac{n^2}{n\log n} = \lim_{n\to\infty} \frac{n}{\log n} = \infty \implies \rho = 0.
+  \]
+  Thus $f(z)$ is of order zero.</li></ol></div>
+        </section><section id="type-inequalities-for-sums-and-products-and-jensen-s-formula" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Type Inequalities for Sums and Products, and Jensen's Formula</span><a class="sec-link" href="#type-inequalities-for-sums-and-products-and-jensen-s-formula" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 19.11.2025 (pp. 39–40)</em></p>
+<div class="thm-box"><strong>Example (Additional exercises &amp; theorems, p. 39).</strong> <ol class="note-list"><li>Verify that $\sin(Az)$ is of order $\rho = 1$ and type $|A|$ (exponential type).</li><li>Show that $\exp(a_0 z^n)$ is of order $n$ and type $|a_0|$. <em>(Manuscript writes “exponential $a_0$”.)</em></li><li>Prove that:
+  
+
+<ol class="note-list"><li>$\sigma_{fg} \le \sigma_f + \sigma_g$ if $\rho_f = \rho_g = \rho_{fg}$ (or more generally, $\sigma_{fg} \le \sigma_f + \sigma_g$ if $\rho_{fg} = \max\{\rho_f, \rho_g\}$).</li><li>$\sigma_{f+g} \le \max\{\sigma_f, \sigma_g\}$ if $\rho_f \neq \rho_g$.</li></ol></li><li>Find the canonical product of $f(z) = \sin z$ and of $f(z) = \cos z$.</li></ol>
+
+
+
+<em>Proof of (3):</em>
+
+
+<ol class="note-list"><li>Without loss of generality assume $\rho_f \ge \rho_g$, so $\rho_{fg} = \rho_f$. On $|z| = r$, $M(r, fg) \le M(r, f) M(r, g)$, so for any $\varepsilon &gt; 0$ and all sufficiently large $r$,
+  \[
+  \log M(r, fg) \le \log M(r, f) + \log M(r, g)
+  &lt; (\sigma_f + \varepsilon)r^{\rho_f} + (\sigma_g + \varepsilon)r^{\rho_g}
+  \le (\sigma_f + \sigma_g + 2\varepsilon)r^{\rho_{fg}}.
+  \]
+  Dividing by $r^{\rho_{fg}}$ and taking $\limsup_{r\to\infty}$ yields $\sigma_{fg} \le \sigma_f + \sigma_g + 2\varepsilon$. Since $\varepsilon &gt; 0$ is arbitrary, $\sigma_{fg} \le \sigma_f + \sigma_g$.</li><li>Without loss of generality assume $\rho_f &gt; \rho_g$, so $\rho_{f+g} = \rho_f$. Let $K = \max\{\sigma_f, \sigma_g\}$. On $|z| = r$, for any $\varepsilon &gt; 0$ and sufficiently large $r$,
+  \[
+  M(r, f + g) \le M(r, f) + M(r, g)
+  &lt; e^{(\sigma_f + \varepsilon)r^{\rho_f}} + e^{(\sigma_g + \varepsilon)r^{\rho_g}}
+  \le 2 e^{(K + \varepsilon)r^{\rho_f}}
+  &lt; e^{(K + 2\varepsilon)r^{\rho_{f+g}}}.
+  \]
+  Dividing $\log M(r, f+g)$ by $r^{\rho_{f+g}}$, taking $\limsup_{r\to\infty}$, and letting $\varepsilon \to 0$ gives $\sigma_{f+g} \le K = \max\{\sigma_f, \sigma_g\}$.</li></ol></div>
+<div class="thm-box"><strong>Theorem (Jensen's Formula – Statement, pp. 39–40).</strong> Let $f(z)$ be analytic on $|z| \le R$, with $f(0) \neq 0$ and $f(z) \neq 0$ on $|z| = R$. If $a_1, a_2, \dots, a_n$ are the zeros of $f(z)$ within the circle $|z| = R$ (multiple zeros repeated according to multiplicity), then
+\[
+\log|f(0)| = \frac{1}{2\pi}\int_{0}^{2\pi} \log|f(Re^{i\theta})|\,\mathrm{d}\theta - \sum_{k=1}^{n} \log\!\left(\frac{R}{|a_k|}\right).
+\]</div>
+        </section><section id="harmonic-functions-and-the-dirichlet-problem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Harmonic Functions and the Dirichlet Problem</span><a class="sec-link" href="#harmonic-functions-and-the-dirichlet-problem" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Manuscript pp. 41–49; lecture dates: 20.11.2025 – 03.12.2025)</em></p>
+        </section><section id="definitions-polar-laplacian-and-conjugate-harmonic-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Definitions, Polar Laplacian, and Conjugate Harmonic Functions</span><a class="sec-link" href="#definitions-polar-laplacian-and-conjugate-harmonic-functions" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 20.11.2025 (pp. 41–42)</em></p>
+<div class="thm-box"><strong>Definition (Harmonic Function).</strong> A real-valued function $u(x, y)$ (sometimes written $u(z)$, $z = x + iy$) possessing continuous partial derivatives of the second order in a domain $D$ and satisfying <em>Laplace's equation</em>
+$$
+\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0
+$$
+is called a <em>harmonic function</em> in $D$. The operator $\nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}$ is called the <em>Laplacian</em>. A function $u$ is harmonic at a point $p$ if it is harmonic in some neighborhood of $p$.
+
+If $u(x, y)$ and $v(x, y)$ are harmonic in $D$ and satisfy the Cauchy–Riemann equations
+\[
+u_x = v_y, \qquad u_y = -v_x,
+\]
+then $v(x, y)$ is called a <em>conjugate harmonic function</em> (or <em>harmonic conjugate</em>) of $u$.</div>
+<div class="thm-box"><strong>Remark.</strong> We cannot say that $u$ and $v$ are mutually conjugate: if $v$ is conjugate to $u$, then $-u$ is conjugate to $v$ (since $v_x = (-u)_y$ and $v_y = -(-u)_x$).</div>
+<p>In polar coordinates $(r, \theta)$, Laplace's equation <span class="eqref">(laplace)</span> takes the form
+\[
+\frac{\partial}{\partial r}\!\left(r\frac{\partial u}{\partial r}\right) + \frac{1}{r}\frac{\partial^2 u}{\partial\theta^2} = 0,
+\qquad \text{i.e.,} \qquad
+\frac{\partial^2 u}{\partial r^2} + \frac{1}{r}\frac{\partial u}{\partial r} + \frac{1}{r^2}\frac{\partial^2 u}{\partial\theta^2} = 0.
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript p. 41, the factor $\frac{1}{r}$ in front of $\frac{\partial^2 u}{\partial\theta^2}$ is omitted in the first polar form, though the expanded form $\frac{\partial^2 u}{\partial r^2} + \frac{1}{r^2}\frac{\partial^2 u}{\partial\theta^2} + \frac{1}{r}\frac{\partial u}{\partial r} = 0$ is exact.</div>
+<div class="thm-box"><strong>Example (p. 41).</strong> <ol class="note-list"><li>The function $u(x, y) = \log\bigl\{(x - a)^2 + (y - b)^2\bigr\}^{1/2}$ is harmonic at every point of the plane except $(a, b)$.</li><li><em>Exercise:</em> Show that $u(r, \theta) = \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta - \phi) + r^2}$ ($R, \phi$ constant) is harmonic and find its singularity.</li></ol></div>
+<div class="thm-box"><strong>Theorem (Theorem 1: Analyticity and Conjugate Harmonic Functions, pp. 41–42).</strong> A necessary and sufficient condition for a function $f(z) = u(x, y) + iv(x, y)$ to be analytic in a domain $D$ is that its real part $u(x, y)$ and imaginary part $v(x, y)$ are conjugate harmonic functions in $D$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>Necessity:</em> Suppose $f(z)$ is analytic in $D$. Then all derivatives of $f$ exist and are continuous in $D$, so $u$ and $v$ have continuous partial derivatives of all orders (in particular second order) in $D$. Moreover, the Cauchy–Riemann equations hold in $D$:
+\[
+\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad
+\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}.
+\]
+Differentiating the first with respect to $x$ and the second with respect to $y$ gives
+\[
+\frac{\partial^2 u}{\partial x^2} = \frac{\partial^2 v}{\partial x\partial y}, \qquad
+\frac{\partial^2 u}{\partial y^2} = -\frac{\partial^2 v}{\partial y\partial x}.
+\]
+Since the mixed partials are continuous, $\frac{\partial^2 v}{\partial x\partial y} = \frac{\partial^2 v}{\partial y\partial x}$, so adding yields $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$, i.e. $u$ is harmonic. Similarly, differentiating the first with respect to $y$ and the second with respect to $x$ yields $\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} = 0$, so $v$ is harmonic.
+
+<em>Sufficiency:</em> If $u$ and $v$ are conjugate harmonic functions in $D$, then they have continuous first and second partial derivatives and satisfy the Cauchy–Riemann equations in $D$. Hence $f(z) = u(x, y) + iv(x, y)$ is analytic in $D$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 2: Existence of Harmonic Conjugate on Simply Connected Domains, p. 42).</strong> Let $u(x, y)$ be a harmonic function in a simply connected domain $D$. Then there exists a single-valued analytic function $f(z)$ in $D$ whose real part is $u$, and whose imaginary part is determined up to an arbitrary real constant.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We seek a real-valued function $v(x, y)$ in $D$ satisfying the Cauchy–Riemann equations
+\[
+v_x = p, \qquad v_y = q, \qquad \text{where } p = -u_y,\quad q = u_x.
+\]
+A necessary and sufficient condition for local integrability is $p_y = q_x$, which reads $-u_{yy} = u_{xx}$, i.e. $u_{xx} + u_{yy} = 0$. This holds since $u$ is harmonic in $D$.
+
+Define
+\[
+\tilde{v}(x, y) = \int_{(x_0, y_0)}^{(x, y)} (p\,\mathrm{d} x + q\,\mathrm{d} y),
+\]
+along any piecewise smooth curve in $D$ from a fixed point $(x_0, y_0) \in D$ to $(x, y)$. Because $p_y = q_x$ and $D$ is simply connected, the line integral is independent of path and defines a single-valued function $\tilde{v}(x, y)$ in $D$. If $c \in \mathbb{R}$ is an arbitrary constant, $v(x, y) = \tilde{v}(x, y) + c$ is a harmonic conjugate of $u$, and $f(z) = u(x, y) + iv(x, y)$ is analytic in $D$ and unique up to an additive purely imaginary constant $ic$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (pp. 42–43).</strong> <ol class="note-list"><li>$f(z) = e^z = e^x\cos y + i e^x\sin y$ is entire, so $u(x, y) = e^x\cos y$ and $v(x, y) = e^x\sin y$ are harmonic on $\mathbb{C}$.</li><li>If $f(z)$ is analytic and non-vanishing in a domain $D$, then $|f(z)|$ is not in general harmonic, but $\log|f(z)|$ is harmonic in $D$, because it is locally the real part of $\log f(z)$.</li></ol></div>
+        </section><section id="the-mean-value-property-mvp" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">The Mean Value Property (MVP)</span><a class="sec-link" href="#the-mean-value-property-mvp" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 21.11.2025 (p. 43)</em></p>
+<p>Let $f(z)$ be analytic in a domain $D$, and let $\Gamma$ be a circle centered at $z_0 \in D$ of radius $r$ contained in $D$. Writing $z = z_0 + r e^{i\theta}$ ($0 \le \theta \le 2\pi$), Cauchy's integral formula gives
+\[
+f(z_0) = \frac{1}{2\pi i}\oint_{\Gamma} \frac{f(z)}{z - z_0}\,\mathrm{d} z
+= \frac{1}{2\pi i}\int_{0}^{2\pi} \frac{f(z_0 + re^{i\theta})}{r e^{i\theta}}\, i r e^{i\theta}\,\mathrm{d}\theta
+= \frac{1}{2\pi}\int_{0}^{2\pi} f(z_0 + re^{i\theta})\,\mathrm{d}\theta.
+\]
+This is Gauss's Mean Value Property for analytic functions.</p>
+<div class="thm-box"><strong>Definition (Mean Value Property).</strong> A real- or complex-valued continuous function $f$ defined in an open set $D$ has the <em>mean value property (MVP)</em> in $D$ if, for every closed disc $S = \{z : |z - z_0| \le r\} \subset D$, the value of $f$ at the center $z_0$ equals the mean of its values on the boundary circle $|z - z_0| = r$.</div>
+<div class="thm-box"><strong>Theorem (Theorem 3: Harmonic Functions Have the MVP, p. 43).</strong> Any harmonic function defined in a domain $D$ has the mean value property in $D$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> It suffices to prove this for a real-valued harmonic function $u$ (the complex case follows by applying the result to $\operatorname{Re} f$ and $\operatorname{Im} f$ separately). Let $S = \{z : |z - z_0| \le r\} \subset D$ be a closed disc. Taking a slightly larger open disc contained in $D$ (which is simply connected), Theorem 2 guarantees an analytic function $f = u + iv$ on a neighborhood of $S$ whose real part is $u$. By the MVP for analytic functions,
+\[
+u(x_0, y_0) + iv(x_0, y_0) = f(z_0) = \frac{1}{2\pi}\int_{0}^{2\pi} f(z_0 + re^{i\theta})\,\mathrm{d}\theta.
+\]
+Taking real parts yields
+\[
+u(x_0, y_0) = \frac{1}{2\pi}\int_{0}^{2\pi} u(x_0 + r\cos\theta,\, y_0 + r\sin\theta)\,\mathrm{d}\theta. 
+\] <span class="qed">□</span></div>
+        </section><section id="poisson-s-integral-formula-and-harnack-s-inequalities" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Poisson's Integral Formula and Harnack's Inequalities</span><a class="sec-link" href="#poisson-s-integral-formula-and-harnack-s-inequalities" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 28.11.2025 (pp. 44–46)</em></p>
+<div class="thm-box"><strong>Theorem (Theorem 4: Poisson's Integral Formula, p. 44).</strong> Let $f(z)$ be analytic in a region $D$ containing the closed disc $|z| \le R$, and let $u(r, \theta) = \operatorname{Re} f(re^{i\theta})$. Then for $0 \le r &lt; R$,
+$$
+u(r, \theta) = \frac{1}{2\pi}\int_{0}^{2\pi} \frac{(R^2 - r^2)\,u(R, \phi)}{R^2 - 2rR\cos(\theta - \phi) + r^2}\,\mathrm{d}\phi.
+$$
+There is an analogous formula for the imaginary part $v(r, \theta)$ of $f(z)$.</div>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript p. 44, the heading “Proof” is written with blank space beneath it; the standard proof uses Cauchy's integral formula together with the reflection point $R^2/\overline{z}$ inside $|w|=R$.</div>
+<div class="thm-box"><strong>Remark (Harnack's Inequalities, p. 45).</strong> If $u(r, \theta) \ge 0$ is harmonic in $|z| \le R$, then for $0 \le r &lt; R$, using $\frac{R-r}{R+r} \le \frac{R^2-r^2}{R^2-2rR\cos(\theta-\phi)+r^2} \le \frac{R+r}{R-r}$ in <span class="eqref">(poisson)</span> yields <em>Harnack's inequalities</em>:
+\[
+\frac{R - r}{R + r}\,u(0, 0) \le u(r, \theta) \le \frac{R + r}{R - r}\,u(0, 0).
+\]
+In particular, for $r = R/2$:
+\[
+\frac{1}{3}\,u(0, 0) \le u(r, \theta) \le 3\,u(0, 0).
+\]</div>
+<div class="thm-box"><strong>Example (pp. 45–46).</strong> Suppose $f(z)$ is regular and satisfies $|f(z)| \ge 1$ on $|z| \le R$. Show by applying Poisson's integral formula to $\log f(z)$ that if $|z| \le kR$ ($0 \le k &lt; 1$), then
+\[
+|f(z)| \le |f(0)|^{\frac{1+k}{1-k}}.
+\]
+<em>Proof.</em> Since $|f(z)| \ge 1$ on $|z| \le R$, $f(z)$ has no zeros there, so $\log f(z)$ is analytic on $|z| \le R$ with real part $\log|f(z)| \ge 0$. Applying Poisson's integral formula <span class="eqref">(poisson)</span> to $\log|f(z)|$ at $z = re^{i\theta}$ ($0 \le r &lt; R$) gives
+$$
+\log|f(re^{i\theta})| = \frac{1}{2\pi}\int_{0}^{2\pi} \frac{(R^2 - r^2)\log|f(Re^{i\phi})|}{R^2 - 2rR\cos(\theta - \phi) + r^2}\,\mathrm{d}\phi.
+$$
+At $r = 0$, this gives
+$$
+\log|f(0)| = \frac{1}{2\pi}\int_{0}^{2\pi} \log|f(Re^{i\phi})|\,\mathrm{d}\phi.
+$$
+Since $\log|f(Re^{i\phi})| \ge 0$ and $\cos(\theta - \phi) \le 1$, we have $R^2 - 2rR\cos(\theta - \phi) + r^2 \ge (R - r)^2$. Thus <span class="eqref">(logf poisson)</span> and <span class="eqref">(logf 0)</span> give
+\[
+\log|f(re^{i\theta})| \le \frac{1}{2\pi}\cdot\frac{R^2 - r^2}{(R - r)^2}\int_{0}^{2\pi}\log|f(Re^{i\phi})|\,\mathrm{d}\phi
+= \frac{R + r}{R - r}\log|f(0)|.
+\]
+Exponentiating yields, for $|z| = r = kR$ ($k &lt; 1$),
+\[
+|f(z)| \le |f(0)|^{\frac{R + r}{R - r}} = |f(0)|^{\frac{R + kR}{R - kR}} = |f(0)|^{\frac{1+k}{1-k}}.
+\]
+By the Maximum Modulus Theorem, the same inequality holds for all $|z| \le kR$.</div>
+        </section><section id="maximum-and-minimum-principle-for-harmonic-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Maximum and Minimum Principle for Harmonic Functions</span><a class="sec-link" href="#maximum-and-minimum-principle-for-harmonic-functions" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 02.12.2025 (pp. 46–47)</em></p>
+<div class="thm-box"><strong>Theorem (Theorem 5: Maximum and Minimum Principle).</strong> Let $u(x, y)$ be a non-constant harmonic function in a domain $D$. Then $u(x, y)$ has neither a local maximum nor a local minimum at any interior point of $D$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $z_0 = x_0 + iy_0$ be an arbitrary interior point of $D$, and choose an open disc $B \subset D$ centered at $z_0$. By Theorem 2, since $B$ is simply connected, there exists an analytic function $f(z) = u(x, y) + iv(x, y)$ in $B$. Define $g(z) = e^{f(z)} = e^{u(x,y) + iv(x,y)}$, which is analytic, non-vanishing, and non-constant in $B$, with $|g(z)| = e^{u(x,y)}$.
+
+If $u$ attained a local maximum at $(x_0, y_0)$, then $|g(z)|$ would attain a local maximum at $z_0$, contradicting the Maximum Modulus Principle. Similarly, if $u$ attained a local minimum at $(x_0, y_0)$, then $|g(z)|$ would attain a non-zero local minimum at $z_0$, contradicting the Minimum Modulus Principle. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Corollary 1).</strong> Let $u(x, y)$ be harmonic in a bounded domain $D$ and continuous in the closure $\overline{D}$. Then $u(x, y)$ attains both its maximum and its minimum on the boundary $\partial D$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $u$ is continuous on the compact set $\overline{D}$, it attains both its maximum and minimum in $\overline{D}$. If $u$ is constant, both are attained on $\partial D$. If $u$ is non-constant, by Theorem 5 neither extremum can be attained at an interior point of $D$; hence both are attained on $\partial D$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Corollary 2).</strong> Let $u(x, y)$ be harmonic in a bounded domain $D$ and continuous in $\overline{D}$. If $u(x, y)$ is constant on $\partial D$, then $u(x, y)$ is constant in $\overline{D}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $u(x, y) = \lambda$ on $\partial D$, then by Corollary 1 both the maximum and minimum of $u$ on $\overline{D}$ equal $\lambda$. Hence $u(x, y) \equiv \lambda$ in $\overline{D}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Corollary 3: Uniqueness from Boundary Values).</strong> Let $u_1(x, y)$ and $u_2(x, y)$ be harmonic in a bounded domain $D$ and continuous in $\overline{D}$. If $u_1(x, y) = u_2(x, y)$ on $\partial D$, then $u_1(x, y) = u_2(x, y)$ in $\overline{D}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider $w(x, y) = u_1(x, y) - u_2(x, y)$. Then $w$ is harmonic in $D$, continuous in $\overline{D}$, and identically zero on $\partial D$. By Corollary 1 (Theorem 5), both the maximum and minimum of $w$ in $\overline{D}$ are $0$, so $w \equiv 0$ in $\overline{D}$, i.e. $u_1 \equiv u_2$ in $\overline{D}$. <span class="qed">□</span></div>
+        </section><section id="the-dirichlet-problem-for-a-disc" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.5</span> <span class="sec-title">The Dirichlet Problem for a Disc</span><a class="sec-link" href="#the-dirichlet-problem-for-a-disc" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 03.12.2025 (pp. 47–48)</em></p>
+<p>Given a continuous $2\pi$-periodic function $f(\theta)$ on the circle $|z| = R$, the <em>Dirichlet problem for a disc</em> seeks a function $F(z)$ continuous on the closed disc $|z| \le R$, harmonic in the open disc $|z| &lt; R$, and satisfying $F(Re^{i\theta}) = f(\theta)$ for all $\theta$. (By separating real and imaginary parts, it suffices to consider real-valued functions.)</p>
+<div class="thm-box"><strong>Theorem (Theorem 6: Existence of Solution – Poisson's Formula).</strong> Let $g(\phi)$ be a continuous real-valued function defined for $0 \le \phi \le 2\pi$ with $g(0) = g(2\pi)$. Then the function defined by
+$$
+u(r, \theta) = \frac{1}{2\pi}\int_{0}^{2\pi} \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta - \phi) + r^2}\,g(\phi)\,\mathrm{d}\phi \qquad (0 \le r &lt; R)
+$$
+is harmonic in $|z| &lt; R$, and for every $\theta \in [0, 2\pi]$,
+\[
+\lim_{r\to R^-} u(r, \theta) = g(\theta).
+\]
+Thus $u$ (extended by $u(R, \theta) = g(\theta)$) solves the Dirichlet problem for the disc $|z| &lt; R$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>Harmonicity:</em> For $r &lt; R$, the Poisson kernel
+\[
+P(r, \theta; R, \phi) = \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta - \phi) + r^2}
+= \operatorname{Re}\!\left(\frac{R e^{i\phi} + z}{R e^{i\phi} - z}\right) \qquad (z = re^{i\theta})
+\]
+is the real part of an analytic function of $z$ in $|z| &lt; R$ and has continuous second-order partial derivatives there. Differentiating under the integral sign with the polar Laplacian yields
+\[
+\nabla^2 u = \frac{1}{2\pi}\int_{0}^{2\pi} \nabla^2 P(r, \theta; R, \phi)\,g(\phi)\,\mathrm{d}\phi = 0 \qquad (r &lt; R),
+\]
+so $u(r, \theta)$ is harmonic in $|z| &lt; R$.
+
+<em>Boundary behavior:</em> Applying Poisson's integral formula to the constant harmonic function $1$ gives
+$$
+\frac{1}{2\pi}\int_{0}^{2\pi} P(r, \theta; R, \phi)\,\mathrm{d}\phi = 1.
+$$
+Multiplying <span class="eqref">(poisson norm)</span> by $g(\theta)$ and subtracting from <span class="eqref">(dirichlet sol)</span> yields
+\[
+u(r, \theta) - g(\theta) = \frac{1}{2\pi}\int_{0}^{2\pi} P(r, \theta; R, \phi)\bigl[g(\phi) - g(\theta)\bigr]\,\mathrm{d}\phi.
+\]
+By continuity of $g$, given any $\varepsilon &gt; 0$ there exists $\delta = \delta(\varepsilon) &gt; 0$ such that $|g(\phi) - g(\theta)| &lt; \varepsilon$ whenever $|\phi - \theta| &lt; \delta$ (mod $2\pi$). Assuming without loss of generality that $0 &lt; \theta - \delta &lt; \theta + \delta &lt; 2\pi$ (by $2\pi$-periodicity we may shift the integration interval), write $F(r, \theta, \phi) = P(r, \theta; R, \phi)[g(\phi) - g(\theta)]$ and split the integral into three parts:
+\[
+|u(r, \theta) - g(\theta)| \le \underbrace{\frac{1}{2\pi}\int_{0}^{\theta-\delta}|F|\,\mathrm{d}\phi}_{I_1}
++ \underbrace{\frac{1}{2\pi}\int_{\theta-\delta}^{\theta+\delta}|F|\,\mathrm{d}\phi}_{I_2}
++ \underbrace{\frac{1}{2\pi}\int_{\theta+\delta}^{2\pi}|F|\,\mathrm{d}\phi}_{I_3}.
+\]
+For $I_2$, since $|\phi - \theta| &lt; \delta$ and $P &gt; 0$,
+\[
+I_2 \le \frac{\varepsilon}{2\pi}\int_{\theta-\delta}^{\theta+\delta} P(r, \theta; R, \phi)\,\mathrm{d}\phi
+\le \frac{\varepsilon}{2\pi}\int_{0}^{2\pi} P(r, \theta; R, \phi)\,\mathrm{d}\phi = \varepsilon.
+\]
+For $I_1$ and $I_3$, set $M = \max_{0 \le \phi \le 2\pi}|g(\phi)|$, so $|g(\phi) - g(\theta)| \le 2M$. For $\delta \le |\phi - \theta| \le \pi$, we have $\cos(\theta - \phi) \le \cos\delta$, and therefore
+\[
+R^2 - 2rR\cos(\theta - \phi) + r^2 \ge R^2 - 2rR\cos\delta + r^2 \ge (R - r\cos\delta)^2.
+\]
+Hence
+$$\begin{aligned}
+I_1 &amp;\le \frac{2M}{2\pi}\int_{0}^{\theta-\delta}\frac{R^2 - r^2}{R^2 - 2rR\cos\delta + r^2}\,\mathrm{d}\phi
+\le 2M\,\frac{R^2 - r^2}{(R - r\cos\delta)^2} \\
+&amp;= \frac{2M}{R^2}\,\frac{R^2 - r^2}{\bigl(1 - \frac{r}{R}\cos\delta\bigr)^2}
+&lt; \frac{2M}{R^2}\,\frac{R^2 - r^2}{(1 - \cos\delta)^2} &lt; \varepsilon
+\end{aligned}$$
+for $R - r &gt; 0$ sufficiently small. Similarly $I_3 &lt; \varepsilon$ for $R - r &gt; 0$ sufficiently small. Therefore
+\[
+|u(r, \theta) - g(\theta)| &lt; 3\varepsilon \qquad \text{for } R - r \text{ sufficiently small}.
+\]
+Since $\varepsilon &gt; 0$ is arbitrary, $\lim_{r\to R^-} u(r, \theta) = g(\theta)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 7: Uniqueness of the Dirichlet Problem for a Disc, p. 48).</strong> The Dirichlet problem for a disc has a unique solution.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $u_1(x, y)$ and $u_2(x, y)$ be two solutions. Then $w(x, y) = u_1(x, y) - u_2(x, y)$ is continuous on the closed disc, harmonic in the open disc, and identically zero on the boundary circle. By the Maximum and Minimum Principle (Corollary 1), both the maximum and minimum of $w$ on the closed disc are $0$. Hence $w \equiv 0$, i.e. $u_1 \equiv u_2$. <span class="qed">□</span></div>
+        </section><section id="characterization-of-harmonic-functions-by-the-mvp" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.6</span> <span class="sec-title">Characterization of Harmonic Functions by the MVP</span><a class="sec-link" href="#characterization-of-harmonic-functions-by-the-mvp" aria-label="Link to this section">#</a></h3>
+          <p> <em>(p. 49)</em></p>
+<div class="thm-box"><strong>Theorem (Theorem 8: Converse of the Mean Value Property).</strong> Any continuous function $f$ in an open set $D$ having the mean value property in $D$ is harmonic in $D$.</div>
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig10.svg" alt="Figure 10 in Entire Harmonic Functions" width="181" height="140" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> It suffices to show that $f$ is harmonic in a neighborhood of each point of $D$, i.e. if $K \subset D$ is any closed disc, then $f$ is harmonic in the interior of $K$.
+
+Restrict $f$ to the boundary circle $\partial K$. By the existence theorem for the Dirichlet problem on a disc (Theorem 6), there exists a continuous function $F$ on $K$, harmonic in the interior of $K$, such that $F = f$ on $\partial K$.
+
+Consider the difference $F - f$. It is continuous on $K$, vanishes identically on $\partial K$, and has the MVP in the interior of $K$ (since both $F$ and $f$ do). Any continuous function with the MVP satisfies the Maximum and Minimum Principle, so $F - f \equiv 0$ on $K$. Thus $f = F$ in the interior of $K$, and hence $f$ is harmonic in the interior of $K$. <span class="qed">□</span></div>
+<h4 class="note-h4">Summary Results on the Poisson Kernel (p. 49)</h4>
+<ol class="note-list"><li>$\displaystyle\frac{1}{2\pi}\int_{0}^{2\pi} P(r, \theta; R, \phi)\,\mathrm{d}\phi = 1$, where
+  \[
+  P(r, \theta; R, \phi) = \frac{R^2 - r^2}{R^2 - 2rR\cos(\theta - \phi) + r^2}
+  \]
+  is the <em>Poisson kernel</em>.</li><li>$\displaystyle P(r, \theta; R, \phi) = \operatorname{Re}\!\left(\frac{w + z}{w - z}\right)$, where $w = Re^{i\phi}$ and $z = re^{i\theta}$.</li><li>$\displaystyle u(r, \theta) = \frac{1}{2\pi}\int_{0}^{2\pi} \frac{R^2 - |z|^2}{|Re^{i\phi} - z|^2}\,u(R, \phi)\,\mathrm{d}\phi$.</li></ol>
+        </section><section id="full-proofs-of-borel-s-first-theorem-and-hadamard-s-factorization-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Full Proofs of Borel's First Theorem and Hadamard's Factorization Theorem</span><a class="sec-link" href="#full-proofs-of-borel-s-first-theorem-and-hadamard-s-factorization-theorem" aria-label="Link to this section">#</a></h2>
+          <p>
+ <em>(Manuscript pp. 50–52; lecture dates: 09.12.2025 – 10.12.2025)</em></p>
+        </section><section id="proof-of-borel-s-first-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Proof of Borel's First Theorem</span><a class="sec-link" href="#proof-of-borel-s-first-theorem" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 09.12.2025 (p. 50)</em></p>
+<div class="thm-box"><strong>Theorem (Borel's First Theorem).</strong> The order of a canonical product is equal to the exponent of convergence of its zeros.</div>
+<p>To prove this theorem we first state the following lemma:</p>
+<div class="thm-box"><strong>Lemma.</strong> Let $G(z)$ be a canonical product of genus $p$ with non-zero zeros $z_1, z_2, \dots$ ($r_n = |z_n|$ non-decreasing). If $N$ is a positive integer such that $r_N \le 2|z| &lt; r_{N+1}$, then
+\[
+\log\prod_{n=1}^{N}\left|1 - \frac{z}{z_n}\right| - I \le \log|G(z)| \le I,
+\]
+where
+\[
+I = \begin{cases}
+\displaystyle \sum_{n=1}^{N} \log\!\left(1 + \left|\frac{z}{z_n}\right|\right) + 2\sum_{n=N+1}^{\infty}\left|\frac{z}{z_n}\right|, &amp; (p = 0), \\[2.0ex]
+\displaystyle A\sum_{n=1}^{N}\left|\frac{z}{z_n}\right|^{p} + 2\sum_{n=N+1}^{\infty}\left|\frac{z}{z_n}\right|^{p+1}, &amp; (p &gt; 0),
+\end{cases}
+\]
+with $A &gt; 0$ a constant independent of $z$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof of Borel's First Theorem.</span> For any integral function, we know $\rho_1 - 1 \le p \le \rho_1 \le \rho$. Let $\mu$ be any number satisfying
+\[
+p &lt; \mu \le p + 1 \qquad \text{and} \qquad \sum_{n=1}^{\infty} \frac{1}{r_n^{\mu}} &lt; \infty.
+\]
+(Since $p \le \rho_1 \le p+1$ and $\sum r_n^{-\mu}$ converges for all $\mu &gt; \rho_1$, such $\mu$ exist arbitrarily close to $\rho_1$.)
+
+When $p &gt; 0$, by the lemma above, $\log|G(z)| \le I$. Setting $u_n = |z/z_n| = r/r_n$:
+
+
+<ul class="note-list"><li>For $1 \le n \le N$, $u_n \ge \frac{1}{2}$ and $p - \mu &lt; 0$, so $u_n^{p-\mu} \le (1/2)^{p-\mu} = 2^{\mu - p}$.</li><li>For $n \ge N + 1$, $u_n &lt; \frac{1}{2}$ and $p + 1 - \mu \ge 0$, so $u_n^{p+1-\mu} \le (1/2)^{p+1-\mu} = 2^{\mu - p - 1} \le 2^{\mu - p}$.</li></ul>
+
+
+Hence
+$$\begin{aligned}
+I &amp;= A\sum_{n=1}^{N} u_n^{\mu}\,u_n^{p-\mu} + 2\sum_{n=N+1}^{\infty} u_n^{\mu}\,u_n^{p+1-\mu} \\
+&amp;\le A\cdot 2^{\mu - p}\sum_{n=1}^{N} u_n^{\mu} + 2\cdot 2^{\mu - p - 1}\sum_{n=N+1}^{\infty} u_n^{\mu} \\
+&amp;= 2^{\mu - p}\,r^{\mu}\left[A\sum_{n=1}^{N}\frac{1}{r_n^{\mu}} + \sum_{n=N+1}^{\infty}\frac{1}{r_n^{\mu}}\right] \\
+&amp;\le \max\{A, 1\}\,2^{\mu - p}\,r^{\mu}\sum_{n=1}^{\infty}\frac{1}{r_n^{\mu}} = K r^{\mu},
+\end{aligned}$$
+where $K$ is a positive constant independent of $r$. (A similar argument holds when $p = 0$.)
+
+Therefore $\log M(r, G) &lt; r^{\mu + \varepsilon}$ for all sufficiently large $r$ and any $\varepsilon &gt; 0$. Thus the order $\rho$ of $G(z)$ satisfies $\rho \le \mu$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/entire-harmonic-functions-db-msc-sem-iii_fig11.svg" alt="Figure 11 in Entire Harmonic Functions" width="148" height="44" loading="lazy" decoding="async"></figure>Since $\mu$ can be chosen arbitrarily close to $\rho_1$ from above, this implies $\rho \le \rho_1$. On the other hand, we already know $\rho_1 \le \rho$ for every integral function. Hence for a canonical product, $\rho_1 = \rho$. <span class="qed">□</span></div>
+        </section><section id="proof-of-hadamard-s-factorization-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Proof of Hadamard's Factorization Theorem</span><a class="sec-link" href="#proof-of-hadamard-s-factorization-theorem" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 10.12.2025 (pp. 50–52)</em></p>
+<div class="thm-box"><strong>Theorem (Hadamard's Factorization Theorem).</strong> If $f(z)$ is an integral function of finite order $\rho$ with $f(0) \neq 0$ and non-zero zeros $z_1, z_2, \dots$ ($r_n = |z_n|$), then
+\[
+f(z) = f(0)\,G(z)\,e^{H(z)},
+\]
+where $G(z) = \prod_{n=1}^{\infty} E(z/z_n, p)$ is the canonical product formed with the zeros of $f(z)$ and $H(z)$ is a polynomial of degree not exceeding $\rho$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the Weierstrass Factorization Theorem, $f(z) = f(0)\,G(z)\,e^{H(z)}$, where $G(z)$ is the canonical product of genus $p$ and $H(z)$ is an entire function. It remains to prove that $H(z)$ is a polynomial of degree at most $\rho$.
+
+Let $\nu = \lfloor \rho \rfloor$, so $\nu \le \rho &lt; \nu + 1$. Note that $p \le \rho_1 \le \rho$, so $p \le \nu$. Writing
+\[
+\log G(z) = \sum_{n=1}^{\infty}\left[\log\!\left(1 - \frac{z}{z_n}\right) + \frac{z}{z_n} + \frac{z^2}{2z_n^2} + \cdots + \frac{z^p}{p z_n^p}\right],
+\]
+and differentiating $\nu + 1$ times (noting that all polynomial terms of degree $\le p \le \nu$ vanish upon $(\nu+1)$-fold differentiation), we get
+\[
+\frac{\mathrm{d}^{\nu+1}}{\mathrm{d}z^{\nu+1}}\log G(z) = -\sum_{n=1}^{\infty} \frac{\nu!}{(z_n - z)^{\nu+1}}.
+\]
+Hence logarithmic differentiation of $f(z) = f(0)G(z)e^{H(z)}$ repeated $\nu$ times after the first gives
+$$
+\frac{\mathrm{d}^{\nu}}{\mathrm{d}z^{\nu}}\!\left[\frac{f'(z)}{f(z)}\right]
+= H^{(\nu+1)}(z) - \sum_{n=1}^{\infty} \frac{\nu!}{(z_n - z)^{\nu+1}}.
+$$
+
+To prove that $H(z)$ is a polynomial of degree at most $\nu$ ($\le \rho$), it suffices to show that $H^{(\nu+1)}(z) \equiv 0$. For any $R &gt; 0$, define the entire function
+\[
+g_R(z) = \frac{f(z)}{f(0)} \prod_{|z_n| \le R}\left(1 - \frac{z}{z_n}\right)^{-1},
+\]
+which has no zeros in $|z| \le R$. On the circle $|z| = 2R$, for every $|z_n| \le R$ we have
+\[
+\left|1 - \frac{z}{z_n}\right| \ge \left|\frac{z}{z_n}\right| - 1 = \frac{2R}{r_n} - 1 \ge 2 - 1 = 1.
+\]
+Hence, for any $\varepsilon &gt; 0$ and sufficiently large $R$, on $|z| = 2R$,
+\[
+|g_R(z)| \le \frac{|f(z)|}{|f(0)|} \le K_0\,e^{(2R)^{\rho+\varepsilon}},
+\]
+for some constant $K_0 &gt; 0$. By the Maximum Modulus Theorem, this same upper bound holds for all $|z| \le 2R$, and in particular on $|z| \le R$.
+
+Since $g_R(z) \neq 0$ in $|z| \le R$, the function $h_R(z) = \log g_R(z)$ is analytic in $|z| \le R$, with $h_R(0) = \log g_R(0) = 0$ and
+\[
+\operatorname{Re} h_R(z) = \log|g_R(z)| \le \log K_0 + (2R)^{\rho+\varepsilon} \le K R^{\rho+\varepsilon}
+\]
+for a suitable constant $K &gt; 0$ and all sufficiently large $R$.
+
+Applying the derivative estimate from the Borel–Carath\'eodory theorem (Section 2, Note 2) to $h_R(z)$ on $|z| = r = R/2$ with order $n = \nu + 1$, we obtain
+$$\begin{aligned}
+|h_R^{(\nu+1)}(z)| &amp;\le \frac{2^{\nu+3}(\nu+1)!\,R}{(R - R/2)^{\nu+2}} \max_{|w|=R}\operatorname{Re} h_R(w) \\
+&amp;\le \frac{2^{\nu+3}(\nu+1)!\,R}{(R/2)^{\nu+2}}\, K R^{\rho+\varepsilon} \\
+&amp;= 2^{2\nu+5}(\nu+1)!\,K\,R^{\rho+\varepsilon-\nu-1}
+= O\!\left(R^{\rho+\varepsilon-\nu-1}\right).
+\end{aligned}$$
+On the other hand, since $h_R(z) = \log f(z) - \log f(0) - \sum_{|z_n|\le R}\log(1 - z/z_n)$, differentiating $\nu+1$ times gives
+\[
+h_R^{(\nu+1)}(z) = \frac{\mathrm{d}^{\nu}}{\mathrm{d}z^{\nu}}\!\left[\frac{f'(z)}{f(z)}\right]
++ \nu!\sum_{|z_n|\le R}\frac{1}{(z_n - z)^{\nu+1}}.
+\]
+Combining this with <span class="eqref">(hadamard 1)</span>,
+\[
+H^{(\nu+1)}(z) = h_R^{(\nu+1)}(z) + \nu!\sum_{|z_n| &gt; R}\frac{1}{(z_n - z)^{\nu+1}}.
+\]
+For $|z| \le R/2$ and $|z_n| &gt; R$, we have $|z_n - z| \ge |z_n| - |z| &gt; |z_n| - \frac{1}{2}|z_n| = \frac{1}{2}|z_n|$, so $\frac{1}{|z_n - z|^{\nu+1}} \le \frac{2^{\nu+1}}{|z_n|^{\nu+1}}$. Therefore, for any fixed $z$ and all $R \ge 2|z|$,
+\[
+|H^{(\nu+1)}(z)| \le O\!\left(R^{\rho+\varepsilon-\nu-1}\right)
++ 2^{\nu+1}\nu!\sum_{|z_n| &gt; R}\frac{1}{|z_n|^{\nu+1}}.
+\]
+Since $\nu = \lfloor\rho\rfloor$, we have $\nu + 1 &gt; \rho$. Choose $\varepsilon &gt; 0$ small enough that $\rho + \varepsilon &lt; \nu + 1$; then $R^{\rho+\varepsilon-\nu-1} \to 0$ as $R \to \infty$. Moreover, since $\nu + 1 &gt; \rho$, the series $\sum_{n=1}^{\infty} |z_n|^{-(\nu+1)}$ converges, so its tail $\sum_{|z_n| &gt; R} |z_n|^{-(\nu+1)} \to 0$ as $R \to \infty$.
+
+Letting $R \to \infty$ yields $|H^{(\nu+1)}(z)| \le 0$, i.e. $H^{(\nu+1)}(z) = 0$ for every $z \in \mathbb{C}$. Hence $H(z)$ is a polynomial of degree at most $\nu = \lfloor\rho\rfloor \le \rho$. <span class="qed">□</span></div>
+        </section>

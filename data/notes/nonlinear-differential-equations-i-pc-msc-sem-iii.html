@@ -1,0 +1,1400 @@
+<section id="ordinary-differential-equation-ode-hfill-date-19-8-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Ordinary Differential Equation (ODE)   Date: 19.8.25</span><a class="sec-link" href="#ordinary-differential-equation-ode-hfill-date-19-8-25" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="bernoulli-s-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Bernoulli's Equation</span><a class="sec-link" href="#bernoulli-s-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the first-order non-linear ODE:
+\begin{align*}
+    \frac{dy}{dx} + Py = Qy^n, \tag{1}
+\end{align*}
+where $P$ and $Q$ are functions of $x$ alone or constants.</p>
+<p>Multiplying both sides by $y^{-n}$:
+\begin{align*}
+    y^{-n}\frac{dy}{dx} + Py^{1-n} = Q. \tag{2}
+\end{align*}
+<em>(Margin note: By transformation convert non-linear to linear.)</em></p>
+<p>Put $y^{1-n} = v$. Differentiating with respect to $x$:
+\begin{align*}
+    \frac{dv}{dx} &amp;= (1-n)y^{-n}\frac{dy}{dx} \\
+    \implies y^{-n}\frac{dy}{dx} &amp;= \frac{1}{1-n}\frac{dv}{dx}. \tag{3}
+\end{align*}
+Putting (3) in (2), we get:
+$$\begin{aligned}
+    \frac{1}{1-n}\frac{dv}{dx} + Pv &amp;= Q \\
+    \implies \boxed{\frac{dv}{dx} + (1-n)Pv = (1-n)Q,}
+\end{aligned}$$
+which is linear in $v$.</p>
+<p>The integrating factor (I.F.) is:
+$$\begin{aligned}
+    \text{I.F.} = e^{(1-n)\int P\,dx}.
+\end{aligned}$$
+The solution is:
+$$\begin{aligned}
+    v\,e^{(1-n)\int P\,dx} = (1-n)\int Q\,e^{(1-n)\int P\,dx}\,dx + c,
+\end{aligned}$$
+where $c$ is an arbitrary constant. Then substitute $y^{1-n}$ for $v$.</p>
+        </section><section id="riccati-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Riccati Equation</span><a class="sec-link" href="#riccati-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+    \frac{dy}{dx} = p(x) + q(x)y + r(x)y^2.
+\end{aligned}$$
+If $p(x) = 0$, it converts to Bernoulli's equation:
+$$\begin{aligned}
+    \frac{dy}{dx} &amp;= q(x)y + r(x)y^2 \\
+    \implies \frac{dy}{dx} - q(x)y &amp;= r(x)y^2 \quad \text{[handwritten slip: writes } p(x)y^2 \text{ at the end]}.
+\end{aligned}$$</p>
+<h4 class="note-h4">Transformation 1</h4><p>
+Let
+$$\begin{aligned}
+    y = -\frac{du/dx}{u(x)} = -\frac{d}{dx}\bigl(\log u(x)\bigr).
+\end{aligned}$$
+Then
+$$\begin{aligned}
+    \frac{dy}{dx} = -\left[\frac{u(x)\frac{d^2u}{dx^2} - \left(\frac{du}{dx}\right)^2}{\bigl(u(x)\bigr)^2}\right].
+\end{aligned}$$
+Substituting into $\frac{dy}{dx} = p(x) + q(x)y + r(x)y^2$ and clearing the denominator $u^2(x)$:
+$$\begin{aligned}
+    p(x)u^2(x) + u(x)\frac{d^2u}{dx^2} - q(x)u(x)\frac{du}{dx} = \left(\frac{du}{dx}\right)^2 \bigl(1 - r(x)\bigr)
+\end{aligned}$$
+<em>[Note: handwritten slip writes this intermediate line with signs/factors rearranged during clearing of $u^2(x)$.]</em></p>
+<ul class="note-list"><li><strong>Case $r(x) = 1$:</strong>
+    $$\begin{aligned}
+        p(x)u + \frac{d^2u}{dx^2} - q(x)\frac{du}{dx} = 0
+        \implies \frac{d^2u}{dx^2} - q(x)\frac{du}{dx} + p(x)u = 0,
+    \end{aligned}$$
+    which is a linear 2nd-order ODE.</li><li><strong>Case $r(x) \neq 1$:</strong> This transformation removes the non-linearity (converting a 1st-order non-linear ODE to a 2nd-order linear ODE).</li></ul>
+<p>Another transformation is introduced:
+$$\begin{aligned}
+    y = -\frac{u'(x)}{R(x)u(x)}.
+\end{aligned}$$</p>
+<h4 class="note-h4">Transformation 2 (Second Riccati Transformation &amp; Special Cases)</h4><p>
+If $p(x) = 0$, the equation becomes Bernoulli:
+$$\begin{aligned}
+    \frac{dy}{dx} = +Q(x)y + R(x)y^2.
+\end{aligned}$$
+Using $y = -\frac{u'(x)}{R(x)u(x)}$, compute $\frac{dy}{dx}$ by the quotient rule and substitute into $\frac{dy}{dx} = p(x) + Q(x)y + R(x)y^2$. Canceling $R(x)$ in the term $R(x)\frac{(u'(x))^2}{R^2(x)u^2(x)}$ and multiplying both sides by $R(x)u(x)$ yields the reduced 2nd-order linear ODE:
+$$\begin{aligned}
+    \frac{d^2u}{dx^2} - \left(Q(x) + \frac{R'(x)}{R(x)}\right)\frac{du}{dx} + R(x)p(x)u(x) = 0.
+\end{aligned}$$</p>
+<p>When $p, q, r$ are not functions of $x$ (constants):
+$$\begin{aligned}
+    \int \frac{dy}{p + qy + ry^2} = \int dx.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example.</strong> Consider $\frac{d^2y}{dx^2} = y^2$. Multiplying both sides by $2\frac{dy}{dx}$:
+$$\begin{aligned}
+    \frac{d}{dx}\left(\frac{dy}{dx}\right)^2 &amp;= 2y^2\frac{dy}{dx} \\
+    \implies d(y')^2 &amp;= 2y^2\,dy \\
+    \implies (y')^2 &amp;= \frac{2y^3}{3} + c.
+\end{aligned}$$</div>
+        </section><section id="non-linear-ode-to-linear-ode-using-some-transformation-hfill-date-21-8-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Non-linear ODE to Linear ODE Using Some Transformation   Date: 21.8.25</span><a class="sec-link" href="#non-linear-ode-to-linear-ode-using-some-transformation-hfill-date-21-8-25" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="change-of-dependent-variable" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Change of Dependent Variable</span><a class="sec-link" href="#change-of-dependent-variable" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (1).</strong> Solve $x^2 y\frac{dy}{dx} - 2xy^2 = c$ (non-linear; $c$ is an arbitrary constant).
+
+Divide both sides by $x^2$:
+$$\begin{aligned}
+    y\frac{dy}{dx} - \frac{2}{x}y^2 = \frac{c}{x^2}.
+\end{aligned}$$
+Let $y^2 = z \implies 2y\frac{dy}{dx} = \frac{dz}{dx}$. Substituting gives:
+$$\begin{aligned}
+    \frac{1}{2}\frac{dz}{dx} - \frac{2}{x}z &amp;= \frac{c}{x^2} \\
+    \implies \frac{dz}{dx} - \frac{4}{x}z &amp;= \frac{2c}{x^2} \quad \text{(linear in $z$)}.
+\end{aligned}$$
+Integrating factor:
+$$\begin{aligned}
+    \text{I.F.} = e^{-4\int \frac{1}{x}\,dx} = \frac{1}{x^4}.
+\end{aligned}$$
+Solution:
+$$\begin{aligned}
+    \frac{z}{x^4} &amp;= \int \frac{2c}{x^6}\,dx \quad \text{[handwritten slip: minus sign written before $\int$]} \\
+    &amp;= -\frac{2c}{5}x^{-5} + A,
+\end{aligned}$$
+where $A$ is an arbitrary constant. Substituting $z = y^2$:
+$$\begin{aligned}
+    y^2 x = Ax^5 - \frac{2}{5}c.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Example (2).</strong> Solve $(\cos y)\frac{d^2y}{dx^2} - (\sin y)\left(\frac{dy}{dx}\right)^2 + (\cos y)\frac{dy}{dx} = x + 1$ (non-linear).
+
+Rewriting as exact derivatives:
+\begin{align*}
+    \frac{d}{dx}\left(\cos y\frac{dy}{dx}\right) + \frac{d}{dx}(\sin y) &amp;= \frac{d}{dx}\left(\frac{x^2}{2} + x + c\right) \\
+    \implies \cos y\frac{dy}{dx} + \sin y &amp;= \frac{x^2}{2} + x + c. \tag{1}
+\end{align*}
+Take $\sin y = z \implies \cos y\frac{dy}{dx} = \frac{dz}{dx}$. Then (1) becomes:
+$$\begin{aligned}
+    \frac{dz}{dx} + z = \frac{x^2}{2} + x + c \quad \text{(linear in $z$)}.
+\end{aligned}$$
+Integrating factor:
+$$\begin{aligned}
+    \text{I.F.} = e^{\int dx} = e^x.
+\end{aligned}$$</div>
+<p> <em>(Example 2 continued — note: the handwritten page contains a first flawed attempt crossed/bracketed in pencil where $\int x^2 e^x\,dx$ was integrated inconsistently, followed by the corrected derivation below:)</em>
+$$\begin{aligned}
+    e^x z &amp;= \int \frac{x^2}{2}e^x\,dx + \int xe^x\,dx + \int ce^x\,dx \\
+    &amp;= \frac{1}{2}\left[x^2 e^x - \int 2xe^x\,dx\right] + \left[xe^x - \int e^x\,dx\right] + ce^x + a \\
+    &amp;= \frac{1}{2}\bigl[x^2 e^x - 2(xe^x - e^x)\bigr] + ce^x + a \\
+    \implies e^x \sin y &amp;= \frac{1}{2}\bigl[x^2 e^x - xe^x + e^x\bigr] + ce^x + a \quad \text{[sic: factor of $2$ not distributed inside]} \\
+    \implies \sin y &amp;= \frac{1}{2}(x^2 - x + 1) + c + ae^{-x},
+\end{aligned}$$
+where $a$ is an arbitrary constant.</p>
+<div class="thm-box"><strong>Example (3 — Ivey's equation).</strong> Consider $y'' - \frac{(y')^2}{y} + \frac{2}{x}y' + ky^2 = 0$ (non-linear).
+
+Try $y = ax^n$, so $y' = anx^{n-1}$ and $y'' = an(n-1)x^{n-2}$. Substituting into the equation and factoring out $ax^{2n}$ <em>(handwritten initially writes $ax^n[\dots]$, then $ax^{2n}[\dots]$)</em>:
+$$\begin{aligned}
+    n(n-1)x^{-2} - n^2 x^{-2} + 2nx^{-2} + kax^n &amp;= 0 \\
+    \implies n(n-1) - n^2 + 2n + kax^{n+2} &amp;= 0 \\
+    \implies n + kax^{n+2} &amp;= 0.
+\end{aligned}$$</div>
+<p> <em>(Example 3 continued.)</em> Setting $n = -2$:
+$$\begin{aligned}
+    -2 + kax^0 = 0 \implies ka = 2 \implies \boxed{a = \frac{2}{k}.}
+\end{aligned}$$
+Hence,
+$$\begin{aligned}
+    y = \frac{2}{kx^2}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example (4 — Poisson–Boltzmann's equation).</strong> Consider
+\begin{align*}
+    y'' + \frac{\alpha}{x}y' = e^y. \tag{1}
+\end{align*}
+<em>(Margin note: Highly non-linear as $e^y$ present.)</em>
+
+Let $y = \log u$ ($\implies u = e^y$). Then:
+$$\begin{aligned}
+    y' = \frac{1}{u}u', \qquad y'' = \frac{1}{u}u'' - \frac{1}{u^2}(u')^2.
+\end{aligned}$$
+Substituting into (1) gives:
+\begin{align*}
+    u'' - \frac{1}{u}(u')^2 + \frac{\alpha}{x}u' = u^2. \tag{2}
+\end{align*}
+Try $u = ax^n$. Substituting into (2) and canceling $ax^n$:
+$$\begin{aligned}
+    n(n-1) - n^2 + \alpha n = ax^{n+2}.
+\end{aligned}$$
+Set $n + 2 = 0 \implies n = -2$. Then:
+$$\begin{aligned}
+    (-2)(-3) - (-2)^2 + \alpha(-2) &amp;= ax^0 \\
+    \implies 6 - 4 - 2\alpha &amp;= a \\
+    \implies a &amp;= 2(1-\alpha).
+\end{aligned}$$</div>
+<p> <em>(Example 4 continued.)</em> Thus $u = 2(1-\alpha)x^{-2}$, and therefore:
+$$\begin{aligned}
+    y = \log\bigl\{2(1-\alpha)x^{-2}\bigr\}.
+\end{aligned}$$</p>
+        </section><section id="change-of-independent-variable" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Change of Independent Variable</span><a class="sec-link" href="#change-of-independent-variable" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (1 — Cauchy–Euler equation (linear)).</strong> Solve
+\begin{align*}
+    x^3\frac{d^3y}{dx^3} + 3x^2\frac{d^2y}{dx^2} + x\frac{dy}{dx} + 8y = 65\cos(\log x). \tag{1}
+\end{align*}
+Put $x = e^t$, and let $D = \frac{d}{dx}$, $\theta = \frac{d}{dt}$. By the chain rule:
+$$\begin{aligned}
+    xDy &amp;= \theta y, \\
+    x^2 D^2 y &amp;= (\theta^2 - \theta)y = \theta(\theta - 1)y, \\
+    x^3 D^3 y &amp;= (\theta - 2)(\theta - 1)\theta y.
+\end{aligned}$$
+<em>(Side factoring: $\theta^3 - 3\theta^2 + 2\theta = \theta(\theta - 2)(\theta - 1)$.)</em></div>
+<p> <em>(Example 1 continued.)</em> Substituting into (1):
+$$\begin{aligned}
+    \bigl[(\theta - 2)(\theta - 1)\theta + 3(\theta - 1)\theta + \theta + 8\bigr]y &amp;= 65\cos t \\
+    \implies (\theta^3 + 8)y &amp;= 65\cos t.
+\end{aligned}$$
+<em>(Cancellation note: $-3\theta^2 + 3\theta^2 = 0$ and $2\theta - 3\theta + \theta = 0$.)</em></p>
+<p><strong>Auxiliary Equation (A.E.):</strong>
+$$\begin{aligned}
+    m^3 + 8 = 0 \implies m = -2,\; 1 \pm i\sqrt{3}.
+\end{aligned}$$
+<strong>Complementary Function (C.F.):</strong>
+$$\begin{aligned}
+    \text{C.F.} = Ae^{-2t} + e^t\bigl(B\cos\sqrt{3}t + C\sin\sqrt{3}t\bigr),
+\end{aligned}$$
+where $A, B, C$ are arbitrary constants.</p>
+<p><strong>Particular Integral (P.I.):</strong> Putting $\theta^2 = -1$,
+$$\begin{aligned}
+    \text{P.I.} &amp;= \frac{1}{\theta^3 + 8}\,65\cos t = \frac{1}{8 - \theta}\,65\cos t \\
+    &amp;= \frac{8 + \theta}{64 - \theta^2}\,65\cos t = (8 + \theta)\cos t = 8\cos t - \sin t.
+\end{aligned}$$
+General solution in $t$:
+$$\begin{aligned}
+    y = Ae^{-2t} + e^t\bigl(B\cos\sqrt{3}t + C\sin\sqrt{3}t\bigr) + 8\cos t - \sin t.
+\end{aligned}$$
+Substituting back $x = e^t$ ($t = \log x$):
+$$\begin{aligned}
+    y = Ax^{-2} + x\bigl(B\cos(\sqrt{3}\log x) + C\sin(\sqrt{3}\log x)\bigr) + 8\cos(\log x) - \sin(\log x).
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example (2 (heading only)).</strong> $$\begin{aligned}
+    \frac{d^2y}{dx^2} + P\frac{dy}{dx} + Qy = R.
+\end{aligned}$$</div>
+        </section><section id="partial-differential-equation-hfill-date-22-08-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Partial Differential Equation   Date: 22.08.25</span><a class="sec-link" href="#partial-differential-equation-hfill-date-22-08-25" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="pde-transform-to-ode-by-traveling-wave-transformation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">PDE Transform to ODE by Traveling Wave Transformation</span><a class="sec-link" href="#pde-transform-to-ode-by-traveling-wave-transformation" aria-label="Link to this section">#</a></h3>
+          <p><span class="boxed">$\begin{aligned}
+    \xi &amp;= x - vt \\
+    \frac{\partial}{\partial x} &amp;= \frac{d}{d\xi} \\
+    \frac{\partial}{\partial t} &amp;= -v\frac{d}{d\xi}
+\end{aligned}$</span></p>
+<h4 class="note-h4">(1) KdV and Burgers' Equations (PDE)</h4><p>
+\begin{align*}
+    \frac{\partial u}{\partial t} + Au\frac{\partial u}{\partial x} + B\frac{\partial^3 u}{\partial x^3} &amp;= 0 \;\to\; \text{KdV} \quad \text{[handwritten label: Dissipation (sic; dispersion)]} \tag{I} \\
+    \frac{\partial u}{\partial t} + Au\frac{\partial u}{\partial x} + B\frac{\partial^2 u}{\partial x^2} &amp;= 0 \;\to\; \text{Burger's eq}^n \quad \text{[handwritten label: Dispersion (sic; dissipation)]} \tag{II}
+\end{align*}
+(I) gives:
+$$\begin{aligned}
+    -v\frac{du}{d\xi} + Au\frac{du}{d\xi} + B\frac{d^3u}{d\xi^3} = 0.
+\end{aligned}$$
+(II) gives:
+$$\begin{aligned}
+    \frac{du}{d\xi} + Au\frac{du}{d\xi} + B\frac{d^2u}{d\xi^2} = 0 \quad \text{[sic: missing $-v$ before $\frac{du}{d\xi}$]}.
+\end{aligned}$$
+If we take $\frac{du}{d\xi} = v_1$, then:
+$$\begin{aligned}
+    \left.\begin{aligned}
+        B\frac{d^2v_1}{d\xi^2} + Auv_1 - vv_1 &amp;= 0 \\
+        \text{\&amp;}\quad B\frac{dv_1}{d\xi} + Auv + v_1 &amp;= 0 \quad \text{[sic: writes $Auv$ instead of $Auv_1$]}
+    \end{aligned}\right\} \text{2nd order ODE.}
+\end{aligned}$$</p>
+<h4 class="note-h4">(2) MKdV and M Burgers Equations (PDE)   [$M \to$ Modified]</h4><p>
+\begin{align*}
+    \frac{\partial u}{\partial t} + Au^2\frac{\partial u}{\partial x} + B\frac{\partial^3 u}{\partial x^3} &amp;= 0 \;\to\; \text{MKdV} \tag{III} \\
+    \frac{\partial u}{\partial t} + Au^2\frac{\partial u}{\partial x} + B\frac{\partial^2 u}{\partial x^2} &amp;= 0 \;\to\; \text{M Burgers} \tag{IV}
+\end{align*}
+(III) gives:
+$$\begin{aligned}
+    -v\frac{du}{d\xi} + Au^2\frac{du}{d\xi} + B\frac{d^3u}{d\xi^3} = 0.
+\end{aligned}$$
+(IV) gives:
+$$\begin{aligned}
+    -v\frac{du}{d\xi} + Au^2\frac{du}{d\xi} + B\frac{d^2u}{d\xi^2} = 0.
+\end{aligned}$$</p>
+<h4 class="note-h4">(3) FMKdV and FM Burgers Equations (PDE)</h4><p>
+\begin{align*}
+    \frac{\partial u}{\partial t} + Au\frac{\partial u}{\partial x} + Bu^2\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} &amp;= 0 \;\to\; \text{FMKdV} \tag{V} \\
+    \frac{\partial u}{\partial t} + Au\frac{\partial u}{\partial x} + Bu^2\frac{\partial u}{\partial x} + \frac{\partial^2 u}{\partial x^2} &amp;= 0 \;\to\; \text{FM Burgers} \tag{VI}
+\end{align*}
+(V) gives:
+$$\begin{aligned}
+    -v\frac{du}{d\xi} + Au\frac{du}{d\xi} + Bu^2\frac{du}{d\xi} + \frac{d^3u}{d\xi^3} &amp;= 0 \\
+    \implies \frac{d^3u}{d\xi^3} + (Bu^2 + Au - v)\frac{du}{d\xi} &amp;= 0.
+\end{aligned}$$
+(VI) gives:
+$$\begin{aligned}
+    -v\frac{du}{d\xi} + Au\frac{du}{d\xi} + Bu^2\frac{du}{d\xi} + \frac{d^2u}{d\xi^2} &amp;= 0 \\
+    \implies \frac{d^2u}{d\xi^2} + (Bu^2 + Au - v)\frac{du}{d\xi} &amp;= 0.
+\end{aligned}$$</p>
+<h4 class="note-h4">(4) KP ($2+1$ dimension)</h4><p>
+<em>(Margin note: $x, y$ independent, $t \to$ dependent.)</em>
+\begin{align*}
+    \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + B\frac{\partial^2 u}{\partial x^2}\right) + \frac{\partial^2 u}{\partial y^2} = 0. \tag{VII}
+\end{align*}
+Let $\xi = lx + my - vt$.
+$$\begin{aligned}
+    \frac{\partial}{\partial x} = m\frac{d}{d\xi} \text{ [sic: should be $l\frac{d}{d\xi}$]}, \qquad
+    \frac{\partial}{\partial y} = m\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial t} = -v\frac{d}{d\xi}.
+\end{aligned}$$
+Therefore (VII) gives:
+$$\begin{aligned}
+    l\frac{d}{d\xi}\left(-v\frac{du}{d\xi} + ul\frac{du}{d\xi} + Bl\frac{d^2u}{d\xi^2}\right) + m\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    \implies -lv\frac{d^2u}{d\xi^2} + ul^2\frac{d^2u}{d\xi^2} + l^2\left(\frac{du}{d\xi}\right)^2 + Bl^2\frac{d^3u}{d\xi^3} + m\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    \implies Bl^2\frac{d^3u}{d\xi^3} + (ul^2 - lv + m)\frac{d^2u}{d\xi^2} &amp;= 0 \quad \text{[sic: drops $l^2(du/d\xi)^2$]} \\
+    \implies Bl^2\frac{d^2v_1}{d\xi^2} + (ul^2 - lv + m)\frac{dv_1}{d\xi} &amp;= 0 \quad \left[v_1 = \frac{du}{d\xi}\right]\;\text{[ODE]}.
+\end{aligned}$$
+<em>(Note: in the last line the handwritten exponent on the second term is overwritten as $\frac{d^2v_1}{d\xi}$, intended $\frac{dv_1}{d\xi}$.)</em></p>
+<h4 class="note-h4">(5) KP ($3+2$ dimension)</h4><p>
+\begin{align*}
+    \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + B\frac{\partial^2 u}{\partial x^2}\right) + C\left(\frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}\right) = 0. \quad \text{(PDE)} \tag{VIII}
+\end{align*}
+Let $\xi = lx + my + nz - vt$, with $l^2 + m^2 + n^2 = 1$.
+$$\begin{aligned}
+    \frac{\partial}{\partial x} = l\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial y} = m\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial z} = n\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial t} = -v\frac{d}{d\xi}.
+\end{aligned}$$
+Substituting:
+$$\begin{aligned}
+    l\frac{d}{d\xi}\left(-v\frac{du}{d\xi} + ul\frac{du}{d\xi} + Bl\frac{d^2u}{d\xi^2}\right) + C\left(m\frac{d^2u}{d\xi^2} + n\frac{d^2u}{d\xi^2}\right) &amp;= 0 \\
+    \implies -lv\frac{d^2u}{d\xi^2} + ul^2\frac{d^2u}{d\xi^2} + Bl^2\frac{d^3u}{d\xi^3} + Cm\frac{d^2u}{d\xi^2} + Cn\frac{d^2u}{d\xi^2} + l^2\left(\frac{du}{d\xi}\right)^2 &amp;= 0 \\
+    \implies Bl^2\frac{d^3u}{d\xi^3} + (ul^2 - lv + Cm + Cn)\frac{d^2u}{d\xi^2} + l^2\left(\frac{du}{d\xi}\right)^2 &amp;= 0. \quad \text{(ODE)}
+\end{aligned}$$</p>
+<h4 class="note-h4">(6) KdV Burger</h4><p>
+$$\begin{aligned}
+    \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + B\frac{\partial^3 u}{\partial x^3} + C\frac{\partial^2 u}{\partial x^2} = 0. \quad \text{(PDE)}
+\end{aligned}$$
+Let $\xi = lx - vt$, so $\frac{\partial}{\partial x} = l\frac{d}{d\xi}$, $\frac{\partial}{\partial t} = -v\frac{d}{d\xi}$.
+$$\begin{aligned}
+    -v\frac{du}{d\xi} + ul\frac{du}{d\xi} + Bl^3\frac{d^3u}{d\xi^3} + Cl^2\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    \implies Bl^3\frac{d^3u}{d\xi^3} + Cl^2\frac{d^2u}{d\xi^2} + (ul - v)\frac{du}{d\xi} &amp;= 0. \quad \text{(ODE)}
+\end{aligned}$$</p>
+<p> <span class="boxed">
+<strong>Side note summary:</strong><br>
+$u_x, u_{xx}, \dots, u_t \;\; [\ell x - vt]$ <br>
+$u_x, u_y, \dots, u_t \;\; [\ell x + my - vt]$ <br>
+$u_x, u_y, u_z, \dots, u_t \;\; [\ell x + my + nz - vt]$
+</span></p>
+<h4 class="note-h4">FMKdV (Gardner)</h4><p>
+$$\begin{aligned}
+    u_t + Auu_x + Bu^2 u_x + u_{xxx} = 0.
+\end{aligned}$$
+Using $\xi = lx - vt$ <em>(struck out $+my$)</em>:
+$$\begin{aligned}
+    l^3 u''' + (Aul + Bu^2 l - v)u' = 0.
+\end{aligned}$$</p>
+<h4 class="note-h4">(7) ZK Equation</h4><p>
+$$\begin{aligned}
+    u_t + Auu_x + Bu_{xxx} + C\frac{\partial}{\partial y}(u_{xx}) = 0.
+\end{aligned}$$
+Using $\xi = lx + my - vt$, reduces to ODE <em>(handwritten form)</em>:
+$$\begin{aligned}
+    B\ell u''' + mC\ell u''' + mC\frac{d\ell}{d\xi}u'' + Au\ell u' - vu' = 0.
+\end{aligned}$$</p>
+        </section><section id="solutions-of-nonlinear-pdes-hfill-date-25-8-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Solutions of Nonlinear PDEs   Date: 25.8.25</span><a class="sec-link" href="#solutions-of-nonlinear-pdes-hfill-date-25-8-25" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="1-the-solution-of-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">1) The Solution of KdV Equation</span><a class="sec-link" href="#1-the-solution-of-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \underbrace{u_t}_{\text{time}} + \underbrace{uu_x}_{\text{non-linear}} + \underbrace{u_{xxx}}_{\text{dispersion}} = 0. \tag{1}
+\end{align*}
+<em>(Margin note: Non-linear $\to$ energy given; dispersion $\to$ energy spread.)</em></p>
+<p>Let $\xi = x - vt$. Substituting into (1):
+\begin{align*}
+    -vu' + uu' + u''' = 0. \tag{2}
+\end{align*}
+<em>(Margin note: $\int u\frac{du}{d\xi}\,d\xi = \int \frac{d}{d\xi}\left(\frac{u^2}{2}\right)d\xi = \frac{u^2}{2}$.)</em></p>
+<p>Integrating (2) and setting the constant to zero:
+\begin{align*}
+    u'' + u\left(\frac{u}{2} - v\right) = 0. \tag{3}
+\end{align*}
+Multiplying by $2u'$ and integrating (setting constant to zero):
+\begin{align*}
+    (u')^2 + \frac{u^3}{3} - vu^2 &amp;= 0 \tag{4} \\
+    \implies u' &amp;= \frac{u}{\sqrt{3}}\sqrt{3v - u} \\
+    \implies \int \frac{du}{u\sqrt{3v - u}} &amp;= \int \frac{d\xi}{\sqrt{3}}. \tag{5}
+\end{align*}
+<strong>Substitution 1:</strong> Let $u = 3v\operatorname{sech}^2 p$, so $du = -6v\operatorname{sech}^2 p\tanh p\,dp$. Substituting into (5) simplifies to:
+$$\begin{aligned}
+    p = -\frac{\sqrt{v}}{2}\xi \implies u = 3v\operatorname{sech}^2\left[\frac{\sqrt{v}}{2}(x - vt)\right].
+\end{aligned}$$</p>
+<p><strong>Another substitution:</strong>
+Let $u = -3v\operatorname{cosech}^2 p$, so $du = +6v\operatorname{cosech}^2 p\coth p\,dp$.</p>
+<p>Putting this value in (5), we have:
+$$\begin{aligned}
+    \int \frac{du}{u\sqrt{3v - u}} &amp;= \int \frac{d\xi}{\sqrt{3}} \\
+    \implies \int \frac{+6v\operatorname{cosech}^2 p \cdot \coth p\,dp}{-3v\operatorname{cosech}^2 p\sqrt{3v(1 + \operatorname{cosech}^2 p)}} &amp;= \int \frac{d\xi}{\sqrt{3}} \\
+    \implies \int \frac{-2\cancel{v}\cancel{\coth p}\,dp}{\sqrt{3v}\cdot \cancel{\coth p}} &amp;= \int \frac{d\xi}{\sqrt{3}} \\
+    \implies \int -\frac{2}{\sqrt{v}}\,dp &amp;= \int d\xi \\
+    \implies p &amp;= -\frac{\sqrt{v}}{2}\xi.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    u = 3v\operatorname{cosech}^2\left[+\frac{\sqrt{v}}{2}(x - vt)\right]. \quad \text{(Ans)}
+\end{aligned}$$
+<em>(Margin note: $\because \operatorname{cosech}^2$ so $-$ will be $+$.)</em></p>
+        </section><section id="2-the-solution-of-modified-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">2) The Solution of Modified KdV Equation</span><a class="sec-link" href="#2-the-solution-of-modified-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \frac{\partial u}{\partial t} + u^2\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} = 0. \tag{1}
+\end{align*}
+Let $\xi = x - vt$. Using this transformation, the given PDE converts to an ODE. Now, equation (1) becomes:
+\begin{align*}
+    -v\frac{du}{d\xi} + u^2\frac{du}{d\xi} + \frac{d^3u}{d\xi^3} = 0. \tag{2}
+\end{align*}
+Integrating this:
+$$\begin{aligned}
+    \frac{d^2u}{d\xi^2} + \frac{u^3}{3} - vu &amp;= 0 \\
+    \implies \frac{d^2u}{d\xi^2} + u\left(\frac{u^2}{3} - v\right) &amp;= 0.
+\end{aligned}$$
+Multiplying both sides by $2\frac{du}{d\xi}$ and integrating (setting the integrating constant to be zero):
+$$\begin{aligned}
+    2\frac{du}{d\xi}\frac{d^2u}{d\xi^2} + 2\frac{u^3}{3}\frac{du}{d\xi} - 2uv\frac{du}{d\xi} &amp;= 0 \\
+    \implies \left(\frac{du}{d\xi}\right)^2 + \frac{2u^4}{4 \times 3} - 2v\cdot\frac{u^2}{2} &amp;= 0 \quad \text{[sic: handwritten retains stray $\frac{du}{d\xi}$ on middle term]}.
+\end{aligned}$$</p>
+<p>Simplifying:
+\begin{align*}
+    (u')^2 + \frac{u^4}{6} - vu^2 &amp;= 0 \tag{3} \\
+    \implies \int \frac{du}{u\sqrt{6v - u^2}} &amp;= \int \frac{d\xi}{\sqrt{6}}. \tag{4}
+\end{align*}
+<strong>Substitution 1:</strong> Let $u = +\sqrt{6v}\operatorname{sech} p$. This gives:
+$$\begin{aligned}
+    p = -\sqrt{v}\,\xi \implies u = \sqrt{6v}\operatorname{sech}\bigl(+\sqrt{v}(x - vt)\bigr).
+\end{aligned}$$
+<strong>Substitution 2:</strong> Let $u = -\sqrt{6v}\operatorname{cosech} p$. This gives:
+$$\begin{aligned}
+    p = -\sqrt{v}\,\xi \implies u = \sqrt{6v}\operatorname{cosech}\bigl(+\sqrt{v}(x - vt)\bigr).
+\end{aligned}$$
+<em>(Margin note: $\operatorname{cosech}\; - \to +$ ?? how.)</em></p>
+        </section><section id="3-the-solution-of-schamel-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">3) The Solution of Schamel KdV Equation</span><a class="sec-link" href="#3-the-solution-of-schamel-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \frac{\partial u}{\partial t} + \sqrt{u}\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} = 0. \tag{I}
+\end{align*}
+Let $\xi = x - vt$. Using this transformation the given PDE converts to an ODE. Now, eq$^n$ (I) becomes:
+\begin{align*}
+    -v\frac{du}{d\xi} + \sqrt{u}\frac{du}{d\xi} + \frac{d^3u}{d\xi^3} = 0. \tag{II}
+\end{align*}
+Integrating (II) and setting the integrating constant to be zero, we have:
+\begin{align*}
+    \frac{d^2u}{d\xi^2} + \frac{2}{3}u^{3/2} - vu = 0. \tag{III}
+\end{align*}
+<em>(Margin note: $\int u^{1/2}\,du = \frac{u^{3/2}}{3/2}$.)</em></p>
+<p>Multiplying both sides by $2\frac{du}{d\xi}$, integrating, and setting the integrating constant to be zero:
+\begin{align*}
+    2\frac{du}{d\xi}\left(\frac{d^2u}{d\xi^2}\right) + \frac{2}{3}\cdot 2u^{3/2}\frac{du}{d\xi} - 2vu\frac{du}{d\xi} &amp;= 0 \\
+    \implies \left(\frac{du}{d\xi}\right)^2 + \frac{8}{15}u^{5/2} - vu^2 &amp;= 0. \tag{IV}
+\end{align*}
+<em>(Margin note: $\frac{2}{5}u^{5/2}$; $15\left(\frac{du}{d\xi}\right)^2 = -8u^{5/2} + 15vu^2 \implies \left(\frac{du}{d\xi}\right)^2 = \frac{u^2}{15}(15v - 8\sqrt{u})$.)</em></p>
+<p>Hence:
+\begin{align*}
+    \frac{du}{d\xi} &amp;= \frac{u}{\sqrt{15}}\sqrt{15v - 8\sqrt{u}} \\
+    \implies \int \frac{du}{u\sqrt{15v - 8\sqrt{u}}} &amp;= \int \frac{d\xi}{\sqrt{15}}. \tag{V}
+\end{align*}
+Let $u = \frac{225}{64}v^2\operatorname{sech}^4 p$, so:
+$$\begin{aligned}
+    du = -\frac{225}{64}(4v^2)\operatorname{sech}^4 p\cdot\tanh p\,dp.
+\end{aligned}$$
+Putting this in (V), we have:
+$$\begin{aligned}
+    \int \frac{-\frac{225}{64}(4v^2)\operatorname{sech}^4 p\cdot\tanh p\,dp}{\frac{225}{64}v^2\operatorname{sech}^4 p\sqrt{15v - 8\times\frac{15}{8}v\operatorname{sech}^2 p}} &amp;= \int \frac{d\xi}{\sqrt{15}} \\
+    \implies \int \frac{-4\tanh p\,dp}{\sqrt{15v}\cdot\tanh p} &amp;= \int \frac{d\xi}{\sqrt{15}} \\
+    \implies \int dp &amp;= -\frac{\sqrt{v}}{4}\int d\xi \\
+    \implies p &amp;= -\frac{\sqrt{v}}{4}\xi.
+\end{aligned}$$
+<em>(Margin note: $u = \frac{225}{64}v^2\operatorname{sech}^4 p \implies \sqrt{u} = \frac{15}{8}v\operatorname{sech}^2 p \implies \operatorname{sech}^2 p = \frac{8\sqrt{u}}{15v} \implies \operatorname{sech} p = \sqrt{\frac{8\sqrt{u}}{15v}} \implies p = \operatorname{sech}^{-1}(\dots)$.)</em>
+$$\begin{aligned}
+    \operatorname{sech}^{-1}\left(\sqrt{\frac{8\sqrt{u}}{15v}}\right) = -\frac{\sqrt{v}}{4}\xi.
+\end{aligned}$$</p>
+<p> <em>(Schamel KdV continued.)</em> Solving for $u$:
+$$\begin{aligned}
+    u = \frac{225}{64}v^2\operatorname{sech}^4\left(\frac{(x - vt)\sqrt{v}}{4}\right).
+\end{aligned}$$
+<strong>Substitution 2:</strong> Let $u = \frac{225}{64}v^2\operatorname{cosech}^4 p$. This yields:
+$$\begin{aligned}
+    p = -\frac{\sqrt{v}}{4}\xi \implies u = \frac{225}{64}v^2\operatorname{cosech}^4\left(\frac{(x - vt)\sqrt{v}}{4}\right).
+\end{aligned}$$</p>
+        </section><section id="4-the-solution-of-kp-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">4) The Solution of KP Equation</span><a class="sec-link" href="#4-the-solution-of-kp-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3}\right) + \frac{\partial^2 u}{\partial y^2} = 0. \tag{I}
+\end{align*}
+Let $\xi = Lx + My - vt$. Using this transformation, the given PDE converts to an ODE:
+$$\begin{aligned}
+    \frac{\partial}{\partial t} = -v\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial x} = L\frac{d}{d\xi}, \qquad
+    \frac{\partial^3}{\partial x^3} = L^3\frac{d^3}{d\xi^3}, \qquad
+    \frac{\partial^2}{\partial y^2} = M^2\frac{d^2}{d\xi^2}.
+\end{aligned}$$
+So, from (I):
+$$\begin{aligned}
+    L\frac{d}{d\xi}\left[-v\frac{du}{d\xi} + uL\frac{du}{d\xi} + L^3\frac{d^3u}{d\xi^3}\right] + M^2\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    \implies -Lv\frac{d^2u}{d\xi^2} + L^2u\frac{d^2u}{d\xi^2} + L^4\frac{d^4u}{d\xi^4} + M^2\frac{d^2u}{d\xi^2} &amp;= 0 \quad \text{[sic: written $\frac{d^4u}{d\xi^3}$]}.
+\end{aligned}$$
+Integrating this eq$^n$ (setting constant to be zero):
+$$\begin{aligned}
+    L^4\frac{d^3u}{d\xi^3} + L^2u\frac{du}{d\xi} - Lv\frac{du}{d\xi} + M^2\frac{du}{d\xi} &amp;= 0 \\
+    \implies L^4\frac{d^3u}{d\xi^3} + L^2u\frac{du}{d\xi} - (Lv - M^2)\frac{du}{d\xi} &amp;= 0.
+\end{aligned}$$
+Integrating this (and setting constant to be zero):
+$$\begin{aligned}
+    L^4\frac{d^2u}{d\xi^2} + L^2 u\cdot u + (M^2 - Lv)u &amp;= 0 \quad \text{[sic: omits factor of $\frac{1}{2}$ in $L^2\frac{u^2}{2}$]} \\
+    \implies \frac{d^2u}{d\xi^2} &amp;= \frac{hu}{L^4} - \frac{L^2u^2}{L^4}, \qquad \bigl[h = -(M^2 - Lv) = Lv - M^2\bigr].
+\end{aligned}$$
+Multiplying both sides by $2\frac{du}{d\xi}$, integrating, and setting constant to be zero:
+\begin{align*}
+    \left(\frac{du}{d\xi}\right)^2 = \frac{h}{L^4}u^2 - \frac{2u^3}{3L^2}. \tag{II}
+\end{align*}
+<em>(Side note: $2\frac{du}{d\xi}\frac{d^2u}{d\xi^2} = \frac{2hu}{L^4}\frac{du}{d\xi} - \frac{2u^2}{L^2}\frac{du}{d\xi} \implies \frac{d}{d\xi}\left(\frac{du}{d\xi}\right)^2 = \frac{d}{d\xi}\left(\frac{h}{L^4}u^2\right) - \frac{d}{d\xi}\left(\frac{2u^3}{3L^2}\right)$.)</em></p>
+<p>Let $A = \frac{h}{L^4}$ and $B = +\frac{2}{3L^2}$. Then:
+\begin{align*}
+    \int \frac{du}{d\xi} &amp;= \int u\sqrt{A - Bu} \\
+    \implies \int \frac{du}{u\sqrt{A - Bu}} &amp;= \int d\xi. \tag{III}
+\end{align*}
+Let $u = \frac{A}{B}\operatorname{sech}^2 p$, so:
+$$\begin{aligned}
+    du = -\frac{2A}{B}\operatorname{sech}^2 p\cdot\tanh p\,dp.
+\end{aligned}$$</p>
+<p> <em>(KP equation continued.)</em> Substituting $u = \frac{A}{B}\operatorname{sech}^2 p$ into (III) yields:
+$$\begin{aligned}
+    p = -\frac{\sqrt{A}}{2}\xi \implies u = \frac{3(Lv - M^2)}{L^2}\operatorname{sech}^2\left[\frac{(Lx + My - vt)\sqrt{Lv - M^2}}{2L^2}\right].
+\end{aligned}$$
+<strong>Substitution 2:</strong> Let $u = -\frac{A}{B}\operatorname{cosech}^2 p$. This yields:
+$$\begin{aligned}
+    p = -\frac{\sqrt{A}}{2}\xi \implies u = \frac{3(Lv - M^2)}{L^2}\operatorname{cosech}^2\left[\frac{(Lx + My - vt)\sqrt{Lv - M^2}}{2L^2}\right].
+\end{aligned}$$</p>
+        </section><section id="5-the-solution-of-modified-kp-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title">5) The Solution of Modified KP Equation</span><a class="sec-link" href="#5-the-solution-of-modified-kp-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial t} + u^2\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3}\right) + \frac{\partial^2 u}{\partial y^2} = 0. \tag{I}
+\end{align*}
+Let $\xi = Lx + My - vt \implies \frac{\partial}{\partial x} = L\frac{d}{d\xi}$, $\frac{\partial}{\partial t} = -v\frac{d}{d\xi}$, $\frac{\partial^2}{\partial y^2} = M^2\frac{d^2}{d\xi^2}$.</p>
+<p>Using this transformation, the given PDE converts to an ODE. Now, eq$^n$ (I) becomes:
+\begin{align*}
+    L\frac{d}{d\xi}\left(-v\frac{du}{d\xi} + Lu^2\frac{du}{d\xi} + L^3\frac{d^3u}{d\xi^3}\right) + M^2\frac{d^2u}{d\xi^2} = 0. \tag{II}
+\end{align*}
+Integrating (II) and setting constant to be zero, we have:
+$$\begin{aligned}
+    \int \left[\left(-vL\frac{d^2u}{d\xi^2} + L^2u^2\frac{d^2u}{d\xi^2} + L^4\frac{d^4u}{d\xi^4}\right) + M^2\frac{d^2u}{d\xi^2}\right]d\xi &amp;= 0 \\
+    \implies \left[-vL\frac{du}{d\xi} + \frac{L^2}{3}\cdot 3u^2\frac{du}{d\xi} + L^4\frac{d^3u}{d\xi^3} + M^2\frac{du}{d\xi}\right] &amp;= 0 \\
+    \implies L^4\frac{d^3u}{d\xi^3} + (L^2u^2 - vL + M^2)\frac{du}{d\xi} &amp;= 0 \\
+    \implies L^4\frac{d^3u}{d\xi^3} + L^2u^2\frac{du}{d\xi} + (M^2 - vL)\frac{du}{d\xi} &amp;= 0.
+\end{aligned}$$
+<em>(Note: in the second line the handwritten crosses out a stray $u^3/3$ factor next to $L^2$.)</em></p>
+<p>Again integrating this equation and setting the integrating constant to be zero, we have:
+$$\begin{aligned}
+    L^4\frac{d^2u}{d\xi^2} + L^2\frac{u^3}{3} + (M^2 - vL)u &amp;= 0 \\
+    L^4\frac{d^2u}{d\xi^2} &amp;= (vL - M^2)u - \frac{L^2}{3}u^3 \\
+    \implies \frac{d^2u}{d\xi^2} &amp;= \frac{vL - M^2}{L^4}u - \frac{L^2}{3L^4}u^3 \\
+    \frac{d^2u}{d\xi^2} &amp;= \frac{h}{L^4}u - \frac{u^3}{3L^2}, \qquad h = Lv - M^2.
+\end{aligned}$$
+Multiplying both sides by $2\frac{du}{d\xi}$:
+$$\begin{aligned}
+    2\frac{du}{d\xi}\frac{d^2u}{d\xi^2} = 2\frac{h}{L^4}u\frac{du}{d\xi} - \frac{2u^3}{3L^2}\frac{du}{d\xi}.
+\end{aligned}$$
+Integrating this and setting constant to be zero:
+$$\begin{aligned}
+    \left(\frac{du}{d\xi}\right)^2 = \frac{h}{L^4}u^2 - \frac{\cancel{2}}{3L^2}\times\frac{1}{\cancel{4}_2}u^4.
+\end{aligned}$$</p>
+<p>Simplifying:
+$$\begin{aligned}
+    \left(\frac{du}{d\xi}\right)^2 = \frac{h}{L^4}u^2 - \frac{u^4}{6L^2}.
+\end{aligned}$$
+Let $A = \frac{h}{L^4}$ and $B = \frac{1}{6L^2}$. Therefore:
+$$\begin{aligned}
+    \left(\frac{du}{d\xi}\right)^2 &amp;= Au^2 - Bu^4 \\
+    \implies \frac{du}{d\xi} &amp;= u\sqrt{A - Bu^2}.
+\end{aligned}$$
+Integrating:
+\begin{align*}
+    \int \frac{du}{d\xi} &amp;= \int u\sqrt{A - Bu^2} \\
+    \implies \int \frac{du}{u\sqrt{A - Bu^2}} &amp;= \int d\xi. \tag{III}
+\end{align*}
+Let $u = \sqrt{\frac{A}{B}}\operatorname{sech} p$, so:
+$$\begin{aligned}
+    du = -\sqrt{\frac{A}{B}}\operatorname{sech} p\tanh p\,dp. \quad \text{[sic: handwritten briefly writes $\operatorname{sech}^2 p$ here]}
+\end{aligned}$$
+Putting this in (III), we get:
+$$\begin{aligned}
+    \int \frac{-\sqrt{A/B}\operatorname{sech} p\tanh p\,dp}{\sqrt{\frac{A}{B}}\operatorname{sech} p\sqrt{A - B\cdot\frac{A}{B}\operatorname{sech}^2 p}} &amp;= \int d\xi \\
+    \implies -\int \frac{\cancel{\sqrt{A/B}}\cancel{\operatorname{sech} p}\cancel{\tanh p}\,dp}{\cancel{\sqrt{A/B}}\cancel{\operatorname{sech} p}\sqrt{A}\cdot\cancel{\tanh p}} &amp;= \int d\xi \\
+    \implies \int -dp &amp;= \int \sqrt{A}\,d\xi \\
+    \implies -p &amp;= \sqrt{A}\,\xi \implies p = -\sqrt{A}\,\xi.
+\end{aligned}$$
+Therefore:
+$$\begin{aligned}
+    u &amp;= \sqrt{\frac{A}{B}}\operatorname{sech}(-\sqrt{A}\,\xi) \\
+    \implies u &amp;= \sqrt{\frac{6hL^2}{L^4}}\operatorname{sech}\left(-\sqrt{\frac{h}{L^4}}\right)\xi \\
+    \implies u &amp;= \sqrt{\frac{6(Lv - M^2)}{L^2}}\operatorname{sech}\left(-\frac{\sqrt{Lv - M^2}\,(Lx + My - vt)}{L^2}\right),
+\end{aligned}$$
+putting the values of $\xi, h, A, B$.</p>
+<p><strong>Another substitution:</strong>
+Let $u = -\sqrt{\frac{A}{B}}\operatorname{cosech} p \implies du = +\sqrt{\frac{A}{B}}\operatorname{cosech} p\coth p\,dp$.</p>
+<p>Put this in (III), we get:
+$$\begin{aligned}
+    \int \frac{+\sqrt{A/B}\operatorname{cosech} p\coth p\,dp}{-\sqrt{A/B}\operatorname{cosech} p\sqrt{A + B\cdot\frac{A}{B}\operatorname{coth}^2 p}} &amp;= \int d\xi \quad \text{[sic: writes $\cot^2 hp$ inside radical]} \\
+    \implies -\int \frac{\coth p\,dp}{\sqrt{A}\cdot\coth p} &amp;= \int d\xi \\
+    \implies \int -dp &amp;= \sqrt{A}\int d\xi \\
+    \implies p &amp;= -\sqrt{A}\,\xi.
+\end{aligned}$$
+Thus:
+$$\begin{aligned}
+    u &amp;= \sqrt{\frac{A}{B}}\operatorname{cosech}(-\sqrt{A}\,\xi) \\
+    \implies u &amp;= \sqrt{\frac{6hL^2}{L^4}}\operatorname{sech}\left(-\sqrt{\frac{h}{L^4}}\right)\xi \quad \text{[sic: handwritten copies $\operatorname{sech}$ by slip]}.
+\end{aligned}$$
+Putting the values of $h, \xi$:
+$$\begin{aligned}
+    u = -\sqrt{\frac{6(Lv - M^2)}{L^2}}\operatorname{cosech}\left(\frac{(Lx + My - vt)\sqrt{Lv - M^2}}{L^2}\right) \quad \text{[sic: writes $L$ in denom.\ at edge]}.
+\end{aligned}$$</p>
+        </section><section id="6-the-solution-of-schamel-kp-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.6</span> <span class="sec-title">6) The Solution of Schamel KP Equation</span><a class="sec-link" href="#6-the-solution-of-schamel-kp-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial t} + \sqrt{u}\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3}\right) + \frac{\partial^2 u}{\partial y^2} = 0. \tag{I}
+\end{align*}
+Let $\xi = Lx + My - vt \implies \frac{\partial}{\partial x} = L\frac{d}{d\xi}$, $\frac{\partial^2}{\partial y^2} = M^2\frac{d^2}{d\xi^2}$, $\frac{\partial^3}{\partial x^3} = L^3\frac{d^3}{d\xi^3}$.</p>
+<p>Using this transformation, the given PDE converts to an ODE. Now, eq$^n$ (I) becomes:
+\begin{align*}
+    L\frac{d}{d\xi}\left(-v\frac{du}{d\xi} + \sqrt{u}\,L\frac{du}{d\xi} + L^3\frac{d^3u}{d\xi^3}\right) + M^2\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    -Lv\frac{d^2u}{d\xi^2} + L^2\sqrt{u}\frac{d^2u}{d\xi^2} + L^4\frac{d^4u}{d\xi^4} + M^2\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    L^4\frac{d^4u}{d\xi^4} + L^2\sqrt{u}\frac{d^2u}{d\xi^2} + (M^2 - Lv)\frac{d^2u}{d\xi^2} &amp;= 0. \tag{II}
+\end{align*}
+Integrating (II), we get:
+$$\begin{aligned}
+    L^4\frac{d^3u}{d\xi^3} + L^2\sqrt{u}\frac{du}{d\xi} + (M^2 - Lv)\frac{du}{d\xi} = 0.
+\end{aligned}$$
+Integrating the equation and setting the integrating constant to be zero, we have:
+<em>(Margin note: $\frac{u^{\frac{1}{2}+1}}{\frac{1}{2}+1} = \frac{2}{3}u^{3/2}$.)</em>
+$$\begin{aligned}
+    (M^2 - Lv)u + \frac{2}{3}L^2 u^{3/2} + L^4\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    \implies \frac{d^2u}{d\xi^2} &amp;= \frac{h}{L^4}u - \frac{2u^{3/2}}{3L^2}, \qquad h = Lv - M^2.
+\end{aligned}$$
+Multiplying both sides by $2\frac{du}{d\xi}$, integrating, and setting the integrating constant to be zero:
+$$\begin{aligned}
+    \int 2\frac{du}{d\xi}\frac{d^2u}{d\xi^2} &amp;= \int \left[\frac{2h}{L^4}u\frac{du}{d\xi} - \frac{4u^{3/2}}{3L^2}\cdot\frac{du}{d\xi}\right] \\
+    \implies \left(\frac{du}{d\xi}\right)^2 &amp;= \frac{h}{L^4}u^2 - \frac{4\times 2\,u^{5/2}}{5\times 3\,L^2}.
+\end{aligned}$$
+Let $A = \frac{h}{L^4}$ and $B = \frac{8}{15L^2}$. Then:
+\begin{align*}
+    \frac{du}{d\xi} &amp;= u\bigl[\sqrt{A - B\sqrt{u}}\bigr] \\
+    \implies \int \frac{du}{d\xi} &amp;= \int u\sqrt{A - B\sqrt{u}} \\
+    \implies \int \frac{du}{u\sqrt{A - B\sqrt{u}}} &amp;= \int d\xi. \tag{III}
+\end{align*}</p>
+<p> <em>(Schamel KP continued.)</em> Let $u = \frac{A^2}{B^2}\operatorname{sech}^4 p$, so:
+$$\begin{aligned}
+    du = -\frac{4A^2}{B^2}\operatorname{sech}^4 p\cdot\tanh p\,dp.
+\end{aligned}$$
+From (III), putting these in, we get:
+$$\begin{aligned}
+    \int \frac{-(4A^2/B^2)\operatorname{sech}^4 p\cdot\tanh p}{\frac{A^2\cdot\sqrt{A}}{B^2}\operatorname{sech}^4 p\cdot\tanh p}\,dp &amp;= \int d\xi \\
+    \implies \int dp &amp;= -\frac{\sqrt{A}}{4}\int d\xi \\
+    \implies p &amp;= -\frac{\sqrt{A}}{4}\xi.
+\end{aligned}$$
+Therefore:
+$$\begin{aligned}
+    u &amp;= \frac{A^2}{B^2}\operatorname{sech}^4\left[-\frac{\sqrt{A}}{4}\xi\right] \\
+    &amp;= \frac{h^2\cdot 225L^4}{L^8\cdot 8^2}\cdot\operatorname{sech}^4\left[-\frac{\sqrt{h}}{4L^2}\xi\right] \\
+    &amp;= \frac{225h^2}{64L^4}\operatorname{sech}^4\left[-\frac{\sqrt{Lv - M^2}}{4L^2}(Lx + My - vt)\right].
+\end{aligned}$$</p>
+<p><strong>Another substitution:</strong>
+Let $u = \frac{A^2}{B^2}\operatorname{cosech}^4 p \implies du = -4\frac{A^2}{B^2}\operatorname{cosech}^4 p\cdot\coth p\,dp$.</p>
+<p>Put this value in (III), we get:
+$$\begin{aligned}
+    \int \frac{-(4A^2/B^2)\operatorname{cosech}^4 p\cdot\coth p}{\frac{A^2\cdot\sqrt{A}}{B^2}\cdot\operatorname{cosech}^4 p\cdot\coth p}\,dp &amp;= \int d\xi \\
+    \implies \int dp &amp;= -\frac{\sqrt{A}}{4}\int d\xi \\
+    \implies p &amp;= -\frac{\sqrt{A}}{4}\xi.
+\end{aligned}$$
+Therefore:
+$$\begin{aligned}
+    u &amp;= \frac{A^2}{B^2}\operatorname{cosech}^4\left[-\frac{\sqrt{A}}{4}\xi\right] \\
+    &amp;= \frac{h^2\cdot 225L^4}{L^8\cdot 8^2}\cdot\operatorname{sech}^4\left[-\frac{\sqrt{h}}{4L^2}\xi\right] \quad \text{[sic: handwritten copies $\operatorname{sech}^4$ instead of $\operatorname{cosech}^4$]} \\
+    &amp;= \frac{225h^2}{64L^4}\operatorname{sech}^4\left[-\frac{\sqrt{Lv - M^2}}{4L^2}(Lx + My - vt)\right] \quad \text{[sic: intended $\operatorname{cosech}^4$]}.
+\end{aligned}$$</p>
+        </section><section id="7-the-solution-of-zk-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.7</span> <span class="sec-title">7) The Solution of ZK Equation</span><a class="sec-link" href="#7-the-solution-of-zk-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+    \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} + \frac{\partial}{\partial y}\left(\frac{\partial^2 u}{\partial x^2}\right) = 0. \tag{I}
+\end{align*}
+Let $\xi = Lx + My - vt$:
+$$\begin{aligned}
+    \implies \frac{\partial}{\partial t} = -v\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial x} = L\frac{d}{d\xi}, \qquad
+    \frac{\partial}{\partial y} = M\frac{d}{d\xi}.
+\end{aligned}$$
+From (I):
+\begin{align*}
+    -v\frac{du}{d\xi} + uL\frac{du}{d\xi} + L^3\frac{d^3u}{d\xi^3} + M\frac{d}{d\xi}\left(L^2\frac{d^2u}{d\xi^2}\right) = 0. \tag{II}
+\end{align*}
+Integrating (II) and setting the integrating constant to be zero, we have:
+$$\begin{aligned}
+    -vu + \frac{1}{2}Lu^2 + L^3\frac{d^2u}{d\xi^2} + ML^2\frac{d^2u}{d\xi^2} &amp;= 0 \\
+    (L^3 + ML^2)\frac{d^2u}{d\xi^2} &amp;= vu - \frac{Lu^2}{2} \\
+    \frac{d^2u}{d\xi^2} &amp;= \left(\frac{v}{L^3 + ML^2}\right)u - \frac{L}{2(L^3 + ML^2)}u^2 \\
+    \implies \frac{d^2u}{d\xi^2} &amp;= \left(\frac{v}{L^3 + ML^2}\right)u - \frac{1}{2(L^2 + ML)}u^2.
+\end{aligned}$$
+Multiplying both sides by $2\frac{du}{d\xi}$, we get:
+$$\begin{aligned}
+    2\frac{du}{d\xi}\frac{d^2u}{d\xi^2} = 2\left(\frac{v}{L^3 + ML^2}\right)u\frac{du}{d\xi} - \frac{\cancel{2}}{\cancel{2}(L^2 + ML)}u^2\frac{du}{d\xi}.
+\end{aligned}$$
+Now integrating this, we get:
+$$\begin{aligned}
+    \left(\frac{du}{d\xi}\right)^2 = \left(\frac{v}{L^3 + ML^2}\right)u^2 - \frac{1}{L^2 + ML}\cdot\frac{u^3}{3}.
+\end{aligned}$$
+Let $A = \frac{v}{L^3 + ML^2}$ and $B = \frac{1}{3(L^2 + ML)}$. Then:
+\begin{align*}
+    \left(\frac{du}{d\xi}\right)^2 &amp;= Au^2 - Bu^3 \\
+    \implies \frac{du}{d\xi} &amp;= u\sqrt{A - Bu} \\
+    \implies \int \frac{du}{u\sqrt{A - Bu}} &amp;= \int d\xi. \tag{III}
+\end{align*}</p>
+        </section><section id="7-the-solution-of-zk-equation-continued" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.8</span> <span class="sec-title">7) The solution of ZK equation (continued)</span><a class="sec-link" href="#7-the-solution-of-zk-equation-continued" aria-label="Link to this section">#</a></h3>
+          <p>Let
+$$
+u = \frac{A}{B}\operatorname{sech}^{2} p, \qquad du = -\frac{2A}{B}\operatorname{sech}^{2} p \cdot \tanh p\,dp.
+$$
+Put this value in (iii):
+$$\begin{aligned}
+\int \frac{-\frac{2A}{B}\operatorname{sech}^{2} p \tanh p}{\frac{A\sqrt{A}}{B}\operatorname{sech}^{2} p \tanh p}\,dp &amp;= \int d\xi \\
+\implies \int dp &amp;= -\frac{\sqrt{A}}{2}\int d\xi \\
+\implies p &amp;= -\frac{\sqrt{A}}{2}\xi.
+\end{aligned}$$
+Therefore,
+$$\begin{aligned}
+u &amp;= \frac{A}{B}\operatorname{sech}^{2}\!\left(-\frac{\xi\sqrt{A}}{2}\right) \\
+  &amp;= \frac{3v(L^{2}+ML)}{L^{3}+ML^{2}}\operatorname{sech}^{2}\!\left(-\frac{\xi}{2}\sqrt{\frac{v}{L^{3}+ML^{2}}}\right).
+\end{aligned}$$
+Now,
+$$
+u = \frac{3v}{L}\operatorname{sech}^{2}\!\left[-\frac{(Lx+My-vt)\sqrt{v}}{2L\sqrt{L+M}}\right].
+$$</p>
+<p><strong>Another substitution:</strong> Let
+$$
+u = -\frac{A}{B}\operatorname{cosech}^{2} p, \qquad du = +\frac{2A}{B}\operatorname{cosech}^{2} p \cdot \coth p\,dp.
+$$
+From (iii),
+$$\begin{aligned}
+\int \frac{+\frac{2A}{B}\operatorname{cosech}^{2} p \coth p}{-\frac{A\sqrt{A}}{B}\operatorname{cosech}^{2} p \coth p}\,dp &amp;= \int d\xi \\
+\implies \int dp &amp;= -\frac{\sqrt{A}}{2}\int d\xi \\
+\implies p &amp;= -\frac{\sqrt{A}}{2}\xi.
+\end{aligned}$$
+Hence,
+$$\begin{aligned}
+u &amp;= \frac{A}{B}\operatorname{cosech}^{2}\!\left(+\frac{\xi\sqrt{A}}{2}\right) \\
+  &amp;= \frac{3v(L^{2}+ML)}{L^{3}+ML^{2}}\operatorname{cosech}^{2}\!\left(+\frac{\xi}{2}\sqrt{\frac{v}{L^{3}+ML^{2}}}\right) \\
+  &amp;= \frac{3v}{L}\operatorname{cosech}^{2}\!\left[+\frac{\sqrt{v}(Lx+My-vt)}{2L\sqrt{L+M}}\right].
+\end{aligned}$$</p>
+        </section><section id="8-the-solution-of-modified-kp-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.9</span> <span class="sec-title">8) The solution of Modified KP equation</span><a class="sec-link" href="#8-the-solution-of-modified-kp-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{\partial}{\partial x}\!\left(\frac{\partial u}{\partial t} + u^{2}\frac{\partial u}{\partial x} + \frac{\partial^{3} u}{\partial x^{3}}\right) + \frac{\partial^{2} u}{\partial y^{2}} = 0 \qquad \text{--- (i)}
+$$
+Let $\xi = Lx + My - vt$. Then
+$$
+\frac{\partial}{\partial x} = L\frac{d}{d\xi}, \qquad \frac{\partial}{\partial y} = M\frac{d}{d\xi}, \qquad \frac{\partial}{\partial t} = -v\frac{d}{d\xi}.
+$$
+From (i),
+$$
+L\frac{d}{d\xi}\!\left(-v\frac{du}{d\xi} + Lu^{2}\frac{du}{d\xi} + L^{3}\frac{d^{3}u}{d\xi^{3}}\right) + M^{2}\frac{d^{2}u}{d\xi^{2}} = 0 \qquad \text{--- (ii)}
+$$
+Integrating (ii) and setting the integrating constant to be zero:
+$$\begin{aligned}
+\int (M^{2} - Lv)\frac{d^{2}u}{d\xi^{2}} + L^{2}u^{2}\frac{d^{2}u}{d\xi^{2}} + L^{4}\frac{d^{4}u}{d\xi^{4}} &amp;= 0 \\
+\implies (M^{2} - Lv)\frac{du}{d\xi} + L^{2}u^{2}\frac{du}{d\xi} + L^{4}\frac{d^{3}u}{d\xi^{3}} &amp;= 0.
+\end{aligned}$$
+Integrating this and setting the integrating constant to be zero:
+$$\begin{aligned}
+(M^{2} - Lv)u + \frac{1}{3}L^{2}u^{3} + L^{4}\frac{d^{2}u}{d\xi^{2}} &amp;= 0 \\
+\implies \frac{d^{2}u}{d\xi^{2}} &amp;= \frac{M^{2} - Lv}{L^{4}}u - \frac{u^{3}}{3L^{2}} \\
+\implies \frac{d^{2}u}{d\xi^{2}} &amp;= \frac{h}{L^{4}}u - \frac{u^{3}}{3L^{2}}, \qquad \text{where } h = M^{2} - Lv.
+\end{aligned}$$
+Multiplying both sides by $2\dfrac{du}{d\xi}$:
+$$
+2\frac{du}{d\xi}\frac{d^{2}u}{d\xi^{2}} = \frac{2h}{L^{4}}u\frac{du}{d\xi} - \frac{2u^{3}}{3L^{2}}\frac{du}{d\xi}.
+$$
+Integrate and set the integrating constant to be zero:
+$$
+\left(\frac{du}{d\xi}\right)^{2} = \frac{h}{L^{4}}u^{2} - \frac{u^{4}}{6L^{2}}.
+$$
+Let $A = \dfrac{h}{L^{4}}$ and $B = \dfrac{1}{6L^{2}}$. Then
+$$\begin{aligned}
+\frac{du}{d\xi} &amp;= u\sqrt{A - Bu^{2}} \\
+\implies \int \frac{du}{u\sqrt{A - Bu^{2}}} &amp;= \int d\xi \qquad \text{--- (iii)}
+\end{aligned}$$
+Let
+$$
+u = \sqrt{\frac{A}{B}}\operatorname{sech} p, \qquad du = -\sqrt{\frac{A}{B}}\operatorname{sech} p \tanh p\,dp.
+$$</p>
+<p>Put in (iii):
+$$\begin{aligned}
+\int \frac{-\sqrt{A/B}\operatorname{sech} p \cdot \tanh p}{\sqrt{A}\cdot\sqrt{A/B}\operatorname{sech} p \cdot \tanh p}\,dp &amp;= \int d\xi \\
+\implies p &amp;= -\sqrt{A}\,\xi.
+\end{aligned}$$
+Thus,
+$$
+u = \sqrt{\frac{A}{B}}\operatorname{sech}(-\sqrt{A}\,\xi), \qquad \text{with } A = \frac{M^{2} - Lv}{L^{4}}.
+$$
+Putting $A$, $B$ and $h$:
+$$\begin{aligned}
+u &amp;= \sqrt{\frac{M^{2} - Lv}{L^{4}}\times\frac{6L^{2}}{1}}\operatorname{sech}\!\left(-\sqrt{\frac{M^{2} - Lv}{L^{4}}}(Lx + My - vt)\right) \\
+  &amp;= \sqrt{\frac{6(Lv - M^{2})}{L^{2}}}\operatorname{sech}\!\left(\frac{(Lx + My - vt)\sqrt{Lv - M^{2}}}{L^{2}}\right).
+\end{aligned}$$</p>
+<p><strong>Another substitution:</strong> Let
+$$
+u = -\sqrt{\frac{A}{B}}\operatorname{cosech} p, \qquad du = +\sqrt{\frac{A}{B}}\operatorname{cosech} p \cdot \coth p\,dp.
+$$
+Put in (iii):
+$$\begin{aligned}
+\int \frac{+\sqrt{A/B}\operatorname{cosech} p \cdot \coth p}{-\sqrt{A}\cdot\sqrt{A/B}\operatorname{cosech} p \cdot \coth p}\,dp &amp;= \int d\xi \\
+\implies p &amp;= -\sqrt{A}\,\xi.
+\end{aligned}$$
+Hence,
+$$\begin{aligned}
+u &amp;= \sqrt{\frac{A}{B}}\operatorname{cosech}(-\sqrt{A}\,\xi) \\
+  &amp;= \sqrt{\frac{M^{2} - Lv}{L^{4}}\times\frac{6L^{2}}{1}}\operatorname{cosech}\!\left(\sqrt{\frac{Lv - M^{2}}{L^{4}}}(Lx + My - vt)\right) \\
+  &amp;= \sqrt{\frac{6(Lv - M^{2})}{L^{2}}}\operatorname{cosech}\!\left(\frac{(Lx + My - vt)\sqrt{Lv - M^{2}}}{L^{2}}\right).
+\end{aligned}$$</p>
+        </section><section id="9-the-solution-of-schamel-zkp-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.10</span> <span class="sec-title">9) The solution of Schamel ZKP equation</span><a class="sec-link" href="#9-the-solution-of-schamel-zkp-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{\partial}{\partial x}\!\left(\frac{\partial u}{\partial t} + \sqrt{u}\frac{\partial u}{\partial x} + \frac{\partial^{3} u}{\partial x^{3}}\right) + \frac{\partial}{\partial y}\!\left(\frac{\partial^{2} u}{\partial y^{2}}\right) = 0 \qquad \text{--- (i)}
+$$
+Let $\xi = Lx + My - vt$. Then
+$$
+\frac{\partial}{\partial x} = L\frac{d}{d\xi}, \qquad \frac{\partial}{\partial y} = M\frac{d}{d\xi}, \qquad \frac{\partial}{\partial t} = -v\frac{d}{d\xi}.
+$$
+Equation (i) becomes:
+$$
+\frac{d}{d\xi}\!\left(-v\frac{du}{d\xi} + \sqrt{u}\,L\frac{du}{d\xi} + L^{3}\frac{d^{3}u}{d\xi^{3}}\right) + M\frac{d}{d\xi}\!\left(L^{2}\frac{d^{2}u}{d\xi^{2}}\right) = 0 \qquad \text{--- (ii)}
+$$
+Integrating (ii) and setting the integrating constant to be zero:
+$$\begin{aligned}
+-vu + \frac{2}{3}Lu^{3/2} + L^{3}\frac{d^{2}u}{d\xi^{2}} + ML^{2}\frac{d^{2}u}{d\xi^{2}} &amp;= 0 \\
+\implies \frac{d^{2}u}{d\xi^{2}} &amp;= \left(\frac{v}{L^{3}+ML^{2}}\right)u - \frac{2L}{3(L^{3}+ML^{2})}u^{3/2}.
+\end{aligned}$$
+Multiplying both sides by $2\dfrac{du}{d\xi}$:
+$$
+2\frac{du}{d\xi}\cdot\frac{d^{2}u}{d\xi^{2}} = \left(\frac{v}{L^{3}+ML^{2}}\right)2u\frac{du}{d\xi} - \frac{2}{3(L^{2}+ML)}\cdot 2u^{3/2}\frac{du}{d\xi}.
+$$
+Integrating:
+$$\begin{aligned}
+\left(\frac{du}{d\xi}\right)^{2} &amp;= \left(\frac{v}{L^{3}+ML^{2}}\right)u^{2} - \frac{4}{3(L^{2}+ML)}\cdot\frac{2}{5}u^{5/2} \\
+\implies \left(\frac{du}{d\xi}\right)^{2} &amp;= \left(\frac{v}{L^{3}+ML^{2}}\right)u^{2} - \frac{8}{15(L^{2}+ML)}u^{5/2}.
+\end{aligned}$$
+Let $A = \dfrac{v}{L^{3}+ML^{2}}$ and $B = +\dfrac{8}{15(L^{2}+ML)}$. Then
+$$\begin{aligned}
+\left(\frac{du}{d\xi}\right)^{2} &amp;= Au^{2} - Bu^{5/2} \\
+\implies \frac{du}{d\xi} &amp;= \sqrt{u^{2}(A - B\sqrt{u})} = u\sqrt{A - B\sqrt{u}} \\
+\implies \int \frac{du}{u\sqrt{A - B\sqrt{u}}} &amp;= \int d\xi \qquad \text{--- (iii)}
+\end{aligned}$$
+Let
+$$
+u = \frac{A^{2}}{B^{2}}\operatorname{sech}^{4} p, \qquad du = -4\frac{A^{2}}{B^{2}}\operatorname{sech}^{4} p \cdot \tanh p\,dp.
+$$
+(Crossed-out scratch note on right: $\dfrac{du}{d\xi} = \sqrt{A}\,u - \sqrt{B}\,u\sqrt{u} = u(\sqrt{A} - \sqrt{B}\sqrt{u})$.)</p>
+<p>Put in (iii):
+$$\begin{aligned}
+\int \frac{-4\frac{A^{2}}{B^{2}}\operatorname{sech}^{4} p \tanh p\,dp}{\frac{A^{2}}{B^{2}}\operatorname{sech}^{4} p\sqrt{A - B\cdot\frac{A}{B}\operatorname{sech}^{2} p}} &amp;= \int d\xi \\
+\implies \int \frac{-4\tanh p\,dp}{\sqrt{A(1 - \operatorname{sech}^{2} p)}} &amp;= \int d\xi \\
+\implies \int dp &amp;= -\frac{\sqrt{A}}{4}\int d\xi \\
+\implies p &amp;= -\frac{\sqrt{A}}{4}\xi.
+\end{aligned}$$
+Therefore,
+$$
+u = \frac{A^{2}}{B^{2}}\operatorname{sech}^{4}\!\left(-\frac{\sqrt{A}}{4}\xi\right) \qquad \left[\text{note: }\operatorname{sech}^{4}(x) = \operatorname{sech}^{4}(-x)\right].
+$$
+Therefore,
+$$\begin{aligned}
+u &amp;= \frac{225v^{2}(L^{2}+ML)^{2}}{64(L^{3}+ML^{2})^{2}}\operatorname{sech}^{4}\!\left[-\frac{1}{4}\sqrt{\frac{v}{L^{3}+ML^{2}}}(Lx+My-vt)\right] \\
+  &amp;= \frac{225v^{2}}{64L^{2}}\operatorname{sech}^{4}\!\left[-\frac{(Lx+My-vt)\sqrt{v}}{4L\sqrt{L+M}}\right].
+\end{aligned}$$</p>
+<p><strong>Another substitution:</strong> Let
+$$
+u = -\frac{A^{2}}{B^{2}}\operatorname{cosech}^{4} p, \qquad du = +4\frac{A^{2}}{B^{2}}\operatorname{cosech}^{4} p \cdot \coth p\,dp.
+$$
+Put in (iii):
+$$\begin{aligned}
+\int \frac{+4\frac{A^{2}}{B^{2}}\operatorname{cosech}^{4} p \coth p\,dp}{-\frac{A^{2}}{B^{2}}\operatorname{cosech}^{4} p\sqrt{A + B\cdot\frac{A}{B}\operatorname{cosech}^{2} p}} &amp;= \int d\xi \\
+\implies \int \frac{-4\coth p\,dp}{\sqrt{A(1 + \operatorname{cosech}^{2} p)}} &amp;= \int d\xi \\
+\implies \int dp &amp;= -\frac{\sqrt{A}}{4}\int d\xi \\
+\implies p &amp;= -\frac{\sqrt{A}}{4}\xi.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Remark.</strong> For physical condition (density), $(+)$ve will be $(+)$ve, since density will be within normalized value $0$ to $1$. Also, $\operatorname{cosech}^{4}(-x) = \operatorname{cosech}^{4} x$.</div>
+<p>Therefore,
+$$\begin{aligned}
+u &amp;= \frac{A^{2}}{B^{2}}\operatorname{cosech}^{4}\!\left(+\frac{\sqrt{A}}{4}\xi\right) \\
+  &amp;= \frac{225v^{2}(L^{2}+ML)^{2}}{64(L^{3}+ML^{2})^{2}}\operatorname{cosech}^{4}\!\left[+\frac{1}{4}\sqrt{\frac{v}{L^{3}+ML^{2}}}(Lx+My-vt)\right] \\
+  &amp;= \frac{225v^{2}}{64L^{2}}\operatorname{cosech}^{4}\!\left[+\frac{(Lx+My-vt)\sqrt{v}}{4L\sqrt{L+M}}\right].
+\end{aligned}$$</p>
+        </section><section id="some-important-transformation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">SOME IMPORTANT TRANSFORMATION</span><a class="sec-link" href="#some-important-transformation" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="1-miura-transformation-mkdv-equation-to-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">1) Miura Transformation (MKdV equation to KdV equation)</span><a class="sec-link" href="#1-miura-transformation-mkdv-equation-to-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>The KdV equation is
+$$
+A = \frac{\partial u}{\partial t} - 6u\frac{\partial u}{\partial x} + \frac{\partial^{3} u}{\partial x^{3}} = 0.
+$$
+The MKdV equation is
+$$
+B = \frac{\partial v}{\partial t} - 6v^{2}\frac{\partial v}{\partial x} + \frac{\partial^{3} v}{\partial x^{3}} = 0.
+$$
+If $v$ is a solution of the MKdV equation, then $u = v^{2} + \dfrac{\partial v}{\partial x}$ is a solution of the KdV equation.
+$$
+\boxed{u = v^{2} + \frac{\partial v}{\partial x}} \longrightarrow \text{Miura transformation.}
+$$
+Derivatives of $u = v^{2} + \dfrac{\partial v}{\partial x}$:
+$$\begin{aligned}
+\frac{\partial u}{\partial t} &amp;= 2v\frac{\partial v}{\partial t} + \frac{\partial^{2} v}{\partial x\partial t}, \\
+\frac{\partial u}{\partial x} &amp;= 2v\frac{\partial v}{\partial x} + \frac{\partial^{2} v}{\partial x^{2}}, \\
+\frac{\partial^{2} u}{\partial x^{2}} &amp;= 2\!\left[v\frac{\partial^{2} v}{\partial x^{2}} + \left(\frac{\partial v}{\partial x}\right)^{2}\right] + \frac{\partial^{3} v}{\partial x^{3}}, \\
+\frac{\partial^{3} u}{\partial x^{3}} &amp;= 2\!\left[v\frac{\partial^{3} v}{\partial x^{3}} + \frac{\partial^{2} v}{\partial x^{2}}\cdot\frac{\partial v}{\partial x} + 2\frac{\partial v}{\partial x}\cdot\frac{\partial^{2} v}{\partial x^{2}}\right] + \frac{\partial^{4} v}{\partial x^{4}}.
+\end{aligned}$$
+The KdV equation becomes:
+$$\begin{aligned}
+A &amp;= \frac{\partial u}{\partial t} - 6u\frac{\partial u}{\partial x} + \frac{\partial^{3} u}{\partial x^{3}} \\
+  &amp;= \left(2v\frac{\partial v}{\partial t} + \frac{\partial^{2} v}{\partial x\partial t}\right) - 6\!\left(v^{2} + \frac{\partial v}{\partial x}\right)\!\left(2v\frac{\partial v}{\partial x} + \frac{\partial^{2} v}{\partial x^{2}}\right) \\
+  &amp;\quad + 2\!\left[v\frac{\partial^{3} v}{\partial x^{3}} + 3\frac{\partial v}{\partial x}\cdot\frac{\partial^{2} v}{\partial x^{2}}\right] + \frac{\partial^{4} v}{\partial x^{4}} \\
+  &amp;= 2v\frac{\partial v}{\partial t} + \frac{\partial^{2} v}{\partial x\partial t} - 12v^{3}\frac{\partial v}{\partial x} - 6v^{2}\frac{\partial^{2} v}{\partial x^{2}} - 12v\!\left(\frac{\partial v}{\partial x}\right)^{2} \\
+  &amp;\quad - 6\frac{\partial^{2} v}{\partial x^{2}}\frac{\partial v}{\partial x} + 2v\frac{\partial^{3} v}{\partial x^{3}} + 6\frac{\partial^{2} v}{\partial x^{2}}\frac{\partial v}{\partial x} + \frac{\partial^{4} v}{\partial x^{4}} \\
+  &amp;= 2v\!\left(\frac{\partial v}{\partial t} - 6v^{2}\frac{\partial v}{\partial x} + \frac{\partial^{3} v}{\partial x^{3}}\right) + \frac{\partial}{\partial x}\!\left(\frac{\partial v}{\partial t} - 6v^{2}\frac{\partial v}{\partial x} + \frac{\partial^{3} v}{\partial x^{3}}\right).
+\end{aligned}$$
+<em>Side remark:</em> $\left[\because \dfrac{\partial}{\partial x}\!\left(-6v^{2}\dfrac{\partial v}{\partial x}\right) = -6v^{2}\dfrac{\partial^{2} v}{\partial x^{2}} - 12v\!\left(\dfrac{\partial v}{\partial x}\right)^{2}\right]$.</p>
+<p>$$
+A = \left(2v + \frac{\partial}{\partial x}\right)\!\left(\frac{\partial v}{\partial t} - 6v^{2}\frac{\partial v}{\partial x} + \frac{\partial^{3} v}{\partial x^{3}}\right) = \left(2v + \frac{\partial}{\partial x}\right)B,
+$$
+where $B = \dfrac{\partial v}{\partial t} - 6v^{2}\dfrac{\partial v}{\partial x} + \dfrac{\partial^{3} v}{\partial x^{3}}$ is the MKdV equation. If $B = 0$, then $A = 0$. Therefore, $u$ satisfies the KdV equation.</p>
+        </section><section id="2-cylindrical-kdv-equation-to-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">2) Cylindrical KdV equation to KdV equation</span><a class="sec-link" href="#2-cylindrical-kdv-equation-to-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{\partial w}{\partial t} + \frac{\partial^{3} w}{\partial x^{3}} - 6w\frac{\partial w}{\partial x} + \underbrace{\frac{1}{2t}w}_{\text{cylindrical term}} = 0 \qquad \text{--- (1)}
+$$
+<em>Margin note:</em> From symmetry analysis these transformations are done. $\boxed{\mu = 1 \to \text{cylindrical},\; \mu = 2 \to \text{spherical}.}$</p>
+<p>Transformation:
+$$
+w = \frac{-x}{12t} - \frac{1}{2t}u(z,\tau), \qquad z = -x\tau, \qquad t = \frac{1}{2\tau^{2}}.
+$$
+Then:
+$$\begin{aligned}
+\tau^{2} = \frac{1}{2t} &amp;\implies 2\tau\frac{\partial\tau}{\partial t} = -\frac{1}{2t^{2}} \implies \tau\frac{\partial\tau}{\partial t} = -\frac{1}{4t^{2}} \implies \tau\frac{\partial\tau}{\partial t} = -\tau^{4} \implies \frac{\partial\tau}{\partial t} = -\tau^{3}. \\
+z = -x\tau &amp;\implies \frac{\partial z}{\partial t} = -x\frac{\partial\tau}{\partial t} = -x(-\tau^{3}) = -x\tau(-\tau^{2}) = -z\tau^{2}, \qquad \frac{\partial z}{\partial x} = -\tau.
+\end{aligned}$$
+Now,
+$$
+w = -\frac{x}{12t} - \frac{1}{2t}u(z,\tau) \implies w = \frac{z/\tau}{12t} - u(z,\tau)\tau^{2} \quad \left[\because z = -x\tau \implies -x = \frac{z}{\tau}\right] \implies w = \frac{z\tau}{6} - \tau^{2}u(z,\tau) \quad \left[12t = \frac{6}{\tau^{2}}\right].
+$$
+Therefore,
+$$
+\frac{\partial w}{\partial z} = \frac{\tau}{6} - \tau^{2}\frac{\partial u}{\partial z}, \qquad \frac{\partial w}{\partial\tau} = \frac{z}{6} - 2\tau u - 2\tau^{2}\frac{\partial u}{\partial\tau}.
+$$</p>
+<p>$$\begin{aligned}
+\frac{\partial w}{\partial t} &amp;= \frac{\partial w}{\partial z}\cdot\frac{\partial z}{\partial t} + \frac{\partial w}{\partial\tau}\cdot\frac{\partial\tau}{\partial t} \\
+&amp;= \left(\frac{\tau}{6} - \tau^{2}\frac{\partial u}{\partial z}\right)(-z\tau^{2}) + \left(\frac{z}{6} - 2\tau u - 2\tau^{2}\frac{\partial u}{\partial\tau}\right)(-\tau^{3}) \\
+&amp;= -\frac{z\tau^{3}}{6} + z\tau^{4}\frac{\partial u}{\partial z} + 2\tau^{4}u - \frac{z\tau^{3}}{6} + 2\tau^{5}\frac{\partial u}{\partial\tau}.
+\end{aligned}$$
+$$\begin{aligned}
+\frac{\partial w}{\partial x} &amp;= \frac{\partial w}{\partial z}\cdot\frac{\partial z}{\partial x} + \frac{\partial w}{\partial\tau}\cdot\frac{\partial\tau}{\partial x} \\
+&amp;= \left(\frac{\tau}{6} - \tau^{2}\frac{\partial u}{\partial z}\right)(-\tau) + \left(\frac{z}{6} - 2\tau u - 2\tau^{2}\frac{\partial u}{\partial\tau}\right)(0) \\
+&amp;= -\frac{\tau^{2}}{6} + \tau^{3}\frac{\partial u}{\partial z}.
+\end{aligned}$$
+$$\begin{aligned}
+\frac{\partial^{2} w}{\partial x^{2}} &amp;= \frac{\partial}{\partial x}\!\left(\frac{\partial w}{\partial x}\right) = \frac{\partial}{\partial z}\!\left(\frac{\partial z}{\partial x}\cdot\tau^{3}\frac{\partial u}{\partial z}\right) = \frac{\partial}{\partial z}\!\left(-\tau^{4}\frac{\partial u}{\partial z}\right) = -\tau^{4}\frac{\partial^{2} u}{\partial z^{2}}. \\
+\frac{\partial^{3} w}{\partial x^{3}} &amp;= \frac{\partial}{\partial x}\!\left(\frac{\partial^{2} w}{\partial x^{2}}\right) = \frac{\partial}{\partial z}\!\left(\frac{\partial z}{\partial x}\cdot\frac{\partial^{2} w}{\partial x^{2}}\right) = \frac{\partial}{\partial z}\!\left(-\tau\!\left(-\tau^{4}\frac{\partial^{2} u}{\partial z^{2}}\right)\right) = \frac{\partial}{\partial z}\!\left(\tau^{5}\frac{\partial^{2} u}{\partial z^{2}}\right) = \tau^{5}\frac{\partial^{3} u}{\partial z^{3}}.
+\end{aligned}$$
+From (1):
+$$\begin{aligned}
+&amp;\left(-\frac{2z\tau^{3}}{6} + z\tau^{4}\frac{\partial u}{\partial z} + 2\tau^{4}u + 2\tau^{5}\frac{\partial u}{\partial\tau}\right) + \tau^{5}\frac{\partial^{3} u}{\partial z^{3}} \\
+&amp;\quad - 6\!\left(\frac{z\tau}{6} - \tau^{2}u(z,\tau)\right)\!\left(-\frac{\tau^{2}}{6} + \tau^{3}\frac{\partial u}{\partial z}\right) + \frac{1}{2t}\!\left(\frac{z\tau}{6} - \tau^{2}u\right) = 0 \\
+\implies &amp;-\frac{z\tau^{3}}{3} + z\tau^{4}\frac{\partial u}{\partial z} + 2\tau^{4}u + 2\tau^{5}\frac{\partial u}{\partial\tau} + \tau^{5}\frac{\partial^{3} u}{\partial z^{3}} \\
+&amp;\quad - \left(-\frac{z\tau^{3}}{6} + z\tau^{4}\frac{\partial u}{\partial z} + 2\tau^{4}u - 6\tau^{5}u\frac{\partial u}{\partial z}\right) + \frac{z\tau^{3}}{6} - \tau^{4}u = 0 \\
+\implies &amp;-\frac{z\tau^{3}}{3} + z\tau^{4}\frac{\partial u}{\partial z} + 2\tau^{4}u + 2\tau^{5}\frac{\partial u}{\partial\tau} + \tau^{5}\frac{\partial^{3} u}{\partial z^{3}} \\
+&amp;\quad + \frac{z\tau^{3}}{6} - z\tau^{4}\frac{\partial u}{\partial z} - \tau^{4}u - \tau^{4}u + 6\tau^{5}u\frac{\partial u}{\partial z} + \frac{z\tau^{3}}{6} = 0 \\
+\implies &amp;\frac{\partial^{3} u}{\partial z^{3}} + 2\frac{\partial u}{\partial\tau} + 6u\frac{\partial u}{\partial z} = 0.
+\end{aligned}$$
+Since $\tau^{5} \ne 0$, equation (1) reduces to the KdV equation with dependent variable $u$ and independent variables $z$ and $\tau$.</p>
+        </section><section id="3-general-kdv-equation-to-standard-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">3) General KdV equation to standard KdV equation</span><a class="sec-link" href="#3-general-kdv-equation-to-standard-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>General KdV:
+$$
+u_{t} + auu_{x} + bu_{xxx} = 0 \qquad \text{--- (1)}
+$$
+where $a, b$ are arbitrary constants.</p>
+<p>Standard KdV:
+$$
+u_{t} + 6uu_{x} + u_{xxx} = 0 \qquad \text{--- (2)}
+$$
+Choose transformation:
+$$
+x = a^{m_{1}}b^{n_{1}}\xi, \qquad u = 6a^{m_{2}}b^{n_{2}}\phi, \qquad t = \tau.
+$$
+<em>Side notes:</em> Because coefficients $a, b$ will be changed in $u_{x}$ and $u_{xxx}$, that is why we take $x$ and $u$ in these constants $a, b$ and $6$. The variable $t$ will not change, that is why $t$ is only taken as $\tau$.</p>
+<p><em>Scratch:</em> $x = a^{m_{1}}b^{n_{1}}\xi \implies \xi = \dfrac{1}{a^{m_{1}}b^{n_{1}}}x \implies \dfrac{\partial\xi}{\partial x} = \dfrac{1}{a^{m_{1}}b^{n_{1}}}$; $\dfrac{\partial\phi}{\partial\tau} = \dfrac{\partial\phi}{\partial t}\cdot\dfrac{\partial t}{\partial\tau} \implies \dfrac{\partial\phi}{\partial t} = \dfrac{\partial\phi}{\partial\tau}$.</p>
+<p>Derivatives:
+$$\begin{aligned}
+u_{t} &amp;= 6a^{m_{2}}b^{n_{2}}\phi_{t} = 6a^{m_{2}}b^{n_{2}}\phi_{\tau}, \\
+u_{x} &amp;= \frac{\partial u}{\partial\xi}\cdot\frac{\partial\xi}{\partial x} = 6a^{m_{2}}b^{n_{2}}\frac{\partial\phi}{\partial\xi}\cdot\frac{1}{a^{m_{1}}b^{n_{1}}} = 6a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi}, \\
+u_{xx} &amp;= \frac{\partial}{\partial x}(u_{x}) = \frac{\partial}{\partial\xi}\!\left[\frac{\partial\xi}{\partial x}(u_{x})\right] = \frac{\partial}{\partial\xi}\!\left[\frac{1}{a^{m_{1}}b^{n_{1}}}\!\left(6a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi}\right)\right] = 6a^{m_{2}-2m_{1}}b^{n_{2}-2n_{1}}\phi_{\xi\xi}, \\
+u_{xxx} &amp;= \frac{\partial}{\partial x}(u_{xx}) = \frac{\partial}{\partial\xi}\!\left[\frac{\partial\xi}{\partial x}(u_{xx})\right] = \frac{\partial}{\partial\xi}\!\left[\frac{1}{a^{m_{1}}b^{n_{1}}}\!\left(6a^{m_{2}-2m_{1}}b^{n_{2}-2n_{1}}\phi_{\xi\xi}\right)\right] = 6a^{m_{2}-3m_{1}}b^{n_{2}-3n_{1}}\phi_{\xi\xi\xi}.
+\end{aligned}$$
+Substituting into (1):
+$$\begin{aligned}
+&amp;6a^{m_{2}}b^{n_{2}}\phi_{\tau} + 6a(a^{m_{2}}b^{n_{2}}\phi)(a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi}) + b(6a^{m_{2}-3m_{1}}b^{n_{2}-3n_{1}}\phi_{\xi\xi\xi}) = 0 \\
+\implies &amp;6a^{m_{2}}b^{n_{2}}\!\left[\left(\phi_{\tau} + 6a^{m_{2}-m_{1}+1}b^{n_{2}-n_{1}}\phi\phi_{\xi}\right) + \left(a^{-3m_{1}}b^{-3n_{1}+1}\phi_{\xi\xi\xi}\right)\right] = 0.
+\end{aligned}$$</p>
+<p>To obtain the standard KdV equation:
+$$\begin{aligned}
+m_{2} - m_{1} + 1 &amp;= 0 \qquad \text{--- (iii)} \\
+n_{2} - n_{1} &amp;= 0 \implies n_{2} = n_{1}, \\
+-3m_{1} &amp;= 0 \implies m_{1} = 0, \\
+-3n_{1} + 1 &amp;= 0 \implies n_{1} = \frac{1}{3}, \qquad \text{so } n_{2} = \frac{1}{3}.
+\end{aligned}$$
+From (iii): $m_{2} - 0 + 1 = 0 \implies m_{2} = -1$.</p>
+<p>Equation becomes:
+$$
+\phi_{\tau} + 6a^{0}b^{0}\phi\phi_{\xi} + a^{0}b^{0}\phi_{\xi\xi\xi} = 0 \implies \boxed{\phi_{\tau} + 6\phi\phi_{\xi} + \phi_{\xi\xi\xi} = 0.}
+$$
+Final transformation:
+$$
+x = a^{0}b^{1/3}\xi = b^{1/3}\xi \;\text{[handwritten omitted $\xi$]}, \qquad u = 6a^{-1}b^{1/3}\phi, \qquad t = \tau.
+$$</p>
+        </section><section id="4-general-burger-s-equation-to-standard-burger-s-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">4) General Burger's equation to standard Burger's equation</span><a class="sec-link" href="#4-general-burger-s-equation-to-standard-burger-s-equation" aria-label="Link to this section">#</a></h3>
+          <p>General Burger's equation:
+$$
+u_{t} + auu_{x} + bu_{xx} = 0 \qquad \text{--- (i)}
+$$
+where $a$ and $b$ are arbitrary constants.</p>
+<p>Standard Burger's equation:
+$$
+u_{t} + 2uu_{x} + u_{xx} = 0 \qquad \text{--- (ii)}
+$$
+Transformation:
+$$
+x = a^{m_{1}}b^{n_{1}}\xi, \qquad u = 2a^{m_{2}}b^{n_{2}}\phi, \qquad t = \tau.
+$$
+Then $u_{t} = 2a^{m_{2}}b^{n_{2}}\phi_{\tau}$ and $u_{x} = \dfrac{\partial u}{\partial\xi}\cdot\dfrac{\partial\xi}{\partial x} \implies u_{x} = 2a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi}$.</p>
+<p>$$\begin{aligned}
+u_{x} &amp;= \frac{\partial u}{\partial\xi}\cdot\frac{\partial\xi}{\partial x} = (2a^{m_{2}}b^{n_{2}}\phi_{\xi})\!\left(\frac{1}{a^{m_{1}}b^{n_{1}}}\right) = 2a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi}, \\
+u_{xx} &amp;= \frac{\partial u_{x}}{\partial\xi}\frac{\partial\xi}{\partial x} = (2a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi\xi})\!\left(\frac{1}{a^{m_{1}}b^{n_{1}}}\right) = 2a^{m_{2}-2m_{1}}b^{n_{2}-2n_{1}}\phi_{\xi\xi}, \\
+u_{xxx} &amp;= 2a^{m_{2}-3m_{1}}b^{n_{2}-3n_{1}}\phi_{\xi\xi\xi} \qquad \text{(not needed)}.
+\end{aligned}$$
+Putting in (i):
+$$\begin{aligned}
+&amp;2a^{m_{2}}b^{n_{2}}\phi_{\tau} + a(2a^{m_{2}}b^{n_{2}}\phi)(2a^{m_{2}-m_{1}}b^{n_{2}-n_{1}}\phi_{\xi}) + b(2a^{m_{2}-2m_{1}}b^{n_{2}-2n_{1}}\phi_{\xi\xi}) = 0 \\
+\implies &amp;2a^{m_{2}}b^{n_{2}}\!\left(\phi_{\tau} + 2a^{m_{2}-m_{1}+1}b^{n_{2}-n_{1}}\phi\phi_{\xi} + a^{-2m_{1}}b^{-2n_{1}+1}\phi_{\xi\xi}\right) = 0 \qquad \text{[handwritten slip: } a^{-2m_{1}-2n_{1}+1}\text{]}.
+\end{aligned}$$
+For standard Burger's equation:
+$$\begin{aligned}
+m_{1} &amp;= 0, &amp; m_{2} - m_{1} &amp;= -1 \implies m_{2} = -1, \\
+n_{2} - n_{1} &amp;= 0 \implies n_{2} = n_{1} = \frac{1}{2}, &amp; -2m_{1} - 2n_{1} + 1 &amp;= 0 \implies n_{1} = \frac{1}{2}.
+\end{aligned}$$
+Result:
+$$
+\phi_{\tau} + 2\phi\phi_{\xi} + \phi_{\xi\xi} = 0 \qquad \text{(Standard Burger's equation).}
+$$
+Final transformation:
+$$
+x = b^{1/2}\xi, \qquad u = 2a^{-1}b^{-1/2}\phi \;\text{[sic; mathematically } b^{1/2}\text{ from } n_{2} = 1/2\text{]}, \qquad t = \tau.
+$$</p>
+        </section><section id="5-mkdv-equation-to-gardner-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">5) MKdV equation to Gardner equation</span><a class="sec-link" href="#5-mkdv-equation-to-gardner-equation" aria-label="Link to this section">#</a></h3>
+          <p>MKdV equation:
+$$
+u_{t} + (u_{xx} - u^{3})_{x} = 0 \qquad \text{--- (1)} \qquad \implies u_{t} + u_{xxx} - 3u^{2}u_{x} = 0.
+$$
+Gardner equation:
+$$
+v_{t} + (v_{yy} + v^{2} - \beta v^{3})_{y} = 0 \implies v_{t} + v_{yyy} + 2vv_{y} - 3\beta v^{2}v_{y} = 0.
+$$</p>
+<p>Transformation:
+$$
+y = x + \frac{t}{3\beta}, \qquad u(x,t) = \frac{1}{3\sqrt{\beta}} - \sqrt{\beta}\,v(y,t).
+$$
+Derivatives:
+$$\begin{aligned}
+u_{t} &amp;= -\sqrt{\beta}\!\left[\frac{\partial v}{\partial y}\cdot\frac{\partial y}{\partial t} + \frac{\partial v}{\partial t}\cdot\frac{\partial t}{\partial t}\right] = -\sqrt{\beta}\!\left[v_{y}\cdot\frac{1}{3\beta} + v_{t}\right], \\
+u_{x} &amp;= -\sqrt{\beta}\!\left[\frac{\partial v}{\partial y}\cdot\frac{\partial y}{\partial x} - \frac{\partial v}{\partial t}\cdot\frac{\partial t}{\partial x}\right] = -\sqrt{\beta}\,[v_{y}\cdot 1 - v_{t}\cdot 0] = -\sqrt{\beta}\,v_{y},
+\end{aligned}$$
+(<em>Margin note:</em> $x$ and $t$ are independent variables so $\dfrac{\partial t}{\partial x} = 0$.)
+$$\begin{aligned}
+u_{xx} &amp;= \frac{\partial}{\partial x}(u_{x}) = \frac{\partial}{\partial y}\!\left(-\sqrt{\beta}\,v_{y}\right)\frac{\partial y}{\partial x} = \frac{\partial}{\partial y}[1\cdot(-\sqrt{\beta}\,v_{y})] = -\sqrt{\beta}\,v_{yy}, \\
+u_{xxx} &amp;= \frac{\partial}{\partial x}(u_{xx}) = \frac{\partial}{\partial y}\!\left(-\sqrt{\beta}\,v_{yy}\right)\frac{\partial y}{\partial x} = \frac{\partial}{\partial y}[1\cdot(-\sqrt{\beta}\,v_{yy})] = -\sqrt{\beta}\,v_{yyy}.
+\end{aligned}$$
+Putting in (1):
+$$\begin{aligned}
+&amp;-\sqrt{\beta}\!\left[v_{t} + \frac{1}{3\beta}v_{y}\right] - \sqrt{\beta}\,v_{yyy} + 3\!\left(\frac{1}{3\sqrt{\beta}} - \sqrt{\beta}\,v(y,t)\right)^{2}\sqrt{\beta}\,v_{y} = 0 \\
+\implies &amp;\left(v_{t} + \frac{1}{3\beta}v_{y}\right) + v_{yyy} - 3\!\left(\frac{1}{3\sqrt{\beta}} - \sqrt{\beta}\,v(y,t)\right)^{2}v_{y} = 0 \\
+\implies &amp;v_{t} + \frac{1}{3\beta}v_{y} + v_{yyy} - 3\!\left(\frac{1}{9\beta} - \frac{2}{3\sqrt{\beta}}\sqrt{\beta}\,v + \beta v^{2}\right)v_{y} = 0 \\
+\implies &amp;v_{t} + \frac{1}{3\beta}v_{y} + v_{yyy} - \left(\frac{1}{3\beta}v_{y} - \frac{2\sqrt{\beta}}{\sqrt{\beta}}vv_{y} + 3\beta v^{2}v_{y}\right) = 0 \\
+\implies &amp;v_{t} + \frac{1}{3\beta}v_{y} - \frac{1}{3\beta}v_{y} + v_{yyy} + 2vv_{y} - 3\beta v^{2}v_{y} = 0 \\
+\implies &amp;v_{t} + (v_{yyy} - 3\beta v^{2}v_{y} + 2vv_{y}) = 0 \\
+\implies &amp;v_{t} + (v_{yy} + v^{2} - \beta v^{3})_{y} = 0,
+\end{aligned}$$
+which is the Gardner equation.</p>
+<p><strong>Variant:</strong> MKdV equation $\dfrac{\partial u}{\partial t} + u^{2}\dfrac{\partial u}{\partial x} + \dfrac{\partial^{3} u}{\partial x^{3}} = 0$ to Gardner equation with geophysical term.</p>
+<p>Transformation:
+$$
+y = x + \frac{t}{3\beta}, \qquad u(x,t) = \frac{1}{3\sqrt{\beta}} - \sqrt{\beta}\,v(y,t).
+$$
+Derivatives:
+$$
+u_{t} = -\sqrt{\beta}\!\left[v_{y}\cdot\frac{1}{3\beta} + v_{t}\right], \qquad u_{x} = -\sqrt{\beta}\,v_{y}, \qquad u_{xx} = -\sqrt{\beta}\,v_{yy}, \qquad u_{xxx} = -\sqrt{\beta}\,v_{yyy}.
+$$
+Substitution:
+$$\begin{aligned}
+&amp;-\sqrt{\beta}\!\left(v_{y}\cdot\frac{1}{3\beta} + v_{t}\right) + \left[\frac{1}{3\sqrt{\beta}} - \sqrt{\beta}\,v(y,t)\right]^{2}(-\sqrt{\beta}\,v_{y}) + (-\sqrt{\beta}\,v_{yyy}) = 0 \\
+\implies &amp;-\frac{1}{3\sqrt{\beta}}v_{y} - \sqrt{\beta}\,v_{t} - \left(\frac{1}{9\beta} - \beta v^{2} - \frac{2}{3}v\right)\sqrt{\beta}\,v_{y} - \sqrt{\beta}\,v_{yyy} = 0 \\
+\implies &amp;\frac{1}{3\beta}v_{y} + v_{t} + \left(\frac{1}{9\beta} - \beta v^{2} - \frac{2}{3}v\right)v_{y} + v_{yyy} = 0 \\
+\implies &amp;v_{t} + \left(-\frac{2}{3}\right)vv_{y} + (-\beta)v^{2}v_{y} + v_{yyy} = \underbrace{-\frac{4}{9\beta}v_{y}}_{\text{Geophysical term}}.
+\end{aligned}$$
+<em>[Gardner Geophysical Term]</em></p>
+        </section><section id="6-gardener-equation-to-mkdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.6</span> <span class="sec-title">6) Gardener equation to MKdV equation</span><a class="sec-link" href="#6-gardener-equation-to-mkdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>Gardener equation:
+$$
+v_{t} + (v_{yy} + v^{2} - \beta v^{3})_{y} = 0 \implies v_{t} + v_{yyy} + 2vv_{y} - 3\beta v^{2}v_{y} = 0 \qquad \text{--- (1)}
+$$
+MKdV equation:
+$$
+u_{t} + (u_{xx} - u^{3})_{x} = 0 \implies u_{t} + u_{xxx} - 3u^{2}u_{x} = 0 \qquad \text{--- (2)}
+$$
+Transformation:
+$$
+x = y - \frac{t}{3\beta}, \qquad v(y,t) = \frac{1}{3\beta} - \frac{u}{\sqrt{\beta}}.
+$$
+Derivatives:
+$$\begin{aligned}
+v_{t} &amp;= -\frac{1}{\sqrt{\beta}}\!\left(u_{t} - \frac{1}{3\beta}u_{x}\right), \\
+v_{y} &amp;= -\frac{1}{\sqrt{\beta}}\cdot\frac{du}{dy} = \left(-\frac{1}{\sqrt{\beta}}\right)\!\left[\frac{\partial u}{\partial x}\frac{\partial x}{\partial y} + \frac{\partial u}{\partial t}\cdot\frac{\partial t}{\partial y}\right] = -\frac{1}{\sqrt{\beta}}[u_{x}\cdot 1 + u_{t}\times 0] = -\frac{u_{x}}{\sqrt{\beta}} \quad [t \text{ is independent of } y], \\
+v_{yy} &amp;= \frac{\partial}{\partial y}[v_{y}] = \frac{\partial}{\partial x}\!\left(-\frac{u_{x}}{\sqrt{\beta}}\right)\frac{\partial x}{\partial y} = -\frac{u_{xx}}{\sqrt{\beta}}, \\
+v_{yyy} &amp;= \frac{\partial}{\partial y}[v_{yy}] = \frac{\partial}{\partial x}\!\left(-\frac{u_{xx}}{\sqrt{\beta}}\right)\frac{\partial x}{\partial y} = -\frac{u_{xxx}}{\sqrt{\beta}}.
+\end{aligned}$$
+Putting in (1):
+$$\begin{aligned}
+&amp;-\frac{1}{\sqrt{\beta}}\!\left(u_{t} - \frac{1}{3\beta}u_{x}\right) + 2\!\left(\frac{1}{3\beta} - \frac{u}{\sqrt{\beta}}\right)\!\left(-\frac{u_{x}}{\sqrt{\beta}}\right) - \frac{u_{xxx}}{\sqrt{\beta}} - 3\beta\!\left(\frac{1}{3\beta} - \frac{u}{\sqrt{\beta}}\right)^{2}\!\left(-\frac{1}{\sqrt{\beta}}\frac{du}{dx}\right) = 0 \\
+\implies &amp;\left(u_{t} - \frac{1}{3\beta}u_{x}\right) + 2u_{x}\!\left(\frac{1}{3\beta} - \frac{u}{\sqrt{\beta}}\right) + u_{xxx} - 3\beta\!\left(\frac{1}{9\beta^{2}} - \frac{2}{3}\frac{u}{\beta\sqrt{\beta}} + \frac{u^{2}}{\beta}\right)\frac{du}{dx} = 0 \\
+\implies &amp;u_{t} - \frac{1}{3\beta}u_{x} + \frac{2}{3\beta}u_{x} - \frac{2}{\sqrt{\beta}}uu_{x} + u_{xxx} - \frac{1}{3\beta}\frac{du}{dx} + \frac{2u}{\sqrt{\beta}}\frac{du}{dx} - 3u^{2}\frac{du}{dx} = 0 \\
+\implies &amp;u_{xxx} + u_{t} - 3u^{2}\frac{du}{dx} = 0.
+\end{aligned}$$</p>
+<p><strong>Variant:</strong> Gardener equation $v_{t} + Av\dfrac{\partial v}{\partial y} + Bv^{2}\dfrac{\partial v}{\partial y} + \dfrac{\partial^{3} v}{\partial y^{3}} = 0$ to MKdV equation $u_{t} + u^{2}u_{x} + u_{xxx} = 0$.</p>
+<p>Transformation:
+$$
+x = y - \frac{t}{3\beta}, \qquad v(y,t) = \frac{1}{3\beta} - \frac{u(x,t)}{\sqrt{\beta}}.
+$$
+Derivatives:
+$$\begin{aligned}
+v_{t} &amp;= -\frac{1}{\sqrt{\beta}}u_{t} = -\frac{1}{\sqrt{\beta}}\!\left[\frac{\partial u}{\partial x}\cdot\frac{\partial x}{\partial t} + \frac{\partial u}{\partial t}\cdot 1\right] = -\frac{1}{\sqrt{\beta}}\!\left[u_{x}\!\left(-\frac{1}{3\beta}\right) + u_{t}\right], \\
+v_{y} &amp;= -\frac{u_{x}}{\sqrt{\beta}}, \qquad v_{yy} = -\frac{u_{xx}}{\sqrt{\beta}}, \qquad v_{yyy} = -\frac{u_{xxx}}{\sqrt{\beta}}.
+\end{aligned}$$
+Putting in equation (1):
+$$\begin{aligned}
+&amp;-\frac{1}{\sqrt{\beta}}\!\left[-\frac{u_{x}}{3\beta} + u_{t}\right] + A\!\left(\frac{1}{3\beta} - \frac{u}{\sqrt{\beta}}\right)\!\left(-\frac{u_{x}}{\sqrt{\beta}}\right) + B\!\left(\frac{1}{3\beta} - \frac{u}{\sqrt{\beta}}\right)^{2}\!\left(-\frac{u_{x}}{\sqrt{\beta}}\right) - \frac{1}{\sqrt{\beta}}u_{xxx} = 0 \\
+\implies &amp;\frac{u_{x}}{3\beta\sqrt{\beta}} - \frac{u_{t}}{\sqrt{\beta}} - A\frac{u_{x}}{3\beta\sqrt{\beta}} + A\frac{uu_{x}}{\beta} - \frac{Bu_{x}}{\sqrt{\beta}}\!\left(\frac{1}{9\beta^{2}} + \frac{u^{2}}{\beta} - \frac{2u}{3\beta\sqrt{\beta}}\right) - \frac{1}{\sqrt{\beta}}u_{xxx} = 0 \\
+\implies &amp;-\frac{u_{x}}{3\beta} + u_{t} + \frac{Au_{x}}{3\beta} - \frac{Auu_{x}}{\sqrt{\beta}} + Bu_{x}\!\left(\frac{u^{2}}{\beta} - \frac{2u}{3\beta\sqrt{\beta}} + \frac{1}{9\beta^{2}}\right) + u_{xxx} = 0 \\
+\implies &amp;u_{xxx} - \frac{Auu_{x}}{\sqrt{\beta}} + (A - 1)\frac{u_{x}}{3\beta} + u_{t} + Bu_{x}\!\left(\frac{u^{2}}{\beta} - \frac{2u}{3\beta\sqrt{\beta}} + \frac{1}{9\beta^{2}}\right) = 0 \\
+\implies &amp;u_{xxx} + u_{t} + B\frac{u^{2}}{\beta}u_{x} + \frac{1}{\sqrt{\beta}}\!\left(\frac{2B}{3\beta} - A\right)uu_{x} + \underbrace{\left(\frac{A - 1}{3\beta} + \frac{B}{9\beta^{2}}\right)u_{x}}_{\text{Geophysical term.}} = 0.
+\end{aligned}$$</p>
+        </section><section id="7-damped-force-kdv-equation-to-geo-physical-variable-co-efficient-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.7</span> <span class="sec-title">7) Damped force KdV equation to Geo-physical variable co-efficient KdV equation</span><a class="sec-link" href="#7-damped-force-kdv-equation-to-geo-physical-variable-co-efficient-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p>Damped forced KdV equation:
+$$
+u_{t} + auu_{x} + bu_{xxx} + cu = f(t) \qquad \text{--- (1)}
+$$
+where $a, b, c$ are arbitrary constants.</p>
+<p>Transformation:
+$$
+u(x,t) = \alpha(t)v(x,t) + h(t) \qquad \text{--- (2)}
+$$
+<strong>Aim:</strong> Convert equation (1) to a variable coefficient KdV equation by help of transformation (2). If $f(t) = 0$, then in the transformation we take $h(t) = 0$.</p>
+<p><em>Side note:</em> We find $\alpha(t)$, for which we get damping, i.e., presence of $\alpha$ affects the damping.</p>
+<p>Derivatives:
+$$\begin{aligned}
+u_{t}(x,t) &amp;= \alpha(t)v_{t}(x,t) + v(x,t)\alpha_{t}(t) + h_{t}(t), \\
+u_{x}(x,t) &amp;= \alpha(t)v_{x}(x,t), \\
+u_{xx}(x,t) &amp;= \alpha(t)v_{xx}(x,t), \\
+u_{xxx}(x,t) &amp;= \alpha(t)v_{xxx}(x,t) \qquad \text{[handwritten slip: } v_{x}(x,t)v_{xxx}(x,t)\text{]}.
+\end{aligned}$$
+Equation (1) becomes:
+$$\begin{aligned}
+&amp;\alpha(t)v_{t}(x,t) + v(x,t)\alpha_{t}(t) + h_{t}(t) + a[\alpha(t)v(x,t) + h(t)][\alpha(t)v_{x}(x,t)] \\
+&amp;\quad + b[\alpha(t)v_{xxx}(x,t)] + c[\alpha(t)v(x,t) + h(t)] = f(t) \\
+\implies &amp;\alpha(t)\!\left[v_{t}(x,t) + a\alpha(t)v_{x}(x,t)v(x,t) + bv_{xxx}(x,t) + ah(t)v_{x}(x,t)\right] \\
+&amp;\quad + [\alpha_{t}(t) + c\alpha(t)]v(x,t) + [h_{t} + ch(t) - f(t)] = 0.
+\end{aligned}$$
+Here $\alpha(t) \ne 0$ and $v(x,t) \ne 0$. Then:
+$$\begin{aligned}
+v_{t}(x,t) + a\alpha(t)v(x,t)v_{x}(x,t) + bv_{xxx}(x,t) &amp;= 0 \qquad \text{--- (3)} \\
+\alpha_{t} + c\alpha(t) &amp;= 0 \qquad \text{--- (4)} \\
+h_{t} + ch(t) - f(t) &amp;= 0 \qquad \text{--- (5)}
+\end{aligned}$$
+From (4): $\alpha(t) = e^{-ct}$. Solving (5): $h(t) = e^{-ct}\int e^{ct}f(t)\,dt$.</p>
+<p>Transformation:
+$$
+u(x,t) = e^{-ct}v(x,t) + e^{-ct}\int e^{ct}f(t)\,dt.
+$$
+Therefore,
+$$
+u_{t} = -ce^{-ct}v(x,t) + e^{-ct}v_{t}(x,t) + (-c)e^{-ct}\int e^{ct}f(t)\,dt + f(t).
+$$</p>
+<p>$$
+u_{x}(x,t) = e^{-ct}v_{x}(x,t), \qquad u_{xxx}(x,t) = e^{-ct}v_{xxx}(x,t).
+$$
+Equation (1) becomes:
+$$\begin{aligned}
+&amp;-ce^{-ct}v + e^{-ct}v_{t} - ce^{-ct}\int e^{ct}f\,dt + f + a\!\left[e^{-ct}v + e^{-ct}\int e^{ct}f\,dt\right][e^{-ct}v_{x}] \\
+&amp;\quad + be^{-ct}v_{xxx} + c\!\left[e^{-ct}v + e^{-ct}\int e^{ct}f\,dt\right] = f
+\end{aligned}$$
+<em>[Note: handwritten had minor slips $e^{-ct}f\,dt$ inside first integral and $+e^{ct}$ instead of $+e^{-ct}$ in the last bracket.]</em>
+$$
+e^{-ct}\!\left[v_{t} + ae^{-ct}vv_{x} + bv_{xxx}\right] = 0.
+$$
+Since $e^{-ct} \ne 0$,
+$$
+v_{t} + ae^{-ct}vv_{x} + bv_{xxx} = 0,
+$$
+which is the KdV equation.</p>
+        </section><section id="hyperbolic-tangent-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Hyperbolic Tangent Method</span><a class="sec-link" href="#hyperbolic-tangent-method" aria-label="Link to this section">#</a></h2>
+          <p>Travelling wave solutions to non linear wave equations were found with the help of the $\tanh$ function. This method was developed to study solitons &amp; shocks in different areas of physics. This technique is based on the prior assumption that the solutions can be written in terms of $\tanh$ functions. We have here systematized an approach that can be written in terms of the hyperbolic tangent function. First, a schematic outline is presented to demonstrate the main features of this technique. In this section, we will discuss few examples. The starting point is an NLPDE:
+$$
+P(u, u_{t}, u_{x}, u_{xx}, u_{xxx}, \dots) = 0 \qquad \text{--- (i)}
+$$
+which describes the dynamical evolution of the wave form $u(x,t)$. To obtain the solution, the following five steps are then applied:</p>
+<p><strong>Step-1:</strong> Conversion of a PDE to an ODE.</p>
+<p><strong>Step-2:</strong> Integration until a non derivative term appears.</p>
+<p><strong>Step-3:</strong> Change of an independent variable.</p>
+<p>After step 2, an ODE is formed, where $\xi$ is the ind. variable. Now, we introduce a new independent variable $Y = \tanh(\xi)$. Then the dependent variable is transformed from $u(\xi)$ to $S(Y)$, &amp; the corresponding derivatives are changed as follows:
+$$\begin{aligned}
+\frac{d}{d\xi} &amp;= \frac{\partial Y}{\partial\xi}\frac{d}{dY} = \operatorname{sech}^{2}(\xi)\frac{d}{dY} = (1 - Y^{2})\frac{d}{dY}. \\
+\therefore \frac{d}{d\xi} &amp;= (1 - Y^{2})\frac{d}{dY} \qquad \text{--- (ii)} \\
+\frac{d^{2}}{d\xi^{2}} &amp;= \frac{d}{d\xi}\!\left(\frac{d}{d\xi}\right) = (1 - Y^{2})\frac{d}{dY}\!\left[(1 - Y^{2})\frac{d}{dY}\right] \\
+&amp;= (1 - Y^{2})\!\left[-2Y\frac{d}{dY} + (1 - Y^{2})\frac{d^{2}}{dY^{2}}\right] \qquad \text{--- (iii)} \\
+\frac{d^{3}}{d\xi^{3}} &amp;= \frac{d}{d\xi}\!\left(\frac{d^{2}}{d\xi^{2}}\right) = (1 - Y^{2})\frac{d}{dY}\!\left[(1 - Y^{2})\!\left\{-2Y\frac{d}{dY} + (1 - Y^{2})\frac{d^{2}}{dY^{2}}\right\}\right] \\
+&amp;= -2Y(1 - Y^{2})\!\left[-2Y\frac{d}{dY} + (1 - Y^{2})\frac{d^{2}}{dY^{2}}\right] \\
+&amp;\quad + (1 - Y^{2})^{2}\!\left(-2\frac{d}{dY} - 4\frac{d^{2}}{dY^{2}} + (1 - Y^{2})\frac{d^{3}}{dY^{3}}\right) \qquad \text{--- (iv)}
+\end{aligned}$$
+<em>[Note: standard derivative has $-4Y\frac{d^{2}}{dY^{2}}$; handwritten omitted the $Y$.]</em> Higher order derivatives can be found accordingly.</p>
+<p><strong>Step-4: Homogeneous Balancing.</strong></p>
+<p>The solution we are looking for must be expressed in terms of $Y$. There is no general procedure at this stage. Often, the following finite term series expansion is mostly accepted.
+$$
+S(Y) = \sum_{m=0}^{M} a_{m} Y^{m}. \qquad \text{--- (v)}
+$$
+The parameter $M$ will be found by balancing the linear term(s) of highest order with the nonlinear term(s). The linear term of the highest order is contained in the highest derivative when applied to $S(Y)$. This is readily seen using the set of relations (ii)–(iv). The $Y^{2}$ component of eq.<sup>n</sup> (ii) leads to the order $(2 + M - 1) = M + 1$, &amp; the $Y^{3}$ component of the first &amp; the $Y^{4}$ component of the 2nd derivative of eq.<sup>n</sup> (iii) both lead to the order $M + 2$.</p>
+<p>On the other hand, the non linear terms yield multipliers of results. Balancing the order of the nonlinear term with the highest order of the derivative, the value of the parameter $M$ will be found.</p>
+<p><strong>Step-5: Obtaining the solution.</strong></p>
+<p>Normally, $M$ will be a positive integer so that a closed analytical solution can be obtained. Finally the series expansion (v) or (vi) is substituted into the relevant equation, &amp; recursion relations appear because the coefficients $a_{m}$ ($m = 0, 1, \dots, M$) are then calculated. However, we may find examples where $M$ takes a negative value. To avoid singularities for $Y \to 0$ in that case ($-1 \le Y \le 1$), the series expansion (v) [handwritten: (iii)] must be changed. As an obvious choice, we introduce
+$$
+\left(\sum_{m=0}^{M} a_{m} Y^{m}\right)^{-1} \quad \text{with } M' = -M \; (&gt; 0) \qquad \text{--- (vi)}
+$$
+In principle, an infinite value for $M$ is also allowed. It can be used in those cases where a finite value of $M$ does not lead to a solution. But such …<em>[bottom line clipped in scan]</em>.</p>
+        </section><section id="derivation-of-kdv-equation-from-plasma" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Derivation of KDV equation from plasma.</span><a class="sec-link" href="#derivation-of-kdv-equation-from-plasma" aria-label="Link to this section">#</a></h2>
+          <ol class="note-list"><li>Continuity equation (conservation of mass):
+$$
+\frac{\partial n_{i}}{\partial t} + \frac{\partial(n_{i} u_{i})}{\partial x} = 0. \qquad \text{--- (1)}
+$$</li><li>Momentum equation (conservation field of force):
+$$
+\frac{\partial u_{i}}{\partial t} + \underbrace{u_{i}\frac{\partial u_{i}}{\partial x}}_{\text{non linear}} = -\frac{\partial\phi}{\partial x} \qquad \text{--- (2)}
+$$</li><li>Poisson equation [handwritten: Poission eq<sup>n]</sup>:
+$$
+\frac{\partial^{2}\phi}{\partial x^{2}} = \underbrace{e^{\phi}}_{\text{non linear}} - n_{i} \qquad \text{--- (3)}
+$$</li></ol>
+<p>where
+$$\begin{aligned}
+n_{i} &amp;\longrightarrow \text{density}, \\
+u_{i} &amp;\longrightarrow \text{velocity}, \\
+\phi  &amp;\longrightarrow \text{potential function}.
+\end{aligned}$$
+<em>(Margin note, translated from Bengali: [In the system, if we consider the electrons to be stationary, the ions move and the electrons form a neutral (handwritten: natural) cloud.])</em></p>
+<p>Let at equilibrium, $\phi = 0$, $n_{i} = 1$, $u_{i} = 0$.</p>
+<p>Then after perturbation we get another function,
+$$\begin{aligned}
+\phi &amp;= 0 + \bar{\phi}, \\
+n_{i} &amp;= 1 + \bar{n}_{i}, \\
+u_{i} &amp;= 0 + \bar{u}_{i}, \\
+n_{i} u_{i} &amp;= \bar{u}_{i} + \bar{n}_{i} \bar{u}_{i}.
+\end{aligned}$$
+<em>(Margin note, translated from Bengali: [To see how the wave behaves, we are linearising; therefore the nonlinear term is cancelled out.])</em></p>
+<p>Now, we linearised the system, we get
+$$\begin{aligned}
+\frac{\partial \bar{n}_{i}}{\partial t} + \frac{\partial \bar{u}_{i}}{\partial x} &amp;= 0 \qquad \text{--- (4)} \\
+\frac{\partial \bar{u}_{i}}{\partial t} &amp;= -\frac{\partial \bar{\phi}}{\partial x}
+\end{aligned}$$
+with the expansion $e^{\bar{\phi}} = 1 + \bar{\phi} + \dfrac{\bar{\phi}^{2}}{2!} + \cdots$.</p>
+<p>Now, from (3),
+$$
+\frac{\partial^{2} \bar{\phi}}{\partial x^{2}} = \bar{\phi} - \bar{n}_{i} \qquad \left[\because 1 + \bar{\phi} - n_{i} = 1 + \bar{\phi} - 1 - \bar{n}_{i}\right].
+$$
+Let us assume that the all perturbed quantities are of the form $e^{i(kx - \omega t)}$.</p>
+<p>Suppose,
+$$
+\bar{n}_{i} = n_{0} e^{i(kx - \omega t)}, \qquad \bar{u}_{i} = u_{0} e^{i(kx - \omega t)}.
+$$
+Then
+$$\begin{aligned}
+\frac{\partial \bar{n}_{i}}{\partial t} &amp;= n_{0}(-i\omega)e^{i(kx - \omega t)} = -i\omega \bar{n}_{i}, \\
+\frac{\partial}{\partial t} &amp;\Longleftrightarrow -i\omega, \\
+\frac{\partial}{\partial x} &amp;\longrightarrow ik \implies \frac{\partial^{2}}{\partial x^{2}} \longrightarrow -k^{2}.
+\end{aligned}$$</p>
+<p>Now from (4),
+$$\begin{aligned}
+-i\omega \bar{n}_{i} + ik\bar{u}_{i} &amp;= 0 \\
+\implies -i\omega \bar{u}_{i} + ik\bar{\phi} &amp;= 0 \\
+\implies -k^{2}\bar{\phi} &amp;= \bar{\phi} - \bar{n}_{i} \\
+\implies \bar{n}_{i} - (k^{2} + 1)\bar{\phi} &amp;= 0 \qquad \text{[handwritten first term appears as $\bar{\phi}$]}.
+\end{aligned}$$
+<em>Margin note:</em> $AX = 0$, $X = A^{-1}O = 0$; $A \to$ zero then whole space will $0$. $|A| = 0$ for nonzero solution. $|A| \ne 0$ for zero sol<sup>n</sup>.</p>
+<p>Now, for solution:
+$$\begin{aligned}
+\begin{vmatrix}
+-i\omega &amp; ik &amp; 0 \\
+0 &amp; -i\omega &amp; ik \\
+1 &amp; 0 &amp; -k^{2} - 1
+\end{vmatrix} &amp;= 0 \\
+\implies +\omega^{2}(k^{2} + 1) + i^{2}k^{2} &amp;= 0 \\
+\implies \omega^{2} = \frac{k^{2}}{k^{2} + 1} &amp;\implies \boxed{\omega = \pm\frac{k}{\sqrt{k^{2} + 1}}}
+\end{aligned}$$
+<em>(Margin note, translated from Bengali: [This will be the pattern of the wave that is formed.])</em></p>
+<p>where $\omega \to$ angular frequency, $k \to$ wave number.</p>
+<p><em>Margin note:</em> $\dfrac{\omega}{k} \to$ phase velocity, $\dfrac{\omega}{k} = 1 - \dfrac{k^{2}}{2} + \cdots$.</p>
+<p>Now,
+$$\begin{aligned}
+\omega &amp;= k(1 + k^{2})^{-1/2} \\
+       &amp;= k\!\left[1 - \frac{1}{2}k^{2} + \cdots\right] \\
+       &amp;= k - \frac{k^{3}}{2} + \cdots \qquad \text{(relation is linear between $\omega$ \&amp; $k$)}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+kx - \omega t &amp;= kx - \left(k - \frac{1}{2}k^{3}\right)t \\
+            &amp;= k(x - t) + \frac{1}{2}k^{3}t.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\xi &amp;= k(x - t) \longrightarrow \xi = \varepsilon^{1/2}(x - t), \\
+\tau &amp;= k^{3}t \longrightarrow \tau = \varepsilon^{3/2}t
+\end{aligned}$$
+  $\left[\text{Putting } k = \sqrt{\varepsilon},\; \varepsilon \to \text{very small}\right]$.</p>
+<p>$$
+\left.\begin{aligned}
+\xi &amp;= \sqrt{\varepsilon}(x - vt) \\
+\tau &amp;= \varepsilon^{3/2}t
+\end{aligned}\right\} \quad \text{Independent Variable Transformation.}
+$$
+<em>Margin notes:</em></p>
+<ul class="note-list"><li>[Translated from Bengali: We are changing the coordinates of the model:] $(x, t) \mapsto (\xi, \tau)$.</li><li>$\varepsilon$ is not arbitrary; for different waves (perturbed quantity), we get values depending upon physics.</li><li>We also perturb the dependent variables, not the independent variables $x$ &amp; $t$.</li></ul>
+<p>Previous: This whole expression is for describing why this transformation we take, i.e., that dispersion relation showing us …</p>
+<p>$$\begin{aligned}
+n_{i} &amp;= 1 + \varepsilon n_{i}^{(1)} + \varepsilon^{2} n_{i}^{(2)} + \cdots, \\
+u_{i} &amp;= \varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots, \\
+\phi  &amp;= \varepsilon \phi^{(1)} + \varepsilon^{2} \phi^{(2)} + \cdots.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\frac{\partial}{\partial x} &amp;= \frac{\partial}{\partial\xi}\cdot\frac{\partial\xi}{\partial x} = \sqrt{\varepsilon}\frac{\partial}{\partial\xi}, \\
+\frac{\partial}{\partial t} &amp;= \frac{\partial}{\partial\xi}\cdot\frac{\partial\xi}{\partial t} + \frac{\partial}{\partial\tau}\cdot\frac{\partial\tau}{\partial t} = -v\sqrt{\varepsilon}\frac{\partial}{\partial\xi} + \varepsilon^{3/2}\frac{\partial}{\partial\tau}.
+\end{aligned}$$
+Using $\xi = \sqrt{\varepsilon}(x - vt)$ &amp; $\tau = \varepsilon^{3/2}t$, equations (1), (2), (3) are of the form:</p>
+<ul class="note-list"><li>$\dfrac{\partial n_{i}}{\partial t} + \dfrac{\partial(n_{i} u_{i})}{\partial x} = 0 \implies -v\sqrt{\varepsilon}\dfrac{\partial n_{i}}{\partial\xi} + \varepsilon^{3/2}\dfrac{\partial n_{i}}{\partial\tau} + \sqrt{\varepsilon}\dfrac{\partial(n_{i} u_{i})}{\partial\xi} = 0$
+$$
+\implies -v\frac{\partial n_{i}}{\partial\xi} + \varepsilon\frac{\partial n_{i}}{\partial\tau} + \frac{\partial(n_{i} u_{i})}{\partial\xi} = 0 \qquad \text{--- (7)}
+$$</li><li>$\dfrac{\partial u_{i}}{\partial t} + u_{i}\dfrac{\partial u_{i}}{\partial x} + \dfrac{\partial\phi}{\partial x} = 0 \implies -v\sqrt{\varepsilon}\dfrac{\partial u_{i}}{\partial\xi} + \varepsilon^{3/2}\dfrac{\partial u_{i}}{\partial\tau} + u_{i}\sqrt{\varepsilon}\dfrac{\partial u_{i}}{\partial\xi} + \sqrt{\varepsilon}\dfrac{\partial\phi}{\partial\xi} = 0$
+$$
+\implies \varepsilon\frac{\partial u_{i}}{\partial\tau} - v\frac{\partial u_{i}}{\partial\xi} + u_{i}\frac{\partial u_{i}}{\partial\xi} + \frac{\partial\phi}{\partial\xi} = 0. \qquad \text{--- (8)}
+$$</li><li>$\dfrac{\partial^{2}\phi}{\partial x^{2}} = e^{\phi} - n_{i} \implies (\sqrt{\varepsilon})^{2}\dfrac{\partial^{2}\phi}{\partial\xi^{2}} = e^{\phi} - n_{i}$
+$$
+\implies \varepsilon\frac{\partial^{2}\phi}{\partial\xi^{2}} = e^{\phi} - n_{i} \qquad \text{--- (9)}
+$$</li></ul>
+<p>(<em>Margin note:</em> $n_{i}$ will be perturbed by power series expansion.)
+$$\begin{aligned}
+n_{i} &amp;= 1 + \varepsilon n_{i}^{(1)} + \varepsilon^{2} n_{i}^{(2)} + \cdots, \\
+u_{i} &amp;= \varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots, \\
+n_{i} u_{i} &amp;= \varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots + \varepsilon^{2} n_{i}^{(1)} u_{i}^{(1)} + \varepsilon^{3} n_{i}^{(1)} u_{i}^{(2)} + \cdots.
+\end{aligned}$$
+From (7) (using $\dfrac{\partial(1)}{\partial\tau} = 0$):
+$$\begin{aligned}
+&amp;\varepsilon\cdot\frac{\partial}{\partial\tau}\!\left(1 + \varepsilon n_{i}^{(1)} + \varepsilon^{2} n_{i}^{(2)} + \cdots\right) - v\frac{\partial}{\partial\xi}\!\left(1 + \varepsilon n_{i}^{(1)} + \varepsilon^{2} n_{i}^{(2)} + \cdots\right) \\
+&amp;\quad + \frac{\partial}{\partial\xi}\!\left(\varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots + \varepsilon^{2} n_{i}^{(1)} u_{i}^{(1)} + \varepsilon^{3} n_{i}^{(1)} u_{i}^{(2)} + \cdots\right) = 0 \\
+\implies &amp;\varepsilon\!\left(\varepsilon\frac{\partial n_{i}^{(1)}}{\partial\tau} + \varepsilon^{2}\frac{\partial n_{i}^{(2)}}{\partial\tau} + \cdots\right) - v\!\left(\varepsilon\frac{\partial n_{i}^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial n_{i}^{(2)}}{\partial\xi} + \cdots\right) \\
+&amp;\quad + \left(\varepsilon\frac{\partial u_{i}^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial u_{i}^{(2)}}{\partial\xi} + \cdots + \varepsilon^{2}\frac{\partial n_{i}^{(1)} u_{i}^{(1)}}{\partial\xi} + \varepsilon^{3}\frac{\partial n_{i}^{(1)} u_{i}^{(2)}}{\partial\xi}\right) = 0 \\
+\implies &amp;\left(\varepsilon^{2}\frac{\partial n_{i}^{(1)}}{\partial\tau} + \varepsilon^{3}\frac{\partial n_{i}^{(2)}}{\partial\tau} + \cdots - v\varepsilon\frac{\partial n_{i}^{(1)}}{\partial\xi} - v\varepsilon^{2}\frac{\partial n_{i}^{(2)}}{\partial\xi} + \cdots + \varepsilon\frac{\partial u_{i}^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial u_{i}^{(2)}}{\partial\xi} + \varepsilon^{2}\frac{\partial n_{i}^{(1)} u_{i}^{(1)}}{\partial\xi} + \cdots\right) = 0.
+\end{aligned}$$</p>
+<p>Equating coefficients of this equation, we get:
+$$
+\varepsilon\!\left(-v\frac{\partial n_{i}^{(1)}}{\partial\xi} + \frac{\partial u_{i}^{(1)}}{\partial\xi}\right) + \varepsilon^{2}\!\left(\frac{\partial n_{i}^{(1)}}{\partial\tau} - v\frac{\partial n_{i}^{(2)}}{\partial\xi} + \frac{\partial u_{i}^{(2)}}{\partial\xi} + \frac{\partial n_{i}^{(1)} u_{i}^{(1)}}{\partial\xi}\right) + O(\varepsilon^{3}) = 0 \qquad \text{--- (10)}
+$$
+From (8):
+$$\begin{aligned}
+&amp;\varepsilon\cdot\frac{\partial}{\partial\tau}\!\left(\varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots\right) - v\frac{\partial}{\partial\xi}\!\left(\varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots\right) \\
+&amp;\quad + \left(\varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots\right)\frac{\partial}{\partial\xi}\!\left(\varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots\right) + \frac{\partial}{\partial\xi}\!\left(\varepsilon\phi^{(1)} + \varepsilon^{2}\phi^{(2)} + \cdots\right) = 0 \\
+\implies &amp;\varepsilon\!\left(\varepsilon\frac{\partial u_{i}^{(1)}}{\partial\tau} + \varepsilon^{2}\frac{\partial u_{i}^{(2)}}{\partial\tau} + \cdots\right) - v\!\left(\varepsilon\frac{\partial u_{i}^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial u_{i}^{(2)}}{\partial\xi} + \cdots\right) \\
+&amp;\quad + \left(\varepsilon u_{i}^{(1)} + \varepsilon^{2} u_{i}^{(2)} + \cdots\right)\!\left(\varepsilon\frac{\partial u_{i}^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial u_{i}^{(2)}}{\partial\xi} + \cdots\right) + \left(\varepsilon\frac{\partial\phi^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial\phi^{(2)}}{\partial\xi} + \cdots\right) = 0 \\
+\implies &amp;\varepsilon^{2}\frac{\partial u_{i}^{(1)}}{\partial\tau} + \varepsilon^{3}\frac{\partial u_{i}^{(2)}}{\partial\tau} + \cdots - v\varepsilon\frac{\partial u_{i}^{(1)}}{\partial\xi} - v\varepsilon^{2}\frac{\partial u_{i}^{(2)}}{\partial\xi} \\
+&amp;\quad + \varepsilon^{2} u_{i}^{(1)}\frac{\partial u_{i}^{(1)}}{\partial\xi} + \varepsilon^{3} u_{i}^{(1)}\frac{\partial u_{i}^{(2)}}{\partial\xi} + \varepsilon^{3} u_{i}^{(2)}\frac{\partial u_{i}^{(1)}}{\partial\xi} + \cdots + \varepsilon\frac{\partial\phi^{(1)}}{\partial\xi} + \varepsilon^{2}\frac{\partial\phi^{(2)}}{\partial\xi} + \cdots = 0 \\
+\implies &amp;\varepsilon\!\left(-v\frac{\partial u_{i}^{(1)}}{\partial\xi} + \frac{\partial\phi^{(1)}}{\partial\xi}\right) + \varepsilon^{2}\!\left(\frac{\partial u_{i}^{(1)}}{\partial\tau} - v\frac{\partial u_{i}^{(2)}}{\partial\xi} + u_{i}^{(1)}\frac{\partial u_{i}^{(1)}}{\partial\xi} + \frac{\partial\phi^{(2)}}{\partial\xi}\right) + O(\varepsilon^{3}) = 0. \qquad \text{--- (11)}
+\end{aligned}$$
+From (9):
+$$
+\varepsilon\frac{\partial^{2}}{\partial\xi^{2}}\!\left(\varepsilon\phi^{(1)} + \varepsilon^{2}\phi^{(2)} + \cdots\right)
+$$
+<em>[End of PDF — derivation stops here at bottom of page 46.]</em></p>
+        </section>

@@ -1,0 +1,159 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Metric Space III</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> <strong><u><u>Convergence of a Sequence</u></u></strong></p>
+<p>A sequence of elements $x_1, x_2, \ldots, x_n, \ldots$ in a metric space $(X, \rho)$ is said to converge to an element $x \in X$ if the sequence of real numbers $\{\rho(x_n, x)\}$ converges to zero as $n \to \infty$. In this case we write
+\[
+    x_n \to x \text{ as } n \to \infty \qquad \text{or} \qquad \lim_{n \to \infty} x_n = x.
+\]
+We say that $\{x_n\}$ has $x$ as its limit.</p>
+<div class="thm-box"><strong>Theorem.</strong> If $x_n \to x$ as $n \to \infty$, then $x_{n_k} \to x$ as $k \to \infty$ where $\{x_{n_k}\}$ is a subsequence of $\{x_n\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $x_n \to x$ as $n \to \infty$, then for any $\varepsilon &gt; 0$ $\exists$ a positive integer $N$ such that
+$$\begin{aligned}
+    \rho(x_n, x) &amp;&lt; \varepsilon \quad \forall\, n \geqslant N \\
+    \text{i.e., } \rho(x_{n_k}, x) &amp;&lt; \varepsilon \quad \forall\, n_k \geqslant N \\
+    \text{i.e., } \rho(x_{n_k}, x) &amp;&lt; \varepsilon \quad \forall\, k \geqslant N'
+\end{aligned}$$
+<span class="ednote">[Ed.: Here $N' \in \mathbb{N}$ is chosen so that $n_k \geqslant N$ for all $k \geqslant N'$; since $\{n_k\}$ is a strictly increasing sequence of positive integers, $n_k \geqslant k$, so $N' = N$ suffices.]</span>
+So, $\rho(x_{n_k}, x) \to 0$ as $k \to \infty$,
+\[
+    \text{i.e., } x_{n_k} \to x \text{ as } k \to \infty. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If $x_n \to x_0$ &amp; $y_n \to y_0$ as $n \to \infty$, then
+\[
+    \rho(x_n, y_n) \to \rho(x_0, y_0) \text{ as } n \to \infty.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any four elements $x, y, z, w$ in any metric space $(X, \rho)$, we have
+
+
+
+\[
+    |\rho(x, y) - \rho(z, w)| \leqslant \rho(x, z) + \rho(y, w)
+\]
+<span class="ednote">[Ed.: Follows from applying the triangle inequality twice: $\rho(x,y) \leqslant \rho(x,z) + \rho(z,w) + \rho(w,y)$ and $\rho(z,w) \leqslant \rho(z,x) + \rho(x,y) + \rho(y,w)$, together with symmetry.]</span>
+
+So we can write,
+$$
+    |\rho(x_n, y_n) - \rho(x_0, y_0)| \leqslant \rho(x_n, x_0) + \rho(y_n, y_0)
+$$
+
+Since $x_n \to x_0$ as $n \to \infty$, then for any $\varepsilon &gt; 0$ $\exists\, N_1 \in \mathbb{N}$ such that
+\[
+    \rho(x_n, x_0) &lt; \frac{\varepsilon}{2} \quad \forall\, n \geqslant N_1
+\]
+
+Again since $y_n \to y_0$ as $n \to \infty$, then for any $\varepsilon &gt; 0$ $\exists\, N_2 \in \mathbb{N}$ such that
+\[
+    \rho(y_n, y_0) &lt; \frac{\varepsilon}{2} \quad \forall\, n \geqslant N_2
+\]
+
+Choose $N = \max\{N_1, N_2\}$.
+
+Then from (1), we have
+$$\begin{aligned}
+    |\rho(x_n, y_n) - \rho(x_0, y_0)| &amp;\leqslant \rho(x_n, x_0) + \rho(y_n, y_0) \\
+    &amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \quad \forall\, n \geqslant N
+\end{aligned}$$
+\[
+    \text{i.e., } |\rho(x_n, y_n) - \rho(x_0, y_0)| &lt; \varepsilon \quad \forall\, n \geqslant N.
+\]
+\[
+    \therefore\; \rho(x_n, y_n) \to \rho(x_0, y_0) \text{ as } n \to \infty. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> A convergent sequence $\{x_n\}$ can have only one limit, i.e., if $x_n \to x_0$ &amp; $x_n \to x_0'$, then $x_0 = x_0'$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $x_n \to x_0$ &amp; $x_n \to x_0'$ as $n \to \infty$, then for any $\varepsilon &gt; 0$ $\exists\, N_1$ &amp; $N_2 \in \mathbb{N}$ such that
+
+
+
+\[
+    \rho(x_n, x_0) &lt; \frac{\varepsilon}{2} \quad \forall\, n \geqslant N_1
+\]
+\[
+    \&amp; \quad \rho(x_n, x_0') &lt; \frac{\varepsilon}{2} \quad \forall\, n \geqslant N_2
+\]
+
+Choose $N = \max\{N_1, N_2\}$.
+
+Now,
+$$\begin{aligned}
+    0 \leqslant \rho(x_0, x_0') &amp;\leqslant \rho(x_0, x_n) + \rho(x_n, x_0') \\
+    &amp;= \rho(x_n, x_0) + \rho(x_n, x_0') \qquad (\because \text{By symmetry}) \\
+    &amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \quad \forall\, n \geqslant N \\
+    \Rightarrow 0 \leqslant \rho(x_0, x_0') &amp;&lt; \varepsilon
+\end{aligned}$$
+Since $\varepsilon &gt; 0$ is arbitrary, then
+$$\begin{aligned}
+    \rho(x_0, x_0') &amp;= 0 \\
+    \Rightarrow x_0 &amp;= x_0' \qquad (\text{By Identity}). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If a sequence $\{x_n\}$ converges to $x$ in a metric space $(X, \rho)$, then $\{x_n\}$ is bounded in the sense that for every fixed element $\alpha$ of $X$, the sequence of non-negative real numbers $\{\rho(x_n, \alpha)\}$ is bounded.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $x_n \to x$ as $n \to \infty$. So,
+\[
+    \rho(x_n, x) \to 0 \text{ as } n \to \infty, \text{ i.e.,}
+\]
+$\{\rho(x_n, x)\}$ is bounded. Then $\exists$ $K &gt; 0$ <span class="ednote">[Ed.: The original handwritten line has a crossed-out word immediately before $K &gt; 0$; the intended phrasing is “$\exists\, K &gt; 0$”.]</span> such that
+\[
+    \rho(x_n, x) \leqslant K \quad \forall\, n \in \mathbb{N}.
+\]
+
+
+
+Now, for all $n \in \mathbb{N}$,
+$$\begin{aligned}
+    \rho(x_n, \alpha) &amp;\leqslant \rho(x_n, x) + \rho(x, \alpha) \qquad [\text{By Triangle inequality}] \\
+    &amp;\leqslant K + \rho(x, \alpha) \\
+    &amp;= K_1 \text{ (say)} \\
+    \Rightarrow \rho(x_n, \alpha) &amp;\leqslant K_1 \quad \forall\, n \in \mathbb{N}.
+\end{aligned}$$
+Hence the sequence $\{\rho(x_n, \alpha)\}$ is bounded. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> A sequence $x_n \to x$ as $n \to \infty$ in the metric space $C[a, b]$ if &amp; only if the corresponding sequence of real-valued functions $\{x_n(t)\}$ converges uniformly to $x(t)$ on $[a, b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <span class="ednote">[Ed.: The metric on $C[a,b]$ used here is the standard supremum (uniform) metric $\rho(x, y) = \sup_{a \leqslant t \leqslant b} |x(t) - y(t)|$.]</span>
+Suppose that $x_n \to x$ as $n \to \infty$. Then for any $\varepsilon &gt; 0$, $\exists$ a positive integer $N$ such that
+$$\begin{aligned}
+    \rho(x_n, x) &amp;&lt; \varepsilon \quad \forall\, n \geqslant N \\
+    \text{i.e., } \sup_{a \leqslant t \leqslant b} |x_n(t) - x(t)| &amp;&lt; \varepsilon \quad \forall\, n \geqslant N \\
+    \text{i.e., } |x_n(t) - x(t)| &amp;&lt; \varepsilon \quad \forall\, t \in [a, b] \text{ \&amp; } \forall\, n \geqslant N
+\end{aligned}$$
+This implies that, the sequence $\{x_n(t)\}$ converges uniformly to $x(t)$ on $[a, b]$.
+
+
+
+
+Conversely suppose $\{x_n(t)\}$ converges uniformly to $x(t)$ on $[a, b]$.
+
+Then for any $\varepsilon &gt; 0$, $\exists\, N \in \mathbb{N}$ such that
+\[
+    |x_n(t) - x(t)| &lt; \frac{\varepsilon}{2} \quad \forall\, n \geqslant N \text{ \&amp; } \forall\, t \in [a, b].
+\]
+So,
+$$\begin{aligned}
+    \sup_{a \leqslant t \leqslant b} |x_n(t) - x(t)| &amp;\leqslant \frac{\varepsilon}{2} &lt; \varepsilon \quad \forall\, n \geqslant N \\
+    \Rightarrow \rho(x_n, x) &amp;&lt; \varepsilon \quad \forall\, n \geqslant N \\
+    \Rightarrow \rho(x_n, x) &amp;\to 0 \text{ as } n \to \infty. \\
+    \therefore\; x_n &amp;\to x \text{ as } n \to \infty. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> A necessary &amp; sufficient condition that a sequence $\{x_n\}$ of points of $X$ converges to $x \in X$ is that every neighbourhood $S(x, r)$ of $x$ contains all the points of the sequence except perhaps a finite number.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $x_n \to x$ as $n \to \infty$.
+
+Choose $r &gt; 0$ be arbitrary.
+
+Let $\varepsilon &gt; 0$ be such that $0 &lt; \varepsilon &lt; r$. Then for this $\varepsilon &gt; 0$, $\exists\, N \in \mathbb{N}$ such that
+$$\begin{aligned}
+    \rho(x_n, x) &amp;&lt; \varepsilon &lt; r \quad \forall\, n \geqslant N \\
+    \Rightarrow \rho(x_n, x) &amp;&lt; r \quad \forall\, n \geqslant N \\
+    \therefore\; x_n &amp;\in S(x, r) \quad \forall\, n \geqslant N.
+\end{aligned}$$
+
+
+
+Since $r &gt; 0$ be arbitrary, every neighbourhood $S(x, r)$ of $x$ contains all the points of $\{x_n\}$ except perhaps a finite number.
+
+Conversely suppose the condition holds.
+
+Choose $\varepsilon &gt; 0$ be arbitrary &amp; consider the open spheres $S(x, \varepsilon)$ <span class="ednote">[Ed.: Original writes plural “open spheres”; should be singular “open sphere”.]</span>. Then $\exists\, N \in \mathbb{N}$ such that
+$$\begin{aligned}
+    x_n &amp;\in S(x, \varepsilon) \quad \forall\, n \geqslant N \\
+    \Rightarrow \rho(x_n, x) &amp;&lt; \varepsilon \quad \forall\, n \geqslant N \\
+    \Rightarrow \rho(x_n, x) &amp;\to 0 \text{ as } n \to \infty.
+\end{aligned}$$
+So, $x_n \to x$ as $n \to \infty$. <span class="qed">□</span></div>
+        </section>

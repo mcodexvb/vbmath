@@ -1,0 +1,439 @@
+<section id="smooth-functions-real-analyticity-and-taylor-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Smooth Functions, Real Analyticity, and Taylor's Theorem</span><a class="sec-link" href="#smooth-functions-real-analyticity-and-taylor-s-theorem" aria-label="Link to this section">#</a></h2>
+          <p> Smooth Manifolds, Tangent Spaces, Tensors,<br>
+  Differential Forms &amp; de Rham Cohomology<br>
+   M.Sc. Lecture Notes (BP Sir) — Faithful Transcription of <code>BP-1.pdf</code> (pp. 1–59)<br>
+  </p><div class="thm-box"><strong>Definition (Homeomorphism).</strong> Let $(X,\tau_X)$ and $(Y,\tau_Y)$ be topological spaces. A map $f : (X,\tau_X) \to (Y,\tau_Y)$ is called a <em>homeomorphism</em> if $f$ is bijective and bicontinuous (i.e., both $f$ and $f^{-1}$ are continuous).</div>
+<div class="thm-box"><strong>Definition (Diffeomorphism).</strong> A map $f : (X,\tau_X) \to (Y,\tau_Y)$ (between open subsets of Euclidean spaces / smooth manifolds) is called a <em>diffeomorphism</em> if $f$ is bijective, continuously differentiable, and $f^{-1}$ is also continuously differentiable (or smooth, i.e., $C^\infty$, in the smooth category).</div>
+<div class="thm-box"><strong>Definition ($C^k$-functions and $C^\infty$-functions).</strong> Let $f : U \to \mathbb{R}$ be a function where $U \subseteq \mathbb{R}^n$ is an open set, and let $p = (p^1, p^2, \ldots, p^n) \in U$. Then $f$ is said to be a <em>$C^k$-function at $p$</em> if all its partial derivatives
+\[
+  \frac{\partial^j f}{\partial x^{i_1}\partial x^{i_2}\cdots \partial x^{i_j}}
+\]
+at $p$ of all orders $j \le k$ exist and are continuous at $p$.
+
+
+<ul class="note-list"><li>A $C^k$-function at $p$ is also a $C^{k-1}$-function at $p$.</li><li>If $f : U \to \mathbb{R}$ is $C^k$ at $p$ for all $k \ge 0$, then $f$ is called a <em>$C^\infty$-function at $p$</em> (also called a <em>smooth function</em>).</li><li>A $C^0$-function means $f$ is defined and continuous.</li></ul></div>
+<div class="thm-box"><strong>Example (Non-$C^1$ and $C^1$-but-not-$C^2$ functions on $\mathbb{R}$; p. 2).</strong> Let $f : U \to \mathbb{R}$ where $U = \mathbb{R}$ is an open set, and $p \in U$ ($n=1$).
+
+
+
+  
+
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig1.svg" alt="Figure 1 in Manifold Theory Differential Forms" width="181" height="41" loading="lazy" decoding="async"></figure><ol class="note-list"><li>Consider $f(x) = x^{1/3}$ on $U = \mathbb{R}$.
+  
+
+<ul class="note-list"><li>$f$ is a $C^0$-function on $U$.</li><li>For $x \neq 0$, $f'(x) = \frac{1}{3}x^{-2/3} = \frac{1}{3x^{2/3}}$.</li><li>At $x = 0$,
+    \[
+      f'(0) = \lim_{h\to 0}\frac{f(0+h)-f(0)}{h} = \lim_{x\to 0}\frac{f(x)-f(0)}{x-0} = \lim_{x\to 0} x^{-2/3},
+    \]
+    which is undefined (diverges to $+\infty$). So $f$ is <em>not</em> a $C^1$-function on $U$.</li><li>Also $f''(x) = \frac{1}{3}\bigl(-\frac{2}{3}\bigr)x^{-5/3}$ for $x \neq 0$, and $f''(0)$ is undefined.</li></ul></li><li>Consider $g : U \to \mathbb{R}$ defined by
+  \[
+    g(x) = \int_0^x f(t)\,dt = \int_0^x t^{1/3}\,dt = \frac{3}{4}x^{4/3},
+  \]
+  so that $g'(x) = f(x)$. Then $g$ is a $C^1$-function (as well as $C^0$-function), since $g'$ exists and is continuous at each $x \in U$. However, $g''(x)$ exists and is continuous only for $x \neq 0$ (undefined at $x=0$), so $g$ is <em>not</em> a $C^2$-function on $U$.</li></ol></div>
+<div class="thm-box"><strong>Definition (Real Analytic Function; p. 3).</strong> Let $f : U \to \mathbb{R}$ be a function where $U \subseteq \mathbb{R}$ is an open set. Then $f$ is said to be a <em>real-analytic function at $p \in U$</em> if $f$ is a $C^\infty$-function at $p$ and $f$ is equal to its power series expansion in a neighborhood of $p$:
+\[
+  \boxed{f(x) = \sum_{n=0}^{\infty} a_n (x - p)^n}, \qquad \boxed{a_n = \frac{f^{(n)}(p)}{n!}}.
+\]
+Any polynomial, $\sin x$, $\cos x$, and $e^x$ are real analytic functions.</div>
+<div class="thm-box thm-notebox"><strong>Note (Not all $C^\infty$-functions are real-analytic; p. 3).</strong> 
+The lecture writes
+\[
+  f(x) = \begin{cases} e^{-1/x}, &amp; x \neq 0, \\ 0, &amp; x = 0, \end{cases}
+\]
+with $p = 0$, arguing that $f^{(n)}(0) = 0$ for all $n = 0,1,2,\ldots$, so $a_n = 0$ and the Taylor series is identically $0 = \sum_{n=0}^\infty 0\cdot(x-0)^n$, whereas $f$ is not the zero function.
+<p> 
+<em>Editorial correction:</em> For $e^{-1/x}$, the left-hand limit as $x \to 0^-$ is $+\infty$, so one must restrict to $x &gt; 0$ (setting $f(x) = 0$ for $x \le 0$), or use $f(x) = e^{-1/x^2}$ for $x \neq 0$ and $f(0) = 0$. With either correction, $f$ is genuinely $C^\infty$ on $\mathbb{R}$ with $f^{(n)}(0) = 0$ for all $n \ge 0$, yet not real-analytic at $0$.
+</p></div>
+<div class="thm-box"><strong>Definition (Star-Shaped Set; pp. 3–4).</strong> Let $S \subseteq \mathbb{R}^n$. Then $S$ is called <em>star-shaped with respect to a point $p \in S$</em> if any point $x \in S$ can be joined to $p$ by a straight line segment lying entirely in $S$. Every convex set is star-shaped, but not every star-shaped set is convex.</div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig2.svg" alt="Star-shaped and non-convex sets (source pp.&amp;nbsp;3&amp;ndash;4)." width="507" height="140" loading="lazy" decoding="async"><figcaption>Star-shaped and non-convex sets (source pp. 3–4).</figcaption></figure>
+<div class="thm-box"><strong>Theorem (Taylor's Theorem with Remainder; p. 4).</strong> Let $f$ be a $C^\infty$-function on an open set $U \subseteq \mathbb{R}^n$ which is star-shaped with respect to a point $p = (p^1, p^2, \ldots, p^n) \in U$. Then there exist $C^\infty$-functions $g_1, \ldots, g_n$ on $U$ such that
+\[
+  f(x) = f(p) + \sum_{i=1}^n g_i(x)\,(x^i - p^i),
+\]
+where $g_i(p) = \dfrac{\partial f}{\partial x^i}(p)$. (For the remainder form, $g_i(x) = \int_0^1 \frac{\partial f}{\partial x^i}(p + t(x-p))\,dt$.)</div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig3.svg" alt="Geometric motivation of tangent lines, tangent planes, and tangent vectors on a sphere (source p.&amp;nbsp;4). Bengali margin note (p.&amp;nbsp;4) translated: &amp;ldquo;Cu" width="591" height="109" loading="lazy" decoding="async"><figcaption>Geometric motivation of tangent lines, tangent planes, and tangent vectors on a sphere (source p. 4). <em>Bengali margin note (p. 4) translated:</em> “Cutting the surface with a plane at point $p$ yields circles on the surface; each circle contains $p$.”</figcaption></figure>
+        </section><section id="tangent-space-germs-and-point-derivations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Tangent Space, Germs, and Point-Derivations</span><a class="sec-link" href="#tangent-space-germs-and-point-derivations" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Tangent Space $T_p(\mathbb{R}^n)$; p. 5).</strong> The collection of all tangent vectors (arrows) in $\mathbb{R}^n$ emanating from $p$ is called the <em>tangent space at $p$ in $\mathbb{R}^n$</em>, denoted $T_p(\mathbb{R}^n)$.
+
+
+<ul class="note-list"><li>$T_p(\mathbb{R}^n)$ is a vector space, identified with $\mathbb{R}^n$, so $\dim T_p(\mathbb{R}^n) = \dim(\mathbb{R}^n) = n$.</li><li>Standard basis of $\mathbb{R}^n$: $\beta = \{e_1, e_2, \ldots, e_n\}$, where $e_i$ has $1$ in the $i$-th entry and $0$ elsewhere.</li><li>Any $v \in T_p(\mathbb{R}^n)$ is written $v = (v^1, v^2, \ldots, v^n)^T = \sum_{i=1}^n v^i e_i$.</li></ul></div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig4.svg" alt="Tangent vectors emanating from p (source p.&amp;nbsp;5)." width="431" height="151" loading="lazy" decoding="async"><figcaption>Tangent vectors emanating from $p$ (source p. 5).</figcaption></figure>
+<div class="thm-box"><strong>Definition (Directional Derivative $D_v$; pp. 5–6).</strong> Let $f : \mathbb{R}^n \to \mathbb{R}$ be a $C^\infty$-function in a neighborhood of $p = (p^1, \ldots, p^n) \in \mathbb{R}^n$, and let $v = (v^1, \ldots, v^n) \in \mathbb{R}^n$. Parametrize the line through $p$ in direction $v$ by
+\[
+  C(t) = p + vt = (p^1 + tv^1,\, p^2 + tv^2,\, \ldots,\, p^n + tv^n).
+\]
+The <em>directional derivative of $f$ in the direction $v$ at $p$</em> is defined by
+\[
+  D_v f = \lim_{t\to 0}\frac{f(C(t)) - f(p)}{t}
+        = \lim_{t\to 0}\frac{f(p+vt) - f(p)}{t}
+        = \left.\frac{d}{dt} f(C(t))\right|_{t=0}.
+\]
+By the chain rule, since $x^i = p^i + tv^i$ gives $\dfrac{dx^i}{dt}(0) = v^i$,
+\[
+  D_v f = \sum_{i=1}^n \frac{\partial f}{\partial x^i}(p)\,\frac{dx^i}{dt}(0)
+        = \sum_{i=1}^n v^i \frac{\partial f}{\partial x^i}(p) \in \mathbb{R}.
+\]
+Hence $D_v$ is a differential operator:
+\[
+  D_v = \left.\sum_{i=1}^n v^i \frac{\partial}{\partial x^i}\right|_{x=p}.
+\]</div>
+<div class="thm-box"><strong>Definition (Germs of Functions $C_p^\infty(\mathbb{R}^n)$; pp. 6–7).</strong> Let $S = \{(f, U) : U \text{ is a neighborhood of } p,\ f \in C^\infty(U)\}$. Define a relation $\sim$ on $S$ by
+\[
+  (f, U) \sim (g, V) \iff \exists\text{ an open set } W \subseteq U \cap V \text{ containing } p \text{ such that } f = g \text{ on } W.
+\]
+Then $\sim$ is an equivalence relation. The equivalence class $[(f,U)]$ (or $[f]$) is called the <em>germ of $f$ at $p$</em>. The collection of all germs of $C^\infty$-functions at $p$ is denoted
+\[
+  C_p^\infty(\mathbb{R}^n) \quad\text{or simply}\quad C_p^\infty = \{[f] : [f] \text{ is an equivalence class of } f\}.
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig5.svg" alt="Equivalence relation defining germs of smooth functions at p (source pp.&amp;nbsp;6&amp;ndash;7)." width="414" height="117" loading="lazy" decoding="async"><figcaption>Equivalence relation defining germs of smooth functions at $p$ (source pp. 6–7).</figcaption></figure>
+<div class="thm-box"><strong>Example (p. 7).</strong> Let $f(x) = \dfrac{1}{1-x}$ on $\mathbb{R}\setminus\{1\}$ and $g(x) = 1 + x + x^2 + x^3 + \cdots$ on $(-1,1)$. Then $f = g$ on $(-1,1)$. For any $p \in (-1,1)$, $(f, \mathbb{R}\setminus\{1\}) \sim (g, (-1,1))$, so $f$ and $g$ have the same germ at $p$.</div>
+<div class="thm-box"><strong>Definition (Vector Space and Algebra; pp. 7–8).</strong> Let $(V, \oplus, \odot)$ be a vector space over a field $(F, +, \cdot)$ equipped with a multiplication $\times : V \times V \to V$ making $V$ a ring. If for all $u, v, w \in V$ and $c \in F$:
+
+
+<ol class="note-list"><li>$(u \times v) \times w = u \times (v \times w)$   (associativity),</li><li>$u \times (v \oplus w) = u \times v \oplus u \times w$ and $(u \oplus v) \times w = u \times w \oplus v \times w$   (distributivity),</li><li>$c \odot (u \times v) = (c \odot u) \times v = u \times (c \odot v)$   (homogeneity),</li></ol>
+
+
+then $V$ is called an <em>algebra</em> over $F$. In particular, $C_p^\infty$ is an algebra over $\mathbb{R}$ (checking vector space, ring, and (ii)–(iii) is left as an exercise).</div>
+<div class="thm-box"><strong>Definition (Point-Derivation and $D_p(\mathbb{R}^n)$; pp. 9–10).</strong> For every tangent vector $v \in T_p(\mathbb{R}^n)$, the directional derivative gives a well-defined $\mathbb{R}$-linear map $D_v : C_p^\infty \to \mathbb{R}$, $D_v([(f,U)]) = D_v f$, satisfying the <em>Leibniz rule</em>:
+\[
+  D_v(fg) = D_v(f)\,g(p) + f(p)\,D_v(g).
+\]
+In general, any $\mathbb{R}$-linear map $D : C_p^\infty \to \mathbb{R}$ satisfying the Leibniz rule is called a <em>derivation at $p$</em> (or <em>point-derivation</em> of $C_p^\infty$). The set of all derivations at $p$ is denoted
+\[
+  D_p(\mathbb{R}^n) = \{D : C_p^\infty \to \mathbb{R} \mid D \text{ is linear and satisfies the Leibniz rule}\}.
+\]</div>
+<div class="thm-box"><strong>Exercise (pp. 10, 19).</strong> Show that $D_p(\mathbb{R}^n)$ is a vector space over $\mathbb{R}$: if $D, D' \in D_p(\mathbb{R}^n)$ and $c \in \mathbb{R}$, then $D + D' \in D_p(\mathbb{R}^n)$ and $cD \in D_p(\mathbb{R}^n)$, with zero element $Z(f) = 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The sum of two linear maps is linear, and
+$$\begin{aligned}
+  (D + D')(fg) &amp;= D(fg) + D'(fg) \\
+               &amp;= f(p)D(g) + g(p)D(f) + f(p)D'(g) + g(p)D'(f) \\
+               &amp;= f(p)[D + D'](g) + [D + D'](f)\,g(p).
+\end{aligned}$$
+Similarly, $cD$ is linear and $(cD)(fg) = c[f(p)D(g) + g(p)D(f)] = f(p)(cD)(g) + (cD)(f)\,g(p)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (Derivation of a constant function; pp. 10–11).</strong> If $D$ is a point-derivation of $C_p^\infty$, then $D(c) = 0$ for any constant function $c$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Write $c = c\cdot 1$, where $1(x) = 1$ is the constant identity function. By linearity, $D(c) = c\,D(1)$. By the Leibniz rule,
+\[
+  D(1) = D(1\cdot 1) = D(1)\cdot 1 + 1\cdot D(1) = 2D(1) \implies D(1) = 0.
+\]
+Therefore $D(c) = c\cdot 0 = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Isomorphism $\phi : T_p(\mathbb{R}^n) \xrightarrow{\sim} D_p(\mathbb{R}^n)$; pp. 10–13).</strong> Define $\phi : T_p(\mathbb{R}^n) \to D_p(\mathbb{R}^n)$ by $\phi(v) = D_v = \left.\sum_{i=1}^n v^i \frac{\partial}{\partial x^i}\right|_p$. Then $\phi$ is an isomorphism of vector spaces.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>Linearity:</em> For $v_1, v_2 \in T_p(\mathbb{R}^n)$ and $c \in \mathbb{R}$,
+\[
+  \phi(v_1+v_2) = \left.\sum (v_1^i + v_2^i)\frac{\partial}{\partial x^i}\right|_p = \phi(v_1) + \phi(v_2), \qquad
+  \phi(cv) = \left.\sum cv^i \frac{\partial}{\partial x^i}\right|_p = c\phi(v).
+\]
+
+<em>Injectivity:</em> Suppose $v \in T_p(\mathbb{R}^n)$ and $\phi(v) = 0$, i.e., $D_v = 0$. Applying $D_v$ to the coordinate function $x^j$ gives
+\[
+  0 = D_v(x^j) = \sum_{i=1}^n v^i \frac{\partial x^j}{\partial x^i}(p) = \sum_{i=1}^n v^i \delta_i^j = v^j
+\]
+for all $j = 1, \ldots, n$. Thus $v = 0$, so $\ker\phi = \{0\}$ and $\phi$ is one-to-one.
+
+<em>Surjectivity:</em> Let $D \in D_p(\mathbb{R}^n)$ and let $(f, V)$ represent a germ in $C_p^\infty$. Shrinking $V$ if necessary, assume $V$ is an open ball centered at $p$ (hence convex and star-shaped).
+
+
+
+  
+
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig6.svg" alt="Figure 6 in Manifold Theory Differential Forms" width="140" height="60" loading="lazy" decoding="async"></figure>By Taylor's theorem with remainder, there exist $C^\infty$-functions $g_i$ on $V$ such that
+\[
+  f(x) = f(p) + \sum_{i=1}^n (x^i - p^i)\,g_i(x), \qquad g_i(p) = \frac{\partial f}{\partial x^i}(p).
+\]
+Applying $D$ and using $D(f(p)) = 0$ and $D(p^i) = 0$:
+$$\begin{aligned}
+  D(f) &amp;= D(f(p)) + \sum_{i=1}^n D\bigl((x^i - p^i)g_i\bigr) \\
+       &amp;= 0 + \sum_{i=1}^n D(x^i - p^i)\,g_i(p) + \sum_{i=1}^n (p^i - p^i)\,D(g_i) \\
+       &amp;= \sum_{i=1}^n D(x^i)\,\frac{\partial f}{\partial x^i}(p) = D_v f,
+\end{aligned}$$
+where $v = (D(x^1), D(x^2), \ldots, D(x^n)) \in T_p(\mathbb{R}^n)$. Hence $D = D_v = \phi(v)$, so $\phi$ is surjective. Therefore $\phi$ is an isomorphism. <span class="qed">□</span></div>
+<div class="thm-box thm-notebox"><strong>Note (Standard basis and margin notes; pp. 11, 13).</strong> 
+<em>Bengali margin note (p. 11) translated:</em> Beside $x = (x^1, \ldots, x^n) \in (?)$, the note remarks “whether $x^j$ belongs to it” (i.e., each coordinate projection $x^j : \mathbb{R}^n \to \mathbb{R}$ is a smooth function and represents a germ in $C_p^\infty$).
+<p>Since $\phi : v \mapsto D_v$ maps $e_i \mapsto \left.\frac{\partial}{\partial x^i}\right|_p$, the standard basis of $D_p(\mathbb{R}^n)$—and by identification also of $T_p(\mathbb{R}^n)$—is $\left\{\left.\frac{\partial}{\partial x^1}\right|_p, \left.\frac{\partial}{\partial x^2}\right|_p, \ldots, \left.\frac{\partial}{\partial x^n}\right|_p\right\}$.
+</p></div>
+        </section><section id="vector-fields-and-vector-fields-as-derivations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Vector Fields and Vector Fields as Derivations</span><a class="sec-link" href="#vector-fields-and-vector-fields-as-derivations" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Vector Field $\mathfrak{X}(U)$; pp. 13–15).</strong> Let $U$ be an open subset of $\mathbb{R}^n$. A <em>vector field</em> on $U$ is a function
+\[
+  X : U \to \bigcup_{p\in U} T_p(\mathbb{R}^n), \qquad X(p) = X_p \in T_p(\mathbb{R}^n).
+\]
+In the standard basis, $X_p = \sum_{i=1}^n a^i(p)\left.\frac{\partial}{\partial x^i}\right|_p$ with component functions $a^i : U \to \mathbb{R}$. If each $a^i$ is $C^\infty$ on $U$, then $X$ is called a <em>$C^\infty$-vector field</em>.
+
+
+<ul class="note-list"><li>$C^\infty(U)$ (or $\mathcal{F}(U)$) denotes the ring of $C^\infty$-functions on $U$.</li><li>$\mathfrak{X}(U)$ denotes the collection of all $C^\infty$-vector fields on $U$. It forms a <em>module</em> over the commutative ring $C^\infty(U)$ (with $(fX) = \sum_{i=1}^n (fa^i)\frac{\partial}{\partial x^i}$), and also a <em>vector space</em> over $\mathbb{R}$.</li></ul></div>
+<div class="thm-box"><strong>Example (p. 14).</strong> On $U = \mathbb{R}^2\setminus\{0\}$ with $p = (x,y)$,
+\[
+  X(p) = \frac{-y}{\sqrt{x^2+y^2}}\frac{\partial}{\partial x} + \frac{x}{\sqrt{x^2+y^2}}\frac{\partial}{\partial y}
+\]
+is a well-defined $C^\infty$-vector field with $a^1(p) = \frac{-y}{\sqrt{x^2+y^2}}$ and $a^2(p) = \frac{x}{\sqrt{x^2+y^2}}$.</div>
+<div class="thm-box"><strong>Definition (Derivation of an Algebra $\operatorname{Der}(A)$; p. 16).</strong> If $A$ is an algebra over a field $K$, a <em>derivation of $A$</em> is a $K$-linear map $D : A \to A$ satisfying
+\[
+  D(ab) = D(a)b + aD(b), \qquad \forall\, a, b \in A.
+\]
+The set of all derivations of $A$ forms a $K$-vector space denoted $\operatorname{Der}(A)$.</div>
+<div class="thm-box"><strong>Proposition (Vector fields as derivations; pp. 17–18).</strong> Let $X = \sum_{i=1}^n a^i\frac{\partial}{\partial x^i}$ be a $C^\infty$-vector field on an open set $U \subseteq \mathbb{R}^n$. Define $\Psi_X : C^\infty(U) \to C^\infty(U)$ by $\Psi_X(f) = Xf$, where $(Xf)(p) = X_p f = \sum_{i=1}^n a^i(p)\frac{\partial f}{\partial x^i}(p)$. Then $\Psi_X$ is $\mathbb{R}$-linear and satisfies the Leibniz rule:
+\[
+  \Psi_X(fg) = \Psi_X(f)\,g + f\,\Psi_X(g),
+\]
+so $\Psi_X$ is a derivation on the algebra $C^\infty(U)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For $f, g \in C^\infty(U)$ and $c \in \mathbb{R}$:
+\[
+  \Psi_X(f+g) = \sum_{i=1}^n a^i \frac{\partial(f+g)}{\partial x^i} = \Psi_X(f) + \Psi_X(g), \qquad
+  \Psi_X(cf) = \sum_{i=1}^n a^i c\frac{\partial f}{\partial x^i} = c\,\Psi_X(f).
+\]
+For any $p \in U$,
+\[
+  X_p(fg) = \sum_{i=1}^n a^i(p)\frac{\partial(fg)}{\partial x^i}(p)
+          = \sum_{i=1}^n a^i(p)\frac{\partial f}{\partial x^i}(p)\,g(p) + \sum_{i=1}^n a^i(p)\frac{\partial g}{\partial x^i}(p)\,f(p)
+          = (X_p f)g(p) + f(p)(X_p g).
+\]
+Since $p \in U$ is arbitrary, $\Psi_X(fg) = (\Psi_X(f))g + f(\Psi_X(g))$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise (p. 19).</strong> Let $X = x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}$ and $f(x,y,z) = x^2 + y^2 + z^2 \in C^\infty(\mathbb{R}^3)$. Compute $Xf$.</div>
+<p><strong>Solution:</strong> Here $a^1 = x$, $a^2 = y$, $a^3 = 0$, so $Xf = x(2x) + y(2y) = 2(x^2 + y^2)$.</p>
+        </section><section id="dual-space-permutations-multilinear-functions-and-wedge-product" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Dual Space, Permutations, Multilinear Functions, and Wedge Product</span><a class="sec-link" href="#dual-space-permutations-multilinear-functions-and-wedge-product" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Dual Space $V^*$ and Covectors; p. 20).</strong> For vector spaces $V, W$ over $\mathbb{R}$, $\operatorname{Hom}(V,W) = \{f : V \to W \mid f \text{ is linear}\}$. The <em>dual space</em> of $V$ is
+\[
+  V^* = \operatorname{Hom}(V, \mathbb{R}) = \{f : V \to \mathbb{R} \mid f \text{ is linear}\}.
+\]
+Elements of $V^*$ are called <em>covectors</em> or <em>$1$-covectors</em> on $V$. If $\{e_1, \ldots, e_n\}$ is a basis of $V$, define $\alpha^i : V \to \mathbb{R}$ by $\alpha^i(v) = v^i$ where $v = \sum_{i=1}^n v^i e_i$. Then $\alpha^i(e_j) = \delta_j^i$.</div>
+<div class="thm-box"><strong>Theorem (Dual basis; p. 20).</strong> $\{\alpha^1, \alpha^2, \ldots, \alpha^n\}$ is a basis for $V^*$. Consequently, $\dim(V^*) = n$.</div>
+<div class="thm-box"><strong>Definition (Permutations and Sign; p. 21).</strong> A bijection $\sigma : A \to A$ on $A = \{1, 2, \ldots, n\}$ is called a <em>permutation</em>. Composition is $\tau\sigma = \tau\circ\sigma$. A cycle $(a_1, a_2, \ldots, a_r)$ maps $a_i \mapsto a_{i+1}$ and $a_r \mapsto a_1$. A $2$-cycle is a <em>transposition</em>.
+\[
+  \operatorname{sgn}(\sigma) = \begin{cases} +1 &amp; \text{if } \sigma \text{ is even (even number of transpositions)}, \\ -1 &amp; \text{if } \sigma \text{ is odd (odd number of transpositions)}. \end{cases}
+\]</div>
+<div class="thm-box"><strong>Example (p. 21).</strong> For $\sigma = \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ 2 &amp; 4 &amp; 5 &amp; 1 &amp; 3 \end{pmatrix} = (1\,2\,4)(3\,5) = (1\,4)(1\,2)(3\,5)$, there are $3$ transpositions, so $\operatorname{sgn}(\sigma) = -1$.</div>
+<div class="thm-box"><strong>Definition (Multilinear Functions $L_k(V)$; pp. 22–24).</strong> Let $V$ be a vector space over $\mathbb{R}$. A functional $f : V^k \to \mathbb{R}$ is called a <em>$k$-linear function</em> (or <em>$k$-tensor</em>) if it is linear in each argument:
+\[
+  f(\ldots, av + bu, \ldots) = a\,f(\ldots, v, \ldots) + b\,f(\ldots, u, \ldots).
+\]
+The collection of all $k$-linear functions on $V$ is a vector space over $\mathbb{R}$, denoted $L_k(V)$. Its degree is $k$, and $L_1(V) = V^*$.
+
+
+<ul class="note-list"><li>$f \in L_k(V)$ is <em>symmetric</em> if $f(v_{\sigma(1)}, \ldots, v_{\sigma(k)}) = f(v_1, \ldots, v_k)$ for all $\sigma \in S_k$.</li><li>$f \in L_k(V)$ is <em>alternating</em> if $f(v_{\sigma(1)}, \ldots, v_{\sigma(k)}) = \operatorname{sgn}(\sigma)\,f(v_1, \ldots, v_k)$ for all $\sigma \in S_k$.</li><li>The subspace of all alternating $k$-linear functions on $V$ is denoted $A_k(V)$.</li></ul>
+
+
+Examples: the inner product $f(v,w) = \sum_{i=1}^n v^i w^i$ is symmetric bilinear; $\det(v_1, \ldots, v_n)$ is alternating $n$-linear.</div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig7.svg" alt="A_k(V) as a vector subspace of L_k(V) (source p.&amp;nbsp;24)." width="316" height="95" loading="lazy" decoding="async"><figcaption>$A_k(V)$ as a vector subspace of $L_k(V)$ (source p. 24).</figcaption></figure>
+<div class="thm-box"><strong>Definition (Group Action of $S_k$ on $L_k(V)$; pp. 25–26).</strong> Let $G$ be a group and $X$ a set. A <em>left group action</em> $G \times X \to X$, $(\sigma, x) \mapsto \sigma\cdot x$, satisfies $1\cdot x = x$ and $\tau\cdot(\sigma\cdot x) = (\tau\sigma)\cdot x$. A <em>right group action</em> satisfies $x\cdot 1 = x$ and $(x\cdot\sigma)\cdot\tau = x\cdot(\sigma\tau)$.
+
+For $\sigma \in S_k$ and $f \in L_k(V)$, define $\sigma f \in L_k(V)$ by
+\[
+  (\sigma f)(v_1, \ldots, v_k) = f(v_{\sigma(1)}, \ldots, v_{\sigma(k)}).
+\]
+Then $f$ is symmetric $\iff \sigma f = f$, and $f$ is alternating $\iff \sigma f = \operatorname{sgn}(\sigma)f$ for all $\sigma \in S_k$. For $k=1$, $A_1(V) = L_1(V) = V^*$; for $k=0$, $A_0(V) = \mathbb{R}$.</div>
+<div class="thm-box"><strong>Lemma (p. 26).</strong> If $\sigma, \tau \in S_k$ and $f \in L_k(V)$, then $\tau(\sigma f) = (\tau\sigma)f$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(v_1, \ldots, v_k) \in V^k$, and set $w_i = v_{\tau(i)}$. Then
+$$\begin{aligned}
+  (\tau(\sigma f))(v_1, \ldots, v_k)
+  &amp;= (\sigma f)(v_{\tau(1)}, \ldots, v_{\tau(k)})
+   = (\sigma f)(w_1, \ldots, w_k) \\
+  &amp;= f(w_{\sigma(1)}, \ldots, w_{\sigma(k)})
+   = f(v_{\tau(\sigma(1))}, \ldots, v_{\tau(\sigma(k))})
+   = ((\tau\sigma)f)(v_1, \ldots, v_k). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Symmetrization $Sf$ and Alternation $Af$; pp. 27–28).</strong> For $f \in L_k(V)$, define:
+\[
+  Sf = \sum_{\sigma \in S_k} \sigma f, \qquad
+  Af = \sum_{\sigma \in S_k} \operatorname{sgn}(\sigma)\,\sigma f.
+\]
+Then $Sf$ is symmetric and $Af$ is alternating.</div>
+<div class="thm-box"><strong>Lemma (p. 28).</strong> If $f \in A_k(V)$, then $Af = (k!)\,f$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f \in A_k(V)$, we have $\sigma f = \operatorname{sgn}(\sigma)f$ for all $\sigma \in S_k$. Thus
+\[
+  Af = \sum_{\sigma \in S_k} \operatorname{sgn}(\sigma)\,\sigma f = \sum_{\sigma \in S_k} (\operatorname{sgn}\sigma)^2 f = \sum_{\sigma \in S_k} f = (k!)\,f. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Tensor Product; pp. 28–29).</strong> Let $f \in L_k(V)$ and $g \in L_\ell(V)$. Their <em>tensor product</em> $f \otimes g \in L_{k+\ell}(V)$ is defined by
+\[
+  (f \otimes g)(v_1, \ldots, v_k, v_{k+1}, \ldots, v_{k+\ell})
+  = f(v_1, \ldots, v_k)\cdot g(v_{k+1}, \ldots, v_{k+\ell}).
+\]
+The tensor product is associative: $(f \otimes g) \otimes h = f \otimes (g \otimes h)$.</div>
+<div class="thm-box"><strong>Example (Inner product on $\mathbb{R}^n$; pp. 28–29).</strong> Let $\{\alpha^1, \ldots, \alpha^n\}$ be the dual basis of $(\mathbb{R}^n)^*$, with $\alpha^i(v) = v^i$. Then for all $v, w \in \mathbb{R}^n$,
+\[
+  \langle v, w \rangle = \sum_{i=1}^n v^i w^i = \sum_{i=1}^n \alpha^i(v)\,\alpha^i(w) = \sum_{i=1}^n (\alpha^i \otimes \alpha^i)(v,w)
+  \implies \langle\cdot,\cdot\rangle = \sum_{i=1}^n \alpha^i \otimes \alpha^i.
+\]</div>
+<div class="thm-box"><strong>Definition (Wedge Product; p. 30).</strong> Let $f \in A_k(V)$ and $g \in A_\ell(V)$. Their <em>wedge product</em> $f \wedge g \in A_{k+\ell}(V)$ is defined by
+\[
+  f \wedge g = \frac{1}{k!\,\ell!}\, A(f \otimes g).
+\]
+Explicitly,
+\[
+  (f \wedge g)(v_1, \ldots, v_{k+\ell}) = \frac{1}{k!\,\ell!}\sum_{\sigma \in S_{k+\ell}} \operatorname{sgn}(\sigma)\,f(v_{\sigma(1)}, \ldots, v_{\sigma(k)})\,g(v_{\sigma(k+1)}, \ldots, v_{\sigma(k+\ell)}).
+\]
+If $k = 0$ and $f = c \in \mathbb{R}$ is constant, then $f \wedge g = cg$.</div>
+<div class="thm-box"><strong>Example (Explicit expansion of $A_2 \wedge A_1$ and $A_1 \wedge A_1$; pp. 31–32).</strong> <ol class="note-list"><li>Let $f \in A_2(V)$ and $g \in A_1(V)$. Summing over all $6$ permutations in $S_3 = \{e, (23), (12), (13), (132), (123)\}$:
+  $$\begin{aligned}
+    A(f \otimes g)(v_1,v_2,v_3)
+      &amp;= f(v_1,v_2)g(v_3) - f(v_1,v_3)g(v_2) - f(v_2,v_1)g(v_3) \\
+      &amp;\quad - f(v_3,v_2)g(v_1) + f(v_3,v_1)g(v_2) + f(v_2,v_3)g(v_1).
+  \end{aligned}$$
+  Since $f$ is alternating, $f(v_2,v_1) = -f(v_1,v_2)$, $f(v_3,v_1) = -f(v_1,v_3)$, and $f(v_3,v_2) = -f(v_2,v_3)$. Hence
+  \[
+    (f \wedge g)(v_1,v_2,v_3) = \frac{1}{2!\,1!} A(f\otimes g)(v_1,v_2,v_3) = f(v_1,v_2)g(v_3) - f(v_1,v_3)g(v_2) + f(v_2,v_3)g(v_1).
+  \]</li><li>For covectors $f, g \in V^* = A_1(V)$,
+  \[
+    (f \wedge g)(v_1, v_2) = \frac{1}{1!\,1!} A(f\otimes g)(v_1,v_2) = f(v_1)g(v_2) - f(v_2)g(v_1).
+  \]</li></ol></div>
+<div class="thm-box"><strong>Proposition (Anti-commutativity of the wedge product; pp. 32–33).</strong> If $f \in A_k(V)$ and $g \in A_\ell(V)$, then
+\[
+  \boxed{f \wedge g = (-1)^{k\ell}\, g \wedge f},
+\]
+where $\sigma = \begin{pmatrix} 1 &amp; 2 &amp; \cdots &amp; \ell &amp; \ell+1 &amp; \cdots &amp; \ell+k \\ k+1 &amp; k+2 &amp; \cdots &amp; k+\ell &amp; 1 &amp; \cdots &amp; k \end{pmatrix}$ has $\operatorname{sgn}(\sigma) = (-1)^{k\ell}$.
+In particular, if $f \in A_k(V)$ with $k$ odd, then $f \wedge f = (-1)^{k^2} f \wedge f = -f \wedge f \implies f \wedge f = 0$.</div>
+<div class="thm-box"><strong>Lemma (p. 33).</strong> For $f \in L_k(V)$ and $g \in L_\ell(V)$:
+
+
+<ol class="note-list"><li>$A((Af)\otimes g) = k!\,A(f \otimes g)$,</li><li>$A(f\otimes (Ag)) = \ell!\,A(f \otimes g)$.</li></ol></div>
+<div class="thm-box"><strong>Proposition (Associativity of the wedge product; p. 34).</strong> For $f \in A_k(V)$, $g \in A_\ell(V)$, and $h \in A_m(V)$, $(f \wedge g) \wedge h = f \wedge (g \wedge h)$.</div>
+<div class="thm-box"><strong>Corollary (p. 34).</strong> $f \wedge g \wedge h = \dfrac{1}{k!\,\ell!\,m!}\,A(f \otimes g \otimes h)$.</div>
+<div class="thm-box"><strong>Proposition (Basis for $A_k(V)$; p. 34).</strong> Let $\{e_1, \ldots, e_n\}$ be a basis of $V$ and $\{\alpha^1, \ldots, \alpha^n\}$ the dual basis of $V^*$. For multi-indices $I = (i_1, \ldots, i_k)$ with $1 \le i_1 &lt; i_2 &lt; \cdots &lt; i_k \le n$, set $\alpha^I = \alpha^{i_1} \wedge \cdots \wedge \alpha^{i_k}$ and $e_J = (e_{j_1}, \ldots, e_{j_k})$. Then
+\[
+  \alpha^I(e_J) = \begin{cases} 1 &amp; \text{if } I = J, \\ 0 &amp; \text{if } I \neq J, \end{cases}
+\]
+and $\{\alpha^I : i_1 &lt; i_2 &lt; \cdots &lt; i_k\}$ is a basis for $A_k(V)$. Hence
+\[
+  \dim A_k(V) = \binom{n}{k} \text{ for } n \ge k, \qquad \dim A_k(V) = 0 \text{ for } k &gt; n.
+\]</div>
+        </section><section id="differential-forms-and-the-exterior-derivative" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Differential Forms and the Exterior Derivative</span><a class="sec-link" href="#differential-forms-and-the-exterior-derivative" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Differential $1$-form and Differential $df$; pp. 35–38).</strong> At $p \in \mathbb{R}^n$, the <em>cotangent space</em> is $T_p^*(\mathbb{R}^n) = (T_p(\mathbb{R}^n))^*$. A <em>differential $1$-form</em> (or covector field) on an open set $U \subseteq \mathbb{R}^n$ is a map
+\[
+  \omega : U \to \bigcup_{p\in U} T_p^*(\mathbb{R}^n), \qquad \omega(p) = \omega_p \in T_p^*(\mathbb{R}^n).
+\]
+For $f \in C^\infty(U)$, its <em>differential</em> $df$ is the $1$-form defined by $(df)_p(X_p) = X_p f$.</div>
+<div class="thm-box"><strong>Lemma (Dual basis of $T_p^*(\mathbb{R}^n)$; p. 36).</strong> $\{(dx^1)_p, \ldots, (dx^n)_p\}$ is the basis of $T_p^*(\mathbb{R}^n)$ dual to $\left\{\left.\frac{\partial}{\partial x^1}\right|_p, \ldots, \left.\frac{\partial}{\partial x^n}\right|_p\right\}$:
+\[
+  (dx^i)_p\!\left(\left.\frac{\partial}{\partial x^j}\right|_p\right) = \left.\frac{\partial x^i}{\partial x^j}\right|_p = \delta_j^i.
+\]</div>
+<p>Every $1$-form $\omega$ on $U$ is written $\omega = \sum_{i=1}^n a^i\,dx^i$, where $a^i : U \to \mathbb{R}$; it is $C^\infty$ if each $a^i \in C^\infty(U)$.</p>
+<div class="thm-box"><strong>Proposition (p. 37–38).</strong> If $f : U \to \mathbb{R}$ is $C^\infty$, then $df = \sum_{i=1}^n \dfrac{\partial f}{\partial x^i}\,dx^i$.</div>
+<div class="thm-box"><strong>Definition (Differential $k$-form $\Omega^k(U)$ and Wedge Product; pp. 38–41).</strong> A <em>differential $k$-form</em> on $U \subseteq \mathbb{R}^n$ is a map $\omega : U \to \bigcup_{p\in U} A_k(T_p\mathbb{R}^n)$. With multi-indices $I = (i_1 &lt; i_2 &lt; \cdots &lt; i_k)$ and $dx^I = dx^{i_1} \wedge \cdots \wedge dx^{i_k}$,
+\[
+  \omega = \sum_I a^I\,dx^I \qquad \text{(}\textstyle\binom{n}{k}\text{ terms)}.
+\]
+The vector space of all $C^\infty$ $k$-forms on $U$ is denoted $\Omega^k(U)$, with $\Omega^0(U) = C^\infty(U)$ and $\Omega^k(U) = \{0\}$ for $k &gt; n$.
+
+The wedge product $\wedge : \Omega^k(U) \times \Omega^\ell(U) \to \Omega^{k+\ell}(U)$ is defined pointwise by $(\omega \wedge \tau)_p = \omega_p \wedge \tau_p$. If $\omega = \sum_I a^I dx^I$ and $\tau = \sum_J b^J dx^J$, then $\omega \wedge \tau = \sum_{I,J} (a^I b^J)\,dx^I \wedge dx^J$. If $I \cap J \neq \emptyset$, then $dx^I \wedge dx^J = 0$.</div>
+<div class="thm-box"><strong>Example (p. 41).</strong> In $\mathbb{R}^3$ with coordinates $(x,y,z)$:
+
+
+<ul class="note-list"><li>$C^\infty$ $1$-forms: $f\,dx + g\,dy + h\,dz$ ($\binom{3}{1} = 3$ basis elements: $dx, dy, dz$).</li><li>$C^\infty$ $2$-forms: $f\,dx\wedge dy + g\,dy\wedge dz + h\,dz\wedge dx$ ($\binom{3}{2} = 3$).</li><li>$C^\infty$ $3$-forms: $f\,dx\wedge dy\wedge dz$ ($\binom{3}{3} = 1$).</li></ul>
+
+
+In $\mathbb{R}^4$, $\dim A_3(T_p\mathbb{R}^4) = \binom{4}{3} = 4$.</div>
+<div class="thm-box"><strong>Definition (Multilinear action on vector fields $F_\omega$; pp. 42–43).</strong> A $C^\infty$ $1$-form $\omega = \sum a_i dx^i$ and a $C^\infty$ vector field $X = \sum b^j \frac{\partial}{\partial x^j}$ yield a smooth function $\omega(X) = \sum a_i b^i \in C^\infty(U)$. Thus $\omega$ defines a $C^\infty(U)$-linear map
+\[
+  F_\omega : \mathfrak{X}(U) \to C^\infty(U), \qquad F_\omega(X) = \omega(X).
+\]
+Similarly, a $C^\infty$ $k$-form $\omega$ defines a $k$-linear map $F_\omega : \mathfrak{X}(U) \times \cdots \times \mathfrak{X}(U) \to \mathcal{F}(U)$ with $\omega(X_1, \ldots, X_k)(p) = \omega_p((X_1)_p, \ldots, (X_k)_p)$.</div>
+<div class="thm-box"><strong>Definition (Exterior Derivative $d$; pp. 44–45).</strong> For a $0$-form $f \in \Omega^0(U) = C^\infty(U)$, $df = \sum_i \frac{\partial f}{\partial x^i}\,dx^i \in \Omega^1(U)$. For a $k$-form $\omega = \sum_I a_I dx^I \in \Omega^k(U)$ ($k \ge 1$), its <em>exterior derivative</em> is
+\[
+  d\omega = \sum_I da_I \wedge dx^I = \sum_I \left(\sum_j \frac{\partial a_I}{\partial x^j}\,dx^j\right) \wedge dx^I \in \Omega^{k+1}(U).
+\]</div>
+<div class="thm-box"><strong>Example ($1$-form on $\mathbb{R}^2$; pp. 44–45).</strong> For $\omega = f\,dx + g\,dy$,
+\[
+  d\omega = \left(\frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy\right)\wedge dx + \left(\frac{\partial g}{\partial x}dx + \frac{\partial g}{\partial y}dy\right)\wedge dy
+          = (g_x - f_y)\,dx\wedge dy.
+\]</div>
+<div class="thm-box"><strong>Definition (Anti-derivation of degree $m$; p. 45).</strong> Let $A = \bigoplus_{k=0}^\infty A^k$ be a graded algebra over a field $K$. A $K$-linear map $D : A \to A$ is an <em>anti-derivation</em> if for all $a \in A^k$ and $b \in A^\ell$,
+\[
+  D(ab) = D(a)b + (-1)^k a\,D(b).
+\]
+If $D(A^k) \subseteq A^{k+m}$ for all $k$, then $D$ is an <em>anti-derivation of degree $m$</em>.</div>
+<div class="thm-box"><strong>Theorem (Properties and Characterization of Exterior Differentiation; pp. 45–49).</strong> Let $\Omega^*(U) = \bigoplus_{k=0}^n \Omega^k(U)$. The exterior derivative $d : \Omega^*(U) \to \Omega^*(U)$ satisfies:
+
+
+<ol class="note-list"><li>$d$ is an anti-derivation of degree $1$: $d(\omega \wedge \tau) = (d\omega)\wedge \tau + (-1)^{\deg(\omega)}\omega\wedge (d\tau)$.</li><li>$d^2 = 0$.</li><li>For $f \in C^\infty(U)$ and $X \in \mathfrak{X}(U)$, $(df)(X) = Xf$.</li></ol>
+
+
+Moreover, these three properties <em>uniquely characterize</em> $d$: if any anti-derivation $D : \Omega^*(U) \to \Omega^*(U)$ satisfies (i)–(iii), then $D = d$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For (i), let $\omega = f\,dx^I \in \Omega^k(U)$ and $\tau = g\,dx^J \in \Omega^\ell(U)$. Then
+$$\begin{aligned}
+  d(\omega\wedge\tau) &amp;= d(fg\,dx^I\wedge dx^J)
+    = \sum_i \frac{\partial f}{\partial x^i}g\,dx^i\wedge dx^I\wedge dx^J
+    + \sum_i f\frac{\partial g}{\partial x^i}\,dx^i\wedge dx^I\wedge dx^J \\
+    &amp;= (d\omega)\wedge\tau + (-1)^k \omega\wedge(d\tau),
+\end{aligned}$$
+where moving $dx^i$ past the $k$ factors of $dx^I = dx^{i_1}\wedge\cdots\wedge dx^{i_k}$ produces $(-1)^k$ <em>[Bengali margin note, p. 46: “moving past $k$ positions gives $(-1)(-1)\cdots(-1)$”]</em>.
+
+For (ii), for $\omega = f\,dx^I$,
+\[
+  d^2\omega = \sum_{i,j} \frac{\partial^2 f}{\partial x^j\partial x^i}\,dx^j\wedge dx^i\wedge dx^I
+            = \sum_{i\neq j} \frac{\partial^2 f}{\partial x^j\partial x^i}\,dx^j\wedge dx^i\wedge dx^I = 0,
+\]
+since mixed partials are symmetric while $dx^j\wedge dx^i = -dx^i\wedge dx^j$.
+
+For (iii), $(df)(X) = \bigl(\sum \frac{\partial f}{\partial x^i}dx^i\bigr)\bigl(\sum a^j \frac{\partial}{\partial x^j}\bigr) = \sum a^i \frac{\partial f}{\partial x^i} = Xf$.
+
+For <em>uniqueness</em>: let $D$ satisfy (i)–(iii). By (iii), $(Df)(X) = Xf = (df)(X)$ for all $X$, so $Df = df$ for all $f \in C^\infty(U)$. By (ii), $D(dx^i) = D(Dx^i) = D^2 x^i = 0$. By repeated application of (i) <em>[Bengali margin note, p. 49: “break it apart using the anti-derivation rule”]</em>, $D(dx^I) = 0$. Therefore, for $\omega = f\,dx^I$,
+\[
+  D(\omega) = D(f\,dx^I) = D(f)\wedge dx^I + (-1)^0 f\,D(dx^I) = df\wedge dx^I + 0 = d\omega. 
+\] <span class="qed">□</span></div>
+        </section><section id="closed-and-exact-forms-de-rham-complex-and-cohomology" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Closed and Exact Forms, de Rham Complex, and Cohomology</span><a class="sec-link" href="#closed-and-exact-forms-de-rham-complex-and-cohomology" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Closed and Exact Forms; p. 50).</strong> A $k$-form $\omega$ on $U \subseteq \mathbb{R}^n$ is <em>closed</em> if $d\omega = 0$, and <em>exact</em> if there exists a $(k-1)$-form $\tau$ on $U$ such that $\omega = d\tau$. Every exact form is closed, since $\omega = d\tau \implies d\omega = d^2\tau = 0$.</div>
+<div class="thm-box"><strong>Example (p. 50).</strong> On $U = \mathbb{R}^2\setminus\{0\}$, define $\omega = \dfrac{1}{x^2+y^2}(-y\,dx + x\,dy) = f\,dx + g\,dy$. A direct check gives $g_x = f_y = \dfrac{y^2 - x^2}{(x^2+y^2)^2}$, so $d\omega = (g_x - f_y)\,dx\wedge dy = 0$, i.e., $\omega$ is closed.</div>
+<div class="thm-box"><strong>Definition (Differential / Cochain Complex and de Rham Complex; p. 51).</strong> A collection $\{V^k\}_{k=0}^\infty$ of vector spaces with linear maps $d_k : V^k \to V^{k+1}$ satisfying $d_{k+1}\circ d_k = 0$ is called a <em>differential complex</em> or <em>cochain complex</em>. For any open $U \subseteq \mathbb{R}^n$,
+\[
+  \Omega^0(U) \xrightarrow{d^0} \Omega^1(U) \xrightarrow{d^1} \Omega^2(U) \xrightarrow{d^2} \Omega^3(U) \xrightarrow{d^3} \cdots
+\]
+is the <em>de Rham complex</em> on $U$. Closed forms are $\ker d$, and exact forms are $\operatorname{im} d$.</div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig8.svg" alt="Exact forms d(^{k-1}(U)) lie inside closed forms  d  ^k(U) (source p.&amp;nbsp;51)." width="219" height="79" loading="lazy" decoding="async"><figcaption>Exact forms $d(\Omega^{k-1}(U))$ lie inside closed forms $\ker d \subseteq \Omega^k(U)$ (source p. 51).</figcaption></figure>
+        </section><section id="identification-with-grad-curl-div-in-r3-pp-52-54" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Identification with $\operatorname{grad}$, $\operatorname{curl}$, $\div$ in $\mathbb{R}^3$ (pp. 52–54)</span><a class="sec-link" href="#identification-with-grad-curl-div-in-r3-pp-52-54" aria-label="Link to this section">#</a></h3>
+          <p>On $U \subseteq \mathbb{R}^3$, we have the commutative diagram:
+\[
+\begin{array}{ccccccc}
+  \Omega^0(U) &amp; \xrightarrow{\;d\;} &amp; \Omega^1(U) &amp; \xrightarrow{\;d\;} &amp; \Omega^2(U) &amp; \xrightarrow{\;d\;} &amp; \Omega^3(U) \\
+  \Big\downarrow\rlap{$\scriptstyle\simeq$} &amp; &amp; \Big\downarrow\rlap{$\scriptstyle\simeq$} &amp; &amp; \Big\downarrow\rlap{$\scriptstyle\simeq$} &amp; &amp; \Big\downarrow\rlap{$\scriptstyle\simeq$} \\
+  C^\infty(U) &amp; \xrightarrow{\;\operatorname{grad}\;} &amp; \mathfrak{X}(U) &amp; \xrightarrow{\;\operatorname{curl}\;} &amp; \mathfrak{X}(U) &amp; \xrightarrow{\;\div\;} &amp; C^\infty(U)
+\end{array}
+\]
+under the identifications:</p>
+<ul class="note-list"><li>$0$-form $f \leftrightarrow f \in C^\infty(U)$, with $df = f_x dx + f_y dy + f_z dz \leftrightarrow \operatorname{grad}(f) = (f_x, f_y, f_z)^T$.</li><li>$1$-form $P\,dx + Q\,dy + R\,dz \leftrightarrow F = (P, Q, R)^T$, with $dF = (R_y - Q_z)\,dy\wedge dz + (P_z - R_x)\,dz\wedge dx + (Q_x - P_y)\,dx\wedge dy \leftrightarrow \operatorname{curl}(F)$.</li><li>$2$-form $G = P\,dy\wedge dz + Q\,dz\wedge dx + R\,dx\wedge dy \leftrightarrow (P, Q, R)^T$, with $dG = (P_x + Q_y + R_z)\,dx\wedge dy\wedge dz \leftrightarrow \div(G)$.</li><li>$3$-form $f\,dx\wedge dy\wedge dz \leftrightarrow f \in C^\infty(U)$.</li></ul>
+<p>Thus $d^2 = 0$ recovers $\operatorname{curl}(\operatorname{grad} f) = 0$ and $\div(\operatorname{curl} F) = 0$.</p>
+<div class="thm-box thm-notebox"><strong>Note (Clerical correction on p. 52).</strong> 
+In the handwritten notes, the $\operatorname{curl}(F)$ determinant writes $\partial xy$ in place of $\partial y$, and writes $\operatorname{grad}\div(F) = (P_{xx}, Q_{yy}, R_{zz})^T$ (treating $\div F$ as a vector $(P_x,Q_y,R_z)^T$ rather than the scalar $P_x+Q_y+R_z$). The true $\operatorname{grad}(\div F)$ is $\bigl(\frac{\partial}{\partial x}(P_x+Q_y+R_z), \frac{\partial}{\partial y}(P_x+Q_y+R_z), \frac{\partial}{\partial z}(P_x+Q_y+R_z)\bigr)^T$.
+</div>
+<div class="thm-box"><strong>Example (Closed but not exact on $U = \mathbb{R}^3\setminus\{z\text{-axis}\}$; p. 54).</strong> Consider the vector field
+\[
+  F = \left\langle \frac{-y}{x^2+y^2},\; \frac{x}{x^2+y^2},\; 0 \right\rangle
+\]
+on $U = \mathbb{R}^3\setminus\{z\text{-axis}\}$. Here $M = \frac{-y}{x^2+y^2}$ and $N = \frac{x}{x^2+y^2}$ satisfy
+\[
+  M_y = \frac{-(x^2+y^2) + 2y^2}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2} = N_x,
+\]
+so $\operatorname{curl} F = 0$. However, for the unit circle $C : x = \cos t, y = \sin t$ ($0 \le t \le 2\pi$),
+\[
+  \oint_C \left(\frac{-y}{x^2+y^2}\,dx + \frac{x}{x^2+y^2}\,dy\right) = \int_0^{2\pi} (\sin^2 t + \cos^2 t)\,dt = 2\pi \neq 0.
+\]
+Hence $F \neq \operatorname{grad} f$ for any $f \in C^\infty(U)$ (Green's theorem does not apply directly because $C$ encloses the missing $z$-axis).</div>
+<div class="thm-box"><strong>Definition (Quotient Vector Space and de Rham Cohomology $H^k$; p. 55).</strong> If $W$ is a subspace of a vector space $V$, the <em>quotient vector space</em> $V/W = \{v + W : v \in V\}$ has operations $(v_1+W)+(v_2+W) = (v_1+v_2)+W$ and $c(v+W) = cv + W$.
+
+For $U \subseteq \mathbb{R}^n$, since $\{\text{exact } k\text{-forms}\} \subseteq \{\text{closed } k\text{-forms}\}$, the <em>$k$-th de Rham cohomology</em> of $U$ is the quotient vector space
+\[
+  H^k(U) = \frac{\{\text{closed } k\text{-forms on } U\}}{\{\text{exact } k\text{-forms on } U\}}.
+\]</div>
+        </section><section id="topological-manifolds" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Topological Manifolds</span><a class="sec-link" href="#topological-manifolds" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Remark (p. 56).</strong> Page 56 lists headings <em>Topological Space</em>, <em>Basis</em>, and <em>Second Countable</em> (left blank in the handwritten notes to be filled in from standard point-set topology).</div>
+<div class="thm-box"><strong>Definition (Locally Euclidean, Chart, and Topological Manifold; pp. 57–58).</strong> A topological space $M$ is <em>locally Euclidean of dimension $n$</em> if every point $p \in M$ has an open neighborhood $U$ and a homeomorphism $\phi : U \to V$ onto an open subset $V \subseteq \mathbb{R}^n$.
+
+
+<ul class="note-list"><li>$(U, \phi)$ is called a <em>chart</em>; $U$ is a <em>coordinate neighborhood</em>, and $\phi$ is a <em>coordinate map / system</em> on $U$.</li><li>$(U, \phi)$ is <em>centered at $p$</em> if $\phi(p) = 0$.</li><li>A <em>topological manifold</em> is a Hausdorff, second-countable, locally Euclidean space.</li></ul></div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig9.svg" alt="Left: locally Euclidean chart (U,) (source p.&amp;nbsp;57). Right: manifolds of different dimensions n  m (source p.&amp;nbsp;58)." width="441" height="134" loading="lazy" decoding="async"><figcaption>Left: locally Euclidean chart $(U,\phi)$ (source p. 57). Right: manifolds of different dimensions $n \neq m$ (source p. 58).</figcaption></figure>
+<div class="thm-box"><strong>Example (Examples and Non-Example of Topological Manifolds; pp. 58–59).</strong> 
+
+
+<ol class="note-list"><li><strong>Euclidean space $\mathbb{R}^n$:</strong> Hausdorff, second-countable, and locally Euclidean, equipped with the global chart $(\mathbb{R}^n, I_{\mathbb{R}^n})$. Likewise, every open subset $U \subseteq \mathbb{R}^n$ is a topological manifold.</li><li><strong>The cusp $M = \{(x,y) \in \mathbb{R}^2 : y = x^{2/3}\} \subset \mathbb{R}^2$:</strong> Although not smooth at $(0,0)$, the projection $\phi : U \to V \subseteq \mathbb{R}$, $\phi(x, x^{2/3}) = x$, is a homeomorphism (inverse $x \mapsto (x, x^{2/3})$). Thus $M$ is a <em>topological manifold of dimension $1$</em>.</li><li><strong>The cross / figure-X $M = \{(x,y) \in \mathbb{R}^2 : xy = 0\} \subset \mathbb{R}^2$ (non-manifold):</strong> Suppose $M$ were a topological manifold of dimension $n$. Then there would exist a neighborhood $U$ of $p = (0,0)$ and a homeomorphism $\phi : U \to B \subseteq \mathbb{R}^n$ onto an open ball $B$ with $\phi(p) = 0$.
+  
+
+<ul class="note-list"><li>$U\setminus\{p\}$ is homeomorphic to $B\setminus\{0\}$.</li><li>For $n \ge 2$, $B\setminus\{0\}$ is connected, whereas $U\setminus\{p\}$ is disconnected (it has $4$ connected components). <em>[Bengali margin note, p. 59: “Therefore $n \ge 2$ is not possible.”]</em></li><li>For $n = 1$, $B\setminus\{0\}$ is disconnected with $2$ connected components, whereas $U\setminus\{p\}$ has $4$ connected components (maximal connected subsets). <em>[Bengali margin note, p. 59: “Therefore $n = 1$ is also not possible; hence $M$ is not a manifold.”]</em></li></ul>
+
+
+  Thus $M$ is <em>not</em> a topological manifold.</li></ol></div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-differential-forms-bp1-mmc41-msc-sem-iv_fig10.svg" alt="Left: cusp y = x^{2/3} is a 1-dimensional topological manifold (source p.&amp;nbsp;58). Right: cross M  {R}^2 is not a topological manifold (source p.&amp;nbsp;59)." width="400" height="135" loading="lazy" decoding="async"><figcaption>Left: cusp $y = x^{2/3}$ is a $1$-dimensional topological manifold (source p. 58). Right: cross $M \subset \mathbb{R}^2$ is not a topological manifold (source p. 59).</figcaption></figure>
+        </section>

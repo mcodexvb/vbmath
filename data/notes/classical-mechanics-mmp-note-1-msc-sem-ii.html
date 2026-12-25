@@ -1,0 +1,901 @@
+<section id="foundations-degrees-of-freedom-and-constraints" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Foundations, Degrees of Freedom, and Constraints</span><a class="sec-link" href="#foundations-degrees-of-freedom-and-constraints" aria-label="Link to this section">#</a></h2>
+          
+<p>
+<strong>Scope:</strong> This document is a page-by-page transcription of the 39-page handwritten lecture notes <code>MMP NOTE 1.pdf</code>. All diagrams are redrawn natively in TikZ, Bengali margin notes are translated into English, and minor clerical slips in the manuscript are noted inline.</p>
+
+        </section><section id="mechanics-overview-and-basic-definitions-srcpage-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Mechanics Overview and Basic Definitions <span class="src-page" title="Page in the handwritten or printed original">p. 1</span><a class="sec-link" href="#mechanics-overview-and-basic-definitions-srcpage-1" aria-label="Link to this section">#</a></span></h3>
+          
+<p>In the margin of page 1, the classification of mechanics is given in Bengali (translated here):</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig1.svg" alt="Figure 1 in Classical Mechanics Note 1" width="347" height="125" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Definition (Particle).</strong> A <em>particle</em> is a dimensionless object (a point) in physical space.</div>
+<p>For a single particle of mass $m$ with position vector $\vec{r}$ and for a system of $N$ particles with masses $m_i$ and position vectors $\vec{r}_i$ ($i=1,\dots,N$), the notes write:
+\[
+  \vec{F} = \frac{d}{dt}\bigl(m\dot{\vec{r}}\bigr), \qquad
+  \vec{F} = \frac{d}{dt}\!\left(\sum_{i=1}^{N} m_i \dot{\vec{r}}_i\right)
+  \quad (\text{for a system of } N \text{ particles}).
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The manuscript writes $\vec{p} = \frac{d}{dt}(m\dot{\vec{r}})$ and $\vec{p} = \frac{d}{dt}\!\left(\sum_{i=1}^N m_i\dot{\vec{r}}_i\right)$. Since linear momentum is $\vec{p} = m\dot{\vec{r}}$, its time derivative is the net force $\vec{F} = \dot{\vec{p}}$.</span></p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig2.svg" alt="Figure 2 in Classical Mechanics Note 1" width="216" height="163" loading="lazy" decoding="async"></figure><ul class="note-list"><li>An <em>inertial frame of reference</em> is defined by Newton's first law of motion.</li></ul>
+        </section><section id="studies-on-evolution-of-macroscopic-objects-srcpage-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Studies on Evolution of Macroscopic Objects <span class="src-page" title="Page in the handwritten or printed original">p. 1</span><a class="sec-link" href="#studies-on-evolution-of-macroscopic-objects-srcpage-1" aria-label="Link to this section">#</a></span></h3>
+          
+<ul class="note-list"><li><strong>Assumption:</strong> Initially, the spatial extension of a macroscopic object is neglected. In its mathematical description, macroscopic objects are regarded as a particle or a system of particles (having no extension in physical space). Consequently, macroscopic objects are described by a point or a system of points in $\mathbb{R}^3$.
+
+  Naturally, we can assign a macroscopic object a tuple $(x^1, x^2, x^3)$ when regarded as a single particle, or $(x^1, \dots, x^{3N})$ in the case of its description as a system of $N$ particles.</li></ul>
+<div class="thm-box"><strong>Definition (Degrees of Freedom).</strong> The number of independent symbols necessary for the description of the evolution of a macroscopic object is known as the <em>degrees of freedom</em> (DOF) of the object under investigation.</div>
+<div class="thm-box"><strong>Definition (Generalized Coordinates).</strong> The symbols $(q^1, \dots, q^n)$ used for the study of the evolution of a macroscopic object are said to be <em>generalized coordinates</em> of the system under investigation having $n$ degrees of freedom if
+\[
+  \sum_{i=1}^{n} f^i(q^1, \dots, q^n)\,dq^i = 0
+  \iff
+  f^i(q^1, \dots, q^n) = 0, \quad \forall\, i = 1, 2, \dots, n,
+\]
+where $(dq^1, \dots, dq^n)$ denote infinitesimal changes in the variables $(q^1, \dots, q^n)$.</div>
+        </section><section id="constraints-and-their-classification-srcpage-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Constraints and Their Classification <span class="src-page" title="Page in the handwritten or printed original">p. 2</span><a class="sec-link" href="#constraints-and-their-classification-srcpage-2" aria-label="Link to this section">#</a></span></h3>
+          
+<div class="thm-box"><strong>Definition (Constraints).</strong> When the generalized coordinates maintain some algebraic or differential relation during the evolution, the motion or evolution is said to be <em>constrained</em>. General constraint relations take the form
+\[
+  g^i(q^1, \dots, q^n; t) \lesseqgtr 0, \qquad
+  h^j(q^1, \dots, q^n; \dot{q}^1, \dot{q}^2, \dots, \dot{q}^n, t) \lesseqgtr 0.
+\]</div>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Holonomic</strong></th><th><strong>Nonholonomic</strong></th><th><strong>Scleronomic</strong></th><th><strong>Rheonomic</strong></th></tr><tr><td>$g^i(q^1,\dots,q^n; t) \lesseqgtr 0$</td><td>$h^j(q^1,\dots,q^n;\dot{q}^1,\dots,\dot{q}^n, t) \lesseqgtr 0$</td><td>$g^i(q^1,\dots,q^n) \lesseqgtr 0$</td><td>$h^j(q^1,\dots,q^n, t) \lesseqgtr 0$</td></tr><tr><td> [Does not contain derivatives]</td><td> [Contains derivatives]</td><td> [Independent of time]</td><td> [Dependent on time]</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> The table in the manuscript has the typo “does' not contain derivatives.” It is corrected above.</span></p>
+<div class="thm-box"><strong>Problem (Degrees of Freedom of a Particle and Two-Particle System <span class="src-page" title="Page in the handwritten or printed original">p. 2</span>).</strong> Suppose a particle of mass $m$ is moving in $\mathbb{R}^3$. Find the DOF during the motion of the particle.</div>
+<p> <strong>Solution.</strong>
+For a free particle in $\mathbb{R}^3$ with coordinates $(q^1, q^2, q^3) \in \mathbb{R}^3$, $\mathrm{DOF} = 3$.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig3.svg" alt="Figure 3 in Classical Mechanics Note 1" width="177" height="98" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig4.svg" alt="Figure 4 in Classical Mechanics Note 1" width="177" height="104" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>Condition:</strong> The particle moves on the surface of a sphere:
+  \[
+    (q^1)^2 + (q^2)^2 + (q^3)^2 = c^2 \qquad (c \text{ is a real constant}).
+  \]
+  For the condition
+  \[
+    f(q^1, q^2, q^3, \dot{q}^1, \dot{q}^2, \dot{q}^3, t)
+    \equiv (q^1)^2 + (q^2)^2 + (q^3)^2 - c^2 = 0,
+  \]
+  the system loses one DOF. Thus $\mathrm{DOF} = 3 - 1 = 2$. This condition is a <em>holonomic scleronomic constraint</em>.</li><li><strong>For a system of two particles:</strong> Generalized coordinates may be chosen as $(q^1, q^2, \dots, q^6) \equiv \boldsymbol{q}$. If the distance between the particles is fixed at $c$:
+  \[
+    f(\boldsymbol{q}, t) \equiv (q^4 - q^1)^2 + (q^5 - q^2)^2 + (q^6 - q^3)^2 - c^2 = 0.
+  \]
+  This is a <em>holonomic scleronomic constraint</em>. Initially $q^1,\dots,q^6$ vary independently ($\mathrm{DOF}=6$); because of the constraint, one coordinate can be expressed in terms of the others, giving $\mathrm{DOF} = 6 - 1 = 5$.</li></ul>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On page 2 the manuscript writes $f(\boldsymbol{q},\boldsymbol{q},t)$, intending the coordinates of both particles $\boldsymbol{q}_1=(q^1,q^2,q^3)$ and $\boldsymbol{q}_2=(q^4,q^5,q^6)$.</span></p>
+        </section><section id="forces-of-constraint-and-lagrange-s-equation-of-the-first-kind" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Forces of Constraint and Lagrange's Equation of the First Kind</span><a class="sec-link" href="#forces-of-constraint-and-lagrange-s-equation-of-the-first-kind" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="extracting-forces-of-constraint-srcpage-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Extracting Forces of Constraint <span class="src-page" title="Page in the handwritten or printed original">p. 3</span><a class="sec-link" href="#extracting-forces-of-constraint-srcpage-3" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Let a particle move under the influence of a force $\boldsymbol{F}(t,\boldsymbol{q})$, where $\boldsymbol{q} \equiv (q^1, q^2, q^3)$. The equation of motion is
+\[
+  \frac{d}{dt}\bigl(m\dot{\boldsymbol{q}}\bigr) = \boldsymbol{F}(t,\boldsymbol{q}).
+\]
+<em>How do we extract the forces of constraint during constrained motion?</em> (Idea: differentiate until $\ddot{\boldsymbol{q}}$ appears linearly, and take the coefficient of $\ddot{\boldsymbol{q}}$.)</p>
+<ul class="note-list"><li><strong>Holonomic constraint:</strong> $g^i(t,\boldsymbol{q}) = c^i$.
+  Differentiating once and twice with respect to $t$:
+  $$\begin{aligned}
+    \frac{dg^i}{dt} &amp;= \frac{\partial g^i}{\partial t} + \frac{\partial g^i}{\partial \boldsymbol{q}}\cdot\dot{\boldsymbol{q}} = 0, \\
+    \frac{d^2 g^i}{dt^2}
+      &amp;= \frac{d}{dt}\!\left(\frac{\partial g^i}{\partial t}\right)
+       + \frac{d}{dt}\!\left(\frac{\partial g^i}{\partial \boldsymbol{q}}\cdot\dot{\boldsymbol{q}}\right) \\
+      &amp;= \left(\frac{\partial g^i_t}{\partial t} + \frac{\partial g^i_t}{\partial \boldsymbol{q}}\cdot\dot{\boldsymbol{q}}\right)
+       + \left(\frac{\partial^2 g^i}{\partial t\,\partial\boldsymbol{q}}\cdot\dot{\boldsymbol{q}}
+       + \frac{\partial^2 g^i}{\partial\boldsymbol{q}\,\partial\boldsymbol{q}}\cdot\dot{\boldsymbol{q}}\cdot\dot{\boldsymbol{q}}
+       + \frac{\partial g^i}{\partial \boldsymbol{q}}\cdot\ddot{\boldsymbol{q}}\right) = 0.
+  \end{aligned}$$
+  Here the coefficient of $\ddot{\boldsymbol{q}}$ is $\frac{\partial g^i}{\partial q^1}\ddot{q}^1 + \frac{\partial g^i}{\partial q^2}\ddot{q}^2 + \cdots + \frac{\partial g^i}{\partial q^n}\ddot{q}^n$. Hence the force of constraint due to $g^i(t,\boldsymbol{q}) = c^i$ in the direction of $q^k$ is proportional to $\frac{\partial g^i}{\partial q^k}$.</li><li><strong>Nonholonomic constraint:</strong> $g^j(t,\boldsymbol{q},\dot{\boldsymbol{q}}) = c^j$.
+  Differentiating once with respect to $t$:
+  \[
+    \frac{dg^j}{dt}
+    = \frac{\partial g^j}{\partial t}
+    + \frac{\partial g^j}{\partial \boldsymbol{q}}\cdot\dot{\boldsymbol{q}}
+    + \frac{\partial g^j}{\partial \dot{\boldsymbol{q}}}\cdot\ddot{\boldsymbol{q}} = 0.
+  \]
+  Hence the force of constraint due to $g^j(t,\boldsymbol{q},\dot{\boldsymbol{q}}) = c^j$ in the direction of $q^k$ is proportional to $\frac{\partial g^j}{\partial \dot{q}^k}$.</li></ul>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On page 3 the manuscript states the constraint force <em>is</em> $\frac{\partial g^i}{\partial q^k}$ (resp. $\frac{\partial g^j}{\partial \dot{q}^k}$); as introduced formally on page 5, this is the direction/component up to a Lagrange multiplier $\lambda$.</span></p>
+        </section><section id="limitation-of-newtonian-mechanics-and-lagrange-s-equation-of-the-1st-kind-srcpage-4-7" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Limitation of Newtonian Mechanics and Lagrange's Equation of the 1st Kind <span class="src-page" title="Page in the handwritten or printed original">p. 4–7</span><a class="sec-link" href="#limitation-of-newtonian-mechanics-and-lagrange-s-equation-of-the-1st-kind-srcpage-4-7" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Consider a particle moving under an external force $\vec{F}$ subject to a nonholonomic constraint
+$$
+  g(t, \boldsymbol{q}, \dot{\boldsymbol{q}}) = 0.
+$$
+To fulfill the requirement of the constraint, an unknown force $\boldsymbol{f}$ must be introduced in addition to the external force $\boldsymbol{F}$ on the particle. Newton's second law gives
+$$
+  m\ddot{\boldsymbol{q}} = \boldsymbol{F} + \boldsymbol{f}, \qquad \boldsymbol{q} \equiv (q^1, q^2, \dots, q^n).
+$$
+The tuple <span class="eqref">(p4 2)</span> is a set of $n$ equations in $2n$ unknowns $(q^1, \dots, q^n)$ and $(f^1, \dots, f^n)$. Together with <span class="eqref">(p4 1)</span>, we have $(n+1)$ equations in $2n$ unknowns, whose solution is non-unique in general. This is a fundamental limitation of Newtonian mechanics for a particle subject to constraints.</p>
+<p>To overcome this limitation, suppose the holonomic (H) and nonholonomic (NH) constraints are
+$$\begin{aligned}
+  f(t,\boldsymbol{q}) &amp;= 0, \\
+  g(t,\boldsymbol{q},\dot{\boldsymbol{q}}) &amp;= 0. 
+\end{aligned}$$
+We introduce the function
+$$
+  h(t,\boldsymbol{q},\dot{\boldsymbol{q}},\ddot{\boldsymbol{q}}) =
+  \begin{cases}
+    \dfrac{d^2 f}{dt^2}, &amp; \text{for H constraint}, \\[6pt]
+    \dfrac{dg}{dt}, &amp; \text{for NH constraint}.
+  \end{cases}
+$$
+Expanding <span class="eqref">(p4 5)</span> gives
+$$
+  h =
+  \begin{cases}
+    \underbrace{\dfrac{d}{dt}\!\left(\frac{\partial f}{\partial t}\right) + \dfrac{d}{dt}\!\left(\frac{\partial f}{\partial \boldsymbol{q}}\right)\cdot\dot{\boldsymbol{q}}}_{\text{independent of }\ddot{\boldsymbol{q}}}
+    + \frac{\partial f}{\partial \boldsymbol{q}}\cdot\ddot{\boldsymbol{q}}, &amp; \text{H}, \\[12pt]
+    \frac{\partial g}{\partial t} + \frac{\partial g}{\partial \boldsymbol{q}}\cdot\dot{\boldsymbol{q}} + \frac{\partial g}{\partial \dot{\boldsymbol{q}}}\cdot\ddot{\boldsymbol{q}}, &amp; \text{NH}.
+  \end{cases}
+$$</p>
+<p>From <span class="eqref">(p4 6)</span>, $h(t,\boldsymbol{q},\dot{\boldsymbol{q}},\ddot{\boldsymbol{q}})$ varies linearly with $\ddot{\boldsymbol{q}}$. Since force in Newton's equation involves $\ddot{\boldsymbol{q}}$, the constraint force components are extracted as <span class="src-page" title="Page in the handwritten or printed original">p. 5</span>
+\[
+  f_{\text{constraint}}^i = \frac{\partial h}{\partial \ddot{q}^i} =
+  \begin{cases}
+    \frac{\partial f}{\partial q^i}, &amp; \text{H constraint}, \\[6pt]
+    \frac{\partial g}{\partial \dot{q}^i}, &amp; \text{NH constraint}.
+  \end{cases}
+\]
+With $m\ddot{\boldsymbol{q}} = \boldsymbol{F}_{\text{ext}} + \boldsymbol{f}_{\text{constraint}}$, introducing a scalar multiplier $\lambda$ yields <strong>Lagrange's equation of motion of the first kind</strong>:
+\[
+  \boxed{m\frac{d^2\boldsymbol{q}}{dt^2} = \boldsymbol{F}_{\text{ext}} + \lambda\,\boldsymbol{f}_{\text{constraint}}.}
+\]
+Note that this equation, coupled with the constraint, is a system of $(n+1)$ equations in $(n+1)$ unknowns $(q^1, q^2, \dots, q^n, \lambda)$.</p>
+<p><strong class="para-h">Generalization to $N$ particles with $k_1$ holonomic and $k_2$ nonholonomic constraints <span class="src-page" title="Page in the handwritten or printed original">p. 5–7</span>.</strong>
+Let $k = k_1 + k_2$ and denote the coordinate vector of the $l$-th particle by $\boldsymbol{q}^{\,l} = (q^{1l}, \dots, q^{nl})$, $l = 1,\dots,N$. Consider constraints
+\[
+  h_r(t,\boldsymbol{q},\dot{\boldsymbol{q}}) =
+  \begin{cases}
+    f_r(t,\boldsymbol{q}_1,\dots,\boldsymbol{q}_N) = 0, &amp; r = 1, 2, \dots, k_1, \\
+    g_r(t,\boldsymbol{q}_1,\dots,\boldsymbol{q}_N,\dot{\boldsymbol{q}}_1,\dots,\dot{\boldsymbol{q}}_N) = 0, &amp; r = k_1+1, \dots, k_1+k_2.
+  \end{cases}
+\]
+Let $\boldsymbol{F}_i^{\,\text{ext}}$ be the external force acting on the $i$-th particle having position vector $\boldsymbol{q}_i$. The constraint force on the $i$-th particle due to the $j$-th constraint is
+\[
+  \boldsymbol{f}_{ij}^{\,\text{constraint}} =
+  \begin{cases}
+    \frac{\partial f_j}{\partial \boldsymbol{q}_i}, &amp; j = 1, 2, \dots, k_1, \\[6pt]
+    \frac{\partial g_j}{\partial \dot{\boldsymbol{q}}_i}, &amp; j = k_1+1, \dots, k_1+k_2.
+  \end{cases}
+\]
+The total force exerted on the $i$-th particle is $\boldsymbol{F}_i^{\,\text{ext}} + \sum_{j=1}^{k_1+k_2} \lambda_j \boldsymbol{f}_{ij}^{\,\text{constr}}$, giving Lagrange's equation of motion of the first kind for $N$ particles:
+\[
+  m_i \ddot{\boldsymbol{q}}_i = \boldsymbol{F}_i^{\,\text{ext}} + \sum_{j=1}^{k_1+k_2} \lambda_j \boldsymbol{f}_{ij}^{\,\text{constr}}, \qquad i = 1, 2, \dots, N.
+\]</p>
+<ul class="note-list"><li><strong>Count of unknowns and equations:</strong> Coordinates $(q^1_i,\dots,q^n_i)$ contribute $nN$ unknowns; Lagrange multipliers $\lambda_1,\dots,\lambda_{k_1+k_2}$ contribute $k_1+k_2$ unknowns. Total unknowns $= nN + k_1 + k_2$, and total equations $= nN + k_1 + k_2$. Thus there is no inconsistency in the number of unknowns and equations.</li><li><strong>Limitation:</strong> These $k_1 + k_2 + nN$ equations are nonlinear in general, so solving them is nontrivial. However, if solved, the solution provides complete information about the system during evolution.</li></ul>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On page 7, the line “How many unknowns are there?” has “equations” written above “unknowns” as a correction.</span></p>
+        </section><section id="illustration-simple-pendulum-in-the-xz-plane-srcpage-7-9" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Illustration: Simple Pendulum in the $xz$-Plane <span class="src-page" title="Page in the handwritten or printed original">p. 7–9</span><a class="sec-link" href="#illustration-simple-pendulum-in-the-xz-plane-srcpage-7-9" aria-label="Link to this section">#</a></span></h3>
+          
+<div class="thm-box"><strong>Problem.</strong> A particle of mass $m$ is suspended from the ceiling and allowed to oscillate in the $xz$-plane. Write down the constraints followed by the particle during oscillation. Find the forces of constraint and Lagrange's equations of motion of the first kind.</div>
+<p> <strong>Solution.</strong>
+Let $(x, y, z)$ represent the position of the particle at any instant $t$ (with the $+z$-axis pointing vertically downward).</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig5.svg" alt="Figure 5 in Classical Mechanics Note 1" width="202" height="140" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig6.svg" alt="Figure 6 in Classical Mechanics Note 1" width="106" height="109" loading="lazy" decoding="async"></figure><p>The constraints are:
+$$\begin{aligned}
+  f_1(t, x, y, z) &amp;\equiv y = 0 \quad (xz\text{-plane}), &amp; \nabla f_1 &amp;= (0, 1, 0), \\
+  f_2(t, x, y, z) &amp;\equiv x^2 + y^2 + z^2 - l^2 = 0, &amp; \nabla f_2 &amp;= (2x, 2y, 2z).
+\end{aligned}$$
+Since these constraints are free from derivatives $(\dot{x}, \dot{y}, \dot{z})$ and explicit time $t$, they are <em>scleronomic and holonomic</em>. The external force acting on the particle is the weight $mg$ vertically downward (along $+z$).</p>
+<p>The equations of motion along $x, y, z$ are <span class="src-page" title="Page in the handwritten or printed original">p. 8</span>:
+$$\begin{aligned}
+  m\frac{d^2 x}{dt^2} &amp;= \lambda_1\frac{\partial f_1}{\partial x} + \lambda_2\frac{\partial f_2}{\partial x} + 0 = 2\lambda_2 x, \\
+  m\frac{d^2 y}{dt^2} &amp;= \lambda_1\frac{\partial f_1}{\partial y} + \lambda_2\frac{\partial f_2}{\partial y} + 0 = \lambda_1 + 2\lambda_2 y, \\
+  m\frac{d^2 z}{dt^2} &amp;= \lambda_1\frac{\partial f_1}{\partial z} + \lambda_2\frac{\partial f_2}{\partial z} + mg = 2\lambda_2 z + mg, 
+\end{aligned}$$
+where $\lambda_1, \lambda_2$ are Lagrange multipliers.</p>
+<ul class="note-list"><li>Constraint $f_1 = 0$ gives $y = 0$ and $\ddot{y} = 0$, so from <span class="eqref">(p8 3b)</span>, $\boxed{\lambda_1 = 0}$.</li><li>For infinitesimal oscillations around the equilibrium state $(x=0, y=0, z=l)$, we have $|l - z| \ll l$ (so $z \approx l$), which suggests $\ddot{z} \approx 0$.
+  <span class="ednote"><span class="ednote-lbl">Note:</span> The manuscript writes $|l-z| \ll 1$; dimensionally this means $|l-z| \ll l$.</span>
+  Then <span class="eqref">(p8 3c)</span> gives $2\lambda_2 l + mg = 0 \implies \boxed{\lambda_2 = -\dfrac{mg}{2l}}$.</li><li>Substituting $\lambda_2$ into <span class="eqref">(p8 3a)</span>:
+  \[
+    m\ddot{x} = -\frac{mg}{l}x \implies \boxed{\ddot{x} = -\frac{g}{l}x} \quad (\text{SHM}).
+  \]</li></ul>
+<p><strong class="para-h">Forces of constraint.</strong>
+$$\begin{aligned}
+  F_x^{\text{const}} &amp;= 2\lambda_2 x = -\frac{mg}{l}x, \\
+  F_y^{\text{const}} &amp;= \lambda_1 + 2\lambda_2 y = 0 \quad (y = 0 \text{ throughout the motion}), \\
+  F_z^{\text{const}} &amp;= 2\lambda_2 z = -\frac{mg}{l}z,
+\end{aligned}$$
+i.e., $(F_x^c, F_y^c, F_z^c) = \left(-\dfrac{mg}{l}x,\, 0,\, -\dfrac{mg}{l}z\right)$.</p>
+<p> 
+  For the pendulum, $\mathrm{DOF} = 3 - 2 = 1$, and the generalized coordinate is $\theta$ (with $y=0$, $x = l\sin\theta$, $z = l\cos\theta$, satisfying $x^2 + y^2 + z^2 = l^2\sin^2\theta + 0 + l^2\cos^2\theta = l^2$). <span class="src-page" title="Page in the handwritten or printed original">p. 9</span></p>
+        </section><section id="generalized-forces-virtual-work-and-kinetic-energy" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Generalized Forces, Virtual Work, and Kinetic Energy</span><a class="sec-link" href="#generalized-forces-virtual-work-and-kinetic-energy" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="generalized-coordinates-and-work-done-srcpage-9" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Generalized Coordinates and Work Done <span class="src-page" title="Page in the handwritten or printed original">p. 9</span><a class="sec-link" href="#generalized-coordinates-and-work-done-srcpage-9" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Let $q^1, q^2, \dots, q^n$ be generalized coordinates for a system of $N$ particles following $3N - n$ holonomic constraints $f_i(t, \vec{r}_1, \dots, \vec{r}_N) = 0$, $i = 1, \dots, 3N - n$.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig7.svg" alt="Figure 7 in Classical Mechanics Note 1" width="170" height="152" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig8.svg" alt="Figure 8 in Classical Mechanics Note 1" width="224" height="111" loading="lazy" decoding="async"></figure><p>For a virtual displacement ($dt = 0$):
+\[
+  d\vec{r}_i = \frac{\partial \vec{r}_i}{\partial q^1}\,dq^1 + \frac{\partial \vec{r}_i}{\partial q^2}\,dq^2 + \cdots + \frac{\partial \vec{r}_i}{\partial q^n}\,dq^n
+             = \sum_{j=1}^{n} \frac{\partial \vec{r}_i}{\partial q^j}\,dq^j.
+\]
+The work done on the $i$-th particle is $W_i = \vec{F}_i\cdot d\vec{r}_i$, so the total work done on the system is
+\[
+  W = \sum_{i=1}^{N} \vec{F}_i\cdot d\vec{r}_i
+    = \sum_{i=1}^{N} \vec{F}_i\cdot \sum_{j=1}^{n} \frac{\partial \vec{r}_i}{\partial q^j}\,dq^j
+    = \sum_{j=1}^{n} \left[\sum_{i=1}^{N} \vec{F}_i\cdot \frac{\partial \vec{r}_i}{\partial q^j}\right] dq^j
+    = \sum_{j=1}^{n} Q_j\,dq^j,
+\]
+where $Q_j = \sum_{i=1}^{N} \vec{F}_i\cdot \frac{\partial \vec{r}_i}{\partial q^j}$ is the <em>generalized force</em> corresponding to $q^j$.</p>
+        </section><section id="principle-of-virtual-work-in-statics-srcpage-10" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Principle of Virtual Work (in Statics) <span class="src-page" title="Page in the handwritten or printed original">p. 10</span><a class="sec-link" href="#principle-of-virtual-work-in-statics-srcpage-10" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Suppose a system is in equilibrium under the influence of forces $\vec{F}_i$ ($i=1,2,\dots,n$). Then the total virtual work done due to a virtual displacement of the points of application of the forces maintaining geometric constraints is zero, and vice versa:
+\[
+  0 = \delta W = \sum_{i=1}^{3} \vec{F}_i\cdot\delta\vec{r}_i \quad (\text{illustrated for 3 particles below}).
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig9.svg" alt="Figure 9 in Classical Mechanics Note 1" width="160" height="147" loading="lazy" decoding="async"></figure><p>For a system of moving particles, $\vec{F}_i^{\,\text{total}} = \vec{F}_i^{\,\text{ext}} - m_i\ddot{\vec{r}}_i$, yielding <strong>D'Alembert's principle</strong>:
+\[
+  \sum_{i=1}^{N} \bigl(\vec{F}_i^{\,\text{ext}} - m_i\ddot{\vec{r}}_i\bigr)\cdot\delta\vec{r}_i = 0.
+\]
+<em>(Note on page 10: a heading “Space motion of rigid body” is crossed out in the manuscript.)</em></p>
+        </section><section id="structure-of-kinetic-energy-for-holonomic-constraints-srcpage-11-12" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Structure of Kinetic Energy for Holonomic Constraints <span class="src-page" title="Page in the handwritten or printed original">p. 11–12</span><a class="sec-link" href="#structure-of-kinetic-energy-for-holonomic-constraints-srcpage-11-12" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Consider a system of $N$ particles moving under $k$ holonomic constraints. Let $x^1, x^2, \dots, x^{3N}$ be the initial Cartesian coordinates. After imposing $k$ holonomic constraints, the number of degrees of freedom is $n = 3N - k$, with generalized coordinates $q^1, q^2, \dots, q^n$:
+\[
+  x^i = x^i(q^1, \dots, q^n, t), \qquad i = 1, \dots, 3N.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig10.svg" alt="Figure 10 in Classical Mechanics Note 1" width="117" height="106" loading="lazy" decoding="async"></figure><p>Assigning masses $m'_1 = m'_2 = m'_3 = m_1, \dots, m'_{3N-2} = m'_{3N-1} = m'_{3N} = m_N$, the kinetic energy is
+\[
+  T = \frac{1}{2}\sum_{i=1}^{N} m_i \dot{\vec{r}}_i^{\,2}
+    = \frac{1}{2}\sum_{i=1}^{3N} m'_i (\dot{x}^i)^2.
+\]
+Since
+\[
+  \dot{x}^i = \frac{d x^i}{d t} = \frac{\partial x^i}{\partial t} + \sum_{j=1}^{n} \frac{\partial x^i}{\partial q^j}\,\dot{q}^j,
+\]
+we compute
+$$\begin{aligned}
+  (\dot{x}^i)^2
+  &amp;= \left(\frac{\partial x^i}{\partial t} + \sum_{j=1}^{n}\frac{\partial x^i}{\partial q^j}\dot{q}^j\right)
+     \left(\frac{\partial x^i}{\partial t} + \sum_{k=1}^{n}\frac{\partial x^i}{\partial q^k}\dot{q}^k\right) \\
+  &amp;= \left(\frac{\partial x^i}{\partial t}\right)^2
+   + 2\sum_{j=1}^{n} \frac{\partial x^i}{\partial q^j}\frac{\partial x^i}{\partial t}\dot{q}^j
+   + \sum_{j=1}^{n}\sum_{k=1}^{n} \frac{\partial x^i}{\partial q^j}\frac{\partial x^i}{\partial q^k}\dot{q}^j\dot{q}^k.
+\end{aligned}$$
+Substituting into $T$:
+$$\begin{aligned}
+  T &amp;= \frac{1}{2}\sum_{i=1}^{3N} m'_i\left(\frac{\partial x^i}{\partial t}\right)^2
+     + \sum_{j=1}^{n}\left\{\sum_{i=1}^{3N} m'_i\frac{\partial x^i}{\partial q^j}\frac{\partial x^i}{\partial t}\right\}\dot{q}^j
+     + \frac{1}{2}\sum_{j=1}^{n}\sum_{k=1}^{n}\left\{\sum_{i=1}^{3N} m'_i\frac{\partial x^i}{\partial q^j}\frac{\partial x^i}{\partial q^k}\right\}\dot{q}^j\dot{q}^k \\
+    &amp;= T_0(\boldsymbol{q};t) + T_1(\boldsymbol{q},\dot{\boldsymbol{q}};t) + T_2(\boldsymbol{q},\dot{\boldsymbol{q}};t),
+\end{aligned}$$
+where <span class="src-page" title="Page in the handwritten or printed original">p. 12</span>
+$$\begin{aligned}
+  T_0(\boldsymbol{q};t) &amp;= \frac{1}{2}\sum_{i=1}^{3N} m'_i\left(\frac{\partial x^i}{\partial t}\right)^2, \\
+  T_1(\boldsymbol{q},\dot{\boldsymbol{q}};t) &amp;= \sum_{j=1}^{n} a_j(\boldsymbol{q};t)\,\dot{q}^j, &amp;
+    a_j(\boldsymbol{q};t) &amp;= \sum_{i=1}^{3N} m'_i\frac{\partial x^i}{\partial q^j}\frac{\partial x^i}{\partial t}, \\
+  T_2(\boldsymbol{q},\dot{\boldsymbol{q}};t) &amp;= \sum_{j=1}^{n}\sum_{k=1}^{n} b_{jk}(\boldsymbol{q};t)\,\dot{q}^j\dot{q}^k, &amp;
+    b_{jk}(\boldsymbol{q};t) &amp;= \frac{1}{2}\sum_{i=1}^{3N} m'_i\frac{\partial x^i}{\partial q^j}\frac{\partial x^i}{\partial q^k}.
+\end{aligned}$$
+Thus, the total kinetic energy $T$ of a system of $N$ particles with $k$ rheonomic holonomic constraints consists of three parts: $T_0$ (independent of $\dot{q}^j$), $T_1$ (linear in $\dot{q}^j$), and $T_2$ (quadratic in $\dot{q}^j$).</p>
+<div class="thm-box"><strong>Corollary.</strong> In the case of <em>scleronomic</em> holonomic constraints, $\frac{\partial x^i}{\partial t} = 0$, so $T_0 = T_1 = 0$, and the total kinetic energy $T = T_2$ is purely quadratic in the generalized velocities $\dot{q}^j$.</div>
+        </section><section id="euler-lagrange-equations-of-motion" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Euler–Lagrange Equations of Motion</span><a class="sec-link" href="#euler-lagrange-equations-of-motion" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="derivation-from-d-alembert-s-principle-srcpage-12-15" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Derivation from D'Alembert's Principle <span class="src-page" title="Page in the handwritten or printed original">p. 12–15</span><a class="sec-link" href="#derivation-from-d-alembert-s-principle-srcpage-12-15" aria-label="Link to this section">#</a></span></h3>
+          
+<p>From D'Alembert's principle,
+$$
+  \sum_{i=1}^{N}\bigl(\vec{F}_i^{\,\text{ext}} - m_i\ddot{\vec{r}}_i\bigr)\cdot\delta\vec{r}_i = 0
+  \iff
+  \sum_{i=1}^{3N}\bigl(F^i - m'_i\ddot{x}^i\bigr)\,\delta x^i = 0,
+$$
+where $x^i = x^i(t, q^1, \dots, q^n)$ and $\delta x^i = \frac{\partial x^i}{\partial t}\delta t + \sum_{j=1}^{n}\frac{\partial x^i}{\partial q^j}\delta q^j$.</p>
+<ul class="note-list"><li>For a physical infinitesimal displacement, $\delta t \ll 1$.</li><li>For a <em>virtual displacement</em>, $\delta t = 0$, so (using the Einstein summation convention)
+  \[
+    \delta x^i = \frac{\partial x^i}{\partial q^j}\,\delta q^j = \sum_{j=1}^{n}\frac{\partial x^i}{\partial q^j}\,\delta q^j, \qquad i = 1, \dots, 3N.
+  \]</li></ul>
+<p><strong class="para-h">First term of <span class="eqref">(p13 1)</span>.</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+$$
+  \sum_{i=1}^{3N} F^i\,\delta x^i = \sum_{i=1}^{3N} F^i\frac{\partial x^i}{\partial q^j}\,\delta q^j = Q_j\,\delta q^j,
+$$
+where $Q_j = \sum_{i=1}^{3N} F^i\frac{\partial x^i}{\partial q^j} = Q_j(t; q^1,\dots,q^n; \dot{q}^1,\dots,\dot{q}^n)$ is the component of the generalized force along $q^j$.</p>
+<p><strong class="para-h">Second term of <span class="eqref">(p13 1)</span>.</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 13–14</span>
+$$
+  \sum_{i=1}^{3N} m'_i \ddot{x}^i\,\delta x^i = \sum_{i=1}^{3N} m'_i \frac{d^2 x^i}{dt^2}\frac{\partial x^i}{\partial q^j}\,\delta q^j.
+$$
+By the product rule,
+\[
+  \frac{d}{dt}\!\left(\frac{d x^i}{d t}\frac{\partial x^i}{\partial q^j}\right)
+  = \frac{d^2 x^i}{dt^2}\frac{\partial x^i}{\partial q^j} + \frac{d x^i}{d t}\frac{d}{dt}\!\left(\frac{\partial x^i}{\partial q^j}\right)
+  \implies
+  \frac{d^2 x^i}{dt^2}\frac{\partial x^i}{\partial q^j}
+  = \frac{d}{dt}\!\left(\frac{d x^i}{d t}\frac{\partial x^i}{\partial q^j}\right) - \frac{d x^i}{d t}\frac{d}{dt}\!\left(\frac{\partial x^i}{\partial q^j}\right).
+\]
+Using the two standard identities (proved in the margin of page 14):</p>
+<ol class="note-list"><li>Since $\dot{x}^i = \frac{\partial x^i}{\partial t} + \frac{\partial x^i}{\partial q^k}\dot{q}^k$ and $x^i = x^i(t,q^1,\dots,q^n)$ is independent of $\dot{q}^j$, differentiating with respect to $\dot{q}^j$ gives <em>cancellation of dots</em>:
+  \[
+    \frac{\partial \dot{x}^i}{\partial \dot{q}^j} = \frac{\partial x^i}{\partial q^j}.
+  \]</li><li>Interchange of $d/dt$ and $\partial/\partial q^j$:
+  \[
+    \frac{d}{dt}\!\left(\frac{\partial x^i}{\partial q^j}\right) = \frac{\partial \dot{x}^i}{\partial q^j}.
+  \]</li></ol>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> A small margin line on page 14 writes $\frac{\partial x^i}{\partial q^j} = \frac{\partial x^i/\partial t}{\partial q^j/\partial t}$ as an informal heuristic; the rigorous proof via $\dot{x}^i = \frac{\partial x^i}{\partial t} + \frac{\partial x^i}{\partial q^k}\dot{q}^k$ is immediately below it.</span></p>
+<p>Substituting into <span class="eqref">(p13 3)</span>:
+$$\begin{aligned}
+  \sum_{i=1}^{3N} m'_i \ddot{x}^i\,\delta x^i
+  &amp;= \sum_{i=1}^{3N} m'_i\left\{\frac{d}{dt}\!\left(\frac{d x^i}{d t}\frac{\partial \dot{x}^i}{\partial \dot{q}^j}\right) - \frac{d x^i}{d t}\frac{\partial \dot{x}^i}{\partial q^j}\right\}\delta q^j \\
+  &amp;= \sum_{i=1}^{3N} m'_i\left\{\frac{d}{dt}\frac{\partial }{\partial \dot{q}^j}\!\left(\frac{1}{2}(\dot{x}^i)^2\right) - \frac{\partial }{\partial q^j}\!\left(\frac{1}{2}(\dot{x}^i)^2\right)\right\}\delta q^j \\
+  &amp;= \left\{\frac{d}{dt}\!\left(\frac{\partial }{\partial \dot{q}^j}\sum_{i=1}^{3N}\frac{1}{2}m'_i(\dot{x}^i)^2\right) - \frac{\partial }{\partial q^j}\!\left(\sum_{i=1}^{3N}\frac{1}{2}m'_i(\dot{x}^i)^2\right)\right\}\delta q^j \\
+  &amp;= \left\{\frac{d}{dt}\!\left(\frac{\partial T}{\partial \dot{q}^j}\right) - \frac{\partial T}{\partial q^j}\right\}\delta q^j.
+\end{aligned}$$
+Therefore, with the minus sign, the second term of <span class="eqref">(p13 1)</span> is
+\[
+  \left\{-\frac{d}{dt}\!\left(\frac{\partial T}{\partial \dot{q}^j}\right) + \frac{\partial T}{\partial q^j}\right\}\delta q^j.
+\]
+Combining with <span class="eqref">(p13 2)</span>, D'Alembert's principle becomes
+\[
+  \sum_{j=1}^{n}\left\{Q_j - \frac{d}{dt}\!\left(\frac{\partial T}{\partial \dot{q}^j}\right) + \frac{\partial T}{\partial q^j}\right\}\delta q^j = 0.
+\]
+Since the virtual displacements $\delta q^j$ are independent, each coefficient vanishes:
+\[
+  \boxed{\frac{d}{dt}\!\left(\frac{\partial T}{\partial \dot{q}^j}\right) - \frac{\partial T}{\partial q^j} = Q_j, \qquad j = 1, 2, \dots, n.}
+\]
+This is known as the <strong>Euler–Lagrange equation</strong> (or <strong>Lagrange's equation of the second kind</strong>).</p>
+<p><strong class="para-h">Conservative system <span class="src-page" title="Page in the handwritten or printed original">p. 15</span>.</strong>
+Since $\dot{x}^i = \dot{x}^i(t, \boldsymbol{q}, \dot{\boldsymbol{q}})$, in general $Q_j = Q_j(t; \boldsymbol{q}; \dot{\boldsymbol{q}})$. If the system is conservative, the force can be derived from a potential energy $V = V(t;\boldsymbol{q})$ (independent of $\dot{\boldsymbol{q}}$):
+\[
+  Q_j = -\frac{\partial V}{\partial q^j}.
+\]
+Then the Euler–Lagrange equation becomes
+\[
+  \frac{d}{dt}\!\left(\frac{\partial T}{\partial \dot{q}^j}\right) - \frac{\partial (T - V)}{\partial q^j} = 0
+  \implies
+  \frac{d}{dt}\!\left(\frac{\partial (T-V)}{\partial \dot{q}^j}\right) - \frac{\partial (T-V)}{\partial q^j} = 0,
+\]
+or, defining the <strong>Lagrange function (Lagrangian)</strong> $L(t;\boldsymbol{q};\dot{\boldsymbol{q}}) = T - V$:
+\[
+  \boxed{\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^j}\right) - \frac{\partial L}{\partial q^j} = 0, \qquad j = 1, 2, \dots, n.}
+\]</p>
+        </section><section id="three-cases-of-generalized-forces-srcpage-17" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Three Cases of Generalized Forces <span class="src-page" title="Page in the handwritten or printed original">p. 17</span><a class="sec-link" href="#three-cases-of-generalized-forces-srcpage-17" aria-label="Link to this section">#</a></span></h3>
+          
+<ul class="note-list"><li><strong>Case I (Conservative potential $V(t,\boldsymbol{q})$):</strong>
+  If $Q_i(t,\boldsymbol{q}) = -\frac{\partial V}{\partial q^i}$ for some $V(t,\boldsymbol{q})$, then with $L = T - V : \mathbb{R}\times\mathbb{R}^n\times T\mathbb{R}^n \to \mathbb{R}$:
+  \[
+    \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) - \frac{\partial L}{\partial q^i} = 0, \qquad i = 1, 2, \dots, n.
+  \]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On page 17 Case I, the manuscript writes $\frac{\partial L}{\partial \ddot{q}^i}$ instead of $\frac{\partial L}{\partial \dot{q}^i}$; and in Case III it writes $\frac{\partial L}{\partial q^i}$ inside $d/dt(\cdot)$ instead of $\frac{\partial L}{\partial \dot{q}^i}$. Both are corrected here.</span></li><li><strong>Case II (Velocity-dependent / generalized potential $U(t,\boldsymbol{q},\dot{\boldsymbol{q}})$):</strong>
+  If
+  \[
+    Q_i(t,\boldsymbol{q},\dot{\boldsymbol{q}}) = \frac{d}{dt}\!\left(\frac{\partial U}{\partial \dot{q}^i}\right) - \frac{\partial U}{\partial q^i},
+  \]
+  then setting $L = T - U$ yields
+  \[
+    \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) - \frac{\partial L}{\partial q^i} = 0, \qquad i = 1, 2, \dots, n.
+  \]</li><li><strong>Case III (Mixed potential + non-potential forces):</strong>
+  If
+  \[
+    Q_i(t,\boldsymbol{q},\dot{\boldsymbol{q}}) = \frac{d}{dt}\!\left(\frac{\partial U}{\partial \dot{q}^i}\right) - \frac{\partial U}{\partial q^i} + Q'_i(t,\boldsymbol{q},\dot{\boldsymbol{q}}),
+  \]
+  then setting $L = T - U$ yields
+  \[
+    \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) - \frac{\partial L}{\partial q^i} = Q'_i(t,\boldsymbol{q},\dot{\boldsymbol{q}}),
+  \]
+  where $Q'_i(t,\boldsymbol{q},\dot{\boldsymbol{q}})$ is the <em>non-potential part</em> of the generalized force.</li></ul>
+        </section><section id="explicit-form-of-the-e-l-equations-and-non-uniqueness-of-l-srcpage-20-22" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Explicit Form of the E–L Equations and Non-Uniqueness of $L$ <span class="src-page" title="Page in the handwritten or printed original">p. 20–22</span><a class="sec-link" href="#explicit-form-of-the-e-l-equations-and-non-uniqueness-of-l-srcpage-20-22" aria-label="Link to this section">#</a></span></h3>
+          
+<p>For a holonomic rheonomic system with generalized coordinates $\boldsymbol{q} = (q^1,\dots,q^n)$, the kinetic energy in tensor notation is
+\[
+  T = a_0(t,\boldsymbol{q}) + a_i(t,\boldsymbol{q})\,\dot{q}^i + a_{ij}(t,\boldsymbol{q})\,\dot{q}^i\dot{q}^j.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Here a factor of $1/2$ is absorbed into the symmetric tensor $a_{ij}$ (i.e., $a_{ij} = \frac{1}{2}\sum_{r} m'_r \frac{\partial x^r}{\partial q^i}\frac{\partial x^r}{\partial q^j}$). When taking $\frac{\partial T}{\partial \dot{q}^i}$ and $\frac{\partial T}{\partial q^i}$, repeated dummy indices must be distinct from the free index $i$ (e.g., $k,j$).</span></p>
+<p>If $Q_i = -\frac{\partial V}{\partial q^i}$ with $V = V(t,\boldsymbol{q})$, then $L(t,\boldsymbol{q},\dot{\boldsymbol{q}}) = T - V$ and the Euler–Lagrange equation is
+\[
+  \frac{d}{dt}\bigl(a_i(t,\boldsymbol{q}) + 2a_{ij}\dot{q}^j\bigr)
+  - \frac{\partial a_0}{\partial q^i} - \frac{\partial a_k}{\partial q^i}\dot{q}^k - \frac{\partial a_{jk}}{\partial q^i}\dot{q}^j\dot{q}^k + \frac{\partial V}{\partial q^i} = 0
+\]
+(the manuscript drops the symmetry factor of $2$ on $a_{ij}\dot{q}^j$, writing $a_{ij}\ddot{q}^j + \dot{a}_{ij}\dot{q}^j + \dot{a}_i - \frac{\partial a_0}{\partial q^i} - \frac{\partial a_k}{\partial q^i}\dot{q}^k - \frac{\partial a_{jk}}{\partial q^i}\dot{q}^j\dot{q}^k + \frac{\partial V}{\partial q^i} = 0$, where the overdot on coefficients denotes $\frac{d}{dt} \equiv \frac{\partial }{\partial t} + \dot{q}^k\frac{\partial }{\partial q^k}$).</p>
+<p> 
+ <strong>Conclusion:</strong> The Euler–Lagrange equations of a holonomic rheonomic system with $n$ degrees of freedom form a system of $n$ second-order coupled nonlinear ordinary differential equations, in general.</p>
+<p><strong class="para-h">Scleronomic case in matrix form <span class="src-page" title="Page in the handwritten or printed original">p. 21–22</span>.</strong>
+For holonomic scleronomic constraints, $T = a_{ij}(\boldsymbol{q})\dot{q}^i\dot{q}^j$ and $L = T - V(t,\boldsymbol{q})$.
+<span class="ednote"><span class="ednote-lbl">Note:</span> On page 21 the manuscript puts a “$(?)$” next to $L = a_{ij}(\boldsymbol{q})\dot{q}^i\dot{q}^j$; this should be $T = a_{ij}(\boldsymbol{q})\dot{q}^i\dot{q}^j$, and then $L = T - V$.</span>
+The E–L equations take the form
+\[
+  a_{ij}(\boldsymbol{q})\ddot{q}^j + \frac{\partial a_{ij}}{\partial q^k}\dot{q}^j\dot{q}^k - \frac{\partial a_{jk}}{\partial q^i}\dot{q}^j\dot{q}^k + \frac{\partial V}{\partial q^i} = 0, \qquad i = 1, \dots, n.
+\]
+(Using the same omitted factor of $2$ convention on $a_{ij}$ as in the manuscript.) Writing out $i = 1, \dots, n$ as a matrix system:
+\[
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1n} \\
+    \vdots &amp; \ddots &amp; \vdots \\
+    a_{n1} &amp; \cdots &amp; a_{nn}
+  \end{bmatrix}
+  \begin{bmatrix}
+    \ddot{q}^1 \\ \vdots \\ \ddot{q}^n
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    -f_1(t,\boldsymbol{q},\dot{\boldsymbol{q}}) \\ \vdots \\ -f_n(t,\boldsymbol{q},\dot{\boldsymbol{q}})
+  \end{bmatrix}.
+\]
+If the matrix $A = (a_{ij})$ is nonsingular ($\det A \neq 0$ for all $(t,\boldsymbol{q})\in\mathbb{R}^{n+1}$), then $A^{-1}$ exists and <span class="src-page" title="Page in the handwritten or printed original">p. 22</span>
+\[
+  \ddot{\boldsymbol{q}} = \boldsymbol{\mathcal{F}}(t,\boldsymbol{q},\dot{\boldsymbol{q}}),
+  \qquad \boldsymbol{\mathcal{F}} = A^{-1}\bigl[-f_1, \dots, -f_n\bigr]^T.
+\]
+This exhibits the fact that whenever $\boldsymbol{q}(t_0)$ and $\dot{\boldsymbol{q}}(t_0)$ are given, $\boldsymbol{q}(t)$ is uniquely determined by solving a system of coupled second-order ODEs.</p>
+<div class="thm-box"><strong>Theorem (Non-Uniqueness / Gauge Invariance of the Lagrangian <span class="src-page" title="Page in the handwritten or printed original">p. 22–23</span>).</strong> The Lagrangian $L(t,\boldsymbol{q},\dot{\boldsymbol{q}})$ of a potential system ($Q_i = -\frac{\partial V}{\partial q^i}$) is non-unique. If we define
+\[
+  L'(t,\boldsymbol{q},\dot{\boldsymbol{q}}) = L(t,\boldsymbol{q},\dot{\boldsymbol{q}}) + \frac{d}{dt}\bigl(F(t,\boldsymbol{q})\bigr),
+\]
+for any smooth function $F(t,\boldsymbol{q})$, then $\frac{d}{dt}\!\left(\frac{\partial L'}{\partial \dot{q}^i}\right) - \frac{\partial L'}{\partial q^i} = 0$ whenever $\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) - \frac{\partial L}{\partial q^i} = 0$ for all $i = 1, \dots, n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We compute:
+$$\begin{aligned}
+  \frac{d}{dt}\!\left(\frac{\partial L'}{\partial \dot{q}^i}\right) - \frac{\partial L'}{\partial q^i}
+  &amp;= \underbrace{\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) - \frac{\partial L}{\partial q^i}}_{=\,0}
+   + \frac{d}{dt}\!\left(\frac{\partial }{\partial \dot{q}^i}\frac{dF}{dt}\right)
+   - \frac{\partial }{\partial q^i}\!\left(\frac{dF}{dt}\right).
+\end{aligned}$$
+Now,
+\[
+  \frac{\partial }{\partial \dot{q}^i}\frac{dF(t,\boldsymbol{q})}{dt}
+  = \frac{\partial }{\partial \dot{q}^i}\!\left(\frac{\partial F}{\partial t} + \frac{\partial F}{\partial q^k}\dot{q}^k\right)
+  = 0 + \frac{\partial F}{\partial q^i}\frac{\partial \dot{q}^i}{\partial \dot{q}^i}
+  = \frac{\partial F}{\partial q^i}.
+\]
+Hence <span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+$$\begin{aligned}
+  \frac{d}{dt}\!\left(\frac{\partial L'}{\partial \dot{q}^i}\right) - \frac{\partial L'}{\partial q^i}
+  &amp;= \frac{d}{dt}\!\left(\frac{\partial F}{\partial q^i}\right) - \frac{\partial }{\partial q^i}\!\left(\frac{dF}{dt}\right) \\
+  &amp;= \left(\frac{\partial^2 F}{\partial t\,\partial q^i} + \frac{\partial^2 F}{\partial q^j\,\partial q^i}\dot{q}^j\right)
+   - \left(\frac{\partial^2 F}{\partial q^i\,\partial t} + \frac{\partial^2 F}{\partial q^i\,\partial q^j}\dot{q}^j\right)
+  = 0. 
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="worked-lagrangian-examples" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Worked Lagrangian Examples</span><a class="sec-link" href="#worked-lagrangian-examples" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Example (Simple Pendulum via Lagrangian <span class="src-page" title="Page in the handwritten or printed original">p. 16</span>).</strong> Find (i) the generalized coordinate, (ii) the Lagrange function, and (iii) Lagrange's equation of motion for a simple pendulum of mass $m$ and length $l$ oscillating in the $xz$-plane.</div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig11.svg" alt="Figure 11 in Classical Mechanics Note 1" width="218" height="151" loading="lazy" decoding="async"></figure><p> <strong>Solution.</strong>
+The constraints are $y=0$ and $x^2+y^2+z^2=l^2$, so $\mathrm{DOF} = 3 - 2 = 1$.</p>
+<ol class="note-list"><li>$\theta$ is the generalized coordinate.</li><li>With $I = ml^2$ and $\omega = \dot{\theta} = v/l$, the kinetic energy is
+  \[
+    T = \frac{1}{2}I\omega^2 = \frac{1}{2}(ml^2)\dot{\theta}^2 \quad \left(= \frac{1}{2}mv^2\right).
+  \]
+  With height $h = l - l\cos\theta = l(1 - \cos\theta)$, the potential energy is $V = mgh = mgl(1 - \cos\theta)$. Thus
+  \[
+    L = T - V = \frac{1}{2}ml^2\dot{\theta}^2 - mgl(1 - \cos\theta).
+  \]</li><li>Computing $\frac{\partial L}{\partial \theta} = -mgl\sin\theta$ and $\frac{\partial L}{\partial \dot{\theta}} = ml^2\dot{\theta}$, the E–L equation is
+  \[
+    \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{\theta}}\right) - \frac{\partial L}{\partial \theta} = 0
+    \implies ml^2\ddot{\theta} + mgl\sin\theta = 0.
+  \]
+  For very small $\theta$ ($\sin\theta \approx \theta$): $\boxed{\ddot{\theta} = -\dfrac{g}{l}\theta}$.</li></ol>
+<div class="thm-box"><strong>Example (Free Particle on a Straight Line <span class="src-page" title="Page in the handwritten or printed original">p. 18</span>).</strong> A particle moves freely along a straight line. Define the generalized coordinate, Lagrangian, and E–L equation of motion.</div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig12.svg" alt="Figure 12 in Classical Mechanics Note 1" width="189" height="50" loading="lazy" decoding="async"></figure><p> <strong>Solution.</strong>
+Choose the distance $x$ of the particle from a fixed point $O$ on the line as the generalized coordinate ($n=1$, $q^1=x$). The kinetic energy is $T = \frac{1}{2}m\dot{x}^2$. Since the particle moves freely, $F^{\text{ext}} = 0$, so $Q = F\frac{\partial x}{\partial x} = 0$, giving $V = 0$ (up to a constant). Thus
+\[
+  L = T - V = \frac{1}{2}m\dot{x}^2.
+\]
+The E–L equation is $\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0 \implies \frac{d}{dt}(m\dot{x}) = 0$.</p>
+<div class="thm-box"><strong>Example (1D Linear Force Toward / Away from a Fixed Point <span class="src-page" title="Page in the handwritten or printed original">p. 18–19</span>).</strong> A particle moves along a straight line under a force proportional to its distance from a fixed point $O$, directed towards or away from $O$. Define the generalized coordinate, Lagrangian, and derive the E–L equation of motion.</div>
+<p> <strong>Solution.</strong>
+Choose $x$ (distance from $O$) as the generalized coordinate. Then $T = \frac{1}{2}m\dot{x}^2$, and
+\[
+  F = Q =
+  \begin{cases}
+    -k^2 x, &amp; \text{directed towards } O, \\
+    +k^2 x, &amp; \text{directed away from } O,
+  \end{cases}
+  \qquad (k^2 = \text{constant}).
+\]
+Using $F = -\frac{\partial V}{\partial x}$ and integrating:
+\[
+  V(x) =
+  \begin{cases}
+    +\frac{1}{2}k^2 x^2, &amp; \text{towards } O, \\
+    -\frac{1}{2}k^2 x^2, &amp; \text{away from } O,
+  \end{cases}
+  \qquad
+  L =
+  \begin{cases}
+    \frac{1}{2}m\dot{x}^2 - \frac{1}{2}k^2 x^2, &amp; \text{towards } O, \\
+    \frac{1}{2}m\dot{x}^2 + \frac{1}{2}k^2 x^2, &amp; \text{away from } O.
+  \end{cases}
+\]
+With $\frac{\partial L}{\partial \dot{x}} = m\dot{x}$ and $\frac{\partial L}{\partial x} = \mp k^2 x$, the E–L equation $\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0$ gives:
+\[
+  \begin{cases}
+    \frac{d}{dt}(m\dot{x}) + k^2 x = 0 \quad\text{or}\quad \ddot{x} = -\dfrac{k^2}{m}x &amp; (\text{towards } O,\ \text{SHM}), \\[8pt]
+    \frac{d}{dt}(m\dot{x}) - k^2 x = 0 \quad\text{or}\quad \ddot{x} = +\dfrac{k^2}{m}x &amp; (\text{away from } O).
+  \end{cases}
+\]</p>
+<div class="thm-box"><strong>Example (Free Particle in $\mathbb{R}^2$ — Cartesian and Polar Coordinates <span class="src-page" title="Page in the handwritten or printed original">p. 22–23</span>).</strong> If a particle is moving freely in $\mathbb{R}^2$, write the Lagrangian and obtain the equations of motion from Lagrange's equations.</div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig13.svg" alt="Figure 13 in Classical Mechanics Note 1" width="194" height="135" loading="lazy" decoding="async"></figure><p> <strong>Cartesian coordinates $(x,y)$.</strong>
+With $\vec{r} = x\hat{i} + y\hat{j}$, $T = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2)$. Since $\vec{F}^{\text{ext}} = 0$, $\frac{\partial V}{\partial x} = \frac{\partial V}{\partial y} = 0 \implies V = C$ (constant), so
+\[
+  L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) - C.
+\]
+The E–L equations give $\frac{d}{dt}(m\dot{x}) = 0 \implies \boxed{\ddot{x}=0}$ and $\frac{d}{dt}(m\dot{y}) = 0 \implies \boxed{\ddot{y}=0}$.</p>
+<p> 
+ <strong>Polar coordinates $(r,\theta)$.</strong>
+With $x = r\cos\theta$, $y = r\sin\theta$:
+$$\begin{aligned}
+  \dot{x} &amp;= \dot{r}\cos\theta - r\sin\theta\,\dot{\theta}
+    \implies \dot{x}^2 = \dot{r}^2\cos^2\theta + r^2\sin^2\theta\,\dot{\theta}^2 - 2r\dot{r}\dot{\theta}\sin\theta\cos\theta, \\
+  \dot{y} &amp;= \dot{r}\sin\theta + r\cos\theta\,\dot{\theta}
+    \implies \dot{y}^2 = \dot{r}^2\sin^2\theta + r^2\cos^2\theta\,\dot{\theta}^2 + 2r\dot{r}\dot{\theta}\sin\theta\cos\theta.
+\end{aligned}$$
+Hence $T = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2)$, $V = C$, and <span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+\[
+  L = T - V = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - C.
+\]
+Lagrange's equations:</p>
+<ul class="note-list"><li>$r$-component: $\frac{d}{dt}(m\dot{r}) - mr\dot{\theta}^2 = 0 \implies \boxed{\ddot{r} - r\dot{\theta}^2 = 0}$.</li><li>$\theta$-component: $\frac{d}{dt}(mr^2\dot{\theta}) - 0 = 0 \implies m(2r\dot{r}\dot{\theta} + r^2\ddot{\theta}) = 0 \implies \boxed{2r\dot{r}\dot{\theta} + r^2\ddot{\theta} = 0}$.</li></ul>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> In the boxed $\theta$-equation on page 23, the manuscript accidentally writes a minus sign ($2r\dot{r}\dot{\theta} - r^2\ddot{\theta} = 0$), even though the line immediately above it correctly has $+$.</span></p>
+<div class="thm-box"><strong>Example (2D Isotropic Harmonic Oscillator <span class="src-page" title="Page in the handwritten or printed original">p. 23–24</span>).</strong> If a particle moves in $\mathbb{R}^2$ under a force directed towards a fixed point $O$ and proportional to the distance from $O$, write the Lagrangian and obtain the equations of motion.</div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig14.svg" alt="Figure 14 in Classical Mechanics Note 1" width="156" height="107" loading="lazy" decoding="async"></figure><p> <strong>Cartesian coordinates $(x,y)$.</strong>
+With $\vec{F}^{\text{ext}} = -k^2\vec{r}$ (towards $O$), we have $-\frac{\partial V}{\partial x} = -k^2 x$ and $-\frac{\partial V}{\partial y} = -k^2 y$, giving $V = V_x + V_y = \frac{1}{2}k^2(x^2 + y^2)$. Thus <span class="src-page" title="Page in the handwritten or printed original">p. 24</span>
+\[
+  L(x,y;\dot{x},\dot{y};t) = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) - \frac{1}{2}k^2(x^2 + y^2).
+\]
+The E–L equations give:
+\[
+  \frac{d}{dt}(m\dot{x}) + k^2 x = 0 \implies \boxed{\ddot{x} + \frac{k^2}{m}x = 0},
+  \qquad
+  \frac{d}{dt}(m\dot{y}) + k^2 y = 0 \implies \boxed{\ddot{y} + \frac{k^2}{m}y = 0}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On page 24 the $y$-component line writes $\frac{m}{m}\ddot{y} + \frac{k^2}{m}y = 0$ as a slip for $m\ddot{y} + k^2 y = 0 \implies \ddot{y} + \frac{k^2}{m}y = 0$.</span></p>
+<p> 
+ <strong>Polar coordinates $(r,\theta)$.</strong>
+With $x = r\cos\theta$, $y = r\sin\theta$, we have $T = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2)$ and $V = \frac{1}{2}k^2 r^2$, so
+\[
+  L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - \frac{1}{2}k^2 r^2.
+\]
+The E–L equations give:</p>
+<ul class="note-list"><li>$r$-component: $\frac{d}{dt}(m\dot{r}) - (mr\dot{\theta}^2 - k^2 r) = 0 \implies \boxed{m\ddot{r} - mr\dot{\theta}^2 + k^2 r = 0}$.
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On page 24 the intermediate bracket omits the factor $m$ on $r\dot{\theta}^2$, though the boxed result correctly includes it.</span></li><li>$\theta$-component: $\frac{d}{dt}(mr^2\dot{\theta}) - 0 = 0 \implies \boxed{r^2\ddot{\theta} + 2r\dot{r}\dot{\theta} = 0}$.</li></ul>
+<div class="thm-box"><strong>Example (Free Particle in $\mathbb{R}^3$ — Cartesian and Spherical Polar Coordinates <span class="src-page" title="Page in the handwritten or printed original">p. 25–26</span>).</strong> If a particle is moving freely in $\mathbb{R}^3$, write the Lagrangian and obtain the equations of motion from Lagrange's equations.</div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig15.svg" alt="Figure 15 in Classical Mechanics Note 1" width="184" height="135" loading="lazy" decoding="async"></figure><p> <strong>Cartesian coordinates $(x,y,z)$.</strong>
+Since $\vec{F}^{\text{ext}} = 0$, $V = c_1 + c_2 + c_3 = C$, and $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) - C$.
+The E–L equations yield $\boxed{\ddot{x}=0}$, $\boxed{\ddot{y}=0}$, $\boxed{\ddot{z}=0}$.
+<span class="ednote"><span class="ednote-lbl">Note:</span> On page 25 the $z$-component E–L equation writes $\frac{\partial L}{\partial x}$ instead of $\frac{\partial L}{\partial z}$.</span></p>
+<p> 
+ <strong>Spherical polar coordinates $(r,\theta,\phi)$.</strong>
+With $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$:
+$$\begin{aligned}
+  \dot{x} &amp;= \dot{r}\sin\theta\cos\phi + r\dot{\theta}\cos\theta\cos\phi - r\dot{\phi}\sin\theta\sin\phi, \\
+  \dot{y} &amp;= \dot{r}\sin\theta\sin\phi + r\dot{\theta}\cos\theta\sin\phi + r\dot{\phi}\sin\theta\cos\phi, \\
+  \dot{z} &amp;= \dot{r}\cos\theta - r\dot{\theta}\sin\theta.
+\end{aligned}$$
+Squaring and adding (all cross terms between $\dot{r}, \dot{\theta}, \dot{\phi}$ cancel) gives <span class="src-page" title="Page in the handwritten or printed original">p. 26</span>
+\[
+  \dot{x}^2 + \dot{y}^2 + \dot{z}^2 = \dot{r}^2 + r^2\dot{\theta}^2 + r^2\dot{\phi}^2\sin^2\theta.
+\]
+Thus
+\[
+  L = T - V = \frac{1}{2}m\bigl(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\dot{\phi}^2\sin^2\theta\bigr) - C.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On page 26, $L$ contains a dot typo $\ddot{\phi}^2$ for $\dot{\phi}^2$, and the final boxed $\phi$-equation puts double dots on $\dot{\phi}$ in the third term.</span>
+Lagrange's equations:</p>
+<ul class="note-list"><li>$r$-component: $\frac{d}{dt}(m\dot{r}) - m(r\dot{\theta}^2 + r\dot{\phi}^2\sin^2\theta) = 0 \implies \boxed{\ddot{r} - r\dot{\theta}^2 - r\dot{\phi}^2\sin^2\theta = 0}$.</li><li>$\theta$-component: $\frac{d}{dt}(mr^2\dot{\theta}) - mr^2\dot{\phi}^2\sin\theta\cos\theta = 0 \implies \boxed{r^2\ddot{\theta} + 2r\dot{r}\dot{\theta} - r^2\dot{\phi}^2\sin\theta\cos\theta = 0}$.</li><li>$\phi$-component: $\frac{d}{dt}(mr^2\dot{\phi}\sin^2\theta) - 0 = 0 \implies \boxed{r^2\ddot{\phi}\sin^2\theta + 2r\dot{r}\dot{\phi}\sin^2\theta + 2r^2\dot{\phi}\dot{\theta}\sin\theta\cos\theta = 0}$.</li></ul>
+        </section><section id="legendre-transformation-and-hamiltonian-formulation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Legendre Transformation and Hamiltonian Formulation</span><a class="sec-link" href="#legendre-transformation-and-hamiltonian-formulation" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="legendre-dual-transformation-srcpage-27-28" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Legendre Dual Transformation <span class="src-page" title="Page in the handwritten or printed original">p. 27–28</span><a class="sec-link" href="#legendre-dual-transformation-srcpage-27-28" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Suppose $x$ is the direct variable and $f : \mathbb{R} \to \mathbb{R}$. The transformation to a new function $f^*$ in the dual variable $p = f'(x)$,
+\[
+  f^*(p) = px - f(x), \qquad p = f'(x),
+\]
+is known as the <em>Legendre dual transformation</em>, and satisfies $\frac{df^*(p)}{dp} = x$.</p>
+<p><strong class="para-h">Generalized Legendre dual transformation.</strong>
+Let $u^1, \dots, u^p$ be the <em>active direct variables</em>, $w^{p+1}, \dots, w^n$ be the <em>passive variables</em> (not changing), and $v^1, \dots, v^p$ be the <em>active dual variables</em>. For $F : \mathbb{R}^p \otimes \mathbb{R}^{n-p} \to \mathbb{R}$, define $G : (\mathbb{R}^p)^* \otimes \mathbb{R}^{n-p} \to \mathbb{R}$ by
+$$
+  G(v^1, \dots, v^p, w^{p+1}, \dots, w^n) = \sum_{k=1}^{p} u^k v^k - F(u^1, \dots, u^p, w^{p+1}, \dots, w^n),
+$$
+such that $v^k = \frac{\partial F}{\partial u^k}$ ($k = 1, \dots, p$). Then:
+\[
+  \boxed{u^k = \frac{\partial G}{\partial v^k}\quad (k=1,\dots,p),}
+  \qquad
+  \boxed{\frac{\partial G}{\partial w^r} = -\frac{\partial F}{\partial w^r}\quad (r=p+1,\dots,n).}
+\]</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Taking the total differential of <span class="eqref">(p27 1)</span>:
+$$\begin{aligned}
+  dG &amp;= \sum_{k=1}^{p}\frac{\partial G}{\partial v^k}\,dv^k + \sum_{k=p+1}^{n}\frac{\partial G}{\partial w^k}\,dw^k \\
+     &amp;= \sum_{k=1}^{p}\bigl(u^k\,dv^k + v^k\,du^k\bigr)
+      - \sum_{k=1}^{p}\underbrace{\frac{\partial F}{\partial u^k}}_{=\,v^k}du^k
+      - \sum_{k=p+1}^{n}\frac{\partial F}{\partial w^k}\,dw^k.
+\end{aligned}$$
+Rearranging gives <span class="src-page" title="Page in the handwritten or printed original">p. 28</span>
+\[
+  \sum_{k=1}^{p}\left(\frac{\partial G}{\partial v^k} - u^k\right)dv^k
+  + \sum_{k=p+1}^{n}\left(\frac{\partial G}{\partial w^k} + \frac{\partial F}{\partial w^k}\right)dw^k = 0.
+\]
+Since the differentials are linearly independent, $\frac{\partial G}{\partial v^k} = u^k$ ($k=1,\dots,p$) and $\frac{\partial G}{\partial w^r} = -\frac{\partial F}{\partial w^r}$ ($r=p+1,\dots,n$). <span class="qed">□</span></div>
+        </section><section id="hamilton-s-equations-of-motion-srcpage-28-29" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Hamilton's Equations of Motion <span class="src-page" title="Page in the handwritten or printed original">p. 28–29</span><a class="sec-link" href="#hamilton-s-equations-of-motion-srcpage-28-29" aria-label="Link to this section">#</a></span></h3>
+          
+<p>For the Lagrangian $L = L(t; q^1,\dots,q^n; \dot{q}^1,\dots,\dot{q}^n)$, treat $\dot{q}^1,\dots,\dot{q}^n$ as the active direct variables, $p_1,\dots,p_n$ as the active dual variables (generalized momenta), and $(t, q^1,\dots,q^n)$ as passive variables. The generalized Legendre transformation defines the <strong>Hamiltonian</strong>:
+\[
+  H(t; q^1,\dots,q^n; p_1,\dots,p_n) = \sum_{i=1}^{n} \dot{q}^i p_i - L(t; q^1,\dots,q^n; \dot{q}^1,\dots,\dot{q}^n),
+  \qquad p_i = \frac{\partial L}{\partial \dot{q}^i}.
+\]
+Identifying $G \equiv H$, $F \equiv L$, $\boldsymbol{u} = \dot{\boldsymbol{q}}$, $\boldsymbol{v} = \boldsymbol{p}$, $\boldsymbol{w} = (t, q^1,\dots,q^n)$, we obtain:
+\[
+  \dot{q}^k = \frac{\partial H}{\partial p_k}, \qquad
+  \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}, \qquad
+  \frac{\partial H}{\partial q^r} = -\frac{\partial L}{\partial q^r}.
+\]
+For a conservative (potential) system, the Euler–Lagrange equation gives $\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}^i}\right) = \frac{\partial L}{\partial q^i}$, so $\dot{p}_i = \frac{\partial L}{\partial q^i} = -\frac{\partial H}{\partial q^i}$. Thus <strong>Hamilton's equations of motion</strong> are <span class="src-page" title="Page in the handwritten or printed original">p. 29</span>:
+\[
+  \boxed{
+  \begin{aligned}
+    \dot{p}_i &amp;= -\frac{\partial H}{\partial q^i}, \\
+    \dot{q}^i &amp;= \phantom{-}\frac{\partial H}{\partial p_i},
+  \end{aligned}
+  \qquad i = 1, 2, \dots, n.}
+\]</p>
+        </section><section id="worked-hamiltonian-examples-srcpage-29-31" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Worked Hamiltonian Examples <span class="src-page" title="Page in the handwritten or printed original">p. 29–31</span><a class="sec-link" href="#worked-hamiltonian-examples-srcpage-29-31" aria-label="Link to this section">#</a></span></h3>
+          
+<div class="thm-box"><strong>Example (Free Particle on a Straight Line <span class="src-page" title="Page in the handwritten or printed original">p. 29–30</span>).</strong> A particle moves freely along a straight line. Find the Hamiltonian and Hamilton's equations of motion.</div>
+<p> <strong>Solution.</strong>
+With $T = \frac{1}{2}m\dot{x}^2$ and $V = 0$, $L(t,x,\dot{x}) = \frac{1}{2}m\dot{x}^2$. The generalized momentum is
+\[
+  p = \frac{\partial L}{\partial \dot{x}} = m\dot{x} \implies \dot{x} = \frac{p}{m}.
+\]
+<em>(Translated Bengali margin note: the direct active variable $\dot{q}=\dot{x}$ is changed into the dual active variable $m\dot{x}=p$.)</em>
+The Hamiltonian is
+\[
+  H(t,x,p) = (\dot{x}p - L)\big|_{\dot{x}=p/m} = \frac{p^2}{m} - \frac{1}{2}m\frac{p^2}{m^2} = \frac{p^2}{2m}.
+\]
+Hamilton's equations of motion <span class="src-page" title="Page in the handwritten or printed original">p. 30</span>: $\dot{x} = \frac{\partial H}{\partial p} = \dfrac{p}{m}$ and $\dot{p} = -\frac{\partial H}{\partial x} = 0$.</p>
+<div class="thm-box"><strong>Example (1D Harmonic Oscillator <span class="src-page" title="Page in the handwritten or printed original">p. 30</span>).</strong> A particle moves under an external force directed towards a fixed point $O$ and proportional to its distance from $O$. Find the Hamiltonian and obtain Hamilton's equations of motion.</div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig16.svg" alt="Figure 16 in Classical Mechanics Note 1" width="180" height="65" loading="lazy" decoding="async"></figure><p> <strong>Solution.</strong>
+With $f = -k^2 x = -\frac{\partial V}{\partial x}$, we have $V = \frac{1}{2}k^2 x^2$ and $L = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}k^2 x^2$. The generalized momentum is $p = \frac{\partial L}{\partial \dot{x}} = m\dot{x} \implies \dot{x} = \frac{p}{m}$. Hence
+\[
+  H = p\dot{x} - L = \frac{p^2}{m} - \frac{p^2}{2m} + \frac{1}{2}k^2 x^2 = \frac{p^2}{2m} + \frac{1}{2}k^2 x^2.
+\]
+Hamilton's equations of motion:
+\[
+  \dot{p} = -\frac{\partial H}{\partial x} = -k^2 x, \qquad \dot{x} = \frac{\partial H}{\partial p} = \frac{p}{m}.
+\]</p>
+<div class="thm-box"><strong>Example (3D Isotropic Harmonic Oscillator <span class="src-page" title="Page in the handwritten or printed original">p. 31</span>).</strong> A particle moves in $\mathbb{R}^3$ under an external force directed towards a fixed point $O$ and proportional to the distance from $O$. Write the Hamiltonian and obtain Hamilton's equations of motion.</div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> The problem statement on page 31 contains the stray word “$x$-axis” before $\mathbb{R}^3$; clearly the motion is in $\mathbb{R}^3$.</span></p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig17.svg" alt="Figure 17 in Classical Mechanics Note 1" width="189" height="139" loading="lazy" decoding="async"></figure><p> <strong>Solution.</strong>
+With $\vec{f} = -k^2\vec{r} = -\nabla V$, we have $V = \frac{1}{2}k^2(x^2 + y^2 + z^2)$ and
+\[
+  L = T - V = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) - \frac{1}{2}k^2(x^2 + y^2 + z^2).
+\]
+The generalized momenta are $p_x = \frac{\partial L}{\partial \dot{x}} = m\dot{x}$, $p_y = \frac{\partial L}{\partial \dot{y}} = m\dot{y}$, $p_z = \frac{\partial L}{\partial \dot{z}} = m\dot{z}$. Thus
+$$\begin{aligned}
+  H &amp;= p_x\dot{x} + p_y\dot{y} + p_z\dot{z} - L \\
+    &amp;= \frac{p_x^2}{m} + \frac{p_y^2}{m} + \frac{p_z^2}{m}
+     - \frac{1}{2m}(p_x^2 + p_y^2 + p_z^2) + \frac{1}{2}k^2(x^2 + y^2 + z^2) \\
+    &amp;= \frac{1}{2m}(p_x^2 + p_y^2 + p_z^2) + \frac{1}{2}k^2(x^2 + y^2 + z^2).
+\end{aligned}$$
+Hamilton's equations of motion:
+$$\begin{aligned}
+  \dot{\vec{p}} &amp;= (\dot{p}_x, \dot{p}_y, \dot{p}_z) = \left(-\frac{\partial H}{\partial x}, -\frac{\partial H}{\partial y}, -\frac{\partial H}{\partial z}\right) = (-k^2 x, -k^2 y, -k^2 z), \\
+  \dot{\vec{q}} &amp;= (\dot{x}, \dot{y}, \dot{z}) = \left(\frac{\partial H}{\partial p_x}, \frac{\partial H}{\partial p_y}, \frac{\partial H}{\partial p_z}\right) = \left(\frac{p_x}{m}, \frac{p_y}{m}, \frac{p_z}{m}\right).
+\end{aligned}$$</p>
+        </section><section id="physical-meaning-of-the-hamiltonian-htv-srcpage-32" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Physical Meaning of the Hamiltonian: $H = T + V$ <span class="src-page" title="Page in the handwritten or printed original">p. 32</span><a class="sec-link" href="#physical-meaning-of-the-hamiltonian-htv-srcpage-32" aria-label="Link to this section">#</a></span></h3>
+          
+<p>For a scleronomic holonomic potential system, $T_0 = T_1 = 0$, so $T = a_{lk}(\boldsymbol{q})\dot{q}^l\dot{q}^k$ is homogeneous of degree $2$ in the generalized velocities $\dot{q}^i$. Since $V$ is independent of $\dot{\boldsymbol{q}}$,
+\[
+  p_i = \frac{\partial L}{\partial \dot{q}^i} = \frac{\partial T}{\partial \dot{q}^i}, \qquad i = 1, 2, \dots, n.
+\]
+By Euler's theorem on homogeneous functions (illustrated in the margin with $f(x,y) = x^2+y^2 \implies xf_x + yf_y = 2f$),
+\[
+  \sum_{i=1}^{n} p_i\dot{q}^i = \sum_{i=1}^{n} \frac{\partial T}{\partial \dot{q}^i}\dot{q}^i = 2T.
+\]
+Therefore,
+\[
+  H = \sum_{i=1}^{n} p_i\dot{q}^i - L = 2T - (T - V) = T + V = \text{Total mechanical energy}.
+\]</p>
+        </section><section id="poisson-brackets-and-constants-of-motion" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Poisson Brackets and Constants of Motion</span><a class="sec-link" href="#poisson-brackets-and-constants-of-motion" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="definition-and-algebraic-properties-srcpage-32-36" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Definition and Algebraic Properties <span class="src-page" title="Page in the handwritten or printed original">p. 32–36</span><a class="sec-link" href="#definition-and-algebraic-properties-srcpage-32-36" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Let $\mathcal{F} = \{f : f(\boldsymbol{q},\boldsymbol{p}) \in \mathbb{R}\}$ be the collection of smooth functions on phase space $(\boldsymbol{q},\boldsymbol{p})$. The <strong>Poisson bracket</strong> $[\cdot,\cdot]_{\mathrm{PB}} : \mathcal{F}\times\mathcal{F} \to \mathcal{F}$ is defined by
+\[
+  \left[f,\,g\right] = \sum_{i=1}^{n}\left(\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}\right)
+  = -\sum_{i=1}^{n}\left(\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i} - \frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i}\right),
+  \qquad f, g \in \mathcal{F}.
+\]</p>
+<ol class="note-list"><li><strong>Bilinearity <span class="src-page" title="Page in the handwritten or printed original">p. 33</span></strong>: For constants $a, b \in \mathbb{R}$,
+  \[
+    \left[af + bg,\,h\right] = a\left[f,\,h\right] + b\left[g,\,h\right], \qquad
+    \left[h,\,af + bg\right] = a\left[h,\,f\right] + b\left[h,\,g\right].
+  \]
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  $$\begin{aligned}
+    \left[af+bg,\,h\right]
+    &amp;= -\sum_{i=1}^{n}\left[\frac{\partial (af+bg)}{\partial p_i}\frac{\partial h}{\partial q^i} - \frac{\partial (af+bg)}{\partial q^i}\frac{\partial h}{\partial p_i}\right] \\
+    &amp;= -a\sum_{i=1}^{n}\left[\frac{\partial f}{\partial p_i}\frac{\partial h}{\partial q^i} - \frac{\partial f}{\partial q^i}\frac{\partial h}{\partial p_i}\right]
+       -b\sum_{i=1}^{n}\left[\frac{\partial g}{\partial p_i}\frac{\partial h}{\partial q^i} - \frac{\partial g}{\partial q^i}\frac{\partial h}{\partial p_i}\right]
+     = a\left[f,\,h\right] + b\left[g,\,h\right].
+  \end{aligned}$$
+  Similarly,
+  $$\begin{aligned}
+    \left[h,\,af+bg\right]
+    &amp;= -\sum_{i=1}^{n}\left[\frac{\partial h}{\partial p_i}\left(a\frac{\partial f}{\partial q^i}+b\frac{\partial g}{\partial q^i}\right)
+       - \frac{\partial h}{\partial q^i}\left(a\frac{\partial f}{\partial p_i}+b\frac{\partial g}{\partial p_i}\right)\right]
+     = a\left[h,\,f\right] + b\left[h,\,g\right]. 
+  \end{aligned}$$
+  <span class="qed" aria-hidden="true">∎</span></div><p>
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On page 33, the manuscript writes $(-1)$ at the end of each bracket sum and drops one minus sign in the intermediate line; keeping the leading minus sign consistently yields the exact same result.</span></p></li><li><strong>Antisymmetry <span class="src-page" title="Page in the handwritten or printed original">p. 33</span></strong>: $\left[f,\,g\right] = -\left[g,\,f\right]$.
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  \[
+    \left[f,\,g\right]
+    = -\sum_{i=1}^{n}\left[\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i} - \frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i}\right]
+    = +\sum_{i=1}^{n}\left[\frac{\partial g}{\partial p_i}\frac{\partial f}{\partial q^i} - \frac{\partial g}{\partial q^i}\frac{\partial f}{\partial p_i}\right]
+    = -\left[g,\,f\right]. 
+  \]
+  <span class="qed" aria-hidden="true">∎</span></div></li><li><strong>Jacobi identity <span class="src-page" title="Page in the handwritten or printed original">p. 34</span></strong>:
+  \[
+    \left[f,\,\left[g,\,h\right]\right] + \left[g,\,\left[h,\,f\right]\right] + \left[h,\,\left[f,\,g\right]\right] = 0.
+  \]
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  Using the derivation law $\left[f,\,gh\right] = \left[f,\,g\right]h + g\left[f,\,h\right]$ (proved in (iv) below) and the partial-derivative rule $\frac{\partial }{\partial x}\left[f,\,g\right] = \left[\frac{\partial f}{\partial x},\,g\right] + \left[f,\,\frac{\partial g}{\partial x}\right]$ (proved in (v) below):
+  $$\begin{aligned}
+    \left[f,\,\left[g,\,h\right]\right]
+    &amp;= \left[f,\,\sum_{i=1}^{n}\left(\frac{\partial g}{\partial q^i}\frac{\partial h}{\partial p_i} - \frac{\partial g}{\partial p_i}\frac{\partial h}{\partial q^i}\right)\right] \\
+    &amp;= \sum_{i=1}^{n}\left\{
+       \frac{\partial h}{\partial p_i}\left[f,\,\frac{\partial g}{\partial q^i}\right]
+     + \frac{\partial g}{\partial q^i}\left[f,\,\frac{\partial h}{\partial p_i}\right]
+     - \frac{\partial h}{\partial q^i}\left[f,\,\frac{\partial g}{\partial p_i}\right]
+     - \frac{\partial g}{\partial p_i}\left[f,\,\frac{\partial h}{\partial q^i}\right]
+    \right\}.
+  \end{aligned}$$
+  Similarly, using $\left[g,\,\left[h,\,f\right]\right] = -\left[g,\,\left[f,\,h\right]\right]$:
+  $$\begin{aligned}
+    \left[g,\,\left[h,\,f\right]\right]
+    &amp;= -\sum_{i=1}^{n}\left\{
+       \frac{\partial h}{\partial p_i}\left[g,\,\frac{\partial f}{\partial q^i}\right]
+     + \frac{\partial f}{\partial q^i}\left[g,\,\frac{\partial h}{\partial p_i}\right]
+     - \frac{\partial h}{\partial q^i}\left[g,\,\frac{\partial f}{\partial p_i}\right]
+     - \frac{\partial f}{\partial p_i}\left[g,\,\frac{\partial h}{\partial q^i}\right]
+    \right\}.
+  \end{aligned}$$
+  Adding the two expressions, the terms involving derivatives of $h$ combine as
+  $$\begin{aligned}
+    &amp;\sum_{i=1}^{n}\left\{
+      \frac{\partial h}{\partial p_i}\!\left(\left[\frac{\partial f}{\partial q^i},\,g\right] + \left[f,\,\frac{\partial g}{\partial q^i}\right]\right)
+    - \frac{\partial h}{\partial q^i}\!\left(\left[\frac{\partial f}{\partial p_i},\,g\right] + \left[f,\,\frac{\partial g}{\partial p_i}\right]\right)
+    \right\} \\
+    &amp;\qquad = \sum_{i=1}^{n}\left\{
+      \frac{\partial h}{\partial p_i}\frac{\partial }{\partial q^i}\left[f,\,g\right]
+    - \frac{\partial h}{\partial q^i}\frac{\partial }{\partial p_i}\left[f,\,g\right]
+    \right\} = -\left[h,\,\left[f,\,g\right]\right],
+  \end{aligned}$$
+  while all second-derivative terms in $h$ cancel pairwise (e.g., $\frac{\partial g}{\partial q^i}\left[f,\,\frac{\partial h}{\partial p_i}\right] + \frac{\partial f}{\partial p_i}\left[g,\,\frac{\partial h}{\partial q^i}\right]$ cancels against $-\frac{\partial g}{\partial p_i}\left[f,\,\frac{\partial h}{\partial q^i}\right] - \frac{\partial f}{\partial q^i}\left[g,\,\frac{\partial h}{\partial p_i}\right]$ upon expanding the inner brackets and using symmetry of mixed partials). Therefore,
+  \[
+    \left[f,\,\left[g,\,h\right]\right] + \left[g,\,\left[h,\,f\right]\right] = -\left[h,\,\left[f,\,g\right]\right]
+    \implies \left[f,\,\left[g,\,h\right]\right] + \left[g,\,\left[h,\,f\right]\right] + \left[h,\,\left[f,\,g\right]\right] = 0. 
+  \]
+  <span class="qed" aria-hidden="true">∎</span></div><p>
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On page 34 the manuscript writes $k$ instead of $h$ in the last two lines, and has a small index/sign scratch in the first line of the expansion. The clean canonical sign convention is shown above.</span></p></li><li><strong>Derivation (Leibniz) law <span class="src-page" title="Page in the handwritten or printed original">p. 35</span></strong>:
+  \[
+    \left[fg,\,h\right] = \left[f,\,h\right]g + f\left[g,\,h\right], \qquad
+    \left[f,\,gh\right] = \left[f,\,g\right]h + g\left[f,\,h\right].
+  \]
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  $$\begin{aligned}
+    \left[fg,\,h\right]
+    &amp;= -\sum_{i=1}^{n}\left[\frac{\partial (fg)}{\partial p_i}\frac{\partial h}{\partial q^i} - \frac{\partial (fg)}{\partial q^i}\frac{\partial h}{\partial p_i}\right] \\
+    &amp;= -\sum_{i=1}^{n}\left[\left(f\frac{\partial g}{\partial p_i} + g\frac{\partial f}{\partial p_i}\right)\frac{\partial h}{\partial q^i}
+       - \left(f\frac{\partial g}{\partial q^i} + g\frac{\partial f}{\partial q^i}\right)\frac{\partial h}{\partial p_i}\right] \\
+    &amp;= f\left[g,\,h\right] + \left[f,\,h\right]g.
+  \end{aligned}$$
+  Similarly,
+  $$\begin{aligned}
+    \left[f,\,gh\right]
+    &amp;= -\sum_{i=1}^{n}\left[\frac{\partial f}{\partial p_i}\left(g\frac{\partial h}{\partial q^i}+h\frac{\partial g}{\partial q^i}\right)
+       - \frac{\partial f}{\partial q^i}\left(g\frac{\partial h}{\partial p_i}+h\frac{\partial g}{\partial p_i}\right)\right]
+     = g\left[f,\,h\right] + \left[f,\,g\right]h. 
+  \end{aligned}$$
+  <span class="qed" aria-hidden="true">∎</span></div></li><li><strong>Partial derivative rule <span class="src-page" title="Page in the handwritten or printed original">p. 35</span></strong>:
+  \[
+    \frac{\partial }{\partial q^i}\left[f,\,g\right] = \left[\frac{\partial f}{\partial q^i},\,g\right] + \left[f,\,\frac{\partial g}{\partial q^i}\right].
+  \]
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  $$\begin{aligned}
+    \frac{\partial }{\partial q^i}\left[f,\,g\right]
+    &amp;= -\sum_{k=1}^{n}\frac{\partial }{\partial q^i}\left[\frac{\partial f}{\partial p_k}\frac{\partial g}{\partial q^k} - \frac{\partial f}{\partial q^k}\frac{\partial g}{\partial p_k}\right] \\
+    &amp;= -\sum_{k=1}^{n}\left[\frac{\partial }{\partial p_k}\!\left(\frac{\partial f}{\partial q^i}\right)\frac{\partial g}{\partial q^k}
+       - \frac{\partial }{\partial q^k}\!\left(\frac{\partial f}{\partial q^i}\right)\frac{\partial g}{\partial p_k}\right] \\
+    &amp;\quad -\sum_{k=1}^{n}\left[\frac{\partial f}{\partial p_k}\frac{\partial }{\partial q^k}\!\left(\frac{\partial g}{\partial q^i}\right)
+       - \frac{\partial f}{\partial q^k}\frac{\partial }{\partial p_k}\!\left(\frac{\partial g}{\partial q^i}\right)\right]
+     = \left[\frac{\partial f}{\partial q^i},\,g\right] + \left[f,\,\frac{\partial g}{\partial q^i}\right]. 
+  \end{aligned}$$
+  <span class="qed" aria-hidden="true">∎</span></div><p>
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On page 35, property (v) has a stray dot over $q^i$ on the left-hand side ($\partial/\partial\dot{q}^i$); it is corrected to $\partial/\partial q^i$.</span></p></li><li><strong>Chain rule <span class="src-page" title="Page in the handwritten or printed original">p. 36</span></strong>: For any smooth function $w(f, g)$,
+  \[
+    \left[w(f,g),\,h\right] = \frac{\partial w}{\partial f}\left[f,\,h\right] + \frac{\partial w}{\partial g}\left[g,\,h\right].
+  \]
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  $$\begin{aligned}
+    \left[w(f,g),\,h\right]
+    &amp;= -\sum_{i=1}^{n}\left[\frac{\partial w(f,g)}{\partial p_i}\frac{\partial h}{\partial q^i} - \frac{\partial w(f,g)}{\partial q^i}\frac{\partial h}{\partial p_i}\right] \\
+    &amp;= -\sum_{i=1}^{n}\left[\left(\frac{\partial w}{\partial f}\frac{\partial f}{\partial p_i} + \frac{\partial w}{\partial g}\frac{\partial g}{\partial p_i}\right)\frac{\partial h}{\partial q^i}
+       - \left(\frac{\partial w}{\partial f}\frac{\partial f}{\partial q^i} + \frac{\partial w}{\partial g}\frac{\partial g}{\partial q^i}\right)\frac{\partial h}{\partial p_i}\right] \\
+    &amp;= \frac{\partial w}{\partial f}\left[f,\,h\right] + \frac{\partial w}{\partial g}\left[g,\,h\right]. 
+  \end{aligned}$$
+  <span class="qed" aria-hidden="true">∎</span></div></li></ol>
+        </section><section id="time-evolution-and-constants-of-motion-srcpage-37-39" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Time Evolution and Constants of Motion <span class="src-page" title="Page in the handwritten or printed original">p. 37–39</span><a class="sec-link" href="#time-evolution-and-constants-of-motion-srcpage-37-39" aria-label="Link to this section">#</a></span></h3>
+          
+<div class="thm-box"><strong>Theorem (Equation of Motion for a Phase-Space Function <span class="src-page" title="Page in the handwritten or printed original">p. 37</span>).</strong> Let $f(t,\boldsymbol{q},\boldsymbol{p})$ be a function of phase-space variables and time. Then
+\[
+  \frac{df}{dt} = \frac{\partial f}{\partial t} + \left[f,\,H\right].
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Along a phase-space trajectory $f = f(t, \boldsymbol{q}(t), \boldsymbol{p}(t))$,
+\[
+  \frac{df}{dt} = \frac{\partial f}{\partial t} + \frac{\partial f}{\partial \boldsymbol{q}}\cdot\dot{\boldsymbol{q}} + \frac{\partial f}{\partial \boldsymbol{p}}\cdot\dot{\boldsymbol{p}}.
+\]
+Since $\boldsymbol{q}, \boldsymbol{p}$ satisfy Hamilton's equations $\dot{\boldsymbol{q}} = \frac{\partial H}{\partial \boldsymbol{p}}$ and $\dot{\boldsymbol{p}} = -\frac{\partial H}{\partial \boldsymbol{q}}$,
+\[
+  \frac{df}{dt}
+  = \frac{\partial f}{\partial t} + \frac{\partial f}{\partial \boldsymbol{q}}\cdot\frac{\partial H}{\partial \boldsymbol{p}} - \frac{\partial f}{\partial \boldsymbol{p}}\cdot\frac{\partial H}{\partial \boldsymbol{q}}
+  = \frac{\partial f}{\partial t} + \left[f,\,H\right]. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Hamilton's Equations in Poisson Bracket Form <span class="src-page" title="Page in the handwritten or printed original">p. 37</span>).</strong> Hamilton's equations of motion can be expressed as
+\[
+  \dot{q}^i = \left[q^i,\,H\right], \qquad \dot{p}_i = \left[p_i,\,H\right].
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Evaluating the right-hand sides directly:
+$$\begin{aligned}
+  \left[q^i,\,H\right]
+  &amp;= \sum_{k=1}^{n}\left\{\frac{\partial q^i}{\partial q^k}\frac{\partial H}{\partial p_k} - \frac{\partial q^i}{\partial p_k}\frac{\partial H}{\partial q^k}\right\}
+   = \delta^i_k \frac{\partial H}{\partial p_k} = \frac{\partial H}{\partial p_i} = \dot{q}^i, \\
+  \left[p_i,\,H\right]
+  &amp;= \sum_{k=1}^{n}\left\{\frac{\partial p_i}{\partial q^k}\frac{\partial H}{\partial p_k} - \frac{\partial p_i}{\partial p_k}\frac{\partial H}{\partial q^k}\right\}
+   = 0 - \delta^k_i \frac{\partial H}{\partial q^k} = -\frac{\partial H}{\partial q^i} = \dot{p}_i. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<p><strong class="para-h">Constant of motion <span class="src-page" title="Page in the handwritten or printed original">p. 38</span>.</strong>
+A function $f(t,\boldsymbol{q},\boldsymbol{p})$ is a <em>constant of motion</em> if $\dfrac{df}{dt} = 0$, i.e.,
+\[
+  \frac{\partial f}{\partial t} + \left[f,\,H\right] = 0
+  \iff
+  \frac{\partial f}{\partial t} + \frac{\partial f}{\partial \boldsymbol{q}}\cdot\frac{\partial H}{\partial \boldsymbol{p}} - \frac{\partial f}{\partial \boldsymbol{p}}\cdot\frac{\partial H}{\partial \boldsymbol{q}} = 0.
+\]
+In particular:</p>
+<ul class="note-list"><li>Since $\left[H,\,H\right] = 0$, if $H$ has no explicit time dependence ($\frac{\partial H}{\partial t} = 0$), then $H$ is a constant of motion.</li><li>If $f = f(\boldsymbol{q}(t), \boldsymbol{p}(t))$ is independent of explicit $t$ ($\frac{\partial f}{\partial t} = 0$), the condition reduces to $\left[f,\,H\right] = 0$.</li></ul>
+<div class="thm-box"><strong>Theorem (Poisson's Theorem <span class="src-page" title="Page in the handwritten or printed original">p. 38–39</span>).</strong> Let $f$ and $g$ be constants of motion. Then $\left[f,\,g\right]$ is also a constant of motion.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $h = \left[f,\,g\right]$. Then
+\[
+  \frac{dh}{dt}
+  = \frac{\partial h}{\partial t} + \left[h,\,H\right]
+  = \frac{\partial }{\partial t}\left[f,\,g\right] + \left[\left[f,\,g\right],\,H\right]
+  = \left[\frac{\partial f}{\partial t},\,g\right] + \left[f,\,\frac{\partial g}{\partial t}\right] - \left[H,\,\left[f,\,g\right]\right].
+\]
+By the Jacobi identity, $\left[f,\,\left[g,\,H\right]\right] + \left[g,\,\left[H,\,f\right]\right] + \left[H,\,\left[f,\,g\right]\right] = 0$, so
+\[
+  \left[H,\,\left[f,\,g\right]\right] = -\left[f,\,\left[g,\,H\right]\right] - \left[g,\,\left[H,\,f\right]\right] = -\left[f,\,\left[g,\,H\right]\right] + \left[g,\,\left[f,\,H\right]\right].
+\]
+Substituting back and using antisymmetry $\left[\left[f,\,H\right],\,g\right] = -\left[g,\,\left[f,\,H\right]\right]$: <span class="src-page" title="Page in the handwritten or printed original">p. 39</span>
+$$\begin{aligned}
+  \frac{dh}{dt}
+  &amp;= \left[\frac{\partial f}{\partial t},\,g\right] + \left[f,\,\frac{\partial g}{\partial t}\right] + \left[f,\,\left[g,\,H\right]\right] - \left[g,\,\left[f,\,H\right]\right] \\
+  &amp;= \left[\frac{\partial f}{\partial t} + \left[f,\,H\right],\,g\right] + \left[f,\,\frac{\partial g}{\partial t} + \left[g,\,H\right]\right] \\
+  &amp;= \left[\frac{df}{dt},\,g\right] + \left[f,\,\frac{dg}{dt}\right]
+   = \left[0,\,g\right] + \left[f,\,0\right] = 0.
+\end{aligned}$$
+Therefore $\left[f,\,g\right]$ is a constant of motion. <span class="qed">□</span></div>
+        </section><section id="hamilton-s-principle" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Hamilton's Principle</span><a class="sec-link" href="#hamilton-s-principle" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="statement-of-hamilton-s-principle-srcpage-39" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Statement of Hamilton's Principle <span class="src-page" title="Page in the handwritten or printed original">p. 39</span><a class="sec-link" href="#statement-of-hamilton-s-principle-srcpage-39" aria-label="Link to this section">#</a></span></h3>
+          
+<p>Suppose the evolution of a dynamical system is described by $n$ generalized coordinates $q^1(t), q^2(t), \dots, q^n(t)$. The dynamical system moves from one configuration $\bigl(q_I^1(t_I),\dots, q_I^n(t_I)\bigr)$ at the initial instant $t_I$ to another configuration $\bigl(q_F^1(t_F),\dots, q_F^n(t_F)\bigr)$ at the final instant $t_F$ (with conterminous endpoints) in such a way that the action integral
+\[
+  I = S = \int_{t_I}^{t_F} L(t, \boldsymbol{q}, \dot{\boldsymbol{q}})\,dt
+\]
+is an optimum (minimum or maximum; <em>translated from Bengali margin note: “min or max will be”</em>), i.e.,
+\[
+  \delta I = \delta S = 0.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-mmp-note-1-msc-sem-ii_fig18.svg" alt="Figure 18 in Classical Mechanics Note 1" width="209" height="131" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Remark (Sidebar Summary from Page 39).</strong> In the Lagrangian formulation, the system is described by $n$ coupled nonlinear <strong>second-order</strong> ODEs requiring $2n$ initial conditions ($q_1,\dots,q_n$ and $\dot{q}_1,\dots,\dot{q}_n$ at $t=t_0$), with $\mathrm{DOF} = n$.
+<span class="ednote"><span class="ednote-lbl">Note:</span> The margin note on page 39 writes “nonlinear 1st order” for Lagrange's equations; as established on page 21, Lagrange's equations are <em>second</em>-order ODEs (Hamilton's equations are first-order).</span></div>
+        </section>

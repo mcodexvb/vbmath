@@ -1,0 +1,2881 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>ODE Full Note · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="ODE Full Note: typed notes for Visva-Bharati M.Sc. · Semester I, with maths and figures. Covers Some definitions, Homogeneous and Non-homogeneous:, Ill posed Solution / Well posed Soln, Autonomous System, Matrix Exponential:, Properties:.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/ode-full-note-mmc14-msc-sem-i/">
+<meta property="og:title" content="ODE Full Note · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="ODE Full Note: typed notes for Visva-Bharati M.Sc. · Semester I, with maths and figures. Covers Some definitions, Homogeneous and Non-homogeneous:, Ill posed Solution / Well posed Soln, Autonomous System, Matrix Exponential:, Properties:.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/ode-full-note-mmc14-msc-sem-i/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ODE Full Note · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "ODE Full Note", "url": "https://vbmath.pages.dev/notes/ode-full-note-mmc14-msc-sem-i/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Differential equations", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="ode-full-note-mmc14-msc-sem-i">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=1">M.Sc. · Semester I</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(35)</span></summary><ol><li class="toc-l2"><a href="#some-definitions"><span class="toc-num">1</span><span>Some definitions</span></a></li><li class="toc-l3"><a href="#homogeneous-and-non-homogeneous"><span class="toc-num">1.1</span><span>Homogeneous and Non-homogeneous:</span></a></li><li class="toc-l3"><a href="#ill-posed-solution-well-posed-sol-textsuperscript-n"><span class="toc-num">1.2</span><span>Ill posed Solution / Well posed Sol<sup>n</sup></span></a></li><li class="toc-l3"><a href="#autonomous-system"><span class="toc-num">1.3</span><span>Autonomous System</span></a></li><li class="toc-l3"><a href="#matrix-exponential"><span class="toc-num">1.4</span><span>Matrix Exponential:</span></a></li><li class="toc-l3"><a href="#properties"><span class="toc-num">1.5</span><span>Properties:</span></a></li><li class="toc-l3"><a href="#general-method-for-finding-ea-for-any-a"><span class="toc-num">1.6</span><span>General Method for finding $e^A$ for any $A$:</span></a></li><li class="toc-l3"><a href="#system-of-ode"><span class="toc-num">1.7</span><span>System of ODE</span></a></li><li class="toc-l3"><a href="#fixed-point-and-phase-plane"><span class="toc-num">1.8</span><span>Fixed Point and Phase Plane</span></a></li><li class="toc-l3"><a href="#taylor-series-expansion"><span class="toc-num">1.9</span><span>Taylor Series Expansion</span></a></li><li class="toc-l3"><a href="#sturm-liouville-problem"><span class="toc-num">1.10</span><span>Sturm-Liouville Problem</span></a></li><li class="toc-l3"><a href="#sturm-liouville-operator"><span class="toc-num">1.11</span><span>Sturm-Liouville Operator</span></a></li><li class="toc-l3"><a href="#eigenvalues-and-eigenfunction-characteristic-function"><span class="toc-num">1.12</span><span>Eigenvalues and Eigenfunction (Characteristic Function)</span></a></li><li class="toc-l3"><a href="#linear-system-of-odes"><span class="toc-num">1.13</span><span>Linear System of ODEs</span></a></li><li class="toc-l3"><a href="#we-discuss-four-cases-in-phase-plane"><span class="toc-num">1.14</span><span>We discuss four cases in phase plane:</span></a></li><li class="toc-l3"><a href="#summary"><span class="toc-num">1.15</span><span>Summary:</span></a></li><li class="toc-l2"><a href="#theorem-of-existence-of-solution-of-ivp-peano-s-theorem"><span class="toc-num">2</span><span>Theorem of Existence of Solution of IVP (Peano's Theorem)</span></a></li><li class="toc-l2"><a href="#theorem-of-uniqueness-of-solution-of-ivp"><span class="toc-num">3</span><span>Theorem of Uniqueness of Solution of IVP</span></a></li><li class="toc-l3"><a href="#first-order-ivps"><span class="toc-num">3.1</span><span>First Order IVPs</span></a></li><li class="toc-l2"><a href="#picard-s-method-of-successive-approximation"><span class="toc-num">4</span><span>Picard's Method of Successive Approximation</span></a></li><li class="toc-l3"><a href="#ivp-with-non-homogeneous-initial-condition"><span class="toc-num">4.1</span><span>IVP with Non-Homogeneous Initial Condition</span></a></li><li class="toc-l2"><a href="#boundary-value-problems"><span class="toc-num">5</span><span>Boundary Value Problems</span></a></li><li class="toc-l2"><a href="#linear-n-text-th"><span class="toc-num">6</span><span>Linear $n^{\text{th</span></a></li><li class="toc-l3"><a href="#initial-value-problems"><span class="toc-num">6.1</span><span>Initial Value Problems</span></a></li><li class="toc-l3"><a href="#existence-and-uniqueness-theorem"><span class="toc-num">6.2</span><span>Existence and Uniqueness Theorem</span></a></li><li class="toc-l3"><a href="#intervals-of-definition"><span class="toc-num">6.3</span><span>Intervals of Definition</span></a></li><li class="toc-l3"><a href="#boundary-value-problems-summary"><span class="toc-num">6.4</span><span>Boundary Value Problems (Summary)</span></a></li><li class="toc-l2"><a href="#first-order-ivps-2"><span class="toc-num">7</span><span>First Order IVPs</span></a></li><li class="toc-l3"><a href="#gr-onwall-s-inequality"><span class="toc-num">7.1</span><span>Gr\"onwall's Inequality</span></a></li><li class="toc-l3"><a href="#uniqueness-theorem"><span class="toc-num">7.2</span><span>Uniqueness Theorem</span></a></li><li class="toc-l2"><a href="#wronskian"><span class="toc-num">8</span><span>Wronskian</span></a></li><li class="toc-l3"><a href="#natural-fundamental-sets-of-solutions"><span class="toc-num">8.1</span><span>Natural Fundamental Sets of Solutions</span></a></li><li class="toc-l2"><a href="#linear-dependence-and-independence"><span class="toc-num">9</span><span>Linear Dependence and Independence</span></a></li><li class="toc-l2"><a href="#liouville-s-formula"><span class="toc-num">10</span><span>Liouville's Formula</span></a></li><li class="toc-l2"><a href="#sturm-theory"><span class="toc-num">11</span><span>Sturm Theory</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester I · Differential equations</div>
+<h1>ODE Full Note</h1>
+<p class="note-meta">35 sections · 13 figures · about 99 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1Y-4OH0JpCYM1R-yHQGx0nLr4dsv2676N/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=7#nep.mjma19.u1">MJMA19 (Unit I) · Advanced Ordinary Differential Equations</a><a class="chip" href="/syllabus/?prog=MSc&amp;sem=1#msc.mmc14">MMC14 · Ordinary Differential Equations</a></div></div>
+</header>
+<div class="note-body">
+<section id="some-definitions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Some definitions</span><a class="sec-link" href="#some-definitions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Differential Eq<sup>n</sup>).</strong> An equation involving derivatives of one or more dependent variables wrt one or more independent variables is called differential equation.</div>
+<div class="thm-box"><strong>Definition (Ordinary Differential Eq<sup>n</sup>).</strong> An equation involving ordinary derivatives of one or more dependent variables wrt single independent variable is called ordinary differential equation.</div>
+<div class="thm-box"><strong>Definition (Partial Differential Eq<sup>n</sup>).</strong> An equation involving partial derivatives of one or more dependent variables wrt more than one independent variables is called partial differential eq<sup>n</sup>.</div>
+<div class="thm-box"><strong>Definition (Order).</strong> The order of the highest ordered derivatives involved in a differential equation is called order of the differential equation.</div>
+<div class="thm-box"><strong>Definition (Degree).</strong> The degree of a differential equation is the degree of the highest order differential derivative.</div>
+<div class="thm-box"><strong>Definition (Linear Differential Eq<sup>n</sup>).</strong> A linear differential equation of order $n$ in the dependent variable $y$ and the independent variable $x$ is an equation that is in the form
+\[
+a_0(x)\frac{d^n y}{dx^n} + a_1(x)\frac{d^{n-1} y}{dx^{n-1}} + \dots + a_{n-1}(x)\frac{dy}{dx} + a_n(x)y = 0
+\]
+where $a_0$ is not identically zero. Observe, the dependent variable and its various derivatives occur to the first degree only and that no product of $y$ and/or any of its derivatives are present, and that no transcendental function of $y$ and/or its derivative occur.</div>
+<div class="thm-box"><strong>Definition (Exact Differential Equation).</strong> The expression $M(x,y)\,dx + N(x,y)\,dy = 0$ is called an exact differential in a domain $D$ if there exists a function $F$ of two variables such that this expression equals to the total differential $dF$ for all $(x,y)\in D$:
+\[
+\frac{\partial F}{\partial x} = M(x,y), \qquad \frac{\partial F}{\partial y} = N(x,y).
+\]</div>
+<div class="thm-box"><strong>Definition (Bernoulli's Equation).</strong> An equation of the form
+\[
+\frac{dy}{dx} + P(x)y = Q(x)y^n, \qquad n \neq 0, 1
+\]
+is called a Bernoulli equation. When $n = 0, 1$ it is exactly a linear equation.</div>
+<div class="thm-box"><strong>Definition (Riccati Equation).</strong> An equation of the form
+\[
+\frac{dy}{dx} = a(x) + b(x)y + c(x)y^2 \qquad \text{where } a(x) \neq 0 \text{ and } c(x) \neq 0
+\]
+is called a Riccati's equation.</div>
+<div class="thm-box"><strong>Definition (Well posed problem).</strong> A differential equation is said to be well posed in a domain subject to the initial / boundary condition if the following conditions hold:
+
+
+<ol class="note-list"><li><strong>Existence:</strong> There exists at least one solution.</li><li><strong>Uniqueness:</strong> There is at most one sol<sup>n</sup>.</li><li><strong>Stability:</strong> The solution continuously depends on the given data.</li></ol>
+
+
+A problem which is not well posed, is known as ill-posed problem.</div>
+<div class="thm-box"><strong>Definition (System of ODE).</strong> A system of ODE is a simultaneous set of equations that involves two or more dependent variables that depend on one independent variable.</div>
+<div class="thm-box"><strong>Definition (Linear System).</strong> If the differential equation in the system of differential equations are linear equation we say the system is a system of linear differential equations or a linear system.</div>
+<div class="thm-box"><strong>Definition (Autonomous System).</strong> An autonomous system is a system of ODE which does not depend explicitly on the independent variable i.e. the independent variable does not contain explicitly on the R.H.S of the equation.</div>
+<div class="thm-box"><strong>Example.</strong> $$\begin{aligned}
+\frac{dx}{dt} &amp;= 4x - 5y \longrightarrow \text{autonomous} \\
+\frac{dy}{dt} &amp;= 45x - 63y - 20.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Definition (Linear D.E.).</strong> If the operator associated to the differential equation is linear, then the D.E. is linear.</div>
+<div class="thm-box"><strong>Example.</strong> \[
+\frac{dy}{dx} + y = 0 \implies D(y) = \left(\frac{d}{dx} + 1\right)y.
+\]</div>
+        </section><section id="homogeneous-and-non-homogeneous" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Homogeneous and Non-homogeneous:</span><a class="sec-link" href="#homogeneous-and-non-homogeneous" aria-label="Link to this section">#</a></h3>
+          <p><strong>IVP and BVP:</strong> An initial value problem is a type of differential equation that is accompanied by an initial condition. This condition provides the specified value of the unknown function at a given point within the problem domain.</p>
+<p>A boundary value problem is a type of differential equation that includes additional constraints called boundary conditions. This condition specify the values that the solution must satisfy at the boundaries or endpoints of the problem domain.</p>
+<ol class="note-list"><li>$\dfrac{d^2 y}{dx^2} + 9y = \tan 3x$</li><li>$\dfrac{d^2 y}{dx^2} + y = \sin x$
+    $$\begin{aligned}
+        \implies y_{CF} &amp;= c_1 \cos x + c_2 \sin x \\
+        y_{PI} &amp;= \frac{1}{D^2 + 1}\sin x = -\frac{x}{2}\cos x \\
+        y &amp;= c_1 \cos x + c_2 \sin x - \frac{x\cos x}{2}.
+    \end{aligned}$$</li></ol>
+<div class="thm-box"><strong>Example.</strong> \[
+\frac{d^2 y}{dx^2} + 9y = \tan 3x \qquad (m^2 + 9 = 0)
+\]
+$$\begin{aligned}
+\implies y_{CF} &amp;= c_1 \cos 3x + c_2 \sin 3x \\
+W(x) &amp;= \begin{vmatrix} \cos 3x &amp; \sin 3x \\ -3\sin 3x &amp; 3\cos 3x \end{vmatrix} = 3 \\
+y_{PI} &amp;= u_1 y_1 + u_2 y_2 \\
+u_2 &amp;= -\int \frac{y_1(x)R(x)}{W(x)}\,dx = -\int \frac{\cos 3x \cdot \tan 3x}{3}\,dx \\
+    &amp;= -\frac{1}{3}\int \sin 3x\,dx = \frac{\cos 3x}{9} \\
+u_1 &amp;= -\int \frac{y_2(x)R(x)}{W(x)}\,dx = -\int \frac{\sin 3x \cdot \tan 3x}{3}\,dx \\
+    &amp;= -\frac{1}{3}\int \sin 3x \tan 3x\,dx \\
+    &amp;= -\frac{1}{3}\int \frac{\sin^2 3x}{\cos 3x}\,dx \\
+    &amp;= -\frac{1}{3}\int \left[\frac{1 - \cos^2 3x}{\cos 3x}\right]dx \\
+    &amp;= -\frac{1}{3}\left(\int \sec 3x\,dx - \int \cos 3x\,dx\right) \\
+    &amp;= -\frac{1}{3}\left[\frac{\ln(\sec 3x + \tan 3x)}{3} - \frac{\sin 3x}{3}\right] \\
+y_{PI} &amp;= -\frac{\cos 3x}{3}\left[\frac{\ln(\sec 3x + \tan 3x)}{3} - \frac{\sin 3x}{3}\right] + \frac{\sin 3x \cos 3x}{9}.
+\end{aligned}$$</div>
+        </section><section id="ill-posed-solution-well-posed-sol-textsuperscript-n" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Ill posed Solution / Well posed Sol<sup>n</sup></span><a class="sec-link" href="#ill-posed-solution-well-posed-sol-textsuperscript-n" aria-label="Link to this section">#</a></h3>
+          <p>:</p>
+<ul class="note-list"><li>$\dfrac{dy}{dx} = a + by + cy^2 \longrightarrow \text{Riccati Equation.}$</li><li><strong>System of ODEs:</strong>
+    $$\begin{aligned}
+        \frac{dx_1}{dt} &amp;= a_1 x_1 + b_1 y + f_1(t) \\
+        \frac{dy}{dt} &amp;= a_2 x + b_2 y + f_2(t)
+    \end{aligned}$$
+    \[
+        \frac{d\vec{x}}{dt} = A\vec{x} + \vec{F(t)}
+    \]
+    where $x = (x_1, x_2, \dots, x_n)^t$, $A = (a_{ij})_{n\times n}$, $F(t) = (f_1(t), f_2(t), \dots, f_n(t))^t$.</li></ul>
+        </section><section id="autonomous-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Autonomous System</span><a class="sec-link" href="#autonomous-system" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+\frac{dx}{dt} &amp;= AX, \qquad \vec{x} = \vec{\alpha} e^{\lambda t} \; (\neq 0) \\
+\implies \frac{d\vec{x}}{dt} &amp;= \lambda \vec{\alpha} e^{\lambda t} \\
+\implies \lambda \vec{\alpha} e^{\lambda t} &amp;= A\vec{\alpha} e^{\lambda t} \\
+\implies (A - \lambda I)\vec{\alpha} e^{\lambda t} &amp;= 0 \\
+\implies \det(A - \lambda I) &amp;= 0.
+\end{aligned}$$
+$\lambda$ is an eigenvalue of the matrix $A$ ($\vec{\alpha}$ is the corresponding eigenvector).
+\[
+\text{GS: } X = c_1 \alpha_1 e^{\lambda_1 t} + c_2 \alpha_2 e^{\lambda_2 t}.
+\]</p>
+<ol class="note-list"><li><strong>Case I: Two eigenvalues are distinct</strong>
+    \[
+        X = c_1 \alpha_1 e^{\lambda_1 t} + c_2 \alpha_2 e^{\lambda_2 t}
+    \]
+    ($\alpha_1, \alpha_2$ are corresponding eigenvectors $\lambda_1$ and $\lambda_2$).
+    
+
+<ol class="note-list"><li>$$\begin{aligned}
+            \frac{dx}{dt} &amp;= 5x + 4y \\
+            \frac{dy}{dt} &amp;= x + 2y
+        \end{aligned}$$
+        \[
+            A = \begin{bmatrix} 5 &amp; 4 \\ 1 &amp; 2 \end{bmatrix}, \qquad \lambda^2 - 7\lambda + 6 = 0 \implies \lambda = 6, 1.
+        \]</li></ol></li></ol>
+<p>For $\lambda = 6$:
+\[
+\left[\begin{array}{cc|c} -1 &amp; 4 &amp; 0 \\ 1 &amp; -4 &amp; 0 \end{array}\right] \to c_1 - 4c_2 = 0 \implies c_1 = 4c_2 \qquad \left(\operatorname{Span}\left\{\begin{pmatrix}4\\1\end{pmatrix}\right\}\right)
+\]
+eigenvector for $\lambda = 6$ is $(4,1) = \alpha_1$.</p>
+<p>For $\lambda = 1$:
+\[
+\begin{bmatrix} 4 &amp; 4 \\ 1 &amp; 1 \end{bmatrix} \to \alpha_2 = (1,-1).
+\]
+\[
+X = c_1 \begin{bmatrix} 4 \\ 1 \end{bmatrix} e^{6t} + c_2 \begin{bmatrix} 1 \\ -1 \end{bmatrix} e^{t}.
+\]</p>
+<p><strong>C-2: Eigenvalues are same:</strong></p>
+<ol class="note-list"><li>$\dfrac{dx}{dt} = 3x, \quad \dfrac{dy}{dt} = 3y$
+    \[
+        A = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}, \qquad \lambda = \lambda_2 = 3, \qquad A - 3I = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
+    \]
+    Two linearly independent eigenvectors are $(1,0)$ and $(0,1)$.
+    \[
+        X = c_1 \begin{bmatrix} 1 \\ 0 \end{bmatrix} e^{3t} + c_2 \begin{bmatrix} 0 \\ 1 \end{bmatrix} e^{3t}
+    \]
+    \[
+        x = c_1 e^{3t}, \qquad y = c_2 e^{3t}.
+    \]</li><li>$\dfrac{dx}{dt} = 3x - 4y, \quad \dfrac{dy}{dt} = x - y$   (side note: $-3+4$)
+    \[
+        A = \begin{pmatrix} 3 &amp; -4 \\ 1 &amp; -1 \end{pmatrix}, \qquad \lambda^2 - 2\lambda + 1 = 0 \implies \lambda = 1, 1.
+    \]
+    \[
+        A - I = \begin{pmatrix} 2 &amp; -4 \\ 1 &amp; -2 \end{pmatrix} \qquad (c_1 - 2c_2 = 0, \; c_1 = 2c_2)
+    \]
+    $\alpha = (2,1)$ is an eigenvector corresponding to $\lambda = 1$.
+    \[
+        \begin{pmatrix} 2 &amp; -4 \\ 1 &amp; -2 \end{pmatrix}\begin{pmatrix} \beta_1 \\ \beta_2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+        \implies \left[\begin{array}{cc|c} 2 &amp; -4 &amp; 2 \\ 0 &amp; 0 &amp; 0 \end{array}\right]
+    \]
+    \[
+        \beta_1 - 2\beta_2 = 1 \implies \beta_1 = 2\beta_2 + 1 \implies (3,1).
+    \]
+    \[
+        \text{GS: } X = (c_1 + c_2 t)\alpha e^{t} + c_2 \beta e^{t} = (c_1 + c_2 t)\begin{bmatrix} 2 \\ 1 \end{bmatrix} e^{t} + c_2 \begin{bmatrix} 3 \\ 1 \end{bmatrix} e^{t}.
+    \]</li></ol>
+<p><strong>Case 4: Complex Conjugate</strong></p>
+<ol class="note-list"><li>$\dfrac{dx}{dt} = 10x - y, \quad \dfrac{dy}{dt} = 25x + 2y$
+    \[
+        A = \begin{pmatrix} 10 &amp; -1 \\ 25 &amp; 2 \end{pmatrix}, \qquad
+        \lambda^2 - 12\lambda + 45 = 0 \implies \lambda = \frac{12 \pm \sqrt{144 - 180}}{2} = \frac{12 \pm \sqrt{-36}}{2} = 6 \pm 3i \quad (\alpha \pm i\beta \text{ type}).
+    \]
+    (Side note: $16 + 9$.)
+
+    Eigenvector, $\lambda_1 = 6 + 3i$:
+    $$\begin{aligned}
+        (4 - 3i)x - y &amp;= 0 \\
+        25x - (4 + 3i)y &amp;= 0.
+    \end{aligned}$$
+    (Side calculation:)
+    \[
+        \implies 25x - (4 + 3i)y = 0 \implies 25x = (4 + 3i)y \implies x = \frac{4 + 3i}{25}y = \left(\frac{4}{25} + i\frac{3}{25}\right)y.
+    \]
+    $\alpha_1 = 1, \quad \alpha_2 = 4 - 3i$.
+    $$\begin{aligned}
+        \alpha' &amp;= \begin{pmatrix} 1 \\ 4 - 3i \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + i\begin{pmatrix} 0 \\ -3 \end{pmatrix} \\
+        \beta' &amp;= \begin{pmatrix} 1 \\ 4 + 3i \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} + i\begin{pmatrix} 0 \\ 3 \end{pmatrix}.
+    \end{aligned}$$
+    (Side note: $\alpha_1 \pm i\alpha_2 = \begin{pmatrix} 1 \\ 4 \end{pmatrix} \pm i\begin{pmatrix} 0 \\ -3 \end{pmatrix}$.)
+    $$\begin{aligned}
+        \text{GS: } u_1 &amp;= e^{\alpha t}(\alpha_1 \cos\beta t - \alpha_2 \sin\beta t) = e^{6t}\left[\begin{pmatrix} 1 \\ 4 \end{pmatrix}\cos 3t - \begin{pmatrix} 0 \\ -3 \end{pmatrix}\sin 3t\right] \\
+        v_1 &amp;= e^{6t}\left[\begin{pmatrix} 1 \\ 4 \end{pmatrix}\sin 3t + \begin{pmatrix} 0 \\ -3 \end{pmatrix}\cos 3t\right].
+    \end{aligned}$$</li><li><strong>IVP:</strong> $\dfrac{dx}{dt} = x - 5y, \quad \dfrac{dy}{dt} = x - 3y, \quad x(0) = 1, \; y(0) = 1, \quad t \to \infty, \; \begin{pmatrix} x \\ y \end{pmatrix} \to \infty$.
+    $$\begin{aligned}
+        A &amp;= \begin{pmatrix} 1 &amp; -5 \\ 1 &amp; -3 \end{pmatrix} \\
+        \lambda^2 + 2\lambda + 2 &amp;= 0 \\
+        \implies \lambda &amp;= \frac{-2 \pm \sqrt{4 - 8}}{2} = \frac{-2 \pm \sqrt{-4}}{2} = -1 \pm i.
+    \end{aligned}$$
+    For $\lambda = -1 + i$: (side notes: $1 - (-1+i)$, $-3 - (-1+i)$, $4-i$, $2+i$)
+    $$\begin{aligned}
+        (2 - i)x - 5 &amp;= 0 \\
+        x - (4 + i)y &amp;= 0 \\
+        \alpha &amp;= \begin{pmatrix} 2 \\ 1 \end{pmatrix} \pm i\begin{pmatrix} 1 \\ 0 \end{pmatrix}.
+    \end{aligned}$$</li></ol>
+<p>$$\begin{aligned}
+    u_1 &amp;= e^{-t}\left[\begin{pmatrix} 2 \\ 1 \end{pmatrix}\cos t - \begin{pmatrix} 1 \\ 0 \end{pmatrix}\sin t\right] \\
+    v_1 &amp;= e^{-t}\left[\begin{pmatrix} 2 \\ 1 \end{pmatrix}\sin t + \begin{pmatrix} 1 \\ 0 \end{pmatrix}\cos t\right] \\
+    X &amp;= x(0)u_1 + y(0)v_1 = u_1 + v_1.
+\end{aligned}$$
+\[
+X_1 = c_1 x_1 + c_2 x_2 = c_1 \phi_1 + c_2 \phi_2.
+\]
+A set $\{x_1, x_2, \dots, x_n\}$ is called <strong>fundamental set of solutions</strong> provided:</p>
+<ol class="note-list"><li>$x_1, x_2, \dots, x_n$ are linearly independent</li><li>Each of $x_i$ is a sol<sup>n</sup> of (i).</li></ol>
+<p>A matrix $\Phi = (x_1, \dots, x_n)$ is called <strong>fundamental matrix</strong>.
+Since $\Phi$ is non-singular, $\Phi^{-1}(0)$ exists, $c = \Phi^{-1}(0)X_0$,
+\[
+X(t) = \Phi(t)\Phi^{-1}(0)X_0.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Find the fundamental matrix of $\dot{X} = AX$ when $X(0) = X_0 = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix}$, $A = \begin{pmatrix} 1 &amp; -2 \\ -3 &amp; 2 \end{pmatrix}$.
+$$\begin{aligned}
+    A &amp;= \begin{pmatrix} 1 &amp; -2 \\ -3 &amp; 2 \end{pmatrix} \\
+    \lambda^2 - 3\lambda - 4 &amp;= 0 \implies (\lambda - 4)(\lambda + 1) = 0 \implies \lambda = 4, -1.
+\end{aligned}$$
+$$\begin{aligned}
+    A - 4I &amp;= \begin{pmatrix} -3 &amp; -2 \\ -3 &amp; -2 \end{pmatrix} \implies \alpha = (2, -3) &amp;&amp; \left(3c_1 + 2c_2 = 0, \; c_1 = -\frac{2c_2}{3}, \; \left(-\frac{2}{3}, 1\right)\right) \\
+    A + I &amp;= \begin{pmatrix} 2 &amp; -2 \\ -3 &amp; 3 \end{pmatrix} \implies \beta = (1, 1).
+\end{aligned}$$
+\[
+X_1 = \begin{pmatrix} e^{-t} \\ e^{-t} \end{pmatrix}, \qquad X_2 = \begin{pmatrix} 2e^{4t} \\ -3e^{4t} \end{pmatrix}.
+\]
+(Side box:) $\begin{bmatrix} -3 &amp; 1 \\ 2 &amp; 1 \end{bmatrix}^T$, $\begin{bmatrix} -3 &amp; 2 \\ 1 &amp; 1 \end{bmatrix}$.
+$$\begin{aligned}
+    \Phi(t) &amp;= \begin{pmatrix} e^{-t} &amp; 2e^{4t} \\ e^{-t} &amp; -3e^{4t} \end{pmatrix} \\
+    \Phi(0) &amp;= \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; -3 \end{pmatrix} \\
+    \Phi^{-1}(0) &amp;= -\frac{1}{5}\begin{pmatrix} 3 &amp; 2 \\ 1 &amp; -1 \end{pmatrix}
+\end{aligned}$$
+\[
+X(t) = \frac{1}{5}\begin{pmatrix} e^{-t} &amp; 2e^{4t} \\ e^{-t} &amp; -3e^{4t} \end{pmatrix}\begin{pmatrix} 3 &amp; 2 \\ 1 &amp; -1 \end{pmatrix}\begin{pmatrix} c_1 \\ c_2 \end{pmatrix}.
+\]</div>
+<p>$$\begin{aligned}
+X(t) &amp;= \frac{1}{5}\begin{pmatrix} e^{-t} &amp; 2e^{4t} \\ e^{-t} &amp; -3e^{4t} \end{pmatrix}\begin{pmatrix} 3 &amp; 2 \\ 1 &amp; -1 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} \\
+&amp;= \frac{1}{5}\begin{pmatrix} e^{-t} &amp; 2e^{4t} \\ e^{-t} &amp; -3e^{4t} \end{pmatrix}\begin{pmatrix} 7 \\ -1 \end{pmatrix} \\
+&amp;= \frac{1}{5}\begin{pmatrix} 7e^{-t} - 2e^{4t} \\ 7e^{-t} + 3e^{4t} \end{pmatrix}.
+\end{aligned}$$</p>
+<ol class="note-list"><li>Does $\Phi(t) = \begin{pmatrix} 2e^t &amp; e^{-3t} \\ -4e^t &amp; 2e^{-3t} \end{pmatrix}$ a fundamental matrix for $\dot{x} = Ax$?
+    
+    $\Phi(0)$ is singular matrix $\implies$ (No).</li><li>Solve the IVP $\dot{x} = x + y$, $\dot{y} = 4x - 2y$, $X(0) = \begin{pmatrix} 2 \\ -3 \end{pmatrix}$   $\left(\begin{array}{l} x(0) = 2 \\ y(0) = -3 \end{array}\right)$.
+    $$\begin{aligned}
+        A &amp;= \begin{pmatrix} 1 &amp; 1 \\ 4 &amp; -2 \end{pmatrix} \\
+        \lambda^2 + \lambda - 6 &amp;= 0 \implies (\lambda + 3)(\lambda - 2) = 0 \implies \lambda = 2, -3. &amp;&amp; (-2 - 4)
+    \end{aligned}$$
+    $$\begin{aligned}
+        \lambda = 2: \quad A - 2I &amp;= \begin{pmatrix} -1 &amp; 1 \\ 4 &amp; -4 \end{pmatrix}, &amp; \alpha &amp;= (1, 1) &amp;&amp; (-c_1 + c_2 = 0, \; c_2 = c_1) \\
+        A + 3I &amp;= \begin{pmatrix} 4 &amp; 1 \\ 4 &amp; 1 \end{pmatrix}, &amp; \beta &amp;= (1, -4) &amp;&amp; (c_2 + 4c_1 = 0, \; c_2 = -4c_1).
+    \end{aligned}$$
+    \[
+        X_1 = \begin{pmatrix} e^{2t} \\ e^{2t} \end{pmatrix}, \qquad X_2 = \begin{pmatrix} e^{-3t} \\ -4e^{-3t} \end{pmatrix}.
+    \]
+    \[
+        \Phi(t) = \begin{pmatrix} e^{2t} &amp; e^{-3t} \\ e^{2t} &amp; -4e^{-3t} \end{pmatrix}, \qquad \Phi(0) = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -4 \end{pmatrix}, \qquad \Phi^{-1}(0) = \frac{1}{5}\begin{pmatrix} 4 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}.
+    \]
+    (Side calculation for $\Phi^{-1}(0)$:)
+    \[
+        \begin{pmatrix} -4 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}^T; \quad
+        \left[\begin{array}{cc|cc} 1 &amp; 1 &amp; 1 &amp; 0 \\ 1 &amp; -4 &amp; 0 &amp; 1 \end{array}\right]
+        \to \left[\begin{array}{cc|cc} 1 &amp; 1 &amp; 1 &amp; 0 \\ 0 &amp; -5 &amp; -1 &amp; 1 \end{array}\right]
+        \to \left[\begin{array}{cc|cc} 1 &amp; 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; \frac{1}{5} &amp; -\frac{1}{5} \end{array}\right]
+        \to \left[\begin{array}{cc|cc} 1 &amp; 0 &amp; \frac{4}{5} &amp; \frac{1}{5} \\ 0 &amp; 1 &amp; \frac{1}{5} &amp; -\frac{1}{5} \end{array}\right].
+    \]
+    $$\begin{aligned}
+        X(t) &amp;= \frac{1}{5}\begin{pmatrix} e^{2t} &amp; e^{-3t} \\ e^{2t} &amp; -4e^{-3t} \end{pmatrix}\begin{pmatrix} 4 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}\begin{pmatrix} 2 \\ -3 \end{pmatrix} \\
+        &amp;= \frac{1}{5}\begin{pmatrix} e^{2t} &amp; e^{-3t} \\ e^{2t} &amp; -4e^{-3t} \end{pmatrix}\begin{pmatrix} 5 \\ 5 \end{pmatrix} = \begin{pmatrix} e^{2t} + e^{-3t} \\ e^{2t} - 4e^{-3t} \end{pmatrix}.
+    \end{aligned}$$</li></ol>
+<p>$$\begin{aligned}
+\frac{dx}{dt} &amp;= ax, \qquad x(0) = x_0 \\
+\implies \ln x &amp;= at + c_1 \\
+\implies x &amp;= c e^{at} \\
+\implies x &amp;= x_0 e^{at} \\
+x &amp;= \boxed{e^{At}} x_0 \qquad (\text{Exponential Matrix}) \\
+e^{At} &amp;= \Phi(t)\Phi^{-1}(x_0).
+\end{aligned}$$
+$A \to \text{Co-efficient Matrix}$, $e^{At} \to \text{Exponential Matrix}$, $\Phi(t) \to \text{Fundamental Matrix}$.</p>
+        </section><section id="matrix-exponential" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Matrix Exponential:</span><a class="sec-link" href="#matrix-exponential" aria-label="Link to this section">#</a></h3>
+          <p>For each $n\times n$ matrix, we define the exponential of $A$ to be the matrix
+\[
+e^A = \sum_{k=0}^{\infty} \frac{A^k}{k!} = I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \cdots.
+\]
+\[
+\frac{dx}{dt} = AX, \qquad x(0) = x_0 \implies x(t) = x_0 \boxed{e^{At}} \qquad (\text{Exponential matrix}).
+\]</p>
+<ol class="note-list"><li><strong>When $A$ is zero matrix of $n\times n$:</strong>
+    \[
+        e^A = e^0 = I_{n\times n}
+    \]
+    \[
+        e^A = I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \cdots = I + 0 + 0 + \cdots = I_{n\times n}.
+    \]</li><li><strong>When $A$ is identity matrix of $n\times n$:</strong>
+    \[
+        e^I = \begin{bmatrix} e &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; e &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; \cdots &amp; \cdots &amp; e \end{bmatrix}.
+    \]</li></ol>
+<p>For $A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$   (Here $A = A^2 = A^3 = \cdots$):
+$$\begin{aligned}
+e^A &amp;= I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \cdots \\
+&amp;= \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} + \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} + \frac{1}{2!}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} + \frac{1}{3!}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} + \cdots \\
+&amp;= \begin{bmatrix} 1 + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} + \cdots &amp; 0 \\ 0 &amp; 1 + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} + \cdots \end{bmatrix} \\
+&amp;= \begin{bmatrix} e^1 &amp; 0 \\ 0 &amp; e^1 \end{bmatrix} = \begin{bmatrix} e &amp; 0 \\ 0 &amp; e \end{bmatrix}.
+\end{aligned}$$</p>
+<ol class="note-list"><li><strong>When $A$ is diagonal matrix:</strong>
+    \[
+        D = \begin{bmatrix} \lambda_1 &amp; \lambda_2 &amp; \cdots &amp; \lambda_n \end{bmatrix}, \qquad
+        D = \begin{bmatrix} \lambda_1 &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; \lambda_2 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; \lambda_n \end{bmatrix}, \qquad
+        D^n = \begin{bmatrix} \lambda_1^n &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; \lambda_2^n &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; \lambda_n^n \end{bmatrix}.
+    \]
+    $$\begin{aligned}
+        e^D &amp;= I + D + \frac{D^2}{2!} + \frac{D^3}{3!} + \cdots \\
+            &amp;= \sum_{n=0}^{\infty} \frac{D^n}{n!} \\
+        D^n &amp;= \begin{bmatrix} \lambda_1^n &amp; \lambda_2^n &amp; \cdots &amp; \lambda_n^n \end{bmatrix} \\
+        e^D &amp;= \begin{bmatrix} \sum_{n=0}^{\infty} \frac{\lambda_1^n}{n!} &amp; \sum_{n=0}^{\infty} \frac{\lambda_2^n}{n!} &amp; \cdots &amp; \sum_{n=0}^{\infty} \frac{\lambda_n^n}{n!} \end{bmatrix} \\
+            &amp;= \begin{bmatrix} e^{\lambda_1} &amp; e^{\lambda_2} &amp; \cdots &amp; e^{\lambda_n} \end{bmatrix}.
+    \end{aligned}$$
+    <div class="thm-box thm-example"><strong>Example.</strong> 
+        $A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}, \qquad e^A = \begin{bmatrix} e^2 &amp; 0 \\ 0 &amp; e^5 \end{bmatrix}$.
+    </div></li><li><strong>When $A$ is similar to diagonal matrix:</strong>
+    Let $A$ and $P$ be $n\times n$ matrix (real or complex), and $P$ is invertible, such that $A = P^{-1}DP$. Then,
+    \[
+        \boxed{e^A = e^{P^{-1}DP} = P^{-1}e^D P}.
+    \]
+    $\implies$ We know, for all integers $m \ge 0$, we have $(P^{-1}DP)^m = P^{-1}D^m P$.</li></ol>
+<p>Now,
+$$\begin{aligned}
+e^{P^{-1}DP} &amp;= I + P^{-1}DP + \frac{1}{2!}(P^{-1}DP)^2 + \cdots \\
+&amp;= \sum_{n=0}^{\infty} \frac{P D^n P^{-1}}{n!} \\
+&amp;= P\left(\sum_{n=0}^{\infty} \frac{D^n}{n!}\right)P^{-1} \\
+&amp;= P e^D P^{-1}.
+\end{aligned}$$
+If a matrix $A$ is diagonalizable, then there exists an invertible matrix $P$ so that $A = PDP^{-1}$ where $D$ is a diagonal matrix of eigenvalues of $A$ and $P$ is a matrix having eigenvectors of $A$ as its columns. In this case, $e^A = P e^D P^{-1}$.</p>
+<div class="thm-box"><strong>Example.</strong> $A = \begin{bmatrix} 5 &amp; 1 \\ -2 &amp; 2 \end{bmatrix}$.
+
+Ch. polynomial:
+\[
+\lambda^2 - 7\lambda + 12 = 0 \implies (\lambda - 3)(\lambda - 4) = 0 \implies \lambda = 3, 4 \text{ are eigenvalues of } A.
+\]
+$A$ is diagonalizable. Now we have to find $P$.
+
+For $\lambda = 3$: $A - 3I = \begin{bmatrix} 2 &amp; 1 \\ -2 &amp; -1 \end{bmatrix}$   ($2c_1 + c_2 = 0, \; c_2 = -2c_1, \; c_1 = -2c_2$).<br>
+Eigenvector is $(1, -2)$ corresponding to $\lambda = 3$.
+
+For $\lambda = 4$: $A - 4I = \begin{bmatrix} 1 &amp; 1 \\ -2 &amp; -2 \end{bmatrix}$.<br>
+Eigenvector is $(1, -1)$ corresponding to $\lambda = 4$.
+
+\[
+P = \begin{bmatrix} 1 &amp; 1 \\ -2 &amp; -1 \end{bmatrix}.
+\]
+Therefore,
+\[
+A = \begin{bmatrix} 1 &amp; 1 \\ -2 &amp; -1 \end{bmatrix}\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 4 \end{bmatrix}\begin{bmatrix} -1 &amp; -1 \\ 2 &amp; 1 \end{bmatrix}.
+\]
+$$\begin{aligned}
+e^A &amp;= \begin{bmatrix} 1 &amp; 1 \\ -2 &amp; -1 \end{bmatrix}\begin{bmatrix} e^3 &amp; 0 \\ 0 &amp; e^4 \end{bmatrix}\begin{bmatrix} -1 &amp; -1 \\ 2 &amp; 1 \end{bmatrix} \\
+    &amp;= \begin{bmatrix} e^3 &amp; e^4 \\ -2e^3 &amp; -e^4 \end{bmatrix}\begin{bmatrix} -1 &amp; -1 \\ 2 &amp; 1 \end{bmatrix}
+     = \begin{bmatrix} -e^3 + 2e^4 &amp; e^4 - e^3 \\ 2e^3 - 2e^4 &amp; 2e^3 - e^4 \end{bmatrix}.
+\end{aligned}$$</div>
+        </section><section id="properties" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Properties:</span><a class="sec-link" href="#properties" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>$A^m e^A = e^A A^m$ for all integers $m$.</li><li>$(e^A)^T = e^{(A^T)}$.</li><li>If $AB = BA$ then $Ae^B = e^B A$ and $e^A e^B = e^B e^A$.</li><li>Let $A$ be a complex square matrix and let $s, t \in \mathbb{C}$. Then $e^{A(s+t)} = e^{As} e^{At}$.
+    $$\begin{aligned}
+        \implies e^{As} e^{At} &amp;= \left(I + As + \frac{A^2 s^2}{2!} + \cdots\right)\left(I + At + \frac{A^2 t^2}{2!} + \cdots\right) \\
+        &amp;= \left(\sum_{j=0}^{\infty} \frac{A^j s^j}{j!}\right)\left(\sum_{k=0}^{\infty} \frac{A^k t^k}{k!}\right) \\
+        &amp;= \sum_{j=0}^{\infty}\sum_{k=0}^{\infty} \frac{A^{j+k} s^j t^k}{j!\,k!}.
+    \end{aligned}$$
+    Let $n = j + k$ so that $k = n - j$. Now,
+    $$\begin{aligned}
+        e^{As} e^{At} &amp;= \sum_{j=0}^{\infty}\sum_{n=j}^{\infty} \frac{A^n s^j t^{n-j}}{j!\,(n-j)!} \\
+        &amp;= \sum_{n=0}^{\infty} \frac{A^n}{n!}\sum_{j=0}^{n} \frac{n!}{j!\,(n-j)!} s^j t^{n-j} \\
+        &amp;= \sum_{n=0}^{\infty} \frac{A^n (s+t)^n}{n!} = e^{A(s+t)}.
+    \end{aligned}$$</li><li>Let $A$ be a complex square matrix and $t \in \mathbb{R}$, let $f(t) = e^{tA}$, then $f'(t) = Ae^{tA}$.</li><li>$e^A \cdot e^B = e^{A+B}$ if $AB = BA$.
+    $$\begin{aligned}
+        \implies e^A \cdot e^B &amp;= \left(I + A + \frac{A^2}{2!} + \frac{A^3}{3!} + \cdots\right)\left(I + B + \frac{B^2}{2!} + \frac{B^3}{3!} + \cdots\right) \\
+        &amp;= I + B + \frac{B^2}{2!} + \frac{B^3}{3!} + \cdots + A + AB + \frac{AB^2}{2!} + \frac{AB^3}{3!} + \cdots \\
+        &amp;\qquad + \frac{A^2 B}{2!} + \frac{A^2}{2!} + \cdots + \frac{A^3}{3!} + \cdots \\
+        &amp;= I + (A+B) + \left(\frac{A^2}{2} + \frac{B^2}{2} + AB\right) + \left(\frac{A^3}{3!} + \frac{A^2 B}{2!} + \frac{AB^2}{2!} + \frac{B^3}{3!}\right) + \cdots \\
+        &amp;= I + (A+B) + \frac{(A+B)^2}{2!} + \frac{(A+B)^3}{3!} + \cdots \qquad [\text{since } AB = BA] \\
+        &amp;= e^{A+B}.
+    \end{aligned}$$
+    Property (iii) follows from property (vi).</li></ol>
+<ol class="note-list"><li>$e^{At} e^{Bs} = e^{At+Bs}$ if $AB = BA$.</li><li>$Ae^{Bt} = e^{Bt} A$ holds for $AB = BA$.</li><li>$(e^A)^{-1} = e^{-A}$ or $e^A e^{-A} = I_n$.</li></ol>
+        </section><section id="general-method-for-finding-ea-for-any-a" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">General Method for finding $e^A$ for any $A$:</span><a class="sec-link" href="#general-method-for-finding-ea-for-any-a" aria-label="Link to this section">#</a></h3>
+          <p>Let $A$ be any $2\times 2$ matrix. Let characteristic polynomial be $f(\lambda) = a\lambda^2 + b\lambda + c$.
+\[
+e^\lambda = 1 + \lambda + \frac{\lambda^2}{2!} + \cdots + \infty.
+\]
+By division algorithm:
+\[
+1 + \lambda + \frac{\lambda^2}{2!} + \cdots + \infty = (a\lambda^2 + b\lambda + c)g(\lambda) + (m\lambda + n).
+\]
+Putting $\lambda = A$:
+\[
+e^A = (aA^2 + bA + c)g(A) + (mA + n) = 0 + (mA + n) = (mA + n).
+\]</p>
+<h4 class="note-h4">Real distinct</h4><p>
+Let there are two real distinct eigenvalues of $A$ i.e. $\lambda_1, \lambda_2 \in \mathbb{R}$ ($\lambda_1 \neq \lambda_2$).
+\[
+e^\lambda = a(\lambda - \lambda_1)(\lambda - \lambda_2)g(\lambda) + (m\lambda + n).
+\]
+Putting $\lambda = \lambda_1$, $e^{\lambda_1} = m\lambda_1 + n$.<br>
+Putting $\lambda = \lambda_2$, $e^{\lambda_2} = m\lambda_2 + n$.
+\[
+\implies m(\lambda_1 - \lambda_2) = e^{\lambda_1} - e^{\lambda_2} \implies m = \frac{e^{\lambda_1} - e^{\lambda_2}}{\lambda_1 - \lambda_2}.
+\]
+Now,
+$$\begin{aligned}
+n &amp;= e^{\lambda_1} - m\lambda_1 \\
+  &amp;= e^{\lambda_1} - \left(\frac{e^{\lambda_1} - e^{\lambda_2}}{\lambda_1 - \lambda_2}\right)\lambda_1 \\
+  &amp;= \frac{\lambda_1 e^{\lambda_1} - \lambda_2 e^{\lambda_1} - \lambda_1 e^{\lambda_1} + \lambda_1 e^{\lambda_2}}{\lambda_1 - \lambda_2} \\
+  &amp;= \frac{\lambda_1 e^{\lambda_2} - \lambda_2 e^{\lambda_1}}{\lambda_1 - \lambda_2}.
+\end{aligned}$$</p>
+<p>Therefore,
+\[
+e^{A} = \left(\frac{e^{\lambda_1}-e^{\lambda_2}}{\lambda_1-\lambda_2}\right) A + \left(\frac{\lambda_1 e^{\lambda_2}-\lambda_2 e^{\lambda_1}}{\lambda_1-\lambda_2}\right).
+\]</p>
+<h4 class="note-h4">Real Equal</h4><p>
+Let the eigenvalues be real and equal, i.e., $\lambda_1 \in \mathbb{R}$. Now,
+$$\begin{aligned}
+e^{\lambda} &amp;= a(\lambda-\lambda_1)^2 g(\lambda) + (m\lambda + n) \qquad \text{--- (i)} \\
+\implies e^{\lambda} &amp;= 2a(\lambda-\lambda_1)g(\lambda) + a(\lambda-\lambda_1)^2 g'(\lambda) + m \qquad \text{--- (ii) (Differ.)}
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+e^{\lambda_1} &amp;= m\lambda_1 + n, \\
+e^{\lambda_1} &amp;= m \implies n = e^{\lambda_1} - m\lambda_1 = e^{\lambda_1} - e^{\lambda_1}\lambda_1 = e^{\lambda_1}(1-\lambda_1).
+\end{aligned}$$
+Therefore,
+\[
+e^{A} = e^{\lambda_1} A + e^{\lambda_1}(1-\lambda_1).
+\]</p>
+<h4 class="note-h4">Complex Conjugate</h4><p>
+Let eigenvalues be of $\alpha \pm i\beta$ type. Now,
+$$\begin{aligned}
+e^{\alpha+i\beta} &amp;= m(\alpha+i\beta) + n \\
+\implies e^{\alpha}(\cos\beta + i\sin\beta) &amp;= (m\alpha+n) + i\beta m \\
+\implies e^{\alpha}\cos\beta &amp;= m\alpha+n \quad \text{and} \quad e^{\alpha}\sin\beta = \beta m \implies m = \frac{e^{\alpha}\sin\beta}{\beta} \\
+\implies n &amp;= e^{\alpha}\cos\beta - \frac{e^{\alpha}\sin\beta}{\beta}\cdot\alpha = \frac{e^{\alpha}(\beta\cos\beta - \alpha\sin\beta)}{\beta}.
+\end{aligned}$$
+Therefore,
+\[
+e^{A} = \left(\frac{e^{\alpha}\sin\beta}{\beta}\right) A + \frac{e^{\alpha}(\beta\cos\beta - \alpha\sin\beta)}{\beta}.
+\]</p>
+        </section><section id="system-of-ode" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">System of ODE</span><a class="sec-link" href="#system-of-ode" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">Homogeneous System</h4><p>
+$$\begin{aligned}
+\frac{dX}{dt} &amp;= AX, \qquad X(0) = X_0, \\
+X &amp;= (x_1, x_2, \dots, x_n)^T, \\
+A &amp;= (a_{ij})_{n\times n}.
+\end{aligned}$$
+\[
+X(t) = \Phi(t)\Phi^{-1}(0)X_0 \longrightarrow \text{solution},
+\]
+where $\Phi(t)$ is the fundamental matrix.
+\[
+e^{At} = \Phi(t)\Phi^{-1}(0) \qquad (e^{At} \to \text{exponential matrix}),
+\]
+\[
+X(t) = X_0 e^{At}.
+\]</p>
+<p>If $\Phi(0) = I_n \implies \Phi^{-1}(0) = I_n \implies e^{At} = \Phi(t)$.</p>
+<h4 class="note-h4">Non-homogeneous System</h4><p>
+\[
+\frac{dX}{dt} = A(t)X + b(t) \qquad \text{--- (i)}, \qquad A = (a_{ij})_{n\times n}, \quad b(t) = (b_1, \dots, b_n)^T.
+\]
+Corresponding homogeneous equation of (i) is
+\[
+\frac{dX}{dt} = AX, \qquad X(0) = X_0.
+\]
+<strong>Sol<sup>n</sup></strong> of (i): (Using variation of constant)
+\[
+X = \Phi(t)\Phi^{-1}(0)X_0 \longrightarrow \text{sol^{\text{n}} of corresponding homogeneous system}.
+\]
+Let
+\[
+X(t) = \Phi(t)\Phi^{-1}(0)X_0 + \Phi(t)\Phi^{-1}(0)u(t)
+\]
+\[
+\implies \frac{dX}{dt} = \Phi'(t)\Phi^{-1}(0)X_0 + \Phi'(t)\Phi^{-1}(0)u(t) + \Phi(t)\Phi^{-1}(0)u'(t).
+\]
+And $\Phi'(t) = A\Phi(t)$. Putting these into (i):
+\[
+\Phi'(t)\Phi^{-1}(0)X_0 + \Phi'(t)\Phi^{-1}(0)u(t) + \Phi(t)\Phi^{-1}(0)u'(t) = A\bigl[\Phi(t)\Phi^{-1}(0)X_0\bigr] + b(t) + A\bigl[\Phi(t)\Phi^{-1}(0)u(t)\bigr]
+\]</p>
+<p>$$\begin{aligned}
+\implies A\Phi(t)\Phi^{-1}(0)X_0 + A\Phi(t)\Phi^{-1}(0)u(t) + \Phi(t)\Phi^{-1}(0)u'(t) &amp;= A\bigl[\Phi(t)\Phi^{-1}(0)X_0\bigr] + b(t) + A\bigl[\Phi(t)\Phi^{-1}(0)u(t)\bigr] \\
+\implies \Phi(t)\Phi^{-1}(0)u'(t) &amp;= b(t) \\
+\implies u'(t) &amp;= \Phi(0)\Phi^{-1}(t)b(t) \\
+\implies u(t) &amp;= \int_{0}^{t} \Phi(0)\Phi^{-1}(\alpha)b(\alpha)\,d\alpha.
+\end{aligned}$$
+Solution of (i) is
+\[
+X(t) = \Phi(t)\Phi^{-1}(0)X_0 + \Phi(t)\int_{0}^{t} \Phi^{-1}(\alpha)b(\alpha)\,d\alpha.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> $$\begin{aligned}
+\frac{dx}{dt} &amp;= x + y + t, \\
+\frac{dy}{dt} &amp;= -y + 1.
+\end{aligned}$$
+Here $\dot{X} = AX + b(t)$, with
+\[
+A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; -1 \end{bmatrix}, \qquad b(t) = \begin{bmatrix} t \\ 1 \end{bmatrix}.
+\]</div>
+        </section><section id="fixed-point-and-phase-plane" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Fixed Point and Phase Plane</span><a class="sec-link" href="#fixed-point-and-phase-plane" aria-label="Link to this section">#</a></h3>
+          <p>For $\dfrac{dx}{dt} = P(x,y)$ and $\dfrac{dy}{dt} = Q(x,y)$, a <em>fixed point</em> is a point $(x_0, y_0)$ at which both $P$ and $Q$ equal to zero, i.e.,
+\[
+P(x_0, y_0) = 0, \qquad Q(x_0, y_0) = 0.
+\]</p>
+<p><strong>Phase portrait:</strong> A phase portrait is a geometric representation of the trajectories of a dynamical system in the phase plane ($xy$ plane).</p>
+<h4 class="note-h4">SHM</h4><p>
+\[
+\frac{d^2x}{dt^2} + x = 0 \qquad \text{--- (i)}
+\]
+(i) can be expressed into two first order linear differential equations, i.e.,
+$$\begin{aligned}
+\frac{dx}{dt} &amp;= y \qquad \text{--- (i)} \\
+\frac{dy}{dt} &amp;= -x \qquad \text{--- (ii)}
+\end{aligned}$$
+From (i) and (ii),
+\[
+\frac{dy}{dx} = -\frac{x}{y} \implies y\,dy = -x\,dx \implies x^2 + y^2 = c \longrightarrow \text{equation of circle}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig1.svg" alt="Figure 1 in ODE Full Note" width="318" height="193" loading="lazy" decoding="async"></figure><h4 class="note-h4">How to linearise a non-linear equation</h4><p>
+Let $(x_0, y_0)$ be the fixed point, i.e.,
+\[
+P(x_0, y_0) = 0 = Q(x_0, y_0).
+\]</p>
+        </section><section id="taylor-series-expansion" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Taylor Series Expansion</span><a class="sec-link" href="#taylor-series-expansion" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">One variable</h4>
+<ol class="note-list"><li>$f(x) = f(0) + x f'(0) + \dfrac{x^2}{2!} f''(0) + \dots$   (About $x=0$)</li><li>$f(x) = f(x_0) + (x-x_0) f'(x_0) + \dfrac{(x-x_0)^2}{2!} f''(x_0) + \dots$   (About $x=x_0$)</li></ol>
+<h4 class="note-h4">Two variable</h4>
+<ol class="note-list"><li><strong>About $(x,y) = (0,0)$:</strong>
+$$\begin{aligned}
+f(x,y) &amp;= f(0,0) + x f_x(0,0) + y f_y(0,0) + \frac{x^2}{2!} f_{xx}(0,0) + \frac{y^2}{2!} f_{yy}(0,0) + xy f_{xy}(0,0) + \dots \\
+&amp;= f(0,0) + \left(x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}\right) f(0,0) + \frac{\left(x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}\right)^2}{2!} f(0,0) + \dots
+\end{aligned}$$</li><li><strong>About $(x,y) = (x_0,y_0)$:</strong>
+\[
+f(x,y) = f(x_0,y_0) + \left((x-x_0)\frac{\partial}{\partial x} + (y-y_0)\frac{\partial}{\partial y}\right) f(x_0,y_0) + \frac{\left((x-x_0)\frac{\partial}{\partial x} + (y-y_0)\frac{\partial}{\partial y}\right)^2}{2!} f(x_0,y_0) + \dots
+\]</li></ol>
+<p>Now,
+$$\begin{aligned}
+P(x,y) &amp;= P(0,0) + x\frac{\partial P}{\partial x}(0,0) + y\frac{\partial P}{\partial y}(0,0) + \underbrace{O(x^2+y^2)}_{\text{neglect}}, \\
+Q(x,y) &amp;= Q(0,0) + x\frac{\partial Q}{\partial x}(0,0) + y\frac{\partial Q}{\partial y}(0,0) + \underbrace{O(x^2,y^2)}_{\text{neglect}}.
+\end{aligned}$$</p>
+<p>Since $P(0,0) = 0$ and $Q(0,0) = 0$ as $(0,0)$ is a fixed point, and we need linearized form, so neglecting higher terms ($x^2, y^2, \dots$), we get
+$$\begin{aligned}
+P(x,y) &amp;= ax + by, \\
+Q(x,y) &amp;= cx + dy,
+\end{aligned}$$
+where
+\[
+a = \left.\frac{\partial P}{\partial x}\right|_{(0,0)}, \quad b = \left.\frac{\partial P}{\partial y}\right|_{(0,0)}, \quad c = \left.\frac{\partial Q}{\partial x}\right|_{(0,0)}, \quad d = \left.\frac{\partial Q}{\partial y}\right|_{(0,0)}.
+\]</p>
+<h4 class="note-h4">Linearized form</h4><p>
+$$\begin{aligned}
+\frac{dx}{dt} &amp;= ax + by, \\
+\frac{dy}{dt} &amp;= cx + dy
+\end{aligned}$$
+or $\dfrac{dX}{dt} = AX$, where $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \longrightarrow \text{Jacobian Matrix}$, for $\dfrac{dx}{dt} = P(x,y)$, $\dfrac{dy}{dt} = Q(x,y)$.</p>
+<div class="thm-box"><strong>Example.</strong> Let
+$$\begin{aligned}
+\frac{dx}{dt} &amp;= P(x,y) = e^{-x-3y} - 1, \\
+\frac{dy}{dt} &amp;= Q(x,y) = -x(1-y^2).
+\end{aligned}$$
+Find Jacobian matrix and stability.
+
+<strong>Solution:</strong>
+\[
+J = \begin{bmatrix}
+\left.\dfrac{\partial P}{\partial x}\right|_{(0,0)} &amp; \left.\dfrac{\partial P}{\partial y}\right|_{(0,0)} \\[1.2ex]
+\left.\dfrac{\partial Q}{\partial x}\right|_{(0,0)} &amp; \left.\dfrac{\partial Q}{\partial y}\right|_{(0,0)}
+\end{bmatrix}.
+\]
+Now,
+$$\begin{aligned}
+\frac{\partial P}{\partial x} &amp;= e^{-x-3y}(-1), &amp; \left.\frac{\partial P}{\partial x}\right|_{(0,0)} &amp;= -1, \\
+\frac{\partial P}{\partial y} &amp;= e^{-x-3y}(-3), &amp; \left.\frac{\partial P}{\partial y}\right|_{(0,0)} &amp;= -3, \\
+\frac{\partial Q}{\partial x} &amp;= -(1-y^2), &amp; \left.\frac{\partial Q}{\partial x}\right|_{(0,0)} &amp;= -1, \\
+\frac{\partial Q}{\partial y} &amp;= -x(-2y), &amp; \left.\frac{\partial Q}{\partial y}\right|_{(0,0)} &amp;= 0.
+\end{aligned}$$
+Hence,
+\[
+J = \begin{bmatrix} -1 &amp; -3 \\ -1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic polynomial: $\lambda^2 + \lambda - 3 = 0 \implies \lambda = \dfrac{-1 \pm \sqrt{1+12}}{2}$.
+Therefore,
+\[
+\lambda_1 = \frac{-1+\sqrt{13}}{2} \quad (\text{positive}), \qquad \lambda_2 = \frac{-1-\sqrt{13}}{2} \quad (\text{negative}).
+\]</div>
+<p>\[
+X(t) = \alpha_1 \underbrace{e^{\lambda_1 t}}_{\to 0} + \alpha_2 \underbrace{e^{\lambda_2 t}}_{\to 0}
+\]</p>
+<p>Since two eigenvalues are of different sign, hence the fixed point $(0,0)$ is a saddle point.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig2.svg" alt="Figure 2 in ODE Full Note" width="131" height="119" loading="lazy" decoding="async"></figure></section><section id="sturm-liouville-problem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Sturm-Liouville Problem</span><a class="sec-link" href="#sturm-liouville-problem" aria-label="Link to this section">#</a></h3>
+          <p>We consider a boundary value problem which consists of:</p>
+<ol class="note-list"><li>a second order homogeneous linear differential equation of the form
+\[
+\frac{d}{dx}\left[p(x)\frac{dy}{dx}\right] + \bigl[q(x) + \lambda r(x)\bigr]y = 0,
+\]
+where $p, q, r$ are real functions such that $p$ has a continuous derivative, $q$ and $r$ are continuous, and $p(x) &gt; 0$, $r(x) &gt; 0$ for all $x$ on a real interval $a \le x \le b$, and $\lambda$ is a parameter independent of $x$; and</li><li>two supplementary conditions
+$$\begin{aligned}
+A_1 y(a) + A_2 y'(a) &amp;= 0, \\
+B_1 y(b) + B_2 y'(b) &amp;= 0,
+\end{aligned}$$
+where $A_1, A_2, B_1$, and $B_2$ are real constants such that $A_1$ and $A_2$ are not both zero and $B_1, B_2$ are not both zero.</li></ol>
+<p>This type of boundary value problem is called a Sturm-Liouville problem.</p>
+<h4 class="note-h4">Sturm-Liouville System</h4>
+<div class="thm-box"><strong>Definition.</strong> A second order differential equation of the form
+\[
+-\frac{d}{dx}\left[p(x)\frac{dy}{dx}\right] + q(x)y = \lambda w(x)y, \qquad x \in [a,b],
+\]
+
+with $p, q$ and $w$ specified such that $p(x) &gt; 0$ and $w(x) &gt; 0$ for $x \in (a,b)$ is called a Sturm-Liouville differential equation.</div>
+<p>Note that SL differential equation is essentially an eigenvalue problem since $\lambda$ is not specified.</p>
+<div class="thm-box"><strong>Example.</strong> The Schr\"odinger equation
+\[
+-\frac{\hbar^2}{2m}\psi + V(x)\psi = E\psi
+\]
+
+on an interval $[a,b]$ is a SL differential eq.</div>
+<h4 class="note-h4">Boundary conditions</h4>
+<ol class="note-list"><li><strong>Mixed Boundary condition:</strong> Boundary conditions of the form
+$$\begin{aligned}
+c_1 y(a) + d_1 y'(a) &amp;= \alpha, \\
+c_2 y(b) + d_2 y'(b) &amp;= \beta,
+\end{aligned}$$
+where $c_1, d_1, c_2, d_2, \alpha$ and $\beta$ are constants are called mixed Dirichlet-Neumann boundary conditions. When both $\alpha = \beta = 0$ the boundary conditions are said to be homogeneous. Special cases are Dirichlet boundary condition ($d_1 = d_2 = 0$) and Neumann boundary condition ($c_1 = c_2 = 0$).</li><li><strong>Periodic Boundary Conditions:</strong> Boundary conditions of the form
+$$\begin{aligned}
+y(a) &amp;= y(b), \\
+y'(a) &amp;= y'(b)
+\end{aligned}$$
+are called periodic boundary conditions.</li></ol>
+<h4 class="note-h4">Regular Sturm-Liouville System</h4><p>
+The SL differential equation on a finite interval $[a,b]$ with homogeneous mixed boundary conditions, that is,
+$$\begin{aligned}
+-\frac{d}{dx}\left[p(x)\frac{d}{dx}\right]y + q(x)y &amp;= \lambda w(x)y, \qquad x \in [a,b], \\
+c_1 y(a) + d_1 y'(a) &amp;= 0, \\
+c_2 y(b) + d_2 y'(b) &amp;= 0,
+\end{aligned}$$</p>
+<p>with $p(x) &gt; 0$ and $w(x) &gt; 0$ for $x \in [a,b]$ is called a regular Sturm-Liouville system (or problem).</p>
+<h4 class="note-h4">Periodic Sturm-Liouville System</h4><p>
+A SL differential equation on an interval $[a,b]$ with periodic boundary conditions and $p(a) = p(b)$ is called a periodic Sturm-Liouville system:
+\[
+\begin{cases}
+y(a) = y(b), \\
+y'(a) = y'(b)
+\end{cases}
+\qquad (\text{periodic boundary conditions}).
+\]</p>
+<h4 class="note-h4">Singular Sturm-Liouville System</h4><p>
+A SL differential equation on an interval $[a,b]$ with any of the following conditions will be called a singular Sturm-Liouville system:</p>
+<ol class="note-list"><li>$p(a) = 0$, BC at $a$ is dropped, BC at $b$ is homogeneous mixed;</li><li>$p(b) = 0$, BC at $b$ is dropped, BC at $a$ is homogeneous mixed;</li><li>$p(b) = p(a) = 0$ and no BC;</li><li>Interval $[a,b]$ is infinite.</li></ol>
+<div class="thm-box"><strong>Note.</strong> <ol class="note-list"><li>If $p(a) = 0$, and there is no BC at $a$ then $y$ is considered a sol<sup>n</sup> if $y(a) &lt; \infty$. Similarly for other cases.</li><li>If the interval is infinite, then $y$ must be square integrable to be considered as a sol<sup>n</sup>.</li></ol></div>
+<h4 class="note-h4">Examples</h4>
+<ol class="note-list"><li><strong>Legendre Equation:</strong>
+\[
+(1-x^2)y'' - 2xy' + n(n+1)y = 0, \qquad x \in [-1,1].
+\]
+
+
+This can be cast in the form
+\[
+-\frac{d}{dx}\bigl[(1-x^2)y'\bigr] = n(n+1)y.
+\]
+Here $p(x) = 1-x^2$, $q(x) = 0$, $w(x) = 0$ and $\lambda = n(n+1)$. 
+However since $p(-1) = p(1) = 0$, this is a singular SL problem.</li><li><strong>Chebyshev equation:</strong>
+\[
+(1-x^2)y'' - xy' + n^2 y = 0, \qquad x \in [-1,1].
+\]
+This can be converted to SL form by dividing by $\sqrt{1-x^2}$:
+$$\begin{aligned}
+\sqrt{1-x^2}\,y'' - \frac{x}{\sqrt{1-x^2}}\,y' + \frac{n^2}{\sqrt{1-x^2}}\,y &amp;= 0 \\
+\implies -\frac{d}{dx}\left[\frac{1}{\sqrt{1-x^2}}\,y'\right] &amp;= \frac{n^2}{\sqrt{1-x^2}}\,y.
+\end{aligned}$$
+
+Here $p(x) = (1-x^2)^{-1/2}$, $q(x) = 0$, $w(x) = (1-x^2)^{-1/2}$ and $\lambda = n^2$. This is a singular SL system.</li><li><strong>Hermite equation:</strong>
+\[
+y'' - 2xy' + 2ny = 0, \qquad x \in (-\infty,\infty).
+\]
+This equation can be converted in the SL form by multiplying it by $e^{-x^2}$. Then
+\[
+-\frac{d}{dx}\bigl[e^{-x^2} y'\bigr] = 2n e^{-x^2} y.
+\]
+Here $p(x) = e^{-x^2}$, $q(x) = 0$, $w(x) = e^{-x^2}$, and $\lambda = 2n$. This is a singular SL system because interval is infinite.</li><li><strong>Laguerre equation:</strong>
+\[
+xy'' + (1-x)y' + ny = 0, \qquad x \in [0,\infty).
+\]
+This equation can be converted to SL form by multiplying $e^{-x}$. Then,
+\[
+-\frac{d}{dx}\bigl[xe^{-x} y'\bigr] = n e^{-x} y.
+\]
+
+
+Here $p(x) = xe^{-x}$, $q(x) = 0$, $w(x) = e^{-x}$ and $\lambda = n$. This is a singular SL system because interval is infinite and also $p(0) = 0$.</li></ol>
+        </section><section id="sturm-liouville-operator" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.11</span> <span class="sec-title">Sturm-Liouville Operator</span><a class="sec-link" href="#sturm-liouville-operator" aria-label="Link to this section">#</a></h3>
+          <p>Consider a regular SL problem
+$$\begin{aligned}
+-\frac{d}{dx}\left[p(x)\frac{d}{dx}\right]y + q(x)y &amp;= \lambda w(x)y, \qquad x \in [a,b], \\
+c_1 y(a) + d_1 y'(a) &amp;= 0, \\
+c_1 y(b) + d_2 y'(b) &amp;= 0.
+\end{aligned}$$</p>
+<p>Let $L^2([a,b]; w(x)\,dx)$ be the Hilbert space of square integrable functions on $[a,b]$ with inner product
+\[
+\langle f, g \rangle = \int_a^b \overline{f(x)}\, g(x)\, w(x)\,dx,
+\]
+with $w(x)$ called weight function. Let $H$ be the subspace of functions that satisfy the boundary conditions of SL problem. Now, the differential operator of the form
+\[
+L = \frac{1}{w(x)}\left[-\frac{d}{dx}\left[p(x)\frac{d}{dx}\right] + q(x)\right]
+\]
+on some domain in $H$, is called Sturm-Liouville operator. Then the SL differential equation becomes an eigenvalue equation in the space $H$:
+\[
+Ly = \lambda y.
+\]</p>
+<div class="thm-box"><strong>Theorem.</strong> Sturm-Liouville operator is self-adjoint operator on $H$, i.e., $\langle Lf, g \rangle = \langle f, Lg \rangle$.</div>
+<p>Note:
+$$\begin{aligned}
+\langle f, Lg \rangle &amp;= \int_a^b \overline{f(x)}\, (Lg)(x)\, w(x)\,dx \\
+&amp;= \int_a^b f(x)\left[-\frac{d}{dx}\bigl[p(x)g'(x)\bigr] + q(x)g(x)\right]dx.
+\end{aligned}$$</p>
+<p>Integrating the first term by parts:
+\[
+\langle f, Lg \rangle = -\bigl[p(x)\overline{f(x)}g'(x)\bigr]_{a}^{b} + \int_{a}^{b} \bigl[\overline{f'(x)}p(x)g'(x) + \overline{f(x)}q(x)g(x)\bigr]\,dx.
+\]
+Similarly,
+\[
+\langle f, Lg \rangle = -\bigl[p(x)\overline{f'(x)}g(x)\bigr]_{a}^{b} + \int_{a}^{b} \bigl[\overline{f'(x)}p(x)g'(x) + \overline{f(x)}q(x)g(x)\bigr]\,dx.
+\]</p>
+<p>Thus,
+$$\begin{aligned}
+\langle f, Lg \rangle - \langle Lf, g \rangle &amp;= -\bigl[p(x)\overline{f(x)}g'(x)\bigr]_{a}^{b} + \bigl[p(x)\overline{f'(x)}g(x)\bigr]_{a}^{b} \\
+&amp;= p(b)\bigl(\overline{f'(b)}g(b) - \overline{f(b)}g'(b)\bigr) - p(a)\bigl(\overline{f'(a)}g(a) - \overline{f(a)}g'(a)\bigr).
+\end{aligned}$$
+Now since both $f$ and $g$ obey same boundary conditions:
+$$\begin{aligned}
+c_1 f(a) + d_1 f'(a) &amp;= 0 \\
+\implies c_1 \overline{f(a)} + d_1 \overline{f'(a)} &amp;= 0 \\
+\text{and} \quad c_1 g(a) + d_1 g'(a) &amp;= 0.
+\end{aligned}$$
+It is easy to see that $\bigl(\overline{f'(a)}g(a) - \overline{f(a)}g'(a)\bigr) = 0$ if $c_1 \neq 0$ or $d_1 \neq 0$.
+Similarly, $\bigl(\overline{f'(b)}g(b) - \overline{f(b)}g'(b)\bigr) = 0$.
+Hence $\langle f, Lg \rangle = \langle Lf, g \rangle$.</p>
+        </section><section id="eigenvalues-and-eigenfunction-characteristic-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.12</span> <span class="sec-title">Eigenvalues and Eigenfunction (Characteristic Function)</span><a class="sec-link" href="#eigenvalues-and-eigenfunction-characteristic-function" aria-label="Link to this section">#</a></h3>
+          <p>Consider the SL problem consisting of differential eq<sup>n</sup> and supplementary conditions:
+\[
+Ly = \lambda y, \qquad x \in [a,b],
+\]
+\[
+L = \frac{1}{w(x)}\left[\frac{d}{dx}(p(x)) + q(x)\right]
+\]</p>
+<p>with
+$$\begin{aligned}
+c_1 y(a) + d_1 y'(a) &amp;= 0, \\
+c_2 y(b) + d_2 y'(b) &amp;= 0.
+\end{aligned}$$</p>
+<p>The value of the parameter $\lambda$ for which there exist non-trivial solutions of the problem are called <em>eigenvalues</em> of the problem. The corresponding non-trivial solutions themselves are called the <em>eigenfunctions</em> of the problem.</p>
+<div class="thm-box"><strong>Example.</strong> Find the eigenvalue and eigenfunctions of the following SL system:
+\[
+\frac{d^2 y}{dx^2} + \lambda y = 0, \qquad y(0) = 0, \quad y(\pi) = 0.
+\]
+<strong>Solution:</strong> $\dfrac{d^2 y}{dx^2} + \lambda y = 0$.
+
+
+<ol class="note-list"><li><strong>Case I:</strong> $\lambda = 0$,   $y = c_1 x + c_2$.</li><li><strong>Case II:</strong> $\lambda = -k^2$,   $y = c_1 e^{kx} + c_2 e^{-kx}$.</li><li><strong>Case III:</strong> $\lambda = k^2$,   $y = c_1 \cos kx + c_2 \sin kx$.</li></ol>
+
+
+
+(i) $y = c_1 x + c_2$,
+$$\begin{aligned}
+0 &amp;= c_1 \cdot 0 + c_2 \implies c_2 = 0, \\
+0 &amp;= c_1 \cdot \pi + 0 \implies c_1 = 0,
+\end{aligned}$$
+$\implies y = 0$ [$c_1 = c_2 = 0$] (trivial sol<sup>n</sup>).
+
+(ii) $y = c_1 e^{kx} + c_2 e^{-kx}$,
+$$\begin{aligned}
+0 &amp;= c_1 + c_2, \\
+0 &amp;= c_1 e^{k\pi} + c_2 e^{-k\pi} = c_1 e^{k\pi} - c_1 e^{-k\pi} = c_1(e^{k\pi} - e^{-k\pi}) \\
+&amp;\implies c_1 = 0 \implies c_2 = 0,
+\end{aligned}$$
+$\implies y = 0$ (trivial sol<sup>n</sup>).
+
+(iii) $y = c_1 \cos kx + c_2 \sin kx$,
+\[
+0 = c_1 \cos 0 + c_2 \sin 0 \implies c_1 = 0
+\]
+\[
+\implies y = c_2 \sin kx \implies c_2 \sin k\pi = 0.
+\]
+For non-trivial sol<sup>n</sup>, $\sin k\pi = 0 = \sin n\pi \implies k = n$ ($n = 1, 2, 3, \dots$).</div>
+<p>Therefore, the values of $\lambda$ for which there exist non-trivial sol<sup>n</sup> of this problem are the values $\lambda = k^2$ where $k = n$ ($n \in \{1, 2, 3, \dots\}$).
+The eigenfunction of the problem are the corresponding non-trivial solutions
+\[
+y = c_n \sin nx \qquad (n = 1, 2, 3, \dots),
+\]
+where $c_n$ ($n = 1, 2, 3, \dots$) is arbitrary non-zero constant.</p>
+<div class="thm-box"><strong>Example.</strong> Find the eigenvalue and eigenfunction of the following SL system:
+\[
+\frac{d^2 y}{dx^2} + \lambda y = 0, \qquad y(0) = 0, \quad y(L) = 0, \quad L &gt; 0.
+\]
+<strong>Solution:</strong> $\dfrac{d^2 y}{dx^2} + \lambda y = 0$, $y(0) = 0$, $y(L) = 0$, $L &gt; 0$.
+
+<strong>Case I:</strong> $\lambda = 0$.
+\[
+y = c_1 x + c_2, \qquad
+\begin{aligned}
+0 &amp;= c_1 \cdot 0 + c_2 \implies c_2 = 0, \\
+0 &amp;= c_1 \cdot L + 0 \implies c_1 = 0 \quad (L &gt; 0).
+\end{aligned}
+\]
+$\implies y = 0 \cdot x + 0 = 0$ (Trivial Sol<sup>n</sup>).
+
+<strong>Case II:</strong> $\lambda = -k^2$.
+\[
+y = c_1 e^{kt} + c_2 e^{-kt}, \qquad
+\begin{aligned}
+0 &amp;= c_1 + c_2, \\
+0 &amp;= c_1 e^{kL} + c_2 e^{-kL} = c_1 e^{kL} - c_1 e^{-kL} = c_1\bigl[e^{kL} - e^{-kL}\bigr] \\
+&amp;\implies c_1 = 0 \implies c_2 = 0.
+\end{aligned}
+\]
+
+$\implies y = 0 \cdot e^{kt} + 0 \cdot e^{-kt} = 0$ (Trivial Sol<sup>n</sup>).
+
+<strong>Case III:</strong> $\lambda = k^2$.
+\[
+y = c_1 \cos kx + c_2 \sin kx.
+\]
+\[
+\begin{aligned}
+0 &amp;= c_1 \cos 0 + c_2 \sin 0 \\
+&amp;\implies c_1 = 0
+\end{aligned}
+\qquad \Big| \qquad
+\begin{aligned}
+y &amp;= c_2 \sin kx, \\
+0 &amp;= c_2 \sin kL.
+\end{aligned}
+\]</div>
+<p>For nontrivial sol<sup>n</sup>,
+\[
+\sin kL = 0 = \sin n\pi \implies k = \frac{n\pi}{L} \qquad (n = 1, 2, 3, \dots).
+\]
+Therefore the values of $\lambda$ for which there exist non-trivial sol<sup>n</sup> of this problem are the values $\lambda = \dfrac{n^2\pi^2}{L^2}$ ($k^2 = \dfrac{n^2\pi^2}{L^2}$).
+The eigenfunction of the problem are the corresponding non-trivial sol<sup>n</sup>
+\[
+y = c_n \sin \frac{n\pi}{L} x \qquad (n = 1, 2, 3, \dots),
+\]
+where $c_n$ ($n = 1, 2, 3, \dots$) is arbitrary non-zero constant.</p>
+<div class="thm-box"><strong>Example.</strong> Find the eigenvalue and eigenfunction of the following S-L system:
+\[
+\frac{d}{dx}\left(x\frac{dy}{dx}\right) + \frac{\lambda}{x}y = 0, \qquad y(1) = 0, \quad y'(e^{2\pi}) = 0.
+\]
+<strong>Case I:</strong> $\lambda = 0$.
+\[
+\implies \frac{d}{dx}\left(x\frac{dy}{dx}\right) = 0 \implies x\frac{d^2 y}{dx^2} + \frac{dy}{dx} = 0 \implies x^2\frac{d^2 y}{dx^2} + x\frac{dy}{dx} = 0.
+\]
+The general sol<sup>n</sup> of this differential eq<sup>n</sup> is
+\[
+y = c_1 \ln|x| + c_2 \qquad \left(\text{since } x\frac{dy}{dx} = c_1 \implies y = c_1 \ln x + c_2\right).
+\]
+Now,
+$$\begin{aligned}
+0 &amp;= c_1 \ln 1 + c_2 \implies c_2 = 0, \\
+\implies y &amp;= c_1 \ln|x| \implies y' = \frac{c_1}{x} \implies 0 = \frac{c_1}{e^{2\pi}} \implies c_1 = 0.
+\end{aligned}$$
+Hence, $y = 0$ (Trivial Sol<sup>n</sup>).
+
+<strong>Case II:</strong> $\lambda = k^2$ (and $\lambda = -k^2$).
+\[
+x\frac{d^2 y}{dx^2} + \frac{dy}{dx} + \frac{\lambda}{x}y = 0 \implies x^2\frac{d^2 y}{dx^2} + x\frac{dy}{dx} + \lambda y = 0.
+\]</div>
+<p>Setting $x = e^z$ and $D' \equiv \dfrac{d}{dz}$:
+$$\begin{aligned}
+\implies \bigl(D'(D'-1) + D' + \lambda\bigr)y &amp;= 0 \\
+\implies (D'^2 + \lambda)y &amp;= 0.
+\end{aligned}$$
+Hence,
+$$\begin{aligned}
+(*) \quad y &amp;= c_1 \cos kz + c_2 \sin kz \qquad \text{when } \lambda = k^2, \\
+(**) \quad y &amp;= c_1 e^{kz} + c_2 e^{-kz} \qquad \text{when } \lambda = -k^2.
+\end{aligned}$$</p>
+<p>$(**)$ $\lambda = -k^2$:
+\[
+\begin{aligned}
+y &amp;= c_1 x^k + c_2 x^{-k}, \\
+\implies 0 &amp;= c_1 + c_2
+\end{aligned}
+\qquad \Big| \qquad
+\begin{aligned}
+y' &amp;= k c_1 x^{k-1} - k c_2 x^{-k-1}, \\
+0 &amp;= k c_1 (e^{2\pi})^{k-1} - k c_2 (e^{-2\pi})^{k+1} \\
+&amp;= c_1\bigl[k(e^{2\pi})^{k-1} + k(e^{-2\pi})^{k+1}\bigr] \\
+&amp;\implies c_1 = 0 \implies c_2 = 0.
+\end{aligned}
+\]</p>
+<p>Hence, $y = 0$ [Trivial Sol<sup>n</sup>].</p>
+<p>$(*)$ $\lambda = k^2$:
+$$\begin{aligned}
+y &amp;= c_1 \cos kz + c_2 \sin kz \\
+&amp;= c_1 \cos\bigl(k\ln x\bigr) + c_2 \sin\bigl(k\ln x\bigr) \\
+\implies 0 &amp;= c_1 \cos\bigl(k\ln 1\bigr) + c_2 \sin\bigl(k\ln 1\bigr) \implies c_1 = 0 \\
+\implies y &amp;= c_2 \sin\bigl(k\ln x\bigr) \\
+\implies y' &amp;= c_2 \cos\bigl(k\ln x\bigr)\cdot\frac{k}{x} \\
+\implies 0 &amp;= c_2 \cos\bigl(k\ln e^{2\pi}\bigr)\cdot\frac{k}{e^{2\pi}}.
+\end{aligned}$$
+For non-trivial sol<sup>n</sup>:
+$$\begin{aligned}
+\cos\bigl(k\ln e^{2\pi}\bigr) &amp;= 0 \\
+\implies \cos 2\pi k &amp;= 0 = \cos(2n+1)\frac{\pi}{2} \\
+\implies k &amp;= \frac{2n+1}{4} \qquad (n = 1, 2, 3, \dots).
+\end{aligned}$$
+Therefore the values of $\lambda$ for which there exist non-trivial sol<sup>n</sup> of this problem are the values $\lambda = \dfrac{(2n+1)^2}{16}$ ($n = 1, 2, 3, \dots$).
+So eigenvalues are $\lambda = \dfrac{(2n+1)^2}{16}$ ($n = 1, 2, 3, \dots$).</p>
+<p>The eigenfunction of the problem are the corresponding non-trivial sol<sup>n</sup>
+\[
+y_n = c_n \sin\left[\left(\frac{2n+1}{4}\right)\log x\right],
+\]
+where $c_n$ ($n = 1, 2, 3, \dots$) are arbitrary constant.</p>
+<div class="thm-box"><strong>Definition (Orthogonal Function).</strong> Two functions $f$ and $g$ are called <em>orthogonal</em> with respect to weight function $w(x)$ on $[a,b]$ if
+\[
+\langle f, g \rangle = \int_{a}^{b} f \cdot g \cdot w(x)\,dx = 0.
+\]</div>
+<div class="thm-box"><strong>Definition (Normalized Function).</strong> A function $f$ is called <em>normalized</em> with respect to weight function $w(x)$ on $[a,b]$ if
+\[
+\langle f, f \rangle = \int_{a}^{b} [f(x)]^2 w(x)\,dx = 1.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$f(x) = \sqrt{\dfrac{2}{\pi}}\sin x$, $w(x) = 1$ on $[0,\pi]$. Then,
+\[
+\int_{0}^{\pi} \frac{2}{\pi}\sin^2 x \cdot 1\,dx = \frac{1}{\pi}\int_{0}^{\pi} (1 - \cos 2x)\,dx = \frac{1}{\pi}\bigl[(\pi - 0) - 0\bigr] = 1.
+\]
+Hence $f(x)$ is normalized w.r.t. $w(x) = 1$.</li><li>$f(x) = \sin x$, $g(x) = \sin 3x$, $x \in [0,\pi]$, $w(x) = 1$. Then,
+\[
+\langle f, g \rangle = \int_{0}^{\pi} \sin x \sin 3x\,dx = \frac{1}{2}\int_{0}^{\pi} (\cos 2x - \cos 4x)\,dx = \frac{1}{2}(0 - 0) = 0.
+\]
+Hence, $f(x)$ and $g(x)$ are orthogonal w.r.t. $w(x) = 1$.</li></ol></div>
+<div class="thm-box"><strong>Theorem.</strong> Every eigenvalue of a regular SL system are real.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\lambda$ be an eigenvalue corresponding to eigenfunction $y$ of a regular SL system. Now $y \in H$, where $H$ is the subspace of the functions satisfying homogeneous boundary conditions. Therefore we have
+$$\begin{aligned}
+\langle Ly, y \rangle &amp;= \langle y, Ly \rangle \\
+\implies \bar{\lambda}\langle y, y \rangle &amp;= \lambda\langle y, y \rangle \\
+\implies \bar{\lambda} &amp;= \lambda \qquad (\text{since } \langle y, y \rangle \neq 0).
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Find the eigenvalue and eigenfunction of the following S-L system:
+\[
+\frac{d^2 y}{dx^2} + \lambda y = 0, \qquad y(0) = y'(0), \quad y'(\pi) = y(\pi).
+\]
+<strong>Case I:</strong> $\lambda = 0$.
+Now, $\dfrac{d^2 y}{dx^2} = 0 \implies \dfrac{dy}{dx} = c_1 \implies y = c_1 x + c_2$ and $y' = c_1$.
+Applying initial condition:
+$$\begin{aligned}
+y(0) = y'(0) &amp;\implies c_2 = c_1, \\
+y(\pi) = y'(\pi) &amp;\implies c_1\pi + c_2 = c_1 \implies c_1\pi + c_1 = c_1 \implies c_1\pi = 0 \implies c_1 = 0 \implies c_2 = 0.
+\end{aligned}$$
+Hence, $y = 0 \cdot x + 0 = 0$ (trivial sol<sup>n</sup>).
+
+<strong>Case II:</strong> $\lambda = k^2$.
+Then, $\dfrac{d^2 y}{dx^2} + k^2 y = 0$,
+$$\begin{aligned}
+\implies y &amp;= c_1 \cos kx + c_2 \sin kx, \\
+y' &amp;= -k c_1 \sin kx + k c_2 \cos kx.
+\end{aligned}$$</div>
+<p>Now,
+$$\begin{aligned}
+y(0) = y'(0) &amp;\implies c_1 = k c_2 \qquad \text{--- (i)} \\
+y(\pi) = y'(\pi) &amp;\implies c_1 \cos k\pi + c_2 \sin k\pi = -k c_1 \sin k\pi + k c_2 \cos k\pi \qquad \text{--- (ii)}
+\end{aligned}$$
+From (i) and (ii):
+$$\begin{aligned}
+c_1 - k c_2 &amp;= 0, \\
+(\cos k\pi + k\sin k\pi)c_1 + (\sin k\pi - k\cos k\pi)c_2 &amp;= 0.
+\end{aligned}$$
+For non-trivial sol<sup>n</sup>:
+$$\begin{aligned}
+\begin{vmatrix} 1 &amp; -k \\ \cos k\pi + k\sin k\pi &amp; \sin k\pi - k\cos k\pi \end{vmatrix} &amp;= 0 \\
+\implies \sin k\pi - k\cos k\pi + k\cos k\pi + k^2\sin k\pi &amp;= 0 \\
+\implies (1+k^2)\sin k\pi &amp;= 0 \qquad (1+k^2 &gt; 0) \\
+\implies \sin k\pi = 0 = \sin n\pi &amp;\implies k = n \qquad (n = 1, 2, 3, \dots).
+\end{aligned}$$
+Therefore, the values of $\lambda$ for which there exist non-trivial sol<sup>n</sup> of this problem are the values $\lambda = n^2$ ($n = 1, 2, 3, \dots$).
+So eigenfunction is
+\[
+y = c_1 \cos nx + c_2 \sin nx = n c_2 \cos nx + c_2 \sin nx = c_2(n\cos nx + \sin nx).
+\]</p>
+<p><strong>Case III:</strong> $\lambda = -k^2$.
+Then, $\dfrac{d^2 y}{dx^2} - k^2 y = 0$:
+$$\begin{aligned}
+\implies y &amp;= c_1 e^{kx} + c_2 e^{-kx}, \\
+\implies y' &amp;= k c_1 e^{kx} - k c_2 e^{-kx}.
+\end{aligned}$$
+$$\begin{aligned}
+y(0) = y'(0) &amp;\implies c_1 + c_2 = k c_1 - k c_2 \implies (1-k)c_1 + (1+k)c_2 = 0, \\
+y(\pi) = y'(\pi) &amp;\implies c_1(e^{k\pi} - k e^{k\pi}) + c_2(e^{-k\pi} + k e^{-k\pi}) = 0.
+\end{aligned}$$</p>
+<p>Now, for non-trivial solution:
+$$\begin{aligned}
+\begin{vmatrix} 1-k &amp; 1+k \\ e^{k\pi} - k e^{k\pi} &amp; e^{-k\pi} + k e^{-k\pi} \end{vmatrix} &amp;= 0 \\
+\implies (1-k)(e^{-k\pi} + k e^{-k\pi}) - (1+k)(e^{k\pi} - k e^{k\pi}) &amp;= 0 \\
+\implies e^{-k\pi} + k e^{-k\pi} - k e^{-k\pi} - k^2 e^{-k\pi} - e^{k\pi} + k e^{k\pi} - k e^{k\pi} + k^2 e^{k\pi} &amp;= 0 \\
+\implies (1-k^2)(e^{-k\pi} - e^{k\pi}) &amp;= 0.
+\end{aligned}$$
+Now, we see $e^{-k\pi} - e^{k\pi} \neq 0$ (side note: $e^{-k\pi} - e^{k\pi} = 0$ only when $k = 0$, but $k = 0$ is Case I).
+Hence, $1 - k^2 = 0 \implies k^2 = 1$.
+Hence eigenvalue $\lambda = -k^2 = -1$, and (side note: $(1-k)c_1 + (1+k)c_2 = 0 \implies 2c_2 = 0 \implies c_2 = 0$ for $k=1$) eigenfunction
+\[
+y = c_1 e^{kx} + 0 \cdot e^{-kx} = c_1 e^{kx} = c_1 e^{x} \qquad [k = 1\text{ (assume)}].
+\]</p>
+<div class="thm-box"><strong>Definition.</strong> A set of functions $\{f_i : i = 1, 2, 3, \dots\}$ are called <em>orthogonal</em> with respect to weight function $w(x)$ on $[a,b]$ if
+\[
+\langle f_i, f_j \rangle = \int_{a}^{b} f_i \cdot f_j\, w(x)\,dx = 0 \qquad \text{for } i \neq j.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> $\{y_n = \sin nx,\ n = 1, 2, 3, \dots\}$ is an orthogonal set of functions w.r.t. weight function $w(x) = 1$ on $[0,\pi]$:
+\[
+\langle f_m, f_n \rangle = \int_{0}^{\pi} \sin mx \sin nx \cdot 1\,dx = \frac{1}{2}\int_{0}^{\pi} \bigl(\cos(m-n)x - \cos(m+n)x\bigr)\,dx = \frac{1}{2}\left[\frac{\sin(m-n)x}{m-n} - \frac{\sin(m+n)x}{m+n}\right]_{0}^{\pi} = 0
+\]
+($m, n$ integers, $m \neq n$).</div>
+<div class="thm-box"><strong>Definition.</strong> A set of functions $\{f_i : i = 1, 2, 3, \dots\}$ are called <em>orthonormal</em> with respect to weight function $w(x)$ on $[a,b]$ if
+\[
+\langle f_i, f_j \rangle = \int_{a}^{b} f_i \cdot f_j\, w(x)\,dx = \begin{cases} 0, &amp; i \neq j, \\ 1, &amp; i = j. \end{cases}
+\]</div>
+<div class="thm-box"><strong>Example.</strong> $y_n = \sqrt{\dfrac{2}{\pi}}\sin nx$ is an orthonormal set of functions with respect to $w(x) = 1$ on $[0,\pi]$:
+\[
+\langle f_m, f_n \rangle = \int_{0}^{\pi} \sqrt{\frac{2}{\pi}}\sin mx \cdot \sqrt{\frac{2}{\pi}}\sin nx \cdot 1\,dx = \frac{2}{\pi}\int_{0}^{\pi} \sin mx \sin nx\,dx = 0 \qquad [m \neq n].
+\]
+Now,
+\[
+\langle f_n, f_n \rangle = \frac{2}{\pi}\int_{0}^{\pi} \sin^2 nx\,dx = \frac{2}{\pi}\cdot\frac{1}{2}\int_{0}^{\pi} (1 - \cos 2nx)\,dx = \frac{1}{\pi}\left[x - \frac{\sin 2nx}{2n}\right]_{0}^{\pi} = \frac{1}{\pi}[\pi - 0 - 0 + 0] = 1.
+\]
+So, $f_n = \sqrt{\dfrac{2}{\pi}}\sin nx$ is orthonormal with respect to $w(x) = 1$ on $[0,\pi]$.</div>
+<div class="thm-box"><strong>Theorem.</strong> For a regular SL system, two distinct eigenfunctions $\phi_n$ and $\phi_m$ corresponding to distinct eigenvalues $\lambda_n$ and $\lambda_m$ are orthogonal with respect to $w(x)$ on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider the regular SL system
+\[
+Ly = \lambda y, \qquad
+\begin{aligned}
+c_1 y(a) + d_1 y'(a) &amp;= 0, \\
+c_2 y(b) + d_2 y'(b) &amp;= 0.
+\end{aligned}
+\]
+Now, $L\phi_n = \lambda_n \phi_n$ and $L\phi_m = \lambda_m \phi_m$.
+
+
+We have
+$$\begin{aligned}
+\langle L\phi_n, \phi_m \rangle &amp;= \langle \phi_n, L\phi_m \rangle \\
+\implies \langle \lambda_n \phi_n, \phi_m \rangle &amp;= \langle \phi_n, \lambda_m \phi_m \rangle \\
+\implies \lambda_n \langle \phi_n, \phi_m \rangle &amp;= \lambda_m \langle \phi_n, \phi_m \rangle \qquad [\text{Inner product property}] \\
+\implies (\lambda_n - \lambda_m)\langle \phi_n, \phi_m \rangle &amp;= 0 \\
+\implies \langle \phi_n, \phi_m \rangle &amp;= 0 \qquad (\text{since } \lambda_n \neq \lambda_m).
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="linear-system-of-odes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.13</span> <span class="sec-title">Linear System of ODEs</span><a class="sec-link" href="#linear-system-of-odes" aria-label="Link to this section">#</a></h3>
+          <p>Consider a linear system:
+\[
+\left.
+\begin{aligned}
+\frac{dx}{dt} &amp;= ax + by, \\
+\frac{dy}{dt} &amp;= cx + dy
+\end{aligned}
+\right\} \text{--- (i)}
+\]
+which can be written in matrix notation $\dfrac{dX}{dt} = AX$, where $X = \begin{pmatrix} x \\ y \end{pmatrix}$ and $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}$.</p>
+<p>We assume that $\det(A) = ad - bc \neq 0$. Then the solution of (i) can be obtained by finding the eigenvalues and the corresponding eigenvectors of the coefficient matrix $A$.</p>
+<p>By choosing a matrix $P$ such that $|P| \neq 0$, we apply the similarity transformation
+\[
+X = PY.
+\]
+Under this transformation the system $\dot{X} = AX$ reduces to
+\[
+P\dot{Y} = APY \implies \dot{Y} = P^{-1}APY = CY,
+\]
+where $C = P^{-1}AP$ is a real <em>Jordan canonical form</em> of $A$.</p>
+<p>We also see that
+\[
+|C - \lambda I| = |P^{-1}AP - P^{-1}\lambda P| = |P^{-1}(A - \lambda I)P| = |A - \lambda I|.
+\]
+The characteristic equations of $A$ and $C$ are same.</p>
+<div class="thm-box"><strong>Note.</strong> Similarity transformations do not change the qualitative properties of the system.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $A$ be a real $2 \times 2$ matrix. Then there exists a real, non-singular $2 \times 2$ matrix $P$ such that $C = P^{-1}AP$ is one of the following forms:
+
+
+<ol class="note-list"><li>$\begin{bmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{bmatrix}$</li><li>$\begin{bmatrix} \lambda &amp; 0 \\ 0 &amp; \lambda \end{bmatrix}$</li><li>$\begin{bmatrix} \lambda &amp; 1 \\ 0 &amp; \lambda \end{bmatrix}$</li><li>$\begin{bmatrix} \alpha &amp; \beta \\ -\beta &amp; \alpha \end{bmatrix}$ or $\begin{bmatrix} \alpha &amp; -\beta \\ \beta &amp; \alpha \end{bmatrix}$ where $\lambda_1, \lambda_2, \lambda, \alpha, \beta \in \mathbb{R}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Eigenvalues of $A$ are the roots of the equation,
+\[
+\lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0
+\]
+\[
+\implies \lambda = \frac{\operatorname{tr}(A) \pm \sqrt{(\operatorname{tr}(A))^2 - 4\det(A)}}{2}
+\]
+Let $D = (\operatorname{tr}(A))^2 - 4\det A$.
+
+Then the nature of eigenvalues depends on the sign of $D$. If $D &gt; 0$ the eigenvalues are real and distinct. If $D = 0$, they are equal and if $D &lt; 0$, then the eigenvalues are complex.
+
+<strong>Case I: ($D &gt; 0$)</strong>
+
+In this case, let $A$ have two real and distinct eigenvalues $\lambda_1$ and $\lambda_2$. Then,
+$$\begin{aligned}
+Ax_1 &amp;= \lambda_1 x_1 \\
+Ax_2 &amp;= \lambda_2 x_2
+\end{aligned}$$
+where $x_1, x_2$ are corresponding eigenvectors of $\lambda_1$ and $\lambda_2$.
+
+Assume that $\lambda_1 &gt; \lambda_2$. Take $P = (x_1, x_2)$. Since the eigenvectors are linearly independent, $P$ is non-singular and hence invertible.
+
+We see that,
+$$\begin{aligned}
+AP &amp;= A(x_1, x_2) = (Ax_1, Ax_2) \\
+   &amp;= (\lambda_1 x_1, \lambda_2 x_2) \\
+   &amp;= (x_1, x_2) \begin{pmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{pmatrix} \\
+   &amp;= PC
+\end{aligned}$$
+\[
+\implies P^{-1}AP = C = \begin{pmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{pmatrix}.
+\]
+
+
+<strong>Case II: $D = 0$</strong>
+
+In this case $A$ has two real repeated eigenvalues given by
+\[
+\lambda_1 = \lambda_2 = \frac{1}{2}\operatorname{tr}(A) = \lambda \text{ (say).}
+\]
+Now we have two possibilities:
+
+
+<ol class="note-list"><li>$A$ has two linearly independent eigenvectors, say, $x_1, x_2$ corresponding to the repeated eigenvalue $\lambda$. This is possible only when
+    \[
+    A = \begin{pmatrix} \lambda &amp; 0 \\ 0 &amp; \lambda \end{pmatrix} = \lambda I.
+    \]
+    We have $Ax_1 = \lambda x_1$, $Ax_2 = \lambda x_2$.
+
+    Let $P = (x_1, x_2)$. Then $P$ is non-singular.
+    $$\begin{aligned}
+    AP &amp;= A(x_1, x_2) = (Ax_1, Ax_2) = (\lambda x_1, \lambda x_2) \\
+       &amp;= (x_1, x_2) \begin{pmatrix} \lambda &amp; 0 \\ 0 &amp; \lambda \end{pmatrix} \\
+       &amp;= PC
+    \end{aligned}$$
+    \[
+    \implies P^{-1}AP = C = \begin{pmatrix} \lambda &amp; 0 \\ 0 &amp; \lambda \end{pmatrix}.
+    \]</li><li>$A$ has only one linearly independent eigenvector, say $x$.
+
+    Now we choose a generalized eigenvector $Y$ such that $P = (x, Y)$ is non-singular.
+
+    Then,
+    $$\begin{aligned}
+    AP &amp;= A(x, Y) = (Ax, AY) = (\lambda x, AY) \\
+       &amp;= (\lambda Pe_1, PP^{-1}AY) \\
+       &amp;= P(\lambda e_1, P^{-1}AY) \qquad \left[\text{where } e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\right]
+    \end{aligned}$$
+    \[
+    \implies P^{-1}AP = (\lambda e_1, P^{-1}AY)
+    \]
+    \[
+    \implies P^{-1}AP = \begin{pmatrix} \lambda &amp; k \\ 0 &amp; \lambda \end{pmatrix} \quad \text{for some nonzero real } k.
+    \]
+    If we consider the modified matrix
+    \[
+    Q = P \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; \frac{1}{k} \end{pmatrix},
+    \]
+    then,
+    \[
+    Q^{-1}AQ = \begin{pmatrix} \lambda &amp; 1 \\ 0 &amp; \lambda \end{pmatrix}.
+    \]
+    <div class="thm-box thm-remark"><strong>Remark.</strong> 
+    Side check:
+    \[
+    Q^{-1}AQ = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; k^{-1} \end{pmatrix}^{-1} (P^{-1}AP) \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; k^{-1} \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; k \end{pmatrix} \begin{pmatrix} \lambda &amp; k \\ 0 &amp; \lambda \end{pmatrix} \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; k^{-1} \end{pmatrix} = \begin{pmatrix} \lambda &amp; 1 \\ 0 &amp; \lambda \end{pmatrix}.
+    \]
+    </div><p>
+    This gives the result (c).</p></li></ol>
+
+
+
+
+<strong>Case III: $D &lt; 0$</strong>
+
+Let $A$ have a pair of complex eigenvalues $(\alpha \pm i\beta)$ and $x = u + iV$ be the eigenvector corresponding to $\lambda = \alpha + i\beta$. Then the eigenvector corresponding to $\bar{\lambda}$ is $\bar{x} = u - iV$.
+
+Take $P = (U, V)$. Then $P$ is non-singular.
+
+Now,
+$$\begin{aligned}
+AP &amp;= A(U, V) = (AU, AV) = (\alpha U - \beta V, \; \beta U + \alpha V) \\
+   &amp;= (U, V) \begin{pmatrix} \alpha &amp; \beta \\ -\beta &amp; \alpha \end{pmatrix} \\
+   &amp;= PC
+\end{aligned}$$
+\[
+\implies P^{-1}AP = C = \begin{pmatrix} \alpha &amp; \beta \\ -\beta &amp; \alpha \end{pmatrix}.
+\]
+If we take $P = (V, U)$, then
+\[
+P^{-1}AP = \begin{pmatrix} \alpha &amp; -\beta \\ \beta &amp; \alpha \end{pmatrix}.
+\]
+This completes the proof. <span class="qed">□</span></div>
+        </section><section id="we-discuss-four-cases-in-phase-plane" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.14</span> <span class="sec-title">We discuss four cases in phase plane:</span><a class="sec-link" href="#we-discuss-four-cases-in-phase-plane" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">Case I: The eigenvalues of $A$ are real, distinct and non-zero.</h4>
+<p>The critical point of the system is $(0,0)$. Since $\lambda_1, \lambda_2$ are nonzero real, distinct eigenvalues of $A$, the canonical form of $A$ is
+\[
+C = \begin{pmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{pmatrix}.
+\]
+Therefore the canonical form of $(*)$, where $(*)$ is
+\[
+\begin{cases}
+\dot{x} = ax + by \\
+\dot{y} = cx + dy
+\end{cases}
+\]
+is
+\[
+\dot{X} = CX
+\]
+\[
+\implies \begin{pmatrix} \dot{x} \\ \dot{y} \end{pmatrix} = \begin{pmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+\]
+\[
+\implies \dot{x} = \lambda_1 x, \quad \dot{y} = \lambda_2 y.
+\]
+Now,
+\[
+\frac{dy}{dx} = \frac{\dot{y}}{\dot{x}} = \frac{\lambda_2 y}{\lambda_1 x} \implies \log y = \left(\frac{\lambda_2}{\lambda_1}\right)\log x + \log B \implies y = B x^{\lambda_2/\lambda_1} \quad (B &gt; 0).
+\]</p>
+<p>Now:</p>
+<ol class="note-list"><li>if $\lambda_1, \lambda_2$ are of same sign, ($\lambda_1, \lambda_2 &gt; 0$), then critical point origin is called <strong>unstable node</strong>.</li><li>if $\lambda_1, \lambda_2 &lt; 0$, then the critical point origin is called <strong>stable node</strong>.</li><li>if $\lambda_1$ and $\lambda_2$ are of opposite signs, the origin is called <strong>saddle</strong> but it is unstable or semi-stable in nature.</li></ol>
+<p>The integral curves for first two cases resemble a family of parabolas having the tangent at the origin.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig3.svg" alt="Figure 3 in ODE Full Note" width="521" height="276" loading="lazy" decoding="async"></figure><p>The saddle has one incoming trajectory towards the critical point for negative eigenvalue and one outgoing trajectory away from the critical point for positive eigenvalue.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig4.svg" alt="Figure 4 in ODE Full Note" width="181" height="211" loading="lazy" decoding="async"></figure><h4 class="note-h4">Case II (a): The matrix $A$ has real repeated eigenvalues.</h4>
+<p>Suppose $A$ has two linearly independent eigenvectors corresponding to eigenvalue $\lambda$.</p>
+<p>Now,
+\[
+\dot{X} = CX \implies \begin{pmatrix} \dot{x} \\ \dot{y} \end{pmatrix} = \begin{pmatrix} \lambda &amp; 0 \\ 0 &amp; \lambda \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \implies \dot{x} = \lambda x, \quad \dot{y} = \lambda y \quad (\lambda \neq 0).
+\]
+So,
+\[
+\frac{dy}{dx} = \frac{\dot{y}}{\dot{x}} = \frac{\lambda y}{\lambda x} = \frac{y}{x} \implies y = kx. \quad (k \text{ is arbitrary constant})
+\]
+The phase diagram for $\lambda &lt; 0$ and $\lambda &gt; 0$ are as follows:</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig5.svg" alt="Figure 5 in ODE Full Note" width="466" height="192" loading="lazy" decoding="async"></figure><ol class="note-list"><li>The flow is toward the origin when $\lambda &lt; 0$. The origin is then called a <strong>star node</strong> or a <strong>proper node</strong> and asymptotically stable.</li><li>The flow is away from the origin when $\lambda &gt; 0$. The origin is then called an <strong>improper star node</strong>.</li></ol>
+<h4 class="note-h4">Case II (b):</h4>
+<p>Suppose $A$ has only one linearly independent eigenvector corresponding to repeated real eigenvalue $\lambda$.</p>
+<p>The canonical form is expressed as
+\[
+\dot{X} = CX \implies \begin{pmatrix} \dot{x} \\ \dot{y} \end{pmatrix} = \begin{pmatrix} \lambda &amp; 1 \\ 0 &amp; \lambda \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} \implies \dot{x} = \lambda x + y, \quad \dot{y} = \lambda y.
+\]
+Now,
+\[
+\dot{y} = \lambda y \implies y(t) = y_0 e^{\lambda t} \qquad [y(0) = y_0]
+\]
+\[
+\dot{x} = \lambda x + y \implies \frac{dx}{dt} - \lambda x = y_0 e^{\lambda t} \implies x(t) = (y_0 t + x_0) e^{\lambda t}
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> By solving linear exact form by I.F. and $x(0) = x_0$.</div>
+<p>Solution is:
+\[
+\begin{cases}
+x(t) = (y_0 t + x_0) e^{\lambda t} \\
+y(t) = y_0 e^{\lambda t}
+\end{cases}
+\]</p>
+<p>When $\lambda &lt; 0$, $x(t) \to 0$, $y(t) \to 0$ as $t \to \infty$. Also the second equation shows that $y(t)$ has same sign as that of $y_0$ for all $t$. We also see that
+\[
+\frac{y}{x} = \frac{y_0}{y_0 t + x_0} = \frac{1}{t + \frac{x_0}{y_0}} \to 0 \quad \text{as } t \to \infty.
+\]
+Here the origin is said to be an <strong>imperfect node</strong> and is stable.</p>
+<p>When $\lambda &gt; 0$, $x(t) \to 0$, $y(t) \to 0$ as $t \to -\infty$ and $y/x \to 0$ as $t \to -\infty$ while remaining negative sign. In this case the equilibrium point is called an <strong>imperfect node</strong> but it is unstable.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig6.svg" alt="Figure 6 in ODE Full Note" width="513" height="229" loading="lazy" decoding="async"></figure><h4 class="note-h4">Case III: The matrix $A$ has complex eigenvalues.</h4>
+<p>Suppose $A$ has complex eigenvalues $(\alpha \pm i\beta)$. The canonical form is expressed as
+\[
+\dot{X} = CX \implies \begin{pmatrix} \dot{x} \\ \dot{y} \end{pmatrix} = C \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} \alpha &amp; \beta \\ -\beta &amp; \alpha \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+\]
+\[
+\implies \begin{cases}
+\dot{x} = \alpha x + \beta y \\
+\dot{y} = -\beta x + \alpha y.
+\end{cases}
+\]
+We now transform the system into polar coordinates $(r,\theta)$, using
+\[
+x = r\cos\theta, \quad y = r\sin\theta, \quad \text{and} \quad \tan\theta = \frac{y}{x}, \quad r^2 = x^2 + y^2.
+\]
+Differentiating $r^2 = x^2 + y^2$ w.r.t. $t$,
+\[
+\implies r\dot{r} = x\dot{x} + y\dot{y}
+\]</p>
+<p>\[
+\implies r\dot{r} = x(\alpha x + \beta y) + y(-\beta x + \alpha y) = \alpha(x^2 + y^2) = \alpha r^2
+\]
+\[
+\implies \dot{r} = \alpha r.
+\]
+Similarly differentiating $\tan\theta = \frac{y}{x}$ with respect to $t$, we get,
+$$\begin{aligned}
+(\sec^2\theta)\dot{\theta} &amp;= \frac{x\dot{y} - y\dot{x}}{x^2} \\
+\implies (1 + \tan^2\theta)\dot{\theta} &amp;= \frac{x\dot{y} - y\dot{x}}{x^2} \\
+\implies \left(1 + \frac{y^2}{x^2}\right)\dot{\theta} &amp;= \frac{x(-\beta x + \alpha y) - y(\alpha x + \beta y)}{x^2} \\
+\implies (x^2 + y^2)\dot{\theta} &amp;= -\beta(x^2 + y^2) \\
+\implies \dot{\theta} &amp;= -\beta.
+\end{aligned}$$
+Thus the system in polar co-ordinate becomes
+\[
+\begin{cases}
+\dot{r} = \alpha r \\
+\dot{\theta} = -\beta.
+\end{cases}
+\]
+Solutions are:
+\[
+\begin{cases}
+r(t) = r(0) e^{\alpha t} \\
+\theta(t) = -\beta t + \theta(0).
+\end{cases}
+\]
+Now, when $\beta &lt; 0$, $\theta$ increases linearly i.e. it corresponds to anti-clockwise rotation. When $\beta &gt; 0$, $\theta$ decreases linearly and it corresponds to clockwise rotation.</p>
+<p>When $\alpha &lt; 0$, $r(t) \to 0$ as $t \to \infty$. The equilibrium point origin is then called a <strong>stable focus</strong> (or a <strong>stable spiral</strong>).</p>
+<p>When $\alpha &gt; 0$, $r(t) \to 0$ as $t \to -\infty$ and the flow becomes away from the origin and the origin is called an <strong>unstable focus</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig7.svg" alt="Figure 7 in ODE Full Note" width="506" height="207" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig8.svg" alt="Figure 8 in ODE Full Note" width="505" height="207" loading="lazy" decoding="async"></figure><h4 class="note-h4">Subcase: If $\alpha = 0$ in $\lambda = \alpha \pm i\beta$.</h4>
+<p>When $\alpha = 0$, we have $r = r(0) = \text{constant}$. The trajectories never reach the equilibrium point as $t \to \infty$. The equilibrium point $(0,0)$ is called a <strong>center</strong> or sometimes <strong>elliptic equilibrium point</strong> and it is <strong>neutrally stable</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig9.svg" alt="Figure 9 in ODE Full Note" width="500" height="181" loading="lazy" decoding="async"></figure></section><section id="summary" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.15</span> <span class="sec-title">Summary:</span><a class="sec-link" href="#summary" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>If eigenvalues are real and distinct:
+    
+
+<ol class="note-list"><li><strong>Saddle</strong>: if $\lambda_1$ and $\lambda_2$ are of opposite signs.</li><li><strong>Unstable node</strong>: if $\lambda_1$ and $\lambda_2$ both positive.</li><li><strong>Stable node</strong>: if $\lambda_1$ and $\lambda_2$ both negative.</li></ol></li><li>If eigenvalues are real and repeated ($\lambda_1 = \lambda_2 = \lambda$):
+    
+
+<ol class="note-list"><li><strong>Unstable star node</strong>: if $\lambda &gt; 0$.</li><li><strong>Stable star node</strong>: if $\lambda &lt; 0$.</li><li><strong>Unstable improper node</strong>: if $\lambda &gt; 0$.</li><li><strong>Stable improper node</strong>: if $\lambda &lt; 0$.</li></ol>
+
+
+    (a), (b) occur when $A = \lambda I$.</li><li>Complex eigenvalues ($\alpha \pm i\beta$), $(\alpha, \beta \in \mathbb{R}$):
+    
+
+<ol class="note-list"><li><strong>Unstable spiral or focus</strong>: if $\alpha &gt; 0$.</li><li><strong>Stable spiral or focus</strong>: if $\alpha &lt; 0$.</li><li><strong>Neutrally stable center</strong>: if $\alpha = 0$.</li></ol></li></ol>
+<div class="thm-box"><strong>Example (1. Simple Harmonic Motion).</strong> Let the equation of SHM be
+\[
+\frac{d^2x}{dt^2} + x = 0 \qquad (1)
+\]
+(1) can be written as two first-order equations:
+\[
+\begin{cases}
+\dfrac{dx}{dt} = y, \\[6pt]
+\dfrac{dy}{dt} = -x.
+\end{cases}
+\]
+Clearly $(0,0)$ is the only fixed point.
+\[
+A = \begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation is $\lambda^2 + 1 = 0 \implies \lambda = \pm i \implies$ <strong>Neutrally stable center</strong>.
+
+Also,
+\[
+\frac{dy}{dx} = -\frac{x}{y} \implies y\,dy = -x\,dx \implies x^2 + y^2 = c \to \text{circle.}
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig10.svg" alt="Figure 10 in ODE Full Note" width="127" height="127" loading="lazy" decoding="async"></figure>Now, for clock-wise or anti-clockwise we check using $x = r\cos\theta$, $y = r\sin\theta$, $\tan\theta = \frac{y}{x}$:
+$$\begin{aligned}
+\tan\theta &amp;= \frac{y}{x} \\
+\implies \sec^2\theta \cdot \dot{\theta} &amp;= \frac{x\dot{y} - y\dot{x}}{x^2} \\
+\implies (1 + \tan^2\theta)\dot{\theta} &amp;= \frac{x(-x) - y(y)}{x^2} = -\frac{x^2 + y^2}{x^2} \\
+\implies \left(1 + \frac{y^2}{x^2}\right)\dot{\theta} &amp;= -\frac{x^2 + y^2}{x^2} \\
+\implies \dot{\theta} &amp;= -1 \to \text{(clock-wise)}.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Example (2. Damped Motion).</strong> Let the equation of damped motion be
+\[
+\frac{d^2x}{dt^2} + \alpha \frac{dx}{dt} + \beta x = 0 \qquad (\alpha, \beta &gt; 0)
+\]
+$$\begin{aligned}
+\implies \dot{x} &amp;= y \equiv f(x,y) \\
+\implies \dot{y} &amp;= -\alpha y - \beta x \equiv g(x,y).
+\end{aligned}$$
+Clearly $(0,0)$ is the only fixed point.
+\[
+J = \begin{bmatrix} \left.\frac{\partial f}{\partial x}\right|_{(0,0)} &amp; \left.\frac{\partial f}{\partial y}\right|_{(0,0)} \\[6pt] \left.\frac{\partial g}{\partial x}\right|_{(0,0)} &amp; \left.\frac{\partial g}{\partial y}\right|_{(0,0)} \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 \\ -\beta &amp; -\alpha \end{bmatrix}.
+\]
+
+
+Characteristic polynomial: $\lambda^2 + \alpha\lambda + \beta = 0$.
+
+Solving,
+\[
+\lambda = \frac{-\alpha \pm \sqrt{\alpha^2 - 4\beta}}{2}.
+\]
+
+
+<ol class="note-list"><li>If $\alpha^2 &gt; 4\beta \implies$ <strong>stable node</strong>.</li><li>If $\alpha^2 = 4\beta \implies$ <strong>stable improper node</strong>.</li><li>If $\alpha^2 &lt; 4\beta \implies$ <strong>stable spiral/focus</strong>.</li></ol></div>
+<div class="thm-box"><strong>Example (3).</strong> Find the value of $k$ such that the equilibrium point $(0,0)$ of
+\[
+\begin{cases}
+\dot{x} = y \\
+\dot{y} = -x + ky
+\end{cases}
+\]
+is a stable focus.
+
+<div class="proof-box"><span class="proof-lbl">Solution.</span> 
+\[
+A = \begin{bmatrix} 0 &amp; 1 \\ -1 &amp; k \end{bmatrix}
+\]
+is the corresponding Jacobian matrix about $(0,0)$.
+
+Characteristic polynomial: $\lambda^2 - k\lambda + 1 = 0$.
+
+Now,
+\[
+\lambda = \frac{k \pm \sqrt{k^2 - 4}}{2}.
+\]
+In order to have $(0,0)$ as stable focus, $\lambda$ must be in the form $\lambda = \alpha \pm i\beta$ where $\alpha &lt; 0$.
+
+Clearly,
+\[
+k &lt; 0 \quad \text{and} \quad k^2 - 4 &lt; 0 \implies -2 &lt; k &lt; 2.
+\]
+Hence the values of $k$ are $(-2, 0)$ for which the equilibrium point $(0,0)$ is a stable spiral.
+<span class="qed" aria-hidden="true">∎</span></div></div>
+<div class="thm-box"><strong>Example (4).</strong> Consider
+\[
+\dot{x} = x, \quad \dot{y} = ky.
+\]
+Find the stability of equilibrium point.
+
+<div class="proof-box"><span class="proof-lbl">Solution.</span> 
+Here $(0,0)$ is the only equilibrium point. $\dfrac{dX}{dt} = AX$ implies
+\[
+A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; k \end{bmatrix} \quad \text{for } \begin{pmatrix} \dot{x} \\ \dot{y} \end{pmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; k \end{bmatrix} \begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+Characteristic equation: $\lambda^2 - (k+1)\lambda + k = 0$.
+
+Clearly eigenvalues $\lambda$ are $1$ and $k$.
+
+
+<ol class="note-list"><li>If $k &gt; 0$, both eigenvalues are positive $\implies (0,0)$ is <strong>unstable node</strong>.</li><li>If $k &lt; 0$, one eigenvalue is positive and other is negative $\implies (0,0)$ is <strong>saddle point</strong>.</li></ol>
+
+
+<span class="qed" aria-hidden="true">∎</span></div></div>
+<div class="thm-box"><strong>Example (5).</strong> Check stability for the equilibrium points of
+\[
+\begin{cases}
+\dfrac{dx}{dt} = x + y &amp; (i) \\[6pt]
+\dfrac{dy}{dt} = x - y + 1 &amp; (ii)
+\end{cases}
+\]
+
+<div class="proof-box"><span class="proof-lbl">Solution.</span> 
+We need to calculate equilibrium points first. For this, $\dfrac{dx}{dt} = 0 = \dfrac{dy}{dt}$:
+\[
+\begin{cases}
+x + y = 0 \\
+x - y = -1
+\end{cases}
+\implies x = -\frac{1}{2}, \quad y = \frac{1}{2}.
+\]
+Hence $\left(-\frac{1}{2}, \frac{1}{2}\right)$ is the equilibrium point.
+
+System (1) is not in the linearized form. We need to first convert (1) into linearized form. We take
+\[
+x = \xi - \frac{1}{2}, \qquad y = \eta + \frac{1}{2}.
+\]
+Then,
+\[
+\begin{cases}
+\dot{\xi} = \xi + \eta \\
+\dot{\eta} = \xi - \eta
+\end{cases}
+\quad \text{(linearized form).}
+\]
+We get $J = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}$.
+
+Characteristic equation: $\lambda^2 - 2 = 0 \implies \lambda = \pm\sqrt{2} \implies$ <strong>saddle point</strong>.
+
+<strong>Phase portrait:</strong>
+$$\begin{aligned}
+\frac{dy}{dx} &amp;= \frac{x - y + 1}{x + y} \\
+\implies x\,dy + y\,dx + y\,dy &amp;= x\,dx + dx \\
+\implies xy + \frac{y^2}{2} - \frac{x^2}{2} - x &amp;= c \\
+\implies -x^2 + y^2 + 2xy - 2x &amp;= c_1.
+\end{aligned}$$
+Since $h^2 - ab = 1 + 1 = 2 &gt; 0$, this is the equation of a <strong>Hyperbola</strong>.
+<span class="qed" aria-hidden="true">∎</span></div></div>
+<div class="thm-box"><strong>Remark.</strong> For $\dfrac{dy}{dx} = \dfrac{5x - 7y + 1}{9x + 2y}$: If we try to solve such type of equation, then we have to proceed by considering $x = x' + h$, $y = y' + k$, to make it homogeneous and then taking substitution $y' = vx'$.</div>
+<div class="thm-box"><strong>Example (6).</strong> Find the stability of the equilibrium point of the system:
+\[
+\begin{cases}
+\dot{x} = 10x - y \\
+\dot{y} = 25x + 2y
+\end{cases}
+\qquad (1)
+\]
+
+<div class="proof-box"><span class="proof-lbl">Solution.</span> 
+Converting system (1) into $\dfrac{dX}{dt} = AX$, we get
+\[
+A = \begin{bmatrix} 10 &amp; -1 \\ 25 &amp; 2 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 - 12\lambda + 45 = 0$.
+\[
+\implies \lambda = \frac{12 \pm \sqrt{144 - 180}}{2} = \frac{12 \pm i6}{2} = 6 \pm 3i.
+\]
+Hence $(0,0)$ equilibrium point is <strong>unstable spiral</strong>.
+<span class="qed" aria-hidden="true">∎</span></div></div>
+<div class="thm-box"><strong>Example (7).</strong> Find the stability of the equilibrium point of the system
+\[
+\dot{x} = -ax + y, \qquad \dot{y} = -x - ay
+\]
+for $a &gt; 0$, $a = 0$, $a &lt; 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> In matrix form $\frac{dX}{dt} = AX$, we get $A$ in the form
+\[
+A = \begin{bmatrix} -a &amp; 1 \\ -1 &amp; -a \end{bmatrix}.
+\]
+Characteristic equation is $\lambda^2 + 2a\lambda + a^2 + 1 = 0$, which gives
+\[
+\lambda = \frac{-2a \pm \sqrt{4a^2 - 4a^2 - 4}}{2} = -a \pm i.
+\]
+
+
+<ol class="note-list"><li>If $a &gt; 0$, then $(0,0)$ is a stable spiral.</li><li>If $a &lt; 0$, then $(0,0)$ is an unstable spiral.</li><li>If $a = 0$, then $(0,0)$ is a neutrally stable center.</li></ol></div>
+<div class="thm-box"><strong>Example (8).</strong> Let
+\[
+\left.
+\begin{aligned}
+\dot{x} &amp;= e^{-x-3y} - 1, \\
+\dot{y} &amp;= -x(1 - y^2)
+\end{aligned}
+\right\} \quad \text{(non-linear system)}.
+\]
+Convert this to linearized form and check for stability.</div>
+<div class="proof-box"><strong>Solution.</strong> Clearly $(0,0)$ is an equilibrium point of the system. Let
+\[
+P(x,y) = e^{-x-3y} - 1, \qquad Q(x,y) = -x(1 - y^2).
+\]
+Then the corresponding Jacobian matrix is
+\[
+J = \begin{bmatrix} \left.\frac{\partial P}{\partial x}\right|_{(0,0)} &amp; \left.\frac{\partial P}{\partial y}\right|_{(0,0)} \\[6pt] \left.\frac{\partial Q}{\partial x}\right|_{(0,0)} &amp; \left.\frac{\partial Q}{\partial y}\right|_{(0,0)} \end{bmatrix} = \begin{bmatrix} -1 &amp; -3 \\ -1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 + \lambda - 3 = 0$, so
+\[
+\lambda = \frac{-1 \pm \sqrt{13}}{2} \implies
+\begin{cases}
+\lambda = \frac{-1+\sqrt{13}}{2} &amp; \text{(positive)}, \\
+\lambda = \frac{-1-\sqrt{13}}{2} &amp; \text{(negative)}.
+\end{cases}
+\]
+Hence the equilibrium point $(0,0)$ is a saddle point.</div>
+<div class="thm-box"><strong>Example (9).</strong> Consider the system
+\[
+\dot{x} = y, \qquad \dot{y} = -x + ax^2 \qquad (a = \pm 1).
+\]
+Find all the fixed points and check for stability.</div>
+<div class="proof-box"><strong>Solution.</strong> For fixed points, $\dot{x} = 0 \implies y = 0$, and $\dot{y} = 0 \implies x(ax - 1) = 0$, giving $x = 0$ or $x = \frac{1}{a} \implies x = 1, -1$.
+Hence the fixed points are $(0,0)$, $(1,0)$, $(-1,0)$.
+
+Let $P(x,y) = y$ and $Q(x,y) = -x + ax^2$. Then
+\[
+\frac{\partial P}{\partial y} = 1, \quad \frac{\partial Q}{\partial y} = 0, \quad \frac{\partial P}{\partial x} = 0, \quad \frac{\partial Q}{\partial x} = -1 + 2ax.
+\]
+For the fixed point $(0,0)$:
+\[
+J = \begin{bmatrix} \left.\frac{\partial P}{\partial x}\right|_{(0,0)} &amp; \left.\frac{\partial P}{\partial y}\right|_{(0,0)} \\[6pt] \left.\frac{\partial Q}{\partial x}\right|_{(0,0)} &amp; \left.\frac{\partial Q}{\partial y}\right|_{(0,0)} \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 + 1 = 0 \implies \lambda = \pm i$. Thus $(0,0)$ is a neutrally stable center.
+
+
+For the equilibrium point $(1,0)$ (with $a = 1$):
+\[
+J = \begin{bmatrix} \left.\frac{\partial P}{\partial x}\right|_{(1,0)} &amp; \left.\frac{\partial P}{\partial y}\right|_{(1,0)} \\[6pt] \left.\frac{\partial Q}{\partial x}\right|_{(1,0)} &amp; \left.\frac{\partial Q}{\partial y}\right|_{(1,0)} \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 - 1 = 0 \implies \lambda = \pm 1$. Hence $(1,0)$ is a saddle point.
+
+For the equilibrium point $(-1,0)$ (with $a = -1$):
+\[
+J = \begin{bmatrix} \left.\frac{\partial P}{\partial x}\right|_{(-1,0)} &amp; \left.\frac{\partial P}{\partial y}\right|_{(-1,0)} \\[6pt] \left.\frac{\partial Q}{\partial x}\right|_{(-1,0)} &amp; \left.\frac{\partial Q}{\partial y}\right|_{(-1,0)} \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 - 1 = 0 \implies \lambda = \pm 1$. Hence $(-1,0)$ is a saddle point.</div>
+<div class="thm-box"><strong>Example (10).</strong> Consider the system $\dot{x} = x - y$, $\dot{y} = x^2 - 1$. Find the fixed points and their stability.</div>
+<div class="proof-box"><strong>Solution.</strong> For equilibrium points, $\dot{x} = 0$, $\dot{y} = 0 \implies x = y$ and $x^2 = 1 \implies x = \pm 1$. Hence the fixed points are $(1,1)$ and $(-1,-1)$.
+
+Let $P(x,y) = x - y$, $Q(x,y) = x^2 - 1$. Then
+\[
+\frac{\partial P}{\partial x} = 1, \quad \frac{\partial P}{\partial y} = -1, \quad \frac{\partial Q}{\partial x} = 2x, \quad \frac{\partial Q}{\partial y} = 0.
+\]
+Corresponding to the fixed point $(1,1)$, we have
+\[
+J = \begin{bmatrix} \left.\frac{\partial P}{\partial x}\right|_{(1,1)} &amp; \left.\frac{\partial P}{\partial y}\right|_{(1,1)} \\[6pt] \left.\frac{\partial Q}{\partial x}\right|_{(1,1)} &amp; \left.\frac{\partial Q}{\partial y}\right|_{(1,1)} \end{bmatrix} = \begin{bmatrix} 1 &amp; -1 \\ 2 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 - \lambda + 2 = 0 \implies \lambda = \frac{1 \pm \sqrt{1-8}}{2} = \frac{1 \pm \sqrt{7}\,i}{2}$. Hence $(1,1)$ is an unstable spiral.
+
+
+Now, corresponding to the fixed point $(-1,-1)$:
+\[
+J = \begin{bmatrix} \left.\frac{\partial P}{\partial x}\right|_{(-1,-1)} &amp; \left.\frac{\partial P}{\partial y}\right|_{(-1,-1)} \\[6pt] \left.\frac{\partial Q}{\partial x}\right|_{(-1,-1)} &amp; \left.\frac{\partial Q}{\partial y}\right|_{(-1,-1)} \end{bmatrix} = \begin{bmatrix} 1 &amp; -1 \\ -2 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 - \lambda - 2 = 0 \implies (\lambda - 2)(\lambda + 1) = 0 \implies \lambda = 2, -1$. Hence $(-1,-1)$ is a saddle point.</div>
+<div class="thm-box"><strong>Example (11).</strong> Consider $\dot{x} = x(y - 1)$, $\dot{y} = 3x - 2y + x^2 - 2y^2$. Linearize about the fixed point $(0,0)$. Show that the fixed point is an asymptotically stable node.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $P(x,y) = x(y - 1)$ and $Q(x,y) = 3x - 2y + x^2 - 2y^2$. Then
+\[
+\frac{\partial P}{\partial x} = y - 1, \quad \frac{\partial P}{\partial y} = x, \quad \frac{\partial Q}{\partial x} = 3 + 2x, \quad \frac{\partial Q}{\partial y} = -2 - 4y.
+\]
+Evaluating at $(0,0)$:
+\[
+\left.\frac{\partial P}{\partial x}\right|_{(0,0)} = -1, \quad \left.\frac{\partial P}{\partial y}\right|_{(0,0)} = 0, \quad \left.\frac{\partial Q}{\partial x}\right|_{(0,0)} = 3, \quad \left.\frac{\partial Q}{\partial y}\right|_{(0,0)} = -2.
+\]
+Corresponding linearized system is
+\[
+\dot{x} = (-1)x + 0\cdot y = -x, \qquad \dot{y} = -3x - 2y
+\]
+(Note: the handwritten line has $-3x$ though $\left.\frac{\partial Q}{\partial x}\right|_{(0,0)} = 3$ and the Jacobian below uses $3$.)
+\[
+J = \begin{bmatrix} -1 &amp; 0 \\ 3 &amp; -2 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 + 3\lambda + 2 = 0 \implies (\lambda + 2)(\lambda + 1) = 0 \implies \lambda = -1, -2$, so $(0,0)$ is an asymptotically stable node.</div>
+<div class="thm-box"><strong>Example.</strong> Consider $\frac{d^2 x}{dt^2} + \omega^2 \sin x = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $\frac{dx}{dt} = y$, so $\frac{dy}{dt} = -\omega^2 \sin x$.
+
+
+The corresponding system of ODEs is
+\[
+\dot{x} = y, \qquad \dot{y} = -\omega^2 \sin x.
+\]
+For fixed points, $\dot{x} = 0$, $\dot{y} = 0 \implies y = 0$ and $-\omega^2 \sin x = 0 \implies \sin x = 0 \implies x = n\pi$, $n \in \mathbb{Z}$. Hence the fixed points are $(n\pi, 0)$ ($n \in \mathbb{Z}$).
+
+Let $P(x,y) = y$, $Q(x,y) = -\omega^2 \sin x$. Then
+\[
+\frac{\partial P}{\partial x} = 0, \quad \frac{\partial P}{\partial y} = 1, \quad \frac{\partial Q}{\partial x} = -\omega^2 \cos x, \quad \frac{\partial Q}{\partial y} = 0.
+\]
+
+
+<ul class="note-list"><li>For fixed point $(-\pi, 0)$: $J = \begin{bmatrix} 0 &amp; 1 \\ \omega^2 &amp; 0 \end{bmatrix}$. Ch. equation: $\lambda^2 - \omega^2 = 0 \implies \lambda = \pm \omega$ (saddle point).</li><li>For fixed point $(0, 0)$: $J = \begin{bmatrix} 0 &amp; 1 \\ -\omega^2 &amp; 0 \end{bmatrix}$. Ch. equation: $\lambda^2 + \omega^2 = 0 \implies \lambda = \pm i\omega$ (neutrally stable center).</li><li>For fixed point $(\pi, 0)$: $J = \begin{bmatrix} 0 &amp; 1 \\ \omega^2 &amp; 0 \end{bmatrix}$. Ch. equation: $\lambda^2 - \omega^2 = 0 \implies \lambda = \pm \omega$ (saddle point).</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig11.svg" alt="Figure 11 in ODE Full Note" width="236" height="139" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Example (12).</strong> $\frac{dx}{dt} = \sin y$, $\frac{dy}{dt} = \cos x$.</div>
+<div class="proof-box"><strong>Solution.</strong> For fixed points:
+\[
+\frac{dx}{dt} = 0 \implies \sin y = 0 \implies y = 0, \qquad
+\frac{dy}{dt} = 0 \implies \cos x = 0 \implies x = \frac{\pi}{2}.
+\]
+The Jacobian is
+\[
+J = \begin{bmatrix} 0 &amp; \cos y \\ -\sin x &amp; 0 \end{bmatrix}, \qquad
+\left.J\right|_{(\pi/2, 0)} = \begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}.
+\]
+Characteristic equation: $\lambda^2 + 1 = 0 \implies \lambda = \pm i$. Hence $(\pi/2, 0)$ is a neutrally stable centre.</div>
+        </section><section id="theorem-of-existence-of-solution-of-ivp-peano-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Theorem of Existence of Solution of IVP (Peano's Theorem)</span><a class="sec-link" href="#theorem-of-existence-of-solution-of-ivp-peano-s-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Peano's Theorem).</strong> Suppose that $f(x,y)$ is a continuous function in some region
+\[
+R = \{(x,y) : |x - x_0| \le a,\ |y - y_0| \le b\} \qquad (a, b &gt; 0).
+\]
+Since $f$ is continuous in a closed and bounded domain, it is necessarily bounded on $R$, i.e., there exists $M &gt; 0$ such that $|f(x,y)| \le M$ $\forall (x,y) \in R$. Then the IVP (1) has at least one solution $y = y(x)$ defined in the interval $|x - x_0| \le \alpha$, where $\alpha = \min\{a, b/K\}$ (with $K = M$ bounding $|f|$).</div>
+        </section><section id="theorem-of-uniqueness-of-solution-of-ivp" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Theorem of Uniqueness of Solution of IVP</span><a class="sec-link" href="#theorem-of-uniqueness-of-solution-of-ivp" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> Suppose that $f$ and $\frac{\partial f}{\partial y}$ are continuous functions in $R$. Hence both $f$ and $\frac{\partial f}{\partial y}$ are bounded in $R$, i.e.,
+
+
+<ol class="note-list"><li>$|f(x,y)| \le K$, and</li><li>$\left|\frac{\partial f}{\partial y}\right| \le L$ $\forall (x,y) \in R$.</li></ol>
+
+
+Then the IVP (1) has at most one solution $y = y(x)$ defined in the interval $|x - x_0| \le \alpha$, where $\alpha = \min\{a, b/K\}$. Combining with the existence theorem, the IVP (1) has a unique solution $y = y(x)$ defined in the interval $|x - x_0| \le \alpha$.</div>
+<div class="thm-box"><strong>Remark.</strong> Condition (b) can be replaced by a weaker condition known as the <em>Lipschitz condition</em>. Instead of continuity of $\frac{\partial f}{\partial y}$, we require
+\[
+|f(x,y_1) - f(x,y_2)| \le L|y_1 - y_2| \qquad \forall (x, y_i) \in R.
+\]
+If $\frac{\partial f}{\partial y}$ exists and is bounded then it necessarily satisfies the Lipschitz condition. On the other hand, a function $f(x,y)$ may be Lipschitz continuous but $\frac{\partial f}{\partial y}$ may not exist. For example, $f(x,y) = x^2 |y|$, $|x| \le 1$, $|y| \le 1$ is Lipschitz continuous in $y$, but $\frac{\partial f}{\partial y}$ does not exist at $(x,0)$.</div>
+<div class="thm-box"><strong>Example (1).</strong> For $\frac{dy}{dx} = y^2$, $y(1) = -1$, $R = \{(x,y) : |x-1| \le a,\ |y+1| \le b\}$, find the interval where the solution exists.</div>
+<div class="proof-box"><strong>Solution.</strong> The interval is $|x - 1| \le \alpha$, where $\alpha = \min\{a, b/M\}$. Clearly $f(x,y) = y^2$ is continuous on $R$. Now $|f(x,y)| = |y^2| \le (b+1)^2$, so $\alpha = \min\left\{a, \frac{b}{(b+1)^2}\right\}$.
+
+Let $F(b) = \frac{b}{(b+1)^2}$. Then
+\[
+F'(b) = \frac{(b+1)^2 - b \cdot 2(b+1)}{(b+1)^4} = \frac{(b+1)(b+1-2b)}{(b+1)^4} = \frac{1 - b}{(b+1)^3}.
+\]
+Critical point: $b = 1$. Thus $F(1) = \frac{1}{(1+1)^2} = \frac{1}{4}$ is the maximum value. So $\alpha = \min\left\{a, \frac{b}{(1+b)^2}\right\} = \min\left\{a, \frac{1}{4}\right\}$. If $a &gt; \frac{1}{4}$, then $\alpha = \frac{1}{4}$, giving $|x-1| \le \frac{1}{4} \implies \frac{3}{4} \le x \le \frac{5}{4}$.</div>
+<div class="thm-box"><strong>Example (2).</strong> The condition of Picard's theorem is sufficient but not necessary. That is, if an IVP does not satisfy Picard's condition, there can still exist a solution. For example, $\frac{dy}{dx} = \frac{1}{y^2}$, $y(1) = 0$:
+\[
+y^2\,dy = dx \implies \frac{y^3}{3} = x + c.
+\]
+Using $y(1) = 0$: $0 = 1 + c \implies y^3 = 3x - 3 \implies y = (3x - 3)^{1/3}$. Here $f(x,y) = \frac{1}{y^2}$ is not continuous at $(1,0)$, i.e., the existence and uniqueness theorem fails here, yet it still has a solution.</div>
+        </section><section id="first-order-ivps" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">First Order IVPs</span><a class="sec-link" href="#first-order-ivps" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (3).</strong> For $\frac{dy}{dx} = \frac{e^{y^2 - 1}}{1 - x^2 y^2}$, $y(-2) = 1$, $R = \{(x,y) : |x+2| \le \frac{1}{2},\ |y-1| \le \frac{1}{4}\}$, find the interval where the solution exists.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $-\frac{5}{2} \le x \le -\frac{3}{2}$ and $\frac{3}{4} \le y \le \frac{5}{4}$, so $x^2 \ge \frac{9}{4}$ and $y^2 \ge \frac{9}{16}$. Hence
+\[
+x^2 y^2 \ge \frac{81}{64} \implies -x^2 y^2 \le -\frac{81}{64} \implies 1 - x^2 y^2 \le -\frac{17}{64}.
+\]
+Thus $|1 - x^2 y^2| \ge \frac{17}{64}$, so $\frac{1}{|1 - x^2 y^2|} \le \frac{64}{17} &lt; 4$. Also,
+\[
+|e^{y^2 - 1}| \le e^{\frac{25}{16} - 1} &lt; e^{9/16} &lt; 3.
+\]
+Now $|f(x,y)| = \left|\frac{e^{y^2-1}}{1-x^2 y^2}\right| &lt; 3 \cdot 4 = 12 = M$. Hence
+\[
+\alpha = \min\left\{a, \frac{b}{M}\right\} = \min\left\{\frac{1}{2}, \frac{1/4}{12}\right\} = \min\left\{\frac{1}{2}, \frac{1}{48}\right\} = \frac{1}{48}.
+\]
+So the interval is $|x + 2| \le \frac{1}{48}$.</div>
+<div class="thm-box"><strong>Example (4).</strong> $\frac{dx}{dt} = x^2 + \cos^2 t$, $x(0) = 0$, $t &gt; 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Consider $R = \{|t| \le a,\ |x| \le b\}$. Now $|f(x,t)| = |x^2 + \cos^2 t| \le b^2 + 1$. The largest interval is $|t - 0| \le \alpha$, where $\alpha = \min\{a, b/M\} = \min\left\{a, \frac{b}{1+b^2}\right\}$. Let $F(b) = \frac{b}{1+b^2}$. Then
+\[
+F'(b) = \frac{1 + b^2 - b\cdot 2b}{(1+b^2)^2} = \frac{1 - b^2}{(1+b^2)^2}.
+\]
+At $b = 1$, $F(b) = \frac{1}{2}$ is the maximum value of $\frac{b}{1+b^2}$. Hence the interval is $|t - 0| \le \frac{1}{2}$.</div>
+<div class="thm-box"><strong>Example (5).</strong> Consider the IVP $\frac{dy}{dx} = y^{1/3} + x$, $y(1) = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> We have
+\[
+|f(x,y_1) - f(x,y_2)| = |y_1^{1/3} - y_2^{1/3}| = \frac{|y_1 - y_2|}{|y_1^{2/3} + y_1^{1/3} y_2^{1/3} + y_2^{2/3}|}.
+\]
+Suppose we take $y_2 = 0$. Then $|f(x,y_1) - f(x,0)| = |y_1|^{1/3}$, so
+\[
+\frac{|f(x,y_1) - f(x,0)|}{|y_1 - 0|} = \frac{1}{|y_1|^{2/3}} \to \text{unbounded near } y_1 = 0.
+\]
+Hence $|f(x,y_1) - f(x,0)| \le L|y_1 - 0|$ does not hold on a region about $(1,0)$. Since $f$ does not satisfy the Lipschitz condition, we cannot say whether a unique solution exists or does not exist. On the other hand, $\frac{dy}{dx} = y^{1/3} + x$, $y(1) = 1$ has a unique solution around $(1,1)$.</div>
+<div class="thm-box"><strong>Example (6).</strong> Consider the IVP $\frac{dy}{dx} = 1 + y^2$, $y(0) = 0$, on the rectangle $S = \{(x,y) : |x| \le 100,\ |y| \le 1\}$.</div>
+<div class="proof-box"><strong>Solution.</strong> Clearly $f$ and $\frac{\partial f}{\partial y}$ are continuous on $S$. Hence there exists a unique solution in a neighbourhood of $(0,0)$. Now $|f(x,y)| = |1 + y^2| \le 2$ in $S$, so $\alpha = \min\{100, 1/2\} = \frac{1}{2}$. Hence the theorem guarantees existence of a unique solution in $|x| \le \frac{1}{2}$, which is much smaller than the interval $|x| \le 100$.
+
+Solving $\frac{dy}{dx} = 1 + y^2$ gives $y = \tan x$ (1). Hence the solution (1) is valid only in $(-\frac{\pi}{2}, \frac{\pi}{2})$, which is also much smaller than $[-100, 100]$, but nevertheless bigger than that predicted by the existence and uniqueness theorem.</div>
+        </section><section id="picard-s-method-of-successive-approximation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Picard's Method of Successive Approximation</span><a class="sec-link" href="#picard-s-method-of-successive-approximation" aria-label="Link to this section">#</a></h2>
+          <p>Consider the IVP
+$$
+\frac{dy}{dx} = f(x,y), \qquad y(x_0) = y_0. \tag{1}
+$$
+Integrating (1) w.r.t. $x$, we get
+\[
+[y]_{x_0}^x = \int_{x_0}^x f(t, y(t))\,dt \implies y - y_0 = \int_{x_0}^x f(t, y(t))\,dt \implies y = y_0 + \int_{x_0}^x f(t, y(t))\,dt. \tag{2}
+\]
+Therefore $y$ is a solution of (1) $\iff$ $y$ is also a solution of (2). The successive approximations are:
+$$\begin{aligned}
+y_1 &amp;= y_0 + \int_{x_0}^x f(t, y_0(t))\,dt \quad \text{(1st order approximation)}, \\
+y_2 &amp;= y_0 + \int_{x_0}^x f(t, y_1(t))\,dt \quad \text{(2nd order approximation)}, \\
+&amp;\ \vdots \\
+y_{n+1} &amp;= y_0 + \int_{x_0}^x f(t, y_n(t))\,dt \quad \text{($(n+1)^{\text{th}}$ order approximation)}.
+\end{aligned}$$
+If this sequence converges, a unique solution exists.</p>
+<div class="thm-box"><strong>Example (1).</strong> Solve $\frac{dy}{dx} = 2x(1 - y)$, $y(0) = 2$.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $y_0(x) = 2$. Now
+$$\begin{aligned}
+y_1(x) &amp;= 2 + \int_0^x 2t(1 - 2)\,dt = 2 - x^2, \\
+y_2(x) &amp;= 2 + \int_0^x 2t(2 - t^2)\,dt = 2 - x^2 + \frac{x^4}{2}.
+\end{aligned}$$
+By induction, it can be shown that
+\[
+y_n(x) = 2 - x^2 + \frac{x^4}{2} - \frac{x^6}{3!} + \cdots + (-1)^n \frac{x^{2n}}{n!}.
+\]
+Hence $y_n(x) \to 1 + e^{-x^2}$ as $n \to \infty$. Now $y(x) = 1 + e^{-x^2}$ is the exact solution of the given IVP. Thus the Picard iterates converge to the unique solution of the given IVP.</div>
+<div class="thm-box"><strong>Example (2).</strong> $\frac{dy}{dx} = 2 - \frac{y}{x}$, $y(1) = 2$ (3 iterates).</div>
+<div class="proof-box"><strong>Solution.</strong> Here $x_0 = 1$, $y_0 = 2$:
+$$\begin{aligned}
+y_1(x) &amp;= 2 + \int_1^x \left(2 - \frac{2}{t}\right)dt = 2 + 2x - 2\log x - 2 = 2x - 2\log x, \\
+y_2(x) &amp;= 2 + \int_1^x \left(2 - \frac{2t - 2\log t}{t}\right)dt = 2 + (\log x)^2, \\
+y_3(x) &amp;= 2 + \int_1^x \left(2 - \frac{2 + (\log t)^2}{t}\right)dt = 2x - 2\log x - \frac{1}{3}(\log x)^3.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Example (3).</strong> $\frac{dy}{dx} = x + y^2$, $y(0) = 0$ (3 iterates).</div>
+<div class="proof-box"><strong>Solution.</strong> Here $f(x,y) = x + y^2$, $x_0 = 0$, $y_0 = 0$:
+$$\begin{aligned}
+y_1(x) &amp;= \int_0^x (t + 0)\,dt = \frac{x^2}{2}, \\
+y_2(x) &amp;= \int_0^x \left(t + \frac{t^4}{4}\right)dt = \frac{x^2}{2} + \frac{x^5}{20}, \\
+y_3(x) &amp;= \int_0^x \left(t + \left(\frac{t^2}{2} + \frac{t^5}{20}\right)^2\right)dt = \frac{x^2}{2} + \frac{x^5}{20} + \frac{1}{400}\cdot\frac{x^{11}}{11} + \frac{1}{20}\cdot\frac{x^8}{8}.
+\end{aligned}$$</div>
+<p> <strong>When $f$ is a function of three variables $x, y, z$:</strong>
+For the system
+\[
+\frac{dy}{dx} = f(x,y,z), \qquad \frac{dz}{dx} = g(x,y,z), \qquad \text{with } y(x_0) = y_0,\ z(x_0) = z_0,
+\]
+the Picard iteration scheme is
+\[
+y_{n+1} = y_0 + \int_{x_0}^x f(t, y_n, z_n)\,dt, \qquad
+z_{n+1} = z_0 + \int_{x_0}^x g(t, y_n, z_n)\,dt.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Solve $\frac{dy}{dx} = z$, $\frac{dz}{dx} = x^3(y + z)$, with $y(0) = 1$, $z(0) = \frac{1}{2}$.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $x_0 = 0$, $y_0 = 1$, $z_0 = \frac{1}{2}$. Then
+$$\begin{aligned}
+y_1 &amp;= 1 + \int_0^x \frac{1}{2}\,dt = 1 + \frac{x}{2}, \\
+z_1 &amp;= \frac{1}{2} + \int_0^x \frac{3}{2} t^3\,dt = \frac{1}{2} + \frac{3x^4}{8}, \\
+y_2 &amp;= 1 + \int_0^x \left(\frac{1}{2} + \frac{3t^4}{8}\right)dt = 1 + \frac{x}{2} + \frac{3}{40} x^5, \\
+z_2 &amp;= \frac{1}{2} + \int_0^x \left(\frac{3t^3}{2} + \frac{t^4}{2} + \frac{3t^7}{8}\right)dt = \frac{1}{2} + \frac{3}{2}\cdot\frac{x^4}{4} + \frac{1}{2}\cdot\frac{x^5}{5} + \frac{3}{8}\cdot\frac{x^8}{8}, \\
+y_3 &amp;= 1 + \int_0^x \left(\frac{1}{2} + \frac{3}{2}\cdot\frac{t^4}{4} + \frac{1}{2}\cdot\frac{t^5}{5} + \frac{3}{8}\cdot\frac{t^8}{8}\right)dt \\
+    &amp;= 1 + \frac{x}{2} + \frac{3}{8}\cdot\frac{x^5}{5} + \frac{1}{10}\cdot\frac{x^6}{6} + \frac{3}{64}\cdot\frac{x^9}{9} \\
+    &amp;= 1 + \frac{x}{2} + \frac{3x^5}{40} + \frac{x^6}{60} + \frac{x^9}{192}, \\
+z_3 &amp;= \frac{1}{2} + \frac{3x^4}{8} + \frac{x^5}{10} + \frac{3x^8}{64} + \frac{7x^9}{360} + \frac{x^{12}}{256} \quad \text{(requires calculation)}.
+\end{aligned}$$</div>
+        </section><section id="ivp-with-non-homogeneous-initial-condition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">IVP with Non-Homogeneous Initial Condition</span><a class="sec-link" href="#ivp-with-non-homogeneous-initial-condition" aria-label="Link to this section">#</a></h3>
+          <p>$$
+a_2(x)\frac{d^2y}{dx^2} + a_1(x)\frac{dy}{dx} + a_0(x)y = g(x), \qquad
+\left.\begin{aligned}
+y(x_0) &amp;= y_1 \\
+y'(x_0) &amp;= y_2
+\end{aligned}\right\} \tag{1}
+$$
+We convert the above IVP into standard form as
+\[
+\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = f(x),
+\]
+where
+\[
+P(x) = \frac{a_1(x)}{a_2(x)}, \qquad Q(x) = \frac{a_0(x)}{a_2(x)}, \qquad f(x) = \frac{g(x)}{a_2(x)} \qquad (a_2(x) \neq 0,\ x \in I).
+\]</p>
+<p> <strong>Consider an IVP with homogeneous initial condition:</strong>
+$$
+\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = f(x), \qquad
+\left.\begin{aligned}
+y(x_0) &amp;= 0 \\
+y'(x_0) &amp;= 0
+\end{aligned}\right\} \tag{1}
+$$
+Let $y_1$ and $y_2$ form fundamental solutions corresponding to the homogeneous DE
+\[
+\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = 0.
+\]
+We assume the solution of equation (1) is
+\[
+y = u_1(x)y_1(x) + u_2(x)y_2(x) \qquad \text{such that} \qquad u_1'(x)y_1(x) + u_2'(x)y_2(x) = 0.
+\]
+Now,
+$$\begin{aligned}
+y' &amp;= u_1 y_1' + u_2 y_2' + (u_1' y_1 + u_2' y_2) = u_1 y_1' + u_2 y_2', \\
+y'' &amp;= u_1 y_1'' + u_2 y_2'' + u_1' y_1' + u_2' y_2'.
+\end{aligned}$$
+Substituting the values of $y', y'', y$ in eq. (1):
+\[
+u_1(y_1'' + P y_1' + Q y_1) + u_2(y_2'' + P y_2' + Q y_2) + (u_1' y_1' + u_2' y_2') = f(x)
+\]
+\begin{align*}
+\implies u_1' y_1' + u_2' y_2' &amp;= f(x), \tag{2} \\
+u_1' y_1 + u_2' y_2 &amp;= 0. \tag{3}
+\end{align*}</p>
+<p>From (2) and (3):
+$$
+\left.\begin{aligned}
+u_1'(x) &amp;= \frac{-y_2 f(x)}{y_1(x)y_2'(x) - y_2(x)y_1'(x)} = \frac{-y_2(x)f(x)}{W(x)}, \\
+u_2'(x) &amp;= \frac{y_1 f(x)}{y_1(x)y_2'(x) - y_2(x)y_1'(x)} = \frac{y_1(x)f(x)}{W(x)},
+\end{aligned}\right\} \tag{4}
+$$
+where $W(x) = W(y_1, y_2)$ is the Wronskian of $y_1$ and $y_2$. From equation (4):
+$$\begin{aligned}
+u_1(x) &amp;= \int_{x_0}^x -\frac{y_2(t)f(t)}{W(t)}\,dt + \underbrace{u_1(x_0)}_{0}, \\
+u_2(x) &amp;= \int_{x_0}^x \frac{y_1(t)f(t)}{W(t)}\,dt + \underbrace{u_2(x_0)}_{0}.
+\end{aligned}$$
+The general solution is
+$$\begin{aligned}
+y &amp;= u_1(x)y_1(x) + u_2(x)y_2(x) \\
+  &amp;= \int_{x_0}^x -\frac{y_1(x)y_2(t)f(t)}{W(t)}\,dt + \int_{x_0}^x \frac{y_2(x)y_1(t)f(t)}{W(t)}\,dt \\
+  &amp;= \int_{x_0}^x G(x,t)f(t)\,dt,
+\end{aligned}$$
+where
+\[
+G(x,t) = \frac{y_2(x)y_1(t) - y_1(x)y_2(t)}{W(t)}
+\]
+is called <em>Green's function</em>. Checking the initial conditions:
+\[
+y(x_0) = 0, \qquad
+y'(x) = \int_{x_0}^x \frac{\partial G}{\partial x} f(t)\,dt + G(x,x)f(x) \quad \text{[by Leibniz rule]} \implies y'(x_0) = 0.
+\]
+Hence the IVP $\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = f$, $y(x_0) = 0$, $y'(x_0) = 0$ is solved by $y = \int_{x_0}^x G(x,t)f(t)\,dt$.</p>
+<div class="thm-box"><strong>Example (1).</strong> $\frac{d^2y}{dx^2} - y = f(x)$, $y(x_0) = y'(x_0) = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Corresponding homogeneous DE is $\frac{d^2y}{dx^2} - y = 0 \implies y_1 = e^x$, $y_2 = e^{-x}$.
+\[
+W(y_1, y_2) = \begin{vmatrix} y_1 &amp; y_2 \\ y_1' &amp; y_2' \end{vmatrix} = \begin{vmatrix} e^x &amp; e^{-x} \\ e^x &amp; -e^{-x} \end{vmatrix} = -2 \neq 0.
+\]
+\[
+\therefore\ G(x,t) = \frac{e^{-x}e^t - e^x e^{-t}}{-2} = \frac{e^{x-t} - e^{-(x-t)}}{2} = \sinh(x - t).
+\]
+Solution is: $y = \int_{x_0}^x \sinh(x - t)f(t)\,dt$ (handwritten lower limit written as $0$).</div>
+<div class="thm-box"><strong>Exercise.</strong> <ol class="note-list"><li>$y'' - y = \frac{1}{x}$, $y(1) = y'(1) = 0$.</li><li>$y'' - y = e^{2x}$, $y(0) = y'(0) = 0$.</li></ol></div>
+<div class="thm-box"><strong>Example (4).</strong> $y'' + 4y = x$, $y(0) = y'(0) = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Corresponding homogeneous DE is $y'' + 4y = 0 \implies y = c_1\cos 2x + c_2\sin 2x$. Hence $y_1 = \cos 2x$, $y_2 = \sin 2x$.
+\[
+W(y_1, y_2) = \begin{vmatrix} \cos 2x &amp; \sin 2x \\ -2\sin 2x &amp; 2\cos 2x \end{vmatrix} = 2 \neq 0.
+\]
+\[
+G(x,t) = \frac{\sin 2x \cos 2t - \cos 2x \sin 2t}{2} = \frac{\sin(2x - 2t)}{2}.
+\]
+Solution is:
+\[
+y = \frac{1}{2}\int_0^x \sin(2x - 2t)\,t\,dt = \frac{1}{2}\left[\frac{x}{2} - \frac{\sin 2x}{4}\right] = \frac{x}{4} - \frac{\sin 2x}{8}.
+\]</div>
+<p>Consider a $2^{\text{nd}}$ order IVP with non-homogeneous initial conditions:
+\[
+\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = f(x), \qquad y(x_0) = y_0,\ y'(x_0) = y_1.
+\]</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $y_h$ be a solution of the homogeneous DE $\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = 0$ with $y(x_0) = y_0$ and $y'(x_0) = y_1$, and let $y_p$ be a solution corresponding to the non-homogeneous DE $\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = f(x)$ with $y(x_0) = 0$, $y'(x_0) = 0$. Then $y = y_h + y_p$ is the solution of the IVP.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+$$\begin{aligned}
+\frac{d^2 y_h}{dx^2} + P(x)\frac{dy_h}{dx} + Q(x)y_h &amp;= 0, \\
+\frac{d^2 y_p}{dx^2} + P(x)\frac{dy_p}{dx} + Q(x)y_p &amp;= f(x).
+\end{aligned}$$
+Adding these gives
+\[
+\frac{d^2}{dx^2}(y_h + y_p) + P(x)\frac{d}{dx}(y_h + y_p) + Q(x)(y_h + y_p) = f(x).
+\]
+Moreover,
+$$\begin{aligned}
+y(x_0) &amp;= y_h(x_0) + y_p(x_0) = y_0 + 0 = y_0, \\
+y'(x_0) &amp;= y_h'(x_0) + y_p'(x_0) = y_1 + 0 = y_1. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (1).</strong> Solve $y'' + 4y = \sin 2x$, $y(0) = 1$, $y'(0) = -2$.</div>
+<div class="proof-box"><strong>Solution.</strong> First solve $y'' + 4y = 0$, $y(0) = 1$, $y'(0) = -2$:
+\[
+y = c_1\cos 2x + c_2\sin 2x, \qquad y' = -2c_1\sin 2x + 2c_2\cos 2x.
+\]
+Using initial conditions: $1 = c_1$ and $-2 = 2c_2 \implies c_2 = -1$. Hence $y_h = \cos 2x - \sin 2x$.
+
+
+Now we solve $y'' + 4y = \sin 2x$, $y(0) = 0$, $y'(0) = 0$ using Green's function $G(x,t) = \frac{\sin(2x-2t)}{2}$:
+$$\begin{aligned}
+y_p &amp;= \frac{1}{2}\int_0^x \sin 2(x - t)\sin 2t\,dt \\
+    &amp;= \frac{1}{4}\int_0^x \big(\cos(2x - 4t) - \cos 2x\big)\,dt \\
+    &amp;= \frac{1}{4}\left[\frac{1}{2}\sin 2x - x\cos 2x\right] = \frac{\sin 2x}{8} - \frac{x\cos 2x}{4}.
+\end{aligned}$$
+Therefore,
+\[
+y(x) = \cos 2x - \sin 2x + \frac{\sin 2x}{8} - \frac{x\cos 2x}{4} = -\frac{7}{8}\sin 2x + \cos 2x - \frac{x}{4}\cos 2x.
+\]</div>
+<div class="thm-box"><strong>Example (2).</strong> $y'' + 4y = f(x)$, $y(0) = 1$, $y'(0) = -2$, where the forcing function $f$ is piecewise defined as
+\[
+f(x) = \begin{cases}
+0, &amp; x &lt; 0, \\
+\sin 2x, &amp; 0 \le x \le 2\pi, \\
+0, &amp; x &gt; 2\pi.
+\end{cases}
+\]</div>
+<div class="proof-box"><strong>Solution.</strong> As before, $y_h = \cos 2x - \sin 2x$. For $0 \le x \le 2\pi$:
+\[
+y_p = \int_0^x \frac{\sin(2x - 2t)}{2}\sin 2t\,dt = \frac{\sin 2x}{8} - \frac{x\cos 2x}{4}.
+\]
+For $x &gt; 2\pi$:
+$$\begin{aligned}
+y_p &amp;= \frac{1}{2}\int_0^{2\pi} \sin 2(x - t)\sin 2t\,dt \\
+    &amp;= \frac{1}{4}\left[-\frac{1}{4}\big(\sin(2x - 8\pi) - \sin 2x\big) - 2\pi\cos 2x\right] \\
+    &amp;= \frac{1}{4}\left[-\frac{1}{4}\sin(2x - 8\pi) + \frac{\sin 2x}{4} - 2\pi\cos 2x\right] \\
+    &amp;= \frac{1}{4}\left[-\frac{1}{4}\sin 2x + \frac{\sin 2x}{4} - 2\pi\cos 2x\right] = -\frac{\pi}{2}\cos 2x.
+\end{aligned}$$
+Hence
+\[
+y_p = \begin{cases}
+0, &amp; x &lt; 0, \\
+\frac{1}{8}\sin 2x - \frac{1}{4}x\cos 2x, &amp; 0 \le x \le 2\pi, \\
+-\frac{\pi}{2}\cos 2x, &amp; x &gt; 2\pi.
+\end{cases}
+\]</div>
+        </section><section id="boundary-value-problems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Boundary Value Problems</span><a class="sec-link" href="#boundary-value-problems" aria-label="Link to this section">#</a></h2>
+          <p>Consider a $2^{\text{nd}}$ order BVP on $[a,b]$ defined as
+$$
+\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = f(x) \tag{1}
+$$
+with homogeneous boundary conditions</p>
+<ol class="note-list"><li>$A_1 y(a) + B_1 y'(a) = 0$,</li><li>$A_2 y(b) + B_2 y'(b) = 0$,</li></ol>
+<p>where $P(x)$, $Q(x)$, and $f(x)$ are continuous on $[a,b]$ and $A_i, B_i \in \mathbb{R}$, $i = 1, 2$.</p>
+<p>Let $y_1$ and $y_2$ form fundamental solutions corresponding to the homogeneous DE
+\[
+\frac{d^2y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = 0.
+\]
+We consider the general solution corresponding to the non-homogeneous DE (1) as
+\[
+y = u_1(x)y_1(x) + u_2(x)y_2(x) \qquad \text{such that} \qquad u_1'(x)y_1(x) + u_2'(x)y_2(x) = 0. \tag{2}
+\]
+Then
+$$\begin{aligned}
+\frac{dy}{dx} &amp;= u_1(x)y_1'(x) + u_2(x)y_2'(x) + \big(u_1'(x)y_1(x) + u_2'(x)y_2(x)\big) \\
+              &amp;= u_1(x)y_1'(x) + u_2(x)y_2'(x), \\
+\frac{d^2y}{dx^2} &amp;= u_1(x)y_1''(x) + u_2(x)y_2''(x) + u_1'(x)y_1'(x) + u_2'(x)y_2'(x).
+\end{aligned}$$
+Substituting $y, \frac{dy}{dx}, \frac{d^2y}{dx^2}$ into equation (1), we have
+\[
+u_1\big(y_1'' + P(x)y_1' + Q(x)y_1\big) + u_2\big(y_2'' + P(x)y_2' + Q(x)y_2\big) + u_1'y_1' + u_2'y_2' = f
+\]
+$$
+\implies u_1' y_1' + u_2' y_2' = f. \tag{3}
+$$</p>
+<p>From (2) and (3) we have
+\begin{align*}
+u_1' &amp;= \frac{-y_2(x)f(x)}{W(x)}, \tag{4} \\
+u_2' &amp;= \frac{y_1(x)f(x)}{W(x)}, \tag{5}
+\end{align*}
+where $W(x) = W(y_1, y_2) = y_1 y_2' - y_1' y_2$ is the Wronskian of $y_1$ and $y_2$.</p>
+<p>Integrating equation (4) from $b$ to $x$:
+\[
+\int_b^x u_1'(t)\,dt = -\int_b^x \frac{y_2(t)f(t)}{W(t)}\,dt \implies u_1(x) - u_1(b) = -\int_b^x \frac{y_2(t)f(t)}{W(t)}\,dt.
+\]
+Considering $u_1(b) = 0$, we obtain
+\[
+u_1(x) = -\int_b^x \frac{y_2(t)f(t)}{W(t)}\,dt.
+\]
+Integrating equation (5) from $a$ to $x$:
+\[
+\int_a^x u_2'(t)\,dt = \int_a^x \frac{y_1(t)f(t)}{W(t)}\,dt \implies u_2(x) - u_2(a) = \int_a^x \frac{y_1(t)f(t)}{W(t)}\,dt.
+\]
+Considering $u_2(a) = 0$, we obtain
+\[
+u_2(x) = \int_a^x \frac{y_1(t)f(t)}{W(t)}\,dt.
+\]
+Now the solution of the non-homogeneous DE is
+$$\begin{aligned}
+y(x) &amp;= u_1(x)y_1(x) + u_2(x)y_2(x) \\
+     &amp;= -\int_b^x \frac{y_2(t)f(t)y_1(x)}{W(t)}\,dt + \int_a^x \frac{y_1(t)f(t)y_2(x)}{W(t)}\,dt \\
+     &amp;= \int_a^x \frac{y_1(t)f(t)y_2(x)}{W(t)}\,dt + \int_x^b \frac{y_2(t)f(t)y_1(x)}{W(t)}\,dt \\
+     &amp;= \int_a^b G(x,t)f(t)\,dt,
+\end{aligned}$$</p>
+<p>where
+\[
+G(x,t) = \begin{cases}
+\dfrac{y_2(x)y_1(t)}{W(t)}, &amp; a \le t \le x, \\[10pt]
+\dfrac{y_1(x)y_2(t)}{W(t)}, &amp; x \le t \le b,
+\end{cases}
+\]
+is called <em>Green's function</em>. Therefore $y(x) = \int_a^b G(x,t)f(t)\,dt = u_1(x)y_1(x) + u_2(x)y_2(x)$ and $y'(x) = u_1 y_1' + u_2 y_2'$.</p>
+<p>At $x = a$:
+$$\begin{aligned}
+A_1 y(a) + B_1 y'(a) &amp;= A_1[u_1(a)y_1(a) + u_2(a)y_2(a)] + B_1[u_1(a)y_1'(a) + u_2(a)y_2'(a)] \\
+                     &amp;= u_1(a)[A_1 y_1(a) + B_1 y_1'(a)] + u_2(a)[A_1 y_2(a) + B_1 y_2'(a)].
+\end{aligned}$$</p>
+<ul class="note-list"><li>If $y_1$ obeys the left BC and $u_2(a) = 0 \implies y(x)$ obeys the left BC.</li><li>If $y_2$ obeys the right BC and $u_1(b) = 0 \implies y(x)$ obeys the right BC.</li></ul>
+<div class="thm-box"><strong>Exercise (Solve the BVP).</strong> <ol class="note-list"><li>$y'' + 4y = 3$, $y'(0) = 0$, $y(\frac{\pi}{2}) = 0$.</li><li>$x^2 y'' - 3xy' = 24x^5$, $y(1) = 0$, $y(2) = 0$.</li><li>$y'' - y' = e^{2x}$, $y(0) = 0$, $y(1) = 0$.</li><li>$x^2 y'' - 4xy' + 6y = x^4$, $y(1) - y'(1) = 0$, $y(3) = 0$.</li><li>$x^2 y'' + xy' = 1$, $y(e^{-1}) = 0$, $y(1) = 0$.</li></ol></div>
+        </section><section id="linear-n-text-th" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Linear $n^{\text{th</span><a class="sec-link" href="#linear-n-text-th" aria-label="Link to this section">#</a></h2>
+          <p>}$ Order ODE
+An $n^{th}$ order linear ordinary differential equation can be brought into the normal form
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Here $a_1(t), \dots, a_n(t)$ are called <em>coefficients</em> while $f(t)$ is called the <em>forcing</em>. When $f(t) = 0$ the equation is said to be <em>homogeneous</em>; otherwise it is said to be <em>non-homogeneous</em>.</p>
+<div class="thm-box"><strong>Definition.</strong> We say that $y(t) = Y(t)$ is a solution of (1) over an interval $(t_L, t_R)$ provided that:
+
+
+<ul class="note-list"><li>the function $Y$ is $n$-times differentiable over $(t_L, t_R)$;</li><li>the coefficients $a_1(t), a_2(t), \dots, a_n(t)$ and the forcing $f(t)$ are defined for every $t \in (t_L, t_R)$;</li><li>the equation
+\[
+Y^{(n)}(t) + a_1(t)Y^{(n-1)}(t) + \cdots + a_{n-1}(t)Y'(t) + a_n(t)Y(t) = f(t)
+\]
+is satisfied for every $t \in (t_L, t_R)$.</li></ul></div>
+        </section><section id="initial-value-problems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Initial Value Problems</span><a class="sec-link" href="#initial-value-problems" aria-label="Link to this section">#</a></h3>
+          <p>An initial value problem associated with (1) seeks a solution $y = Y(t)$ of (1) that also satisfies the initial conditions
+$$
+Y(t_I) = y_0, \quad Y'(t_I) = y_1, \quad \dots, \quad Y^{(n-1)}(t_I) = y_{n-1} \tag{2}
+$$
+for some initial point $t_I$ and initial values $y_0, y_1, \dots, y_{n-1}$.</p>
+        </section><section id="existence-and-uniqueness-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Existence and Uniqueness Theorem</span><a class="sec-link" href="#existence-and-uniqueness-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem.</strong> Let the functions $a_1, a_2, \dots, a_n$ and $f$ all be continuous over an interval $(t_L, t_R)$. Then given any initial time $t_I$ in $(t_L, t_R)$ and any initial data $y_0, y_1, \dots, y_{n-1}$, there exists a unique solution $y = Y(t)$ of (1) that satisfies the initial conditions (2).
+
+Moreover, this solution has at least $n$ continuous derivatives over $(t_L, t_R)$. If the functions $a_1, a_2, \dots, a_n$ and $f$ all have $k$ continuous derivatives over $(t_L, t_R)$, then this solution has at least $k + n$ continuous derivatives over $(t_L, t_R)$.</div>
+<div class="thm-box"><strong>Example.</strong> Show that $\sin t^3$ cannot be the solution of any equation of the form
+\[
+\frac{d^3 x}{dt^3} + a_1(t)\frac{d^2 x}{dt^2} + a_2(t)\frac{dx}{dt} + a_3(t)x = 0,
+\]
+where $a_1, a_2, a_3$ are continuous over an open interval containing $0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Suppose $y(t) = \sin t^3$ satisfies the given equation. Then
+\[
+y'(t) = 3t^2\cos(t^3), \qquad y''(t) = 6t\cos(t^3) - 9t^4\sin t^3.
+\]
+We see that $y(t)$ satisfies the equation and initial conditions $y(0) = y'(0) = y''(0) = 0$. However, the existence and uniqueness theorem implies that $y(t) = 0$ is the only solution of the equation that satisfies these initial conditions, which contradicts the fact that $y(t) = \sin t^3$.</div>
+        </section><section id="intervals-of-definition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Intervals of Definition</span><a class="sec-link" href="#intervals-of-definition" aria-label="Link to this section">#</a></h3>
+          <p>If $Y(t)$ is the solution of the initial value problem, then its interval of definition will be $(t_L, t_R)$ whenever:</p>
+<ul class="note-list"><li>all the coefficients and the forcing are continuous over $(t_L, t_R)$;</li><li>the initial time $t_I$ is in $(t_L, t_R)$;</li><li>either a coefficient or the forcing is not defined at each of $t = t_L$ and $t = t_R$.</li></ul>
+<div class="thm-box"><strong>Example (1).</strong> Give the interval of definition for the solution of the IVP
+\[
+\frac{d^3 x}{dt^3} + \frac{1}{t^2 - 4}x = \cos t, \qquad x(1) = 3,\ x'(1) = 0,\ x''(1) = 0.
+\]
+(Note: handwritten denominator of derivative reads $dt^2$.)</div>
+<div class="proof-box"><strong>Solution.</strong> The coefficient and forcing are continuous over $(-2, 2)$; the initial point $t = 1$ lies in $(-2, 2)$, and the coefficient is not defined at $t = -2, 2$. Therefore the interval of definition is $(-2, 2)$.</div>
+<div class="thm-box"><strong>Example (2).</strong> Give the interval of definition for the solution of the IVP:
+
+
+<ol class="note-list"><li>$\frac{d^4 y}{dt^4} + \frac{1}{t - 4}\frac{dy}{dt} = \frac{e^t}{2 + t}$, $y(0) = y'(0) = y''(0) = y'''(0) = 0$.</li><li>$\frac{d^4 y}{dt^4} + \frac{1}{t - 4}\frac{dy}{dt} = \frac{e^t}{2 + t}$, $y(6) = y'(6) = y''(6) = y'''(6) = 0$.</li></ol></div>
+<div class="proof-box"><strong>Solution.</strong> <ol class="note-list"><li>The coefficient and forcing are continuous over $(-2, 4)$, and the initial point $t = 0$ is in $(-2, 4)$. Also the coefficient is not defined at $t = 4$ and the forcing is not defined at $t = -2$. Therefore the interval of definition is $(-2, 4)$.</li><li>The coefficient and forcing are continuous over $(4, \infty)$ and the initial point $t = 6$ is in $(4, \infty)$. Also the coefficient is not defined at $t = 4$. Therefore the interval of definition is $(4, \infty)$.</li></ol></div>
+        </section><section id="boundary-value-problems-summary" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Boundary Value Problems (Summary)</span><a class="sec-link" href="#boundary-value-problems-summary" aria-label="Link to this section">#</a></h3>
+          <p>Consider a BVP $y'' + P(x)y' + Q(x)y = f(x)$ with BCs
+\[
+c_1 y(a) + c_2 y'(a) = 0, \qquad d_1 y(b) + d_2 y'(b) = 0.
+\]
+The solution of the given BVP is $y_p = \int_a^b G(x,t)f(t)\,dt$, where
+\[
+G(x,t) = \begin{cases}
+\dfrac{y_1(t)y_2(x)}{W(t)}, &amp; a \le t &lt; x, \\[10pt]
+\dfrac{y_1(x)y_2(t)}{W(t)}, &amp; x \le t \le b.
+\end{cases}
+\]
+Here $y_1$ and $y_2$ are solutions of the corresponding homogeneous DE $y'' + P(x)y' + Q(x)y = 0$ such that $y_1$ obeys the left BC and $y_2$ obeys the right BC.</p>
+<div class="thm-box"><strong>Example (1).</strong> Solve the BVP: $x^2 y'' - 3xy' + 3y = 24x^5$, $y(1) = y(2) = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> <strong>Standard form:</strong>
+\[
+y'' - \frac{3}{x}y' + \frac{3}{x^2}y = 24x^3.
+\]
+Corresponding homogeneous DE is $y'' - \frac{3}{x}y' + \frac{3}{x^2}y = 0 \implies x^2 y'' - 3xy' + 3y = 0$. Let $x = e^z$ and $D' \equiv \frac{d}{dz}$. Then:
+$$\begin{aligned}
+\big(D'(D' - 1) - 3D' + 3\big)y &amp;= 0 \\
+\implies (D'^2 - 4D' + 3)y &amp;= 0 \\
+\implies (D' - 1)(D' - 3)y &amp;= 0 \\
+\implies y &amp;= c_1 e^{3z} + c_2 e^z = c_1 x^3 + c_2 x.
+\end{aligned}$$
+Using $y(1) = 0 \implies 0 = c_1 + c_2 \implies c_2 = -c_1$, so $y = c_1(x^3 - x)$.</div>
+<p>Also,
+\[
+y(2) = 0 \implies 8c_1 + 2c_2 = 0 \implies c_2 = -4c_1
+\]
+\[
+y(x) = c_1(x^3 - 4x).
+\]
+Hence,
+\[
+y_1(x) = x^3 - x, \qquad y_2(x) = x^3 - 4x.
+\]
+Now,
+\[
+W(y_1, y_2) = \begin{vmatrix} x^3 - x &amp; x^3 - 4x \\ 3x^2 - 1 &amp; 3x^2 - 4 \end{vmatrix} = 6x^3.
+\]
+Green's function:
+\[
+G(x, t) = \begin{cases}
+\dfrac{(t^3 - t)(x^3 - 4x)}{6t^3}, &amp; 1 \le t \le x, \\[10pt]
+\dfrac{(x^3 - x)(t^3 - 4t)}{6t^3}, &amp; x \le t \le 2.
+\end{cases}
+\]
+Solution of the given BVP is
+$$\begin{aligned}
+y &amp;= \int_1^2 G(x, t) f(t)\,dt \\
+  &amp;= \int_1^x \frac{(t^3 - t)(x^3 - 4x)}{6t^3} \cdot 24t^3\,dt + \int_x^2 \frac{(x^3 - x)(t^3 - 4t)}{6t^3} \cdot 24t^3\,dt \\
+  &amp;= 4 \int_1^x (t^3 - t)(x^3 - 4x)\,dt + 4 \int_x^2 (x^3 - x)(t^3 - 4t)\,dt \\
+  &amp;= 4(x^3 - 4x)\left(\frac{x^4}{4} - \frac{x^2}{2} + \frac{1}{4}\right) + 4(x^3 - x)\left(-4 - \frac{x^4}{4} + 2x^2\right).
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example.</strong> <strong>2.</strong> $y'' + 4y = 3$,   $y'(0) = 0$,   $y\!\left(\frac{\pi}{2}\right) = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> $y'' + 4y = 0 \longrightarrow$ corresponding homogeneous ODE.
+$$\begin{aligned}
+y(x) &amp;= c_1 \cos 2x + c_2 \sin 2x \\
+y'(x) &amp;= -2c_1 \sin 2x + 2c_2 \cos 2x.
+\end{aligned}$$
+$$\begin{aligned}
+y\!\left(\frac{\pi}{2}\right) = 0 &amp;\implies -c_1 = 0 \implies c_1 = 0 \implies \text{Hence } y_2 = \cos 2x \\
+y'(0) = 0 &amp;\implies 2c_2 = 0 \implies c_2 = 0 \implies \text{Hence } y_1 = \sin 2x.
+\end{aligned}$$
+<div class="thm-box thm-note"><strong>Note.</strong> 
+[$y_1$ and $y_2$ satisfy left and right BC respectively.] <em>(Note: In the handwritten notes, $y_1 = \sin 2x$ and $y_2 = \cos 2x$ are written as shown above, though $y_1 = \cos 2x$ actually satisfies $y'(0)=0$ and $y_2 = \sin 2x$ satisfies $y(\pi/2)=0$.)</em>
+</div><p>
+Now, $W(y_1, y_2) = 2 \neq 0$.
+\[
+G(x, t) = \begin{cases}
+\dfrac{\cos 2t \sin 2x}{2}, &amp; 0 \le t \le x, \\[10pt]
+\dfrac{\cos 2x \sin 2t}{2}, &amp; x \le t \le \pi/2.
+\end{cases}
+\]
+Hence solution of the given BVP is
+$$\begin{aligned}
+y(x) &amp;= \int_0^{\pi/2} G(x, t) f(t)\,dt \\
+     &amp;= \int_0^x \frac{\cos 2t \sin 2x}{2} \cdot 3\,dt + \int_x^{\pi/2} \frac{\cos 2x \sin 2t}{2} \cdot 3\,dt \\
+     &amp;= \frac{3}{2} \sin 2x \left[\frac{\sin 2t}{2}\right]_0^x + \frac{3}{2} \cos 2x \left[-\frac{\cos 2t}{2}\right]_x^{\pi/2} \\
+     &amp;= \frac{3}{2} \sin 2x \left(\frac{\sin 2x}{2} - 0\right) + \frac{3}{2} \cos 2x \left(\frac{1}{2} + \frac{\cos 2x}{2}\right) \\
+     &amp;= \frac{3}{4}(1 + \cos 2x).
+\end{aligned}$$</p></div>
+<div class="thm-box"><strong>Exercise.</strong> <ol class="note-list"><li>$y'' - y' = e^{2x}$,   $y(0) = 0 = y(1)$</li><li>$x^2 y'' + xy' = 1$,   $y(e^{-1}) = y(1) = 0$</li><li>$x^2 y'' - 4xy' + 6y = x^4$,   $y(1) - y'(1) = 0$,   $y(3) = 0$.</li></ol></div>
+        </section><section id="first-order-ivps-2" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">First Order IVPs</span><a class="sec-link" href="#first-order-ivps-2" aria-label="Link to this section">#</a></h2>
+          <p>Consider an IVP, $\dfrac{dy}{dt} = f(t, y)$ with $y(t_0) = y_0$.</p>
+<ul class="note-list"><li>$\dfrac{dy}{dx} = \dfrac{y}{x}$,   $y(0) = 3 \longrightarrow$ No solution.</li><li>$\dfrac{dy}{dx} = \sqrt{y}$,   $y(0) = 0 \longrightarrow$ Infinite solutions.</li></ul>
+<p>\[
+\implies \frac{dy}{\sqrt{y}} = dx \implies 2\sqrt{y} = x + c \implies 2\sqrt{y} = x \quad [c = 0] \implies y = \frac{x^2}{4}.
+\]
+\[
+y_1 = \begin{cases}
+0, &amp; x \le 0, \\[4pt]
+\dfrac{x^2}{4}, &amp; x &gt; 0.
+\end{cases}
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig12.svg" alt="Figure 12 in ODE Full Note" width="235" height="163" loading="lazy" decoding="async"></figure><p>\[
+\therefore\quad y = \begin{cases}
+0, &amp; x \le c, \\[4pt]
+\dfrac{(x - c)^2}{4}, &amp; x &gt; c.
+\end{cases}
+\]</p>
+<ul class="note-list"><li>$\dfrac{dy}{dt} = y^2 + t^2$,   $y(0) = 0 \longrightarrow$ solution exists.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> Let $D$ be an open connected set in $\mathbb{R}^2$ containing the point $(t_0, y_0)$ and $f(t, y)$ is continuous function on $D$. Let $y$ be a solution to the IVP
+\[
+\left[\frac{dy}{dt} = f(t, y) \text{ with } y(t_0) = y_0\right]
+\]
+defined on $(a, b)$ with $t_0 \in (a, b)$. Then $y$ obeys the following IE:
+\[
+y(t) = y_0 + \int_{t_0}^{t} f(\tau, y(\tau))\,d\tau \qquad \forall\, t \in (a, b).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+\[
+\frac{dy}{dt} = f(t, y).
+\]
+Integrating on both sides from $\tau = t_0$ to $\tau = t$,
+$$\begin{aligned}
+\int_{t_0}^{t} y'(\tau)\,d\tau &amp;= \int_{t_0}^{t} f(\tau, y(\tau))\,d\tau \\
+\implies y(t) - y(t_0) &amp;= \int_{t_0}^{t} f(\tau, y(\tau))\,d\tau \\
+\implies y(t) &amp;= y(t_0) + \int_{t_0}^{t} f(\tau, y(\tau))\,d\tau \\
+\implies y(t) &amp;= y_0 + \int_{t_0}^{t} f(\tau, y(\tau))\,d\tau.
+\end{aligned}$$
+We have that $f$ is continuous on $D$ and $y(t)$ is continuous on $(a, b)$, then $f(\tau, y(\tau))$ is continuous on $(a, b)$. So by Leibnitz rule, we have
+\[
+y'(t) = f(t, y(t)), \qquad y(t_0) = y_0. 
+\] <span class="qed">□</span></div>
+        </section><section id="gr-onwall-s-inequality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Gr\"onwall's Inequality</span><a class="sec-link" href="#gr-onwall-s-inequality" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Lemma (Gr\"onwall's Inequality).</strong> Let $p(t), q(t)$ be two continuous functions on $[a, b]$ with $q(t) &gt; 0\ \forall\, t \in [a, b]$. Assume
+\[
+p(t) \le c + K \int_{t_0}^{t} q(s)p(s)\,ds \qquad \forall\, t \in [a, b]
+\]
+with $t_0 \in [a, b]$ and $c, K \in \mathbb{R}$ ($K &gt; 0$). Then,
+\[
+p(t) \le c \exp\!\left(K \int_{t_0}^{t} q(s)\,ds\right).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let
+$$\begin{aligned}
+F(t) &amp;= c + K \int_{t_0}^{t} q(s)p(s)\,ds \\
+\implies F'(t) &amp;= K q(t)p(t) \le K q(t) F(t) \\
+\implies F'(t) - K q(t)F(t) &amp;\le 0 \\
+\implies \frac{d}{dt}\!\left(F(t)\,e^{-K \int_{t_0}^{t} q(s)\,ds}\right) &amp;\le 0 \\
+\implies F(t)\,e^{-K \int_{t_0}^{t} q(s)\,ds} &amp;\le c \\
+\implies F(t) &amp;\le c\,e^{K \int_{t_0}^{t} q(s)\,ds} \\
+\implies p(t) \le F(t) &amp;\le c\,e^{K \int_{t_0}^{t} q(s)\,ds}.
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> We assume $p(t) \ge 0$. For $c = 0$ we have
+\[
+p(t) \le c\,e^{K \int_{t_0}^{t} q(s)\,ds} \implies p(t) \le 0 \quad (c = 0).
+\]
+Thus $p(t) \ge 0$ and $p(t) \le 0 \implies p(t) = 0$.</div>
+        </section><section id="uniqueness-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Uniqueness Theorem</span><a class="sec-link" href="#uniqueness-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Uniqueness Theorem).</strong> Let $a, b$ be two real numbers. Suppose $f = f(t, y)$ is continuous on the rectangle
+\[
+R : |t - t_0| \le a, \quad |y - y_0| \le b
+\]
+and Lipschitz continuous w.r.t. $y$ in $R$ (written $\mathbb{R}$ in the handwritten notes). Then the IVP has at most one solution (continuous $+$ satisfies Lipschitz condition).</div>
+<p>Consider an IVP
+$$
+\frac{dy}{dt} = f(t, y), \qquad y(t_0) = y_0. \tag{1}
+$$
+Let $D$ be an open connected set in $\mathbb{R}^2$ where $f(t, y)$ is continuous. We draw a rectangle $R$ lying in $D$. Also $f$ is continuous on $R$ and $(t_0, y_0) \in R \subset D \subseteq \mathbb{R}^2$.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-full-note-mmc14-msc-sem-i_fig13.svg" alt="Figure 13 in ODE Full Note" width="273" height="175" loading="lazy" decoding="async"></figure><p>Then by Cauchy–Peano theorem, there exists a solution $y = \phi(t)$ such that $y_0 = \phi(t_0)$ and
+\[
+\frac{d\phi}{dt} = f(t, \phi) \qquad \forall\, t \in [c, d] \subset [t_0 - a, t_0 + a].
+\]</p>
+<div class="proof-box"><span class="proof-lbl">Uniqueness Theorem Proof.</span> Suppose that $y$ and $z$ be two solutions of the IVP (1) defined on $[c, d] \subset [t_0 - a, t_0 + a]$. Then by the previous lemma, we have
+\begin{align*}
+y &amp;= y_0 + \int_{t_0}^{t} f(\tau, y(\tau))\,d\tau \tag{2} \\
+\text{and}\qquad z &amp;= y_0 + \int_{t_0}^{t} f(\tau, z(\tau))\,d\tau \tag{3}
+\end{align*}
+$\forall\, t \in [c, d]$ and $t_0 \in [c, d]$. Subtracting (3) from (2),
+
+
+$$\begin{aligned}
+y - z &amp;= \int_{t_0}^{t} \bigl[f(\tau, y(\tau)) - f(\tau, z(\tau))\bigr]\,d\tau \\
+\implies |y - z| &amp;\le \alpha \int_{t_0}^{t} |y(\tau) - z(\tau)|\,d\tau.
+\end{aligned}$$
+<em>(Note: The handwritten notes write $\alpha \int_{t_0}^{t} |f(\tau, y(\tau)) - f(\tau, z(\tau))|\,d\tau$ with the remark: $[\because f \text{ satisfies Lipschitz condition and } \alpha \text{ is a Lipschitz constant}]$.)</em>
+
+By Gr\"onwall's inequality, with $p(t) = |y - z|$, $c = 0$ <em>(written $t = 0$ in notes)</em>, $K = \alpha$, $q(t) = 1$, we get:
+\[
+|y - z| \le 0 \implies y - z = 0 \implies y = z. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$\dfrac{dy}{dt} = |y|$,   $y(0) = 0$.
+
+$\implies f(t, y) = |y|$, which is continuous on $\mathbb{R}^2$.
+\[
+|f(t, y_1) - f(t, y_2)| = \bigl||y_1| - |y_2|\bigr| \le |y_1 - y_2| \qquad (t, y_1), (t, y_2) \in D.
+\]
+$\implies f$ is Lipschitz continuous. Hence IVP admits a unique solution.</li><li>$\dfrac{dy}{dt} = y^{1/3}$,   $y(0) = 0$.
+
+$\implies f(t, y) = y^{1/3}$, which is continuous on $\mathbb{R}^2$.
+$$\begin{aligned}
+|f(t, y_1) - f(t, y_2)| &amp;= \bigl|y_1^{1/3} - y_2^{1/3}\bigr| \\
+&amp;= \left|\frac{(y_1^{1/3} - y_2^{1/3})(y_1^{2/3} + y_1^{1/3}y_2^{1/3} + y_2^{2/3})}{y_1^{2/3} + y_1^{1/3}y_2^{1/3} + y_2^{2/3}}\right|
+\end{aligned}$$
+
+
+\[
+= \frac{|y_1 - y_2|}{\bigl|y_1^{2/3} + y_1^{1/3}y_2^{1/3} + y_2^{2/3}\bigr|}
+\]
+<em>(Note: The numerator is written as $|y_1 - y_0|$ in the handwritten notes.)</em>
+
+But $\dfrac{1}{|y_1^{2/3} + y_1^{1/3}y_2^{1/3} + y_2^{2/3}|}$ is unbounded in the neighbourhood of $(0, 0) \implies$ Lipschitz condition is not satisfied.
+
+Hence no unique solution exists.</li></ol></div>
+        </section><section id="wronskian" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Wronskian</span><a class="sec-link" href="#wronskian" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Given any $n$ functions $y_1, y_2, \dots, y_n$ that are $(n-1)$ times differentiable over an interval $(t_L, t_R)$, a new function $W[y_1, \dots, y_n]$ called the <strong>Wronskian</strong> of $y_1, y_2, \dots, y_n$ is defined over $[t_L, t_R]$ by
+\[
+W(y_1, y_2, \dots, y_n) = \det \begin{pmatrix}
+y_1 &amp; y_2 &amp; \dots &amp; y_n \\
+y_1' &amp; y_2' &amp; \dots &amp; y_n' \\
+\vdots &amp; \vdots &amp; &amp; \vdots \\
+y_1^{(n-1)} &amp; y_2^{(n-1)} &amp; \dots &amp; y_n^{(n-1)}
+\end{pmatrix}.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> If $y_1, y_2, \dots, y_n$ are LI solutions of a differential equation of $n$th order over $[t_L, t_R]$, then their Wronskian $W[y_1, y_2, \dots, y_n]$ is either zero everywhere in $(t_L, t_R)$ or zero nowhere in $(t_L, t_R)$.</div>
+<div class="thm-box"><strong>Definition.</strong> A set of $n$ solutions of an $n$th order homogeneous linear ordinary differential equation is said to be <strong>fundamental</strong> if its Wronskian is non-zero.</div>
+<div class="thm-box"><strong>Definition.</strong> If $y_1, y_2, \dots, y_n$ is a fundamental set of solutions of an $n$th order homogeneous linear ordinary differential equation, then the $n$-parameter family is called a <strong>general solution</strong> of the equation.</div>
+        </section><section id="natural-fundamental-sets-of-solutions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Natural Fundamental Sets of Solutions</span><a class="sec-link" href="#natural-fundamental-sets-of-solutions" aria-label="Link to this section">#</a></h3>
+          <p>Consider
+$$
+y^{(n)} + a_1(t)y^{(n-1)} + \dots + a_{n-1}(t)y' + a_n(t)y = 0. \tag{1}
+$$
+Now given any initial time (or point) $t_1$, we can represent any such fundamental set to construct solutions of (1) that satisfy the general initial conditions
+$$
+y(t_1) = y_0, \quad y'(t_1) = y_1, \quad \dots, \quad y^{(n-1)}(t_1) = y_{n-1}. \tag{2}
+$$
+Then these solutions always have the form
+$$
+y = N_0(t)y_0 + N_1(t)y_1 + N_2(t)y_2 + \dots + N_{n-1}(t)y_{n-1}. \tag{3}
+$$
+Therefore the functions $N_0(t), N_1(t), \dots, N_{n-1}(t)$ are solutions of (1) such that for each $j = 0, 1, \dots, n-1$, the function $N_j(t)$ satisfies the initial conditions
+$$
+N_j^{(k)}(t_1) = \delta_{jk} \qquad \text{for every } k = 0, 1, \dots, n-1. \tag{4}
+$$</p>
+<p>Here $\delta_{jk}$ denotes the Kronecker delta, which is defined by
+\[
+\delta_{jk} = \begin{cases}
+1 &amp; \text{if } j = k, \\
+0 &amp; \text{otherwise.}
+\end{cases}
+\]
+The Wronskian of $N_0(t), N_1(t), \dots, N_{n-1}(t)$ can be evaluated at the initial time $t_1$ using the initial conditions (4). We find that
+$$\begin{aligned}
+W[N_0, N_1, \dots, N_{n-1}](t_1) &amp;= \begin{vmatrix}
+N_0(t_1) &amp; N_1(t_1) &amp; \dots &amp; N_{n-1}(t_1) \\
+N_0'(t_1) &amp; N_1'(t_1) &amp; \dots &amp; N_{n-1}'(t_1) \\
+\vdots &amp; \vdots &amp; &amp; \vdots \\
+N_0^{(n-1)}(t_1) &amp; N_1^{(n-1)}(t_1) &amp; \dots &amp; N_{n-1}^{(n-1)}(t_1)
+\end{vmatrix} \\
+&amp;= \begin{vmatrix}
+1 &amp; 0 &amp; \dots &amp; 0 \\
+0 &amp; 1 &amp; \dots &amp; 0 \\
+\vdots &amp; \vdots &amp; &amp; \vdots \\
+0 &amp; 0 &amp; \dots &amp; 1
+\end{vmatrix} = 1.
+\end{aligned}$$
+Because this is non-zero, $N_0(t), N_1(t), \dots, N_{n-1}(t)$ is a fundamental set of solutions to equation (1). It is called the <strong>natural fundamental set</strong> associated with the initial time $t_1$ because the solution of the initial value problem satisfying the general initial conditions (2) has the simple form (3).</p>
+<div class="thm-box"><strong>Example.</strong> <strong>1.</strong> Find the natural fundamental set of solutions associated with the initial time $t = 0$ for $y'' - y' - 2y = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $y(0) = y_0$, $y'(0) = y_1$. Here,
+$$\begin{aligned}
+y(t) &amp;= c_1 e^{-t} + c_2 e^{2t} \\
+y'(t) &amp;= -c_1 e^{-t} + 2c_2 e^{2t}.
+\end{aligned}$$
+Now, $c_1 + c_2 = y_0$ and $-c_1 + 2c_2 = y_1$, which gives
+\[
+c_2 = \frac{y_0 + y_1}{3}, \qquad c_1 = \frac{2y_0 - y_1}{3}.
+\]
+Thus,
+$$\begin{aligned}
+y(t) &amp;= \left(\frac{2y_0 - y_1}{3}\right)e^{-t} + \left(\frac{y_0 + y_1}{3}\right)e^{2t} \\
+     &amp;= \left(\frac{2e^{-t}}{3} + \frac{e^{2t}}{3}\right)y_0 + \left(\frac{-e^{-t}}{3} + \frac{e^{2t}}{3}\right)y_1 \\
+     &amp;= N_0 y_0 + N_1 y_1.
+\end{aligned}$$
+Hence the natural fundamental set is
+\[
+\{N_0(t), N_1(t)\} = \left\{\frac{2e^{-t} + e^{2t}}{3},\ \frac{e^{2t} - e^{-t}}{3}\right\}.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> <strong>2.</strong> Find the natural fundamental set of solutions associated with the initial time $t = 0$ for $y'' + 4y = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> $$\begin{aligned}
+y(t) &amp;= c_1 \cos 2t + c_2 \sin 2t, &amp; y_0 &amp;= c_1, \\
+y'(t) &amp;= -2c_1 \sin 2t + 2c_2 \cos 2t, &amp; y_1 &amp;= 2c_2.
+\end{aligned}$$
+\[
+\implies y(t) = y_0 \cos 2t + \frac{y_1}{2}\sin 2t.
+\]
+Hence,
+\[
+N_0(t) = \cos 2t, \qquad N_1(t) = \frac{\sin 2t}{2} \longrightarrow \text{fundamental set.}
+\]</div>
+<div class="thm-box"><strong>Example.</strong> <strong>3.</strong> Find the natural fundamental set of solutions associated with the initial time $t = 1$ for the differential equation
+\[
+(1 + t^2)y'' - 2ty' + 2y = 0.
+\]</div>
+<div class="proof-box"><strong>Solution.</strong> With $y(1) = y_0$, $y'(1) = y_1$, let $y(t) = u(t)v(t)$ be the solution.
+\[
+u(t) = e^{-\frac{1}{2}\int -\frac{2t}{1+t^2}\,dt} = e^{\frac{1}{2}\ln(1+t^2)} = \sqrt{t^2 + 1}.
+\]
+Now,
+\[
+\frac{d^2 v}{dt^2} + \bigl[\,\dots
+\]
+<em>(Left incomplete in the handwritten notes. Side note: $I = \dfrac{2}{1+t^2} + \dfrac{1+t^2}{(1+t^2)^2}$.)</em></div>
+<div class="thm-box"><strong>Example.</strong> Find the natural fundamental set of solutions associated with the initial time $0$ for the differential equation
+\[
+y''' - 6y'' + 5y' + 12y = 0.
+\]</div>
+<div class="proof-box"><strong>Solution.</strong> $$\begin{aligned}
+N_0(t) &amp;= \frac{-12e^{4t} + 20e^{3t} + 12e^{-t}}{20}, \\
+N_1(t) &amp;= \frac{-8e^{4t} + 15e^{3t} - 7e^{-t}}{20}, \\
+N_2(t) &amp;= \frac{4e^{4t} - 5e^{3t} + e^{-t}}{20}.
+\end{aligned}$$</div>
+        </section><section id="linear-dependence-and-independence" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Linear Dependence and Independence</span><a class="sec-link" href="#linear-dependence-and-independence" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Let $y_1, y_2, \dots, y_m$ be defined over an interval $(t_L, t_R)$. Then $y_1, y_2, \dots, y_m$ are said to be <strong>linearly dependent</strong> if there exist constants $c_1, c_2, \dots, c_m$, not all zero, such that
+\[
+c_1 y_1 + c_2 y_2 + \dots + c_m y_m = 0 \qquad \text{for every } t \text{ in } (t_L, t_R).
+\]
+Otherwise they are said to be <strong>linearly independent</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> Show that the functions $1$, $t$, and $t^2$ are linearly independent over $(-\infty, \infty)$.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $c_1 + c_2 t + c_3 t^2 = 0$ for every $t \in (-\infty, \infty)$. If we set $t = 0$, $t = 1$, and $t = -1$ into this relation, we obtain:
+$$\begin{aligned}
+0 &amp;= c_1, \\
+0 &amp;= c_1 + c_2 + c_3, \\
+0 &amp;= c_1 - c_2 + c_3.
+\end{aligned}$$
+This can be easily solved to show that $c_1 = c_2 = c_3 = 0$, whereby we conclude that $1, t, t^2$ are linearly independent.</div>
+<div class="thm-box"><strong>Theorem.</strong> If $y_1, y_2, \dots, y_m$ is a set of $m-1$ times differentiable functions over an interval $(t_L, t_R)$ such that $W(y_1, y_2, \dots, y_m)(t_1) \neq 0$ for some $t_1$ in $(t_L, t_R)$, then they are linearly independent.</div>
+<p>It is natural to ask if linear independence implies having a Wronskian that is non-zero somewhere.</p>
+<div class="thm-box"><strong>Example.</strong> Let $y_1(t) = t^2$, $y_2(t) = |t|t$ over $(-\infty, \infty)$. Because $y_1'(t) = 2t$, $y_2'(t) = 2|t|$ over $(-\infty, \infty)$, we have
+\[
+W(y_1, y_2)(t) = \begin{vmatrix} y_1 &amp; y_2 \\ y_1' &amp; y_2' \end{vmatrix} = \begin{vmatrix} t^2 &amp; t|t| \\ 2t &amp; 2|t| \end{vmatrix} = 2|t|t^2 - 2|t|t^2 = 0 \qquad \text{for every } t \text{ in } (-\infty, \infty).
+\]
+However, it is clear that $y_1$ and $y_2$ are not proportional and therefore they are linearly independent even though their Wronskian is zero everywhere.
+
+Indeed, letting $c_1 t^2 + c_2 t|t| = 0$ and setting $t = 1, t = -1$, we get
+\[
+c_1 + c_2 = 0, \qquad c_1 - c_2 = 0 \implies c_1 = c_2 = 0.
+\]</div>
+<p>Hence a set of linearly independent functions can have a Wronskian that is zero everywhere.</p>
+<div class="thm-box"><strong>Theorem.</strong> If $y_1, y_2, \dots, y_n$ are solutions of an $n$th order linear homogeneous differential equation over an interval $(t_L, t_R)$, then the following are equivalent:
+
+
+<ol class="note-list"><li>$W(y_1, y_2, \dots, y_n)$ is non-zero everywhere in $(t_L, t_R)$,</li><li>$W(y_1, y_2, \dots, y_n)$ is non-zero somewhere in $(t_L, t_R)$,</li><li>$y_1, y_2, \dots, y_n$ are linearly independent.</li></ol></div>
+<div class="thm-box"><strong>Remark.</strong> This is the same as saying that the following properties are equivalent:
+
+
+<ol class="note-list"><li>$W(y_1, y_2, \dots, y_n)$ is zero somewhere in $(t_L, t_R)$,</li><li>$W(y_1, y_2, \dots, y_n)$ is zero everywhere in $(t_L, t_R)$,</li><li>$y_1, y_2, \dots, y_n$ are linearly independent <em>[sic: dependent]</em>.</li></ol></div>
+        </section><section id="liouville-s-formula" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Liouville's Formula</span><a class="sec-link" href="#liouville-s-formula" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Liouville's Formula).</strong> Let $y_1(x), \dots, y_n(x)$ be $n$ solutions of
+\[
+y^{(n)} + a_1(x)y^{(n-1)} + \dots + a_n(x)y = 0
+\]
+where $a_1, \dots, a_n$ are continuous real-valued functions on an interval $I$, and let $x_0$ be any point in $I$. Then prove that
+\[
+W(y_1, y_2, \dots, y_n)(x) = \exp\!\left[-\int_{x_0}^{x} a_1(t)\,dt\right] W(x_0).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+\[
+W(x) = \begin{vmatrix}
+y_1 &amp; y_2 &amp; \dots &amp; y_n \\
+y_1' &amp; y_2' &amp; \dots &amp; y_n' \\
+\vdots &amp; \vdots &amp; &amp; \vdots \\
+y_1^{(n-1)} &amp; y_2^{(n-1)} &amp; \dots &amp; y_n^{(n-1)}
+\end{vmatrix}.
+\]
+Then $W'(x) = \Delta_1 + \Delta_2 + \dots + \Delta_n$ (sum of $n$ determinants), where $\Delta_r$ is the determinant obtained by differentiating only the $r$th row in $W$ and leaving all other rows unchanged (for $r = 1, \dots, n$). i.e.,
+\[
+\Delta_1 = \begin{vmatrix}
+y_1' &amp; y_2' &amp; \dots &amp; y_n' \\
+y_1' &amp; y_2' &amp; \dots &amp; y_n' \\
+\vdots &amp; \vdots &amp; &amp; \vdots \\
+y_1^{(n-1)} &amp; y_2^{(n-1)} &amp; \dots &amp; y_n^{(n-1)}
+\end{vmatrix}.
+\]
+
+
+Clearly $\Delta_1 = 0$ [first two rows are identical]. Similarly all $\Delta_r$ ($r = 1, 2, \dots, n-1$; <em>written $n$ in notes</em>) vanish except $\Delta_n$.
+\[
+W'(x) = \begin{vmatrix}
+y_1 &amp; y_2 &amp; \dots &amp; y_n \\
+y_1' &amp; y_2' &amp; \dots &amp; y_n' \\
+\vdots &amp; \vdots &amp; &amp; \vdots \\
+y_1^{(n-2)} &amp; y_2^{(n-2)} &amp; \dots &amp; y_n^{(n-2)} \\
+y_1^{(n)} &amp; y_2^{(n)} &amp; \dots &amp; y_n^{(n)}
+\end{vmatrix}.
+\]
+<em>(Note: The handwritten notes write $y_r^{(n-1)}$ above $y_r^{(n)}$.)</em>
+
+But $y_r$ is a solution of the given DE, so
+$$\begin{aligned}
+y_r^{(n)} + a_1(x)y_r^{(n-1)} + \dots + a_n(x)y_r &amp;= 0 \\
+\implies y_r^{(n)} &amp;= -a_1(x)y_r^{(n-1)} - \dots - a_n(x)y_r \qquad (r = 1, 2, \dots, n).
+\end{aligned}$$
+Putting these values of $y_r^{(n)}$ in the last row of $W'$, we get
+$$\begin{aligned}
+\frac{dW}{dx} = W'(x) = -a_1(x)W(x) &amp;\implies \frac{dW}{W} = -a_1(x)\,dx \\
+&amp;\implies \int_{W_0}^{W} \frac{dW}{W} = -\int_{x_0}^{x} a_1(x)\,dx \qquad \text{[Integrating from $x_0$ to any point $x$]} \\
+&amp;\implies \log W - \log W_0 = -\int_{x_0}^{x} a_1(x)\,dx \\
+&amp;\implies W = W_0 \exp\!\left\{-\int_{x_0}^{x} a_1(t)\,dt\right\} \qquad \text{[$W_0$ is Wronskian of $y_1, \dots, y_n$ at $x_0$]} \\
+&amp;\implies W(y_1, \dots, y_n)(x) = \exp\!\left\{-\int_{x_0}^{x} a_1(t)\,dt\right\} W(y_1, \dots, y_n)(x_0). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Abel–Liouville Formula).</strong> Let $y(t)$ be a fundamental matrix of $x' = A(t)x$ and let $t_0 \in (\gamma_1, \gamma_2)$. Then
+\[
+W(t) = W(t_0) \exp\!\left[\int_{t_0}^{t} \operatorname{Tr}(A(s))\,ds\right] \qquad \text{for } t \in (\gamma_1, \gamma_2).
+\]</div>
+        </section><section id="sturm-theory" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Sturm Theory</span><a class="sec-link" href="#sturm-theory" aria-label="Link to this section">#</a></h2>
+          <p>Consider a second order homogeneous linear differential equation of the form
+$$
+a_0(t)\frac{d^2 x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0, \qquad t \in [a, b], \tag{1}
+$$
+where $a_0$ has a second order continuous derivative, $a_1$ has a 1st order continuous derivative, and $a_2$ is continuous in $[a, b]$ and $a_0(t) \neq 0\ \forall\, t \in [a, b]$.</p>
+<p>The <strong>adjoint equation</strong> to equation (1) <em>(written (2) in notes)</em> is
+\[
+\frac{d^2}{dt^2}\bigl[a_0 x(t)\bigr] - \frac{d}{dt}\bigl[a_1 x(t)\bigr] + a_2(t)x = 0.
+\]</p>
+<p>Expanding the derivatives:
+$$\begin{aligned}
+&amp;\implies a_0 \frac{d^2 x}{dt^2} + 2a_0' \frac{dx}{dt} + a_0'' x - \left(a_1' x + a_1 \frac{dx}{dt}\right) + a_2(t)x = 0 \\
+&amp;\implies a_0 \frac{d^2 x}{dt^2} + (2a_0' - a_1)\frac{dx}{dt} + (a_0'' - a_1' + a_2)x = 0.
+\end{aligned}$$
+<em>(Note: The last term inside the parentheses is handwritten as $a_0$ instead of $a_2$.)</em></p>
+<div class="thm-box"><strong>Definition.</strong> A second order linear homogeneous differential equation
+\[
+a_0(t)\frac{d^2 x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0
+\]
+is called <strong>self-adjoint</strong> if it is identical to its adjoint equation.</div>
+<p>Suppose that $a_0 \frac{d^2 x}{dt^2} + a_1 \frac{dx}{dt} + a_2 x = 0$ is a self-adjoint equation, then we have:
+$$\begin{aligned}
+a_0 &amp;= a_0, \\
+2a_0' - a_1 &amp;= a_1 \implies a_0' = a_1 \qquad \text{[necessary and sufficient condition]}, \\
+a_0'' - a_1' + a_2 &amp;= a_2.
+\end{aligned}$$
+A self-adjoint equation can be written as
+\[
+\frac{d}{dt}\!\left(a_0 \frac{dx}{dt}\right) + a_2(t)x = 0.
+\]</p>
+<div class="thm-box"><strong>Corollary.</strong> Suppose the second order equation
+$$
+a_0(t)\frac{d^2 x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0 \tag{1}
+$$
+is self-adjoint. Then the above equation can be written in the form
+\[
+\frac{d}{dt}\!\left[a_0(t)\frac{dx}{dt}\right] + a_2(t)x = 0.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since (1) is self-adjoint, thus (1) can be written
+\[
+a_0(t)\frac{d^2 x}{dt^2} + a_0'(t)\frac{dx}{dt} + a_2(t)x = 0
+\]
+or
+\[
+\frac{d}{dt}\!\left[a_0(t)\frac{dx}{dt}\right] + a_2(t)x = 0. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 1).</strong> The coefficients $a_0, a_1$, and $a_2$ in the differential equation
+$$
+a_0(t)\frac{d^2 x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0 \tag{1}
+$$
+are continuous on $a \le t \le b$ and $a_0(t) \neq 0$ on $a \le t \le b$.
+
+Then (1) can be transformed into the equivalent self-adjoint equation
+\[
+\frac{d}{dt}\!\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0 \qquad \text{on } a \le t \le b,
+\]
+where
+\[
+P(t) = \exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right], \qquad Q(t) = \frac{a_2(t)}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right],
+\]
+
+
+by multiplication throughout by the factor
+$$
+\frac{1}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]. \tag{2}
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Multiplying equation (1) throughout by the factor (2), we obtain
+\[
+\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]\frac{d^2 x}{dt^2} + \frac{a_1(t)}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]\frac{dx}{dt} + \frac{a_2(t)}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]x = 0.
+\]
+This equation is clearly self-adjoint and may be written as
+\[
+\frac{d}{dt}\!\left[\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]\frac{dx}{dt}\right] + \frac{a_2(t)}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]x = 0,
+\]
+or
+\[
+\frac{d}{dt}\!\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0,
+\]
+where $P$ and $Q$ are
+$$\begin{aligned}
+P(t) &amp;= \exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right], \\
+Q(t) &amp;= \frac{a_2(t)}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 2).</strong> Let $f$ be a solution of
+$$
+\frac{d}{dt}\!\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0 \tag{1}
+$$
+having first derivative $f'$ on $a \le t \le b$. Also let $f$ have an infinite number of zeros on $a \le t \le b$. Then $f(t) = 0$ for all $t$ on $a \le t \le b$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ has an infinite number of zeros on $[a, b]$, by the Bolzano–Weierstrass theorem the set of zeros has a limit point $t_0$ where $t_0 \in [a, b]$.
+
+Thus there exists a sequence $\{t_n\}$ of zeros which converges to $t_0$. Since $f$ is continuous, hence by the sequential criterion of continuity,
+\[
+\lim_{t \to t_0} f(t_n) = f(t_0) = 0.
+\]
+Now since $f'(t_0)$ exists,
+\[
+f'(t_0) = \lim_{t \to t_0} \frac{f(t) - f(t_0)}{t - t_0},
+\]
+where $t \to t_0$ through the sequence $\{t_n\}$. For such points $\dfrac{f(t) - f(t_0)}{t - t_0} = 0$, and thus $f'(t_0) = 0$.
+
+
+Thus $f$ is a solution of the given differential equation (1) such that $f(t_0) = f'(t_0) = 0$. Hence we conclude that $f(t) = 0$ for all $t$ on $a \le t \le b$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 3: Abel's Formula).</strong> Let $f$ and $g$ be any solutions of
+$$
+\frac{d}{dt}\!\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0 \tag{1}
+$$
+on $[a, b]$. Then for all $t$ on $a \le t \le b$,
+\[
+P(t)\bigl[f(t)g'(t) - f'(t)g(t)\bigr] = K, \qquad \text{where $K$ is constant.}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ and $g$ are solutions of (1) on $a \le t \le b$, we have
+\begin{align*}
+\frac{d}{dt}\bigl[P(t)f'(t)\bigr] + Q(t)f(t) &amp;= 0, \tag{2} \\
+\text{and}\qquad \frac{d}{dt}\bigl[P(t)g'(t)\bigr] + Q(t)g(t) &amp;= 0 \qquad \forall\, t \in [a, b]. \tag{3}
+\end{align*}
+Multiply (2) by $(-g(t))$ and (3) by $f(t)$ and add to obtain
+$$
+f(t)\frac{d}{dt}\bigl[P(t)g'(t)\bigr] - g(t)\frac{d}{dt}\bigl[P(t)f'(t)\bigr] = 0. \tag{4}
+$$
+
+
+
+
+
+Now integrate both sides of (4) from $a$ to $t$.
+Using integration by parts, we obtain
+$$\begin{aligned}
+\left. f(s) P(s) g'(s) \right|_{a}^{t} - \int_{a}^{t} P(s) g'(s) f'(s)\,ds &amp; \\
+- \left. g(s) P(s) f'(s) \right|_{a}^{t} + \int_{a}^{t} P(s) f'(s) g'(s)\,ds &amp;= 0 \\
+\implies P(t)\bigl[f(t)g'(t) - f'(t)g(t)\bigr] &amp;= P(a)\bigl[f(a)g'(a) - f'(a)g(a)\bigr].
+\end{aligned}$$
+The right member is a constant $k$ and thus we have Abel's Formula. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (4).</strong> Let $f$ and $g$ be two solutions of
+$$
+\frac{d}{dt}\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0 \qquad (1)
+$$
+such that $f(t),\, g(t)$ have a common zero on $a \le t \le b$. Then $f$ and $g$ are linearly dependent on $a \le t \le b$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We apply Abel's formula
+$$
+P(t)\bigl[f(t)g'(t) - f'(t)g(t)\bigr] = k \qquad (2).
+$$
+Let $t_0 \in [a,b]$ be the common zero of $f$ and $g$. Letting $t = t_0$ in the formula (2) we obtain
+\[
+k = 0.
+\]
+
+
+Thus
+\[
+P(t)\bigl[f(t)g'(t) - f'(t)g(t)\bigr] = 0 \qquad \forall\, t \in [a,b].
+\]
+Since we have assumed throughout that $P(t) &gt; 0$ on $a \le t \le b$, the quantity within brackets must be zero for all $t$ in $a \le t \le b$.
+
+But $f(t)g'(t) - f'(t)g(t) = W(f,g)(t)$.
+
+Hence, $W(f,g)(t) = 0 \implies$ the solutions $f$ and $g$ are linearly dependent on $a \le t \le b$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (5).</strong> Let $f$ and $g$ be non-trivial linearly dependent solutions of
+\[
+\frac{d}{dt}\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0
+\]
+such that $f(t_0) = 0$ where $t_0 \in [a,b]$. Then $g(t_0) = 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ and $g$ are linearly dependent on $a \le t \le b$, there exist constants $c_1$ and $c_2$ not both zero such that
+$$
+c_1 f(t) + c_2 g(t) = 0 \qquad \forall\, t \in [a,b] \qquad (*).
+$$
+Now by hypothesis neither $f$ nor $g$ is zero for all $t$ on $a \le t \le b$. If $c_1 = 0$ then $c_2 g(t) = 0$ $\forall\, t \in [a,b]$. Since $g$ is not zero $\forall\, t \in [a,b]$, we must have $c_2 = 0$, which is a contradiction.
+
+
+Thus $c_1 \neq 0$ and likewise $c_2 \neq 0$. Thus neither $c_1$ nor $c_2$ in $(*)$ is zero. Since $f(t_0) = 0$, letting $t = t_0$ in $(*)$, we have $c_2 g(t_0) = 0$, thus $g(t_0) = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (6 – Sturm Separation Theorem).</strong> Let $f$ and $g$ be real linearly independent solutions of
+\[
+\frac{d}{dt}\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0
+\]
+on the interval $a \le t \le b$. Then between any two consecutive zeros of $f$ there is precisely one zero of $g$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $t_1$ and $t_2$ be two consecutive zeros of $f$ on $[a,b]$. Then by Theorem (4) we know that $g(t_1) \neq 0$ and $g(t_2) \neq 0$.
+
+Now assume that $g$ has no zero in the open interval $t_1 &lt; t &lt; t_2$. Then since $f,\, g$ have continuous derivatives on $[a,b]$, $\frac{f}{g}$ has a continuous derivative on $t_1 \le t \le t_2$.
+
+Further $f(t)/g(t)$ is zero at the endpoints of this interval.
+
+
+Thus by Rolle's theorem there exists $\xi$ on $(t_1, t_2)$ such that
+\[
+\left.\frac{d}{dt}\left[\frac{f(t)}{g(t)}\right]\right|_{t=\xi} = 0.
+\]
+But
+\[
+\frac{d}{dt}\left[\frac{f(t)}{g(t)}\right] = \frac{W(g,f)(t)}{(g(t))^2}
+\]
+and thus since $f$ and $g$ has at least one zero in $t_1 &lt; t &lt; t_2$ [sic: handwritten text; $W(g,f)(\xi) = 0$ contradicts the linear independence of $f$ and $g$].
+
+This contradiction shows that $g$ has at least one zero in $t_1 &lt; t &lt; t_2$.
+
+Now suppose that $g$ has more than one zero in $t_1 &lt; t &lt; t_2$ and let $t_3$ and $t_4$ be two such consecutive zeros of $g$. Then interchanging $f$ and $g$, the preceding paragraph shows that $f$ must have at least one zero $t_5$ in $(t_3, t_4)$.
+
+Then $t_3 &lt; t_5 &lt; t_4$ and so $t_1$ and $t_2$ would not be consecutive zeros of $f$, so contradiction.
+
+Thus $g$ has precisely one zero in $(t_1, t_2)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> We have already observed the equation
+\[
+\frac{d^2x}{dt^2} + x = 0
+\]
+is of the type $\frac{d}{dt}\left[P(t)\frac{dx}{dt}\right] + Q(t)x = 0$.
+
+The functions $f(t) = \sin t$ and $g(t) = \cos t$ are linearly independent solutions of this equation. Between any two consecutive zeros of one of these two linearly independent solutions there is indeed precisely one zero of the other solution.</div>
+<div class="thm-box"><strong>Theorem (7 – Sturm's Fundamental Comparison Theorem).</strong> Let $\phi_1$ be a real solution of
+$$
+\frac{d}{dt}\left[P(t)\frac{dx}{dt}\right] + Q_1(t)x = 0 \qquad (1)
+$$
+and $\phi_2$ be a real solution of
+$$
+\frac{d}{dt}\left[P(t)\frac{dx}{dt}\right] + Q_2(t)x = 0 \qquad (2)
+$$
+and let $P$ have continuous derivative and be such that $P(t) &gt; 0$ and let $Q_1,\, Q_2$ be continuous such that $Q_2(t) &gt; Q_1(t)$.
+
+
+Then if $t_1$ and $t_2$ are successive zeros of $\phi_1$ on $[a,b]$, then $\phi_2$ has at least one zero at some point of the open interval $t_1 &lt; t &lt; t_2$.</div>
+<div class="thm-box"><strong>Remark (Explanation).</strong> Consider two equations,
+\[
+\frac{d^2x}{dt^2} + A^2 x = 0 \qquad \text{and} \qquad \frac{d^2x}{dt^2} + B^2 x = 0
+\]
+where $A$ and $B$ are constants such that $B &gt; A &gt; 0$.
+
+The functions $\phi_1,\, \phi_2$ defined respectively by $\phi_1(t) = \sin At$ and $\phi_2(t) = \sin Bt$ are real solutions of these respective equations.
+
+Consecutive zeros of $\sin At$ are
+\[
+\frac{n\pi}{A} \quad \text{and} \quad \frac{(n+1)\pi}{A} \qquad [n = 0, \pm 1, \pm 2, \dots].
+\]
+Then by Sturm comparison theorem $\sin Bt$ has at least one zero $\xi_n$ such that
+\[
+\frac{n\pi}{A} &lt; \xi_n &lt; \frac{(n+1)\pi}{A} \qquad (n = 0, \pm 1, \pm 2, \dots).
+\]
+In particular $t = 0$ is a zero of both $\sin At$ and $\sin Bt$. The next zero of $\sin At$ is $\pi/A$ while the next zero of $\sin Bt$ is $\pi/B$ and clearly $\frac{\pi}{B} &lt; \frac{\pi}{A}$.</div>
+<div class="thm-box"><strong>Example (1).</strong> Consider
+$$\begin{aligned}
+\frac{d^2x}{dt^2} + q(t)x &amp;= 0, \\
+\frac{d^2y}{dt^2} + my &amp;= 0, \\
+\frac{d^2z}{dt^2} + Mz &amp;= 0,
+\end{aligned}$$
+where $q(t) &gt; 0\ \forall\, t$, $m = \min_{t\in[t_0,t_1]} q(t)$ and $M = \max_{t\in[t_0,t_1]} q(t)$.
+
+We also assume that $M &gt; m$ so that $q(t)$ is not constant over the interval.
+
+Applying Sturm's comparison theorem for the first two equations, we see that the distance between two consecutive zeros of any solution of $\ddot{x} + q(t)x = 0$ is not greater than $(\pi/\sqrt{m})$.
+
+Applying Sturm's comparison theorem for the first and third equations, we see that the distance between two consecutive zeros of any solution of $\ddot{x} + q(t)x = 0$ is not smaller than $(\pi/\sqrt{M})$.
+
+If $\lim_{t\to\infty} q(t) = q &gt; 0$, then any solution of the equation $\ddot{x} + q(t)x = 0$ is infinitely
+
+
+oscillating and the distance between two successive zeros tends to $\pi/\sqrt{q}$. From this discussion, we have the following theorem.</div>
+<div class="thm-box"><strong>Theorem (8 – Estimate of distance between two consecutive zeros of solutions).</strong> Let the inequality $0 &lt; m^2 \le P(t) \le M^2$ be true on $[t_0, t_1] \subset I$. Then the distance $d$ between two consecutive zeros of any non-trivial solution is estimated as
+\[
+\frac{\pi}{M} \le d \le \frac{\pi}{m}.
+\]</div>
+<div class="thm-box"><strong>Example (1).</strong> Estimate the distance between two consecutive zeros of the equation
+\[
+\frac{d^2x}{dt^2} + 2t^2 \frac{dx}{dt} + t(2t^3 + 3)x = 0 \quad \text{on } [1,2).
+\]</div>
+<div class="proof-box"><strong>Solution.</strong> Consider the transformation $x(t) = z(t) e^{-t^3/3}$. It transforms the given equation into
+\[
+\frac{d^2z}{dt^2} + (t^4 + t)z = 0.
+\]
+We get $P(t) = t^4 + t$; clearly, $0 &lt; 2 \le P(t) \le 18$ on $t \in [1,2]$. Therefore by the previous theorem, we estimate as
+\[
+\frac{\pi}{3\sqrt{2}} \le d \le \frac{\pi}{\sqrt{2}}.
+\]</div>
+<div class="thm-box"><strong>Example (2).</strong> Transform the Bessel's equation of order $n$ into the form $\frac{d^2x}{dt^2} + P(t)x = 0$. Show that if $0 \le n &lt; \frac{1}{2}$, the distance between two consecutive zeros of $x(t)$ is less than $\pi$ and tends to $\pi$ when the number of oscillating solutions increases.</div>
+<div class="proof-box"><strong>Solution.</strong> The Bessel's equation of order $n$ is given by
+\[
+t^2 \frac{d^2y}{dt^2} + t \frac{dy}{dt} + (t^2 - n^2)y = 0, \qquad t &gt; 0.
+\]
+Taking $y(t) = x(t)\, t^{-1/2}$, we obtain the transformed equation as
+\[
+\frac{d^2x}{dt^2} + \left(1 - \frac{n^2 - 1/4}{t^2}\right)x = 0.
+\]
+Therefore we have
+\[
+P(t) = 1 - \frac{n^2 - \frac{1}{4}}{t^2}.
+\]
+Now if $0 \le n &lt; \frac{1}{2}$ then $P(t) &gt; 1$ and the distance between two consecutive zeros of $x(t)$ is
+\[
+d &lt; \frac{\pi}{1} = \pi.
+\]
+If the number of zeros increases, for a sufficiently large $t$, $P(t)$ can be made arbitrarily close to $1$, so the distance between two consecutive zeros of $x(t)$ will tend to $\pi$.
+
+
+In general, for the Bessel's equation of order $n$, the expression $\left(1 - \frac{n^2 - \frac{1}{4}}{t^2}\right)$ can be made arbitrarily to unite [sic: close to unity] for sufficiently large $t$. Therefore for sufficiently large values of $t$ the distance between two consecutive zeros of the solutions of Bessel's equation is arbitrarily close to $\pi$.</div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

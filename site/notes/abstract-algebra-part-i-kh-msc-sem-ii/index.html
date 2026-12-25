@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Abstract Algebra Part I · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Abstract Algebra Part I: typed notes for Visva-Bharati M.Sc. · Semester II, with maths and figures. Covers p-Groups (p prime).">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/abstract-algebra-part-i-kh-msc-sem-ii/">
+<meta property="og:title" content="Abstract Algebra Part I · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Abstract Algebra Part I: typed notes for Visva-Bharati M.Sc. · Semester II, with maths and figures. Covers p-Groups (p prime).">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/abstract-algebra-part-i-kh-msc-sem-ii/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abstract Algebra Part I · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Abstract Algebra Part I", "url": "https://vbmath.pages.dev/notes/abstract-algebra-part-i-kh-msc-sem-ii/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Algebra", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="abstract-algebra-part-i-kh-msc-sem-ii">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=2">M.Sc. · Semester II</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(1)</span></summary><ol><li class="toc-l3"><a href="#p-groups-p-prime"><span class="toc-num">1</span><span>$p$-Groups ($p$ prime)</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester II · Algebra</div>
+<h1>Abstract Algebra Part I</h1>
+<p class="note-meta">1 section · 17 figures · about 56 min read · Source: KH</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1zRlYdqh-zfhtJTK7Qg6QweV7dLkslS9a/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=8#nep.mjma20.u1">MJMA20 (Unit I) · Advanced Group Theory</a><a class="chip" href="/syllabus/?prog=MSc&amp;sem=2#msc.mmc23">MMC23 · Abstract Algebra</a></div></div>
+</header>
+<div class="note-body">
+<section id="p-groups-p-prime" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1</span> <span class="sec-title">$p$-Groups ($p$ prime)</span><a class="sec-link" href="#p-groups-p-prime" aria-label="Link to this section">#</a></h3>
+          
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Section</strong></th><th><strong>Topics (Manuscript Pages)</strong></th></tr><tr><td>Section 1</td><td>Rings, Integral Domains, Characteristic \</td><td>Fields (pp. 1–6)</td></tr><tr><td>Section 2</td><td>Direct Products, Subrings, Subfields, Cayley \</td><td>Internal Direct Products (pp. 7–20)</td></tr><tr><td>Section 3</td><td>Group Actions ($G$-Sets), Ideals, Class Equation \</td><td>Burnside's Theorem (pp. 21–38)</td></tr><tr><td>Section 4</td><td>Polynomial Rings, Prime Ideals, Quotient Field, Cauchy \</td><td>Sylow's 1st Thm (pp. 39–57)</td></tr><tr><td>Section 5</td><td>Euclidean Domains, PIDs, Divisibility, Associates \</td><td>GCD (pp. 57–64)</td></tr></table></div>
+
+<h4 class="note-h3">Rings, Integral Domains, Characteristic &amp; Fields</h4>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+<div class="thm-box"><strong>Definition (Ring).</strong> A non-empty set $R$ equipped with two binary operations $+$ and $\cdot$ is called a <em>ring</em>, denoted $(R,+,\cdot)$, if:
+
+
+<ol class="note-list"><li>$(R,+)$ is an abelian group;</li><li>$(R,\cdot)$ is a semigroup;</li><li>the <em>distributive laws</em> hold for all $a,b,c \in R$:
+\[
+a \cdot (b + c) = a \cdot b + a \cdot c, \qquad (a + b) \cdot c = a \cdot c + b \cdot c.
+\]</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$(\mathbb{Z}, +, \cdot)$ is a ring.</li><li>$(\mathbb{Z}_n, +, \cdot)$, where $\mathbb{Z}_n = \{\bar{0}, \bar{1}, \dots, \overline{n-1}\}$ consists of equivalence classes under the relation $a \rho b \iff n \mid (a - b)$, with addition $\bar{a} +_n \bar{b} = \overline{a+b}$ and multiplication $\bar{a} \cdot_n \bar{b} = \overline{ab}$.
+
+
+<ul class="note-list"><li>In $(\mathbb{Z}_6, +_6)$: $\bar{4} +_6 \bar{3} = \bar{7} = \bar{1}$.</li><li>In $(\mathbb{Z}_6, \cdot_6)$: $\bar{4} \cdot_6 \bar{3} = \overline{12} = \bar{0}$.</li></ul></li></ol></div>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Property</th><th>$(\mathbb{Z},+,\cdot)$</th><th>$(\mathbb{Z}_n,+,\cdot)$</th><th>$(M_{n\times n}(\mathbb{R}),+,\cdot)$</th><th>$(2\mathbb{Z},+,\cdot)$</th></tr><tr><td>Commutative</td><td>$ab = ba$</td><td>$\bar{a}\cdot_n \bar{b} = \bar{b}\cdot_n \bar{a}$</td><td>$AB \ne BA$ (fails; $\times$)</td><td>$ab = ba$</td></tr><tr><td>Unity</td><td>$a\cdot 1 = a = 1\cdot a$</td><td>$\bar{a}\cdot_n \bar{1} = \bar{a} = \bar{1}\cdot_n \bar{a}$</td><td>$AI = I A = A$</td><td>No unity ($\times$)</td></tr><tr><td>Units</td><td>$1$ and $-1$</td><td>$\bar{a}\in\mathbb{Z}_n$ is a unit $\iff \gcd(a,n)=1$</td><td>Non-singular matrices are units</td><td>No unity, so no inverse ($\times$)</td></tr><tr><td>Zero divisor</td><td>No zero divisor ($\times$)</td><td>Has zero divisor if $n$ composite. In $\mathbb{Z}_6$: $\bar{2},\bar{3},\bar{4}$ ($\bar{3}\cdot\bar{2}=\bar{4}\cdot\bar{3}=\bar{0}$)</td><td>Has zero divisor: $\begin{bmatrix}1</td><td>0</td></tr><tr><td>0</td><td>0\end{bmatrix}\begin{bmatrix}0</td><td>0</td></tr><tr><td>0</td><td>1\end{bmatrix}=\begin{bmatrix}0</td><td>0</td></tr><tr><td>0</td><td>0\end{bmatrix}$</td><td>Subset of $\mathbb{Z}$, so no zero divisor ($\times$)</td></tr></table></div>
+<div class="thm-box"><strong>Remark.</strong> In the manuscript table, the entry for $M_{n\times n}(\mathbb{R})$ states “Non singular matrices have units”; precisely, the non-singular (invertible) matrices <em>are</em> the units of $M_{n\times n}(\mathbb{R})$. Also, $M_{n\times n}(\mathbb{R})$ fails commutativity and has zero divisors for $n \ge 2$.</div>
+<div class="thm-box"><strong>Theorem.</strong> A finite ring without zero divisors contains unity.</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Does there exist a finite ring which has neither zero divisors nor unity?
+</div><p>
+ <strong>Answer:</strong> No.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span></p>
+<div class="thm-box"><strong>Example (Units and zero divisors in $\mathbb{Z}_{12}, \mathbb{Z}_8, \mathbb{Z}_4, \mathbb{Z}_9$).</strong> 
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>(1) $(\mathbb{Z_{12},+,\cdot)$</strong></th><th><strong>(2) $(\mathbb{Z_8,+,\cdot)$</strong></th></tr><tr><td>Units</td><td>Zero divisors</td><td>Units</td><td>Zero divisors</td></tr><tr><td>$\bar{1}$</td><td>$(\bar{2},\bar{6})$</td><td>$\bar{1}$</td><td>$\bar{2}$</td></tr><tr><td>$\bar{5}$</td><td>$(\bar{4},\bar{3})$</td><td>$\bar{3}$</td><td>$\bar{4}$</td></tr><tr><td>$\bar{7}$</td><td>$(\bar{3},\bar{8})$</td><td>$\bar{5}$</td><td>$\bar{6}$</td></tr><tr><td>$\overline{11}$</td><td>$(\bar{4},\bar{9}),\ (\bar{6},\overline{10})\ \cup\{\bar{0}\}$</td><td>$\bar{7}$</td><td>$\cup\{\bar{0}\}$</td></tr><tr><td> $\gcd(12,a)=1$</td><td></td><td></td></tr></table></div>
+
+
+
+ 
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>(3) $(\mathbb{Z_4,+,\cdot)$</strong></th><th><strong>(4) $(\mathbb{Z_9,+,\cdot)$</strong></th></tr><tr><td>Units</td><td>Zero divisors</td><td>Units</td><td>Zero divisors</td></tr><tr><td>$\bar{1}$</td><td>$\bar{2}\ \cup\{\bar{0}\}$</td><td>$\bar{1},\bar{2},\bar{4}$</td><td>$\bar{3}$</td></tr><tr><td>$\bar{3}$</td><td></td><td>$\bar{5},\bar{7},\bar{8}$</td><td>$\bar{6}\ \cup\{\bar{0}\}$</td></tr></table></div>
+
+
+
+
+
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+Standard convention defines zero divisors as <em>nonzero</em> elements $a\in R$ for which there exists nonzero $b\in R$ with $ab=0$; the manuscript notes $\cup\{\bar{0}\}$ in each column. (Margin note next to $\mathbb{Z}_8$: multiples of $8$ are $8,16,24,32,\dots$.)
+</div></div>
+<p> <strong>Nilpotent element checks:</strong></p>
+<ul class="note-list"><li>In $(\mathbb{Z}_8,+,\cdot)$: $\bar{2}^3 = \bar{0}$, $\bar{4}^2 = \bar{0}$. For $\bar{6}^n = \bar{0} \implies 6^n \equiv 0 \pmod{8} \implies 8 \mid 6^n$; the least such exponent is $n=3$.</li><li>In $(\mathbb{Z}_{12},+,\cdot)$: $\bar{2}^n = \bar{0} \implies 12 \mid 2^n$, which is not possible for any $n\in\mathbb{N}$.</li></ul>
+<div class="thm-box"><strong>Definition (Nilpotent Element).</strong> A nonzero element $a \in R$ is said to be <em>nilpotent</em> if for some $n \in \mathbb{N}$, $a^n = 0$.</div>
+<div class="thm-box"><strong>Note.</strong> <ol class="note-list"><li>Zero is not counted as a nilpotent element here.</li><li>Every nilpotent element is a zero divisor: if $n\ge 2$ is least such that $a^n = 0$, then $a \cdot a^{n-1} = 0$ with $a\ne 0$ and $a^{n-1}\ne 0$, so $a$ is a zero divisor.</li><li>The converse is <em>not</em> true: in $(\mathbb{Z}_{12},+,\cdot)$, $\bar{2}\cdot\bar{6}=\bar{0}$ so $\bar{2}$ is a zero divisor, yet $12\nmid 2^n$ for all $n\in\mathbb{N}$, so $\bar{2}$ is not nilpotent.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span></p>
+<div class="thm-box"><strong>Definition (Integral Domain).</strong> A commutative ring with unity and without zero divisors is called an <em>integral domain</em> (ID).</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$(\mathbb{Z},+,\cdot)$ is an integral domain.</li><li>$(\mathbb{Z}_n,+,\cdot)$ is an integral domain $\iff n$ is prime.</li><li>$\mathbb{Z}[i] = \{a + ib : a,b \in \mathbb{Z}\}$ is an integral domain.</li><li>$(2\mathbb{Z},+,\cdot)$ is <em>not</em> an integral domain since it does not contain unity.</li><li>$(M_{n\times n}(\mathbb{R}),+,\cdot)$ is <em>not</em> an integral domain since it is not commutative (for $n\ge 2$).</li></ol></div>
+<div class="thm-box"><strong>Theorem.</strong> Every finite ring without zero divisors contains unity.</div>
+<div class="thm-box"><strong>Definition (Characteristic of a Ring).</strong> Let $R$ be a ring. An integer $n$ is said to be the <em>characteristic</em> of $R$, denoted $\operatorname{char} R$, if $n$ is the least positive integer such that
+\[
+na = 0 \qquad \text{for all } a \in R,
+\]
+where $na = \underbrace{a + a + \dots + a}_{n\text{ times}}$. If no such positive integer exists, $R$ is said to have <em>zero</em> (or <em>infinite</em>) characteristic.</div>
+<p> <strong>Examples:</strong> $\mathbb{Z}, \mathbb{Q}, \mathbb{R}$ have characteristic $0$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the characteristic of $\mathbb{Z}_6$.
+</div><p>
+ <strong>Solution:</strong> $\mathbb{Z}_6 = \{\bar{0},\bar{1},\bar{2},\bar{3},\bar{4},\bar{5}\}$.
+\[
+1\cdot\bar{0}=\bar{0}, \quad 6\cdot\bar{1}=\bar{0}, \quad 3\cdot\bar{2}=\bar{0}, \quad 2\cdot\bar{3}=\bar{0}, \quad 3\cdot\bar{4}=\bar{0}, \quad 6\cdot\bar{5}=\bar{0}.
+\]
+Thus $\operatorname{char}\mathbb{Z}_6 = \operatorname{lcm}\{1,6,3,2,6\} = 6$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span></p>
+<p>  Let $R$ be a finite ring ($|R|&lt;\infty$) with $\operatorname{char} R = m$. Then:</p>
+<ol class="note-list"><li>$ma = 0$ for all $a \in R$.</li><li>If $o(a) = t$ (additive order of $a$), then $ta = 0$. Hence $t \mid m$.</li></ol>
+<p>(Recall: in any group, if $o(a)=m$ and $a^n = e$, then $m \mid n$; in particular, $o(a) \mid |R|$.)</p>
+<div class="thm-box"><strong>Note.</strong> The characteristic of a finite ring is always nonzero (finite). However, an infinite ring may have finite characteristic:</div>
+<div class="thm-box"><strong>Example.</strong> Let $A$ be an infinite set. Then $(\mathcal{P}(A), \Delta, \cap)$ is an infinite ring. For every $X \in \mathcal{P}(A)$,
+\[
+X \Delta X = \emptyset \implies 2X = \emptyset.
+\]
+Hence $\operatorname{char} \mathcal{P}(A) = 2$.</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Prove that for a finite ring $R$, $\operatorname{char} R \mid |R|$.
+</div><p>
+ <strong>Proof:</strong> Let $\operatorname{char} R = m$ and $|R| = n$. By the division algorithm, write
+\[
+n = mq + r, \qquad 0 \le r &lt; m.
+\]
+For any $a \in R$, we have $na = 0_R$ (by Lagrange's theorem, since $|R|=n$) and $ma = 0_R$ (since $\operatorname{char} R = m$). Thus
+\[
+0_R = a\cdot n = a(mq + r) = (am)q + ar = 0_R + ar = ar.
+\]
+Since this holds for all $a \in R$ and $0 \le r &lt; m$, the minimality of $m = \operatorname{char} R$ forces $r = 0$. Hence $n = mq$, i.e. $m \mid n$.  $\square$</p>
+<div class="thm-box"><strong>Note.</strong> Let $R$ be a ring with unity $1$. Then
+\[
+\operatorname{char} R = n \iff n \text{ is the least positive integer such that } n\cdot 1 = \underbrace{1+1+\dots+1}_{n\text{ times}} = 0.
+\]
+<strong>Examples:</strong>
+
+
+<ol class="note-list"><li>In $\mathbb{Z}_2 \times \mathbb{Z}_2$, $2(\bar{1},\bar{1}) = (\bar{0},\bar{0})$, so $\operatorname{char}(\mathbb{Z}_2 \times \mathbb{Z}_2) = 2$.</li><li>In $\mathbb{Z}_6$, $6\cdot\bar{1} = \bar{0}$, so $\operatorname{char} \mathbb{Z}_6 = 6$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span></p>
+<div class="thm-box"><strong>Definition (Field).</strong> A commutative ring with unity whose nonzero elements form a multiplicative group is called a <em>field</em>.</div>
+<ul class="note-list"><li>Every field is an integral domain, but not every integral domain is a field (e.g. $\mathbb{Z}$ is an ID but not a field).</li><li>Every finite integral domain is a field.</li></ul>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>The characteristic of an integral domain is either $0$ or a prime number.</li><li>The characteristic of a field is either $0$ or a prime number.</li></ul></div>
+<div class="thm-box"><strong>Theorem (Cauchy's Theorem for Finite Abelian Groups).</strong> Let $G$ be a finite abelian group and $p$ be a prime such that $p \mid |G|$. Then $G$ has an element $a$ of order $p$, and hence a cyclic subgroup $\langle a \rangle$ of order $p$.</div>
+<p>  Writing $|G| = n = p_1^{r_1} p_2^{r_2} \cdots p_k^{r_k}$ with distinct primes $p_i$, each $p_i$ divides $|G|$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+How many proper subgroups can we find in a group $G$ with $|G|=18$?
+</div><p>
+ <strong>Manuscript note:</strong> $18 = 2 \times 3 \times 3$. There are two primes $2$ and $3$ dividing $18$, so there are at least two subgroups of prime orders $2$ and $3$. (Clerical remark: the manuscript concludes “two subgroups”; more accurately, this guarantees subgroups of orders $2$ and $3$, while the total number of proper subgroups can be larger depending on the group.)</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+How many proper subgroups can we find in a commutative group $G$ with $|G|=18$?
+</div><p>
+ <strong>Manuscript note:</strong> The proper nontrivial divisors of $18$ are $2,3,6,9$, so there are four proper nontrivial subgroup <em>orders</em> (if $G\cong\mathbb{Z}_{18}$, there are exactly $4$ proper nontrivial subgroups; if $G\cong\mathbb{Z}_3\times\mathbb{Z}_6$, there are more).</p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>In $\mathbb{Z}_5 \times \mathbb{Z}_7$: $35(\bar{1},\bar{1}) = (\overline{35},\overline{35}) = (\bar{0},\bar{0})$.</li><li>$\operatorname{char} \mathbb{Z}_n = n$.</li></ul></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $(F,+,\cdot)$ be a finite field with $\operatorname{char} F = p$, where $p$ is prime. Show that $|F| = p^r$ for some positive integer $r$.
+</div><p>
+ <strong>Proof:</strong> Let $|F| = n$, and write $n = p^r m$ where $\gcd(p,m)=1$. Suppose for contradiction that $m \ne 1$. Then there exists a prime $q$ dividing $m$. Since $q \mid m$ and $m \mid n = |F|$, we have $q \mid |F|$. Because $(F,+)$ is a finite abelian group, by Cauchy's theorem there exists a nonzero element $a \in F$ of additive order $q$, so
+$$
+q \cdot a = 0. \tag{1}
+$$
+Since $\operatorname{char} F = p$, we also have
+$$
+p \cdot a = 0. \tag{2}
+$$
+Since $o(a)=q$, equation (2) implies $q \mid p$, a contradiction because $p$ and $q$ are distinct primes ($p\ne q$ since $\gcd(p,m)=1$). Thus $m = 1$, and therefore $|F| = p^r$.  $\square$</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+If $|F| = 2^n$, find $\operatorname{char} F$.
+</div><p>
+ <strong>Solution:</strong> $\operatorname{char} F \mid 2^n$, and the characteristic of a field is either $0$ or prime. Hence $\operatorname{char} F = 2$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $F$ be a field with $\operatorname{char} F \ne 2$. If the nonzero elements of $F$ form a cyclic group under multiplication, prove that $|F| &lt; \infty$.
+</div><p>
+ <strong>Proof:</strong> Since $(F^*,\cdot)$ is cyclic, let $F^* = \langle a \rangle$ with $a \ne 0$. Because $\operatorname{char} F \ne 2$, we have
+\[
+2\cdot 1 \ne 0 \implies 1 + 1 \ne 0 \implies 1 \ne -1.
+\]
+Since $-1 \in F^*$, there exists $n \in \mathbb{Z}\setminus\{0\}$ (in the manuscript, $n\in\mathbb{N}$) such that $-1 = a^n$. Squaring both sides gives
+\[
+a^{2n} = (-1)^2 = 1.
+\]
+Since $2n \ne 0$, it follows that $o(a) &lt; \infty$. Therefore $|F^*| = o(a) &lt; \infty$, and hence $|F| = |F^*| + 1 &lt; \infty$.  $\square$</p>
+<h4 class="note-h3">Direct Products, Subrings, Subfields, Cayley's Theorem &amp; Internal Direct Products</h4>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span></p>
+<div class="thm-box"><strong>Definition (External Direct Product of Groups).</strong> Let $(G_1,*_1), (G_2,*_2), \dots, (G_n,*_n)$ be groups. Their <em>external direct product</em> is the Cartesian product
+\[
+\prod_{i=1}^n G_i = \{(g_1, g_2, \dots, g_n) : g_i \in G_i,\ i = 1,2,\dots,n\}.
+\]</div>
+<div class="thm-box"><strong>Definition (Binary Operation).</strong> A <em>binary operation</em> on a set $A$ is a map $*: A \times A \to A$, $(a,b) \mapsto a * b$. For example, division $\div$ on $\mathbb{Z}\times\mathbb{Z} \to \mathbb{Z}$ is <em>not</em> a binary operation on $\mathbb{Z}$.</div>
+<p>  On $G = \prod_{i=1}^n G_i$, define the componentwise operation:
+\[
+(g_1, g_2, \dots, g_n) * (h_1, h_2, \dots, h_n) = (g_1 *_1 h_1,\ g_2 *_2 h_2,\ \dots,\ g_n *_n h_n).
+\]
+Then $(G,*)$ is a group with:</p>
+<ul class="note-list"><li>identity element $(e_{G_1}, e_{G_2}, \dots, e_{G_n})$;</li><li>inverse $(g_1, g_2, \dots, g_n)^{-1} = (g_1^{-1}, g_2^{-1}, \dots, g_n^{-1})$.</li></ul>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$(\mathbb{Z}_3 \times \mathbb{Z}_4, +)$:
+
+
+<ul class="note-list"><li>$(\bar{2},\bar{3}) + (\bar{1},\bar{2}) = (\bar{2}+_3\bar{1},\, \bar{3}+_4\bar{2}) = (\bar{0},\bar{1})$.</li><li>Identity $= (\bar{0},\bar{0})$.</li><li>$(\bar{2},\bar{2})^{-1} = (\bar{2}^{-1},\bar{2}^{-1}) = (\bar{1},\bar{2})$.</li></ul></li><li>$U(n) = \{\bar{a} \in \mathbb{Z}_n^* : \gcd(a,n)=1\}$. Consider $U(10) \times U(8)$:
+$$\begin{aligned}
+U(10) &amp;= \{\bar{1},\bar{3},\bar{7},\bar{9}\}, &amp;
+U(8) &amp;= \{\bar{1},\bar{3},\bar{5},\bar{7}\}.
+\end{aligned}$$
+Here $(\bar{3},\bar{7}) \cdot (\bar{1},\bar{5}) = (\bar{3}\cdot_{10}\bar{1},\, \bar{7}\cdot_8\bar{5}) = (\bar{3},\bar{3})$, where the first $\bar{3}\in U(10)$ and the second $\bar{3}\in U(8)$ are distinct elements.</li></ol></div>
+<div class="thm-box"><strong>Note.</strong> In $(G_1 \times G_2 \times \dots \times G_n, *)$, two tuples $(g_1,\dots,g_n)$ and $(h_1,\dots,h_n)$ are equal if and only if $g_i = h_i$ for all $i = 1,2,\dots,n$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span></p>
+<div class="thm-box"><strong>Theorem (Order Formula in a Direct Product).</strong> Let $(g_1, g_2, \dots, g_n) \in \prod_{i=1}^n G_i$, where each $G_i$ is a finite group. Then
+\[
+o(g_1, g_2, \dots, g_n) = \operatorname{lcm}\bigl(o(g_1),\, o(g_2),\, \dots,\, o(g_n)\bigr).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $m = o(g_1, g_2, \dots, g_n)$. Then
+\[
+(g_1, \dots, g_n)^m = (g_1^m, \dots, g_n^m) = (e_{G_1}, \dots, e_{G_n}),
+\]
+so $g_i^m = e_{G_i}$ for each $i$. Hence $o(g_i) \mid m$ for all $i = 1,\dots,n$, which gives
+$$
+\operatorname{lcm}\bigl(o(g_1), \dots, o(g_n)\bigr) \mid m. \tag{i}
+$$
+Conversely, let $k = \operatorname{lcm}(o(g_1), \dots, o(g_n))$. Since $o(g_i) \mid k$ for all $i$, we have $g_i^k = e_{G_i}$, so
+\[
+(g_1, \dots, g_n)^k = (g_1^k, \dots, g_n^k) = (e_{G_1}, \dots, e_{G_n}).
+\]
+Thus
+$$
+m \mid k. \tag{ii}
+$$
+From (i) and (ii), $o(g_1, \dots, g_n) = \operatorname{lcm}(o(g_1), \dots, o(g_n))$. <span class="qed">□</span></div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the order of $(\bar{5}, \bar{7}) \in U(8) \times U(10)$.
+</div><p>
+ <strong>Solution:</strong> In $U(8)$, $5^2 = 25 \equiv 1 \pmod 8$, so $o(\bar{5}) = 2$. In $U(10)$, $7^1=7,\, 7^2\equiv 9,\, 7^3\equiv 3,\, 7^4\equiv 1 \pmod{10}$, so $o(\bar{7}) = 4$. Therefore
+\[
+o(\bar{5},\bar{7}) = \operatorname{lcm}(2,4) = 4.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the number of elements of order $5$ in $\mathbb{Z}_{25} \times \mathbb{Z}_5$.
+</div><p>
+ <strong>Solution:</strong> Let $(\bar{a},\bar{b}) \in \mathbb{Z}_{25}\times\mathbb{Z}_5$ satisfy $o(\bar{a},\bar{b}) = 5$. Then $\operatorname{lcm}(o(\bar{a}), o(\bar{b})) = 5$, so $o(\bar{a})\mid 5$ and $o(\bar{b})\mid 5$.</p>
+<ul class="note-list"><li><strong>Case I:</strong> $o(\bar{a})=5$ and $o(\bar{b})=5$. In $\mathbb{Z}_{25}$, the elements of order $5$ are $\bar{5},\overline{10},\overline{15},\overline{20}$ (4 elements). In $\mathbb{Z}_5$, every nonzero element has order $5$ (4 elements). Thus there are $4 \times 4 = 16$ elements.</li><li><strong>Case II:</strong> $o(\bar{a})=1$ and $o(\bar{b})=5$. Only $\bar{a}=\bar{0}$ has order $1$, so there are $1 \times 4 = 4$ elements.</li><li><strong>Case III:</strong> $o(\bar{a})=5$ and $o(\bar{b})=1$. There are $4 \times 1 = 4$ elements.</li><li><strong>Case IV:</strong> $o(\bar{a})=1$ and $o(\bar{b})=1$ gives order $1$, not $5$ (excluded).</li></ul>
+<p>Hence there are $16 + 4 + 4 = \mathbf{24}$ elements of order $5$ in $\mathbb{Z}_{25}\times\mathbb{Z}_5$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $H_1 \le G_1$ and $H_2 \le G_2$ be subgroups. Show that $H_1 \times H_2$ is a subgroup of $G_1 \times G_2$.
+</div><p>
+ <em>(Stated at the bottom of manuscript p. 9; proof left blank.)</em></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Give an example of a subgroup of order $24$ in a group of order $360$.
+</div><p>
+ <strong>Solution:</strong> Consider $\mathbb{Z}_{30} \times \mathbb{Z}_{12}$, which has order $30 \times 12 = 360$.
+In $\mathbb{Z}_{30}$, $o(\bar{5}) = 6$, so $|\langle \bar{5}\rangle| = 6$. In $\mathbb{Z}_{12}$, $o(\bar{3}) = 4$, so $|\langle \bar{3}\rangle| = 4$.
+Hence $\langle \bar{5}\rangle \times \langle \bar{3}\rangle$ is a subgroup of $\mathbb{Z}_{30}\times\mathbb{Z}_{12}$ of order $6 \times 4 = 24$.</p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>The direct product of two finite cyclic groups $G_1$ and $G_2$ is cyclic $\iff \gcd(|G_1|, |G_2|) = 1$.</li><li>More generally, $G_1 \times G_2 \times \dots \times G_n$ (finite cyclic groups) is cyclic $\iff \gcd(|G_i|, |G_j|) = 1$ for all $i \ne j$.</li></ul></div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $k \mid n$ and define $U_k(n) = \{\bar{x} \in U(n) : x \equiv 1 \pmod k\}$. Show that $U_k(n)$ is a subgroup of $U(n)$.
+</div><p>
+ <strong>Proof:</strong></p>
+<ul class="note-list"><li>Since $1 \equiv 1 \pmod k$, we have $\bar{1} \in U_k(n)$, so $U_k(n) \ne \emptyset$.</li><li>Let $\bar{x}, \bar{y} \in U_k(n)$. Then $x \equiv 1 \pmod k$ and $y \equiv 1 \pmod k$. By congruence properties, $xy \equiv 1 \pmod k$, so $\bar{x}\bar{y} \in U_k(n)$. (Since $U(n)$ is finite, closure implies $U_k(n) \le U(n)$; directly, $x^{-1}\equiv 1 \pmod k$ as well.)</li></ul>
+<p>Hence $U_k(n)$ is a subgroup of $U(n)$.  $\square$</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the elements of $U_5(30)$.
+</div><p>
+ <strong>Solution:</strong> $x \equiv 1 \pmod 5 \implies x = 5y + 1$, giving $1, 6, 11, 16, 21, 26$ modulo $30$. Among these, only those coprime to $30$ belong to $U(30)$:
+\[
+U_5(30) = \{\bar{1},\, \overline{11}\}.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span></p>
+<p> <strong>Group/Ring Homomorphism terminology:</strong> For a homomorphism $f: G_1 \to G_2$, $f(a*b) = f(a)\circ f(b)$:</p>
+<ul class="note-list"><li><em>epimorphism</em>: $f$ is onto (surjective);</li><li><em>monomorphism</em>: $f$ is one-one (injective);</li><li><em>isomorphism</em>: $f$ is bijective;</li><li><em>automorphism</em>: isomorphism with $G_1 = G_2$.</li></ul>
+<div class="thm-box"><strong>Theorem (First Isomorphism Theorem).</strong> Let $f: G \to G'$ be a homomorphism. Then
+\[
+\frac{G}{\ker f} \cong f(G).
+\]</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the units of $\mathbb{Z}[i] = \{a + ib : a,b \in \mathbb{Z}\}$.
+</div><p>
+ <strong>Solution:</strong> Let $a+ib \in \mathbb{Z}[i]$ be a unit. Then there exists $c+id \in \mathbb{Z}[i]$ such that $(a+ib)(c+id) = 1$. Taking the squared modulus gives
+\[
+(a^2+b^2)(c^2+d^2) = 1.
+\]
+Since $a,b,c,d \in \mathbb{Z}$, we have $a^2+b^2 = \pm 1$; since $a^2+b^2 \ge 0$, we must have $a^2+b^2 = 1$ (note: manuscript has a clerical typo “$a^2+b^2=0$”). Hence either $(a=\pm 1, b=0)$ or $(a=0, b=\pm 1)$. Thus the units of $\mathbb{Z}[i]$ are $\pm 1, \pm i$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the units of $\mathbb{Z}[i\sqrt{3}] = \{a + i\sqrt{3}\,b : a,b \in \mathbb{Z}\}$.
+</div><p>
+ <strong>Solution:</strong> If $(a+ib\sqrt{3})(c+id\sqrt{3}) = 1$, then $(a^2+3b^2)(c^2+3d^2) = 1$, so $a^2+3b^2 = 1$. If $b \ne 0$ then $3b^2 \ge 3 &gt; 1$, impossible in $\mathbb{Z}$ (manuscript notes $a=0 \implies b = \pm 1/\sqrt{3}\notin\mathbb{Z}$). Thus $b=0$ and $a=\pm 1$. The units are $\pm 1$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $R$ be a commutative ring with unity, and let $a,b \in R$. If $a$ is a unit and $b^2 = 0$, show that $a+b$ is a unit.
+</div><p>
+ <strong>Proof:</strong> Since $a$ is a unit, there exists $u \in R$ such that $au = 1$. Consider $u - bu^2 \in R$:
+\[
+(a+b)(u - bu^2) = au + bu - abu^2 - u^2 b^2 = 1 + bu - bu - 0 = 1,
+\]
+since $abu^2 = (au)bu = bu$ and $b^2 = 0$. Thus $a+b$ is a unit.  $\square$</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find all units of $C[0,1]$.
+</div><p>
+ <strong>Solution:</strong> Let $f \in C[0,1]$ be a unit. Then there exists $g \in C[0,1]$ such that $f(x)g(x) = 1$ for all $x \in [0,1]$. If $f(x_0) = 0$ for some $x_0 \in [0,1]$, then $f(x_0)g(x_0) = 0 \ne 1$, contradiction. Conversely, if $f(x)\ne 0$ everywhere on $[0,1]$, then $g(x)=1/f(x)\in C[0,1]$. Thus $f$ is a unit iff $f(x) \ne 0$ for all $x \in [0,1]$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find all units of $M_2(\mathbb{Z})$.
+</div><p>
+ <strong>Solution:</strong> $A = \begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix} \in M_2(\mathbb{Z})$ is invertible in $M_2(\mathbb{Z})$ iff $\det(A)$ is a unit in $\mathbb{Z}$, i.e. $|A| = \pm 1$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+In a commutative ring with unity, show that the sum of a unit element and a nilpotent element is always a unit.
+</div><p>
+ <em>(Manuscript leaves the proof blank; note that if $u$ is a unit and $b^n=0$, then $1 + u^{-1}b$ has inverse $\sum_{k=0}^{n-1}(-u^{-1}b)^k$, so $u+b = u(1+u^{-1}b)$ is a unit.)</em></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span></p>
+<div class="thm-box"><strong>Definition (Direct Product of Rings).</strong> Let $(R_1, +_1, \cdot_1)$ and $(R_2, +_2, \cdot_2)$ be two rings. Their direct product is $R_1 \times R_2 = \{(x,y) : x\in R_1,\, y\in R_2\}$ with operations
+$$\begin{aligned}
+(x,y) + (z,w) &amp;= (x +_1 z,\ y +_2 w), \\
+(x,y) \cdot (z,w) &amp;= (x \cdot_1 z,\ y \cdot_2 w).
+\end{aligned}$$</div>
+<p>  For nonzero $r_1 \in R_1$ and $r_2 \in R_2$, $(r_1, 0_{R_2})\cdot(0_{R_1}, r_2) = (0_{R_1}, 0_{R_2})$, so $R_1 \times R_2$ always contains zero divisors. For instance, $\mathbb{Z}_2$ and $\mathbb{Z}_3$ have no zero divisors, yet $\mathbb{Z}_2 \times \mathbb{Z}_3$ contains zero divisors.</p>
+<div class="thm-box"><strong>Definition (Subring).</strong> A subgroup $S$ of $(R,+)$ is a <em>subring</em> of $(R,+,\cdot)$ if it is closed under multiplication. Subring test: $S\ne\emptyset$ is a subring $\iff$ for all $a,b \in S$,
+
+
+<ol class="note-list"><li>$a - b \in S$,   (ii) $ab \in S$.</li></ol></div>
+<div class="thm-box"><strong>Definition (Subfield).</strong> A non-empty subset $S$ of a field $F$ (with $|S|\ge 2$) is a <em>subfield</em> $\iff$ for all $a,b\in S$,
+
+
+<ol class="note-list"><li>$a - b \in S$,   (ii) $ab^{-1} \in S$ (for $b \ne 0_F$).</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> (1) $2\mathbb{Z}$ is a subring of $\mathbb{Z}$.  (2) $m\mathbb{Z}$ is a subring of $\mathbb{Z}$.  (3) $\mathbb{Z}$ is a subring of $\mathbb{Q}$.  (4) $\mathbb{Q}$ is a subring of $\mathbb{R}$, and $\mathbb{Q}[\sqrt{2}] = \{a + \sqrt{2}\,b : a,b\in\mathbb{Q}\}$.  (5) $\mathbb{Q}[\sqrt{2}]$ is a subring of $\mathbb{R}$.  (6) $\mathbb{R}$ is a subring of $\mathbb{C}$ (up to isomorphism via $x \mapsto (x,0)$). Thus
+\[
+2\mathbb{Z} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{Q}[\sqrt{2}] \subset \mathbb{R} \subset \mathbb{C}.
+\]</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+How many cyclic groups are there up to isomorphism?
+</div><p>
+ <strong>Answer:</strong> For finite order $n$: $G \cong \mathbb{Z}_n$. For infinite order: $G \cong \mathbb{Z}$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span></p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>Every cyclic group of order $n$ is isomorphic to $\mathbb{Z}_n$.</li><li>If $R$ is a ring, then $M_2(R)$ is a ring.</li></ul></div>
+<p> <strong>Comparison of groups of order $4$:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$G_1 = \{1,-1,i,-i\}$</th><th>$(\mathbb{Z}_4,+)=\{\bar{0},\bar{1},\bar{2},\bar{3}\}$</th><th>$V = K_4 = \{e,a,b,c\}$</th></tr><tr><td>$o(1)=1,\ o(-1)=2$</td><td>$o(\bar{0})=1,\ o(\bar{2})=2$</td><td>$o(e)=1,\ o(a)=2$</td></tr><tr><td>$o(i)=4,\ o(-i)=4$</td><td>$o(\bar{1})=4,\ o(\bar{3})=4$</td><td>$o(b)=2,\ o(c)=2$</td></tr><tr><td><em>Isomorphic (cyclic)</em></td><td><em>(not cyclic)</em></td></tr></table></div>
+<div class="thm-box"><strong>Theorem (Cayley's Theorem).</strong> Every finite group of order $n$ is isomorphic to a subgroup of $S_n$.</div>
+<p>  Here $|S_n| = n!$, and $S_n$ is the set of all permutations on $I_n = \{1,2,\dots,n\}$. For $|G|=n$, $G \cong T$ for some subgroup $T \le S_n$.</p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig1.svg" alt="Figure 1 in Abstract Algebra Part I" width="396" height="103" loading="lazy" decoding="async"></figure><p>For $\sigma \in S_3$ shown above: $\sigma(1)=3,\ \sigma(2)=1,\ \sigma(3)=2$, i.e.
+\[
+\sigma = \begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 3 &amp; 1 &amp; 2 \end{pmatrix}.
+\]
+In the proof of Cayley's theorem, for each $a \in G$ define $\tau_a : G \to G$ by $\tau_a(g) = ag$. Then $\tau_a$ is a bijection, so $\tau_a \in A(G) \cong S_n$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Examples of subfields:
+</div>
+<ol class="note-list"><li>$\mathbb{R}$ is a subfield of $\mathbb{C}$.</li><li>$\mathbb{Q}$ is a subfield of $\mathbb{R}$.</li><li>$\mathbb{Q}(\sqrt{2})$ is a subfield of $\mathbb{R}$.</li><li>$\mathbb{Z}$ is <em>not</em> a subfield of $\mathbb{R}$.</li></ol>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find all subfields of $\mathbb{Z}_p$, where $p$ is prime.
+</div><p>
+ <strong>Solution:</strong> By Lagrange's theorem, the only divisors of $p$ are $1$ and $p$. $\{0\}$ is not a subfield. Thus $\mathbb{Z}_p$ is the only subfield of $\mathbb{Z}_p$.</p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>There does not exist any proper subfield of $\mathbb{Q}$.</li><li>$\mathbb{Q}(\sqrt{2},\sqrt{3}) = \{a + b\sqrt{2} + c\sqrt{3} + d\sqrt{6} : a,b,c,d \in \mathbb{Q}\}$ is a subfield of $\mathbb{R}$. <em>(Clerical fix: manuscript writes $\{a+b\sqrt{2}+3\sqrt{3} : a,b,c\in\mathbb{Q}\}$, omitting the $d\sqrt{6}$ term and typing $3$ for $c$.)</em></li></ul></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $m, n$ be two relatively prime positive integers. Then $U(mn) \cong U(m) \times U(n)$. In general, for pairwise coprime $m_1, \dots, m_k$,
+\[
+U(m_1 m_2 \cdots m_k) \cong U(m_1) \times U(m_2) \times \dots \times U(m_k).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi: U(mn) \to U(m) \times U(n)$ by $\phi(a) = (a \bmod m,\ a \bmod n)$.
+
+
+<ul class="note-list"><li><em>Well-defined:</em> If $a \in U(mn)$, then $\gcd(a,mn)=1 \implies \gcd(a,m)=1$ and $\gcd(a,n)=1$, so $\phi(a) \in U(m) \times U(n)$.</li><li><em>Homomorphism:</em>
+\[
+\phi(ab) = (ab \bmod m,\ ab \bmod n) = (a \bmod m,\ a \bmod n)(b \bmod m,\ b \bmod n) = \phi(a)\phi(b).
+\]</li><li><em>One-one:</em> If $\phi(a) = \phi(b)$, then $a \equiv b \pmod m$ and $a \equiv b \pmod n$. Since $\gcd(m,n)=1$, $a \equiv b \pmod{mn}$.</li><li><em>Onto:</em> Follows from the Chinese Remainder Theorem (both groups also have equal cardinality $\varphi(mn)=\varphi(m)\varphi(n)$).</li></ul>
+
+
+Hence $U(mn) \cong U(m) \times U(n)$. <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span></p>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$U(4) = \{\bar{1},\bar{3}\} \cong \mathbb{Z}_2$.</li><li>$U(8) = \{\bar{1},\bar{3},\bar{5},\bar{7}\} \cong K_4 \cong \mathbb{Z}_2 \times \mathbb{Z}_2$, since $o(\bar{3})=o(\bar{5})=o(\bar{7})=2$.</li></ol></div>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>$U(2^n) \cong \mathbb{Z}_2 \times \mathbb{Z}_{2^{n-2}}$ for $n \ge 3$. <em>(Clerical fix: manuscript writes $\mathbb{Z}_2 \times \mathbb{Z}_{2^{n-1}}$, which has order $2^n$ instead of $|U(2^n)| = 2^{n-1}$.)</em></li><li>$U(p^n) \cong \mathbb{Z}_{p^n - p^{n-1}}$ for odd prime $p$. <em>(Clerical fix: manuscript writes $\mathbb{Z}_{p - p^{n-1}}$.)</em></li></ul></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $H$ and $K$ be two subgroups of a group $G$. Then $HK = \{hk : h\in H,\ k\in K\}$ is a subgroup of $G$ if and only if $HK = KH$.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>In $G = S_3$, take $H = \langle (12) \rangle$ and $K = \langle (13) \rangle$. Then
+\[
+HK = \{e,\, (12),\, (13),\, (132)\}, \qquad KH = \{e,\, (13),\, (12),\, (123)\}.
+\]
+Since $HK \ne KH$, $HK$ is not a subgroup of $S_3$. (Also $|S_3|=6$, $|HK|=4$, and $4\nmid 6$.)</li><li>In $G = S_3$, take $K' = \langle (123)\rangle = \{e,(123),(132)\}$ and $H = \langle (12)\rangle$. Then $HK' = S_3 = K'H$, so $HK'$ is a subgroup of $S_3$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span></p>
+<div class="thm-box"><strong>Definition (Internal Direct Product).</strong> Let $H, K$ be two subgroups of a group $G$. $G$ is said to be the <em>internal direct product</em> of $H$ and $K$ if:
+
+
+<ol class="note-list"><li>$G = HK$;</li><li>$H \cap K = \{e\}$;</li><li>$hk = kh$ for all $h \in H,\ k \in K$.</li></ol></div>
+<ul class="note-list"><li>If one of $H, K$ is normal in $G$, then $HK$ is a subgroup of $G$.</li><li>If both $H$ and $K$ are normal in $G$, then $HK \trianglelefteq G$.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> Let $H, K$ be two subgroups of $G$. Then $G$ is an internal direct product of $H$ and $K$ if and only if:
+
+
+<ol class="note-list"><li>$G = HK$;</li><li>$H \trianglelefteq G$ and $K \trianglelefteq G$;</li><li>$H \cap K = \{e\}$.</li></ol></div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+If $G$ is the internal direct product of $H$ and $K$, show that $\phi: G \to H \times K$ given by $\phi(g) = (h,k)$ (where $g = hk$) is an isomorphism.
+</div><p>
+ <strong>Proof:</strong> Let $g_1 = h_1 k_1$ and $g_2 = h_2 k_2$ with $h_1,h_2\in H$ and $k_1,k_2\in K$.</p>
+<ul class="note-list"><li><em>Homomorphism:</em> Using $k_1 h_2 = h_2 k_1$,
+\[
+\phi(g_1 g_2) = \phi\bigl((h_1 k_1)(h_2 k_2)\bigr) = \phi\bigl((h_1 h_2)(k_1 k_2)\bigr) = (h_1 h_2, k_1 k_2) = (h_1, k_1)(h_2, k_2) = \phi(g_1)\phi(g_2).
+\]</li><li><em>One-one:</em> $\phi(g_1) = \phi(g_2) \implies (h_1,k_1)=(h_2,k_2) \implies h_1=h_2$ and $k_1=k_2 \implies g_1 = g_2$.</li><li><em>Onto:</em> For any $(h,k) \in H\times K$, $hk \in G$ satisfies $\phi(hk) = (h,k)$.</li></ul>
+<p>Thus $\phi$ is an isomorphism, i.e. $G \cong H \times K$.  $\square$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Give an example such that $G \cong H \times K$, yet $G$ is not an internal direct product of $H, K$.
+</div>
+<ul class="note-list"><li>$\mathbb{Z} \not\cong \mathbb{Z} \times \mathbb{Z}$: Suppose $(a,b)$ generates $\mathbb{Z}\times\mathbb{Z}$. Whether $a=b$ or $a\ne b$, no integer multiple $m(a,b)$ can generate all of $\mathbb{Z}\times\mathbb{Z}$ (e.g. if $a=b$, $(2,3)$ is not reached; in general, $\mathbb{Z}$ is cyclic while $\mathbb{Z}\times\mathbb{Z}$ is not cyclic).</li><li>$(\mathbb{Z},+) \not\cong m\mathbb{Z} \times n\mathbb{Z}$ (see p. 20).</li><li>$D_4 = \langle a,b : o(a)=4,\ o(b)=2,\ a^3b = ba \rangle$ has $8$ elements, with $|\langle a\rangle|=4$ and $|\langle b\rangle|=2$. Check whether $D_4 \cong \langle a\rangle \times \langle b\rangle$: <em>No</em> (see p. 19).</li><li>Check whether: (i) $(\mathbb{R}^*,\cdot) \cong (\mathbb{R}^*,\cdot)\times(\mathbb{R}^*,\cdot)$ (No, see p. 19); (ii) $\mathbb{R}^* \cong \mathbb{R}^+ \times \{1,-1\}$ (Yes); (iii) $\mathbb{R}^* \cong \mathbb{R}^+ \times \mathbb{Z}_2$ (Yes).</li><li>$U(105) \cong U(21) \times U(5) \cong U(5) \times U(21)$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span></p>
+<div class="thm-box thm-question"><strong>Question (Non-decomposability of $D_4, Q_8, \mathbb{R}^*, S_3$).</strong> 
+<ol class="note-list"><li>$D_4 = \langle a,b : o(a)=4,\ o(b)=2,\ a^3b = ba\rangle$, $H=\langle a\rangle$, $K=\langle b\rangle$:
+  $D_4$ is <em>not</em> commutative, whereas $H \times K \cong \mathbb{Z}_4 \times \mathbb{Z}_2$ is commutative. Also $D_4 = HK$, but $ba = a^3b \ne ab$ (condition (iii) fails). Hence $D_4 \not\cong H \times K$.</li><li>$Q_8 = \langle a,b : o(a)=4,\ o(b)=4,\ a^2=b^2,\ a^3b=ba\rangle = \{e,a,a^2,a^3,b,a^2b,ab,a^3b\}$. For any two proper subgroups of order $4$, $H\cap K = \{e,a^2\} \ne \{e\}$ (condition (ii) fails). Hence $Q_8$ is not an internal direct product $H \times K$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig2.svg" alt="Figure 2 in Abstract Algebra Part I" width="652" height="195" loading="lazy" decoding="async"></figure></li><li>$\mathbb{R}^* \not\cong \mathbb{R}^* \times \mathbb{R}^*$: In $\mathbb{R}^*$, there are only $2$ elements of finite order ($1$ and $-1$). In $\mathbb{R}^*\times\mathbb{R}^*$, there are $4$ elements of finite order: $(1,1),\ (1,-1),\ (-1,1),\ (-1,-1)$.</li><li>$S_3 \not\cong H \times K$: From the lattice above, $S_3$ is non-abelian while $\langle(12)\rangle \times \langle(123)\rangle \cong \mathbb{Z}_2\times\mathbb{Z}_3$ is abelian.</li></ol>
+</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span></p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+<ol class="note-list"><li>For any two proper nonzero subgroups $m\mathbb{Z}, n\mathbb{Z}$ of $\mathbb{Z}$, $m\mathbb{Z}\cap n\mathbb{Z}$ contains all common multiples of $m$ and $n$, so $m\mathbb{Z}\cap n\mathbb{Z} \ne \{0\}$. Thus $\mathbb{Z} \not\cong m\mathbb{Z} \times n\mathbb{Z}$ (internally).</li><li>$(\mathbb{Q},+) \not\cong H \times K$: Suppose $H,K$ are nonzero proper subgroups of $(\mathbb{Q},+)$. Pick nonzero $\frac{m}{n} \in H$ and $\frac{a}{b} \in K$ ($m,n,a,b \in \mathbb{Z}\setminus\{0\}$). By additive closure,
+\[
+ma = n a \cdot \frac{m}{n} \in H \quad\text{and}\quad ma = mb \cdot \frac{a}{b} \in K.
+\]
+Hence $0 \ne ma \in H \cap K$, so $H \cap K \ne \{0\}$. Thus $(\mathbb{Q},+)$ cannot be written as an internal direct product $H \times K$.</li></ol>
+</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find $|\operatorname{Aut}(\mathbb{Z}_2 \times \mathbb{Z}_2)|$.
+</div><p>
+ <strong>Solution:</strong> $\mathbb{Z}_2 \times \mathbb{Z}_2 \cong K_4 = \{e,a,b,c\}$, where $ab=c,\ ca=b,\ bc=a$. Every automorphism of $K_4$ must fix the identity $e$, and any permutation of the three non-identity elements $\{a,b,c\}$ preserves the multiplication table.</p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig3.svg" alt="Figure 3 in Abstract Algebra Part I" width="196" height="130" loading="lazy" decoding="async"></figure><p>Therefore $\operatorname{Aut}(\mathbb{Z}_2\times\mathbb{Z}_2) \cong \operatorname{Aut}(K_4) \cong S_3$, and
+\[
+|\operatorname{Aut}(\mathbb{Z}_2 \times \mathbb{Z}_2)| = 3! = 6.
+\]</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+In $S_3$, let $\sigma = (a\;b)$ and $\sigma' = (a\;b\;c)$. Show that $S_3$ is non-commutative.
+</div><p>
+ <strong>Solution:</strong> Using right-to-left composition:
+\[
+\sigma\sigma' = \begin{pmatrix}a&amp;b&amp;c\\a&amp;c&amp;b\end{pmatrix} = (b\;c), \qquad
+\sigma'\sigma = \begin{pmatrix}a&amp;b&amp;c\\c&amp;b&amp;a\end{pmatrix} = (a\;c).
+\]
+Since $\sigma\sigma' \ne \sigma'\sigma$, $S_3$ is non-commutative.</p>
+<h4 class="note-h3">Group Actions ($G$-Sets), Ideals, Correspondence Theorem, Class Equation &amp; Burnside's Theorem</h4>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 21</span></p>
+<div class="thm-box"><strong>Definition ($G$-Set / Left Group Action).</strong> Let $G$ be a group and $S$ be a non-empty set (not necessarily equal to $G$). A <em>left action</em> of $G$ on $S$ is a map $(\cdot): G \times S \to S$, $(g,a) \mapsto g\cdot a$, satisfying:
+
+
+<ol class="note-list"><li>$g_1 \cdot (g_2 \cdot a) = (g_1 g_2) \cdot a$ for all $g_1,g_2 \in G$ and $a \in S$;</li><li>$e \cdot a = a$ for all $a \in S$.</li></ol>
+
+
+In this case we say that $G$ <em>acts on</em> $S$, and $S$ is called a <em>$G$-set</em>. Note that $S = \{g\cdot a : g\in G,\, a\in S\}$.</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Define a relation $\rho$ on a $G$-set $S$ by $a \rho b \iff b = ga$ for some $g \in G$. Show that $\rho$ is an equivalence relation.
+</div><p>
+ <strong>Proof:</strong></p>
+<ol class="note-list"><li><em>Reflexive:</em> $a = e\cdot a$ for all $a \in S$, so $a\rho a$.</li><li><em>Symmetric:</em> $a\rho b \implies b = ga$ for some $g\in G \implies g^{-1}b = a \implies b\rho a$.</li><li><em>Transitive:</em> $a\rho b$ and $b\rho c \implies b = g_1 a$ and $c = g_2 b$ for some $g_1,g_2\in G$. Then $c = g_2(g_1 a) = (g_2 g_1)a$ with $g_2 g_1 \in G$, so $a\rho c$.</li></ol>
+<p>Hence $\rho$ is an equivalence relation on $S$.  $\square$</p>
+<div class="thm-box"><strong>Note (Orbit of $a$).</strong> The equivalence class of $a \in S$ under $\rho$ is called the <em>orbit</em> of $a$:
+\[
+[a]_\rho = \{x \in S : x \rho a\} = \{x \in S : x = ga \text{ for some } g \in G\} = \{ga : g \in G\}.
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span></p>
+<p>  The orbits partition $S$: $S = \bigcup_{a} [a]$. If $S$ is finite, $|S| = \sum_{a} |[a]|$ (summing over distinct orbits).</p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>If $S$ is a $G$-set and $H \le G$, then $S$ is also an $H$-set (converse need not hold).</li><li>If $b \in [a]$ (i.e. $b = g_1 a$), then $[b] = [a]$.</li></ul></div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Show that for any $a \in S$, $G_a = \{g \in G : ga = a\}$ is a subgroup of $G$.
+</div><p>
+ <strong>Proof:</strong></p>
+<ol class="note-list"><li>$e \in G_a$ since $ea = a$, so $G_a \ne \emptyset$.</li><li>Let $g_1, g_2 \in G_a$. Then $g_1 a = a$ and $g_2 a = a \implies g_2^{-1}a = a$. Thus
+\[
+(g_1 g_2^{-1})a = g_1(g_2^{-1}a) = g_1 a = a,
+\]
+so $g_1 g_2^{-1} \in G_a$.</li></ol>
+<p>Hence $G_a \le G$. This subgroup is called the <em>isotropy group</em> or <em>stabilizer</em> of $a$.  $\square$</p>
+<p>  Let $T = \{gG_a : g \in G\}$ denote the collection of all left cosets of $G_a$ in $G$. Recall from Lagrange's theorem that the index is $[G:H] = |G|/|H|$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span></p>
+<div class="thm-box"><strong>Theorem (Orbit-Stabilizer Theorem).</strong> For any $a \in S$, $|[a]| = [G : G_a]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : T \to [a]$ by $\phi(gG_a) = ga$.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig4.svg" alt="Figure 4 in Abstract Algebra Part I" width="576" height="133" loading="lazy" decoding="async"></figure><ul class="note-list"><li><em>Well-defined and one-one:</em>
+\[
+\phi(g_1 G_a) = \phi(g_2 G_a) \iff g_1 a = g_2 a \iff g_2^{-1} g_1 a = a \iff g_2^{-1} g_1 \in G_a \iff g_1 G_a = g_2 G_a.
+\]</li><li><em>Onto:</em> For any $y \in [a]$, there exists $g \in G$ with $y = ga = \phi(gG_a)$.</li></ul>
+
+
+Thus $\phi$ is a bijection, so $|[a]| = |T| = [G : G_a]$. <span class="qed">□</span></div>
+<p>  Choosing a set $A = \{a_1, a_2, \dots, a_r\}$ of one representative from each distinct orbit, we have the disjoint union $S = [a_1] \cup [a_2] \cup \dots \cup [a_r]$ and
+\[
+|S| = \sum_{a \in A} |[a]| = \sum_{a \in A} [G : G_a].
+\]</p>
+<div class="thm-box"><strong>Example ($I_3$ as an $S_3$-set).</strong> Let $I_3 = \{1,2,3\}$ and $S_3 = \{e, (12), (13), (23), (123), (132)\}$ act by $\sigma \cdot x = \sigma(x)$.
+Then $[1] = [2] = [3] = I_3$. (For instance, $(12)(1)=2$, $(23)(1)=1$, $(13)(1)=3$.)</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 24</span></p>
+<p>  Continuing the $I_3$ example, the stabilizers are:
+$$\begin{aligned}
+G_1 &amp;= \{\sigma \in S_3 : \sigma(1)=1\} = \{e,\, (23)\}, \\
+G_2 &amp;= \{e,\, (13)\}, \qquad G_3 = \{e,\, (12)\}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Note.</strong> If $G$ is an abelian group acting on itself by left multiplication, then for every $a \in G$, $G_a = \{g\in G : ga=a\} = \{e\}$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $S$ be a $G$-set. Then there exists a homomorphism $\phi : G \to A(S)$, where $A(S)$ is the group of all permutations (bijections) on $S$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For each $g \in G$, define $\tau_g : S \to S$ by $\tau_g(a) = ga$.
+
+
+<ul class="note-list"><li><em>One-one:</em> $\tau_g(a_1) = \tau_g(a_2) \implies g a_1 = g a_2 \implies g^{-1}(ga_1) = g^{-1}(ga_2) \implies ea_1 = ea_2 \implies a_1 = a_2$.</li><li><em>Onto:</em> For any $y \in S$, $g^{-1}y \in S$ satisfies $\tau_g(g^{-1}y) = g(g^{-1}y) = ey = y$.</li></ul>
+
+
+Thus $\tau_g \in A(S)$. Define $\phi : G \to A(S)$ by $\phi(g) = \tau_g$.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig5.svg" alt="Figure 5 in Abstract Algebra Part I" width="169" height="92" loading="lazy" decoding="async"></figure><span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span></p>
+<p> <em>Proof (continued):</em> For any $a \in S$ and $g_1, g_2 \in G$:
+\[
+(\tau_{g_1}\tau_{g_2})(a) = \tau_{g_1}\bigl(\tau_{g_2}(a)\bigr) = \tau_{g_1}(g_2 a) = g_1(g_2 a) = (g_1 g_2)a = \tau_{g_1 g_2}(a).
+\]
+Hence $\tau_{g_1}\tau_{g_2} = \tau_{g_1 g_2}$, i.e. $\phi(g_1 g_2) = \phi(g_1)\phi(g_2)$. Thus $\phi$ is a homomorphism.  $\square$</p>
+<div class="thm-box"><strong>Note (Application: Left Coset Action).</strong> Let $H \le G$ and $S = \{aH : a \in G\}$. Define $(\cdot): G \times S \to S$ by $g \cdot (aH) = (ga)H$. Then $S$ is a $G$-set.</div>
+<div class="thm-box"><strong>Definition (Ideal of a Ring).</strong> A subring $I$ of a ring $R$ is called an <em>ideal</em> of $R$ if for every $r \in R$ and $a \in I$, both $ra \in I$ and $ar \in I$. Equivalently ($I\ne\emptyset$):
+
+
+<ol class="note-list"><li>$a - b \in I$ for all $a,b \in I$;</li><li>$rs, sr \in I$ for all $s \in I$ and $r \in R$.</li></ol></div>
+<p>  Example of a subring that is not an ideal: in $R = M_{2\times 2}(\mathbb{R})$, $S = \left\{\begin{pmatrix}a&amp;0\\0&amp;0\end{pmatrix} : a\in\mathbb{R}\right\}$ is a subring.</p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig6.svg" alt="Figure 6 in Abstract Algebra Part I" width="448" height="92" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Note.</strong> <ol class="note-list"><li>In any ring $R$, $\{0\}$ and $R$ are always ideals (the trivial ideals).</li><li>All ideals of $(\mathbb{Z},+,\cdot)$ are of the form $m\mathbb{Z}$ for $m \in \mathbb{Z}^+ \cup \{0\}$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 26</span></p>
+<div class="thm-box"><strong>Note (Principal Ideals, Sums, Products, and Quotient Rings).</strong> <ol class="note-list"><li>Let $R$ be a commutative ring and $a \in R$. Then $\{ra + na : r \in R,\ n \in \mathbb{Z}\}$ is an ideal of $R$. (Manuscript writes $n\in\mathbb{N}$.)</li><li>If $R$ is a commutative ring with unity ($\text{CRU}$), then $Ra = \langle a \rangle = \{ra : r \in R\}$ is the <em>principal ideal generated by $a$</em>. In $\mathbb{Z}$: $\langle 2 \rangle = 2\mathbb{Z}$, $\langle m \rangle = m\mathbb{Z}$.</li><li>If $A$ and $B$ are ideals in a $\text{CRU}$ $R$, then:
+  
+
+<ol class="note-list"><li>$A + B = \{a + b : a \in A,\ b \in B\}$;</li><li>$AB = \{a_1 b_1 + a_2 b_2 + \dots + a_n b_n : a_i \in A,\ b_i \in B,\ n\in\mathbb{N}\}$.</li></ol></li></ol></div>
+<div class="thm-box"><strong>Example (Quotients of $\mathbb{Z}[i).</strong> $]
+In $\mathbb{Z}[i]$, let $I = \langle 1+i \rangle = {(a+bi)(1+i) : a,b\in\mathbb{Z}}$. Since $2 = (1+i)(1-i) \in I$, dividing $a = 2q_1 + r_1$ and $b = 2q_2 + r_2$ with $r_1, r_2 \in {0,1}$ gives
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+The manuscript writes $\mathbb{Z}[i]/\langle 1+i\rangle = {r_1 + r_2 i + I : r_1, r_2 \in {0,1}}$ and states “order of this set is $4$.”
+<div class="thm-box thm-remark"><strong>Remark (<strong>Important Mathematical Correction</strong>).</strong> 
+Since $1+i \in I$, we have $i \equiv -1 \equiv 1 \pmod{\langle 1+i\rangle}$ (as $2 \in I$). Thus
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Hence the four cosets collapse to just two distinct cosets: $\mathbb{Z}[i]/\langle 1+i\rangle = {0+I,  1+I} \cong \mathbb{Z}_2$, so its order is <strong>2</strong>, not 4! (In general, $|\mathbb{Z}[i]/\langle a+bi\rangle| = a^2+b^2$, so for $I = \langle 2+2i\rangle$ below, the order is $2^2+2^2 = 8$, not $16$.)
+</div><p>
+Similarly, for $\mathbb{Z}[i]/\langle 2+2i\rangle$, the manuscript notes that $2(1+i)(1-i) = 4 \in \langle 2+2i\rangle$ is the least positive integer in the ideal, and writes ${r_1+r_2 i + I : r_1,r_2\in{0,1,2,3}}$ (which contains redundant cosets since $2+2i\in I$).</p></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 27</span></p>
+<p>  Recall the homomorphism $\phi: G \to A(S)$ with $\phi(g) = \tau_g$ where $\tau_g(a) = ga$:</p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig7.svg" alt="Figure 7 in Abstract Algebra Part I" width="516" height="133" loading="lazy" decoding="async"></figure><p>  Here $\ker\phi \trianglelefteq G$, and for $H \le K \le G$, $K/H \trianglelefteq G/H \iff K \trianglelefteq G$.</p>
+<div class="thm-box"><strong>Theorem (Correspondence Theorem).</strong> Let $f: G \to G'$ be an epimorphism. Then there is a one-to-one correspondence $\phi: L \to M$ between the set $L$ of all subgroups of $G$ containing $\ker f$ and the set $M$ of all subgroups of $G'$.</div>
+<p>  For the natural homomorphism $f: G \to G/H$, $f(a)=aH$, $\ker f = H$: each $K \supseteq H$ corresponds to a subgroup $T = K/H$ of $G/H$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $H \le G$ and $S = \{aH : a \in G\}$. Show that $S$ is a $G$-set, and if $\phi: G \to A(S)$ is the induced homomorphism, prove that $\ker\phi \subseteq H$.
+</div><p>
+ <strong>Proof (continued on p. 28):</strong>
+$$\begin{aligned}
+\ker\phi &amp;= \{g \in G : \phi(g) = i\} = \{g \in G : \tau_g = i\} \\
+         &amp;= \{g \in G : gaH = aH \text{ for all } a \in G\}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 28</span></p>
+<p>  Therefore
+\[
+\ker\phi = \{g \in G : a^{-1}ga \in H \text{ for all } a \in G\}.
+\]
+In particular, taking $a = e$ gives $gH = H$, hence $g \in H$. Thus $\ker\phi \subseteq H$.  $\square$</p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>$xHx^{-1} = \{xhx^{-1} : h \in H\}$ is a conjugate subgroup of $H$.</li><li>$N_G(H) = \{g \in G : gHg^{-1} = H\}$ is the <em>normalizer</em> of $H$ in $G$ (the largest subgroup of $G$ in which $H$ is normal).</li><li>All subgroups of $Q_8$ are normal.</li></ul></div>
+<div class="thm-box"><strong>Definition (Simple Group).</strong> A nontrivial group without any proper nontrivial normal subgroups is called a <em>simple group</em>.</div>
+<p> <strong>Examples:</strong> $\mathbb{Z}_7$, $A_5$. <strong>Fact:</strong> There does not exist any simple group of composite order up to $59$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 29</span></p>
+<div class="thm-box"><strong>Proposition (Poincar\'e / Index Theorem).</strong> Let $H \le G$ have index $n = [G:H]$. Then $|G / \ker\phi| = |\phi(G)| \mid n!$, where $\phi: G \to A(S) \cong S_n$ is the left coset action homomorphism. In particular, if $|G| \nmid n!$, then $\ker\phi \ne \{e\}$ (so $G$ is not simple).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $|S| = n$, $|A(S)| = n!$. By the First Isomorphism Theorem, $G/\ker\phi \cong \phi(G) \le A(S)$, so by Lagrange's theorem,
+\[
+\frac{|G|}{|\ker\phi|} = |G/\ker\phi| = |\phi(G)| \mid n!.
+\]
+If $|G| \nmid n!$, then $|\ker\phi| &gt; 1$, so $\ker\phi \ne \{e\}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Properties of the Normalizer).</strong> Let $H$ be a subgroup of a group $G$, and define $N(H) = \{g \in G : gHg^{-1} = H\}$. Then:
+
+
+<ol class="note-list"><li>$H \subseteq N(H)$;</li><li>$N(H)$ is a subgroup of $G$;</li><li>$N(H)$ is the largest subgroup of $G$ in which $H$ is normal;</li><li>$H$ is a normal subgroup of $N(H)$;</li><li>$H \trianglelefteq G \iff N(H) = G$.</li></ol></div>
+<div class="thm-box"><strong>Theorem (Fixed-Point Congruence for $p$-Groups).</strong> Let $S$ be a finite $G$-set, where $G$ is a group of order $p^n$ ($p$ prime). Define $S_0 = \{a \in S : ga = a \text{ for all } g \in G\}$. Then
+\[
+|S| \equiv |S_0| \pmod{p}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For $a \in S_0$, $ga = a$ for all $g \in G$, so $[a] = \{a\}$ (and conversely $[a]=\{a\} \implies a \in S_0$). Letting $A$ be a set of orbit representatives,
+\[
+|S| = \sum_{a \in A} |[a]| = \sum_{a \in S_0} |[a]| + \sum_{a \in A \setminus S_0} |[a]|.
+\]
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+
+  Therefore
+\[
+|S| - |S_0| = \sum_{a \in A \setminus S_0} [G : G_a] = \sum_{a \in A \setminus S_0} \frac{|G|}{|G_a|}.
+\]
+Since $|G| = p^n$ and for $a \notin S_0$ we have $G_a \subsetneq G$, it follows that $|G_a| = p^r$ with $r &lt; n$, so $p \mid [G : G_a]$ for every $a \in A \setminus S_0$. Hence $p \mid (|S| - |S_0|)$, i.e. $|S| \equiv |S_0| \pmod p$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig8.svg" alt="Figure 8 in Abstract Algebra Part I" width="431" height="81" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Corollary (Application).</strong> Suppose $H$ is a finite $p$-subgroup of a group $G$. Let $S = \{aH : a \in G\}$ be the set of left cosets of $H$, with $H$ acting by $h \cdot aH = (ha)H$. Then
+\[
+S_0 = \{aH \in S : haH = aH\ \forall h \in H\} = \{aH \in S : a^{-1}Ha = H\} = \{aH : a \in N(H)\}.
+\]
+Hence $|S_0| = [N(H):H]$, so
+\[
+[N(H) : H] \equiv [G : H] \pmod{p}.
+\]</div>
+<p>  Also note: if $|G|=p^n$ acts on $S$, then $|S_0|=0 \implies p \mid |S|$; contrapositively, $p \nmid |S| \implies |S_0| \ne 0$, so there exists a fixed point $a \in S$ with $ga = a$ for all $g \in G$.</p>
+<div class="thm-box"><strong>Definition (Centre of a Group).</strong> The <em>centre</em> of a group $G$ is
+\[
+Z(G) = \{g \in G : ga = ag \text{ for all } a \in G\}.
+\]</div>
+<p> <strong>Examples:</strong> $Z(S_n) = \{e\}$ for all $n \ge 3$; $Z(K_4) = K_4$. For any abelian group $G$, $Z(G) = G$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 31</span></p>
+<div class="thm-box"><strong>Definition (Centralizer).</strong> Let $G$ be a group and $a \in G$. The <em>centralizer</em> of $a$ in $G$ is
+\[
+C(a) = \{g \in G : ga = ag\}.
+\]</div>
+<ul class="note-list"><li>$Z(G) \subseteq C(a)$ for every $a \in G$.</li><li>$a \in Z(G) \iff C(a) = G$.</li></ul>
+<div class="thm-box"><strong>Definition (Conjugate of an Element).</strong> For $a \in G$, any element of the form $gag^{-1}$ ($g \in G$) is called a <em>conjugate</em> of $a$. Note that $o(a) = o(gag^{-1})$.</div>
+<p> <strong>Conjugation Action:</strong> Define a left action $G \times G \to G$ by $(g,a) \mapsto g\cdot a = gag^{-1}$. Then:</p>
+<ol class="note-list"><li>$G$ is a $G$-set;</li><li>the orbit of $a$ is its <em>conjugacy class</em>: $[a] = \{gag^{-1} : g \in G\} = \operatorname{Cl}(a)$;</li><li>the stabilizer of $a$ is its <em>centralizer</em>: $G_a = \{g \in G : gag^{-1} = a\} = C(a)$;</li><li>by the orbit-stabilizer theorem, $|G| = \sum_{a \in A} |[a]| = \sum_{a \in A} [G : C(a)]$.</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 32</span></p>
+<p>  For $a \in Z(G)$, $[a] = \{gag^{-1} : g\in G\} = \{a\}$, so $|[a]| = 1$. Separating central and non-central orbits yields the <strong>Class Equation of $G$</strong>:
+\[
+\boxed{|G| = |Z(G)| + \sum_{a \notin Z(G)} [G : C(a)]}
+\]
+(where the sum runs over one representative $a$ from each distinct non-central conjugacy class).</p>
+<ul class="note-list"><li>For an abelian group of order $n$: $|G| = |Z(G)| = \underbrace{1+1+\dots+1}_{n\text{ times}}$.</li><li>For $S_3$: $|S_3| = 1 + 2 + 3$.</li><li><em>Exercise:</em> Find the class equations of $D_4, A_4, S_4, Q_8$. (See pp. 37–38 for $S_4$ and $Q_8$.)</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 33</span></p>
+<div class="thm-box"><strong>Note.</strong> If $R_1, R_2$ are rings and $I \trianglelefteq R_1$, $J \trianglelefteq R_2$, then $I \times J$ is an ideal of $R_1 \times R_2$.
+<em>(Exercise: prove or disprove that every ideal of $R_1\times R_2$ is of this form.)</em></div>
+<p>  Notation: $\langle a \rangle = \{ra : r \in R\}$; $\langle a,b \rangle = \{ra + sb : r,s \in R\}$ (in a $\text{CRU}$).</p>
+<p> <strong>Ring Homomorphism:</strong> $\phi: R \to R'$ satisfying $\phi(a+b)=\phi(a)+\phi(b)$ and $\phi(ab)=\phi(a)\phi(b)$.
+Then $\ker\phi = \{x \in R : \phi(x) = 0_{R'}\}$ is an ideal of $R$, and by the First Isomorphism Theorem for rings,
+\[
+R / \ker\phi \cong \phi(R).
+\]</p>
+<div class="thm-box"><strong>Theorem.</strong> A commutative ring with unity $R$ is a field if and only if it has no proper (nonzero) ideals.</div>
+<p>  As a consequence, any ring homomorphism $\phi: F \to F'$ from a field $F$ satisfies either $\ker\phi = \{0_F\}$ ($\phi$ is a monomorphism) or $\ker\phi = F$ ($\phi$ is the zero map). Also note: if $\phi(1)=0$, then $\phi(a)=\phi(a\cdot 1)=\phi(a)\phi(1)=0$ for all $a$.</p>
+<ul class="note-list"><li>$\mathbb{Z}_5 \not\cong \mathbb{Z}_7$ (orders differ).</li><li>$\mathbb{Z}$ and $2\mathbb{Z}$ are isomorphic as additive groups, but <em>not</em> isomorphic as rings (since $1 \notin 2\mathbb{Z}$).</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 34</span></p>
+<div class="thm-box"><strong>Definition (Maximal Ideal).</strong> Let $R$ be a ring. A proper ideal $M$ of $R$ is called a <em>maximal ideal</em> if there does not exist any proper ideal $I$ of $R$ such that $M \subsetneq I \subsetneq R$.</div>
+<p>  Example in $\mathbb{Z}$: if $p\mathbb{Z} \subseteq m\mathbb{Z}$, then $m \mid p \implies m=1$ or $m=p$, so $m\mathbb{Z}=\mathbb{Z}$ or $m\mathbb{Z}=p\mathbb{Z}$.</p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig9.svg" alt="Figure 9 in Abstract Algebra Part I" width="612" height="102" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Theorem.</strong> <ol class="note-list"><li>Let $R$ be a $\text{CRU}$. Then every proper ideal of $R$ is contained in some maximal ideal of $R$. (In a ring without unity this can fail, though $4\mathbb{Z}$ is a maximal ideal of $2\mathbb{Z}$ since there is no ideal strictly between $4\mathbb{Z}$ and $2\mathbb{Z}$.)</li><li>Let $R$ be a $\text{CRU}$. An ideal $M$ of $R$ is maximal if and only if $R/M$ is a field.</li></ol></div>
+<p>  Example: $\phi: \mathbb{Z} \to \mathbb{Z}_6$, $\phi(a) = \bar{a}$ is an epimorphism with $\ker\phi = 6\mathbb{Z}$, so $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}_6$. Also, if $f(R) = R'$ (onto) and $A \trianglelefteq R$, then $f(A) \trianglelefteq R'$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 35</span></p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig10.svg" alt="Figure 10 in Abstract Algebra Part I" width="200" height="116" loading="lazy" decoding="async"></figure><p> <strong>Correspondence Theorem Examples:</strong></p>
+<ul class="note-list"><li>$\phi: \mathbb{Z} \to \mathbb{Z}_6$, $\ker\phi = 6\mathbb{Z}$. Ideals of $\mathbb{Z}$ containing $6\mathbb{Z}$ are $\mathbb{Z}, 2\mathbb{Z}, 3\mathbb{Z}, 6\mathbb{Z}$, mapping to $\mathbb{Z}_6$, $\{\bar{0},\bar{2},\bar{4}\}$, $\{\bar{0},\bar{3}\}$, $\{\bar{0}\}$. Thus $\phi(2\mathbb{Z})$ and $\phi(3\mathbb{Z})$ are the maximal ideals of $\mathbb{Z}_6$.</li><li>$\phi: \mathbb{Z} \to \mathbb{Z}_8$, $\ker\phi = 8\mathbb{Z}$. Ideals of $\mathbb{Z}$ containing $8\mathbb{Z}$ are $\mathbb{Z}, 2\mathbb{Z}, 4\mathbb{Z}, 8\mathbb{Z}$. Hence $\phi(2\mathbb{Z}) = \{\bar{0},\bar{2},\bar{4},\bar{6}\}$ is the unique maximal ideal of $\mathbb{Z}_8$.</li></ul>
+<div class="thm-box"><strong>Definition (Local Ring).</strong> A ring that contains a unique maximal ideal is called a <em>local ring</em>. (For example, $\mathbb{Z}_8$ is a local ring.)</div>
+<div class="thm-box"><strong>Example (Maximal Ideals in $C[0,1).</strong> $]
+In $R = C[0,1]$ with pointwise operations and unity $f(x)\equiv 1$, for each $c \in [0,1]$ the set
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+is a maximal ideal of $C[0,1]$ (it is the kernel of the evaluation epimorphism $f \mapsto f(c) \in \mathbb{R}$). In fact, every maximal ideal of $C[0,1]$ is of this form. (Note: manuscript writes “Every ideal”—precisely, every <em>maximal</em> ideal.)</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 36</span></p>
+<p>  If $R$ is a $\text{CRU}$, $F$ is a field, and $\phi: R \to F$ is an epimorphism, then $R/\ker\phi \cong F$, so $\ker\phi$ is a maximal ideal.</p>
+<div class="thm-box"><strong>Theorem (Burnside's Theorem).</strong> Suppose $S$ is a non-empty finite set and $G$ is a finite group acting on $S$. Then the number of orbits of $G$ on $S$ is
+\[
+\frac{1}{|G|} \sum_{g \in G} F(g),
+\]
+where $F(g) = |\{a \in S : ga = a\}|$ is the number of elements of $S$ fixed by $g$.</div>
+<p> <strong>Conjugacy in $S_n$ ($n \ge 3$):</strong></p>
+<ol class="note-list"><li>$Z(S_n) = \{e\}$ for all $n \ge 3$.</li><li>Two $r$-cycles are conjugate in $S_n$ if and only if they have the same length. (e.g. $(124)$ and $(357)$ are conjugate; $(124)$ and $(2578)$ are not.)</li><li>The number of $r$-cycles in $S_n$ is $\frac{1}{r}\,{^n P_r}$.</li><li>For $\sigma = (a_1 a_2 \dots a_r) \in S_n$ and any $\pi \in S_n$, $\pi\sigma\pi^{-1} = (\pi(a_1)\,\pi(a_2)\,\dots\,\pi(a_r))$.</li><li>Two permutations in $S_n$ are conjugate if and only if they have the same cycle type.</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 37</span></p>
+<ol class="note-list"><li>If $\sigma \in S_n$ consists of $k_i$ disjoint $m_i$-cycles (for distinct lengths $m_1, \dots, m_t$, including $1$-cycles if any), then the number of conjugates of $\sigma$ in $S_n$ is
+\[
+|\operatorname{Cl}(\sigma)| = \frac{n!}{(k_1!\, m_1^{k_1})(k_2!\, m_2^{k_2}) \cdots (k_t!\, m_t^{k_t})}.
+\]</li></ol>
+<p>  Example in $S_9$: $\pi = (12)(567)$, $\tau = (349)(17)$ are conjugate (cycle type $(2,3)$); $\tau_1 = (145)(267)$ is not conjugate to them (cycle type $(3,3)$).</p>
+<div class="thm-box"><strong>Example (Class Equation of $S_4$).</strong> $$\begin{aligned}
+|\operatorname{Cl}(e)| &amp;= 1, \\
+|\operatorname{Cl}((12))| &amp;= \tfrac{1}{2}\,{^4 P_2} = 6, \\
+|\operatorname{Cl}((123))| &amp;= \tfrac{1}{3}\,{^4 P_3} = 8, \\
+|\operatorname{Cl}((1234))| &amp;= \tfrac{1}{4}\,{^4 P_4} = 6, \\
+|\operatorname{Cl}((12)(34))| &amp;= \frac{4!}{2!\,2^2} = \frac{24}{8} = 3.
+\end{aligned}$$
+Hence the class equation of $S_4$ is:
+\[
+|S_4| = 1 + 6 + 3 + 8 + 6 = 24.
+\]
+<em>Exercise (Important):</em> Find the class equations of $A_5$ and $S_5$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 38</span></p>
+<div class="thm-box"><strong>Example (Class Equation of $Q_8$).</strong> Let $Q_8 = \langle a,b : o(a)=4,\ a^2=b^2,\ a^3b=ba \rangle$.
+$$\begin{aligned}
+\operatorname{Cl}(e) &amp;= \{e\}, &amp; \operatorname{Cl}(a^2) &amp;= \{a^2\}, \\
+\operatorname{Cl}(a) &amp;= \{a, a^3\}, &amp; \operatorname{Cl}(b) &amp;= \{b, a^2b\}, &amp; \operatorname{Cl}(ab) &amp;= \{ab, a^3b\}.
+\end{aligned}$$
+(Since $Z(Q_8) = \{e, a^2\}$, for any non-central element $x$, $|C(x)| \in \{2,4\}$; since $x, a^2 \in C(x)$ and $x$ has order $4$, $|C(x)|=4$, so $|\operatorname{Cl}(x)| = [Q_8:C(x)] = 2$.)
+Hence the class equation of $Q_8$ is:
+\[
+|Q_8| = 1 + 1 + 2 + 2 + 2 = 8.
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig11.svg" alt="Figure 11 in Abstract Algebra Part I" width="404" height="161" loading="lazy" decoding="async"></figure><em>(Note: Bengali margin note translated as “there cannot be an element of order greater than 4”.)</em></div>
+<p> <strong>Started problem:</strong> $D_4 = \langle a,b : o(a)=4,\ o(b)=2,\ a^3b = ba \rangle$ ($a^4=e, b^2=e$). $\operatorname{Cl}(e) = \{e\}$, $\operatorname{Cl}(a) = \{\dots\}$ <em>(continued elsewhere)</em>.</p>
+<h4 class="note-h3">Polynomial Rings, Prime Ideals, Quotient Field, Cauchy's Theorem, $p$-Groups &amp; Sylow's 1st Theorem</h4>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 39</span></p>
+<div class="thm-box"><strong>Definition (Polynomial over a Ring).</strong> Let $R$ be a ring. A formal expression
+\[
+f(x) = a_0 + a_1 x + \dots + a_n x^n, \qquad a_0, a_1, \dots, a_n \in R,\quad a_n \ne 0_R,
+\]
+is called a <em>polynomial of degree $n$</em> over $R$ with indeterminate $x$, written $\deg(f(x)) = n$.</div>
+<p>  Example: Over $R = M_{2\times 2}(\mathbb{R})$, $\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix} + \begin{pmatrix}0&amp;2\\1&amp;0\end{pmatrix}x + \begin{pmatrix}0&amp;3\\1&amp;1\end{pmatrix}x^2$ is a polynomial of degree $2$.</p>
+<ul class="note-list"><li><strong>Equality:</strong> $f(x)=\sum_{i=0}^n a_i x^i$ and $g(x)=\sum_{i=0}^k b_i x^i$ are equal iff $n=k$ and $a_i = b_i$ for all $i$.</li><li><strong>Operations:</strong> For $f(x)=\sum_{i=0}^n a_i x^i$ and $g(x)=\sum_{i=0}^t b_i x^i$ ($t &gt; n$):
+$$\begin{aligned}
+f(x) + g(x) &amp;= (a_0+b_0) + (a_1+b_1)x + \dots + (a_n+b_n)x^n + \dots + b_t x^t, \\
+f(x) \cdot g(x) &amp;= a_0 b_0 + (a_1 b_0 + b_1 a_0)x + \dots + a_n b_t x^{n+t}.
+\end{aligned}$$</li><li>Example in $\mathbb{Z}_6[x]$: $(\bar{1}+\bar{2}x)(\bar{1}+\bar{3}x) = \bar{1} + \bar{5}x + \bar{6}x^2 = \bar{1} + \bar{5}x$.</li><li>The set of all polynomials over $R$ forms a ring $R[x]$, called the <em>polynomial ring over $R$</em>.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 40</span></p>
+<div class="thm-box"><strong>Note.</strong> (1) $R \subset R[x]$ (as constant polynomials).  (2) $0_R$ is the zero element of $R[x]$.</div>
+<p> <strong>Examples:</strong> $\mathbb{R}[x]$; $\mathbb{Z}_2[x]$ (an infinite ring over the finite field $\mathbb{Z}_2$); $F[x]$ for a field $F$.</p>
+<div class="thm-box"><strong>Proposition (Basic Properties of $R[x).</strong> $]
+
+
+<ol class="note-list"><li>If $R$ is a $\text{CRU}$, then $R[x]$ is also a $\text{CRU}$.</li><li>If $R$ is an integral domain, then $R[x]$ is also an integral domain.
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  If $f(x)=a_0+\dots+a_m x^m$ ($a_m\ne 0$) and $g(x)=b_0+\dots+b_n x^n$ ($b_n\ne 0$), then the leading coefficient of $f(x)g(x)$ is $a_m b_n \ne 0$ since $R$ is an ID. Thus $f(x)g(x)\ne 0$.
+  <span class="qed" aria-hidden="true">∎</span></div></li><li>If $R$ is an integral domain, then $\operatorname{char} R = \operatorname{char} R[x]$.</li></ol></div>
+<div class="thm-box"><strong>Note (Characteristic Facts).</strong> <ol class="note-list"><li>If $\operatorname{char} R = t$ and $ma = 0$ for all $a \in R$ (or for a nonzero $a\in R$ when $R$ is an ID), then $t \mid m$.</li><li>If $R$ is finite, then $\operatorname{char} R \mid |R|$.</li><li>For a $\text{CRU}$ $R$, $\operatorname{char} R = n \iff n$ is the least positive integer such that $n\cdot 1 = 0$.</li><li>If $\operatorname{char} R = p$ (prime) and $\operatorname{char} R[x] = q$, then $q a = 0$ for all $a \in R \subset R[x]$, so $p \mid q$; in fact $p\cdot f(x) = 0$ for all $f\in R[x]$, so $q = p$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 41</span></p>
+<div class="thm-box"><strong>Proposition.</strong> If $I$ is an ideal of $R$, then $I[x] = \{a_0 + a_1 x + \dots + a_n x^n : a_i \in I\}$ is an ideal of $R[x]$.</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Show that $\operatorname{char} \mathbb{Z}_4[x]$ is finite.
+</div><p>
+ <strong>Solution:</strong> For every $f(x)=a_0+\dots+a_n x^n \in \mathbb{Z}_4[x]$, $4f(x) = 4a_0 + \dots + 4a_n x^n = 0$. Since $4\cdot\bar{1}=\bar{0}$ is minimal, $\operatorname{char} \mathbb{Z}_4[x] = 4$.</p>
+<div class="thm-box"><strong>Theorem (Units of $R[x).</strong> $]
+Let $R$ be a $\text{CRU}$. A polynomial $a_0 + a_1 x + \dots + a_n x^n \in R[x]$ is a unit if and only if $a_0$ is a unit in $R$ and $a_1, a_2, \dots, a_n$ are all nilpotent elements of $R$.</div>
+<ul class="note-list"><li>For an integral domain $R$, the only nilpotent-like element is $0$, so the units of $R[x]$ are precisely the units of $R$.</li><li>Units of $\mathbb{Z}[x]$: $1, -1$.</li><li>In $\mathbb{Z}_8[x]$: $\bar{1} + \bar{2}x$ is a unit (since $\bar{1}$ is a unit and $\bar{2}^3 = \bar{0}$ is nilpotent), while $\bar{1} + \bar{3}x$ is not a unit ($\bar{3}$ is not nilpotent).</li><li>Units of $\mathbb{Z}_6[x]$: $\bar{1}, \bar{5}$ (since $\mathbb{Z}_6$ has no nonzero nilpotent elements).</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 42</span></p>
+<div class="thm-box"><strong>Theorem.</strong> Let $I$ be an ideal of a ring $R$. Then
+\[
+\boxed{\frac{R[x]}{I[x]} \cong \left(\frac{R}{I}\right)[x].}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi: R[x] \to (R/I)[x]$ by
+\[
+\phi(a_0 + a_1 x + \dots + a_n x^n) = (a_0 + I) + (a_1 + I)x + \dots + (a_n + I)x^n.
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig12.svg" alt="Figure 12 in Abstract Algebra Part I" width="194" height="74" loading="lazy" decoding="async"></figure><ol class="note-list"><li>$\phi$ is a ring epimorphism.</li><li>$\ker\phi = \{a_0+\dots+a_n x^n \in R[x] : a_i + I = I\ \forall i\} = \{a_0+\dots+a_n x^n \in R[x] : a_i \in I\ \forall i\} = I[x]$.</li><li>By the First Isomorphism Theorem for rings, $R[x]/I[x] \cong (R/I)[x]$.</li></ol> <span class="qed">□</span></div>
+<p> <strong>Multivariate Polynomial Rings:</strong> Setting $R_1 = R[x]$, we obtain $R_1[y] = R[x][y] = R[x,y] = \{g_0 + g_1 y + \dots + g_t y^t : g_i \in R[x]\}$. Similarly, $R[x,y,z] = R[x,y][z]$ (e.g. $\mathbb{Z}_2[x,y]$).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 43</span></p>
+<div class="thm-box"><strong>Definition (Prime Ideal).</strong> Let $R$ be a commutative ring. A proper ideal $P$ of $R$ is called a <em>prime ideal</em> if for all $a,b \in R$,
+\[
+ab \in P \implies a \in P \text{ or } b \in P.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> (1) In $\mathbb{Z}$, $I = \{0\}$ is a trivial prime ideal.  (2) In $2\mathbb{Z}$, $I = 4\mathbb{Z}$ is <em>not</em> a prime ideal, since $4 = 2\cdot 2 \in 4\mathbb{Z}$ yet $2 \notin 4\mathbb{Z}$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be a $\text{CRU}$.
+
+
+<ol class="note-list"><li>Every maximal ideal in $R$ is a prime ideal. (The converse is false: $P = \{0\}$ is prime in $\mathbb{Z}$ but not maximal.)</li><li>A proper ideal $I$ in $R$ is prime if and only if $R/I$ is an integral domain.</li></ol></div>
+<p> <strong>Examples:</strong></p>
+<ul class="note-list"><li>$p\mathbb{Z}$ is a prime (and maximal) ideal in $\mathbb{Z}$ for any prime $p$.</li><li>In $R = \mathbb{Z}[x]$, $I = \langle 2, x \rangle = \{2f(x) + xg(x) : f,g \in \mathbb{Z}[x]\}$. <em>(Exercise: check whether $I$ is principal, prime, maximal.)</em></li><li>In $R[x,y]$, $\langle y\rangle$, $\langle x\rangle$, and $\langle x,y\rangle$ are ideals, e.g. $\langle x\rangle = \{x g(x,y) : g(x,y) \in R[x,y]\}$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 44</span></p>
+<div class="thm-box"><strong>Proposition.</strong> For any $\text{CRU}$ $R$,
+\[
+\frac{R[x]}{\langle x \rangle} \cong R.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi: R[x] \to R$ by $\phi(a_0 + a_1 x + \dots + a_n x^n) = a_0$. Then $\phi$ is an epimorphism with $\ker\phi = \{f(x) \in R[x] : a_0 = 0\} = \langle x \rangle$. By the First Isomorphism Theorem, $R[x]/\langle x \rangle \cong R$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> <ul class="note-list"><li>$\mathbb{Q}[x,y]/\langle y \rangle = \mathbb{Q}[x][y]/\langle y \rangle \cong \mathbb{Q}[x]$, which is an integral domain. Hence $\langle y\rangle$ is a prime ideal of $\mathbb{Q}[x,y]$.</li><li>$\mathbb{Q}[x,y]/\langle x,y \rangle \cong \mathbb{Q}$ (via $\phi(f(x,y)) = f(0,0)$), which is a field. Hence $\langle x,y\rangle$ is a maximal ideal of $\mathbb{Q}[x,y]$.</li></ul></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 45</span></p>
+<p> <strong>Evaluation:</strong> For $f(x) = a_0 + a_1 x + \dots + a_n x^n \in R[x]$, $f(c) = a_0 + a_1 c + \dots + a_n c^n \in R[c]$. Similarly $R[c,d] = \{f(c,d) : f(x,y) \in R[x,y]\}$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Test the maximality of: (i) $\langle x\rangle, \langle x,y\rangle, \langle 2,x,y\rangle$ in $\mathbb{Z}[x,y]$; (ii) $\langle x-a, y-b\rangle$ in $\mathbb{Q}[x,y]$ ($a,b\in\mathbb{Q}$); (iii) $\langle x^2+1, x\rangle$ in $\mathbb{R}[x,y]$; (iv) $\langle x^3 - 6x + 1\rangle$ in $\mathbb{Z}[x]$.
+</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Compute $\mathbb{Z}[x] / n\mathbb{Z}[x]$.
+</div><p>
+ <strong>Solution:</strong> $\mathbb{Z}[x]/n\mathbb{Z}[x] \cong (\mathbb{Z}/n\mathbb{Z})[x] \cong \mathbb{Z}_n[x]$. When $n = p$ is prime, $\mathbb{Z}_p[x]$ is an integral domain, so $p\mathbb{Z}[x]$ is a prime ideal of $\mathbb{Z}[x]$.</p>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig13.svg" alt="Figure 13 in Abstract Algebra Part I" width="262" height="174" loading="lazy" decoding="async"></figure><p>  On $D \times D^*$, define $(a,b)\rho(c,d) \iff ad = bc$. Then $\rho$ is an equivalence relation, and we write $[(a,b)]_\rho = \frac{a}{b} = ab^{-1}$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 46</span></p>
+<div class="thm-box"><strong>Example (Subgroups of $A_4$; Converse of Lagrange's Theorem Fails).</strong> \[
+A_4 = \{e,\ (12)(34),\ (13)(24),\ (14)(23),\ (123),\ (132),\ (134),\ (143),\ (124),\ (142),\ (234),\ (243)\}.
+\]
+Cyclic subgroups include:
+
+
+<ul class="note-list"><li>Order $2$: $\{e,(12)(34)\},\ \{e,(13)(24)\},\ \{e,(14)(23)\}$.</li><li>Order $3$: $\{e,(123),(132)\},\ \{e,(134),(143)\},\ \{e,(124),(142)\},\ \{e,(234),(243)\}$.</li></ul>
+
+
+<strong>Proof that $A_4$ has no subgroup of order $6$:</strong> Suppose $H \le A_4$ with $|H| = 6$. Since $A_4$ contains eight $3$-cycles, not all of them can lie in $H$. Let $\sigma$ be a $3$-cycle with $\sigma \notin H$. Then $\sigma^2 \notin H$ as well (otherwise $\sigma = \sigma^4 = (\sigma^2)^2 \in H$). Thus $\langle \sigma \rangle = \{e,\sigma,\sigma^2\}$ satisfies $H \cap \langle\sigma\rangle = \{e\}$. Therefore
+\[
+|H\langle\sigma\rangle| = \frac{|H|\,|\langle\sigma\rangle|}{|H\cap\langle\sigma\rangle|} = \frac{6\cdot 3}{1} = 18 &gt; 12 = |A_4|,
+\]
+a contradiction. Thus $A_4$ has no subgroup of order $6$, although $6 \mid 12$. Hence the converse of Lagrange's theorem does not hold in general.</div>
+<div class="thm-box"><strong>Theorem.</strong> A finite commutative group $G$ of order $n$ is cyclic if and only if there exists a unique subgroup of order $d$ for each divisor $d$ of $n$.</div>
+<p>  Example: $|S_3| = 6$; subgroups of orders $2$ and $3$ are not unique, so $S_3$ is not cyclic. Also $|K_4| = 4$.</p>
+<div class="thm-box"><strong>Theorem (Cauchy's Theorem).</strong> Let $G$ be a finite group of order $n$, and let $p$ be a prime dividing $n$. Then $G$ contains an element $a$ of order $p$, and hence a subgroup of order $p$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 47</span></p>
+<div class="thm-box"><strong>Lemma.</strong> Let $G$ be a finite commutative group of order $n$. Then for every prime divisor $p$ of $n$, there exists an element $a \in G$ of order $p$.</div>
+<p> <strong>Proof of General Cauchy's Theorem (by strong induction on $|G| = n$):</strong>
+For $n = 1$, the statement holds vacuously. Assume the theorem holds for all finite groups of order strictly less than $n$, and let $|G| = n$ with $p \mid n$.</p>
+<ul class="note-list"><li><strong>Case I:</strong> $G = Z(G)$, i.e. $G$ is commutative. The result follows directly from the Lemma above.</li><li><strong>Case II:</strong> $G \ne Z(G)$. Consider the class equation:
+\[
+|G| = |Z(G)| + \sum_{a \notin Z(G)} [G : C(a)].
+\]
+  
+
+<ul class="note-list"><li><em>Subcase (i):</em> $p \nmid |Z(G)|$. Since $p \mid |G|$, we cannot have $p \mid [G:C(a)]$ for every $a \notin Z(G)$. Thus there exists some $a_k \notin Z(G)$ such that $p \nmid [G : C(a_k)]$. Because $|G| = [G:C(a_k)]\,|C(a_k)|$, this forces $p \mid |C(a_k)|$. Since $a_k \notin Z(G)$, we have $C(a_k) \subsetneq G$, so $|C(a_k)| &lt; n$. By the induction hypothesis, $C(a_k)$ (and hence $G$) contains an element of order $p$.</li></ul></li></ul>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig14.svg" alt="Figure 14 in Abstract Algebra Part I" width="67" height="67" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 48</span></p>
+<ul class="note-list"><li><em>Subcase (ii):</em> $p \mid |Z(G)|$. Since $Z(G)$ is a finite abelian group, by the Lemma above $Z(G)$ (and hence $G$) contains an element of order $p$.  $\square$</li></ul>
+<div class="thm-box"><strong>Corollary.</strong> Let $G$ be a finite commutative group of order $n$. Then for each divisor $m$ of $n$, there exists a subgroup of order $m$.</div>
+<p> <strong>Examples:</strong> $Q_8$ and $S_3$ are non-commutative yet have subgroups of every order dividing $|G|$. In $\mathbb{Z}_4 \times S_3$, $o(\bar{3},(123)) = 12$ and $o(\bar{3},e) = 4$; it has subgroups of orders $2,3,6,4,12$, and no element of order $&gt; 12$. Also $|\mathbb{Z}_{12}| = 2^2 \cdot 3$ (primary components of orders $2^2$ and $3$).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 49</span></p>
+<div class="thm-box"><strong>Definition (Construction of the Quotient Field $Q(D)$).</strong> Let $D$ be an integral domain and $D^* = D \setminus \{0\}$. Define a relation $\rho$ on $D \times D^*$ by
+\[
+(a,b)\,\rho\,(c,d) \iff ad = bc.
+\]
+
+
+<ol class="note-list"><li>$\rho$ is an equivalence relation.</li><li>Denote the equivalence class $[(a,b)]_\rho = \{(c,d) \in D\times D^* : ad = bc\}$ by $\frac{a}{b}$.</li><li>On $S = (D\times D^*)/\rho = \{\frac{a}{b} : a,b\in D,\ b\ne 0\}$, define:
+\[
+\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}, \qquad \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}.
+\]</li></ol>
+
+
+Then $(S,+,\cdot)$ is a field, called the <em>quotient field</em> (field of fractions) of $D$, denoted $Q(D)$.
+
+
+<ul class="note-list"><li><em>Zero element:</em> $\frac{0}{b} = \frac{0}{1}$ for any $b \ne 0$.</li><li><em>Unity element:</em> $\frac{1}{1}$ (since $\frac{a}{b}\cdot\frac{1}{1} = \frac{a}{b}$).</li></ul></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 50</span></p>
+<ul class="note-list"><li><em>Multiplicative inverse:</em> If $\frac{a}{b} \ne \frac{0}{b}$, then $a \ne 0$, and $\frac{a}{b}\cdot\frac{b}{a} = \frac{ab}{ab} = \frac{1}{1}$.</li><li><em>Embedding:</em> Define $\phi: D \to Q(D)$ by $\phi(a) = \frac{a}{1}$. Then $\phi$ is a ring monomorphism:
+$$\begin{aligned}
+\phi(a+b) &amp;= \frac{a+b}{1} = \frac{a\cdot 1 + b\cdot 1}{1\cdot 1} = \frac{a}{1} + \frac{b}{1} = \phi(a) + \phi(b), \\
+\phi(ab) &amp;= \frac{ab}{1} = \frac{a\cdot b}{1\cdot 1} = \frac{a}{1}\cdot\frac{b}{1} = \phi(a)\phi(b).
+\end{aligned}$$
+Hence $D \cong \phi(D) \subset Q(D)$, so $D$ is <em>embedded in $Q(D)$</em> (Bengali margin note: <em>“embedded inside $Q(D)$”</em>). For example, $\mathbb{Z}$ is embedded in $\mathbb{Q}$.</li><li>$Q(D)$ is the smallest field containing $D$; in particular, $Q(\mathbb{Q}) = \mathbb{Q}$.</li><li>A commutative ring without zero divisors is embedded in an ID, and hence in $Q(D)$:</li></ul>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig15.svg" alt="Figure 15 in Abstract Algebra Part I" width="103" height="97" loading="lazy" decoding="async"></figure><p> <strong>Example (infinite field of finite characteristic):</strong> $\operatorname{char} \mathbb{Z}_p = p \implies \operatorname{char} \mathbb{Z}_p[x] = p \implies \operatorname{char} Q(\mathbb{Z}_p[x]) = p$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 51</span></p>
+<div class="thm-box"><strong>Theorem (Division Algorithm for Polynomials).</strong> Let $R$ be a $\text{CRU}$. If $f(x), g(x) \in R[x]$ and the leading coefficient of $g(x)$ is a unit in $R$, then there exist unique polynomials $q(x), r(x) \in R[x]$ such that
+\[
+f(x) = g(x)q(x) + r(x),
+\]
+with either $r(x) \equiv 0$ or $\deg r(x) &lt; \deg g(x)$. Here $q(x)$ is the quotient and $r(x)$ is the remainder.</div>
+<p>  Example: For $I = \langle x^2 - 2\rangle$ in $\mathbb{Q}[x]$, dividing $f(x)$ by $x^2-2$ gives $f(x) = (x^2-2)q(x) + (ax+b)$, so $\mathbb{Q}[x]/\langle x^2-2\rangle = \{(ax+b)+I : a,b\in\mathbb{Q}\}$.</p>
+<div class="thm-box"><strong>Theorem (Remainder Theorem).</strong> Let $R$ be an integral domain, $f(x) \in R[x]$, and $c \in R^E$ (an extension of $R$). Dividing $f(x)$ by $(x-c)$ gives $f(x) = (x-c)q(x) + r(x)$ with $r(x)=0$ or $\deg r(x) &lt; 1$, i.e. $r(x) = a$ is constant. Evaluating at $x = c$ gives $f(c) = a$, so
+\[
+\boxed{f(x) = (x - c)q(x) + f(c).}
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 52</span></p>
+<p> <strong>Remark:</strong> If $f(c) = 0$, we say $c \in R^E$ is a <em>root</em> (zero) of $f(x)$. For example, $\pm i \in \mathbb{C}$ are roots of $x^2 + 1 \in \mathbb{R}[x]$.</p>
+<div class="thm-box"><strong>Theorem (Factor Theorem).</strong> Let $R$ be an integral domain. An element $c \in R^E$ is a root of $f(x) \in R[x]$ if and only if $(x - c) \mid f(x)$.</div><p> <strong>Examples:</strong></p>
+<ul class="note-list"><li>$Q_8 = \langle a,b : o(a)=4,\ a^2=b^2,\ a^3b=ba \rangle$ is a $2$-group of order $2^3$ (not cyclic).</li><li>$\mathbb{Z}_9$ has order $3^2$: $o(\bar{1})=o(\bar{2})=o(\bar{4})=o(\bar{5})=o(\bar{7})=o(\bar{8})=9$, $o(\bar{3})=o(\bar{6})=3$.</li><li>$S_3$ has order $6$ (not a $p$-group).</li><li>$\mathbb{Z}_4 \times K_4$ has order $2^4$ (commutative, not cyclic; $o(\bar{3},a) = 4 = 2^2$).</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 53</span></p>
+<div class="thm-box"><strong>Definition ($p$-Group).</strong> A finite group $G$ is called a <em>$p$-group</em> ($p$ prime) if the order of every element in $G$ is a power of $p$.</div>
+<div class="thm-box"><strong>Proposition.</strong> A finite group $G$ is a $p$-group if and only if $|G| = p^r$ for some integer $r \ge 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $G$ is a $p$-group. Write $|G| = p^r m$ with $\gcd(p,m) = 1$. If $m &gt; 1$, let $q$ be a prime divisor of $m$. Then $q \mid |G|$ and $q \ne p$. By Cauchy's theorem, $G$ has an element of order $q$, contradicting the fact that every element has order a power of $p$. Hence $m = 1$ and $|G| = p^r$.
+Conversely, if $|G| = p^r$, then by Lagrange's theorem the order of every element divides $p^r$, so it is a power of $p$. <span class="qed">□</span></div>
+<p> <em>Exercise:</em> Show that there exists a normal subgroup in a finite group of order $pn$ ($p &gt; n$, $p$ prime).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 54</span></p>
+<div class="thm-box"><strong>Definition ($p$-Subgroup).</strong> Let $p$ be a prime. A subgroup $H$ of a finite group $G$ is called a <em>$p$-subgroup</em> if $H$ is a $p$-group (even if $G$ itself is not a $p$-group).</div>
+<p> <strong>Examples:</strong> In $S_3$, $\langle(12)\rangle$ is a $2$-subgroup and $\langle(123)\rangle$ is a $3$-subgroup. In $S_4$, $\langle(12)(34)\rangle$ (order $2$) and $\langle(1234)\rangle$ (order $4$) are $2$-subgroups.</p>
+<div class="thm-box"><strong>Theorem.</strong> <ol class="note-list"><li>The centre $Z(G)$ of any nontrivial finite $p$-group $G$ is nontrivial ($|Z(G)| &gt; 1$).
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  Let $|G| = p^r$ ($r \ge 1$). By the class equation,
+  \[
+  |Z(G)| = |G| - \sum_{a \notin Z(G)} [G : C(a)].
+  \]
+  Since $G$ is a $p$-group, $p \mid |G|$ and for every $a \notin Z(G)$, $C(a) \subsetneq G$ implies $p \mid [G : C(a)]$. Hence $p \mid |Z(G)|$, so $|Z(G)| \ge p &gt; 1$.
+  <span class="qed" aria-hidden="true">∎</span></div></li><li>Every group of order $p^2$ is commutative (abelian).</li><li>If $G$ is a non-commutative group of order $p^3$, then $|Z(G)| = p$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 55</span></p>
+<div class="thm-box"><strong>Theorem (Sylow's First Theorem).</strong> Let $G$ be a finite group of order $n = p^r m$, where $p$ is prime, $\gcd(p,m) = 1$, and $r \in \mathbb{Z}^+ \cup \{0\}$. Then for every $t$ with $1 \le t \le r$, $G$ has a subgroup of order $p^t$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We proceed by strong induction on $n = |G|$. For $n = 1$, $r = 0$ and the result holds vacuously (with $\{e\}$ of order $p^0$). Assume the result holds for all groups of order strictly less than $n$.
+Consider the centre $Z(G)$ of $G$:
+
+
+<ul class="note-list"><li><strong>Case 1: $p \mid |Z(G)|$.</strong> Since $Z(G)$ is abelian, by Cauchy's theorem there exists $a \in Z(G)$ of order $p$. Set $H = \langle a \rangle$. Then $|H| = p$ and $H \trianglelefteq G$ (since $H \subseteq Z(G)$). Now $|G/H| = |G|/|H| = p^{r-1}m &lt; n$. By the induction hypothesis, $G/H$ has subgroups $K_1/H, K_2/H, \dots, K_{r-1}/H$ of orders $p^1, p^2, \dots, p^{r-1}$ respectively (by the Correspondence Theorem, each corresponds to a subgroup $K_i$ of $G$ containing $H$). Then $|K_i| = p \cdot |K_i/H| = p^{i+1}$, so $H, K_1, K_2, \dots, K_{r-1}$ are subgroups of $G$ of orders $p, p^2, \dots, p^r$.</li><li><strong>Case 2: $p \nmid |Z(G)|$.</strong> From the class equation $|G| = |Z(G)| + \sum_{a \notin Z(G)} [G : C(a)]$,
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 56</span>
+
+there exists $a \in G \setminus Z(G)$ such that $p \nmid [G : C(a)]$. Since $p^r \mid |G| = [G:C(a)]\,|C(a)|$, it follows that $p^r \mid |C(a)|$. Moreover, $|C(a)| &lt; n$ because $a \notin Z(G)$. By the induction hypothesis, $C(a)$ (and hence $G$) contains subgroups of order $p^t$ for every $1 \le t \le r$.  $\square$</li></ul> <span class="qed">□</span></div>
+<p> <strong>Examples:</strong></p>
+<ul class="note-list"><li>In $Q_8$ (order $2^3$), the lattice of $2$-subgroups shows $\{e,a^2\}$ contained in $\{e,a,a^2,a^3\}$ and $\{e,b,a^2,a^2b\}$, inside $Q_8$.</li><li>In $S_4$ ($|S_4| = 2^3 \cdot 3$), take $a=(1234)$ and $b=(12)$: $a^{-1}b = (4321)(12) = (243)$, $ba = (12)(1234) = (234)$.</li><li>In $\mathbb{Z}_{12}$ ($|\mathbb{Z}_{12}| = 2^2 \cdot 3$), $\{\bar{0},\bar{3},\bar{6},\bar{9}\}$ has order $4 = 2^2$ (Bengali margin note: <em>“there will be no $p$-subgroup containing it”</em>), and contains $\{\bar{0},\bar{6}\}$ of order $2$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig16.svg" alt="Figure 16 in Abstract Algebra Part I" width="595" height="116" loading="lazy" decoding="async"></figure><p> <strong>Maximal $p$-subgroups:</strong> $Q_8$ in $Q_8$ ($p=2$); $\{\bar{0},\bar{3},\bar{6},\bar{9}\}$ in $\mathbb{Z}_{12}$ ($p=2$), whereas $\{\bar{0},\bar{6}\}$ is <em>not</em> maximal ($p=2$).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 57</span></p>
+<p>  Also note: $|\mathbb{Z}_4 \times \mathbb{Z}_{12}| = 2^4 \cdot 3$; $|\mathbb{Z}_3 \times \mathbb{Z}_{12}| = 2^2 \cdot 3^2$, with a subgroup of order $4$ given by $\langle(\bar{0},\bar{3})\rangle$.</p>
+<div class="thm-box"><strong>Definition (Sylow $p$-Subgroup).</strong> A $p$-subgroup $H$ of a finite group $G$ is called a <em>Sylow $p$-subgroup</em> if there does not exist any $p$-subgroup of $G$ properly containing $H$. That is, a Sylow $p$-subgroup is a <em>maximal $p$-subgroup</em>.</div>
+<h4 class="note-h3">Euclidean Domains, PIDs, Divisibility, Associates &amp; GCD</h4>
+<p> <strong>[Continued from Manuscript p. 57]</strong> Comparison of division in rings:</p>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$(\mathbb{Z},+,\cdot)$</th><th>$(2\mathbb{Z},+,\cdot)$</th><th>$R$ ($\text{CRU}$)</th></tr><tr><td>$4 = 4\cdot 1$</td><td>$4 = 4\cdot 1,\ 1\notin 2\mathbb{Z}$ (cannot write)</td><td>$f(x) = g(x)h(x) + r(x)$</td></tr><tr><td>$6 = 2\cdot 3$</td><td>$6 = 2\cdot 3,\ 3\notin 2\mathbb{Z}$</td><td>$r(x)=0$ or $\deg r(x) &lt; \deg g(x)$</td></tr><tr><td>$a = bq + r,\ 0\le r &lt; |b|$</td><td>$2x = 2yq + 2r$ ($q$ may be odd)</td><td>leading coeff. of $g(x)$ is $1$</td></tr></table></div>
+<p>If $R = F$ is a field, polynomial division holds for every nonzero $g(x) \in F[x]$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 58</span></p>
+<div class="thm-box"><strong>Definition (Euclidean Valuation / Norm).</strong> Let $D$ be an integral domain and $D^* = D \setminus \{0_D\}$. A mapping $\nu : D^* \to \mathbb{Z}^{\#}$ (non-negative integers, with $\nu(0_D)=0$ by convention) is called a <em>Euclidean valuation</em> if:
+
+
+<ol class="note-list"><li>for every $a, b \in D$ with $b \ne 0_D$, there exist $q, r \in D$ such that $a = bq + r$, where either $r = 0_D$ or $\nu(r) &lt; \nu(b)$;</li><li>for all $a, b \in D^*$, $\nu(a) \le \nu(ab)$, with equality if $b$ is a unit.</li></ol>
+
+
+<em>(Remark: manuscript states “unique” $q,r$, though in general ED axioms only require existence, e.g. in $\mathbb{Z}$ and $\mathbb{Z}[i]$.)</em></div>
+<div class="thm-box"><strong>Definition (Euclidean Domain).</strong> An integral domain $D$ together with a Euclidean valuation $\nu$ is called a <em>Euclidean domain</em> (ED), denoted $(D,+,\cdot,\nu)$.</div>
+<p> <strong>Examples:</strong> (1) $(\mathbb{Z},+,\cdot,|\cdot|)$ is an ED.  (2) For any field $F$, $(F[x],+,\cdot,\deg)$ is an ED.  (3) Any field $F$ is an ED with $\nu(a) = 1$ for all $a \in F^*$: for $a,b\in F$ ($b\ne 0$), $a = b(ab^{-1}) + 0$, and $\nu(a) = 1 = \nu(ab)$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 59</span></p>
+<div class="thm-box"><strong>Definition (PIR and PID).</strong> A $\text{CRU}$ $R$ is called a <em>principal ideal ring</em> (PIR) if every ideal of $R$ is a principal ideal. An integral domain which is a PIR is called a <em>principal ideal domain</em> (PID).</div>
+<div class="thm-box"><strong>Example.</strong> $\mathbb{Z}[x]$ is <em>not</em> a PID because the ideal $\langle 2, x\rangle$ is not principal.</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Show that $R = \mathbb{Z}[i\sqrt{5}] = \{a + bi\sqrt{5} : a,b\in\mathbb{Z}\}$ is not a PID.
+</div><p>
+ <strong>Proof (continued on p. 60):</strong> Notice $(2+i\sqrt{5})(2-i\sqrt{5}) = 4+5 = 9$, and $3 \nmid (2+i\sqrt{5})$ since $2/3, 1/3 \notin \mathbb{Z}$. Consider $I = \langle 3, 2+i\sqrt{5}\rangle$. Suppose for contradiction that $I = \langle a + bi\sqrt{5}\rangle$ is principal. Since $3 \in I$, we have $3 = (a+bi\sqrt{5})(c+di\sqrt{5})$ for some $c+di\sqrt{5} \in R$. Taking norms gives
+\[
+(a^2 + 5b^2)(c^2 + 5d^2) = 9.
+\]
+Hence $a^2 + 5b^2 \in \{1, 3, 9\}$ (all positive divisors of $9$).</p>
+<ul class="note-list"><li>If $a^2 + 5b^2 = 1$, then $a = \pm 1, b = 0$, so $I = \langle 1\rangle = R$, impossible (since $1\notin I$, as $3$ and $2+i\sqrt{5}$ generate a proper ideal of norm dividing $3$).
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 60</span></li><li>$a^2 + 5b^2 = 3$ has no integer solution.</li><li>If $a^2 + 5b^2 = 9$, then $c^2 + 5d^2 = 1 \implies c = \pm 1, d = 0$, so $a+bi\sqrt{5} = \pm 3$ and $I = \langle 3\rangle$. Then $2+i\sqrt{5} \in \langle 3\rangle \implies 2+i\sqrt{5} = 3(x+yi\sqrt{5})$, which is impossible in $\mathbb{Z}$.</li></ul>
+<p>Hence $I = \langle 3, 2+i\sqrt{5}\rangle$ is not principal, so $\mathbb{Z}[i\sqrt{5}]$ is not a PID.  $\square$</p>
+<div class="thm-box"><strong>Theorem.</strong> Every Euclidean domain is a principal ideal domain.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $I$ be a nonzero ideal of an ED $(E,+,\cdot,\nu)$. Consider the non-empty set of non-negative integers
+\[
+S = \{\nu(a) : 0 \ne a \in I\}.
+\]
+By the Well-Ordering Principle, $S$ has a least element, say $d$. Choose $b \in I \setminus \{0\}$ such that $\nu(b) = d$. We claim $I = \langle b \rangle$. Clearly $\langle b\rangle \subseteq I$. Conversely, take any $a \in I$. By the Euclidean property, write
+\[
+a = bq + r, \qquad \text{with } r = 0 \text{ or } \nu(r) &lt; \nu(b) = d.
+\]
+Since $r = a - bq \in I$, if $r \ne 0$ then $\nu(r) \in S$ with $\nu(r) &lt; d$, contradicting the minimality of $d$. Hence $r = 0$, so $a = bq \in bE = \langle b\rangle$. Thus $I = \langle b\rangle$, and $E$ is a PID. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/abstract-algebra-part-i-kh-msc-sem-ii_fig17.svg" alt="Figure 17 in Abstract Algebra Part I" width="426" height="60" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 61</span></p>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be a $\text{CRU}$. The following are equivalent:
+
+
+<ol class="note-list"><li>$R$ is a field;</li><li>$R[x]$ is a Euclidean domain;</li><li>$R[x]$ is a principal ideal domain.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i)$\implies$(ii)$\implies$(iii) are already established (for a field $R$, $R[x]$ is an ED under $\deg$, and every ED is a PID).
+
+ (iii)$\implies$(i): Suppose $R[x]$ is a PID. Take any nonzero $a \in R$, and consider the ideal
+\[
+I = \langle a, x\rangle = \{al(x) + xm(x) : l,m \in R[x]\}.
+\]
+Since $R[x]$ is a PID, there exists $g(x) \in R[x]$ such that $\langle a, x\rangle = \langle g(x)\rangle$. Because $a \in \langle g(x)\rangle$, we have $a = g(x)h(x)$ for some $h(x) \in R[x]$. Since $a$ is a nonzero constant (and $R[x]$ is an ID), both $g(x)=c$ and $h(x)=b$ must be constants in $R$. Also $x \in \langle g(x)\rangle = \langle c\rangle$, so $x = c\,h_1(x)$ for some $h_1(x)\in R[x]$. Equating the coefficient of $x$ gives $1 = c\cdot(\text{coeff.\ of }x\text{ in }h_1(x))$ (manuscript writes $1 = c\,h_1(1)$ as a slight slip, which still shows $c$ is a unit). Hence $c$ is a unit in $R$, so $\langle a,x\rangle = \langle c\rangle = R[x]$. In particular, $1 \in \langle a,x\rangle$, so $1 = al(x) + xm(x)$ for some $l(x), m(x)\in R[x]$. Evaluating at $x=0$ yields $1 = a\,l(0)$, so $a$ is a unit in $R$. Thus $R$ is a field. <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 62</span></p>
+<div class="thm-box"><strong>Definition (Divisibility).</strong> Let $R$ be a commutative ring. An element $a \in R$ is said to be <em>divisible by</em> a nonzero element $b \in R$, written $b \mid a$, if there exists $c \in R$ such that $a = bc$.</div>
+<p> <strong>Examples:</strong></p>
+<ul class="note-list"><li>In $\mathbb{Z}$, $2 \mid 2$ ($2 = 2\cdot 1$); in $2\mathbb{Z}$, $2 \nmid 2$ (since $1 \notin 2\mathbb{Z}$).</li><li>In $\mathbb{Z}_{10}$: $\bar{3}\cdot\bar{2}=\bar{6}$ ($\bar{3}\mid\bar{6},\ \bar{2}\mid\bar{6}$); $\bar{6}\cdot\bar{3}=\bar{8}$ ($\bar{3}\mid\bar{8}$); $\bar{6}\cdot\bar{4}=\bar{4}$ ($\bar{6}\mid\bar{4}$); $\bar{6}\cdot\bar{2}=\bar{2}$ ($\bar{6}\mid\bar{2}$). Thus $\bar{2}\mid\bar{6}$ and $\bar{6}\mid\bar{2}$.</li><li>In $\mathbb{Z}[i]$: $(1+i)i = i-1$, so $(1+i)\mid(i-1)\mid(1-i)$ (since $1-i = (-1)(i-1)$).</li></ul>
+<p> <strong>Properties:</strong> (1) In a commutative ring $R$, $a \mid 0$ for every nonzero $a \in R$.  (2) In a $\text{CRU}$ $R$: (i) $a \mid a$ for all $a \ne 0$; (ii) $1 \mid a$; (iii) $a \mid 1 \iff a$ is a unit.</p>
+<div class="thm-box"><strong>Definition (Associates).</strong> Let $R$ be a $\text{CRU}$. Two nonzero elements $a, b \in R$ are called <em>associates</em>, written $a \sim b$, if there exists a unit $u \in R$ such that $a = bu$.</div>
+<p>  Example: $1+i$ and $1-i$ are associates in $\mathbb{Z}[i]$ (since $1-i = (-i)(1+i)$).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 63</span></p>
+<p> <strong>Properties of Associates (in a $\text{CRU}$ $R$):</strong>
+Define $a \rho b \iff a$ and $b$ are associates. Then $\rho$ is an equivalence relation:
+(1) $a\rho a$ (with $u=1$); (2) $a\rho b \implies a=bu \implies b=au^{-1} \implies b\rho a$; (3) $a\rho b$ and $b\rho c \implies a\rho c$. Note $[0]_\rho = \{0\}$.
+Also, $a \mid b \iff b \in \langle a\rangle$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be an integral domain and $a, b \in R \setminus \{0\}$. Then:
+\[
+a \mid b \text{ and } b \mid a \iff a \text{ and } b \text{ are associates } (a \sim b) \iff \langle a \rangle = \langle b \rangle.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $a \mid b$ and $b \mid a$, then $b = ac_1$ and $a = bc_2$ for some $c_1, c_2 \in R$. Thus
+\[
+a = ac_1 c_2 \implies a(1 - c_1 c_2) = 0.
+\]
+Since $R$ is an ID and $a \ne 0$, $c_1 c_2 = 1$, so $c_1, c_2$ are units. Hence $a$ and $b$ are associates. The converse and the equivalence with $\langle a\rangle = \langle b\rangle$ follow immediately. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Greatest Common Divisor (GCD)).</strong> Let $R$ be a commutative ring. An element $d \in R$ is said to be a <em>greatest common divisor</em> (GCD) of two elements $a, b \in R$ (not both zero) if:
+
+
+<ol class="note-list"><li>$d \mid a$ and $d \mid b$;</li><li>whenever $c \in R$ satisfies $c \mid a$ and $c \mid b$, then $c \mid d$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 64</span></p>
+<p>  The GCD of $a$ and $b$ is denoted by $(a,b)$.</p>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>In $(2\mathbb{Z},+,\cdot)$, $(2,4)$ does not exist: $2 \nmid 2$ in $2\mathbb{Z}$ (since $1 \notin 2\mathbb{Z}$).</li><li>Let $F$ be a field and $a,b \in F^*$. Then <em>every nonzero element</em> $u \in F^*$ is a GCD of $a$ and $b$ (since $u \mid a$ and $u \mid b$, and every $c \in F^*$ divides $u$).</li><li>Find $(\bar{6},\bar{4})$ in $\mathbb{Z}_{10}$: Since $\bar{6}\mid\bar{4}$, $\bar{6}\mid\bar{6}$, $\bar{4}\mid\bar{6}$, and $\bar{4}\mid\bar{4}$ (as $\bar{6}=\bar{4}\cdot\bar{4}$), both $\bar{6}$ and $\bar{4}$ satisfy the definition: $(\bar{6},\bar{4}) = \bar{6}$ and $(\bar{6},\bar{4}) = \bar{4}$.</li></ol></div>
+<div class="thm-box"><strong>Note.</strong> The GCD is <em>not unique</em> in general. (Reference noted in margin: Malik, Gallian.)</div>
+<p>  Also: if $a \mid b$ and $(a,b) = d$, then $d \mid a$ (and $a \mid d$, so $d \sim a$ in an ID).</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

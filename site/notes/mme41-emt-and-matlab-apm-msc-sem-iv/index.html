@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>EMT and MATLAB · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="EMT and MATLAB: typed lab for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Electrostatics, Ionization, Electric Field, Electrostatic Force: Coulomb&#x27;s Law, Generalizing Coulomb&#x27;s Force (Discrete and Continuous Media), Electric Field and Gauss&#x27; Law.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/mme41-emt-and-matlab-apm-msc-sem-iv/">
+<meta property="og:title" content="EMT and MATLAB · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="EMT and MATLAB: typed lab for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Electrostatics, Ionization, Electric Field, Electrostatic Force: Coulomb&#x27;s Law, Generalizing Coulomb&#x27;s Force (Discrete and Continuous Media), Electric Field and Gauss&#x27; Law.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/mme41-emt-and-matlab-apm-msc-sem-iv/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EMT and MATLAB · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "EMT and MATLAB", "url": "https://vbmath.pages.dev/notes/mme41-emt-and-matlab-apm-msc-sem-iv/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Programming", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="mme41-emt-and-matlab-apm-msc-sem-iv">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=4">M.Sc. · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(47)</span></summary><ol><li class="toc-l2"><a href="#electrostatics"><span class="toc-num">1</span><span>Electrostatics</span></a></li><li class="toc-l3"><a href="#ionization"><span class="toc-num">1.1</span><span>Ionization</span></a></li><li class="toc-l3"><a href="#electric-field"><span class="toc-num">1.2</span><span>Electric Field</span></a></li><li class="toc-l3"><a href="#electrostatic-force-coulomb-s-law"><span class="toc-num">1.3</span><span>Electrostatic Force: Coulomb's Law</span></a></li><li class="toc-l3"><a href="#generalizing-coulomb-s-force-discrete-and-continuous-media"><span class="toc-num">1.4</span><span>Generalizing Coulomb's Force (Discrete and Continuous Media)</span></a></li><li class="toc-l2"><a href="#electric-field-and-gauss-law"><span class="toc-num">2</span><span>Electric Field and Gauss' Law</span></a></li><li class="toc-l3"><a href="#electric-field-2"><span class="toc-num">2.1</span><span>Electric Field</span></a></li><li class="toc-l3"><a href="#gauss-law-of-electrostatics"><span class="toc-num">2.2</span><span>Gauss' Law of Electrostatics</span></a></li><li class="toc-l2"><a href="#electrostatic-potential"><span class="toc-num">3</span><span>Electrostatic Potential</span></a></li><li class="toc-l2"><a href="#applications-of-gauss-law"><span class="toc-num">4</span><span>Applications of Gauss' Law</span></a></li><li class="toc-l2"><a href="#electric-dipole"><span class="toc-num">5</span><span>Electric Dipole</span></a></li><li class="toc-l3"><a href="#torque"><span class="toc-num">5.1</span><span>Torque</span></a></li><li class="toc-l3"><a href="#potential-and-field-due-to-an-electric-dipole"><span class="toc-num">5.2</span><span>Potential and Field due to an Electric Dipole</span></a></li><li class="toc-l3"><a href="#potential-energy-and-net-force-on-a-dipole-in-an-external-field"><span class="toc-num">5.3</span><span>Potential Energy and Net Force on a Dipole in an External Field</span></a></li><li class="toc-l2"><a href="#electrostatics-in-dielectrics"><span class="toc-num">6</span><span>Electrostatics in Dielectrics</span></a></li><li class="toc-l3"><a href="#polarization-vector"><span class="toc-num">6.1</span><span>Polarization Vector</span></a></li><li class="toc-l3"><a href="#gauss-law-for-dielectrics"><span class="toc-num">6.2</span><span>Gauss' Law for Dielectrics</span></a></li><li class="toc-l2"><a href="#example-electrostatic-boundary-value-problem"><span class="toc-num">7</span><span>Example: Electrostatic Boundary Value Problem</span></a></li><li class="toc-l2"><a href="#electrostatic-energy"><span class="toc-num">8</span><span>Electrostatic Energy</span></a></li><li class="toc-l2"><a href="#magnetostatics"><span class="toc-num">9</span><span>Magnetostatics</span></a></li><li class="toc-l3"><a href="#steady-current-and-moving-charges"><span class="toc-num">9.1</span><span>Steady Current and Moving Charges</span></a></li><li class="toc-l3"><a href="#the-continuity-equation"><span class="toc-num">9.2</span><span>The Continuity Equation</span></a></li><li class="toc-l3"><a href="#ohm-s-law"><span class="toc-num">9.3</span><span>Ohm's Law</span></a></li><li class="toc-l3"><a href="#magnetic-force-lorentz-force"><span class="toc-num">9.4</span><span>Magnetic Force (Lorentz Force)</span></a></li><li class="toc-l3"><a href="#amp-ere-s-circuital-law"><span class="toc-num">9.5</span><span>Amp‘ere’s Circuital Law</span></a></li><li class="toc-l3"><a href="#limitations-of-amp-ere-s-law"><span class="toc-num">9.6</span><span>Limitations of Amp‘ere’s Law</span></a></li><li class="toc-l3"><a href="#magnetic-vector-potential"><span class="toc-num">9.7</span><span>Magnetic Vector Potential</span></a></li><li class="toc-l3"><a href="#biot-savart-law-generation-of-magnetic-field"><span class="toc-num">9.8</span><span>Biot–Savart Law (Generation of Magnetic Field)</span></a></li><li class="toc-l3"><a href="#magnetic-scalar-potential"><span class="toc-num">9.9</span><span>Magnetic Scalar Potential</span></a></li><li class="toc-l3"><a href="#worked-example-proof-that-nabla-cdot-vec-b"><span class="toc-num">9.10</span><span>Worked Example: Proof that $\nabla\cdot\vec{B</span></a></li><li class="toc-l2"><a href="#electromagnetic-induction-and-maxwell-s-equations"><span class="toc-num">10</span><span>Electromagnetic Induction and Maxwell's Equations</span></a></li><li class="toc-l3"><a href="#electromagnetic-induction-faraday-s-and-lenz-s-law"><span class="toc-num">10.1</span><span>Electromagnetic Induction (Faraday's and Lenz's Law)</span></a></li><li class="toc-l3"><a href="#maxwell-s-equations"><span class="toc-num">10.2</span><span>Maxwell's Equations</span></a></li><li class="toc-l3"><a href="#poynting-s-theorem"><span class="toc-num">10.3</span><span>Poynting's Theorem</span></a></li><li class="toc-l3"><a href="#electromagnetic-waves-in-vacuum"><span class="toc-num">10.4</span><span>Electromagnetic Waves in Vacuum</span></a></li><li class="toc-l2"><a href="#function-plotting-in-matlab"><span class="toc-num">11</span><span>Function Plotting in MATLAB</span></a></li><li class="toc-l3"><a href="#example-1-plot-fxasinbx"><span class="toc-num">11.1</span><span>Example 1: Plot $f(x) = a\sin(bx)$</span></a></li><li class="toc-l3"><a href="#example-2-plot-fxyasinbxx2y33xy"><span class="toc-num">11.2</span><span>Example 2: Plot $f(x,y) = a\sin(bx) + x^2 - y^3 + 3xy$</span></a></li><li class="toc-l2"><a href="#introduction-to-matlab"><span class="toc-num">12</span><span>Introduction to MATLAB</span></a></li><li class="toc-l2"><a href="#m-files-basic-operations-and-matrices"><span class="toc-num">13</span><span>M-Files, Basic Operations, and Matrices</span></a></li><li class="toc-l3"><a href="#script-and-function-m-files"><span class="toc-num">13.1</span><span>Script and Function M-Files</span></a></li><li class="toc-l3"><a href="#common-commands-and-scalar-arithmetic"><span class="toc-num">13.2</span><span>Common Commands and Scalar Arithmetic</span></a></li><li class="toc-l3"><a href="#matrices"><span class="toc-num">13.3</span><span>Matrices</span></a></li><li class="toc-l3"><a href="#vectorizing-code-loop-example"><span class="toc-num">13.4</span><span>Vectorizing Code (Loop Example)</span></a></li><li class="toc-l2"><a href="#lotka-volterra-system-ivp-via-rk4"><span class="toc-num">14</span><span>Lotka–Volterra System (IVP) via RK4</span></a></li><li class="toc-l3"><a href="#4th-order-runge-kutta-rk4-algorithm"><span class="toc-num">14.1</span><span>4th-Order Runge–Kutta (RK4) Algorithm</span></a></li><li class="toc-l2"><a href="#multiple-choice-questions-and-detailed-solutions"><span class="toc-num">15</span><span>Multiple-Choice Questions and Detailed Solutions</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester IV · Programming</div>
+<h1>EMT and MATLAB</h1>
+<p class="note-meta">Lab and programs · 47 sections · 18 figures · about 31 min read · Source: APM</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/17TOueKKaBjX_xQmVl5tRsnL_YPVS5s5A/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mme41_applied">MME41 (Applied) · Electromagnetic Theory &amp; Programming in MATLAB</a></div></div>
+</header>
+<div class="note-body">
+<section id="electrostatics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Electrostatics</span><a class="sec-link" href="#electrostatics" aria-label="Link to this section">#</a></h2>
+          
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong></strong></th><th>Electrodynamics Theory (<code>EMT.pdf</code>, 31 pages; p. 10 blank)</th></tr><tr><td><strong></strong></td><td>MATLAB Notes by APM Sir (<code>Matlab (APM Sir).pdf</code>, 12 pages)</td></tr><tr><td><strong></strong></td><td>MCQ in MATLAB (<code>MCQ IN MATLAB.pdf</code>, 21 pages; 15 questions)</td></tr></table></div>
+<p>
+  <em>Faithfully transcribed from scanned handwritten notes and printed objective questions. Clerical typos are corrected or flagged inline with bracketed editorial notes; Bengali margin annotations are translated into English. Diagrams are redrawn as native TikZ figures.</em>
+</p>
+<h4 class="note-h4">Part I: Electrodynamics Theory</h4><p>Source: <code>EMT.pdf</code> (31 scanned pages; lecture dates 19.02.2025–04.04.2025)
+</p><p>
+<span class="note-date">19.02.2025</span></p>
+        </section><section id="ionization" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Ionization</span><a class="sec-link" href="#ionization" aria-label="Link to this section">#</a></h3>
+          <p>Ionization is the process by which an atom or a molecule acquires a negative or positive charge by gaining or losing electrons.</p>
+<p> <strong>Example: Sodium Chloride ($\mathrm{NaCl}$).</strong>
+When dissolved in water, sodium and chloride separate to form two kinds of ions: $\mathrm{Na}^{+}$ and $\mathrm{Cl}^{-}$. Sodium loses one electron and chloride gains one electron.</p>
+        </section><section id="electric-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Electric Field</span><a class="sec-link" href="#electric-field" aria-label="Link to this section">#</a></h3>
+          <p>An electric field is created when a positive and a negative charged particle are separated.</p>
+        </section><section id="electrostatic-force-coulomb-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Electrostatic Force: Coulomb's Law</span><a class="sec-link" href="#electrostatic-force-coulomb-s-law" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">20.02.2025</span>
+In an equilibrium position, there does not exist any net force on point charges <span class="ednote"><span class="ednote-lbl">Remark:</span> original note writes “does not exist any point charges,” meaning net force on stationary charges</span>.</p>
+<p>Electrostatics is the branch of physics that deals with the phenomena and properties of stationary or slow-moving electric charges.</p>
+<p>Coulomb's law is the fundamental equation of electrostatics and describes the force between charged particles (point charges).</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig1.svg" alt="Position vectors {r}_1, {r}_2 and relative displacement {r}_1 - {r}_2 for two point charges q_1 and q_2." width="258" height="216" loading="lazy" decoding="async"><figcaption>Position vectors $\vec{r}_1$, $\vec{r}_2$ and relative displacement $\vec{r}_1 - \vec{r}_2$ for two point charges $q_1$ and $q_2$.</figcaption></figure>
+<p> <strong>Statement of Coulomb's Law:</strong>
+The electric force between two point charges (which is repulsive for like charges and attractive for unlike charges, and acts along the line joining them) is proportional to the product of the charges and inversely proportional to the square <span class="ednote"><span class="ednote-lbl">Remark:</span> original note writes “sequence” for “square”</span> of the distance between the charges.</p>
+<p>Suppose there are two point charges $q_1, q_2$ located at $\vec{r}_1$ and $\vec{r}_2$ with respect to some base point $O$. Then the force between the charges is
+\[
+  \vec{F}_c = k_e \frac{q_1 q_2}{|\vec{r}_2 - \vec{r}_1|^2}\,\hat{e},
+\]
+where $\hat{e}$ is the unit vector defined by
+\[
+  \hat{e} \equiv \frac{\vec{r}_2 - \vec{r}_1}{|\vec{r}_2 - \vec{r}_1|},
+\]
+and $k_e$ is the constant of proportionality:</p>
+<ul class="note-list"><li>In Gaussian units: $k_e = 1$.</li><li>In SI units: $k_e = 9 \times 10^{9}\ \mathrm{N\cdot m^2/C^2}$ (or $k_e \sim 10^{10}\ \mathrm{N\cdot m^2/C^2}$).</li></ul>
+<p>Also we have
+\[
+  k_e = \frac{1}{4\pi\varepsilon_0} \quad\text{such that}\quad \varepsilon_0 \mu_0 = \frac{1}{c^2},
+\]
+where $\varepsilon_0 = 8.854 \times 10^{-12}\ \mathrm{C^2/(N\cdot m^2)}$ <span class="ednote"><span class="ednote-lbl">Remark:</span> original note writes $8.84\times 10^{-12}$ and “force space” for “free space”</span> is the permittivity of free space, $\mu_0 = 4\pi \times 10^{-7}\ \mathrm{kg\cdot m/C^2}$ (equivalently $\mathrm{N/A^2}$ or $\mathrm{H/m}$) is the permeability of free space, and $c$ is the speed of light in vacuum.</p>
+        </section><section id="generalizing-coulomb-s-force-discrete-and-continuous-media" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Generalizing Coulomb's Force (Discrete and Continuous Media)</span><a class="sec-link" href="#generalizing-coulomb-s-force-discrete-and-continuous-media" aria-label="Link to this section">#</a></h3>
+          <p>For a system of charges in a discrete medium:
+\[
+  \vec{F}_c = \frac{q}{4\pi\varepsilon_0} \sum_{i=1}^{n} \frac{q_i(\vec{r}-\vec{r}_i)}{|\vec{r}-\vec{r}_i|^3}.
+\]
+For a continuous charge distribution:
+\[
+  \vec{F}_c = \frac{q}{4\pi\varepsilon_0} \int \frac{\vec{r}-\vec{r}'}{|\vec{r}-\vec{r}'|^3}\,dq'.
+\]
+<span class="note-date">24.02.2025</span>
+If we have a volume <span class="ednote"><span class="ednote-lbl">Remark:</span> original note writes “velocity” for “volume”</span> charge density $\rho(\vec{r}') = n(\vec{r}') e$ (where $n$ is the number density of charged particles having charge $e$), then
+\[
+  \vec{F} = \frac{q}{4\pi\varepsilon_0} \int \frac{\rho(\vec{r}')(\vec{r}-\vec{r}')}{|\vec{r}-\vec{r}'|^3}\,d^3\vec{r}'.
+\]</p>
+        </section><section id="electric-field-and-gauss-law" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Electric Field and Gauss' Law</span><a class="sec-link" href="#electric-field-and-gauss-law" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="electric-field-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Electric Field</span><a class="sec-link" href="#electric-field-2" aria-label="Link to this section">#</a></h3>
+          <p>An electric field experienced by a charged particle is equal to the force per unit charge:
+\[
+  \vec{E} = \frac{\vec{F}}{q} = \text{Force per unit charge}.
+\]
+There may be a situation where a single local charge particle feels a force due to some influence (field) created by all other charged particles. This field presumably exists independently of the test particle $q$. However, the force on the test charge must be proportional to $q$; thus we define the electric field as $\vec{E} = \vec{F}/q$, where $\vec{F}$ is the force on $q$ at $\vec{r}$ and $\vec{E}(\vec{r})$ is the electric field at $\vec{r}$ due to all other charges.</p>
+<p>By Coulomb's law:
+\[
+  \vec{E} = \frac{1}{4\pi\varepsilon_0} \int_V \frac{\rho(\vec{r}')(\vec{r}-\vec{r}')}{|\vec{r}-\vec{r}'|^3}\,dV.
+\]</p>
+        </section><section id="gauss-law-of-electrostatics" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Gauss' Law of Electrostatics</span><a class="sec-link" href="#gauss-law-of-electrostatics" aria-label="Link to this section">#</a></h3>
+          <p>For a closed surface $S$ enclosing volume charge $q$, Gauss' law states:
+$$
+  \oint_S \vec{E}(\vec{r})\cdot d\vec{S}(\vec{r}) = \frac{q}{\varepsilon_0}, \qquad \text{[Integral form]}
+$$
+where $\vec{E}$ is the electric field at the centre of an elementary area $d\vec{S}$ of $S$. Here, $d\vec{S}$ is along the outward normal to the surface $S$.</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig2.svg" alt="Closed Gaussian surface S enclosing volume V containing electric charge q." width="133" height="136" loading="lazy" decoding="async"><figcaption>Closed Gaussian surface $S$ enclosing volume $V$ containing electric charge $q$.</figcaption></figure>
+<p>Next, applying the Gauss divergence theorem of integral calculus and assuming $q/\varepsilon_0 = \int_V (\rho/\varepsilon_0)\,d^3\vec{r} \equiv \int_V (\rho/\varepsilon_0)\,dV$:
+\[
+  \int_V \nabla\cdot\vec{E}(\vec{r})\,dV = \oint_S \vec{E}(\vec{r})\cdot d\vec{S}(\vec{r}) = \int_V \frac{\rho}{\varepsilon_0}\,dV.
+\]
+Since $V$ is arbitrary:
+$$
+  \nabla\cdot\vec{E} = \frac{\rho}{\varepsilon_0}. \qquad \text{[Differential form]}
+$$
+ <em>Reference noted in margin:</em> A Student's Guide to Maxwell's Equations. <span class="note-date">26.02.25</span></p>
+        </section><section id="electrostatic-potential" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Electrostatic Potential</span><a class="sec-link" href="#electrostatic-potential" aria-label="Link to this section">#</a></h2>
+          <p>We have the electric field
+$$\begin{aligned}
+  \vec{E}(\vec{r})
+    &amp;= \frac{1}{4\pi\varepsilon_0} \int \frac{\rho(\vec{r}')(\vec{r}-\vec{r}')}{|\vec{r}-\vec{r}'|^3}\,d^3\vec{r}' \\
+    &amp;= -\frac{1}{4\pi\varepsilon_0} \int \rho(\vec{r}')\,\nabla\!\left(\frac{1}{|\vec{r}-\vec{r}'|}\right) d^3\vec{r}' \\
+    &amp;= -\nabla\!\left[\frac{1}{4\pi\varepsilon_0} \int \frac{\rho(\vec{r}')}{|\vec{r}-\vec{r}'|}\,d^3\vec{r}'\right]
+      \qquad [\because \nabla\text{ operates on }\vec{r}] \\
+    &amp;= -\nabla\phi(\vec{r}),
+\end{aligned}$$
+where $\phi(\vec{r})$ is defined as the scalar potential (in 1D, $E = -d\phi/dx$).</p>
+<p> 
+ <strong>Note:</strong> If $\vec{E} = -\nabla\phi$, then Gauss' law $\nabla\cdot\vec{E} = \rho/\varepsilon_0$ gives
+\[
+  \boxed{\nabla^2\phi = -\frac{\rho}{\varepsilon_0}.}
+\]
+This equation is known as the <strong>Poisson equation</strong>. If there is no free charge (e.g. in vacuum), then $\rho = 0$ and we have the <strong>Laplace equation</strong> <span class="ednote"><span class="ednote-lbl">Remark:</span> original note writes “doplace” for “Laplace”</span>:
+\[
+  \boxed{\nabla^2\phi = 0.}
+\]</p>
+        </section><section id="applications-of-gauss-law" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Applications of Gauss' Law</span><a class="sec-link" href="#applications-of-gauss-law" aria-label="Link to this section">#</a></h2>
+          <ol class="note-list"><li><strong>Find the electric field outside a uniformly charged solid sphere of radius $R$ and total charge $Q$.</strong>
+
+  By Gauss' law on a concentric spherical Gaussian surface $S$ of radius $r$ ($r \ge R$):
+  \[
+    \oint_S \vec{E}(\vec{r})\cdot d\vec{S}(\vec{r}) = \frac{Q}{\varepsilon_0}.
+  \]
+  Since $E$ is constant on the surface by symmetry:
+  \[
+    E \cdot 4\pi r^2 = \frac{Q}{\varepsilon_0} \implies E = \frac{Q}{4\pi\varepsilon_0 r^2}.
+  \]
+  <span class="ednote"><span class="ednote-lbl">Remark:</span> Original note writes $R$ in place of Gaussian radius $r$ in the final denominator; this equals the field right at the surface $r = R$.</span>
+
+  
+
+
+     
+    
+
+
+       
+      
+
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig3.svg" alt="Uniformly charged solid sphere with Gaussian sphere S." width="120" height="159" loading="lazy" decoding="async"><figcaption>Uniformly charged solid sphere with Gaussian sphere $S$.</figcaption></figure>
+    
+
+
+     
+    
+
+
+       
+      
+
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig4.svg" alt="Coaxial Gaussian cylinder (radius s, length l) inside an infinitely long cylinder." width="181" height="175" loading="lazy" decoding="async"><figcaption>Coaxial Gaussian cylinder (radius $s$, length $l$) inside an infinitely long cylinder.</figcaption></figure></li><li><strong>A long cylinder carries a charge density proportional to the distance from the axis, i.e. $\rho = ks$ for some constant $k$. Find the electric field inside the cylinder.</strong>
+
+  We draw a coaxial Gaussian cylindrical surface of length $l$ and radius $s$. Using Gauss' law:
+  $$\begin{aligned}
+    \oint_S \vec{E}\cdot d\vec{S}
+      &amp;= \frac{q}{\varepsilon_0} = \frac{1}{\varepsilon_0}\int \rho\,dV \\
+      &amp;= \frac{1}{\varepsilon_0}\int (ks')\,s'\,ds'\,d\phi\,dz \\
+      &amp;= \frac{1}{\varepsilon_0}\int_0^{2\pi} d\phi \int_0^l dz \int_0^s k(s')^2\,ds'
+       = \frac{2\pi k l s^3}{3\varepsilon_0}.
+  \end{aligned}$$
+  From symmetry, $\vec{E}$ points radially outward. So for the curved portion of the Gaussian cylinder:
+  \[
+    \int_S \vec{E}\cdot d\vec{S} = |\vec{E}|\int_S ds = |\vec{E}|\cdot 2\pi s l.
+  \]
+  Therefore:
+  \[
+    \boxed{E = \frac{1}{3\varepsilon_0} k s^2.}
+  \]</li></ol>
+        </section><section id="electric-dipole" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Electric Dipole</span><a class="sec-link" href="#electric-dipole" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">12.03.25</span>
+An electric dipole is a separation of positive and negative charges of equal magnitude but opposite sign, separated by a distance small compared to the distance at which the potential or the field due to this charge distribution is desired.</p>
+<p>If there are two point charges $+q$ and $-q$, the electric dipole moment is
+\[
+  \vec{p} = q\vec{d} \qquad (\text{coulomb--meter}),
+\]
+where $\vec{d}$ is the displacement vector directed from the negative ($-q$) to the positive ($+q$) charge.</p>
+        </section><section id="torque" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Torque</span><a class="sec-link" href="#torque" aria-label="Link to this section">#</a></h3>
+          <p>For a spatially uniform electric field $\vec{E}$, the torque on the dipole is given by
+\[
+  \boxed{\vec{\tau} = \vec{p}\times\vec{E},}
+\]
+where $\vec{p}$ is the dipole moment.</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig5.svg" alt="Components of dipole moment {p} parallel (p) and perpendicular (p) to a uniform field {E}." width="198" height="169" loading="lazy" decoding="async"><figcaption>Components of dipole moment $\vec{p}$ parallel ($p\cos\theta$) and perpendicular ($p\sin\theta$) to a uniform field $\vec{E}$.</figcaption></figure>
+<p>For a continuous charge distribution in a volume $V$:
+\[
+  \vec{p}(\vec{r}) = \int_V \rho(\vec{r}_0)\,(\vec{r}_0 - \vec{r})\,d^3\vec{r}_0,
+\]
+where $\vec{r}$ locates the point of observation and $d^3\vec{r}_0$ denotes an elementary volume.</p>
+        </section><section id="potential-and-field-due-to-an-electric-dipole" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Potential and Field due to an Electric Dipole</span><a class="sec-link" href="#potential-and-field-due-to-an-electric-dipole" aria-label="Link to this section">#</a></h3>
+          <p>Consider an electric dipole of charges $+q$ and $-q$ separated by the vector $\vec{d}$. We calculate the potential and field at point $P$ at distance $\overrightarrow{OP} = \vec{r}$ (with $O$ at $-q$ as the base point).</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig6.svg" alt="Geometry for dipole potential at point P." width="168" height="138" loading="lazy" decoding="async"><figcaption>Geometry for dipole potential at point $P$.</figcaption></figure>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig7.svg" alt="Dipole in an external electric field {E}_e." width="160" height="118" loading="lazy" decoding="async"><figcaption>Dipole in an external electric field $\vec{E}_e$.</figcaption></figure>
+<p>The potential at $P$ is given by Coulomb's law:
+\[
+  \phi(\vec{r}) = \frac{q}{4\pi\varepsilon_0}\left[\frac{-1}{|\vec{r}|} + \frac{1}{|\vec{r}-\vec{d}|}\right].
+\]
+If $|\vec{r}| \gg |\vec{d}|$ (i.e. $d \ll r$):
+\[
+  \frac{1}{|\vec{r}-\vec{d}|}
+    = \frac{1}{r}\left(1 - \frac{2\vec{r}\cdot\vec{d}}{r^2} + \frac{d^2}{r^2}\right)^{-1/2}
+    \simeq \frac{1}{r}\left(1 + \frac{\vec{r}\cdot\vec{d}}{r^2}\right).
+\]
+In the limit $d\to 0$, $\phi(\vec{r})\to 0$ unless the charge becomes infinite (holding $\vec{p}=q\vec{d}$ finite). Since $\vec{p}=q\vec{d}$:
+\[
+  \phi(\vec{r}) = \frac{\vec{p}\cdot\vec{r}}{4\pi\varepsilon_0 r^3}
+    = -\frac{\vec{p}\cdot\nabla(1/r)}{4\pi\varepsilon_0}
+    = -\vec{p}\cdot\nabla\!\left(\frac{1}{4\pi\varepsilon_0 r}\right).
+\]
+This shows that the potential at distance $\vec{r}$ due to the electric dipole is associated with the dipole moment and the gradient of the monopole potential. Crucially, the dipole potential falls off faster with distance ($1/r^2$) than that of a point charge ($1/r$).</p>
+<p>The corresponding electric field is
+\[
+  \vec{E} = -\nabla\phi = -\frac{1}{4\pi\varepsilon_0}\nabla\!\left(\frac{\vec{p}\cdot\vec{r}}{r^3}\right)
+  = -\frac{1}{4\pi\varepsilon_0}\left[\frac{1}{r^3}\nabla(\vec{p}\cdot\vec{r}) + (\vec{p}\cdot\vec{r})\nabla\!\left(\frac{1}{r^3}\right)\right]
+  = \frac{1}{4\pi\varepsilon_0}\left[\frac{3(\vec{p}\cdot\vec{r})\vec{r}}{r^5} - \frac{\vec{p}}{r^3}\right].
+\]
+Thus, although two closely spaced opposite charges are not an ideal electric dipole at close approach, at distances much larger than their separation, their dipole moment $\vec{p}$ governs their potential field.</p>
+        </section><section id="potential-energy-and-net-force-on-a-dipole-in-an-external-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Potential Energy and Net Force on a Dipole in an External Field</span><a class="sec-link" href="#potential-energy-and-net-force-on-a-dipole-in-an-external-field" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">13.03.2025</span>
+Let $\phi_e$ be the electric potential associated with an external electric field $\vec{E}_e$. Then the potential energy due to the point charges $-q$ at $\vec{r}$ and $+q$ at $\vec{r}+\vec{d}$ is
+$$
+  W = -q\phi_e(\vec{r}) + q\phi_e(\vec{r}+\vec{d}).
+$$
+If $|\vec{d}|\ll |\vec{r}|$, Taylor expansion gives
+$$
+  \phi_e(\vec{r}+\vec{d}) \approx \phi_e(\vec{r}) + \vec{d}\cdot\nabla\phi_e(\vec{r}).
+$$
+Hence
+$$
+  W = q\vec{d}\cdot\nabla\phi_e(\vec{r}).
+$$
+In the limit of a point dipole ($\vec{p}=q\vec{d}$, $\vec{E}_e = -\nabla\phi_e$):
+$$
+  W = \vec{p}\cdot\nabla\phi_e(\vec{r}) = -\vec{p}\cdot\vec{E}_e(\vec{r}).
+$$
+This assumes that the dipole field does not modify the external field.</p>
+<p>The net force on the dipole is
+$$\begin{aligned}
+  \vec{F}_{\text{net}}
+    &amp;= -q\vec{E}(\vec{r}) + q\vec{E}(\vec{r}+\vec{d}) \\
+    &amp;= -q\vec{E}(\vec{r}) + q\vec{E}(\vec{r}) + q(\vec{d}\cdot\nabla)\vec{E}(\vec{r}) \qquad (\text{for } |\vec{d}|\ll|\vec{r}|) \\
+    &amp;= (\vec{p}\cdot\nabla)\vec{E}(\vec{r}).
+\end{aligned}$$</p>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> Page 10 of <code>EMT.pdf</code> is a blank page.</span></p>
+        </section><section id="electrostatics-in-dielectrics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Electrostatics in Dielectrics</span><a class="sec-link" href="#electrostatics-in-dielectrics" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">17.03.25</span>
+A dielectric is an electrical insulator (containing no free charges; note that all material media consist of molecules containing atomic nuclei and electrons) that can be polarized by an applied electric field. When a dielectric is placed in an electric field, electric charges do not flow through the material as they do in a conductor, but only slightly shift from their average equilibrium positions, causing dielectric polarization. In the latter, positive charges are displaced toward the field and negative charges shift in the opposite direction.</p>
+        </section><section id="polarization-vector" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Polarization Vector</span><a class="sec-link" href="#polarization-vector" aria-label="Link to this section">#</a></h3>
+          <p>Consider a polarized dielectric in which $+$ve and $-$ve charges have been separated. We are interested in dimensions much greater than molecular dimensions so that the dipole effect is predominant. If $\vec{p}_m$ is the dipole moment of a single molecule, then for a volume element $\Delta v$, the total dipole moment is
+\[
+  \Delta\vec{p} = \sum_m \vec{p}_m \qquad (\text{summation over all molecules in }\Delta v),
+\]
+and we define the polarization vector as
+\[
+  \vec{P} = \lim_{\Delta v\to 0} \frac{\Delta\vec{p}}{\Delta v} \qquad (\mathrm{C/m^2}\text{ in SI}).
+\]</p>
+<p> <strong>Note:</strong> Polarization (in waves) is a property of certain transverse waves that describes the orientation of their oscillation. Electromagnetic waves (such as light) and gravitational waves exhibit polarization. Acoustic waves (sound waves in a gas, liquid, or air) do not have polarization because the direction of vibration and the direction of propagation are the same.</p>
+        </section><section id="gauss-law-for-dielectrics" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Gauss' Law for Dielectrics</span><a class="sec-link" href="#gauss-law-for-dielectrics" aria-label="Link to this section">#</a></h3>
+          <p>For a dielectric material placed in an electric field and polarized, if $\rho_b$ is the bound (polarization) charge density, then
+\[
+  \rho_b = -\nabla\cdot\vec{P},
+\]
+where $\vec{P}$ is the polarization vector. However, the applied electric field itself is created by the separation of free charges. If $\rho_f$ is the free charge density, then $\rho_{\text{total}} = \rho_b + \rho_f$. Gauss' law becomes
+\[
+  \nabla\cdot\vec{E} = \frac{\rho}{\varepsilon_0} = \frac{\rho_f + \rho_b}{\varepsilon_0} = \frac{\rho_f}{\varepsilon_0} - \frac{\nabla\cdot\vec{P}}{\varepsilon_0}
+  \implies \nabla\cdot(\vec{P} + \varepsilon_0\vec{E}) = \rho_f
+  \implies \nabla\cdot\vec{D} = \rho_f,
+\]
+where $\vec{D} = \vec{P} + \varepsilon_0\vec{E}$ is the electric displacement vector.</p>
+        </section><section id="example-electrostatic-boundary-value-problem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Example: Electrostatic Boundary Value Problem</span><a class="sec-link" href="#example-electrostatic-boundary-value-problem" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">20.03.2025</span>
+ <strong>Problem:</strong> Find the potential at a distance $r$ from the axis of an infinitely long conducting cylinder of radius $a_0$, charged with a surface charge density $\sigma$. Take the potential of the cylinder to be zero.</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig8.svg" alt="Infinitely long conducting cylinder of radius a_0 and observation point P at radial distance r." width="109" height="116" loading="lazy" decoding="async"><figcaption>Infinitely long conducting cylinder of radius $a_0$ and observation point $P$ at radial distance $r$.</figcaption></figure>
+<p> <strong>Solution:</strong>
+From symmetry, $\phi \equiv \phi(r)$. Since there is no charge density outside the conducting cylinder of radius $a_0$, Laplace's equation <span class="ednote"><span class="ednote-lbl">Remark:</span> original note writes “Poission Law”</span> gives:
+\[
+  \nabla^2\phi(r) = 0 \implies \frac{1}{r}\frac{d}{dr}\!\left(r\frac{d\phi}{dr}\right) = 0.
+\]
+Integrating twice yields
+\[
+  \phi(r) = a\ln r + b \qquad (a, b \text{ constants}).
+\]
+By the given condition, $\phi = 0$ at $r = a_0$, so $b = -a\ln a_0$, giving
+\[
+  \phi(r) = a\ln\!\left(\frac{r}{a_0}\right).
+\]
+Now, at the surface of a conductor, the outward normal electric field is $E = \sigma/\varepsilon_0$ <span class="ednote"><span class="ednote-lbl">Remark:</span> original note briefly writes $-\sigma/\varepsilon_0$ before correcting to $+\sigma/\varepsilon_0$ in the next line; dimensional check noted in margin: $\nabla\cdot\vec{E}=\rho/\varepsilon_0 \implies E/L \sim \tilde{\rho}/(L^3\varepsilon_0) \implies E \sim \sigma/\varepsilon_0$</span>. Hence
+\[
+  -\left.\frac{d\phi}{dr}\right|_{r=a_0} = \frac{\sigma}{\varepsilon_0}
+  \implies -\frac{a}{a_0} = \frac{\sigma}{\varepsilon_0}
+  \implies a = -\frac{a_0\sigma}{\varepsilon_0}.
+\]
+Therefore,
+\[
+  \boxed{\phi(r) = -\frac{a_0\sigma}{\varepsilon_0}\ln\!\left(\frac{r}{a_0}\right).}
+\]</p>
+        </section><section id="electrostatic-energy" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Electrostatic Energy</span><a class="sec-link" href="#electrostatic-energy" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">25.03.2025</span>
+Consider a system of charged particles $q_1, q_2, \dots, q_m$ in a medium of uniform charge distribution. The work done in bringing a test charge $q$ from $\vec{a}$ to $\vec{b}$ is
+\[
+  W = \int_{\vec{a}}^{\vec{b}} \vec{F}\cdot d\vec{s}
+    = q\int_{\vec{a}}^{\vec{b}} \vec{E}\cdot d\vec{s}
+    = -q\int_{\vec{a}}^{\vec{b}} d\phi
+    = q\bigl[\phi(\vec{a}) - \phi(\vec{b})\bigr],
+\]
+using $\vec{F} = q\vec{E}$ and $\vec{E} = -(d\phi/ds)\,\hat{s}$. Thus,
+\[
+  \phi(\vec{a}) - \phi(\vec{b}) = \frac{W}{q}.
+\]
+This implies that the potential difference between $\vec{a}$ and $\vec{b}$ equals the work per unit charge required to carry a particle from $\vec{a}$ to $\vec{b}$. In particular, bringing the charge $q$ from far away ($\infty$) to a point $\vec{r}$ (assuming $\phi(\infty)=0$):
+\[
+  W = -q\bigl[\phi(\infty) - \phi(\vec{r})\bigr] = q\phi(\vec{r}).
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig9.svg" alt="Work done moving charge q from {a} to {b}." width="141" height="123" loading="lazy" decoding="async"><figcaption>Work done moving charge $q$ from $\vec{a}$ to $\vec{b}$.</figcaption></figure>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig10.svg" alt="Assembling a system of point charges from infinity." width="196" height="69" loading="lazy" decoding="async"><figcaption>Assembling a system of point charges from infinity.</figcaption></figure>
+<p>To assemble a system of point charges from infinity:</p>
+<ul class="note-list"><li>Bring $q_1$ from $\infty$ to $\vec{r}_1$: $W_1 = 0$ (no field to work against).</li><li>Bring $q_2$ from $\infty$ to $\vec{r}_2$: $W_2 = q_2\phi_1(\vec{r}_2) = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1 q_2}{r_{12}}$.</li><li>Bring $q_3$ from $\infty$ to $\vec{r}_3$: $W_3 = q_3\phi_{12}(\vec{r}_3) = \dfrac{q_3}{4\pi\varepsilon_0}\left(\dfrac{q_1}{r_{13}}+\dfrac{q_2}{r_{23}}\right)$.</li></ul>
+<p>Proceeding in this way, the total work to assemble four charges is:
+\[
+  W = W_1+W_2+W_3+W_4 = \frac{1}{4\pi\varepsilon_0}\left(\frac{q_1 q_2}{r_{12}} + \frac{q_1 q_3}{r_{13}} + \frac{q_1 q_4}{r_{14}} + \frac{q_2 q_3}{r_{23}} + \frac{q_2 q_4}{r_{24}} + \frac{q_3 q_4}{r_{34}}\right).
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Original note has a stray factor of $2$ in the denominator of $q_2 q_4 / (2r_{24})$ and writes $q_1 q_4$ with a typoed duplicate subscript.</span></p>
+<p>Generalizing to $n$ charges:
+\[
+  W = \frac{1}{4\pi\varepsilon_0}\sum_{i=1}^{n}\sum_{\substack{j=1\\ j&gt;i}}^{n}\frac{q_i q_j}{r_{ij}}
+    = \frac{1}{2}\sum_{i=1}^{n} q_i\left(\sum_{\substack{j=1\\ j\ne i}}^{n}\frac{1}{4\pi\varepsilon_0}\frac{q_j}{r_{ij}}\right)
+    = \frac{1}{2}\sum_{i=1}^{n} q_i\phi(\vec{r}_i).
+\]</p>
+<p><span class="note-date">26.03.25</span>
+In the case of a continuous charge distribution, using Gauss' law $\nabla\cdot\vec{E} = \rho/\varepsilon_0$:
+\[
+  W = \frac{1}{2}\int_V \rho(\vec{r})\phi(\vec{r})\,dV = \frac{1}{2}\varepsilon_0\int_V (\nabla\cdot\vec{E})\phi\,dV.
+\]
+Using the vector identity $\nabla\cdot(\vec{A}B) = (\nabla\cdot\vec{A})B + \vec{A}\cdot(\nabla B)$:
+\[
+  W = \frac{1}{2}\varepsilon_0\int_V \nabla\cdot(\vec{E}\phi)\,dV - \frac{1}{2}\varepsilon_0\int_V (\nabla\phi)\cdot\vec{E}\,dV.
+\]
+Applying the divergence theorem and taking the bounding surface $S$ to infinity where $\phi(\infty)=0$, the surface integral vanishes and since $\vec{E}=-\nabla\phi$:
+\[
+  W = \underbrace{\frac{1}{2}\varepsilon_0\oint_S \phi\,\vec{E}\cdot d\vec{S}}_{=\,0} - \frac{1}{2}\varepsilon_0\int_V (-\vec{E})\cdot\vec{E}\,dV = \int_V \frac{1}{2}\varepsilon_0|\vec{E}|^2\,dV.
+\]
+Thus the electrostatic energy density per unit volume is
+\[
+  \frac{dW}{dV} = w_e = \frac{1}{2}\varepsilon_0|\vec{E}|^2.
+\]</p>
+        </section><section id="magnetostatics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Magnetostatics</span><a class="sec-link" href="#magnetostatics" aria-label="Link to this section">#</a></h2>
+          <p>
+<span class="note-date">27.03.2025</span></p>
+        </section><section id="steady-current-and-moving-charges" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Steady Current and Moving Charges</span><a class="sec-link" href="#steady-current-and-moving-charges" aria-label="Link to this section">#</a></h3>
+          <p>Current is defined as $I = dQ/dt$. In terms of current density $\vec{J} = \sum q_j n_j \vec{v}_j = \rho\vec{v}$, the flux across a closed surface $S$ is $\oint_S \vec{J}\cdot d\vec{S}$.</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig11.svg" alt="Current flowing across a closed boundary surface S." width="131" height="81" loading="lazy" decoding="async"><figcaption>Current flowing across a closed boundary surface $S$.</figcaption></figure>
+<p>We consider forces and fields due to slowly moving charges or charges in uniform motion. Although charges move (e.g. free charges in conductors under an electric field), a steady state exists so that the forces are static.</p>
+        </section><section id="the-continuity-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.2</span> <span class="sec-title">The Continuity Equation</span><a class="sec-link" href="#the-continuity-equation" aria-label="Link to this section">#</a></h3>
+          <p>The most fundamental conservation law in physics is the conservation of charge: charge can neither be created nor destroyed. This is expressed by the continuity equation:
+\[
+  \frac{\partial\rho}{\partial t} = -\nabla\cdot(\rho\vec{v}).
+\]
+If $Q$ is the charge inside a volume $V$ bounded by a closed surface $S$, then the rate at which charge accumulates in $V$ is
+\[
+  I = \frac{dQ}{dt} = -\oint_S \rho\vec{v}\cdot d\vec{S} = -\oint_S \vec{J}\cdot d\vec{S},
+\]
+where the minus sign accounts for $d\vec{S}$ pointing outward. Equating and applying the divergence theorem:
+\[
+  \oint_S \vec{J}\cdot d\vec{S} = -\frac{dQ}{dt} = -\frac{d}{dt}\int_V \rho\,dV
+  \implies \int_V \nabla\cdot\vec{J}\,dV = -\int_V \frac{\partial\rho}{\partial t}\,dV.
+\]
+Since $V$ is arbitrary:
+\[
+  \boxed{\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) = 0.}
+\]
+<strong>Note:</strong> In steady state (magnetostatics / electrostatics), $\partial\rho/\partial t = 0$, so $\nabla\cdot\vec{J} = 0$.</p>
+        </section><section id="ohm-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.3</span> <span class="sec-title">Ohm's Law</span><a class="sec-link" href="#ohm-s-law" aria-label="Link to this section">#</a></h3>
+          <p>The current $I$ through a conductor (e.g. a straight wire of uniform cross-section) between two points is directly proportional to the potential difference $V$ across the points:
+\[
+  I = \frac{V}{R}.
+\]
+If $l$ is the length and $a$ is the cross-sectional area, $R = \rho_c l / a$, where $\rho_c$ is the resistivity. For an isotropic, homogeneous wire, the electric field inside is uniform and longitudinal, so $V = El$:
+\[
+  E = \frac{V}{l} = \rho_c \frac{I}{a} = \rho_c|\vec{J}| \implies \vec{J} = \sigma_c \vec{E},
+\]
+where $\sigma_c = 1/\rho_c$ is the conductivity. In steady state:
+\[
+  \frac{\partial\rho}{\partial t} = 0 \implies \nabla\cdot\vec{J} = 0 \implies \nabla\cdot\vec{E} = 0 \quad\text{or}\quad \nabla^2\phi = 0 \quad(\text{Laplace's equation}).
+\]</p>
+        </section><section id="magnetic-force-lorentz-force" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.4</span> <span class="sec-title">Magnetic Force (Lorentz Force)</span><a class="sec-link" href="#magnetic-force-lorentz-force" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">28.03.2025</span>
+When a charge $q$ moves with velocity $\vec{v}$ in a magnetic field $\vec{B}$, the magnetic force is
+\[
+  \vec{F}_m = q\vec{v}\times\vec{B}\ \ (\text{SI}), \qquad \vec{F}_m = q\frac{\vec{v}}{c}\times\vec{B}\ \ (\text{Gaussian}).
+\]
+The total electromagnetic (Lorentz) force on a charge $q$ is
+\[
+  \vec{F} = q(\vec{E} + \vec{v}\times\vec{B}).
+\]</p>
+        </section><section id="amp-ere-s-circuital-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.5</span> <span class="sec-title">Amp‘ere’s Circuital Law</span><a class="sec-link" href="#amp-ere-s-circuital-law" aria-label="Link to this section">#</a></h3>
+          <p>Amp‘ere’s law relates the magnetic field to the electric current that produces it, provided there is no time-changing electric field. It states that the line integral of $\vec{B}$ around a closed curve $C$ equals $\mu_0$ times the total current $I$ passing through any surface $S$ bounded by $C$:
+\[
+  \boxed{\oint_C \vec{B}\cdot d\vec{l} = \mu_0\iint_S \vec{J}\cdot d\vec{S} \equiv \mu_0 I.} \qquad \text{[Integral form]}
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig12.svg" alt="Electric current I producing a magnetic field {B}." width="132" height="113" loading="lazy" decoding="async"><figcaption>Electric current $I$ producing a magnetic field $\vec{B}$.</figcaption></figure>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig13.svg" alt="Open surface S bounded by closed loop C with normal {n}." width="111" height="98" loading="lazy" decoding="async"><figcaption>Open surface $S$ bounded by closed loop $C$ with normal $\hat{n}$.</figcaption></figure>
+<p>Using Stokes' theorem:
+\[
+  \oint_C \vec{B}\cdot d\vec{l} = \iint_S (\nabla\times\vec{B})\cdot d\vec{S} = \mu_0\iint_S \vec{J}\cdot d\vec{S}.
+\]
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Original note writes $\nabla\cdot\vec{B}$ inside the Stokes' theorem step before correctly writing $\nabla\times\vec{B}$ in the final result.</span> Since $S$ is arbitrary:
+\[
+  \nabla\times\vec{B} = \mu_0\vec{J}. \qquad \text{[Differential form]}
+\]</p>
+        </section><section id="limitations-of-amp-ere-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.6</span> <span class="sec-title">Limitations of Amp‘ere’s Law</span><a class="sec-link" href="#limitations-of-amp-ere-s-law" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>From vector calculus, $\nabla\cdot(\nabla\times\vec{B}) = 0$, so Amp‘ere’s law implies $\nabla\cdot\vec{J} = 0$. However, from the continuity equation $\partial\rho/\partial t + \nabla\cdot\vec{J} = 0$, we have $\nabla\cdot\vec{J} \ne 0$ unless the current is steady (time variation of charge density is zero).</li><li>For the propagation of electromagnetic waves in free space ($\vec{J} = 0$), Amp‘ere’s law would give $\nabla\times\vec{B} = \vec{0}$, whereas actually $\nabla\times\vec{B} = \frac{1}{c^2}\frac{\partial\vec{E}}{\partial t}$.</li></ol>
+<p>These limitations were resolved by Maxwell by introducing the <strong>displacement current</strong>, modifying Amp‘ere’s law to the <strong>Amp\`ere–Maxwell law</strong>:
+\[
+  \nabla\times\vec{B} = \mu_0\!\left(\vec{J} + \varepsilon_0\frac{\partial\vec{E}}{\partial t}\right)
+  = \underbrace{\mu_0\vec{J}}_{\text{conduction current}} + \underbrace{\frac{1}{c^2}\frac{\partial\vec{E}}{\partial t}}_{\text{displacement current}},
+  \qquad \mu_0\varepsilon_0 = \frac{1}{c^2}.
+\]</p>
+        </section><section id="magnetic-vector-potential" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.7</span> <span class="sec-title">Magnetic Vector Potential</span><a class="sec-link" href="#magnetic-vector-potential" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">01.04.2025</span>
+Since $\nabla\times\vec{B}\ne\vec{0}$ in general, $\vec{B}$ cannot be written as the gradient of a scalar potential everywhere. However, $\nabla\cdot\vec{B}=0$ (absence of magnetic monopoles), so we define a magnetic vector potential $\vec{A}(\vec{r})$ by
+$$
+  \vec{B}(\vec{r}) = \nabla\times\vec{A}(\vec{r}).
+$$
+Substituting into Amp‘ere’s law $\nabla\times\vec{B} = \mu_0\vec{J}$:
+\[
+  \nabla\times(\nabla\times\vec{A}) = \mu_0\vec{J} \implies \nabla(\nabla\cdot\vec{A}) - \nabla^2\vec{A} = \mu_0\vec{J}.
+\]
+Choosing the <strong>Coulomb gauge condition</strong> $\nabla\cdot\vec{A} = 0$, we get $\nabla^2\vec{A} = -\mu_0\vec{J}$. By analogy with Poisson's equation $\nabla^2\phi = -\rho/\varepsilon_0$ whose solution is $\phi(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\vec{r}_0)}{|\vec{r}-\vec{r}_0|}\,dV_0$, the solution for $\vec{A}$ is
+$$
+  \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\int \frac{\vec{J}(\vec{r}_0)}{|\vec{r}-\vec{r}_0|}\,dV_0.
+$$
+Thus $\vec{A}$ is always parallel to the mean weighted current.</p>
+        </section><section id="biot-savart-law-generation-of-magnetic-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.8</span> <span class="sec-title">Biot–Savart Law (Generation of Magnetic Field)</span><a class="sec-link" href="#biot-savart-law-generation-of-magnetic-field" aria-label="Link to this section">#</a></h3>
+          <p>Substituting $\vec{A}(\vec{r})$ into $\vec{B}(\vec{r}) = \nabla\times\vec{A}(\vec{r})$ and letting $l = |\vec{r}-\vec{r}_0|$:
+\[
+  \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi}\nabla\times\int_V \frac{\vec{J}(\vec{r}_0)\,dV_0}{l}
+  = \frac{\mu_0}{4\pi}\int_V \nabla\times\!\left(\frac{\vec{J}(\vec{r}_0)}{l}\right) dV_0,
+\]
+since $\nabla$ operates on $\vec{r}$ while the volume integration is over $\vec{r}_0$. Using the identity $\nabla\times(\psi\vec{A}) = (\nabla\psi)\times\vec{A} + \psi(\nabla\times\vec{A})$:
+\[
+  \nabla\times\!\left(\frac{\vec{J}(\vec{r}_0)}{l}\right) = \nabla\!\left(\frac{1}{l}\right)\times\vec{J}(\vec{r}_0) + \frac{1}{l}\underbrace{\nabla\times\vec{J}(\vec{r}_0)}_{=\,\vec{0}} = \nabla\!\left(\frac{1}{l}\right)\times\vec{J}(\vec{r}_0).
+\]
+Using $\nabla(1/l) = -\vec{l}/l^3$, we obtain the <strong>Biot–Savart law</strong>:
+\[
+  \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi}\int_V \vec{J}(\vec{r}_0)\times\frac{\vec{l}}{l^3}\,dV_0,
+  \qquad d\vec{B}(\vec{r}) = \frac{\mu_0}{4\pi}\frac{\vec{J}(\vec{r}_0)\times\vec{l}}{l^3}\,dV_0.
+\]
+For line currents, replacing $\vec{J}(\vec{r}_0)\,dV_0$ by $I\,d\vec{l}_0$:
+\[
+  \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi}\int \frac{I\,d\vec{l}_0\times\vec{l}}{l^3}.
+\]</p>
+        </section><section id="magnetic-scalar-potential" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.9</span> <span class="sec-title">Magnetic Scalar Potential</span><a class="sec-link" href="#magnetic-scalar-potential" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">02.04.2025</span>
+In a region of space where the current density is zero (e.g. outside wires), $\nabla\times\vec{B} = \vec{0}$, implying there exists a scalar potential $\phi_m$ such that
+\[
+  \vec{B} = -\mu_0\nabla\phi_m \qquad \text{\text{[original note omits the conventional minus sign]}}.
+\]
+Since $\nabla\cdot\vec{B} = 0$, we obtain $\nabla^2\phi_m = 0$ (Laplace's equation). Here $\phi_m$ is called the magnetic scalar potential.</p>
+        </section><section id="worked-example-proof-that-nabla-cdot-vec-b" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.10</span> <span class="sec-title">Worked Example: Proof that $\nabla\cdot\vec{B</span><a class="sec-link" href="#worked-example-proof-that-nabla-cdot-vec-b" aria-label="Link to this section">#</a></h3>
+          <p>= 0$ from Biot–Savart Law
+Given $\vec{B}(\vec{r}) = \dfrac{\mu_0}{4\pi}\displaystyle\int_V \vec{J}(\vec{r}_0)\times\dfrac{\vec{r}-\vec{r}_0}{|\vec{r}-\vec{r}_0|^3} dV_0$, show that $\nabla\cdot\vec{B} = 0$.</p>
+<p> <strong>Solution:</strong> Using $\nabla\cdot(\vec{A}\times\vec{C}) = \vec{C}\cdot(\nabla\times\vec{A}) - \vec{A}\cdot(\nabla\times\vec{C})$ with $\vec{A} = \vec{J}(\vec{r}_0)$ (independent of $\vec{r}$, so $\nabla\times\vec{J}(\vec{r}_0) = \vec{0}$) and $\vec{C} = (\vec{r}-\vec{r}_0)/|\vec{r}-\vec{r}_0|^3 = -\nabla(1/|\vec{r}-\vec{r}_0|)$:
+\[
+  \nabla\cdot\vec{B} = -\frac{\mu_0}{4\pi}\int_V \vec{J}(\vec{r}_0)\cdot\left[\nabla\times\frac{\vec{r}-\vec{r}_0}{|\vec{r}-\vec{r}_0|^3}\right] dV_0
+  = \frac{\mu_0}{4\pi}\int_V \vec{J}(\vec{r}_0)\cdot\underbrace{\left[\nabla\times\nabla\!\left(\frac{1}{|\vec{r}-\vec{r}_0|}\right)\right]}_{=\,\vec{0}} dV_0 = 0.
+\]</p>
+        </section><section id="electromagnetic-induction-and-maxwell-s-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Electromagnetic Induction and Maxwell's Equations</span><a class="sec-link" href="#electromagnetic-induction-and-maxwell-s-equations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="electromagnetic-induction-faraday-s-and-lenz-s-law" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Electromagnetic Induction (Faraday's and Lenz's Law)</span><a class="sec-link" href="#electromagnetic-induction-faraday-s-and-lenz-s-law" aria-label="Link to this section">#</a></h3>
+          <p>Electromagnetic induction is the production of an electromotive force (emf) across a conductor moving through a magnetic field or experiencing a changing magnetic flux; it underlies generators, transformers, induction motors, and solenoids. Michael Faraday formulated that the induced emf around a closed path is proportional to the negative rate of change of magnetic flux through any surface bounded by the path (with Lenz's law giving the negative sign):
+\[
+  \mathcal{E} = -\frac{d\Phi}{dt}.
+\]
+If $C$ is a closed circuit bounding an open surface $S$ in a magnetic field $\vec{B}$, then
+\[
+  \mathcal{E} = \oint_C \vec{E}\cdot d\vec{l}, \qquad \Phi = \iint_S \vec{B}\cdot d\vec{S}. \qquad \text{[Integral form]}
+\]
+Applying Stokes' theorem:
+\[
+  \iint_S (\nabla\times\vec{E})\cdot d\vec{S} = -\iint_S \frac{\partial\vec{B}}{\partial t}\cdot d\vec{S}.
+\]
+Since $S$ is arbitrary:
+\[
+  \boxed{\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}.} \qquad \text{[Differential form]}
+\]</p>
+        </section><section id="maxwell-s-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.2</span> <span class="sec-title">Maxwell's Equations</span><a class="sec-link" href="#maxwell-s-equations" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Faraday's Law:</strong> $\displaystyle \nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$.</li><li><strong>Amp\`ere–Maxwell Law:</strong> $\displaystyle \nabla\times\vec{B} = \mu_0\vec{J} + \frac{1}{c^2}\frac{\partial\vec{E}}{\partial t}$.</li><li><strong>Absence of magnetic monopoles:</strong> $\nabla\cdot\vec{B} = 0$.</li><li><strong>Gauss' Law:</strong> $\displaystyle \nabla\cdot\vec{E} = \frac{\rho}{\varepsilon_0}$.</li></ol>
+<p><span class="note-date">04.04.25</span>
+These equations are linear, meaning superposed solutions also solve them. However, linearity may not always hold in material media, and even in vacuum quantum electrodynamics predicts nonlinearity via virtual pair creation (photon–photon scattering). Maxwell's equations, the Lorentz force, and Newton's second law together constitute the basis of classical electromagnetism.</p>
+<p>For time-dependent fields, $\nabla\times\vec{E} \ne \vec{0}$, so $\vec{E}$ cannot be written purely as $-\nabla\phi$. However, $\nabla\cdot\vec{B} = 0$ still gives $\vec{B} = \nabla\times\vec{A}$. Substituting into Faraday's law:
+\[
+  \nabla\times\vec{E} = -\frac{\partial}{\partial t}(\nabla\times\vec{A}) = -\nabla\times\frac{\partial\vec{A}}{\partial t}
+  \implies \nabla\times\!\left(\vec{E} + \frac{\partial\vec{A}}{\partial t}\right) = \vec{0}.
+\]
+Hence there exists a scalar potential $\phi$ such that
+\[
+  \boxed{\vec{E} = -\nabla\phi - \frac{\partial\vec{A}}{\partial t}.}
+\]</p>
+        </section><section id="poynting-s-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.3</span> <span class="sec-title">Poynting's Theorem</span><a class="sec-link" href="#poynting-s-theorem" aria-label="Link to this section">#</a></h3>
+          <p>The work $dW$ done by the electromagnetic field on a charge $dq = \rho\,dV$ moving with velocity $\vec{v}$ through displacement $d\vec{l} = \vec{v}\,dt$ is
+\[
+  dW = dq(\vec{E} + \vec{v}\times\vec{B})\cdot d\vec{l} = dq(\vec{E} + \vec{v}\times\vec{B})\cdot\vec{v}\,dt.
+\]
+The rate of increase of mechanical energy of all charges in volume $V$ is
+\[
+  \frac{dW}{dt} = \int_V (\vec{E} + \vec{v}\times\vec{B})\cdot(\rho\vec{v})\,dV = \int_V (\vec{E}\cdot\vec{J})\,dV.
+\]
+Using the Amp\`ere–Maxwell law $\vec{J} = \frac{1}{\mu_0}\nabla\times\vec{B} - \varepsilon_0\frac{\partial\vec{E}}{\partial t}$ and the identity $\nabla\cdot(\vec{E}\times\vec{B}) = \vec{B}\cdot(\nabla\times\vec{E}) - \vec{E}\cdot(\nabla\times\vec{B})$:
+$$\begin{aligned}
+  \vec{E}\cdot\vec{J}
+    &amp;= \frac{1}{\mu_0}\bigl[-\nabla\cdot(\vec{E}\times\vec{B}) + \vec{B}\cdot(\nabla\times\vec{E})\bigr] - \varepsilon_0\vec{E}\cdot\frac{\partial\vec{E}}{\partial t} \\
+    &amp;= \frac{1}{\mu_0}\left[-\nabla\cdot(\vec{E}\times\vec{B}) - \vec{B}\cdot\frac{\partial\vec{B}}{\partial t}\right] - \varepsilon_0\vec{E}\cdot\frac{\partial\vec{E}}{\partial t} \\
+    &amp;= -\frac{1}{2}\frac{\partial}{\partial t}\!\left(\varepsilon_0 E^2 + \frac{B^2}{\mu_0}\right) - \nabla\cdot\!\left(\frac{\vec{E}\times\vec{B}}{\mu_0}\right).
+\end{aligned}$$
+Applying the divergence theorem:
+\[
+  \frac{dW}{dt} = -\frac{d}{dt}\int_V \frac{1}{2}\!\left(\varepsilon_0 E^2 + \frac{B^2}{\mu_0}\right) dV - \oint_S \frac{\vec{E}\times\vec{B}}{\mu_0}\cdot d\vec{S}.
+\]
+The first integral represents the total electromagnetic field energy in $V$. The vector
+\[
+  \vec{S} = \frac{\vec{E}\times\vec{B}}{\mu_0}
+\]
+is the <strong>Poynting vector</strong>, giving the electromagnetic energy flux (rate of energy transport per unit area) crossing the surface $S$.</p>
+        </section><section id="electromagnetic-waves-in-vacuum" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.4</span> <span class="sec-title">Electromagnetic Waves in Vacuum</span><a class="sec-link" href="#electromagnetic-waves-in-vacuum" aria-label="Link to this section">#</a></h3>
+          <p>In vacuum ($\rho = 0$, $\vec{J} = \vec{0}$), Maxwell's equations reduce to:
+\[
+  \nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}, \qquad
+  \nabla\times\vec{B} = \frac{1}{c^2}\frac{\partial\vec{E}}{\partial t}, \qquad
+  \nabla\cdot\vec{E} = 0, \qquad
+  \nabla\cdot\vec{B} = 0.
+\]
+Taking the curl of Faraday's law and eliminating $\vec{B}$:
+\[
+  \nabla\times(\nabla\times\vec{E}) = -\frac{\partial}{\partial t}(\nabla\times\vec{B}) = -\frac{1}{c^2}\frac{\partial^2\vec{E}}{\partial t^2}
+  \implies \nabla(\underbrace{\nabla\cdot\vec{E}}_{=\,0}) - \nabla^2\vec{E} = -\frac{1}{c^2}\frac{\partial^2\vec{E}}{\partial t^2}
+  \implies \frac{\partial^2\vec{E}}{\partial t^2} = c^2\nabla^2\vec{E}.
+\]
+Similarly, for $\vec{B}$:
+\[
+  \frac{\partial^2\vec{B}}{\partial t^2} = c^2\nabla^2\vec{B}.
+\]
+Letting $\vec{B} = \vec{B}_0 + \vec{B}_1$ and $\vec{E} = \vec{E}_0 + \vec{E}_1$ (where $\vec{E}_0, \vec{B}_0$ are equilibrium fields and $|\vec{E}_1|\ll E_0$, $|\vec{B}_1|\ll B_0$ are perturbations) and assuming plane-wave perturbations
+\[
+  (\vec{E}_1, \vec{B}_1) = (\widetilde{\vec{E}}_1, \widetilde{\vec{B}}_1)\exp(i\vec{k}\cdot\vec{r} - i\omega t),
+\]
+substitution into the wave equations gives (for $\widetilde{\vec{E}}_1, \widetilde{\vec{B}}_1 \ne \vec{0}$):
+\[
+  -\omega^2 = -c^2 k^2 \implies \frac{\omega}{k} = c \quad(\text{the speed of light in vacuum}).
+\]
+Since the phase velocity of an electromagnetic wave equals the speed of light, light is an electromagnetic wave.</p>
+<h4 class="note-h4">Part II: MATLAB Notes (APM Sir)</h4><p>Source: <code>Matlab (APM Sir).pdf</code> (12 scanned pages; includes Bengali margin notes translated to English)
+</p>
+        </section><section id="function-plotting-in-matlab" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Function Plotting in MATLAB</span><a class="sec-link" href="#function-plotting-in-matlab" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="example-1-plot-fxasinbx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.1</span> <span class="sec-title">Example 1: Plot $f(x) = a\sin(bx)$</span><a class="sec-link" href="#example-1-plot-fxasinbx" aria-label="Link to this section">#</a></h3>
+          <pre class="code-block"><code>x = -10:0.01:10;          
+a = 0.5; b = -0.1;
+f = a.*sin(b.*x);         
+plot(x, f); hold on;      </code></pre>
+<p>For a wider domain, use <code>x = -100:0.01:100;</code>.</p>
+<p> <strong>Margin annotations:</strong></p>
+<ul class="note-list"><li><code>%</code> starts a comment line; <code>%%</code> highlights a section header.</li><li><code>.*</code> performs element-wise (vector) multiplication; <code>*</code> performs scalar/matrix multiplication.</li><li>Save files with the <code>.m</code> extension (<code>name.m</code>); click <strong>New</strong> for a new script and <strong>Run</strong> to execute.</li><li>Type a variable name (e.g. <code>f</code>) in the Command Window to display its value; <code>clc</code> clears the Command Window; <code>...</code> continues a statement onto the next line.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig14.svg" alt="f(x) = 0.5(-0.1x) on [-10,10]." width="170" height="126" loading="lazy" decoding="async"><figcaption>$f(x) = 0.5\sin(-0.1x)$ on $[-10,10]$.</figcaption></figure>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig15.svg" alt="f(x) = 0.5(-0.1x) on [-100,100]." width="185" height="111" loading="lazy" decoding="async"><figcaption>$f(x) = 0.5\sin(-0.1x)$ on $[-100,100]$.</figcaption></figure>
+        </section><section id="example-2-plot-fxyasinbxx2y33xy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.2</span> <span class="sec-title">Example 2: Plot $f(x,y) = a\sin(bx) + x^2 - y^3 + 3xy$</span><a class="sec-link" href="#example-2-plot-fxyasinbxx2y33xy" aria-label="Link to this section">#</a></h3>
+          <pre class="code-block"><code>a = 0.6; b = -0.1;
+x = -10:0.01:10; y = -10:0.01:10;
+[x, y] = meshgrid(x, y);   
+f = a.*sin(b.*x) + x.^2 - y.^3 + ...
+    3.*x.*y;
+surf(x, y, f); shading flat; hold on;   </code></pre>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> In the original scan, line 3 (<code>meshgrid</code>) and line 4 (<code>x, y</code>) are numbered in swapped order with an arrow indicating that <code>x, y</code> must be defined before <code>meshgrid</code>.</span></p>
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig16.svg" alt="Schematic comparison of MATLAB plotting modes noted in the margin." width="479" height="98" loading="lazy" decoding="async"><figcaption>Schematic comparison of MATLAB plotting modes noted in the margin.</figcaption></figure>
+        </section><section id="introduction-to-matlab" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title">Introduction to MATLAB</span><a class="sec-link" href="#introduction-to-matlab" aria-label="Link to this section">#</a></h2>
+          <ul class="note-list"><li><strong>What is MATLAB?</strong> Short for <em>Matrix Laboratory</em>. It is a numerical computing environment and programming language providing tools for computation, visualization, and more. It is widely used in academic/research institutions and industrial enterprises.</li><li><strong>When to use MATLAB:</strong> (i) rapid prototyping of numerical algorithms; (ii) quick data analysis and visualization.</li><li><strong>When not to use MATLAB:</strong> (i) handling massive datasets; (ii) requiring paramount execution efficiency; (iii) producing specialized publication graphics.</li><li><strong>Alternative packages/languages:</strong>
+    
+
+<ul class="note-list"><li>Alternative software: GNU Octave, Maple, Mathematica.</li><li>System languages: C, C++, Fortran.</li><li>General-purpose languages: Java, Lisp, etc.</li><li>Scripting/scientific libraries: Python, SciPy, NumPy, etc.</li><li>MATLAB clone: Scilab.</li></ul></li><li><strong>MATLAB Interface:</strong> Command Window (type commands and press Enter, e.g. <code>&gt;&gt; 1+2+3</code> returns <code>6</code>), Command History, Current Folder, Workspace, and Editor.</li></ul>
+        </section><section id="m-files-basic-operations-and-matrices" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">13</span> <span class="sec-title">M-Files, Basic Operations, and Matrices</span><a class="sec-link" href="#m-files-basic-operations-and-matrices" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="script-and-function-m-files" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.1</span> <span class="sec-title">Script and Function M-Files</span><a class="sec-link" href="#script-and-function-m-files" aria-label="Link to this section">#</a></h3>
+          <p>MATLAB code is saved in <code>.m</code> files (script M-files, function M-files, or class M-files).</p>
+<pre class="code-block"><code>clear all;
+a = 3; b = 2;
+f = sqrt(a.^2 + b.^2);   </code></pre>
+<p>Note: Writing <code>a = 3 b = 2</code> without a semicolon or newline causes an error; putting each assignment on its own line without semicolons prints both <code>a</code> and <code>b</code>.</p>
+<p> 
+ <strong>Example of a function M-file:</strong></p>
+<pre class="code-block"><code>function c = myfunction(a, b)
+  asquare = a.^2;
+  bsquare = b.^2;
+  s = asquare + bsquare;
+  c = sqrt(s);
+end</code></pre>
+<p>Calling <code>&gt;&gt; c = myfunction(3, 4)</code> returns <code>c = 5</code>.
+<span class="ednote"><span class="ednote-lbl">Remark:</span> Bengali margin note translated: “It will automatically ask for the values of $a$ and $b$ in the Command Window.” Technically, in MATLAB calling <code>myfunction(3,4)</code> passes $a=3, b=4$ directly as arguments without prompting.</span></p>
+        </section><section id="common-commands-and-scalar-arithmetic" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.2</span> <span class="sec-title">Common Commands and Scalar Arithmetic</span><a class="sec-link" href="#common-commands-and-scalar-arithmetic" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li><code>%</code> comments out a line; <strong>Ctrl+C</strong> aborts a running program; <code>clc</code> clears the Command Window; <code>clear all</code> clears all variables; <code>close all</code> closes all figures.</li><li>Operators: <code>a+b</code>, <code>a*b</code>, <code>a.*b</code> (element-wise), <code>a/b</code>, <code>a./b</code> (element-wise), <code>a\^{</code>b, <code>a.\^{</code>b (element-wise), <code>mod(b,a)</code>, <code>sqrt(a)</code>, <code>a\^{</code>(1/3).</li><li>Complex/math functions: <code>z = 1+1i</code> (no star needed), <code>conj(z)</code>, <code>abs(z)</code>, <code>pi</code>, <code>exp(1i*pi)</code>, <code>real(z)</code>, <code>imag(z)</code>, <code>log(a)</code>, <code>asin(a)</code> ($\sin^{-1}a$).</li></ul>
+        </section><section id="matrices" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.3</span> <span class="sec-title">Matrices</span><a class="sec-link" href="#matrices" aria-label="Link to this section">#</a></h3>
+          <pre class="code-block"><code>v = [1 2 3]                     
+v = [1; 2; 3]                   
+v = [1 2 3 4; 5 6 7 4; 9 10 11 12]  
+A = [1 2 3; 4 5 6]; size(A)     
+A(1, 3)                         
+A = [1 2 3; 4 5 6; 7 8 9];
+A(2:3, 2)                       
+A(2, :)                         
+A(:, 2)                         
+a = [1 2 3; 4 5 6; 7 8 9];
+a(:, 2) = []                    
+b = 10 * a                      
+a'                              
+b = [[1 2 3]' [4 5 6]']         </code></pre>
+<p>Matrix generators: <code>zeros(m,n)</code> (all zeros), <code>ones(m,n)</code> (all ones).</p>
+        </section><section id="vectorizing-code-loop-example" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.4</span> <span class="sec-title">Vectorizing Code (Loop Example)</span><a class="sec-link" href="#vectorizing-code-loop-example" aria-label="Link to this section">#</a></h3>
+          <pre class="code-block"><code>clear all;
+a = 0:0.01:2;
+N = length(a);
+b = zeros(1, N-1);
+for i = 1:N-1
+    b(i) = a(i) + a(i+1);
+end</code></pre>
+        </section><section id="lotka-volterra-system-ivp-via-rk4" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">14</span> <span class="sec-title">Lotka–Volterra System (IVP) via RK4</span><a class="sec-link" href="#lotka-volterra-system-ivp-via-rk4" aria-label="Link to this section">#</a></h2>
+          <p>
+The Lotka–Volterra predator–prey system is:
+\[
+  \frac{dx}{dt} = ax - bxy = f(x,y), \qquad
+  \frac{dy}{dt} = -cy + dxy = g(x,y),
+\]
+with initial conditions $x(0) = y(0) = 2$ and parameters $a = 1.5,\ b = 1,\ c = 3,\ d = 1$.</p>
+<p> <strong>Linearized form:</strong> $\frac{dx}{dt}=ax \implies x=Ae^{at}$ (growing for $a&gt;0$); $\frac{dy}{dt}=-cy \implies y=Be^{-ct}$ (decaying for $c&gt;0$).</p>
+        </section><section id="4th-order-runge-kutta-rk4-algorithm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.1</span> <span class="sec-title">4th-Order Runge–Kutta (RK4) Algorithm</span><a class="sec-link" href="#4th-order-runge-kutta-rk4-algorithm" aria-label="Link to this section">#</a></h3>
+          <p>For $\dfrac{dx(t)}{dt} = F(x(t), t)$ with $x(0)=x_0$:
+$$\begin{aligned}
+  R_1 &amp;= F(x, t), &amp;
+  R_2 &amp;= F\!\left(x + \tfrac{\Delta t}{2}R_1,\, t + \tfrac{\Delta t}{2}\right), \\
+  R_3 &amp;= F\!\left(x + \tfrac{\Delta t}{2}R_2,\, t + \tfrac{\Delta t}{2}\right), &amp;
+  R_4 &amp;= F(x + \Delta t\,R_3,\, t + \Delta t), \\
+  x &amp;\leftarrow x + \frac{\Delta t}{6}(R_1 + 2R_2 + 2R_3 + R_4), &amp;
+  t &amp;\leftarrow t + \Delta t.
+\end{aligned}$$</p>
+<pre class="code-block"><code>function [x, y] = Rungakutta(x, y, t, dt, a, b, c, d)
+  [R1x, R1y] = F(x, y, t, a, b, c, d);
+  [R2x, R2y] = F(x + 0.5*dt*R1x, y + 0.5*dt*R1y, t + 0.5*dt, a, b, c, d);
+  [R3x, R3y] = F(x + 0.5*dt*R2x, y + 0.5*dt*R2y, t + 0.5*dt, a, b, c, d);
+  [R4x, R4y] = F(x + dt*R3x,     y + dt*R3y,     t + dt,     a, b, c, d);
+  x = x + (dt/6) * (R1x + 2*R2x + 2*R3x + R4x);
+  y = y + (dt/6) * (R1y + 2*R2y + 2*R3y + R4y);
+end
+
+
+function [Rx, Ry] = F(x, y, t, a, b, c, d)
+  Rx = a*x - b*x*y;
+  Ry = -c*y + d*x*y;
+end</code></pre>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> In the original scan, <code>R3x</code> mistakenly used <code>R2x</code> written as <code>R1x</code> and <code>2*R2x</code> omitted the <code>*</code> operator; corrected above.</span></p>
+<pre class="code-block"><code>clear all;
+Nt = 1000;                          
+x = 2; y = 2; a = 1.5; b = 1; c = 3; d = 1;
+t = 0; dt = 0.01;                   
+xrec = zeros(1, Nt); yrec = zeros(1, Nt); trec = zeros(1, Nt);
+xrec(1,1) = x; yrec(1,1) = y; trec(1,1) = 0;
+for j = 1:Nt
+  [x, y] = Rungakutta(x, y, t, dt, a, b, c, d);
+  t = t + dt;
+  xrec(1, j+1) = x; yrec(1, j+1) = y; trec(1, j+1) = t;
+end
+plot(trec, xrec);</code></pre>
+<p><span class="ednote"><span class="ednote-lbl">Remark:</span> Note: <code>dt = 0.01</code> is squeezed beside <code>t = 0;</code> in the scan. Page 12 of <code>Matlab (APM Sir).pdf</code> is a rotated duplicate derivation of the Biot–Savart Law (marked “In exam”), already transcribed completely in Part I, Section 2.</span></p>
+<h4 class="note-h4">Part III: MCQ in MATLAB</h4><p>Source: <code>MCQ IN MATLAB.pdf</code> (21 pages; 15 Testbook objective questions with solutions)
+</p>
+        </section><section id="multiple-choice-questions-and-detailed-solutions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">15</span> <span class="sec-title">Multiple-Choice Questions and Detailed Solutions</span><a class="sec-link" href="#multiple-choice-questions-and-detailed-solutions" aria-label="Link to this section">#</a></h2>
+          
+<ol class="note-list"><li><strong>Which of the following is NOT a valid plotting command in MATLAB?</strong><br>
+  (1) Figure   (2) Prod   (3) Print   (4) Plot<br>
+  <strong>Answer:</strong> Option 2 (<code>Prod</code>).<br>
+  <em>Summary table of MATLAB plotting commands from the solution:</em>
+  
+
+
+    
+    
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Command</strong></th><th><strong>Purpose</strong></th><th><strong>Command</strong></th><th><strong>Purpose</strong></th></tr><tr><td><code>axis</code></td><td>Sets axis limits</td><td><code>gtext</code></td><td>Label placement by mouse</td></tr><tr><td><code>fplot</code></td><td>Intelligent function plotting</td><td><code>hold</code></td><td>Freezes current plot</td></tr><tr><td><code>grid</code></td><td>Displays gridlines</td><td><code>legend</code></td><td>Adds legend to plot</td></tr><tr><td><code>plot</code></td><td>Generates $xy$ plot</td><td><code>refresh</code></td><td>Redraws current figure</td></tr><tr><td><code>print</code></td><td>Prints/saves plot to file</td><td><code>set</code></td><td>Sets object properties</td></tr><tr><td><code>title</code></td><td>Text at top <span class="ednote"><span class="ednote-lbl">Remark:</span> scan: “itle”</span></td><td><code>subplot</code></td><td>Plots in subwindows</td></tr><tr><td><code>xlabel</code></td><td>Adds text label to $x$-axis</td><td><code>text</code></td><td>Places string in figure</td></tr><tr><td><code>ylabel</code></td><td>Adds text label to $y$-axis</td><td><code>bar</code></td><td>Creates bar chart</td></tr><tr><td><code>axes</code></td><td>Creates axes objects</td><td><code>loglog</code></td><td>Creates log–log plot</td></tr><tr><td><code>close</code></td><td>Closes current plot</td><td><code>polar</code></td><td>Creates polar plot</td></tr><tr><td><code>close all</code></td><td>Closes all plots</td><td><code>semilogx/y</code></td><td>Semi-log plots <span class="ednote"><span class="ednote-lbl">Remark:</span> scan typo</span></td></tr><tr><td><code>figure</code></td><td>Opens new figure window</td><td><code>stairs</code>, <code>stem</code></td><td>Stair/stem plots <span class="ednote"><span class="ednote-lbl">Remark:</span> scan typo</span></td></tr></table></div>
+
+
+  
+
+
+  <span class="ednote"><span class="ednote-lbl">Remark:</span> The Testbook PDF mistakenly copies “Creates log-log plot.” for <code>semilogx</code>, <code>semilogy</code>, <code>stairs</code>, and <code>stem</code>.</span></li><li><strong>Which of the following software is used for numerical computing?</strong><br>
+  (1) MATLAB   (2) Simulink   (3) LabVIEW   (4) Pspice<br>
+  <strong>Answer:</strong> Option 1 (MATLAB).<br>
+  <em>Features:</em> High-level language for numerical computation, visualization, and application development; interactive environment; large mathematical library (linear algebra, statistics, Fourier analysis, filtering, optimization, numerical integration, ODEs); built-in graphics. <em>Uses:</em> Signal processing &amp; communications, image/video processing, control systems, test &amp; measurement, computational finance, computational biology.</li><li><strong>In MATLAB, <u><br>
+  (1) Axes   (2) Xlabel   (3) Axis   (4) Ylabel<br>
+  <strong>Answer:</strong> Option 2 (<code>xlabel</code>).<br>
+  <em>Notes:</em> <code>xlabel(txt)</code> labels the $x$-axis (returning handle <code>t</code> if assigned); <code>axes(Name, Value)</code> modifies axes appearance; <code>axis(limits)</code> sets axis limits; <code>ylabel(txt)</code> labels the $y$-axis.</u></strong></li><li><strong>When <code>x = 2*3; y = x*2</code></strong> are executed in MATLAB, MATLAB will return:<br>
+  (1) <code>y = 12, x = 2*3</code>   (2) <code>y = 12, x = 6</code>   (3) <code>y = 2*3*2, x = 6</code>   (4) <code>y = 12</code><br>
+  <strong>Answer (per source key):</strong> Option 2 (<code>y = 12, x = 6</code>).<br>
+  <span class="ednote"><span class="ednote-lbl">Remark:</span> Technically, because <code>x = 2*3;</code> ends with a semicolon, MATLAB suppresses printing <code>x = 6</code> and only displays <code>y = 12</code> (Option 4), although <code>x</code> holds the value <code>6</code> in the workspace.</span></li><li><strong>Which of the following is NOT a negative effect when the class or array of a variable is changed in MATLAB?</strong><br>
+  (1) It slows down the process.   (2) It works with special features.   (3) Performance is negative.   (4) It takes extra time.<br>
+  <strong>Answer:</strong> Option 2 (It works with special features).</li><li><strong>Which software provides automation in electrical power system?</strong><br>
+  (1) Pspice   (2) EAPT   (3) ETAP   (4) PSCAD<br>
+  <strong>Answer:</strong> Option 3 (ETAP — Electrical Transient Analyzer Program). Used for power system simulation, design, monitoring, control, optimization, and automation.</li><li><strong>Which function is NOT provided by the MATLAB Mathematical Function Library?</strong><br>
+  (1) Bessel functions   (2) Matrix eigenvalues   (3) Fourier transforms   (4) Line diagram<br>
+  <strong>Answer:</strong> Option 4 (Line diagram).</li><li><strong>Which of the following is used to analyse and visualise the data in MATLAB?</strong><br>
+  (1) Pspice   (2) Power World Simulator   (3) Simulink   (4) PCAD<br>
+  <strong>Answer:</strong> Option 3 (Simulink — MATLAB-based graphical environment for modeling, simulating, and analyzing multidomain dynamical systems).</li><li><strong>Which type of analysis is NOT done by MATLAB software?</strong><br>
+  (1) Numerical computing   (2) Algebraic solutions   (3) Plant planning analysis   (4) Dynamic system simulations<br>
+  <strong>Answer:</strong> Option 3 (Plant planning analysis).</li><li><strong>What is the full form of Pspice?</strong><br>
+  (1) Power Simulation Program with Integrated Circuit in Electrical   (2) Personal System Program with Integrated Circuit in Electrical   (3) Professional Simulation Program with Integrated Circuit Emphasis   (4) Personal Simulation Program with Integrated Circuit Emphasis<br>
+  <strong>Answer:</strong> Option 4 (Personal Simulation Program with Integrated Circuit Emphasis).</li><li><strong>Which simulation package is specifically designed for power electronics and motor control?</strong><br>
+  (1) AUTOSAR   (2) Simscape   (3) OPC Toolbox   (4) PSIM<br>
+  <strong>Answer:</strong> Option 4 (PSIM — basic package consists of SIMCAD, PSIM, and SIMVIEW).</li><li><strong>RISC stands for <u><br>
+  (1) Restricted Instruction Sequencing Computer   (2) Restricted Instruction Sequential Compile   (3) Reduced Instruction Set Computer   (4) Reduced Induction Set Computer<br>
+  <strong>Answer:</strong> Option 3 (Reduced Instruction Set Computer). Simple fixed-size instructions, one clock cycle per instruction, hardwired control unit, large number of registers.
+
+  
+
+
+    
+
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig17.svg" alt="Figure 17 in EMT and MATLAB" width="287" height="183" loading="lazy" decoding="async"></figure></u></strong></li><li><strong>Which of the following software is used for numerical computing?</strong> <span class="ednote"><span class="ednote-lbl">Remark:</span> duplicate of Q2</span><br>
+  (1) MATLAB   (2) Simulink   (3) LabVIEW   (4) Pspice<br>
+  <strong>Answer:</strong> Option 1 (MATLAB).</li><li><strong>Which software application is NOT used in electrical engineering?</strong><br>
+  (1) Pspice   (2) ETAP   (3) Pack Power   (4) MATLAB<br>
+  <strong>Answer:</strong> Option 3 (Pack Power).</li><li><strong>How to draw Diode in Diode Bridge Section of the Half wave bridge rectifier in PSIM software?</strong><br>
+  (1) Elements – Diode   (2) Elements – Power – Sources – Diode   (3) Elements – Power – Switches – Diode   (4) Elements – Power – RLC branch – Inductor<br>
+  <strong>Answer:</strong> Option 3 (Elements – Power – Switches – Diode).
+
+  
+
+
+    
+
+<figure class="note-fig"><img src="/notes/svg/mme41-emt-and-matlab-apm-msc-sem-iv_fig18.svg" alt="Figure 18 in EMT and MATLAB" width="314" height="144" loading="lazy" decoding="async"></figure><em>PSIM component table (Element tab):</em>
+  
+
+
+    
+    
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Power Circuit</strong></th><th><strong>Control Circuit</strong></th><th><strong>Switch Controllers</strong></th><th><strong>Sensors</strong></th></tr><tr><td>Switching devices</td><td>$s$-domain blocks</td><td>On–off controllers</td><td>Current</td></tr><tr><td>RLC branches</td><td>$z$-domain blocks</td><td>PWM controllers</td><td>Voltage</td></tr><tr><td>Transformers</td><td>Logic components</td><td>Alpha controllers</td><td>Torque</td></tr><tr><td>Coupled inductors</td><td>Nonlinear components</td><td>—</td><td>Speed</td></tr></table></div></li></ol>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

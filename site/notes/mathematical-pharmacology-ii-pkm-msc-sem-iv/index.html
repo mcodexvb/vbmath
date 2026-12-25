@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Mathematical Pharmacology II · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Mathematical Pharmacology II: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Mathematical Pharmacology – II, Compartmental model, Case 1: Solution of the system for a given initial condition (At t=0, X = X(0)), Case 2: Solution of the system for repeated medication">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/mathematical-pharmacology-ii-pkm-msc-sem-iv/">
+<meta property="og:title" content="Mathematical Pharmacology II · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Mathematical Pharmacology II: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Mathematical Pharmacology – II, Compartmental model, Case 1: Solution of the system for a given initial condition (At t=0, X = X(0)), Case 2: Solution of the system for repeated medication">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/mathematical-pharmacology-ii-pkm-msc-sem-iv/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mathematical Pharmacology II · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Mathematical Pharmacology II", "url": "https://vbmath.pages.dev/notes/mathematical-pharmacology-ii-pkm-msc-sem-iv/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Modelling & biology", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="mathematical-pharmacology-ii-pkm-msc-sem-iv">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=4">M.Sc. · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(19)</span></summary><ol><li class="toc-l2"><a href="#mathematical-pharmacology-ii"><span class="toc-num">1</span><span>Mathematical Pharmacology – II</span></a></li><li class="toc-l3"><a href="#compartmental-model"><span class="toc-num">1.1</span><span>Compartmental model</span></a></li><li class="toc-l3"><a href="#case-1-solution-of-the-system-for-a-given-initial-condition-at-t0-xx0"><span class="toc-num">1.2</span><span>Case 1: Solution of the system for a given initial condition (At $t=0$, $X = X(0)$)</span></a></li><li class="toc-l3"><a href="#case-2-solution-of-the-system-for-repeated-medication"><span class="toc-num">1.3</span><span>Case 2: Solution of the system for repeated medication</span></a></li><li class="toc-l3"><a href="#case-3-solution-for-the-constant-rate-of-infusion"><span class="toc-num">1.4</span><span>Case 3: Solution for the constant rate of infusion</span></a></li><li class="toc-l3"><a href="#case-4-solution-for-truncated-infusion"><span class="toc-num">1.5</span><span>Case 4: Solution for truncated infusion</span></a></li><li class="toc-l2"><a href="#compartmental-model-for-diabetes-mellitus"><span class="toc-num">2</span><span>Compartmental Model for Diabetes Mellitus</span></a></li><li class="toc-l2"><a href="#physiological-model"><span class="toc-num">3</span><span>Physiological Model</span></a></li><li class="toc-l3"><a href="#flow-limited-compartment"><span class="toc-num">3.1</span><span>Flow-Limited Compartment</span></a></li><li class="toc-l2"><a href="#ideal-mixing-models"><span class="toc-num">4</span><span>Ideal Mixing Models</span></a></li><li class="toc-l3"><a href="#ideal-well-stirred-tank-model"><span class="toc-num">4.1</span><span>Ideal well-stirred tank model</span></a></li><li class="toc-l3"><a href="#ideal-plug-flow-model"><span class="toc-num">4.2</span><span>Ideal plug flow model</span></a></li><li class="toc-l3"><a href="#microvascular-mixing-in-tissue-compartment"><span class="toc-num">4.3</span><span>Microvascular mixing in tissue compartment</span></a></li><li class="toc-l3"><a href="#plug-flow-model"><span class="toc-num">4.4</span><span>Plug Flow Model</span></a></li><li class="toc-l2"><a href="#diffusion-through-planar-membrane"><span class="toc-num">5</span><span>Diffusion through Planar Membrane</span></a></li><li class="toc-l3"><a href="#matrix-delivery-system"><span class="toc-num">5.1</span><span>Matrix Delivery System</span></a></li><li class="toc-l2"><a href="#case-study-in-drug-delivery-hfill-textnormal-small-ch-10-p-281"><span class="toc-num">6</span><span>Case Study in Drug Delivery    (Ch-10, p-281)</span></a></li><li class="toc-l3"><a href="#design-of-a-controlled-delivery-system-for-t-20"><span class="toc-num">6.1</span><span>Design of a controlled delivery system for T-20</span></a></li><li class="toc-l3"><a href="#design-of-a-matrix-type-drug-delivery"><span class="toc-num">6.2</span><span>Design of a matrix type drug delivery</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester IV · Modelling &amp; biology</div>
+<h1>Mathematical Pharmacology II</h1>
+<p class="note-meta">19 sections · 25 figures · about 40 min read · Source: PKM</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1bcyndpNNGYUR348CaP9n8ILRAT2v4ofj/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mmo41_a8">MMO41 (A8) · Mathematical Pharmacology-II</a></div></div>
+</header>
+<div class="note-body">
+<section id="mathematical-pharmacology-ii" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Mathematical Pharmacology – II</span><a class="sec-link" href="#mathematical-pharmacology-ii" aria-label="Link to this section">#</a></h2>
+          <p>  1) Pharmacokinetics (PK) of drug distribution</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig1.svg" alt="Figure 1 in Mathematical Pharmacology II" width="299" height="73" loading="lazy" decoding="async"></figure></section><section id="compartmental-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Compartmental model</span><a class="sec-link" href="#compartmental-model" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">One-compartmental model</h4><p>
+The simplest model for distribution and elimination of an intravenously injected drug contains a single compartment representing the volume of distribution $V_d$. Usually, the elimination of the drug from this compartment is assumed to follow a simple kinetic expression.</p>
+<p>A mass balance equation yields:
+$$
+  \boxed{\frac{d}{dt} M(t) = -k M(t)} \qquad (1)
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig2.svg" alt="Figure 2 in Mathematical Pharmacology II" width="166" height="69" loading="lazy" decoding="async"></figure><p>  Where:</p>
+<ul class="note-list"><li>$M$ is the mass of the drug within the compartment at time $t$.</li><li>$k$ is the 1st order elimination rate constant. <em>(Side note: for $n$-th order $\to kM^n$ [will be].)</em></li></ul>
+<p>Assuming that at $t=0$, $M = M_0$. Thus we have from (1),
+$$
+  M(t) = d e^{-kt}
+$$
+At $t=0$, $M = M_0$, $\therefore d = M_0$. Thus
+$$
+  \boxed{M(t) = M_0 e^{-kt}} \qquad (2)
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig3.svg" alt="Figure 3 in Mathematical Pharmacology II" width="163" height="141" loading="lazy" decoding="async"></figure><p>The concentration of drug within the compartment, $C(t)$, is related by
+$$
+  C(t) = \frac{M(t)}{V_d}, \quad \text{so that} \quad C(t) = \frac{M_0}{V_d} e^{-kt}.
+$$
+Therefore,
+$$
+  \boxed{C(t) = C_0 e^{-kt}}, \quad \text{where } C_0 = \frac{M_0}{V_d}. \qquad (3)
+$$</p>
+<p>  <strong>Half life:</strong> At $t = t_{1/2}$ (half-life), $C(t) = \dfrac{C_0}{2}$. From (3),
+$$\begin{aligned}
+  \frac{C_0}{2} &amp;= C_0 e^{-k t_{1/2}} \\
+  \implies e^{-k t_{1/2}} &amp;= \frac{1}{2} \\
+  \implies \boxed{t_{1/2} = \frac{\log 2}{k}} &amp;\propto \frac{1}{k}.
+\end{aligned}$$</p>
+<h4 class="note-h4">One-compartment model with absorption</h4>
+<div class="thm-box"><strong>Remark.</strong> <em>bolus:</em> One-time (e.g., injection).   <em>Continuous:</em> continuously administered drug (e.g., saline).</div>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig4.svg" alt="Figure 4 in Mathematical Pharmacology II" width="403" height="105" loading="lazy" decoding="async"></figure><p>The one-compartment model can be extended to include slow absorption of drug. The mass-balance equations of this model can be written as:
+$$\begin{aligned}
+  \frac{dM(t)}{dt} &amp;= k_a D - kM \qquad (1) \\
+  \frac{dD(t)}{dt} &amp;= -k_a D \qquad (2)
+\end{aligned}$$
+where $D(t)$ is the mass of the delivered dose that remains in the absorption compartment. Initially at $t=0$, let $D = D_0$ and $M = 0$.</p>
+<p>Thus from eqn. (2),
+$$
+  D(t) = D_0 e^{-k_a t} \qquad (3)
+$$
+From (1) and (3), we have,
+$$\begin{aligned}
+  \frac{dM}{dt} &amp;= k_a D_0 e^{-k_a t} - kM \\
+  \implies \frac{dM}{dt} + kM &amp;= k_a D_0 e^{-k_a t}
+\end{aligned}$$
+$\text{I.F.} = e^{\int k\,dt} = e^{kt}$. Thus
+$$\begin{aligned}
+  M \cdot e^{kt} &amp;= \int k_a D_0 e^{(k-k_a)t}\,dt + d \\
+  &amp;= \frac{k_a D_0}{k - k_a} e^{(k-k_a)t} + d \\
+  \implies M &amp;= \frac{k_a D_0}{k - k_a} e^{-k_a t} + d e^{-kt}.
+\end{aligned}$$
+At $t=0$, $M=0$. Then $d = -\dfrac{k_a D_0}{k - k_a}$. Thus
+$$\begin{aligned}
+  M &amp;= \frac{k_a D_0}{k - k_a} e^{-k_a t} - \frac{k_a D_0}{k - k_a} e^{-kt} \\
+  \implies M(t) &amp;= \frac{k_a D_0}{k - k_a}\left(e^{-k_a t} - e^{-kt}\right).
+\end{aligned}$$</p>
+<p>  $\hookrightarrow$ Two-phase decay / bi-phasic decay</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig5.svg" alt="Figure 5 in Mathematical Pharmacology II" width="474" height="154" loading="lazy" decoding="async"></figure><h4 class="note-h4">Two-Compartmental Model</h4>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig6.svg" alt="Figure 6 in Mathematical Pharmacology II" width="193" height="108" loading="lazy" decoding="async"></figure><p>A two-compartment PK Model can be used to describe more complicated phenomena. Consider a drug that is rapidly injected into the body, distributing instantaneously throughout one compartment and more slowly throughout second compartment.</p>
+<p>A mass balance eqn. can be written as:
+$$\begin{aligned}
+  v_1 \frac{dC_1}{dt} &amp;= +k_{21} C_2 v_2 - k_{12} C_1 v_1 - k_1 C_1 v_1 \qquad (1) \\
+  v_2 \frac{dC_2}{dt} &amp;= k_{12} C_1 v_1 - k_{21} C_2 v_2 - k_2 C_2 v_2 \qquad (2)
+\end{aligned}$$
+where</p>
+<ul class="note-list"><li>$k_{12}$ and $k_{21}$ are transfer rate coefficients (dim: $1/\text{time}$) for movement of drug from compartment $1$ to compartment $2$ and vice versa.</li><li>$k_1$ and $k_2$ are the first order elimination rate constants for compartments $1$ and $2$ resp., and $v_1, v_2$ are the respective volumes of the compartments.</li></ul>
+<p>Initially at $t=0$, let $C_1 = C_1^0$, $C_2 = 0$. Further assume that $k_2 = 0$.</p>
+<p>Differentiating (1) w.r.t. $t$,
+$$\begin{aligned}
+  v_1 \frac{d^2 C_1}{dt^2} &amp;= k_{21} \frac{dC_2}{dt} v_2 - k_{12} \frac{dC_1}{dt} v_1 - k_1 \frac{dC_1}{dt} v_1 \\
+  \implies v_1 \frac{d^2 C_1}{dt^2} &amp;= k_{21} v_2 \left[ k_{12}\frac{v_1}{v_2} C_1 - k_{21}\frac{v_2}{v_2} C_2 - \frac{k_2 v_2}{v_2} C_2 \right] - \frac{dC_1}{dt}(k_{12} v_1 + k_1 v_1) \\
+  \implies v_1 \frac{d^2 C_1}{dt^2} &amp;= k_{21}\left[k_{12} v_1 C_1 - k_{21} v_2 C_2 - k_2 v_2 C_2\right] - \frac{dC_1}{dt}(k_{12} v_1 + k_1 v_1) \\
+  \implies v_1 \frac{d^2 C_1}{dt^2} &amp;= k_{21}\left[k_{12} v_1 C_1\right] - (k_{21}+k_2)\frac{k_{21}}{k_{21}}\left[v_1\frac{dC_1}{dt} + k_{12} C_1 v_1 + k_1 C_1 v_1\right] - \frac{dC_1}{dt} v_1(k_{12}+k_1) \\
+  \implies \frac{d^2 C_1}{dt^2} &amp;= k_{21} k_{12} C_1 - (k_{21}+k_2)\frac{dC_1}{dt} - (k_{12}+k_1)(k_{21}+k_2) C_1 - \frac{dC_1}{dt}(k_{12}+k_1) \\
+  \implies \frac{d^2 C_1}{dt^2} &amp;+ (k_{12}+k_1+k_{21}+k_2)\frac{dC_1}{dt} + k_1 k_{21} C_1 + k_1 k_2 C_1 = 0 \\
+  \implies \frac{d^2 C_1}{dt^2} &amp;+ (k_{12}+k_1+k_{21})\frac{dC_1}{dt} + k_1 k_{21} C_1 = 0 \qquad [\because k_2 = 0]
+\end{aligned}$$
+The general soln. is,
+$$
+  C_1(t) = A_1 e^{-\alpha t} + A_2 e^{-\beta t} \qquad (3)
+$$
+where $\alpha + \beta = k_{12} + k_{21} + k_1$ and $\alpha\beta = k_{21} k_1$.</p>
+<p>Using initial conditions,
+$$
+  A_1 + A_2 = C_1^0 \qquad (4)
+$$
+From (1),
+$$\begin{aligned}
+  k_{21} C_2 v_2 &amp;= v_1\left(-\alpha A_1 e^{-\alpha t} - \beta A_2 e^{-\beta t}\right) + (k_{12}+k_1)v_1\left(A_1 e^{-\alpha t} + A_2 e^{-\beta t}\right) \\
+  \implies C_2 &amp;= \frac{v_1}{k_{21} v_2}\left[A_1 e^{-\alpha t}(k_{12}+k_1-\alpha) + A_2 e^{-\beta t}(k_{12}+k_1-\beta)\right]
+\end{aligned}$$</p>
+<p>$$
+  \implies C_2 = \frac{v_1}{k_{21} v_2}\left[(\beta - k_{21})A_1 e^{-\alpha t} + (\alpha - k_{21})A_2 e^{-\beta t}\right] \quad \left[\text{using } \alpha+\beta = k_{12}+k_{21}+k_1\right] \quad (5)
+$$
+Using initial cond. in (5),
+$$
+  (\beta - k_{21})A_1 + (\alpha - k_{21})A_2 = 0 \qquad (6)
+$$
+Solving (4) and (6),
+$$\begin{aligned}
+  (\beta - k_{21})(C_1^0 - A_2) + (\alpha - k_{21})A_2 &amp;= 0 \\
+  \implies A_2(-\beta + k_{21} + \alpha - k_{21}) &amp;= -C_1^0(\beta - k_{21}) \\
+  \therefore A_2 &amp;= -\frac{C_1^0(\beta - k_{21})}{\alpha - \beta}. \qquad (8)
+\end{aligned}$$
+Then
+$$\begin{aligned}
+  A_1 &amp;= C_1^0 - A_2 = \frac{C_1^0(\alpha - \beta + \beta - k_{21})}{\alpha - \beta} = C_1^0\left[1 + \frac{\beta - k_{21}}{\alpha - \beta}\right] \\
+  A_1 &amp;= C_1^0 \frac{\alpha - k_{21}}{\alpha - \beta}. \qquad (7)
+\end{aligned}$$
+Using (7) and (8) in (3) and (5),
+$$\begin{aligned}
+  C_1(t) &amp;= C_1^0\left[\frac{\alpha - k_{21}}{\alpha - \beta} e^{-\alpha t} - \frac{\beta - k_{21}}{\alpha - \beta} e^{-\beta t}\right] = \frac{C_1^0}{\alpha - \beta}\left[(\alpha - k_{21})e^{-\alpha t} - (\beta - k_{21})e^{-\beta t}\right], \\
+  C_2(t) &amp;= \frac{v_1 C_1^0}{k_{21} v_2}\left[\frac{(\beta - k_{21})(\alpha - k_{21})}{\alpha - \beta} e^{-\alpha t} - \frac{(\alpha - k_{21})(\beta - k_{21})}{\alpha - \beta} e^{-\beta t}\right] = \frac{v_1 C_1^0(\alpha - k_{21})(\beta - k_{21})}{k_{21} v_2(\alpha - \beta)}\left[e^{-\alpha t} - e^{-\beta t}\right].
+\end{aligned}$$</p>
+<h4 class="note-h4">Two-Compartment Model with absorption</h4>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig7.svg" alt="Figure 7 in Mathematical Pharmacology II" width="405" height="124" loading="lazy" decoding="async"></figure><p>The mass balance eqn. of this model can be written as:
+$$\begin{aligned}
+  v_a \frac{dC_a}{dt} &amp;= -k_a C_a v_a \qquad (3) \\
+  v_1 \frac{dC_1}{dt} &amp;= k_a C_a v_a + k_{21} C_2 v_2 - k_{12} v_1 C_1 - k_1 C_1 v_1 \qquad (1) \\
+  v_2 \frac{dC_2}{dt} &amp;= k_{12} C_1 v_1 - k_{21} C_2 v_2 - k_2 C_2 v_2 \qquad (2)
+\end{aligned}$$
+where</p>
+<ul class="note-list"><li>$k_a$ is the first order rate constant for drug absorption into central compartment.</li><li>$C_a$ is the drug concentration at the absorption compartment at time $t$.</li><li>$v_a$ is the volume of that compartment (absorption compt.).</li><li>Other parameters are already defined. <em>(Write all)</em></li></ul>
+<p>Solving eqn. (3),
+$$
+  C_a(t) = C_a^0 e^{-k_a t}, \quad \text{assuming at } t=0,\; C_a = C_a^0. \qquad (4)
+$$
+Diff. (1) w.r.t. $t$, we have,
+$$\begin{aligned}
+  v_1 \frac{d^2 C_1}{dt^2} &amp;= k_a v_a \frac{dC_a}{dt} + k_{21} v_2 \frac{dC_2}{dt} - (k_{12}+k_1)v_1 \frac{dC_1}{dt} \\
+  &amp;= k_a v_a (-k_a) C_a + k_{21}\frac{v_2}{v_2}\left[k_{12} v_1 C_1 - (k_{21}+k_2)v_2 C_2\right] - (k_{12}+k_1)v_1 \frac{dC_1}{dt}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  \implies v_1 \frac{d^2 C_1}{dt^2} &amp;= -k_a^2 v_a C_a - (k_{12}+k_1)v_1\frac{dC_1}{dt} + k_{21} k_{12} v_1 C_1 - \frac{k_{21}(k_{21}+k_2)v_2}{v_2 k_{21}}\left[v_1\frac{dC_1}{dt} - k_a C_a v_a + (k_{12}+k_1)v_1 C_1\right] \\
+  &amp;= -k_a^2 v_a C_a - (k_{12}+k_1)v_1\frac{dC_1}{dt} - (k_{21}+k_2)v_1\frac{dC_1}{dt} + k_{21} k_{12} v_1 C_1 \\
+  &amp;\quad - (k_{21}+k_2)(k_{12}+k_1)v_1 C_1 + (k_{21}+k_2)k_a C_a v_a \\
+  &amp;= (k_{21}+k_2-k_a)k_a C_a v_a - \frac{dC_1}{dt}v_1(k_{12}+k_1+k_{21}+k_2) \\
+  &amp;\quad + v_1 C_1(k_{21}k_{12} - k_{21}k_{12} - k_2 k_{12} - k_2 k_1 - k_{21} k_1) \\
+  \implies \frac{d^2 C_1}{dt^2} &amp;+ \frac{dC_1}{dt}(k_{12}+k_{21}+k_1+k_2) + C_1(k_1 k_2 + k_2 k_{12} + k_1 k_{21}) \\
+  &amp;= (k_{21}+k_2-k_a)k_a C_a \frac{v_a}{v_1} = (k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0 e^{-k_a t}.
+\end{aligned}$$
+Thus
+$$
+  \frac{d^2 C_1}{dt^2} + N_1 \frac{dC_1}{dt} + N_2 C_1 = N_3(t) \qquad (5)
+$$
+where $N_1 = k_{12}+k_{21}+k_1+k_2$, $N_2 = k_1 k_2 + k_2 k_{12} + k_1 k_{21}$ (constants), and $N_3(t) = (k_{21}+k_2-k_a)\dfrac{v_a}{v_1} k_a C_a^0 e^{-k_a t}$ (time dependent).
+$$\begin{aligned}
+  \text{C.F.} &amp;= A_1 e^{-\alpha t} + A_2 e^{-\beta t}, \quad \text{where } \alpha+\beta = N_1,\; \alpha\beta = N_2, \\
+  \text{P.I.} &amp;= \frac{1}{D^2 + N_1 D + N_2} N_3(t) = \frac{(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0}{D^2 + N_1 D + N_2} e^{-k_a t}.
+\end{aligned}$$</p>
+<p>$$
+  \text{P.I.} = \frac{(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0}{k_a^2 + N_1(-k_a) + N_2} e^{-k_a t}.
+$$
+Thus
+$$
+  C_1(t) = A_1 e^{-\alpha t} + A_2 e^{-\beta t} + \frac{N_3(t)}{k_a^2 - k_a N_1 + N_2} \qquad (6)
+$$
+We assume at $t=0$, $C_1 = 0$ and $C_2 = 0$. From (1),
+$$\begin{aligned}
+  k_{21} v_2 C_2(t) &amp;= v_1\frac{dC_1}{dt} - k_a C_a v_a + v_1(k_{12}+k_1)C_1 \\
+  &amp;= v_1\left[-\alpha A_1 e^{-\alpha t} - \beta A_2 e^{-\beta t} - \frac{k_a N_3(t)}{k_a^2 - k_a N_1 + N_2}\right] - k_a v_a C_a^0 e^{-k_a t} \\
+  &amp;\quad + v_1(k_{12}+k_1)\left[A_1 e^{-\alpha t} + A_2 e^{-\beta t} + \frac{N_3(t)}{k_a^2 - k_a N_1 + N_2}\right] \\
+  &amp;= v_1\left[A_1 e^{-\alpha t}(k_{12}+k_1-\alpha) + A_2 e^{-\beta t}(k_{12}+k_1-\beta)\right] \\
+  &amp;\quad + v_1 \frac{N_3(t)}{k_a^2 - k_a N_1 + N_2}(k_{12}+k_1-k_a) - k_a v_a C_a^0 e^{-k_a t} \\
+  \implies C_2 &amp;= \frac{v_1}{k_{21} v_2}\left[A_1 e^{-\alpha t}(k_{12}+k_1-\alpha) + A_2 e^{-\beta t}(k_{12}+k_1-\beta) + \frac{N_3(t)}{k_a^2 - k_a N_1 + N_2}(k_{12}+k_1-k_a)\right] - \frac{k_a v_a C_a^0}{k_{21} v_2} e^{-k_a t}. \quad (7)
+\end{aligned}$$
+At $t=0$, $C_1=0$, $C_2=0$:</p>
+<ul class="note-list"><li>$A_1 + A_2 + \dfrac{N_3(0)}{k_a^2 - k_a N_1 + N_2} = 0$,</li><li>$A_1(k_{12}+k_1-\alpha) + A_2(k_{12}+k_1-\beta) + \dfrac{N_3(0)}{k_a^2 - k_a N_1 + N_2}(k_{12}+k_1-k_a) = \dfrac{k_a v_a C_a^0 \cdot k_{21} v_2}{k_{21} v_2 \cdot v_1}$</li></ul>
+<p>$$\begin{aligned}
+  \implies -\alpha A_1 - \beta A_2 - k_a\frac{N_3(0)}{k_a^2 - k_a N_1 + N_2} &amp;= \frac{k_a v_a C_a^0}{k_{21} v_2} \cdot \frac{k_{21} v_2}{v_1} \\
+  \implies \alpha A_1 + \beta A_2 + \frac{k_a N_3(0)}{k_a^2 - k_a N_1 + N_2} &amp;= -\frac{k_a v_a C_a^0}{v_1}.
+\end{aligned}$$</p>
+<p>Thus
+$$\begin{aligned}
+  A_2 &amp;= \frac{1}{\alpha - \beta}\left[\frac{k_a v_a C_a^0}{v_1} - \frac{(\alpha - k_a)N_3(0)}{k_a^2 - k_a N_1 + N_2}\right], \\
+  A_1 &amp;= \frac{1}{\beta - \alpha}\left[\frac{k_a v_a C_a^0}{v_1} - \frac{(\beta - k_a)N_3(0)}{k_a^2 - k_a N_1 + N_2}\right].
+\end{aligned}$$
+$$\begin{aligned}
+  \therefore C_1(t) &amp;= \frac{1}{\beta - \alpha}\left[\frac{k_a v_a C_a^0}{v_1} - \frac{(\beta - k_a)N_3(0)}{k_a^2 - k_a N_1 + N_2}\right] e^{-\alpha t} + \frac{1}{\alpha - \beta}\left[\frac{k_a v_a C_a^0}{v_1} - \frac{(\alpha - k_a)N_3(0)}{k_a^2 - k_a N_1 + N_2}\right] e^{-\beta t} + \frac{N_3(t)}{k_a^2 - k_a N_1 + N_2} \\
+  &amp;= \frac{k_a v_a C_a^0}{(\beta - \alpha)v_1}(e^{-\alpha t} - e^{-\beta t}) - \frac{(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0}{(\beta - \alpha)(k_a^2 - k_a N_1 + N_2)}\left[(\beta - k_a)e^{-\alpha t} - (\alpha - k_a)e^{-\beta t}\right] + \frac{(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0 e^{-k_a t}}{k_a^2 - k_a N_1 + N_2}.
+\end{aligned}$$
+and
+$$\begin{aligned}
+  C_2(t) &amp;= \frac{v_1}{k_{21} v_2}\Bigg\{\left[\frac{1}{\alpha - \beta}\frac{k_a v_a C_a^0}{v_1} - \frac{(\alpha - k_a)(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0}{(\alpha - \beta)(k_a^2 - k_a N_1 + N_2)}\right] e^{-\alpha t}(k_{12}+k_1-\alpha) \\
+  &amp;\quad + \left[\frac{k_a v_a C_a^0}{(\beta - \alpha)v_1} - \frac{(\beta - k_a)(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0}{(\beta - \alpha)(k_a^2 - k_a N_1 + N_2)}\right] e^{-\beta t}(k_{12}+k_1-\beta)\Bigg\} \\
+  &amp;\quad + \frac{v_1}{k_{21} v_2}\cdot\frac{(k_{21}+k_2-k_a)\frac{v_a}{v_1} k_a C_a^0 e^{-k_a t}}{k_a^2 - k_a N_1 + N_2}(k_{12}+k_1-k_a) - \frac{k_a v_a C_a^0}{k_{21} v_2} e^{-k_a t}.
+\end{aligned}$$</p>
+<h4 class="note-h4">Basic Eqn. for an $n$-compartment System</h4><p>
+Let $x_i(t)$ be the amount of drug in the $i$-th compartment at time $t$. We shall assume that the amount that can be transferred from the $i$-th compartment to the $j$-th compartment ($j \neq i$) in the time interval $t$ to $t + \Delta t$ is $k_{ij} x_i(t)\Delta t$, where $k_{ij}$ is the transfer coefficient (rate) from $i$-th to $j$-th compartment.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig8.svg" alt="Figure 8 in Mathematical Pharmacology II" width="152" height="111" loading="lazy" decoding="async"></figure><p>The total change $\Delta x_i$ at time $\Delta t$ is given by the amount entering the $i$-th compartment from other compartments, which is reduced by the amount leaving the $i$-th compartment to the other compartments including the $0$-th compartment that denotes the outside system which includes drug consumption (Elimination compartment).</p>
+<p>Thus we have,
+$$
+  \Delta x_i = -\sum_{\substack{j=0\\ j\neq i}}^{n} k_{ij} x_i(t)\Delta t + \sum_{\substack{j=1\\ j\neq i}}^{n} k_{ji} x_j(t)\Delta t. \qquad (1)
+$$
+Multiplying (1) by $\dfrac{1}{\Delta t}$ and taking $\Delta t \to 0$,
+$$
+  \frac{dx_i}{dt} = -x_i \sum_{\substack{j=0\\ j\neq i}}^{n} k_{ij} + \sum_{\substack{j=1\\ j\neq i}}^{n} k_{ji} x_j(t). \qquad (2)
+$$
+<em>(Side note:</em> $\frac{dx_1}{dt} = -x_1(k_{10}+0+k_{12}+\cdots+k_{1n}) + (0+k_{21}x_2+k_{31}x_3+\cdots+k_{n1}x_n)$; defining $k_{11} = -\sum_{\substack{j=0\\ j\neq 1}}^{n} k_{1j}$, $\frac{dx_1}{dt} = -(k_{10}+0+k_{12}+\cdots+k_{1n})x_1 + k_{12}x_2 + k_{13}x_3 + \cdots + k_{1n}x_n$<em>.)</em>
+$$
+  \implies \boxed{\frac{dx_i}{dt} = \sum_{j=1}^{n} k_{ij} x_j}; \quad i = 1(1)n, \qquad (3)
+$$
+where we define
+$$
+  \boxed{k_{ii} = -\sum_{\substack{j=0\\ j\neq i}}^{n} k_{ij}}. \qquad (4)
+$$</p>
+<p>In matrix notation, we have
+$$
+  \boxed{\frac{dX}{dt} = KX} \qquad (5)
+$$
+where
+$$
+  X = \begin{bmatrix} x_1(t) \\ x_2(t) \\ \vdots \\ x_n(t) \end{bmatrix}, \qquad K = \begin{bmatrix} k_{11} &amp; k_{21} &amp; \cdots &amp; k_{n1} \\ k_{12} &amp; k_{22} &amp; \cdots &amp; k_{n2} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ k_{1n} &amp; k_{2n} &amp; \cdots &amp; k_{nn} \end{bmatrix}. \qquad (6)
+$$</p>
+<ul class="note-list"><li>If $X = B e^{\lambda t}$, where $B$ is a column matrix, then eqn. (5) gives,
+  $$
+    \frac{dX}{dt} = KX \implies \lambda B e^{\lambda t} - K B e^{\lambda t} = 0.
+  $$
+  This gives a consistent system of eqns. to determine $B$ if
+  $$
+    |K - \lambda I| = 0, \qquad (7)
+  $$
+  where $I$ is an $n \times n$ unit matrix and $\lambda$ is to be the eigenvalue of the matrix $K$.</li><li>We note that all the non-diagonal elements of $K$ are non-negative while all the diagonal elements are negative, as $k_{ii} = -\sum_{\substack{j=0\\ j\neq i}}^{n} k_{ij}$. Also the sum of the elements of every column $\le 0$:
+  $$
+    k_{11} + k_{12} + \cdots + k_{1n} = -(k_{10} + k_{12} + \cdots + k_{1n}) + k_{12} + \cdots + k_{1n} = -k_{10}.
+  $$
+  For such a matrix, the real part of the eigenvalues are always $\le 0$, and the imaginary part is non-zero only when the real part $&lt; 0$.
+  <em>(Side note example:</em> $K = \begin{bmatrix} 2 &amp; 1 \\ -3 &amp; -2 \end{bmatrix}$, $\begin{vmatrix} 2-\lambda &amp; 1 \\ -3 &amp; -2-\lambda \end{vmatrix} = 0 \implies -4 - 2\lambda + 2\lambda + \lambda^2 + 3 = 0 \implies \lambda^2 - 1 = 0 \implies \lambda = \pm 1$<em>.)</em></li></ul>
+<p>Thus if $\lambda_1, \lambda_2, \ldots, \lambda_n$ are the eigenvalues of the matrix $K$, then
+\[
+\operatorname{Re}(\lambda_i) \le 0 ; \quad i = 1(1)n \quad (?)
+\]
+and
+\[
+\operatorname{Im}(\lambda_i) \neq 0 \quad \text{iff} \quad \operatorname{Re}(\lambda_i) &lt; 0 ; \quad i = 1(1)n.
+\]</p>
+<ul class="note-list"><li>If a drug is injected at a constant rate given by the column vector $D$ with components $d_1, d_2, \ldots, d_n$, then eqn. (5) becomes
+$$
+\boxed{\frac{dX}{dt} = KX + D} \tag{8}
+$$</li></ul>
+<p>Eqn.s (5) and (8) constitute the basic equations for the analysis of drug distribution in the $n$-compartment system.</p>
+        </section><section id="case-1-solution-of-the-system-for-a-given-initial-condition-at-t0-xx0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Case 1: Solution of the system for a given initial condition (At $t=0$, $X = X(0)$)</span><a class="sec-link" href="#case-1-solution-of-the-system-for-a-given-initial-condition-at-t0-xx0" aria-label="Link to this section">#</a></h3>
+          <p>We shall assume that all the eigenvalues $\lambda_1, \lambda_2, \ldots, \lambda_n$ of the matrix $K$ are distinct ($\Rightarrow K$ is diagonalizable), then we write
+$$
+K = Y \Lambda Y^{-1} \tag{9}
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig9.svg" alt="Figure 9 in Mathematical Pharmacology II" width="126" height="96" loading="lazy" decoding="async"></figure><p>where</p>
+<ul class="note-list"><li>$Y$ is an $n \times n$ matrix whose columns are the eigenvectors corresponding to $n$ eigenvalues, and</li><li>$\Lambda$ is a diagonal matrix with diagonal elements $\lambda_1, \lambda_2, \ldots, \lambda_n$, i.e., $\Lambda = \operatorname{diag}[\lambda_1, \lambda_2, \ldots, \lambda_n]$.</li></ul>
+<p>The eqn. (5) now becomes
+$$
+\frac{dX}{dt} = Y \Lambda Y^{-1} X \tag{10}
+$$
+whose solution is
+$$
+X(t) = Y e^{\Lambda t} Y^{-1} C \tag{11}
+$$
+[Verification note: $\dfrac{dX}{dt} = Y \Lambda e^{\Lambda t} Y^{-1} C = (Y \Lambda Y^{-1})(Y e^{\Lambda t} Y^{-1} C) = KX$.]</p>
+<p>At $t = 0$, $X = X(0)$, so $C = X(0)$. Then
+$$
+\boxed{X(t) = Y e^{\Lambda t} Y^{-1} X(0)} \longrightarrow \text{Bolus} \tag{12}
+$$</p>
+        </section><section id="case-2-solution-of-the-system-for-repeated-medication" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Case 2: Solution of the system for repeated medication</span><a class="sec-link" href="#case-2-solution-of-the-system-for-repeated-medication" aria-label="Link to this section">#</a></h3>
+          <p>Let the dosage $X(0)$ be given at time $t = 0, T, 2T, 3T, \ldots$; so immediately after the first dose $X(0+0) = X(0)$.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig10.svg" alt="Figure 10 in Mathematical Pharmacology II" width="170" height="94" loading="lazy" decoding="async"></figure><p>During the first interval of time $T$, the dosage changes according to eqn. (12) and at time $T-0$ the dosage is
+\[
+Y e^{\Lambda T} Y^{-1} X(0) = X(T-0).
+\]</p>
+<ul class="note-list"><li>At time $T$, another dosage $X(0)$ is given, so that immediately after the <u>second</u> dose we have
+\[
+X(T+0) = Y e^{\Lambda T} Y^{-1} X(0) + X(0).
+\]</li><li>Similarly, immediately after the <u>third</u> dosage, we have (at $t = 2T$, initial condition)
+$$\begin{aligned}
+X(2T+0) &amp;= Y e^{2\Lambda T} Y^{-1} X(0) + Y e^{\Lambda T} Y^{-1} X(0) + X(0) \\
+&amp;= Y e^{\Lambda T} Y^{-1}\!\left[Y e^{\Lambda T} Y^{-1} X(0) + X(0)\right] + X(0).
+\end{aligned}$$</li><li>Thus immediately after the <u>$m$-th</u> dosage, we have
+$$\begin{aligned}
+X\!\left((m-1)T + 0\right) &amp;= Y e^{(m-1)\Lambda T} Y^{-1} X(0) + Y e^{(m-2)\Lambda T} Y^{-1} X(0) + \cdots + Y e^{\Lambda T} Y^{-1} X(0) + X(0) \\
+&amp;= Y\!\left[e^{(m-1)\Lambda T} + e^{(m-2)\Lambda T} + \cdots + e^{\Lambda T} + I\right] Y^{-1} X(0) \\
+&amp;= Y\!\left(e^{m\Lambda T} - I\right)\!\left(e^{\Lambda T} - I\right)^{-1} Y^{-1} X(0).
+\end{aligned}$$</li><li>If $(m-1)T \le t \le mT$, then
+\[
+X(t) = Y e^{\Lambda t} Y^{-1} X(0) + Y e^{\Lambda(t-T)} Y^{-1} X(0) + \cdots + Y e^{\Lambda(t-(m-1)T)} Y^{-1} X(0).
+\]
+[Note: on the original sheet the first exponent is written $e^{\Lambda T}$ with correction $e^{\Lambda t}$ below, and the last term has $e^{\Lambda(t-(m-1)T)}$ with a small tick $e^{\Lambda T}$ below. Side timeline sketch: interval $[(m-1)T, mT]$ with a tick mark for $t$ between $(m-1)T$ and $mT$.]</li></ul>
+<ul class="note-list"><li>For $t \in [T, 2T]$,
+\[
+\frac{dX}{dt} = Y \Lambda Y^{-1} X, \qquad X(T) = Y e^{\Lambda T} Y^{-1} X(0) + X(0) \implies X(t) = Y e^{\Lambda t} Y^{-1} C.
+\]
+Now,
+$$\begin{aligned}
+X(T) &amp;= Y e^{\Lambda T} Y^{-1} C \\
+\implies Y e^{\Lambda T} Y^{-1} X(0) + X(0) &amp;= Y e^{\Lambda T} Y^{-1} C \\
+\implies C &amp;= X(0) + \left(Y e^{\Lambda T} Y^{-1}\right)^{-1} X(0).
+\end{aligned}$$
+Then
+$$\begin{aligned}
+X(t) &amp;= Y e^{\Lambda t} Y^{-1}\!\left[X(0) + \left(Y e^{\Lambda T} Y^{-1}\right)^{-1} X(0)\right] \\
+&amp;= Y e^{\Lambda t} Y^{-1} X(0) + Y e^{\Lambda t} Y^{-1} (Y^{-1})^{-1} e^{-\Lambda T} Y^{-1} X(0) \\
+&amp;= Y e^{\Lambda t} Y^{-1} X(0) + Y e^{\Lambda(t-T)} Y^{-1} X(0).
+\end{aligned}$$
+Then we can get
+$$\begin{aligned}
+X(T) &amp;= Y e^{\Lambda T} Y^{-1} X(0) + X(0), \\
+X(2T) &amp;= Y e^{2\Lambda T} Y^{-1} X(0) + Y e^{\Lambda T} Y^{-1} X(0).
+\end{aligned}$$</li><li>Similarly for $t \in [(m-1)T, mT]$,
+\[
+X(t) = Y e^{\Lambda t} Y^{-1} X(0) + Y e^{\Lambda(t-T)} Y^{-1} X(0) + \cdots + Y e^{\Lambda(t-(m-1)T)} Y^{-1} X(0).
+\]
+[Note: handwritten sheet writes $e^{\Lambda T}$ with correction $e^{\Lambda t}$ beneath it.]</li></ul>
+        </section><section id="case-3-solution-for-the-constant-rate-of-infusion" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Case 3: Solution for the constant rate of infusion</span><a class="sec-link" href="#case-3-solution-for-the-constant-rate-of-infusion" aria-label="Link to this section">#</a></h3>
+          <p>From eqn. (8), we have
+$$\begin{aligned}
+\frac{dX}{dt} &amp;= KX + D \\
+\implies \frac{dX}{dt} &amp;= Y \Lambda Y^{-1} X + D \qquad [\because K = Y \Lambda Y^{-1}] \\
+\implies \frac{dX}{dt} - Y \Lambda Y^{-1} X &amp;= D \qquad \text{(linear in } X\text{)}.
+\end{aligned}$$
+[Side note: $\text{I.F.} = e^{-\int Y \Lambda Y^{-1}\,dt} = e^{-Y \Lambda Y^{-1} t}$ — Can't do.]
+\[
+\text{Integrating factor} = Y e^{-\Lambda t} Y^{-1}.
+\]</p>
+<p>Multiplying both sides with I.F. and integrating,
+$$\begin{aligned}
+\frac{d}{dt}\!\left[Y e^{-\Lambda t} Y^{-1} X\right] &amp;= \left[Y e^{-\Lambda t} Y^{-1} D\right] \\
+\implies Y e^{-\Lambda t} Y^{-1} X(t) &amp;= -Y e^{-\Lambda t} \Lambda^{-1} Y^{-1} D + F,
+\end{aligned}$$
+[Note: the handwritten sheet has $\frac{d}{dt}[\,\cdot\,]$ written on the RHS as a slip.] where $F$ is an arbitrary constant to be determined with initial condition. Thus
+\[
+\boxed{X(t) = -Y \Lambda^{-1} Y^{-1} D + \left(Y e^{-\Lambda t} Y^{-1}\right)^{-1} F}
+\]
+At $t = 0$,
+$$\begin{aligned}
+X(0) &amp;= -Y \Lambda^{-1} Y^{-1} D + (Y Y^{-1})^{-1} F \\
+\implies F &amp;= X(0) + Y \Lambda^{-1} Y^{-1} D.
+\end{aligned}$$
+Therefore,
+$$\begin{aligned}
+X(t) &amp;= -Y \Lambda^{-1} Y^{-1} D + \left(Y e^{-\Lambda t} Y^{-1}\right)^{-1}\!\left(X(0) + Y \Lambda^{-1} Y^{-1} D\right) \\
+&amp;= -Y \Lambda^{-1} Y^{-1} D + Y e^{\Lambda t} Y^{-1}\!\left[X(0) + Y \Lambda^{-1} Y^{-1} D\right].
+\end{aligned}$$</p>
+        </section><section id="case-4-solution-for-truncated-infusion" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Case 4: Solution for truncated infusion</span><a class="sec-link" href="#case-4-solution-for-truncated-infusion" aria-label="Link to this section">#</a></h3>
+          <p>[Margin note: Stop at $T$.]
+\[
+\frac{dX}{dt} = Y \Lambda Y^{-1} X + D.
+\]
+<strong>For $0 \le t \le T$:</strong> $D = D(t)$,
+$$
+X(t) = -Y \Lambda^{-1} Y^{-1} D + Y e^{\Lambda t} Y^{-1}\!\left[X(0) + Y \Lambda^{-1} Y^{-1} D\right]. \tag{1}
+$$
+<strong>For $t &gt; T$:</strong> $D = 0$ (no drug administration),
+\[
+\frac{dX}{dt} = Y \Lambda Y^{-1} X \quad \text{whose solution is} \quad X(t) = Y e^{\Lambda t} Y^{-1} C.
+\]
+Then when $t = T$,
+$$\begin{aligned}
+X(T) &amp;= Y e^{\Lambda T} Y^{-1} C \\
+\implies C &amp;= Y e^{-\Lambda T} Y^{-1} X(T).
+\end{aligned}$$
+Then
+$$
+X(t) = Y e^{\Lambda t} Y^{-1} Y e^{-\Lambda T} Y^{-1} X(T) = Y e^{\Lambda(t-T)} Y^{-1} X(T). \tag{2}
+$$
+From (1), putting $t = T$,
+\[
+X(T) = -Y \Lambda^{-1} Y^{-1} D + Y e^{\Lambda T} Y^{-1}\!\left[X(0) + Y \Lambda^{-1} Y^{-1} D\right].
+\]
+Then from (2),
+$$\begin{aligned}
+X(t) &amp;= Y e^{\Lambda(t-T)} Y^{-1}\!\left[-Y \Lambda^{-1} Y^{-1} D + Y e^{\Lambda T} Y^{-1}\!\left(X(0) + Y \Lambda^{-1} Y^{-1} D\right)\right] \\
+&amp;= -Y e^{\Lambda(t-T)} \Lambda^{-1} Y^{-1} D + Y e^{\Lambda t} Y^{-1}\!\left[X(0) + Y \Lambda^{-1} Y^{-1} D\right].
+\end{aligned}$$</p>
+        </section><section id="compartmental-model-for-diabetes-mellitus" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Compartmental Model for Diabetes Mellitus</span><a class="sec-link" href="#compartmental-model-for-diabetes-mellitus" aria-label="Link to this section">#</a></h2>
+          <figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig11.svg" alt="Figure 11 in Mathematical Pharmacology II" width="327" height="175" loading="lazy" decoding="async"></figure><p>[Side notes:]</p>
+<ul class="note-list"><li>$\text{DM}_1 \to$ No insulin from birth; $\text{DM}_2 \to$ Not sufficient insulin.</li><li>Hyperglycemia $\to$ high glucose; Hypoglycemia $\to$ low glucose.</li><li><u>Basal value</u>: $\text{FBS} &lt; 90$, $\text{PPBS} &lt; 130$.</li></ul>
+<p>This model is determined by the following considerations:</p>
+<ol class="note-list"><li>The food that we take gives glucose to the digestive system and from there it goes to blood. The glucose from blood can also go to the digestive system when blood circulates.</li><li>Surplus [excess/increased] glucose from blood is stored in liver as glycogen, and when blood needs glucose, it comes from the liver and is given to the blood compartment.</li><li>Pancreas gives insulin to blood. This insulin is necessary for metabolizing glucose for usual work of tissues.</li><li>Glucose can be directly injected into the digestive system.</li><li>Insulin can also be injected to the bloodstream.</li></ol>
+<p>Let us consider the concentration of glucose and insulin of blood. Let $C_g$ and $C_i$ be the excess of concentration of glucose and insulin respectively at time $t$ over their equilibrium (<u>basal</u> [normal range, e.g. 80]) values [side note: $C_g$ = difference, e.g. $100 - 80 = 20$], then we get the differential equations as:
+\begin{align*}
+\frac{dC_g}{dt} &amp;= -m_1 C_g - m_2 C_i + G(t) \tag{1} \\
+\frac{dC_i}{dt} &amp;= -m_3 C_i - m_4 C_g + I(t) \tag{2}
+\end{align*}
+where $m_1, m_2, m_3, m_4$ are all positive due to the following reasons:</p>
+<ol class="note-list"><li>If there is excess glucose, it tends to disappear to the liver and to the tissues so that $m_1 &gt; 0$. [Margin note: If $C_g$ increases $\to$ liver; when $C_i$ comes, $C_g$ decreases.]</li><li>If there is excess insulin, it helps in metabolizing glucose for the tissues so that $m_2 &gt; 0$.</li><li>If there is excess insulin, it tends to disappear so that $m_3 &gt; 0$.</li><li>If there is excess glucose, pancreas is induced to secrete (release) more insulin so that $m_4 &gt; 0$.</li></ol>
+<p>Here $G(t)$ and $I(t)$ are the exogenous (given from outside) glucose and insulin respectively.</p>
+<p>From eqn.s (1) and (2), we try to decouple $C_g$ and $C_i$ so that we have
+\[
+\frac{d^2 C_g}{dt^2} + m_1 \frac{dC_g}{dt} + m_2 \frac{dC_i}{dt} = \frac{dG(t)}{dt}.
+\]</p>
+<p>\begin{align*}
+\frac{d^2 C_g}{dt^2} + m_1 \frac{dC_g}{dt} + m_2(-m_3 C_i - m_4 C_g + I(t)) &amp;= \frac{dG}{dt} \\
+\implies \frac{d^2 C_g}{dt^2} + m_1 \frac{dC_g}{dt} + m_2[-m_4 C_g] + m_2 I(t) + m_3\!\left[\frac{dC_g}{dt} + m_1 C_g - G(t)\right] &amp;= \frac{dG}{dt} \\
+\implies \frac{d^2 C_g}{dt^2} + (m_1 + m_3)\frac{dC_g}{dt} + (m_1 m_3 - m_2 m_4) C_g &amp;= \frac{dG}{dt} + m_3 G - m_2 I = S_1(t), \text{ say} \\
+\implies \frac{d^2 C_g}{dt^2} + 2\alpha \frac{dC_g}{dt} + \omega_0^2 C_g &amp;= S_1(t). \tag{3}
+\end{align*}
+[Note: handwritten sheet writes $m_2 G$ instead of $m_3 G$ in $S_1(t)$.]
+Similarly,
+\begin{align*}
+\frac{d^2 C_i}{dt^2} + (m_1 + m_3)\frac{dC_i}{dt} + (m_1 m_3 - m_2 m_4) C_i &amp;= m_1 I(t) + m_4 G + I'(t) = S_2(t), \text{ say} \\
+\implies \frac{d^2 C_i}{dt^2} + 2\alpha \frac{dC_i}{dt} + \omega_0^2 C_i &amp;= S_2(t). \tag{4}
+\end{align*}
+[Boxed note: Eqn. (3) &amp; (4) $\to$ Damped Oscillation.]
+where
+$$\begin{aligned}
+2\alpha &amp;= m_1 + m_3, &amp; \omega_0^2 &amp;= m_1 m_3 - m_2 m_4, \\
+S_1(t) &amp;= \frac{dG}{dt} + m_2 G - m_2 I \;\text{(written)}, &amp; S_2(t) &amp;= m_1 I + m_4 G + I'(t).
+\end{aligned}$$</p>
+<p>Now we solve eqn. (3). From (3),
+$$\begin{aligned}
+\lambda^2 + 2\alpha \lambda + \omega_0^2 &amp;= 0 \\
+\implies \lambda &amp;= \frac{-2\alpha \pm \sqrt{4\alpha^2 - 4\omega_0^2}}{2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2} \\
+&amp;= -\alpha \pm \sqrt{-(\omega_0^2 - \alpha^2)} = -\alpha \pm i\omega \quad (\text{Assuming underdamped}),
+\end{aligned}$$
+where
+$$
+\boxed{\omega^2 = \omega_0^2 - \alpha^2} \tag{7}
+$$
+Thus, the homogeneous part is
+\[
+C_g^h = e^{-\alpha t}(A_1 \cos\omega t + A_2 \sin\omega t).
+\]
+To get $C_g^p$: $y_1 = e^{-\alpha t}\cos\omega t$, $y_2 = e^{-\alpha t}\sin\omega t$, and the Wronskian is
+$$\begin{aligned}
+W &amp;= \begin{vmatrix} e^{-\alpha t}\cos\omega t &amp; e^{-\alpha t}\sin\omega t \\ -\alpha e^{-\alpha t}\cos\omega t - \omega e^{-\alpha t}\sin\omega t &amp; -\alpha e^{-\alpha t}\sin\omega t + \omega e^{-\alpha t}\cos\omega t \end{vmatrix} \\
+&amp;= -\alpha e^{-2\alpha t}\sin\omega t\cos\omega t + \omega e^{-2\alpha t}\cos^2\omega t + \alpha e^{-2\alpha t}\sin\omega t\cos\omega t + \omega e^{-2\alpha t}\sin^2\omega t = \omega e^{-2\alpha t}.
+\end{aligned}$$</p>
+<p>Then
+\begin{align*}
+C_g &amp;= e^{-\alpha t}(A_1 \cos\omega t + A_2 \sin\omega t) - e^{-\alpha t}\cos\omega t \int_0^t \frac{e^{-\alpha t}\sin\omega t \cdot S_1(t)}{\omega e^{-2\alpha t}}\,dt \\
+&amp;\quad + e^{-\alpha t}\sin\omega t \int_0^t \frac{e^{-\alpha t}\cos\omega t \cdot S_1(t)}{\omega e^{-2\alpha t}}\,dt \\
+\therefore\; C_g &amp;= e^{-\alpha t}(A_1 \cos\omega t + A_2 \sin\omega t) - \frac{e^{-\alpha t}}{\omega}\!\left[\cos\omega t \int_0^t e^{\alpha t}\sin\omega t \cdot S_1(t)\,dt - \sin\omega t \int_0^t e^{\alpha t}\cos\omega t \cdot S_1(t)\,dt\right]. \tag{5}
+\end{align*}
+Similarly,
+$$
+C_i = e^{-\alpha t}(A_3 \cos\omega t + A_4 \sin\omega t) - \frac{e^{-\alpha t}}{\omega}\!\left[\cos\omega t \int_0^t e^{\alpha t}\sin\omega t \cdot S_2(t)\,dt - \sin\omega t \int_0^t e^{\alpha t}\cos\omega t \cdot S_2(t)\,dt\right]. \tag{6}
+$$</p>
+<ul class="note-list"><li>If $\underline{S_1(t) = B\,\delta(t)}$, $\underline{S_2(t) = 0}$, then from eqn.s (5) &amp; (6) we respectively have
+\begin{align*}
+C_g &amp;= e^{-\alpha t}(A_1 \cos\omega t + A_2 \sin\omega t) - \frac{e^{-\alpha t}}{\omega}\!\left[\cos\omega t \int_0^t B e^{\alpha t}\sin\omega t\,\delta(t)\,dt - \sin\omega t \int_0^t B e^{\alpha t}\cos\omega t\,\delta(t)\,dt\right] \\
+\implies C_g &amp;= e^{-\alpha t}(A_1 \cos\omega t + A_2 \sin\omega t) + \frac{e^{-\alpha t}}{\omega} B \sin\omega t \tag{8}
+\end{align*}
+and
+$$
+C_i = e^{-\alpha t}(A_3 \cos\omega t + A_4 \sin\omega t). \tag{9}
+$$</li><li>If at $t = 0$, $\underline{C_g = 0}$, which gives $A_1 = 0$. Now eqn. (3) (integrating) becomes, with $C_g = (A_2 + \frac{B}{\omega})e^{-\alpha t}\sin\omega t$,
+\[
+\left.\frac{dC_g}{dt}\right|_{t=0} + 2\alpha C_g\big|_{t=0} + \omega_0^2 \int_0^\infty C_g\,dt = B \int_0^\infty \delta(t)\,dt,
+\]
+i.e. $\left(A_2 + \frac{B}{\omega}\right)(-\alpha e^{-\alpha t}\sin\omega t + \omega e^{-\alpha t}\cos\omega t)\big|_{t=0} + 2\alpha\left(A_2 + \frac{B}{\omega}\right)e^{-\alpha t}\sin\omega t\big|_{t=0} + \omega_0^2\left(A_2 + \frac{B}{\omega}\right)\int_0^\infty e^{-\alpha t}\sin\omega t\,dt = B$.</li></ul>
+<p>so that (using (8) and Laplace Transform)
+$$\begin{aligned}
+\omega_0^2\!\left(A_2 + \frac{B}{\omega}\right)\int_0^\infty e^{-\alpha t}\sin\omega t\,dt &amp;= B \quad (?) \\
+\implies \omega_0^2\!\left(A_2 + \frac{B}{\omega}\right)\frac{\omega}{\alpha^2 + \omega^2} &amp;= B \qquad [\text{Using L.T.}] \\
+\implies A_2 &amp;= B(\alpha^2 + \omega^2 - \omega_0^2) = 0 \qquad [\text{From (7)}].
+\end{aligned}$$
+[Margin note: $\left(A_2 + \frac{B}{\omega}\right)e^{-\alpha t}(\alpha\sin\omega t + \omega\cos\omega t)$ (?).]
+Therefore,
+$$
+\therefore\; C_g = \frac{e^{-\alpha t}}{\omega} B \sin\omega t \qquad (\text{excess glucose}). \tag{10}
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig12.svg" alt="Figure 12 in Mathematical Pharmacology II" width="336" height="144" loading="lazy" decoding="async"></figure><p>For $\alpha = 0.014/\text{min}$ &amp; $\omega^2 = 0.0019/\text{min}^2$, the graph of $C_g$ which is shown in figure (i) indicates damped oscillation, where the original equilibrium may be asymptotically reached after two hours.</p>
+<p>Diabetic patient takes a longer time to recover and the graph corresponding to $\alpha = 0.0048/\text{min}$ &amp; $\omega^2 = 0.0003/\text{min}^2$ is shown in figure (ii). It has been suggested that $\omega^2$ should be treated as most significant parameter for distinguishing diabetic person from a normal person.</p>
+<p>We can also take $G(t) = 0$ and $I(t) = 0$,</p>
+<p>i.e. we can give insulin to the normal person and diabetic person, and compare their glucose–time behaviour.</p>
+        </section><section id="physiological-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Physiological Model</span><a class="sec-link" href="#physiological-model" aria-label="Link to this section">#</a></h2>
+          <p>A physiological PK model is constructed from models of individual organ. The organ is divided into three anatomical compartments:</p>
+<ol class="note-list"><li>Vascular</li><li>Interstitial   (1 &amp; 2: Extracellular)</li><li>Intercellular spaces.</li></ol>
+<p>Concentrations $C$ and volumes $V$ in each compartment of each organ are identified by superscript $V, I, C$.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig13.svg" alt="Figure 13 in Mathematical Pharmacology II" width="432" height="128" loading="lazy" decoding="async"></figure><p>Mass balance eqn. on each compartment can be written as:
+\begin{align*}
+V_i^V \frac{dC_i^V}{dt} &amp;= Q_i C_p - Q_i C_i^V - N_i^{V\to I} - V_i^V q_i^V \tag{1} \\
+V_i^I \frac{dC_i^I}{dt} &amp;= N_i^{V\to I} - N_i^{I\to C} - V_i^I q_i^I \tag{2} \\
+V_i^C \frac{dC_i^C}{dt} &amp;= N_i^{I\to C} - V_i^C q_i^C \tag{3}
+\end{align*}
+[Notes on eqn. (1): $N_i^{V\to I}$: (Net flux $\to$ drug moving down or up); $q_i^V \to K_i^V C_i^V$.]</p>
+<p>where</p>
+<ul class="note-list"><li>$Q_i$: Volumetric flow rate into the organ $\left(\dfrac{\text{volume}}{\text{time}}\right)$.</li><li>$N_i^{V\to I}$: Net flux of drug from vascular to interstitial.</li><li>$N_i^{I\to C}$: Net flux of drug from interstitial to intercellular.</li><li>$q_i^V, q_i^I, q_i^C$: Rate of drug elimination per unit volume from vascular, interstitial, intercellular respectively.</li></ul>
+<p>A separate mass balance eqn. for the plasma compartment can be written as:
+\[
+V_p \frac{dC_p}{dt} = \sum_{i=1}^{k} Q_i C_i^V - \sum_{i=1}^{k} Q_i C_p + g(t) \qquad \text{[$g(t)$: drug coming to plasma]}
+\]
+where $g(t)$ describes the infusion into the plasma compartment.</p>
+<p>In most experiments, it is not possible to measure the concentrations in the vascular, interstitial and intercellular spaces separately. Usually the total concentration within an organ $C_i$ is measured as:
+\[
+C_i = \frac{C_i^V V_i^V + C_i^I V_i^I + C_i^C V_i^C}{V_i^V + V_i^I + V_i^C}.
+\]</p>
+        </section><section id="flow-limited-compartment" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Flow-Limited Compartment</span><a class="sec-link" href="#flow-limited-compartment" aria-label="Link to this section">#</a></h3>
+          <p>Organs that are not well perfused (to pour a liquid over or through tissue) are termed flow-limited. In this case, the intracompartmental fluxes $N_i^{V \to I}$ and $N_i^{I \to C}$ are much greater than the flow rate of plasma through the organ ($Q_i$).</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig14.svg" alt="Figure 14 in Mathematical Pharmacology II" width="253" height="92" loading="lazy" decoding="async"></figure><p>A mass balance equation on the flow compartment model can be written as
+\begin{align*}
+  V_1 \frac{dC_1}{dt} &amp;= Q_i (C_p - C_1) - \underbrace{PA}_{\text{permeability}\times\text{area}} \left(C_1 - \frac{C_2}{K}\right) \qquad \text{(note: } -PAC_1 + \tfrac{PA}{K}C_2\text{)} \tag{1}\\
+  V_2 \frac{dC_2}{dt} &amp;= P \times A \left(C_1 - \frac{C_2}{K}\right) - f C_2 \tag{2}
+\end{align*}
+where:</p>
+<ul class="note-list"><li>$C_p =$ concentration in the plasma (infinite source / reservoir). <em>[Side note: $\frac{dC_b}{dt} = k_a C_f - k_d C_b$, $\frac{C_f}{C_b} = \frac{k_d}{k_a} = K$.]</em></li><li>$C_1$ and $C_2$ are the concentrations in two compartments with respective volumes $V_1$ and $V_2$.</li><li>The permeability-area product $PA$ is used to describe the exchange between two compartments.</li><li>$f$ is the first-order elimination rate constant from the 2nd compartment.</li><li>$K$ describes equilibrium between the two compartments.</li></ul>
+<p>Differentiating (1) w.r.t. $t$, we have:
+$$\begin{aligned}
+  V_1 \frac{d^2 C_1}{dt^2} &amp;= -Q_i \frac{dC_1}{dt} - PA \frac{dC_1}{dt} + \frac{PA}{K} \frac{dC_2}{dt} \\
+  \implies V_1 \frac{d^2 C_1}{dt^2} &amp;= -(Q_i + PA)\frac{dC_1}{dt} + \frac{PA}{K}\frac{1}{V_2}\left[PA\left(C_1 - \frac{C_2}{K}\right) - fC_2\right] \\
+  &amp;= -(Q_i + PA)\frac{dC_1}{dt} + \frac{P^2 A^2}{K V_2} C_1 - \frac{PA}{V_2 K}\left[\frac{PA}{K} C_2\right] - \frac{f}{V_2}\frac{PA}{K} C_2 \\
+  &amp;= -(Q_i + PA)\frac{dC_1}{dt} + \frac{P^2 A^2}{K V_2} C_1 - \left(\frac{PA}{V_2 K} + \frac{f}{V_2}\right)\left[V_1 \frac{dC_1}{dt} - Q_i(C_p - C_1) + PA C_1\right]
+\end{aligned}$$
+Rearranging:
+$$\begin{aligned}
+  V_1 \frac{d^2 C_1}{dt^2} &amp;+ \left[Q_i + PA + V_1\left(\frac{PA}{V_2 K} + \frac{f}{V_2}\right)\right]\frac{dC_1}{dt} \\
+  &amp;+ \left[-\frac{P^2 A^2}{K V_2} + \frac{1}{V_2}\left(\frac{PA}{K} + f\right)(Q_i + PA)\right] C_1 = \left(\frac{PA}{K V_2} + \frac{f}{V_2}\right) Q_i C_p
+\end{aligned}$$
+Dividing by $V_1$:
+$$
+  \frac{d^2 C_1}{dt^2} + \frac{Q_i + PA + \frac{PA V_1}{K V_2} + \frac{f V_1}{V_2}}{V_1}\frac{dC_1}{dt} + \underbrace{\frac{1}{V_1}\left(\frac{PA Q_i}{K V_2} + \frac{f Q_i}{V_2} + \frac{f PA}{V_2}\right)}_{\alpha\beta} C_1 = \frac{1}{V_1}\left(\frac{PA}{K V_2} + \frac{f}{V_2}\right) Q_i C_p \tag{3}
+$$
+Assuming $(D + \alpha)(D + \beta) C_1 = N_3$, therefore
+$$
+  C_1^h(t) = A_1 e^{-\alpha t} + A_2 e^{-\beta t} \tag{4}
+$$
+and the particular integral is
+$$
+  \text{P.I.} = C_1^p = \frac{1}{(D+\alpha)(D+\beta)} N_3 = \frac{1}{\alpha\beta} N_3 = \frac{1}{N_2} N_3, \quad \text{where } \alpha\beta = N_2.
+$$
+Thus,
+$$
+  C_1(t) = A_1 e^{-\alpha t} + A_2 e^{-\beta t} + \frac{N_3}{N_2}.
+$$</p>
+<p>At $t = 0$, $C_1 = 0$, $\frac{dC_1}{dt} = 0$:
+$$
+  \therefore\quad A_1 + A_2 + \frac{N_3}{N_2} = 0, \qquad \alpha A_1 + \beta A_2 = 0 \implies A_1 = -\frac{\beta}{\alpha} A_2.
+$$
+Solving:
+$$
+  A_2 = \frac{-\alpha N_3}{(\alpha - \beta) N_2}, \qquad A_1 = \frac{\beta N_3}{(\alpha - \beta) N_2}.
+$$
+$$
+  \therefore\quad C_1(t) = \frac{\beta N_3}{(\alpha - \beta) N_2} e^{-\alpha t} - \frac{\alpha N_3}{(\alpha - \beta) N_2} e^{-\beta t} + \frac{N_3}{N_2} \tag{5}
+$$
+From (1):
+$$\begin{aligned}
+  C_2(t) &amp;= \frac{K}{PA}\left(V_1 \frac{dC_1}{dt} - Q_i(C_p - C_1) + PA C_1\right) \\
+  &amp;= \frac{K}{PA}\left[V_1\left(\frac{-\alpha\beta N_3}{(\alpha-\beta)N_2} e^{-\alpha t} + \frac{\alpha\beta N_3}{(\alpha-\beta)N_2} e^{-\beta t}\right) - Q_i C_p + (Q_i + PA)\left(\frac{N_3}{N_2(\alpha-\beta)}(\beta e^{-\alpha t} - \alpha e^{-\beta t}) + \frac{N_3}{N_2}\right)\right] \\
+  &amp;= \frac{K}{PA}\left[\frac{V_1 \alpha\beta N_3}{(\alpha-\beta)N_2}(-e^{-\alpha t} + e^{-\beta t}) - Q_i C_p + (Q_i + PA)\left(\frac{N_3}{N_2(\alpha-\beta)}(\beta e^{-\alpha t} - \alpha e^{-\beta t}) + \frac{N_3}{N_2}\right)\right].
+\end{aligned}$$</p>
+        </section><section id="ideal-mixing-models" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Ideal Mixing Models</span><a class="sec-link" href="#ideal-mixing-models" aria-label="Link to this section">#</a></h2>
+          <figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig15.svg" alt="Figure 15 in Mathematical Pharmacology II" width="534" height="240" loading="lazy" decoding="async"></figure></section><section id="ideal-well-stirred-tank-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Ideal well-stirred tank model</span><a class="sec-link" href="#ideal-well-stirred-tank-model" aria-label="Link to this section">#</a></h3>
+          <p>This model assumes that molecules entering a compartment are instantaneously and uniformly distributed throughout the compartment. Assume that an ideal stirred tank is operating with an inlet stream containing a dye molecule that does not react within the tank. If the tank has been operating for a long time, the concentration of the dye within the tank, in the outlet stream, and in the inlet stream are all equal. If the inlet stream is suddenly changed so that it now contains no dye molecules ($C_{\text{in}} = 0$), the concentration of dye in the tank and in the outlet stream will slowly decrease.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig16.svg" alt="Figure 16 in Mathematical Pharmacology II" width="458" height="81" loading="lazy" decoding="async"></figure><ul class="note-list"><li>When $t &gt; T$, $C_{\text{in}} = 0$.</li><li>In steady state, $C_{\text{in}} = C^* = C_{\text{out}}$.</li></ul>
+        </section><section id="ideal-plug-flow-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Ideal plug flow model</span><a class="sec-link" href="#ideal-plug-flow-model" aria-label="Link to this section">#</a></h3>
+          <p>In this model, molecules moving through the region do not mix, rather travel in an orderly fashion from inlet to outlet. The simplest physical model of ideal plug flow is slow liquid flow in a long tube; each packet of fluid enters the tube just after some other packets and remains behind it from inlet to outlet.</p>
+<p>A step change in inlet concentration produces a step change in outlet concentration.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig17.svg" alt="Figure 17 in Mathematical Pharmacology II" width="541" height="76" loading="lazy" decoding="async"></figure></section><section id="microvascular-mixing-in-tissue-compartment" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Microvascular mixing in tissue compartment</span><a class="sec-link" href="#microvascular-mixing-in-tissue-compartment" aria-label="Link to this section">#</a></h3>
+          <p>We assume that the concentration flowing into the organ is suddenly changed at time $t = 0$, decaying back to the initial concentration with a time constant $\tilde{t}$, i.e.,
+$$
+  C_{\text{in}} = \begin{cases}
+    0, &amp; t &lt; 0 \\
+    C_0 e^{-t/\tilde{t}}, &amp; t \ge 0
+  \end{cases} \tag{1}
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig18.svg" alt="Figure 18 in Mathematical Pharmacology II" width="216" height="87" loading="lazy" decoding="async"></figure><p>From the given model we get the mass balance equation as:
+\begin{align*}
+  V_1 \frac{dC_1}{dt} + V_2 \frac{dC_2}{dt} &amp;= Q C_{\text{in}} - Q C_1 \qquad \left(\text{dimension of } Q \to \frac{\text{Volume}}{\text{Time}}\right) \\
+  \implies V_1 \frac{dC_1}{dt} + V_2 \frac{d(K C_1)}{dt} &amp;= Q C_0 e^{-t/\tilde{t}} - Q C_1 \qquad [\because C_2 = K C_1] \\
+  \implies \left(\frac{V_1 + K V_2}{Q}\right)\frac{dC_1}{dt} &amp;= C_0 e^{-t/\tilde{t}} - C_1 \tag{2}
+\end{align*}
+Defining a time constant for a flow through the organ,
+$$
+  \tau = \frac{V_1 + K V_2}{Q} \tag{3}
+$$
+and a dimensionless time,
+$$
+  T = \frac{t}{\tau} \tag{4}
+$$
+we have from (2):
+\begin{align*}
+  \tau \frac{dC_1}{dt} &amp;= C_0 e^{-T\tau/\tilde{t}} - C_1 \\
+  \implies \frac{dC_1}{dT} + C_1 &amp;= C_0 e^{-T\tau/\tilde{t}} \tag{5}
+\end{align*}
+Then $\text{I.F.} = e^{\int dT} = e^T$. Therefore:
+$$\begin{aligned}
+  C_1 e^T &amp;= \int C_0 e^{-T\tau/\tilde{t}} \cdot e^T\, dT + A \\
+  \implies C_1 e^T &amp;= C_0 \frac{e^{(1 - \tau/\tilde{t})T}}{1 - \tau/\tilde{t}} + A \\
+  \implies C_1(t) &amp;= \frac{C_0 e^{-T\tau/\tilde{t}}}{1 - \tau/\tilde{t}} + A e^{-T}.
+\end{aligned}$$
+At $T = 0$, $C_1 = C_0$:
+$$\begin{aligned}
+  C_0 &amp;= C_0 \frac{e^{-0\tau/\tilde{t}}}{1 - \tau/\tilde{t}} + A \\
+  \implies A &amp;= C_0 - C_0 \frac{e^{-0\tau/\tilde{t}}}{1 - \tau/\tilde{t}} = C_0 - \frac{C_0}{1 - \tau/\tilde{t}}.
+\end{aligned}$$
+Thus,
+$$
+  C_1 = C_0 \frac{e^{-T\tau/\tilde{t}}}{1 - \tau/\tilde{t}} + \left(C_0 - \frac{C_0 e^{-0\tau/\tilde{t}}}{1 - \tau/\tilde{t}}\right) e^{-T}.
+$$</p>
+<p>Then
+$$\begin{aligned}
+  C_1 &amp;= C_0 \left[\frac{e^{-T\tau/\tilde{t}}}{1 - \tau/\tilde{t}}\right] + \left(e^{-T} - \frac{e^{-T}}{1 - \tau/\tilde{t}}\right) C_0 = C_0 \left[\frac{e^{-T\tau/\tilde{t}}}{1 - \tau/\tilde{t}} - \frac{e^{-T}}{1 - \tau/\tilde{t}} + e^{-T}\right] \\
+  C_2 &amp;= K C_0 \left[\frac{e^{-T\tau/\tilde{t}}}{1 - \tau/\tilde{t}} - \frac{e^{-T}}{1 - \tau/\tilde{t}} + e^{-T}\right].
+\end{aligned}$$</p>
+        </section><section id="plug-flow-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Plug Flow Model</span><a class="sec-link" href="#plug-flow-model" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig19.svg" alt="Figure 19 in Mathematical Pharmacology II" width="418" height="74" loading="lazy" decoding="async"></figure><p>In this model, the concentration changes slowly throughout the tissue region. Selecting a control volume ($\Delta x$) which includes the comparable regions of compartments 1 and 2, a mass balance equation on the control volume yields:
+$$\begin{aligned}
+  A_1 \Delta x \frac{\partial C_1}{\partial t} + A_2 \Delta x \frac{\partial C_2}{\partial t} &amp;= Q\left[C_1(x) - C_1(x+\Delta x)\right] \\
+  \implies \frac{V_1}{L} \frac{\partial C_1}{\partial t} + \frac{V_2}{L} \frac{\partial C_2}{\partial t} &amp;= -Q \frac{C_1(x+\Delta x) - C_1(x)}{\Delta x} \qquad [V_1 = A_1 L,\; V_2 = A_2 L]
+\end{aligned}$$
+In equilibrium, $C_2 = K C_1$. Then in the limit ($\Delta x \to 0$):
+$$
+  \left(\frac{V_1 + K V_2}{L}\right) \frac{\partial C_1}{\partial t} = -Q \frac{\partial C_1}{\partial x} \tag{1}
+$$
+Introducing non-dimensional variables $X = \frac{x}{L}$ and $T = \frac{t}{\tau}$, where $\tau$ is a time constant $\tau = \frac{V_1 + K V_2}{Q}$.</p>
+<p>From (1):
+\begin{align*}
+  \frac{\tau}{L} \cdot \frac{\partial C_1}{\partial T} \cdot \frac{\partial T}{\partial t} &amp;= -\frac{\partial C_1}{\partial X} \cdot \frac{\partial X}{\partial x} \\
+  \implies \frac{\partial C_1}{\partial T} &amp;= -\frac{\partial C_1}{\partial X} \\
+  \implies \frac{\partial C_1}{\partial T} + \frac{\partial C_1}{\partial X} &amp;= 0 \tag{2}
+\end{align*}
+Put $C_1 = x(X)\,t(T)$. Then $x t' + t x^{(1)} = 0$, where $t' = \frac{dt}{dT}$ and $x^{(1)} = \frac{dx}{dX}$.
+$$
+  \implies -\frac{t'}{t} = \frac{x^{(1)}}{x} = R \quad (\text{say}).
+$$
+Solving the separated ODEs:
+$$\begin{aligned}
+  \frac{dt}{dT} &amp;= -Rt \implies \log t = -RT + \log k_1 \implies t = k_1 e^{-RT}, \\
+  \frac{dx}{dX} &amp;= Rx \implies x = k_2 e^{RX}.
+\end{aligned}$$
+Then:
+$$\begin{aligned}
+  C_1 &amp;= k_1 k_2 e^{R(X-T)} = k_1 k_2 e^{-R(T-X)}, \\
+  C_2 &amp;= K k_1 k_2 e^{R(X-T)}.
+\end{aligned}$$</p>
+        </section><section id="diffusion-through-planar-membrane" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Diffusion through Planar Membrane</span><a class="sec-link" href="#diffusion-through-planar-membrane" aria-label="Link to this section">#</a></h2>
+          <figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig20.svg" alt="Figure 20 in Mathematical Pharmacology II" width="323" height="140" loading="lazy" decoding="async"></figure><p>For a differential control volume in the membrane, a mass balance on the diffusing drug molecule yields:
+$$
+  \frac{\partial C_p}{\partial t} = D_p \frac{\partial^2 C_p}{\partial x^2} \qquad \text{(Fick's Second Law / Diffusion eq.)} \tag{1}
+$$
+where:</p>
+<ul class="note-list"><li>$D_p$ is the diffusion coefficient of drug in the polymer.</li><li>$C_p$ is the concentration of drug within the polymer.</li></ul>
+<p>To calculate concentration within the membrane, eq. (1) can be solved subject to the following conditions:
+$$
+  \left.\begin{aligned}
+    C_p &amp;= C_{p0}, &amp; t &amp;= 0, &amp; 0 &amp;&lt; x &lt; L \\
+    C_p &amp;= C_{p1}, &amp; t &amp;\ge 0, &amp; x &amp;= 0 \\
+    C_p &amp;= C_{p2}, &amp; t &amp;&gt; 0, &amp; x &amp;= L
+  \end{aligned}\right\} \tag{2}
+$$
+Let
+$$
+  C_p(x,t) = L_p(x) + B_p(x,t) \tag{3}
+$$
+where $L_p$ follows the equation $\dfrac{\partial^2 L_p}{\partial x^2} = 0$.</p>
+<p>From $C_p(x,t) = L_p(x) + B_p(x,t)$, differentiating w.r.t. $t$ gives $\frac{\partial C_p}{\partial t} = 0 + \frac{\partial B_p}{\partial t}$. Then from (1):
+$$
+  0 + \frac{\partial B_p}{\partial t} = D_p \left[\frac{\partial^2 L_p}{\partial x^2} + \frac{\partial^2 B_p}{\partial x^2}\right].
+$$
+Under the conditions $L_p = C_{p1}$ at $x=0, t&gt;0$ and $L_p = C_{p2}$ at $x=L, t&gt;0$: since $\frac{\partial^2 L_p}{\partial x^2} = 0$, $L_p(x) = C_1 x + C_2$.
+When $x = 0$, $C_2 = C_{p1}$. When $x = L$, $C_1 L + C_{p1} = C_{p2} \implies C_1 = \frac{C_{p2} - C_{p1}}{L}$. Thus:
+$$
+  L_p(x) = \frac{C_{p2} - C_{p1}}{L} x + C_{p1} \tag{4}
+$$
+Again,
+$$
+  \frac{\partial B_p}{\partial t} = D_p \frac{\partial^2 B_p}{\partial x^2} \tag{5}
+$$
+s.t. the conditions: $x = 0, B_p = 0$ and $x = L, B_p = 0$.
+Let $B_p = X(x)\,T(t)$. Substituting:
+$$\begin{aligned}
+  X(x)\,T'(t) &amp;= D_p X''(x)\,T(t) \\
+  \implies D_p \frac{X''(x)}{X(x)} &amp;= \frac{T'(t)}{T(t)} = -\lambda^2 \quad (\text{say}) \\
+  \implies D_p X'' + \lambda^2 X &amp;= 0 \quad \text{and} \quad T'(t) = -\lambda^2 T.
+\end{aligned}$$</p>
+<p>Put $X = e^{mx}$:
+$$\begin{aligned}
+  m^2 + \frac{\lambda^2}{D_p} &amp;= 0 \implies m = \pm \frac{\lambda i}{\sqrt{D_p}} \\
+  \therefore\quad X(x) &amp;= A \cos\left(\frac{\lambda}{\sqrt{D_p}} x\right) + B \sin\left(\frac{\lambda}{\sqrt{D_p}} x\right).
+\end{aligned}$$
+Now, at $x = 0$, $B_p = 0 \implies X(0) = 0 \implies A = 0$.
+At $x = L$, $B_p = 0 \implies X(L) = 0 \implies B \sin\left(\frac{\lambda}{\sqrt{D_p}} L\right) = 0 \implies \frac{\lambda L}{\sqrt{D_p}} = \pi k \implies \lambda = \frac{\pi k \sqrt{D_p}}{L}$.
+Then (written in superposition notation):
+$$
+  X(x) = B_k \sin\left(\frac{k\pi}{L} x\right).
+$$
+Now, $\frac{dT}{dt} = -\lambda^2 T \implies \log T = -\lambda^2 t + \log C \implies T = C e^{-\lambda^2 t}$. Therefore:
+$$\begin{aligned}
+  T(t) &amp;= C_k e^{-\left(\frac{k^2 D_p \pi^2}{L^2}\right)t}, \\
+  B_p(x,t) &amp;= \sum_{k=0}^{\infty} B_k' \sin\left(\frac{k\pi x}{L}\right) e^{-\left(\frac{k^2 \pi^2 D_p}{L^2}\right)t}, \qquad \text{where } B_k' = B_k C_k.
+\end{aligned}$$</p>
+<p>Now, $B_p(x,0) = C_{p0} - L_p(x) = C_{p0} - C_{p1} - \left(\frac{C_{p2}-C_{p1}}{L}\right)x$ (since $C_p = L_p(x) + B_p(x,t)$).
+Thus (using half-period Fourier sine series):
+$$\begin{aligned}
+  B_k' &amp;= \frac{2}{L}\int_0^L \left[(C_{p0}-C_{p1}) - \left(\frac{C_{p2}-C_{p1}}{L}\right)x\right]\sin\frac{k\pi x}{L}\,dx \\
+  &amp;= \frac{2}{L}(C_{p0}-C_{p1})\int_0^L \sin\frac{k\pi x}{L}\,dx - \frac{2}{L^2}(C_{p2}-C_{p1})\int_0^L x\sin\frac{k\pi x}{L}\,dx \\
+  &amp;= \frac{2}{L}(C_{p0}-C_{p1})\left(-\frac{L}{k\pi}\cos\frac{k\pi x}{L}\right)\Big|_0^L - \frac{2}{L^2}(C_{p2}-C_{p1})\left[\left.x\left(-\frac{L}{k\pi}\cos\frac{k\pi x}{L}\right)\right|_0^L + \int_0^L \frac{L}{k\pi}\cos\frac{k\pi x}{L}\,dx\right] \\
+  &amp;= \frac{2}{k\pi}(C_{p0}-C_{p1})(1 - \cos k\pi) - \frac{2}{L^2}(C_{p2}-C_{p1})\left[-\frac{L^2}{k\pi}\cos\frac{k\pi x}{L} + \left(\frac{L}{k\pi}\right)^2\sin\frac{k\pi x}{L}\right]_0^L \\
+  &amp;= \frac{2}{k\pi}(C_{p0}-C_{p1})(1 - \cos k\pi) + \frac{2}{k\pi}(C_{p2}-C_{p1})\cos k\pi \\
+  &amp;= \frac{2}{k\pi}\left[C_{p2}\cos k\pi - C_{p1}\right] + \frac{4}{(2m+1)\pi} C_{p0}.
+\end{aligned}$$
+<em>[Side note: Fourier series on $-\pi \le x \le \pi$: $\frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx)$, $a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx$, $b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\,dx$.]</em>
+<em>[Side note: $C_{p0}\frac{2}{k\pi}(1-\cos k\pi) = \frac{2C_{p0}}{k\pi}[1-(-1)^k] = \begin{cases} \frac{4C_{p0}}{(2m+1)\pi}, &amp; k = 2m+1\text{ (odd)}\\ 0, &amp; k = 2m\text{ (even)}\end{cases}$.]</em></p>
+<p>Then,
+$$\begin{aligned}
+  C_p(x,t) &amp;= L_p(x) + B_p(x,t) \\
+  &amp;= C_{p1} + \frac{C_{p2} - C_{p1}}{L} x + \frac{2}{\pi}\sum_{k=1}^{\infty} \frac{C_{p2}\cos k\pi - C_{p1}}{k}\sin\left(\frac{k\pi x}{L}\right) e^{-\frac{k^2 \pi^2 D_p}{L^2} t} \\
+  &amp;\quad + \frac{4}{\pi}\sum_{m=0}^{\infty} \frac{C_{p0}}{2m+1}\sin\left(\frac{(2m+1)\pi x}{L}\right) e^{-\frac{(2m+1)^2 \pi^2 D_p}{L^2} t}.
+\end{aligned}$$</p>
+<ul class="note-list"><li>Total amount of material leaving the membrane ($M_t$) can be determined by calculating the flux at the external surface and integrating w.r.t. time.</li></ul>
+<p>Then
+$$
+M_t = \underset{\text{area}}{\underset{\uparrow}{A}} \int_{0}^{t} \underbrace{-D_p \left.\left(\frac{\partial C_p}{\partial x}\right)\right|_{x=L}}_{\text{flux}} \, dt
+$$</p>
+<div class="thm-box"><strong>Note.</strong> Fick's 1st Law: $-D \nabla C = \vec{J}$ (flux).</div>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig21.svg" alt="Figure 21 in Mathematical Pharmacology II" width="188" height="129" loading="lazy" decoding="async"></figure></section><section id="matrix-delivery-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Matrix Delivery System</span><a class="sec-link" href="#matrix-delivery-system" aria-label="Link to this section">#</a></h3>
+          <p>In a matrix delivery system, molecules of drug are dissolved in a biocompatible polymer, producing a homogeneous device with drug molecules uniformly dispersed throughout the material.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig22.svg" alt="Figure 22 in Mathematical Pharmacology II" width="545" height="131" loading="lazy" decoding="async"></figure><p>The release of drugs that is initially dissolved within a polymer matrix can be predicted by solving the following eqn's:</p>
+<p>$$
+\frac{\partial C}{\partial t} = D_p \frac{\partial^2 C}{\partial x^2}
+$$
+where $C$ is the concentration of drug at time $t$, and $D_p$ is the diffusion coefficient.</p>
+<p>This eqn. can be solved subjected to the initial and boundary conditions:
+$$
+\left.
+\begin{aligned}
+&amp;\text{1) } C = C_0, \quad t = 0, \quad 0 &lt; x &lt; L \\
+&amp;\text{2) } C = C_{\mathrm{ext}}, \quad t &gt; 0, \quad x = 0, L \\
+&amp;\text{3) } \frac{\partial C}{\partial x} = 0, \quad t &gt; 0, \quad x = \frac{L}{2}
+\end{aligned}
+\right\}
+$$</p>
+<div class="thm-box"><strong>Note.</strong> (Translated from Bengali note on condition 3:) The upper drug will not move downward, and the lower drug will not move upward.</div>
+<p> <strong>H.W.</strong> Let
+$$
+C(x,t) = L_1(x) + B_p(x,t)
+$$
+(written as $L_p(x) + B_p(x,t)$ in the first line). From (1),
+$$
+\frac{\partial B_p}{\partial t} = D_p \left[\frac{\partial^2 L_1}{\partial x^2} + \frac{\partial^2 B_p}{\partial x^2}\right]
+$$
+Then
+$$
+\frac{\partial^2 L_1}{\partial x^2} = 0 \qquad \text{and} \qquad \frac{\partial^2 B}{\partial x^2} - \frac{1}{D_p}\frac{\partial B}{\partial t} = 0.
+$$</p>
+<ul class="note-list"><li>Initial conditions:
+$$\begin{aligned}
+C(x,0) &amp;= C_0 \implies L_1(x) + B(x,0) = C_0 \implies B(x,0) = C_0 - L_1(x) \\
+C(0,t) &amp;= C_{\mathrm{ext}} \implies L_1(0) = C_{\mathrm{ext}} \quad \text{and} \quad B(0,t) = 0 \\
+C(L,t) &amp;= C_{\mathrm{ext}} \implies L_1(L) = C_{\mathrm{ext}} \quad \text{and} \quad B(L,t) = 0
+\end{aligned}$$</li><li>Now,
+$$
+\frac{\partial^2 L_1}{\partial x^2} = 0 \implies L_1(x) = A_1 x + A_2.
+$$
+Thus, $A_2 = C_{\mathrm{ext}}$ and $A_1 L + C_{\mathrm{ext}} = C_{\mathrm{ext}} \implies A_1 = 0$.
+Thus
+$$
+L_1(x) = C_{\mathrm{ext}}
+$$</li></ul>
+<ul class="note-list"><li>Now,
+$$
+D_p \frac{\partial^2 B}{\partial x^2} = \frac{\partial B}{\partial t}.
+$$
+Let $B(x,t) = X(x) T(t)$. (Here $X''(x) = \frac{\partial^2 X}{\partial x^2}$, $T'(t) = \frac{\partial T}{\partial t}$.)
+Then
+$$
+D_p \frac{X''(x)}{X(x)} = \frac{T'(t)}{T(t)} = -\lambda^2 \quad (\text{say})
+$$
+$$\begin{aligned}
+\implies D_p X''(x) + \lambda^2 X(x) &amp;= 0, &amp; T'(t) + \lambda^2 T(t) &amp;= 0 \\
+\implies X(x) &amp;= C_1' \cos\frac{\lambda}{\sqrt{D_p}} x + C_2 \sin\frac{\lambda}{\sqrt{D_p}} x, &amp; \implies T(t) &amp;= B_1 e^{-\lambda^2 t}
+\end{aligned}$$
+Now, $B(0,t) = 0 \implies X(0) = 0 \implies C_1' = 0$, and $B(L,t) = 0 \implies C_2 \sin\frac{\lambda}{\sqrt{D_p}} L = 0$:
+$$\begin{aligned}
+\implies \frac{\lambda}{\sqrt{D_p}} L &amp;= n\pi \\
+\implies \lambda &amp;= \frac{n\pi}{L}\sqrt{D_p}, \quad n = \pm 1, \pm 2, \dots
+\end{aligned}$$
+$\therefore X(x) = C_n \sin\left(\frac{n\pi}{L} x\right)$.
+
+Then $T(t) = B_1 e^{-\lambda^2 t} \implies T(t) = B_n e^{-\left(\frac{n\pi}{L}\right)^2 D_p t}$.
+Thus
+$$
+B(x,t) = \sum_{n=0}^{\infty} B_n' \sin\left(\frac{n\pi x}{L}\right) e^{-\left(\frac{n\pi}{L}\right)^2 D_p t}, \qquad \text{where } B_n' = B_n C_n.
+$$</li><li>Again, $B(x,0) = C_0 - L(x) \implies B(x,0) = C_0 - C_{\mathrm{ext}}$.
+Thus
+$$\begin{aligned}
+B_n' &amp;= \frac{2}{L} \int_{0}^{L} \left[C_0 - C_{\mathrm{ext}}\right] \sin\left(\frac{n\pi x}{L}\right) dx \\
+&amp;= \frac{2(C_0 - C_{\mathrm{ext}})}{L} \left[-\frac{L}{n\pi} \cos\left(\frac{n\pi x}{L}\right)\right]_{0}^{L} \\
+&amp;= \frac{2(C_0 - C_{\mathrm{ext}})}{L} \left(-\frac{L}{n\pi}\right) \left[(-1)^n - 1\right]
+\end{aligned}$$</li></ul>
+<p>$$\begin{aligned}
+B_n' &amp;= \frac{2(C_0 - C_{\mathrm{ext}})}{n\pi} \left[1 - (-1)^n\right] \\
+&amp;= \begin{cases}
+\dfrac{4(C_0 - C_{\mathrm{ext}})}{n\pi}, &amp; n \text{ is odd} \\[8pt]
+0, &amp; n \text{ is even}
+\end{cases}
+\end{aligned}$$
+Then
+$$\begin{aligned}
+C(x,t) &amp;= L_1(x) + B(x,t) \\
+&amp;= C_{\mathrm{ext}} + \sum_{m=0}^{\infty} \frac{4(C_0 - C_{\mathrm{ext}})}{(2m+1)\pi} \sin\left(\frac{(2m+1)\pi x}{L}\right) \cdot e^{-\left(\frac{2m+1}{L}\pi\right)^2 D_p t}
+\end{aligned}$$
+$$
+\implies \frac{C - C_{\mathrm{ext}}}{C_0 - C_{\mathrm{ext}}} = \frac{4}{\pi} \sum_{m=0}^{\infty} \frac{1}{2m+1} \exp\left(-\frac{D_p (2m+1)^2 \pi^2 t}{L^2}\right) \cdot \sin\left(\frac{(2m+1)\pi x}{L}\right).
+$$</p>
+        </section><section id="case-study-in-drug-delivery-hfill-textnormal-small-ch-10-p-281" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Case Study in Drug Delivery    (Ch-10, p-281)</span><a class="sec-link" href="#case-study-in-drug-delivery-hfill-textnormal-small-ch-10-p-281" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="design-of-a-controlled-delivery-system-for-t-20" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Design of a controlled delivery system for T-20</span><a class="sec-link" href="#design-of-a-controlled-delivery-system-for-t-20" aria-label="Link to this section">#</a></h3>
+          <p>Controlled-release delivery systems are an alternative to frequent intravenous administration. A one-compartment model provides a useful means for estimating the required rate of release from the matrix.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig23.svg" alt="Figure 23 in Mathematical Pharmacology II" width="228" height="63" loading="lazy" decoding="async"></figure><p>$$
+V_d \frac{dC}{dt} = \overset{\circ}{M} - k V_d C \qquad \text{--- (1)}
+$$
+where $\overset{\circ}{M}$ (constant) is the rate of release in the plasma.
+Assuming the initial condition is zero, we have $C = 0$, $t = 0$.
+Then from (1),
+$$
+\frac{dC}{dt} + kC = \frac{\overset{\circ}{M}}{V_d}
+$$
+$\text{I.F.} = e^{kt}$.
+$$\begin{aligned}
+\therefore C e^{kt} &amp;= \int e^{kt} \frac{\overset{\circ}{M}}{V_d} \, dt + A \\
+&amp;= \frac{\overset{\circ}{M}}{V_d k} e^{kt} + A \\
+\therefore C &amp;= \frac{\overset{\circ}{M}}{V_d k} + A e^{-kt}.
+\end{aligned}$$
+From $t = 0$, $C = 0$, we get $A = -\dfrac{\overset{\circ}{M}}{V_d k}$.
+$$
+\therefore C = \frac{\overset{\circ}{M}}{V_d k} \left[1 - e^{-kt}\right] \qquad \text{--- (2)}
+$$</p>
+<p>Then as $t \to \infty$,
+$$
+C_{ss} = \text{Steady state concentration} = \frac{\overset{\circ}{M}}{k V_d}.
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig24.svg" alt="Figure 24 in Mathematical Pharmacology II" width="213" height="118" loading="lazy" decoding="async"></figure></section><section id="design-of-a-matrix-type-drug-delivery" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Design of a matrix type drug delivery</span><a class="sec-link" href="#design-of-a-matrix-type-drug-delivery" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/mathematical-pharmacology-ii-pkm-msc-sem-iv_fig25.svg" alt="Figure 25 in Mathematical Pharmacology II" width="635" height="146" loading="lazy" decoding="async"></figure><p>The overall process of drug release from matrix can be described by transient diffusion equation in the matrix as:
+$$
+\frac{\partial C_p}{\partial t} = D_{\mathrm{eff}} \frac{\partial^2 C_p}{\partial x^2} \qquad \text{--- (1)}
+$$
+subjected to the following initial and boundary conditions:
+$$\begin{aligned}
+C_p &amp;= C_{p0}, \quad t = 0, \quad 0 \le x \le L \\
+C_p &amp;= C_q(t), \quad t &gt; 0, \quad x = 0, L
+\end{aligned}$$
+where $L$ is the thickness of the matrix, $C_p$ is the drug concentration, $C_{p0}$ is the initial concentration, and $C_q$ is the concentration of drug in the tissue surrounding the matrix.</p>
+<p>Let
+$$
+C_p(x,t) = C_q(t) + U(x,t) \qquad \text{--- (2)}
+$$
+Thus from (1),
+$$\begin{aligned}
+\frac{\partial U}{\partial t} &amp;= D_{\mathrm{eff}} \frac{\partial^2 U}{\partial x^2} - \frac{\partial C_q}{\partial t} \\
+&amp;= D_{\mathrm{eff}} \frac{\partial^2 U}{\partial x^2} - f(t) \qquad \text{--- (a)}, \qquad \text{where } f(t) = \frac{\partial C_q}{\partial t}.
+\end{aligned}$$
+If the PDE is homogeneous, then
+$$
+\frac{\partial U}{\partial t} = D_{\mathrm{eff}} \frac{\partial^2 U}{\partial x^2} \qquad \text{--- (3)}
+$$
+s.t. the condition
+$$\begin{aligned}
+U(0,t) &amp;= 0 = U(L,t) \\
+U(x,0) &amp;= C_{p0} - C_q(0) = \gamma \quad (\text{say}).
+\end{aligned}$$
+Let $U(x,t) = X(x) T(t)$.
+$$\begin{aligned}
+U(0,t) &amp;= 0 \implies X(0) = 0, \quad \forall t \\
+U(L,t) &amp;= 0 \implies X(L) = 0, \quad \forall t.
+\end{aligned}$$
+From (3), $X T' = D_{\mathrm{eff}} X_2 T$ (where $X_2 = \frac{\partial^2 X}{\partial x^2} = X''$, $T' = \frac{\partial T}{\partial t}$).
+$$
+\implies \frac{T'}{T} = D_{\mathrm{eff}} \frac{X''}{X} = -\lambda^2 \quad (\text{say}).
+$$
+Then
+$$\begin{aligned}
+T' + \lambda^2 T &amp;= 0, &amp; D_{\mathrm{eff}} X'' + \lambda^2 X &amp;= 0 \\
+\implies T &amp;= A e^{-\lambda^2 t}, &amp; \implies X'' + \frac{\lambda^2}{D_{\mathrm{eff}}} X &amp;= 0 \\
+&amp;&amp; X(x) &amp;= B \cos\left(\frac{\lambda}{\sqrt{D_{\mathrm{eff}}}} x\right) + C \sin\left(\frac{\lambda}{\sqrt{D_{\mathrm{eff}}}} x\right).
+\end{aligned}$$
+Now, $X(0) = 0 \implies B = 0$.</p>
+<p>And $X(L) = 0$:
+$$\begin{aligned}
+\implies C \sin\left(\frac{\lambda}{\sqrt{D_{\mathrm{eff}}}} L\right) &amp;= 0 \\
+\implies \frac{\lambda}{\sqrt{D_{\mathrm{eff}}}} L &amp;= n\pi \\
+\implies \lambda &amp;= \frac{n\pi}{L} \sqrt{D_{\mathrm{eff}}}.
+\end{aligned}$$
+$$
+\therefore \boxed{X(x) = \sum_{1}^{\infty} C_n \sin\left(\frac{n\pi x}{L}\right)}
+$$
+$$
+\therefore T(t) = \sum_{1}^{\infty} A_n e^{-\left(\frac{n^2\pi^2}{L^2} D_{\mathrm{eff}} \cdot t\right)}
+$$
+Thus
+$$
+U(x,t) = \sum_{1}^{\infty} A_n' e^{-\left(\frac{n^2\pi^2}{L^2} D_{\mathrm{eff}} \cdot t\right)} \cdot \sin\left(\frac{n\pi x}{L}\right), \qquad \text{where } A_n' = C_n A_n.
+$$</p>
+<p> <strong>If the PDE is not homogeneous:</strong></p>
+<ul class="note-list"><li>Now, let $f(t) = \sum_{1}^{\infty} f_k(t) \sin\left(\frac{k\pi x}{L}\right)$, where
+$$
+f_k(t) = \frac{2}{L} \int_{0}^{L} f(t) \sin\left(\frac{k\pi x}{L}\right) dx.
+$$</li><li>And $f(t) \sin\left(\frac{k\pi x}{L}\right) = \sum_{1}^{\infty} f_k(t) \sin^2\left(\frac{k\pi x}{L}\right)$:
+$$\begin{aligned}
+\int_{0}^{L} f(t) \sin\left(\frac{k\pi x}{L}\right) dx &amp;= \sum_{1}^{\infty} \int_{0}^{L} f_k(t) \sin^2\left(\frac{k\pi x}{L}\right) dx \\
+&amp;= \sum_{1}^{\infty} \frac{f_k(t)}{2} \int_{0}^{L} \left(1 - \cos\left(\frac{2k\pi x}{L}\right)\right) dx \\
+&amp;= \sum_{1}^{\infty} f_k(t) \frac{L}{2}.
+\end{aligned}$$</li><li>$f_k(t) = \frac{2}{L} \int_{0}^{L} f(t) \sin\left(\frac{k\pi x}{L}\right) dx$.</li></ul>
+<p>$$\begin{aligned}
+\therefore f_k(t) &amp;= -\frac{2}{L} f(t) \frac{L}{k\pi} \left.\cos\left(\frac{k\pi x}{L}\right)\right|_{0}^{L} \\
+&amp;= -\frac{2}{k\pi} f(t) \left[\cos(k\pi) - 1\right] \\
+&amp;= -\frac{2}{k\pi} f(t) \left[(-1)^k - 1\right] = \frac{2[1 - (-1)^k]}{n\pi} \frac{\partial C_q}{\partial t} \\
+&amp;= \begin{cases}
+\dfrac{4}{(2m+1)\pi} f(t), &amp; k \text{ is odd} \\[6pt]
+0, &amp; k \text{ is even}
+\end{cases}
+\quad \text{(no need)}
+= \begin{cases}
+\dfrac{4}{(2m+1)\pi} \dfrac{\partial C_q}{\partial t}, &amp; k \text{ is odd} \\[8pt]
+0, &amp; k \text{ is even}
+\end{cases}
+\end{aligned}$$
+$\therefore f(t) = \sum f_n(t) \sin\left(\frac{n\pi x}{L}\right)$.</p>
+<p>By variation of parameter, we have the sol. of the original PDE as:
+$$
+U(x,t) = \sum_{n=1}^{\infty} A_n''(t) e^{-\lambda_n^2 D_{\mathrm{eff}} t} X_n(x).
+$$
+From (a), assume $U(x,t) = \sum T_n X_n$ $\left[T_n' X_n = D_{\mathrm{eff}} T_n X_n'' - f(t)\right]$:
+$$
+\sum_{1}^{\infty} \left[T_n'(t) + \left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} T_n(t) + f_n\right] \sin\left(\frac{n\pi x}{L}\right) = 0.
+$$
+(Note: $\sin\left(\frac{n\pi x}{L}\right)$ are linearly independent.)
+So,
+$$
+T_n'(t) + \left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} T_n(t) = -f_n(t).
+$$
+$\text{I.F.} = e^{\left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} \cdot t}$.
+$$\begin{aligned}
+\therefore T_n(t) e^{\left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} \cdot t} &amp;= -\int f_n(t) e^{\left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} \cdot t} \, dt + E \\
+\frac{d}{dt}\left[T_n(t) e^{\left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} t}\right] &amp;= -f_n(t) e^{\left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}} t} \qquad \text{--- (*)}
+\end{aligned}$$</p>
+<p>Integrating (*) from $0$ to $t$, put $a_n = \left(\frac{n\pi}{L}\right)^2 D_{\mathrm{eff}}$:
+$$\begin{aligned}
+\int_{0}^{t} \frac{d}{d\tau}\left(T_n(\tau) e^{a_n \tau}\right) d\tau &amp;= -\int_{0}^{t} f_n(\tau) e^{a_n \tau} \, d\tau \\
+\implies T_n(t) e^{a_n t} - T_n(0) &amp;= -\int_{0}^{t} \frac{2}{n\pi}\left[1 - (-1)^n\right] \frac{dC_q}{d\tau} e^{a_n \tau} \, d\tau \\
+\implies T_n(t) e^{a_n t} - T_n(0) &amp;= -\frac{2[1 - (-1)^n]}{n\pi} \left[\left.C_q e^{a_n \tau}\right|_{0}^{t} - a_n \int_{0}^{t} C_q(\tau) e^{a_n \tau} \, d\tau\right] \\
+\implies T_n(t) e^{a_n t} &amp;= T_n(0) + \frac{2[1 - (-1)^n]}{n\pi} \left[-C_q(t) e^{a_n t} + C_q(0) + a_n \int_{0}^{t} C_q(\tau) e^{a_n \tau} \, d\tau\right].
+\end{aligned}$$
+Again, $U(x,t) = \sum T_n(t) \sin\left(\frac{n\pi x}{L}\right)$. At $t = 0$:
+$$\begin{aligned}
+U(x,0) &amp;= \sum T_n(0) \sin\left(\frac{n\pi x}{L}\right) \\
+\implies \lambda &amp;= \sum T_n(0) \sin\left(\frac{n\pi x}{L}\right) \qquad \text{(where } U(x,0) = \lambda = C_{p0} - C_q(0)\text{)}.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore T_n(0) &amp;= \frac{2}{L} \int_{0}^{L} \lambda \sin\left(\frac{n\pi x}{L}\right) dx \\
+&amp;= \frac{2}{L} \lambda \left[-\frac{L}{n\pi} \cos\frac{n\pi x}{L}\right]_{0}^{L} \\
+&amp;= \frac{2\lambda}{n\pi}\left[1 - (-1)^n\right].
+\end{aligned}$$
+$$\begin{aligned}
+\therefore T_n(t) &amp;= T_n(0) e^{-a_n t} + \frac{2}{n\pi}\left[1 - (-1)^n\right]\left[-C_q(t) + C_q(0) e^{-a_n t} + a_n \int_{0}^{t} C_q(\tau) e^{a_n(\tau - t)} \, d\tau\right] \\
+&amp;= \frac{2}{n\pi}\left[1 - (-1)^n\right]\left[C_{p0} e^{-a_n t} - C_q(0) e^{-a_n t} - C_q(t) + C_q(0) e^{-a_n t} + a_n \int_{0}^{t} C_q(\tau) e^{-a_n(t - \tau)} \, d\tau\right] \\
+&amp;= \frac{2}{n\pi}\left[1 - (-1)^n\right]\left[C_{p0} e^{-a_n t} + a_n \int_{0}^{t} C_q(\tau) e^{-a_n(t - \tau)} \, d\tau - C_q(t)\right].
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\therefore C_p(x,t) &amp;= C_q(t) + U(x,t) \\
+&amp;= C_q(t) + \sum T_n X_n \\
+&amp;= C_q(t) + \sum \frac{2[1 - (-1)^n]}{n\pi} \left[C_{p0} e^{-\frac{n^2\pi^2}{L^2} D_{\mathrm{eff}} t} + \frac{n^2\pi^2}{L^2} D_{\mathrm{eff}} \cdot \int_{0}^{t} C_q(\tau) e^{-\frac{n^2\pi^2}{L^2} D_{\mathrm{eff}}(t - \tau)} \, d\tau - C_q(t)\right] \cdot \sin\left(\frac{n\pi x}{L}\right).
+\end{aligned}$$</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

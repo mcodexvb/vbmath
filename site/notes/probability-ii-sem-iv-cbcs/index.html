@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Probability II · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Probability II: typed notes for Visva-Bharati B.Sc. CBCS · Semester IV, with maths and figures. Covers Expectation, Some Simple Properties, Mean, Examples, Moments, kth Central Moment.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/probability-ii-sem-iv-cbcs/">
+<meta property="og:title" content="Probability II · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Probability II: typed notes for Visva-Bharati B.Sc. CBCS · Semester IV, with maths and figures. Covers Expectation, Some Simple Properties, Mean, Examples, Moments, kth Central Moment.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/probability-ii-sem-iv-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Probability II · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Probability II", "url": "https://vbmath.pages.dev/notes/probability-ii-sem-iv-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Probability & statistics", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="probability-ii-sem-iv-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=4">B.Sc. CBCS · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(21)</span></summary><ol><li class="toc-l2"><a href="#expectation"><span class="toc-num">1</span><span>Expectation</span></a></li><li class="toc-l3"><a href="#some-simple-properties"><span class="toc-num">1.1</span><span>Some Simple Properties</span></a></li><li class="toc-l2"><a href="#mean"><span class="toc-num">2</span><span>Mean</span></a></li><li class="toc-l3"><a href="#examples"><span class="toc-num">2.1</span><span>Examples</span></a></li><li class="toc-l2"><a href="#moments"><span class="toc-num">3</span><span>Moments</span></a></li><li class="toc-l3"><a href="#kth-central-moment"><span class="toc-num">3.1</span><span>$k$th Central Moment</span></a></li><li class="toc-l3"><a href="#kth-absolute-moment"><span class="toc-num">3.2</span><span>$k$th Absolute Moment</span></a></li><li class="toc-l3"><a href="#linear-transformation"><span class="toc-num">3.3</span><span>Linear Transformation</span></a></li><li class="toc-l2"><a href="#variance"><span class="toc-num">4</span><span>Variance</span></a></li><li class="toc-l3"><a href="#properties-of-variance"><span class="toc-num">4.1</span><span>Properties of Variance</span></a></li><li class="toc-l3"><a href="#examples-2"><span class="toc-num">4.2</span><span>Examples</span></a></li><li class="toc-l2"><a href="#moment-generating-function"><span class="toc-num">5</span><span>Moment Generating Function</span></a></li><li class="toc-l2"><a href="#characteristic-function"><span class="toc-num">6</span><span>Characteristic Function</span></a></li><li class="toc-l3"><a href="#examples-3"><span class="toc-num">6.1</span><span>Examples</span></a></li><li class="toc-l2"><a href="#semi-invariants-or-cumulants"><span class="toc-num">7</span><span>Semi-invariants or Cumulants</span></a></li><li class="toc-l2"><a href="#median"><span class="toc-num">8</span><span>Median</span></a></li><li class="toc-l3"><a href="#continuous-case"><span class="toc-num">8.1</span><span>Continuous Case</span></a></li><li class="toc-l3"><a href="#discrete-case"><span class="toc-num">8.2</span><span>Discrete Case</span></a></li><li class="toc-l2"><a href="#mode"><span class="toc-num">9</span><span>Mode</span></a></li><li class="toc-l3"><a href="#continuous-case-2"><span class="toc-num">9.1</span><span>Continuous Case</span></a></li><li class="toc-l3"><a href="#discrete-case-2"><span class="toc-num">9.2</span><span>Discrete Case</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester IV · Probability &amp; statistics</div>
+<h1>Probability II</h1>
+<p class="note-meta">21 sections · about 9 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GYXly7yUSIRncMzExmJY0uspwrFURQoh/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=4#nep.mjma10.u1">MJMA10 (Unit I) · Mathematical Probability &amp; Statistics</a></div></div>
+</header>
+<div class="note-body">
+<section id="expectation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Expectation</span><a class="sec-link" href="#expectation" aria-label="Link to this section">#</a></h2>
+          <p> Expectation – I<br>
+     Probability-II  Visva-Bharati University, B.Sc. Sem-IV (CBCS)<br>
+    </p><div class="thm-box"><strong>Definition.</strong> Let $g(x)$ be a continuous function. Then the expectation or the mean value of the function $g(X)$ of the random variable $X$, denoted by $E\{g(X)\}$, is defined by
+$$\begin{aligned}
+    E\{g(X)\} &amp;= \sum_{i=-\infty}^{\infty} g(x_i) f_i &amp;&amp; (\text{for a discrete distribution}) \\
+              &amp;= \int_{-\infty}^{\infty} g(x) f(x)\, dx &amp;&amp; [\text{for a continuous distribution}].
+\end{aligned}$$</div>
+        </section><section id="some-simple-properties" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Some Simple Properties</span><a class="sec-link" href="#some-simple-properties" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list custom-list"><li><strong>(i)</strong> $E(a) = a$, $a$ being a constant.</li><li><strong>(ii)</strong> $E\{a\, g(X)\} = a\, E(g(X))$.</li><li><strong>(iii)</strong> $\bigl|E\{g(X)\}\bigr| \le E\bigl\{|g(X)|\bigr\}$.</li><li><strong>(iv)</strong> $E\bigl\{g_1(X) + g_2(X) + \cdots + g_n(X)\bigr\} = E(g_1(X)) + E(g_2(X)) + \cdots + E(g_n(X))$.</li><li><strong>(v)</strong> If $g(X) \ge 0$ everywhere, then $E\{g(X)\} \ge 0$.</li></ol>
+        </section><section id="mean" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Mean</span><a class="sec-link" href="#mean" aria-label="Link to this section">#</a></h2>
+          <p>The mean of the random variable $X$ or that of the corresponding distribution is denoted by $m(X)$ or $m_X$ or simply $m$ and defined by $E(X)$.</p>
+        </section><section id="examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Examples</span><a class="sec-link" href="#examples" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list custom-list"><li><strong>(i)</strong> <strong>Binomial distribution:</strong>
+    $$\begin{aligned}
+        m = E(X) &amp;= \sum_{x=0}^{n} x \cdot {}^{n}C_x\, p^x (1-p)^{n-x} \\
+                 &amp;= \sum_{x=1}^{n} x\, {}^{n}C_x\, p^x (1-p)^{n-x} \\
+                 &amp;= np \sum_{x=1}^{n} {}^{n-1}C_{x-1}\, p^{x-1} (1-p)^{n-x} \\
+                 &amp;= np \sum_{x=0}^{n} {}^{n-1}C_{x}\, p^{x} (1-p)^{n-x-1} \\
+                 &amp;= np \times 1 = np.
+    \end{aligned}$$
+    <em>Note: In the handwritten source the upper limit of the fourth sum is written as $n$; mathematically it is $n-1$ after the index shift $x-1 \mapsto x$.</em></li><li><strong>(ii)</strong> <strong>Poisson distribution:</strong>
+    $$\begin{aligned}
+        m = E(X) &amp;= \sum_{x=0}^{\infty} x\, e^{-\mu} \frac{\mu^x}{x!} \\
+                 &amp;= e^{-\mu} \sum_{x=1}^{\infty} \frac{\mu^x}{(x-1)!} \\
+                 &amp;= \mu e^{-\mu} \sum_{x=1}^{\infty} \frac{\mu^{x-1}}{(x-1)!} \\
+                 &amp;= \mu e^{-\mu} \sum_{x=0}^{\infty} \frac{\mu^x}{x!} \\
+                 &amp;= \mu e^{-\mu} \cdot e^{\mu} = \mu.
+    \end{aligned}$$</li><li><strong>(iii)</strong> <strong>Normal distribution:</strong>
+    $$\begin{aligned}
+        m = E(X) &amp;= \int_{-\infty}^{\infty} x\, \frac{1}{\sqrt{2\pi}\,\sigma}\, e^{-\frac{(x-m)^2}{2\sigma^2}}\, dx \\
+                 &amp;= \frac{1}{\sqrt{2\pi}\,\sigma} \int_{-\infty}^{\infty} (x-m)\, e^{-\frac{(x-m)^2}{2\sigma^2}}\, dx
+                    + \frac{m}{\sqrt{2\pi}\,\sigma} \int_{-\infty}^{\infty} e^{-\frac{(x-m)^2}{2\sigma^2}}\, dx \\
+                 &amp;= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} y\, e^{-\frac{y^2}{2\sigma^2}}\, dy
+                    + \frac{m}{\sqrt{2\pi}\,\sigma} \int_{-\infty}^{\infty} e^{-\frac{(x-m)^2}{2\sigma^2}}\, dx \\
+                 &amp;= 0 + m \cdot 1 = m.
+    \end{aligned}$$
+    <em>Note: Setting $y = x - m$; the handwritten source omits the factor $1/\sigma$ outside the first integral, though the integral vanishes by oddness of the integrand.</em></li><li><strong>(iv)</strong> <strong>Gamma distribution:</strong>
+    $$\begin{aligned}
+        m &amp;= \frac{1}{\Gamma(l)} \int_{0}^{\infty} x\, e^{-x}\, x^{l-1}\, dx \\
+          &amp;= \frac{1}{\Gamma(l)} \int_{0}^{\infty} e^{-x}\, x^{l}\, dx \\
+          &amp;= \frac{1}{\Gamma(l)}\, \Gamma(l+1) = \frac{\Gamma(l+1)}{\Gamma(l)} \\
+          &amp;= l.
+    \end{aligned}$$</li></ol>
+        </section><section id="moments" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Moments</span><a class="sec-link" href="#moments" aria-label="Link to this section">#</a></h2>
+          <p>The $k$th moment of the random variable $X$ about a fixed point $a$ is defined by
+\[
+    E\bigl\{(X-a)^k\bigr\} \qquad \text{where } k \ge 0.
+\]
+Then the $k$th moment of $X$ about the origin is denoted by $\alpha_k$, i.e., $\alpha_k = E(X^k)$.</p>
+<p>So, $\alpha_1 = m$, $\alpha_0 = 1$.</p>
+        </section><section id="kth-central-moment" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">$k$th Central Moment</span><a class="sec-link" href="#kth-central-moment" aria-label="Link to this section">#</a></h3>
+          <p>The $k$th order moment of $X$ about the mean is called the $k$th central moment of $X$ and denoted by $\mu_k$.</p>
+<p>Then,
+$$\begin{aligned}
+    \mu_0 &amp;= 1, \\
+    \mu_1 &amp;= E\bigl\{(X-m)^1\bigr\} \\
+          &amp;= E(X) - E(m) \\
+          &amp;= m - m = 0.
+\end{aligned}$$</p>
+        </section><section id="kth-absolute-moment" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">$k$th Absolute Moment</span><a class="sec-link" href="#kth-absolute-moment" aria-label="Link to this section">#</a></h3>
+          <p>$E\bigl\{|X-a|^k\bigr\}$ is called the $k$th absolute moment of $X$ about $a$.</p>
+        </section><section id="linear-transformation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Linear Transformation</span><a class="sec-link" href="#linear-transformation" aria-label="Link to this section">#</a></h3>
+          <p>If $Y = aX + b$, $a, b$ being constants, then
+$$\begin{aligned}
+    m_Y = E(Y) &amp;= E(aX+b) \\
+               &amp;= aE(X) + b \\
+               &amp;= am_X + b.
+\end{aligned}$$
+Therefore,
+$$\begin{aligned}
+    \mu_k(aX+b) &amp;= E\bigl\{(aX + b - am_X - b)^k\bigr\} \\
+                &amp;= E\bigl\{a^k(X - m_X)^k\bigr\} = a^k \mu_k(X).
+\end{aligned}$$</p>
+        </section><section id="variance" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Variance</span><a class="sec-link" href="#variance" aria-label="Link to this section">#</a></h2>
+          <p>The second central moment $\mu_2$ is called the variance of $X$, written as $\operatorname{var}(X)$, i.e.,
+\[
+    \operatorname{var}(X) = \mu_2 = E\bigl\{(X-m)^2\bigr\}.
+\]
+Such a measure is called a measure of dispersion.</p>
+<p>The positive square root of the variance of $X$ is called the standard deviation of $X$, denoted by $\sigma(X)$ or $\sigma_X$ or $\sigma$, i.e.,
+\[
+    \sigma = +\sqrt{\operatorname{var}(X)} = +\sqrt{\sigma^2}.
+\]</p>
+        </section><section id="properties-of-variance" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Properties of Variance</span><a class="sec-link" href="#properties-of-variance" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list custom-list"><li><strong><strong>*</strong></strong> <strong>The second moment about any point is minimum when taken about the mean.</strong>
+
+    $$\begin{aligned}
+        (X-a)^2 &amp;= (X - m + m - a)^2 \\
+                &amp;= (X-m)^2 + 2(m-a)(X-m) + (m-a)^2
+    \end{aligned}$$
+    Taking expectations,
+    $$\begin{aligned}
+        E\bigl\{(X-a)^2\bigr\} &amp;= E\bigl\{(X-m)^2\bigr\} + 2(m-a)E\bigl\{(X-m)\bigr\} + (m-a)^2 \\
+        \Longrightarrow\quad E\bigl\{(X-a)^2\bigr\} &amp;= \mu_2 + (m-a)^2 \ge \mu_2.
+    \end{aligned}$$</li><li><strong><strong>*</strong></strong> $\sigma^2 = \alpha_2 - m^2$.
+
+    <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+    $$\begin{aligned}
+        \sigma^2 &amp;= E\bigl\{(X-m)^2\bigr\} \\
+                 &amp;= E\bigl\{X^2 - 2mX + m^2\bigr\} \\
+                 &amp;= E(X^2) - 2mE(X) + E(m^2) \\
+                 &amp;= E(X^2) - 2m^2 + m^2 \\
+                 &amp;= E(X^2) - m^2 \\
+                 &amp;= \alpha_2 - m^2. 
+    \end{aligned}$$
+    <span class="qed" aria-hidden="true">∎</span></div></li><li><strong><strong>*</strong></strong> $\operatorname{var}(aX+b) = a^2 \operatorname{var}(X)$.
+
+    We have
+    $$\begin{aligned}
+        E(aX+b) &amp;= aE(X) + b \\
+                &amp;= am + b.
+    \end{aligned}$$
+    Now,
+    $$\begin{aligned}
+        \operatorname{var}(aX+b) &amp;= E\Bigl[\bigl\{aX + b - E(aX+b)\bigr\}^2\Bigr] \\
+                                 &amp;= E\bigl\{(aX + b - am - b)^2\bigr\} \\
+                                 &amp;= E\bigl\{a^2(X-m)^2\bigr\} \\
+                                 &amp;= a^2 E\bigl\{(X-m)^2\bigr\} \\
+                                 &amp;= a^2 \operatorname{var}(X).
+    \end{aligned}$$</li></ol>
+        </section><section id="examples-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Examples</span><a class="sec-link" href="#examples-2" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Binomial distribution).</strong> <em>Note:</em>
+$$\begin{aligned}
+    (X-m)^2 &amp;= X^2 - 2mX + m^2 \\
+            &amp;= X(X-1) - 2mX + X + m^2
+\end{aligned}$$
+So,
+$$\begin{aligned}
+    \sigma^2 &amp;= E\bigl\{X(X-1)\bigr\} - 2m^2 + m + m^2 \\
+             &amp;= E\bigl\{X(X-1)\bigr\} - m(m-1).
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    E\bigl\{X(X-1)\bigr\} &amp;= \sum_{x=0}^{n} x(x-1) \binom{n}{x} p^x (1-p)^{n-x} \\
+                          &amp;= \sum_{x=2}^{n} x(x-1) \binom{n}{x} p^x (1-p)^{n-x} \\
+                          &amp;= n(n-1)p^2 \sum_{x=2}^{n} \binom{n-2}{x-2} p^{x-2} (1-p)^{n-x} \\
+                          &amp;= n(n-1)p^2 \sum_{x=0}^{n} \binom{n-2}{x} p^{x} (1-p)^{n-x-2} \\
+                          &amp;= n(n-1)p^2.
+\end{aligned}$$
+<em>Note: In the handwritten source the upper limit of the fourth sum is written as $n$; mathematically it is $n-2$ after the index shift $x-2 \mapsto x$.</em>
+Therefore,
+$$\begin{aligned}
+    \sigma^2 &amp;= E\bigl\{X(X-1)\bigr\} - m(m-1) \\
+             &amp;= n(n-1)p^2 - np(np-1) \\
+             &amp;= n^2 p^2 - np^2 - n^2 p^2 + np \\
+             &amp;= np(1-p).
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Example (Poisson distribution).</strong> $$\begin{aligned}
+    E\bigl\{X(X-1)\bigr\} &amp;= \sum_{i=0}^{\infty} i(i-1)\, e^{-\mu}\, \frac{\mu^i}{i!} \\
+                          &amp;= e^{-\mu}\,\mu^2 \sum_{i=2}^{\infty} \frac{\mu^{i-2}}{(i-2)!} \\
+                          &amp;= e^{-\mu}\,\mu^2 \sum_{i=0}^{\infty} \frac{\mu^i}{i!} = \mu^2.
+\end{aligned}$$
+
+
+
+Hence,
+$$\begin{aligned}
+    \sigma^2 &amp;= E\bigl\{X(X-1)\bigr\} - m(m-1) \\
+             &amp;= \mu^2 - \mu(\mu-1) \\
+             &amp;= \mu.
+\end{aligned}$$
+Therefore, $\sigma = +\sqrt{\mu}$.</div>
+<div class="thm-box"><strong>Remark.</strong> <ol class="note-list custom-list"><li><strong>(i)</strong> Third central moment $\to \mu_3$.
+
+    Coefficient of skewness:
+    \[
+        \gamma_1 = \frac{\mu_3}{\sigma^3}.
+    \]</li><li><strong>(ii)</strong> Fourth central moment $\mu_4$.
+
+    Coefficient of kurtosis:
+    \[
+        \beta_2 = \frac{\mu_4}{\sigma^4}.
+    \]
+    Coefficient of excess of kurtosis:
+    \[
+        \gamma_2 = \beta_2 - 3 = \frac{\mu_4}{\sigma^4} - 3.
+    \]</li></ol></div>
+        </section><section id="moment-generating-function" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Moment Generating Function</span><a class="sec-link" href="#moment-generating-function" aria-label="Link to this section">#</a></h2>
+          <p>The moment generating function of a random variable $X$ is a function of the real variable $t$, denoted by $\psi_X(t)$ or $\psi(t)$ and defined by
+\[
+    \psi(t) = E\bigl(e^{tX}\bigr).
+\]
+Differentiating w.r.t. $t$,
+$$\begin{aligned}
+    \psi'(t)  &amp;= E\bigl(X e^{tX}\bigr) \\
+    \psi'(0)  &amp;= E(X) = \alpha_1 \\
+    \psi''(t) &amp;= E\bigl(X^2 e^{tX}\bigr) \\
+    \psi''(0) &amp;= E(X^2) = \alpha_2.
+\end{aligned}$$
+Therefore,
+\[
+    \psi^{(k)}(0) = E(X^k) = \alpha_k.
+\]
+The power series development of $\psi(t)$ will be
+$$\begin{aligned}
+    \psi(t) &amp;= \psi(0) + t\,\psi'(0) + \frac{t^2}{2!}\,\psi''(0) + \cdots \\
+            &amp;= 1 + \alpha_1 t + \alpha_2 \frac{t^2}{2!} + \cdots \\
+            &amp;= \sum_{k=0}^{\infty} \alpha_k \cdot \frac{t^k}{k!}.
+\end{aligned}$$
+So, in the power series expansion the coefficient of $\dfrac{t^k}{k!}$ will be $\alpha_k$ ($k$th moment about the origin).</p>
+        </section><section id="characteristic-function" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Characteristic Function</span><a class="sec-link" href="#characteristic-function" aria-label="Link to this section">#</a></h2>
+          <p>Replacing $t$ by $it$ in $\psi(t)$, we obtain the characteristic function of $X$, denoted by $\chi_X(t)$ or $\chi(t)$, i.e.,
+\[
+    \chi(t) = E\bigl(e^{itX}\bigr).
+\]
+Differentiating w.r.t. $t$,
+$$\begin{aligned}
+    \chi'(t)  &amp;= E\bigl(iX e^{itX}\bigr) \\
+    \chi'(0)  &amp;= E(iX) = i\alpha_1 \\
+    \chi''(t) &amp;= E\bigl(i^2 X^2 e^{itX}\bigr) \\
+    \chi''(0) &amp;= E\bigl(i^2 X^2\bigr) = i^2 \alpha_2.
+\end{aligned}$$
+Therefore,
+\[
+    \chi^{(k)}(0) = E\bigl(i^k X^k\bigr) = i^k \alpha_k.
+\]
+Hence, developing $\chi(t)$ in a power series of $it$, we may write
+$$\begin{aligned}
+    \chi(t) &amp;= \chi(0) + t\,\chi'(0) + \frac{t^2}{2!}\,\chi''(0) + \cdots \\
+            &amp;= 1 + t \cdot i\alpha_1 + \frac{t^2}{2!}\, i^2 \alpha_2 + \cdots \\
+            &amp;= \sum_{k=0}^{\infty} \alpha_k \cdot \frac{(it)^k}{k!},
+\end{aligned}$$
+so that the coefficient of $\dfrac{(it)^k}{k!}$ in the expansion is $\alpha_k$.</p>
+        </section><section id="examples-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Examples</span><a class="sec-link" href="#examples-3" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Binomial distribution:</strong>
+    $$\begin{aligned}
+        \chi(t) &amp;= \sum_{k=0}^{n} e^{itk} \binom{n}{k} p^k (1-p)^{n-k} \\
+                &amp;= \sum_{k=0}^{n} \bigl(pe^{it}\bigr)^k \binom{n}{k} (1-p)^{n-k} \\
+                &amp;= \bigl(pe^{it} + 1 - p\bigr)^n = \bigl(pe^{it} + q\bigr)^n.
+    \end{aligned}$$</li><li><strong>Poisson distribution:</strong>
+    $$\begin{aligned}
+        \chi(t) &amp;= \sum_{k=0}^{\infty} e^{itk}\, e^{-\mu}\, \frac{\mu^k}{k!} \\
+                &amp;= e^{-\mu} \sum_{k=0}^{\infty} \frac{\bigl(\mu e^{it}\bigr)^k}{k!} \\
+                &amp;= e^{-\mu} \left[1 + \frac{\mu^2 e^{2it}}{2!} + \frac{\mu^3 e^{3it}}{3!} + \cdots\right] \\
+                &amp;= e^{-\mu} \times e^{\mu e^{it}} \\
+                &amp;= e^{\mu(e^{it}-1)}.
+    \end{aligned}$$
+    <em>Note: The handwritten source omits the linear term $\mu e^{it}$ inside the brackets; the full series is $1 + \mu e^{it} + \frac{\mu^2 e^{2it}}{2!} + \frac{\mu^3 e^{3it}}{3!} + \cdots = e^{\mu e^{it}}$.</em></li><li><strong>Normal distribution:</strong>
+    $$\begin{aligned}
+        \chi(t) &amp;= \frac{1}{\sqrt{2\pi}\,\sigma} \int_{-\infty}^{\infty} e^{itx}\, e^{-\frac{(x-m)^2}{2\sigma^2}}\, dx \\
+                &amp;= e^{imt - \frac{1}{2}\sigma^2 t^2}\, \frac{1}{\sqrt{2\pi}\,\sigma} \int_{-\infty}^{\infty} e^{-(x - m - i\sigma^2 t)^2 / (2\sigma^2)}\, dx \\
+                &amp;= e^{imt - \frac{1}{2}\sigma^2 t^2}.
+    \end{aligned}$$</li><li><strong>Gamma distribution:</strong>
+    $$\begin{aligned}
+        \chi(t) &amp;= \frac{1}{\Gamma(l)} \int_{0}^{\infty} e^{itx}\, e^{-x}\, x^{l-1}\, dx \\
+                &amp;= \frac{1}{\Gamma(l)} \int_{0}^{\infty} e^{-(1-it)x}\, x^{l-1}\, dx \\
+                &amp;= \frac{1}{(1-it)^l}\, \frac{1}{\Gamma(l)} \int_{0}^{\infty} e^{-y}\, y^{l-1}\, dy
+                   \qquad \Bigl|\ (1-it)x = y \;\Rightarrow\; (1-it)\,dx = dy \\
+                &amp;= \frac{1}{(1-it)^l} = (1-it)^{-l}.
+    \end{aligned}$$</li></ol>
+        </section><section id="semi-invariants-or-cumulants" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Semi-invariants or Cumulants</span><a class="sec-link" href="#semi-invariants-or-cumulants" aria-label="Link to this section">#</a></h2>
+          <p>If $\log(\chi(t))$ is developed in a power series of $it$ in the form
+$$
+    \log(\chi(t)) = \sum_{k=1}^{\infty} \frac{\kappa_k}{k!}\, (it)^k, \tag{1}
+$$
+the coefficient $\kappa_k$ is called the semi-invariant or cumulant of order $k$ of the random variable $X$.</p>
+<p>We have
+\[
+    \chi(t) = 1 + \sum_{k=1}^{\infty} \alpha_k\, \frac{(it)^k}{k!}.
+\]
+Now,
+$$\begin{aligned}
+    \log(\chi(t)) &amp;= \sum_{k=1}^{\infty} \alpha_k\, \frac{(it)^k}{k!}
+                     - \frac{1}{2}\left(\sum_{k=1}^{\infty} \alpha_k\, \frac{(it)^k}{k!}\right)^2
+                     + \frac{1}{3}\left(\sum_{k=1}^{\infty} \alpha_k\, \frac{(it)^k}{k!}\right)^3 - \cdots \\
+    \Longrightarrow\quad \log(\chi(t)) &amp;= \alpha_1 (it) + \bigl(\alpha_2 - \alpha_1^2\bigr) \frac{(it)^2}{2!} + \cdots.
+\end{aligned}$$
+Comparing the expansion with (1), we get
+$$\begin{aligned}
+    \kappa_1 &amp;= \alpha_1 = m, \\
+    \kappa_2 &amp;= \alpha_2 - m^2 = \mu_2, \\
+    \kappa_3 &amp;= \mu_3 = \alpha_3 - 3\alpha_2 m + 2m^3, \\
+    \kappa_4 &amp;= \mu_4 - 3\sigma^4.
+\end{aligned}$$</p>
+        </section><section id="median" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Median</span><a class="sec-link" href="#median" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="continuous-case" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Continuous Case</span><a class="sec-link" href="#continuous-case" aria-label="Link to this section">#</a></h3>
+          <p>We define the median $\mu$ by the equation
+\[
+    F(\mu) = \frac{1}{2}.
+\]
+The median is thus the $x$-coordinate of the point of intersection of the distribution curve $y = F(x)$ with the straight line $y = \dfrac{1}{2}$.</p>
+        </section><section id="discrete-case" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Discrete Case</span><a class="sec-link" href="#discrete-case" aria-label="Link to this section">#</a></h3>
+          <p>The median $\mu$ is a point which simultaneously satisfies the inequalities
+\[
+    F(\mu - 0) \le \frac{1}{2}, \qquad F(\mu) \ge \frac{1}{2}.
+\]</p>
+        </section><section id="mode" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Mode</span><a class="sec-link" href="#mode" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="continuous-case-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Continuous Case</span><a class="sec-link" href="#continuous-case-2" aria-label="Link to this section">#</a></h3>
+          <p>Any point for which the density function $f(x)$ has a maximum is called a mode of the distribution.</p>
+<p>Now $f(x)$ may have one, two or many points of maximum, and accordingly the distribution is called unimodal, bimodal or multimodal respectively.</p>
+        </section><section id="discrete-case-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.2</span> <span class="sec-title">Discrete Case</span><a class="sec-link" href="#discrete-case-2" aria-label="Link to this section">#</a></h3>
+          <p>A point $x_k$ of the spectrum is a mode if
+\[
+    f_k &gt; f_{k-1} \quad\text{and}\quad f_k &gt; f_{k+1}.
+\]</p>
+<p>
+For a unimodal symmetric distribution the mean, if it exists, and the mode are identical.</p>
+<p>Hence for any unimodal distribution having mode $M$, the quantity $m - M$ depends on the degree of asymmetry of the distribution, and we define another measure of skewness to be
+\[
+    \frac{m - M}{\sigma}.
+\]</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

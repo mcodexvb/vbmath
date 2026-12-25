@@ -1,0 +1,611 @@
+<section id="higher-order-partial-differential-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Higher Order Partial Differential Equation</span><a class="sec-link" href="#higher-order-partial-differential-equation" aria-label="Link to this section">#</a></h2>
+          <p> Partial Differential Equations (Notes 3)<br>
+   B.Sc. Sem-V CBCS, Visva-Bharati University<br>
+  <em>Faithful transcription of <code>PDE(3).pdf</code></em> (26 pages)</p>
+
+<p>\[
+D^n \equiv \frac{\partial^n}{\partial x^n}, \qquad {D'}^n \equiv \frac{\partial^n}{\partial y^n}
+\]</p>
+<p>Consider the equation:
+\[
+(\alpha D + \beta D' + \gamma)z = 0
+\]
+\[
+\implies \alpha p + \beta y = -\gamma z 
+\] <span class="ednote ednote-block">[Ed.: Original writes $y$ instead of $q$ in $\alpha p + \beta q = -\gamma z$.]</span>
+Lagrange's auxiliary equations:
+\[
+\frac{dx}{\alpha} = \frac{dy}{\beta} = \frac{dz}{-\gamma z}
+\]
+From the first two ratios:
+\[
+\frac{dx}{\alpha} = \frac{dy}{\beta} \implies \beta x - \alpha y = c_1
+\]
+From the first and third ratios:
+$$\begin{aligned}
+\frac{dx}{\alpha} = \frac{dz}{-\gamma z}
+&amp;\implies z = c_2 e^{-\frac{\gamma}{\alpha}x} \\
+&amp;= \phi(c_1) e^{-\frac{\gamma}{\alpha}x} \\
+&amp;= e^{-\frac{\gamma}{\alpha}x} \phi(\beta x - \alpha y)
+\end{aligned}$$
+Again, from the second and third ratios:
+$$\begin{aligned}
+\frac{dy}{\beta} = \frac{dz}{-\gamma z}
+&amp;\implies z = c_2 e^{-\frac{\gamma}{\beta}y} \\
+&amp;= \phi'(c_1) e^{-\frac{\gamma}{\beta}y} \\
+&amp;= e^{-\frac{\gamma}{\beta}y} \phi(\beta x - \alpha y) 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original reuses $\phi$; written as $\psi$ in the summary below.]</span></p>
+<p>Hence, for $(\alpha D + \beta D' + \gamma)z = 0$:
+\[
+\implies z =
+\begin{cases}
+e^{-\frac{\gamma}{\alpha}x} \phi(\beta x - \alpha y), &amp; \text{provided } \alpha \neq 0, \\[6pt]
+e^{-\frac{\gamma}{\beta}y} \psi(\beta x - \alpha y), &amp; \text{provided } \beta \neq 0.
+\end{cases}
+\]</p>
+<p><strong class="para-h">Note:</strong> $F(D, D') = (\alpha D + \beta D' + \gamma)^n$.</p>
+<p>PDE: $F(D, D') z = 0$.
+\[
+z =
+\begin{cases}
+\displaystyle e^{-\frac{\gamma}{\alpha}x} \sum_{s=1}^{n} x^{s-1} \phi_s(\beta x - \alpha y); &amp; \alpha \neq 0, \\[12pt]
+\displaystyle e^{-\frac{\gamma}{\beta}y} \sum_{s=1}^{n} y^{s-1} \psi_s(\beta x - \alpha y); &amp; \beta \neq 0.
+\end{cases}
+\]</p>
+<p>
+ <strong>Q)</strong> Solve $(D^2 - {D'}^2) z = 0$.
+\[
+\implies (D + D')(D - D') z = 0
+\]
+For $D + D'$: $\alpha = 1,\ \beta = 1,\ \gamma = 0$. <br>
+For $D - D'$: $\alpha = 1,\ \beta = -1,\ \gamma = 0$.</p>
+<p>Complete integral:
+$$\begin{aligned}
+\implies z &amp;= e^{-\frac{0}{1}x} \phi_1(1 \cdot x - 1 \cdot y) + e^{-\frac{0}{1}x} \phi_2(-1 \cdot x - 1 \cdot y) \\
+&amp;= \phi_1(x - y) + \phi_2(-x - y) \\
+&amp;= \phi_1(x - y) + \phi_2'(x + y)
+\end{aligned}$$</p>
+<p> 
+ <span class="boxed"></span></p>
+<p><strong>Shortcut:</strong> If $F(D, D')$ is homogenous<span class="ednote">[Ed.: Spelling in original; i.e., homogeneous.]</span>, and if $z = \phi(y + mx)$ be a trial solution: <br>
+Auxiliary equation: $F(m, 1) = 0$. <br>
+<em>(we put $m$ &amp; $1$ in place of $D$ &amp; $D'$ respectively)</em></p>
+
+<p> 
+ <u><strong>Alternative:</strong></u> Let $z = \phi(y + mx)$ be a trial solution. <br>
+Then,
+\[
+m^2 - 1 = 0 \implies m = \pm 1
+\]
+Complete solution:
+\[
+z = \phi_1(y + x) + \phi_2(y - x).
+\]</p>
+<p>
+ <strong>Q)</strong> $(D^3 - 4D^2 D' + 4D{D'}^2) z = 0$.</p>
+<p> <u><strong>Sol:</strong></u> Let $z = \phi(y + mx)$ be a trial solution. <br>
+Then,
+\[
+(m^3 - 4m^2 + 4m) = 0
+\]
+\[
+m = 0,\quad m = 2, 2
+\]
+<u>Complete solution:</u>
+\[
+z = \phi_1(y) + \phi_2(y + 2x) + x\phi_3(y + 2x)
+\]</p>
+<p> 
+ <u><strong>Alternative:</strong></u>
+$$\begin{aligned}
+D(D^2 - 4DD' + 4{D'}^2) z &amp;= 0 \\
+\implies D(D - 2D')^2 z &amp;= 0
+\end{aligned}$$
+Complete solution:
+$$\begin{aligned}
+z &amp;= e^{-\frac{0}{1}x} \phi_1(0 \cdot x - 1 \cdot y) + e^{-\frac{0}{1}x} \phi_2(-2x - y) + x e^{-\frac{0}{1}x} \phi_3(-2x - y) \\
+&amp;= \phi_1(-y) + \phi_2(-2x - y) + x\phi_3(-2x - y) \\
+&amp;= \phi_1'(y) + \phi_2'(y + 2x) + x\phi_3'(y + 2x).
+\end{aligned}$$</p>
+        </section><section id="rules-for-finding-particular-integrals-in-some-special-cases" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Rules for finding particular integrals in some special cases</span><a class="sec-link" href="#rules-for-finding-particular-integrals-in-some-special-cases" aria-label="Link to this section">#</a></h2>
+          
+<p> <u><strong>PDE:</strong></u> $F(D, D') z = f(x, y)$.</p>
+<p><strong class="para-h">Rule–I:</strong> When $f(x, y) = x^m y^n$, to find P.I., one may expand the operators in powers of $D$ &amp; $D'$ by the Binomial theorem then operate on $x^m$ &amp; $y^n$.</p>
+<p><strong class="para-h">Rule–II:</strong> $f(x, y) = e^{ax + by}$; $F(a, b) \neq 0$.
+\[
+\text{P.I.} \implies \frac{1}{F(D, D')} e^{ax + by} = \frac{e^{ax + by}}{F(a, b)}; \quad F(a, b) \neq 0.
+\]
+But when $F(a, b) = 0$, then
+$$\begin{aligned}
+\text{P.I.} &amp;\implies \frac{1}{F(D, D')} e^{ax + by} \\
+&amp;= e^{ax + by} \frac{1}{F(D + a, D' + b)}(1)
+\end{aligned}$$</p>
+<p><strong class="para-h">Rule–III:</strong> $f(x, y) = e^{ax + by} \phi(x, y)$.
+\[
+\text{P.I.} = e^{ax + by} \frac{1}{F(D + a, D' + b)} \phi(x, y).
+\]</p>
+<p><strong class="para-h">Rule–IV:</strong> $f(x, y) = \sin(ax + by)$ or $\cos(ax + by)$.
+$$\begin{aligned}
+\text{P.I.} &amp;= \frac{1}{F(D^2, DD', {D'}^2)} \{\sin(ax + by) \text{ or } \cos(ax + by)\} \\
+&amp;= \frac{1}{F(-a^2, -ab, -b^2)} \{\sin(ax + by) \text{ or } \cos(ax + by)\}; \quad F(-a^2, -ab, -b^2) \neq 0.
+\end{aligned}$$</p>
+<p>If $F(-a^2, -ab, -b^2) = 0$, then P.I. is obtained from the real &amp; imaginary part of
+\[
+\frac{1}{F(D^2, DD', {D'}^2)} e^{i(ax + by)}.
+\]</p>
+<p> 
+ <strong>//</strong>   $F(D, D') = aD^2 + 2hDD' + b{D'}^2 + 2gD + 2fD' + c$.</p>
+<p>If
+\[
+\begin{vmatrix}
+a &amp; h &amp; g \\
+h &amp; b &amp; f \\
+g &amp; f &amp; c
+\end{vmatrix} = 0,
+\]
+then $F(D, D')$ is reducible.<span class="ednote">[Ed.: The $(2,1)$ entry in the handwritten determinant resembles $a$; it is $h$ in the standard symmetric determinant (and as used on p. 11).]</span></p>
+<p>
+ <strong>Q)</strong> <u>Solve:</u> $(D^2 - DD' - 2{D'}^2 + 2D + 2D') z = 0$.
+$$\begin{aligned}
+F(D, D') &amp;= D^2 - DD' - 2{D'}^2 + 2D + 2D' \\
+&amp;= D^2 - 2DD' + DD' - 2{D'}^2 + 2D + 2D' \\
+&amp;= (D - 2D')(D + D') + 2(D + D') \\
+&amp;= (D + D')(D - 2D' + 2).
+\end{aligned}$$
+<u>Complete solution:</u>
+$$\begin{aligned}
+z &amp;= e^{-\frac{0}{1}x} \phi_1(x - y) + e^{-\frac{2}{1}x} \phi_2(-2x - y) \\
+&amp;= \phi_1(x - y) + e^{-2x} \phi_2'(2x + y).
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> $({D'}^2 - 2DD' + D') z = 0$.
+$$\begin{aligned}
+F(D, D') &amp;= {D'}^2 - 2DD' + D' \\
+&amp;= D'(D' - 2D + 1)
+\end{aligned}$$
+\[
+\therefore D'(-2D + D' + 1) z = 0.
+\]
+<u>Complete solution:</u>
+$$\begin{aligned}
+z &amp;= e^{-\frac{0}{1}y} \phi_1(x) + e^{-\frac{1}{1}y} \phi_2(x + 2y) \\
+&amp;= \phi_1(x) + e^{-y} \phi_2(x + 2y).
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> $(D^4 - 2D^3 D' + 2D{D'}^3 - {D'}^4) z = 0$.
+$$\begin{aligned}
+&amp;\implies \bigl[(D^2 + {D'}^2)(D^2 - {D'}^2) - 2DD'(D^2 - {D'}^2)\bigr] z = 0 \\
+&amp;\implies (D^2 - {D'}^2)(D - D')^2 z = 0 \\
+&amp;\implies (D + D')(D - D')^3 z = 0.
+\end{aligned}$$
+<u>Complete solution:</u>
+$$\begin{aligned}
+z &amp;= \phi_1(x - y) + \phi_2(-x - y) + x\phi_3(-x - y) + x^2\phi_4(-x - y) \\
+&amp;= \phi_1(x - y) + \phi_2'(x + y) + x\phi_3'(x + y) + x^2\phi_4'(x + y).
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> $(D^2 + 3DD' + 2{D'}^2) z = x + y$.
+$$\begin{aligned}
+&amp;\implies (D^2 + 2DD' + DD' + 2{D'}^2) z = x + y \\
+&amp;\implies (D + 2D')(D + D') z = x + y.
+\end{aligned}$$
+\[
+z_{\mathrm{CF}} = \phi_1(2x - y) + \phi_2(x - y).
+\]
+$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{(D + 2D')(D + D')}(x + y) \\
+&amp;= \frac{1}{D^2 + 3DD' + 2{D'}^2}(x + y) \\
+&amp;= \frac{1}{D^2\left[1 + \left(\frac{3D'}{D} + 2\frac{{D'}^2}{D^2}\right)\right]}(x + y) \\
+&amp;= \frac{1}{D^2}\left[1 + \left(\frac{3D'}{D} + \frac{2{D'}^2}{D^2}\right)\right]^{-1}(x + y) \\
+&amp;= \frac{1}{D^2}\left[1 - \left(\frac{3D'}{D} + \frac{2{D'}^2}{D^2}\right) + \cdots\right](x + y) \\
+&amp;= \frac{1}{D^2}\left[x + y - \frac{3}{D}(0 + 1)\right] \\
+&amp;= \frac{1}{D^2}\bigl[(x + y) - 3x\bigr] \\
+&amp;= \frac{1}{D^2}(y - 2x) = y \cdot \frac{x^2}{2} - 2 \cdot \frac{x^3}{6} \\
+&amp;= \frac{x^2 y}{2} - \frac{x^3}{3}.
+\end{aligned}$$</p>
+<p><u>Complete solution:</u>
+$$\begin{aligned}
+z &amp;= z_{\mathrm{CF}} + z_{\mathrm{PI}} \\
+&amp;= \phi_1(2x - y) + \phi_2(x - y) + \frac{x^2 y}{2} - \frac{x^3}{3}.
+\end{aligned}$$</p>
+<p>
+ <strong>#</strong> $(D^2 - 2DD' + {D'}^2) z = e^{x + 2y}$.
+\[
+\implies (D - D')^2 z = e^{x + 2y}
+\]
+$$\begin{aligned}
+z_{\mathrm{CF}} &amp;= \phi_1(-x - y) + x\phi_2(-x - y) \\
+&amp;= \phi_1'(x + y) + x\phi_2'(x + y).
+\end{aligned}$$
+$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{D^2 - 2DD' + {D'}^2} e^{x + 2y} \\
+&amp;= \frac{1}{(D - D')^2} e^{x + 2y} \\
+&amp;= \frac{e^{x + 2y}}{(1 - 2)^2} = e^{x + 2y}.
+\end{aligned}$$</p>
+<p>
+ <strong>#</strong> $(4D^2 - 4DD' + {D'}^2) z = e^{x + 2y}$.
+\[
+\implies (2D - D')^2 z = e^{x + 2y}.
+\]
+$$\begin{aligned}
+z_{\mathrm{CF}} &amp;= \phi_1(-x - 2y) + x\phi_2(-x - 2y)  \\
+&amp;= \phi_1'(2y + x) + x\phi_2'(x + 2y).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits the factor $x$ before $\phi_2(-x-2y)$ on the first line and restores it on the next.]</span></p>
+<p>$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{(2D - D')^2} e^{x + 2y} \\
+&amp;= e^{x + 2y} \frac{1}{(2D + 2 - D' - 2)^2}(1) \\
+&amp;= e^{x + 2y} \frac{1}{(2D - D')^2}(1) \\
+&amp;= e^{x + 2y} \frac{1}{4D^2\left(1 - \frac{D'}{2D}\right)^2}(1) \\
+&amp;= e^{x + 2y} \frac{1}{4D^2}\left(1 - \frac{D'}{2D}\right)^{-2}(1) \\
+&amp;= e^{x + 2y} \frac{1}{4D^2}(1) \\
+&amp;= \frac{e^{x + 2y}}{4} \cdot \frac{x^2}{2} \\
+&amp;= \frac{x^2(e^{x + 2y})}{8}.
+\end{aligned}$$</p>
+<p>
+ <strong># Q)</strong> $(D^3 + 4D^2 D' + 4D{D'}^2) z = 4\sin(2x + y)$.
+$$\begin{aligned}
+&amp;\implies D(D^2 + 4DD' + 4{D'}^2) z = 4\sin(2x + y) \\
+&amp;\implies D(D + 2D')^2 z = 4\sin(2x + y) 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits $z$ on the left-hand side of this line.]</span>
+\[
+z_{\mathrm{CF}} = \phi_1(y) + \phi_2(2x - y) + x\phi_3(2x - y).
+\]
+<em>(A subsequent line rewriting $z_{\mathrm{CF}}$ is struck through in the original notes.)</em></p>
+<p>$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{(D^3 + 4D^2 D' + 4D{D'}^2)} \, 4\sin(2x + y) \\
+&amp;= \frac{1}{D(D^2 + 4DD' + 4{D'}^2)} \, 4\sin(2x + y) \\
+&amp;= \frac{4}{D\bigl(-4 + 4(-2 \cdot 1) + 4(-1)\bigr)} \sin(2x + y) \\
+&amp;= -\frac{1}{4D} \sin(2x + y) \\
+&amp;= \frac{1}{8} \cos(2x + y).
+\end{aligned}$$
+<em>(An identical intermediate step in a box is struck through above the penultimate calculation in the original notes.)</em></p>
+<p>
+ <strong>Examine whether the following PDE is reducible or irreducible.</strong>
+\[
+(D^2 + 6DD' + 9{D'}^2 + 10D + 30D' + 25) z = 0
+\]
+Comparing with:
+\[
+(aD^2 + 2hDD' + b{D'}^2 + 2gD + 2fD' + c) z = 0.
+\]
+Here, $a = 1,\ h = 3,\ b = 9,\ g = 5,\ f = 15,\ c = 25$.
+$$\begin{aligned}
+\begin{vmatrix}
+a &amp; h &amp; g \\
+h &amp; b &amp; f \\
+g &amp; f &amp; c
+\end{vmatrix}
+&amp;=
+\begin{vmatrix}
+1 &amp; 3 &amp; 5 \\
+1 &amp; 9 &amp; 15 \\
+5 &amp; 15 &amp; 25
+\end{vmatrix}  \\
+&amp;= 1(225 - 225) - 3(25 - 75) + 5(15 - 45) \\
+&amp;= 0.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $1$ instead of $h=3$ in entry $(2,1)$, and accordingly expands as $1(225-225)-3(25-75)+5(15-45)=0$; with the correct entry $3$, the expansion is $1(225-225)-3(75-75)+5(45-45)=0$.]</span>
+So, the given PDE is reducible.</p>
+<p>
+ <strong>Q)</strong> <u>Solve:</u>
+\[
+\frac{\partial^2 z}{\partial x^2} - \frac{\partial^2 z}{\partial y^2} = x - y
+\]
+\[
+r - t = x - y
+\]
+$$\begin{aligned}
+&amp;\implies (D^2 - {D'}^2) z = x - y \\
+&amp;\implies (D + D')(D - D') z = x - y.
+\end{aligned}$$
+$$\begin{aligned}
+z_{\mathrm{CF}} &amp;= \phi_1(x - y) + \phi_2(-x - y) \\
+&amp;= \phi_1(x - y) + \phi_2'(x + y).
+\end{aligned}$$
+$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{D^2 - {D'}^2}(x - y) \\
+&amp;= \frac{1}{D^2\left(1 - \frac{{D'}^2}{D^2}\right)}(x - y) \\
+&amp;= \frac{1}{D^2}\left(1 - \frac{{D'}^2}{D^2}\right)^{-1}(x - y) \\
+&amp;= \frac{1}{D^2}\left(1 + \frac{{D'}^2}{D^2} + \cdots\right)(x - y) \\
+&amp;= \frac{1}{D^2}(x - y) \\
+&amp;= \frac{x^3}{6} - \frac{x^2 y}{2}.
+\end{aligned}$$
+<u>Complete solution:</u>
+$$\begin{aligned}
+z &amp;= z_{\mathrm{CF}} + z_{\mathrm{PI}} \\
+&amp;= \phi_1(x - y) + \phi_2'(x + y) + \frac{x^3}{6} - \frac{x^2 y}{2}.
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> $\bigl[D^2 + (a + b)DD' + ab{D'}^2\bigr] z = xy$.</p>
+<p> <em>(Struck through in original: Auxiliary equation $m^2 + (a+b)m + ab = 0$.)</em>
+\[
+(D + aD')(D + bD') z = xy
+\]
+\[
+z_{\mathrm{CF}} = \phi_1(ax - y) + \phi_2(bx - y).
+\]
+$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{D^2\left[1 + \frac{(a+b)D'}{D} + ab\frac{{D'}^2}{D^2}\right]}(xy) \\
+&amp;= \frac{1}{D^2}\left[1 - \frac{(a+b)D'}{D} - ab\frac{{D'}^2}{D^2} - \cdots\right](xy) \\
+&amp;= \frac{1}{D^2}\left[xy - \frac{(a+b)}{D}x - 0\right] \\
+&amp;= \frac{x^3}{6}y - (a + b)\frac{x^4}{24}.
+\end{aligned}$$
+<u>Complete solution:</u>
+$$\begin{aligned}
+z &amp;= z_{\mathrm{CF}} + z_{\mathrm{PI}} \\
+&amp;= \phi_1(ax - y) + \phi_2(bx - y) + \frac{x^3}{6}y - (a + b)\frac{x^4}{24}.
+\end{aligned}$$</p>
+<p>
+ <u><strong>H.W.</strong></u></p>
+<ol class="note-list"><li>$(D^2 - 2DD' + {D'}^2) z = 12xy$</li><li>$(2D^2 - 5DD' + 2{D'}^2) z = 24(y - x)$ <span class="ednote">[Ed.: Original writes $5DD^2$ instead of $5DD'$.]</span></li></ol>
+<p>
+ <u><strong>Solve:</strong></u> $s + p - q = z + xy$.
+$$\begin{aligned}
+&amp;\implies \frac{\partial^2 z}{\partial x \partial y} + \frac{\partial z}{\partial x} - \frac{\partial z}{\partial y} - z = xy \\
+&amp;\implies (DD' + D - D' - 1) z = xy  \\
+&amp;\implies (D - 1)(D' + 1) z = xy.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits $-1$ in the scanned line $(DD' + D - D')z = xy$, though the factored line includes it.]</span>
+$$\begin{aligned}
+z_{\mathrm{CF}} &amp;= e^x \phi_1(-y) + e^{-y} \phi_2(x) \\
+&amp;= e^x \phi_1'(y) + e^{-y} \phi_2(x).
+\end{aligned}$$
+\[
+z_{\mathrm{PI}} = \frac{1}{(D - 1)(D' + 1)}(xy) 
+\] <span class="ednote ednote-block">[Ed.: Denominator is faint/cut in scan on p. 14; completed on p. 15.]</span></p>
+<p> <u>or</u>
+$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= -\frac{1}{(1 - D)(1 + D')}(xy) \\
+&amp;= -\bigl[(1 - D)^{-1}(1 + D')^{-1}\bigr](xy) \\
+&amp;= -\bigl[(1 + D + D^2 + \cdots)(1 - D' + {D'}^2 - \cdots)(xy)\bigr] \\
+&amp;= -\bigl[(1 + D + D^2 + \cdots)(xy - x)\bigr] \\
+&amp;= -\bigl[xy - x + y - 1\bigr] \\
+&amp;= x - y - xy + 1.
+\end{aligned}$$
+<em>(Note: this derivation is lightly crossed out with an X in the original scan, but it is mathematically correct: $(D-1)(D'+1)(x - y - xy + 1) = xy$.)</em></p>
+<p>
+ <strong>Q)</strong> $r - s + p = q + x - y$.<span class="ednote">[Ed.: Original writes $p - s + p = q + x - y$; the second line below has $\partial^2 z/\partial x^2 - \partial^2 z/\partial x\partial y + \partial z/\partial y - \partial z/\partial x = x - y$, while the third line factors $(D+1)(D-D')z = x-y$ corresponding to $D^2 - DD' + D - D'$.]</span>
+$$\begin{aligned}
+&amp;\implies \frac{\partial^2 z}{\partial x^2} - \frac{\partial^2 z}{\partial x \partial y} + \frac{\partial z}{\partial y} - \frac{\partial z}{\partial x} = x - y \\
+&amp;\implies (D^2 - DD' + D - D') z = x - y \\
+&amp;\implies (D + 1)(D - D') z = x - y.
+\end{aligned}$$
+$$\begin{aligned}
+z_{\mathrm{CF}} &amp;= e^{-x} \phi(-y) + \phi_2(-x - y) \\
+&amp;= e^{-x} \phi_1'(y) + \phi_2'(x + y).
+\end{aligned}$$</p>
+<p>\[
+z_{\mathrm{PI}} = \frac{1}{(1 + D)(D - D')}(x - y).
+\]
+<em>(A struck-through attempt follows in the original notes: applying $(1-D+D^2-\cdots)$ after $(1+D'/D+\cdots)$ yielded $-xy$, which is crossed out because the order of operators matters only after factoring out $1/D$—actually the two operators commute, and the error in the struck-through block was dropping $-1$ from $1 - D$ acting on $x$.)</em></p>
+<p>$$\begin{aligned}
+z_{\mathrm{PI}} &amp;= \frac{1}{D}\left(1 + \frac{D'}{D} + \cdots\right)(1 - D + D^2 - \cdots)(x - y) \\
+&amp;= \frac{1}{D}\left(1 + \frac{D'}{D} + \cdots\right)(x - y - 1) \\
+&amp;= \frac{1}{D}\left(x - y - 1 + \frac{1}{D}(-1)\right) \\
+&amp;= \frac{1}{D}(x - y - 1 - x) \\
+&amp;= -(xy + x) = -x(y + 1).
+\end{aligned}$$</p>
+<p><u>Complete solution:</u>
+\[
+z = e^{-x}\phi_1'(y) + \phi_2'(x + y) - x(y + 1).
+\]</p>
+        </section><section id="surface-passing-through-known-curves" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Surface Passing Through Known Curves</span><a class="sec-link" href="#surface-passing-through-known-curves" aria-label="Link to this section">#</a></h2>
+          
+<p>The solution of a PDE of higher order involves arbitrary functions in $x$ &amp; $y$. This type of solution represents a family of surfaces. One may find a particular surface determining the values of the functions using some given geometrical conditions.</p>
+<p>
+ <strong>Q)</strong> Find the surface satisfying the equation $r - 2s + t = 0$ under the conditions that it passes through the lines $x = z = 0$ &amp; $x - y = z - 1 = 0$.
+$$\begin{aligned}
+&amp;\implies (D^2 - 2DD' + {D'}^2) z = 0  \\
+&amp;\implies (D - D')^2 z = 0.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $+1$ instead of $+{D'}^2$ in the first operator line.]</span>
+Complete solution:
+$$
+z = \phi_1(x + y) + x\phi_2(x + y) \tag{1}
+$$
+Using $x = z = 0$:
+\[
+0 = \phi_1(y)
+\]
+So, $\phi_1(x + y) = 0$.
+\[
+\therefore z = x\phi_2(x + y) 
+\] <span class="ednote ednote-block">[Ed.: Original writes $z = x + \phi_2(x+y)$ instead of $z = x\phi_2(x+y)$.]</span>
+Using $x = y,\ z = 1$:
+$$\begin{aligned}
+&amp;\implies 1 = x\phi_2(2x) \\
+&amp;\implies \phi_2(2x) = \frac{1}{x}.
+\end{aligned}$$</p>
+<p>\[
+\phi_2(2x) = \frac{2}{2x}.
+\]
+$$\begin{aligned}
+\therefore z &amp;= x\left(\frac{2}{x + y}\right) \\
+&amp;= \frac{2x}{y + x}.
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> Find a surface passing through the two lines $z = x = 0$, $z - 1 = x - y = 0$ satisfying $r - 4s + 4t = 0$.
+$$\begin{aligned}
+r - 4s + 4t = 0 &amp;\implies (D^2 - 4DD' + 4{D'}^2) z = 0 \\
+&amp;\implies (D - 2D')^2 z = 0.
+\end{aligned}$$
+\[
+\therefore z = \phi_1(y + 2x) + x\phi_2(y + 2x).
+\]
+Using $z = x = 0$:
+\[
+0 = \phi_1(y)
+\]
+So, $\phi_1(y + 2x) = 0$.
+\[
+z = x\phi_2(y + 2x).
+\]
+Using $z = 1,\ x = y$:
+$$\begin{aligned}
+&amp;\implies 1 = x\phi_2(3x) \\
+&amp;\implies \phi_2(3x) = \frac{1}{x} = \frac{3}{3x}.
+\end{aligned}$$
+\[
+\therefore \phi_2(3x) = \frac{3}{3x}.
+\]</p>
+<p>$$\begin{aligned}
+\therefore z &amp;= x\left(\frac{3}{y + 2x}\right) \\
+&amp;= \frac{3x}{y + 2x} \longrightarrow \text{particular solution / Integral surface.}
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> Find the surface satisfying the equation $r + t - 2s = 0$ &amp; the conditions that $bz = y^2$ when $x = 0$ &amp; $az = x^2$ when $y = 0$.
+$$\begin{aligned}
+r + t - 2s = 0 &amp;\implies (D^2 + {D'}^2 - 2DD') z = 0 \\
+&amp;\implies (D - D')^2 z = 0.
+\end{aligned}$$
+\[
+\therefore z = \phi_1(y + x) + x\phi_2(y + x).
+\]
+Using $x = 0,\ bz = y^2$:
+\[
+\frac{y^2}{b} = \phi_1(y) \implies \phi_1(y) = \frac{y^2}{b}.
+\]
+\[
+\therefore \phi_1(y + x) = \frac{(y + x)^2}{b}.
+\]
+Now, using $y = 0,\ az = x^2$:
+$$\begin{aligned}
+\frac{x^2}{a} &amp;= \frac{(y + x)^2}{b} + x\phi_2(x)  \\
+\implies \phi_2(x) &amp;= \frac{x}{a} - \frac{x^2}{bx}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original leaves $y$ inside $(y+x)^2$ when setting $y=0$; next line correctly uses $x^2$.]</span></p>
+<p>\[
+\phi_2(y + x) = \frac{y + x}{a} - \frac{(y + x)^2}{b(y + x)}.
+\]
+$$\begin{aligned}
+\therefore z &amp;= \frac{(y + x)^2}{b} + x\left[\frac{y + x}{a} - \frac{y + x}{b}\right] \\
+&amp;= \frac{(y + x)^2}{b} + x\left(\frac{b - a}{ab}\right)(y + x) \\
+&amp;= (x + y)\left[\frac{x + y}{b} + x\left(\frac{b - a}{ab}\right)\right] \\
+&amp;= (x + y)\left[\frac{x}{b} + \frac{y}{b} + \frac{x}{a} - \frac{x}{b}\right] \\
+&amp;= (x + y) \times \frac{ay + bx}{ab}.
+\end{aligned}$$</p>
+<p>
+ <strong>Q)</strong> Find a surface $t = 6x^3 y$ containing the two lines $y = 0 = z$; $y = 1 = z$.
+$$\begin{aligned}
+{D'}^2 z &amp;= 6x^3 y  \\
+\implies \frac{\partial^2 z}{\partial y^2} &amp;= 6x^3 y \\
+\implies \frac{\partial z}{\partial y} &amp;= 6x^3 \frac{y^2}{2} + \phi_1(x) \\
+\implies z &amp;= 3x^3 \frac{y^3}{3} + y\phi_1(x) + \phi_2(x) \\
+&amp;= x^3 y^3 + y\phi_1(x) + \phi_2(x).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits $z$ in ${D'}^2 = 6x^3 y$.]</span></p>
+<p>For $y = 0 = z$:
+\[
+0 = 0 + \phi_2(x) \implies \phi_2(x) = 0.
+\]
+For $y = 1 = z$:
+$$\begin{aligned}
+1 &amp;= x^3 + \phi_1(x) \\
+\implies \phi_1(x) &amp;= 1 - x^3.
+\end{aligned}$$
+\[
+\therefore z = x^3 y^3 + y(1 - x^3).
+\]</p>
+<p>
+ <strong>Q)</strong> Find a surface passing through the parabolas $z = 0,\ y^2 = 4ax$; $z = 1,\ y^2 = -4ax$ &amp; satisfying the PDE $xr + 2p = 0$.</p>
+<p> <em>(Struck through in original: $(xD^2 + 2D)z = 0$.)</em>
+$$\begin{aligned}
+x\frac{\partial p}{\partial x} + 2p &amp;= 0 \\
+\implies \frac{\partial p}{p} + \frac{2\,\partial x}{x} &amp;= 0 \\
+\implies x^2 p &amp;= \text{constant} = \phi_1(y) \\
+\implies \frac{\partial z}{\partial x} &amp;= \frac{\phi_1(y)}{x^2} \\
+\implies z &amp;= -\frac{\phi_1(y)}{x} + \phi_2(y) \longrightarrow \text{complete solution.}
+\end{aligned}$$</p>
+<p>Using $z = 0,\ x = \frac{y^2}{4a}$:
+\[
+0 = -\frac{4a}{y^2}\phi_1(y) + \phi_2(y)
+\]
+Using $z = 1,\ x = -\frac{y^2}{4a}$:
+\[
+1 = \frac{4a}{y^2}\phi_1(y) + \phi_2(y)
+\]
+Adding:
+\[
+2\phi_2(y) = 1 \implies \phi_2(y) = \frac{1}{2}.
+\]
+Subtracting:
+\[
+\frac{4a}{y^2}\phi_1(y) = \frac{1}{2} \implies \phi_1(y) = \frac{y^2}{8a}.
+\]
+$$\begin{aligned}
+\therefore z &amp;= -\frac{y^2}{8ax} + \frac{1}{2} \\
+\implies 8axz - 4ax + y^2 &amp;= 0.
+\end{aligned}$$</p>
+        </section><section id="cauchy-s-method-of-characteristics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Cauchy's Method of Characteristics</span><a class="sec-link" href="#cauchy-s-method-of-characteristics" aria-label="Link to this section">#</a></h2>
+          
+<p>Find the initial strip of the following PDE:</p>
+<p>
+ <strong>Q)</strong> $pq = z$; $x = 1,\ z = y$.
+\[
+\implies f(x, y, z, p, q) \equiv pq - z = 0.
+\]
+\[
+x_0 = 1, \qquad y_0 = s, \qquad z_0 = s.
+\]
+$$
+\therefore p_0 q_0 = z_0 \implies p_0 q_0 = s \tag{i}
+$$
+And,
+\begin{align*}
+\frac{dz_0}{ds} &amp;= p_0 \frac{dx_0}{ds} + q_0 \frac{dy_0}{ds} \\
+\implies 1 &amp;= q_0 \implies q_0 = 1 \tag{ii}
+\end{align*}
+From (i) &amp; (ii):
+\[
+q_0 = 1, \qquad p_0 = s.
+\]
+<u>Initial strip:</u>
+\[
+(x_0, y_0, z_0, p_0, q_0) = (1, s, s, s, 1).
+\]</p>
+<p>
+ <strong>Q)</strong> $p^2 + q^2 = 2$; $x = 0,\ z = y$.</p>
+<p> <strong>Q)</strong> $pq = xy$; $z = x,\ y = 0$.</p>
+<p> <strong>Q)</strong> $xp + yq = pq$; $z = \frac{x}{2},\ y = 0$.
+\[
+y_0 = 0, \qquad x_0 = s, \qquad z_0 = \frac{s}{2}. 
+\] <span class="ednote ednote-block">[Ed.: Original writes $z = \frac{s}{2}$.]</span>
+From the PDE:
+\[
+sp_0 = p_0 q_0 \implies q_0 = s.
+\]
+From the strip condition:
+\[
+\frac{1}{2} = p_0 \times 1 \implies p_0 = \frac{1}{2}.
+\]</p>
+<p><u>Initial strip:</u>
+\[
+\implies \left(s, 0, \frac{s}{2}, \frac{1}{2}, s\right).
+\]</p>
+<p>
+ <strong>Q)</strong> $z = p^2 - q^2$; $y = 0,\ x^2 + 4z = 0$.</p>
+<p> <strong>Q)</strong> $pq = 1$; $x = y = \frac{2}{5}$.<span class="ednote">[Ed.: Original clearly reads $x = y = \frac{2}{5}$, which specifies a point rather than a curve; likely a transcription slip for $x = y = \frac{z}{5}$ or a parametric curve.]</span></p>
+<p> <strong>Q)</strong> $p^2 x + qy = z$; $y = 1,\ x + z = 0$.</p>
+<p>
+ <strong>Q)</strong> $pq = z$; $x = 0,\ y^2 = z$.
+\[
+\implies f(x, y, z, p, q) \equiv pq - z = 0.
+\]
+\[
+x_0 = 0, \qquad z_0 = s^2, \qquad y_0 = \pm s.
+\]
+\[
+\therefore p_0 q_0 = z_0 = s^2
+\]
+&amp;
+$$\begin{aligned}
+2s &amp;= p_0 \times 0 + q_0 \times (\pm 1) \\
+\implies q_0 &amp;= \pm 2s.
+\end{aligned}$$
+\[
+p_0 = \pm \frac{s}{2}.
+\]
+<u>Initial strip:</u>
+\[
+\left(0, s, s^2, \frac{s}{2}, 2s\right) \quad \text{\&amp;} \quad \left(0, -s, s^2, -\frac{s}{2}, -2s\right).
+\]</p>
+        </section>

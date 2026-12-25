@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Real Analysis II · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Real Analysis II: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Set Theory Preliminaries: Algebras, Rings, and Set Limits, Completely Additive Set Functions, Measures, Fatou-Type Inequalities, and Completeness, Outer Measure and Carath\&#x27;eodory&#x27;s Theorem, Method I ">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/real-analysis-ii-sray-msc-sem-iv/">
+<meta property="og:title" content="Real Analysis II · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Real Analysis II: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Set Theory Preliminaries: Algebras, Rings, and Set Limits, Completely Additive Set Functions, Measures, Fatou-Type Inequalities, and Completeness, Outer Measure and Carath\&#x27;eodory&#x27;s Theorem, Method I ">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/real-analysis-ii-sray-msc-sem-iv/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real Analysis II · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Real Analysis II", "url": "https://vbmath.pages.dev/notes/real-analysis-ii-sray-msc-sem-iv/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Real analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="real-analysis-ii-sray-msc-sem-iv">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=4">M.Sc. · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(10)</span></summary><ol><li class="toc-l2"><a href="#set-theory-preliminaries-algebras-rings-and-set-limits"><span class="toc-num">1</span><span>Set Theory Preliminaries: Algebras, Rings, and Set Limits</span></a></li><li class="toc-l2"><a href="#completely-additive-set-functions"><span class="toc-num">2</span><span>Completely Additive Set Functions</span></a></li><li class="toc-l2"><a href="#measures-fatou-type-inequalities-and-completeness"><span class="toc-num">3</span><span>Measures, Fatou-Type Inequalities, and Completeness</span></a></li><li class="toc-l2"><a href="#outer-measure-and-carath-eodory-s-theorem"><span class="toc-num">4</span><span>Outer Measure and Carath\'eodory's Theorem</span></a></li><li class="toc-l2"><a href="#method-i-construction-and-regular-outer-measures"><span class="toc-num">5</span><span>Method I Construction and Regular Outer Measures</span></a></li><li class="toc-l2"><a href="#metric-outer-measures"><span class="toc-num">6</span><span>Metric Outer Measures</span></a></li><li class="toc-l2"><a href="#lebesgue-stieltjes-measures"><span class="toc-num">7</span><span>Lebesgue–Stieltjes Measures</span></a></li><li class="toc-l2"><a href="#method-ii-construction-of-metric-outer-measures"><span class="toc-num">8</span><span>Method II Construction of Metric Outer Measures</span></a></li><li class="toc-l2"><a href="#carath-eodory-hahn-extension-theorem"><span class="toc-num">9</span><span>Carath\'eodory–Hahn Extension Theorem</span></a></li><li class="toc-l2"><a href="#signed-measures-hahn-and-jordan-decompositions"><span class="toc-num">10</span><span>Signed Measures, Hahn and Jordan Decompositions</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester IV · Real analysis</div>
+<h1>Real Analysis II</h1>
+<p class="note-meta">10 sections · 3 figures · about 43 min read · Source: SRay</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1tJzJ63t5B5m_YmpkUy-_FQd-Qs8WpAdi/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mmo41_p3">MMO41 (P3) · Advanced Real Analysis-II</a></div></div>
+</header>
+<div class="note-body">
+<section id="set-theory-preliminaries-algebras-rings-and-set-limits" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Set Theory Preliminaries: Algebras, Rings, and Set Limits</span><a class="sec-link" href="#set-theory-preliminaries-algebras-rings-and-set-limits" aria-label="Link to this section">#</a></h2>
+          <p><br>
+   Real Analysis II<br>
+   Measure Theory — Lecture Notes<br>
+   Visva-Bharati University, M.Sc. Mathematics<br>
+   Taught by <strong>S. Ray Sir</strong>  |  Lecture Dates: 13.02.2026 – 06.05.2026<br>
+   Faithful transcription of handwritten notes (pp. 1–40), with inline editorial remarks for clerical slips.
+  <br>
+  </p>
+<p><span class="note-date">13.02.26</span></p>
+<div class="thm-box"><strong>Definition (Algebra and $\sigma$-algebra of Sets).</strong> Let $X$ be a non-empty set and let $\mathcal{A}$ be a non-empty family of subsets of $X$. Then $\mathcal{A}$ is called an <em>algebra</em> of sets if:
+
+
+<ol class="note-list"><li>$A, B \in \mathcal{A} \implies A \cup B \in \mathcal{A}$;</li><li>$A \in \mathcal{A} \implies \tilde{A} \in \mathcal{A}$ (where $\tilde{A} = A^c = X \setminus A$ denotes the complement of $A$).</li></ol>
+
+
+An algebra $\mathcal{A}$ is called a <em>$\sigma$-algebra</em> if for any countable collection $\{A_n\}$ of members of $\mathcal{A}$, we have
+\[
+  \bigcup_{n} A_n \in \mathcal{A}.
+\]</div>
+<div class="thm-box"><strong>Definition (Ring and $\sigma$-ring of Sets).</strong> Let $X$ be a non-empty set and let $\mathcal{A}$ be a non-empty family of subsets of $X$. Then $\mathcal{A}$ is called a <em>ring</em> of sets if:
+
+
+<ol class="note-list"><li>$A, B \in \mathcal{A} \implies A \cup B \in \mathcal{A}$;</li><li>$A, B \in \mathcal{A} \implies A \cap \tilde{B} \in \mathcal{A}$ (i.e., $A \setminus B \in \mathcal{A}$).</li></ol>
+
+
+A ring $\mathcal{A}$ is called a <em>$\sigma$-ring</em> if it is closed under countable union, i.e., if $\{A_n\}$ is any countable collection of members of $\mathcal{A}$, then $\bigcup_{n} A_n \in \mathcal{A}$.</div>
+<p><span class="note-date">17.02.26</span></p>
+<div class="thm-box"><strong>Definition (Borel Sets).</strong> The smallest $\sigma$-algebra containing all open sets is called the Borel $\sigma$-algebra, and its members are called <em>Borel sets</em>.
+ <span class="ednote"><span class="ednote-lbl">Note:</span> The notes concisely state: “The smallest $\sigma$-algebra containing all open sets is called Borel set.”</span></div>
+<div class="thm-box"><strong>Definition (Supremum, Infimum, $\limsup$, and $\liminf$ of a Sequence of Sets).</strong> Let $\{E_n\}_{n=1}^{\infty}$ be a sequence of sets. We write:
+$$\begin{aligned}
+  \sup E_n &amp;= \bigcup_{n=1}^{\infty} E_n, &amp;
+  \inf E_n &amp;= \bigcap_{n=1}^{\infty} E_n, \\
+  \limsup_{n\to\infty} E_n &amp;= \bigcap_{k=1}^{\infty} \bigcup_{n=k}^{\infty} E_n, &amp;
+  \liminf_{n\to\infty} E_n &amp;= \bigcup_{k=1}^{\infty} \bigcap_{n=k}^{\infty} E_n.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Theorem.</strong> For any sequence of sets $\{E_n\}$,
+\[
+  \liminf_{n\to\infty} E_n \subseteq \limsup_{n\to\infty} E_n.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x \in \liminf_{n\to\infty} E_n = \bigcup_{k=1}^{\infty} \bigcap_{n=k}^{\infty} E_n$. Then there exists some $k_0 \in \mathbb{N}$ such that
+\[
+  x \in \bigcap_{n=k_0}^{\infty} E_n.
+\]
+Hence $x \in E_n$ for all $n \ge k_0$. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write $x \in E_k$ for all $k \ge k_0$.</span> Therefore, for every $k \in \mathbb{N}$, there exists $n \ge k$ (namely $n = \max\{k, k_0\}$) with $x \in E_n$, which means
+\[
+  x \in \bigcup_{n=k}^{\infty} E_n \quad \forall k \in \mathbb{N}.
+\]
+Consequently,
+\[
+  x \in \bigcap_{k=1}^{\infty} \bigcup_{n=k}^{\infty} E_n = \limsup_{n\to\infty} E_n.
+\]
+Thus $\liminf_{n\to\infty} E_n \subseteq \limsup_{n\to\infty} E_n$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> From the above theorem we obtain the chain of inclusions
+$$
+  \inf E_n \subseteq \liminf_{n\to\infty} E_n \subseteq \limsup_{n\to\infty} E_n \subseteq \sup E_n. \tag{$\ast$}
+$$</div>
+<div class="thm-box"><strong>Definition (Convergent Sequence of Sets).</strong> A sequence of sets $\{E_n\}$ is said to be <em>convergent</em> if
+\[
+  \limsup_{n\to\infty} E_n = \liminf_{n\to\infty} E_n,
+\]
+and the common value is called $\lim_{n\to\infty} E_n$.</div>
+<div class="thm-box"><strong>Theorem.</strong> A monotone increasing (M.I.) sequence of sets $\{E_n\}$ is convergent and converges to $\sup E_n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We prove that $\sup E_n \subseteq \liminf_{n\to\infty} E_n$. Then by <span class="eqref">(set limit chain)</span>,
+\[
+  \liminf_{n\to\infty} E_n = \limsup_{n\to\infty} E_n = \sup E_n,
+\]
+i.e., $\{E_n\}$ is convergent and converges to $\sup E_n$.
+
+Let $x \in \sup E_n = \bigcup_{n=1}^{\infty} E_n$. Then there exists $n_0 \in \mathbb{N}$ such that $x \in E_{n_0}$. Since $\{E_n\}$ is monotone increasing, $x \in E_k$ for all $k \ge n_0$. Therefore,
+\[
+  x \in \bigcap_{k=n_0}^{\infty} E_k \subseteq \bigcup_{n=1}^{\infty} \bigcap_{k=n}^{\infty} E_k = \liminf_{k\to\infty} E_k.
+\]
+Hence $\sup E_n \subseteq \liminf_{n\to\infty} E_n$, completing the proof. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (An Algebra Which Is Not a $\sigma$-algebra).</strong> Consider the family of finite and cofinite subsets of $\mathbb{N}$:
+\[
+  \Omega = \{ A \subseteq \mathbb{N} : A \text{ is finite or } A^c \text{ is finite} \}.
+\]
+Then $\Omega$ is an algebra of subsets of $\mathbb{N}$. However, each singleton $\{1\}, \{3\}, \{5\}, \{7\}, \ldots$ belongs to $\Omega$, while their countable union
+\[
+  A = \{1, 3, 5, \ldots\}
+\]
+has complement $A^c = \{2, 4, 6, \ldots\}$. Since both $A$ and $A^c$ are infinite, $A \notin \Omega$. Thus $\Omega$ is not a $\sigma$-algebra.</div>
+        </section><section id="completely-additive-set-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Completely Additive Set Functions</span><a class="sec-link" href="#completely-additive-set-functions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Completely / Countably Additive Set Function).</strong> Let $\mathcal{A}$ be a $\sigma$-algebra of sets, and let $\psi : \mathcal{A} \to \overline{\mathbb{R}}$ be an extended real-valued set function (where $\overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$). Then $\psi$ is called <em>completely additive</em> or <em>countably additive</em> if:
+
+
+<ol class="note-list"><li>$\psi(\emptyset) = 0$;</li><li>for any finite or countably infinite collection of pairwise disjoint sets $\{E_i : i \in I\} \subseteq \mathcal{A}$, the sum $\sum_{i \in I} \psi(E_i)$ is defined and
+  \[
+    \sum_{i \in I} \psi(E_i) = \psi\!\left(\bigcup_{i \in I} E_i\right).
+  \]</li></ol></div>
+<div class="thm-box"><strong>Remark.</strong> Condition (ii) implies that $\sum_{i \in I} \psi(E_i)$ has a definite value, i.e., it is either convergent or properly divergent. Moreover, since $\bigcup_{i \in I} E_i$ is independent of the ordering of the sets $E_i$, if $\sum_{i \in I} \psi(E_i)$ is convergent, then it is <em>absolutely convergent</em>.</div>
+<div class="thm-box"><strong>Theorem (Continuity from Below).</strong> Let $\mathcal{A}$ be a $\sigma$-algebra of sets, let $\psi : \mathcal{A} \to \overline{\mathbb{R}}$ be a completely additive set function, and let $\{E_n\}$ be a monotone increasing (M.I.) sequence of sets in $\mathcal{A}$. Then
+\[
+  \lim_{n\to\infty} \psi(E_n) = \psi\!\left(\lim_{n\to\infty} E_n\right).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\{E_n\}$ is monotone increasing, $\lim_{n\to\infty} E_n$ exists and $\lim_{n\to\infty} E_n = \bigcup_{n=1}^{\infty} E_n$. We can express this union as
+\[
+  \bigcup_{n=1}^{\infty} E_n = E_1 \cup (E_2 \setminus E_1) \cup (E_3 \setminus E_2) \cup \cdots \cup (E_n \setminus E_{n-1}) \cup \cdots,
+\]
+where the sets on the right-hand side are pairwise disjoint and belong to $\mathcal{A}$. By countable additivity of $\psi$,
+$$\begin{aligned}
+  \psi\!\left(\lim_{n\to\infty} E_n\right)
+  &amp;= \psi\!\left(\bigcup_{n=1}^{\infty} E_n\right)
+   = \psi\!\left(E_1 \cup \bigcup_{k=1}^{\infty} (E_{k+1} \setminus E_k)\right) \\
+  &amp;= \psi(E_1) + \sum_{k=1}^{\infty} \psi(E_{k+1} \setminus E_k) \\
+  &amp;= \lim_{n\to\infty} \left\{ \psi(E_1) + \sum_{k=1}^{n} \psi(E_{k+1} \setminus E_k) \right\}. 
+\end{aligned}$$
+On the other hand, for each $n \ge 1$,
+\[
+  E_{n+1} = \bigcup_{k=1}^{n+1} E_k = E_1 \cup (E_2 \setminus E_1) \cup (E_3 \setminus E_2) \cup \cdots \cup (E_{n+1} \setminus E_n),
+\]
+a finite union of pairwise disjoint sets in $\mathcal{A}$, so
+\[
+  \psi(E_{n+1}) = \psi(E_1) + \sum_{k=1}^{n} \psi(E_{k+1} \setminus E_k).
+\]
+Substituting this into <span class="eqref">(cont below)</span> yields
+\[
+  \psi\!\left(\lim_{n\to\infty} E_n\right) = \lim_{n\to\infty} \psi(E_{n+1}) = \lim_{n\to\infty} \psi(E_n). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Continuity from Above).</strong> Let $\mathcal{A}$ be a $\sigma$-algebra of sets, let $\psi : \mathcal{A} \to \overline{\mathbb{R}}$ be a completely additive set function, and let $\{E_n\}$ be a decreasing sequence of sets in $\mathcal{A}$ with $\psi(E_1)$ finite. Then
+\[
+  \psi\!\left(\lim_{n\to\infty} E_n\right) = \lim_{n\to\infty} \psi(E_n).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\{E_n\}$ is decreasing, $\lim_{n\to\infty} E_n = \bigcap_{n=1}^{\infty} E_n \subseteq E_1$, and $\psi(E_1)$ is finite. Notice that $\{E_1 \setminus E_n\}_{n=1}^{\infty}$ is an increasing sequence of sets in $\mathcal{A}$. By continuity from below,
+\[
+  \lim_{n\to\infty} \psi(E_1 \setminus E_n)
+  = \psi\!\left(\lim_{n\to\infty} (E_1 \setminus E_n)\right)
+  = \psi\!\left(\bigcup_{n=1}^{\infty} (E_1 \setminus E_n)\right)
+  = \psi\!\left(E_1 \setminus \bigcap_{n=1}^{\infty} E_n\right).
+\]
+Since $\psi(E_1)$ is finite and $E_n \subseteq E_1$ for all $n$, we have $\psi(E_1 \setminus E_n) = \psi(E_1) - \psi(E_n)$ and $\psi(E_1 \setminus \bigcap E_n) = \psi(E_1) - \psi(\bigcap E_n)$. <span class="ednote"><span class="ednote-lbl">Note:</span> Equivalently, $\psi(E_1)$ being finite ensures $\psi(E_n)$ and $\psi(\bigcap E_n)$ are finite whenever $\psi$ does not assume both $+\infty$ and $-\infty$.</span> Hence
+\[
+  \lim_{n\to\infty} \bigl[\psi(E_1) - \psi(E_n)\bigr] = \psi(E_1) - \psi\!\left(\bigcap_{n=1}^{\infty} E_n\right),
+\]
+i.e.,
+\[
+  \psi(E_1) - \lim_{n\to\infty} \psi(E_n) = \psi(E_1) - \psi\!\left(\bigcap_{n=1}^{\infty} E_n\right).
+\]
+Cancelling the finite quantity $\psi(E_1)$ gives
+\[
+  \psi\!\left(\lim_{n\to\infty} E_n\right) = \lim_{n\to\infty} \psi(E_n). 
+\] <span class="qed">□</span></div>
+<p><span class="note-date">18.02.26</span></p>
+<div class="thm-box"><strong>Definition (Non-decreasing Set Function).</strong> A completely additive set function $\psi$ on a $\sigma$-algebra $\mathcal{A}$ is called <em>non-decreasing</em> if for all $A, B \in \mathcal{A}$,
+\[
+  A \subseteq B \implies \psi(A) \le \psi(B).
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> A completely additive set function $\psi$ on a $\sigma$-algebra $\mathcal{A}$ is non-negative if and only if $\psi$ is non-decreasing.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> ($\Leftarrow$) Let $\psi$ be non-decreasing. For every $A \in \mathcal{A}$, we have $\emptyset \subseteq A$, so
+\[
+  0 = \psi(\emptyset) \le \psi(A).
+\]
+Hence $\psi(A) \ge 0$ for all $A \in \mathcal{A}$, i.e., $\psi$ is non-negative.
+
+ ($\Rightarrow$) Conversely, suppose $\psi$ is non-negative and let $A, B \in \mathcal{A}$ with $A \subseteq B$. Write $B = A \cup (B \setminus A)$, a disjoint union of sets in $\mathcal{A}$. By additivity of $\psi$,
+\[
+  \psi(B) = \psi(A) + \psi(B \setminus A) \ge \psi(A),
+\]
+since $\psi(B \setminus A) \ge 0$. Therefore $\psi$ is non-decreasing. <span class="qed">□</span></div>
+        </section><section id="measures-fatou-type-inequalities-and-completeness" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Measures, Fatou-Type Inequalities, and Completeness</span><a class="sec-link" href="#measures-fatou-type-inequalities-and-completeness" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Measure, Measure Space, Measurable Space).</strong> A completely additive non-negative set function defined on a $\sigma$-algebra $\mathcal{A}$ of subsets of $X$ is called a <em>measure</em> on $\mathcal{A}$, usually denoted by $\mu$. For each $A \in \mathcal{A}$, $\mu(A)$ is called the <em>measure</em> of $A$. The pair $(X, \mathcal{A})$ is called a <em>measurable space</em>, and the triple $(X, \mathcal{A}, \mu)$ is called a <em>measure space</em>.</div>
+<div class="thm-box"><strong>Remark (Countable Subadditivity).</strong> Let $\{E_n\}_{n=1}^{\infty}$ be a sequence of sets in $\mathcal{A}$. Then
+\[
+  \mu\!\left(\bigcup_{n=1}^{\infty} E_n\right) \le \sum_{n=1}^{\infty} \mu(E_n).
+\]
+Indeed, define the disjointification by
+\[
+  B_1 = E_1, \qquad B_i = E_i \setminus \bigcup_{k=1}^{i-1} E_k \quad (i \ge 2).
+\]
+Then $\{B_i\}$ is a pairwise disjoint collection of sets in $\mathcal{A}$ with $\bigcup_{i=1}^{\infty} E_i = \bigcup_{i=1}^{\infty} B_i$ and $B_i \subseteq E_i$ for all $i$. Hence
+\[
+  \mu\!\left(\bigcup_{i=1}^{\infty} E_i\right)
+  = \mu\!\left(\bigcup_{i=1}^{\infty} B_i\right)
+  = \sum_{i=1}^{\infty} \mu(B_i)
+  \le \sum_{i=1}^{\infty} \mu(E_i).
+\]</div>
+<div class="thm-box"><strong>Theorem (Fatou-Type Inequalities and Continuity for Sets).</strong> Let $(X, \mathcal{A}, \mu)$ be a measure space and let $\{E_n\}_{n=1}^{\infty}$ be a sequence of sets in $\mathcal{A}$. Then:
+
+
+<ol class="note-list"><li>$\mu\!\left(\liminf_{n\to\infty} E_n\right) \le \liminf_{n\to\infty} \mu(E_n)$.</li><li>If $\mu\!\left(\bigcup_{n=1}^{\infty} E_n\right) &lt; \infty$, then $\mu\!\left(\limsup_{n\to\infty} E_n\right) \ge \limsup_{n\to\infty} \mu(E_n)$.</li><li>If $\{E_n\}$ is convergent and $\mu\!\left(\bigcup_{n=1}^{\infty} E_n\right) &lt; \infty$, then $\mu\!\left(\lim_{n\to\infty} E_n\right) = \lim_{n\to\infty} \mu(E_n)$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> For each $m \in \mathbb{N}$, let $B_m = \bigcap_{n=m}^{\infty} E_n$. Then $B_m \subseteq E_m$, so $\mu(B_m) \le \mu(E_m)$ and therefore
+\[
+  \liminf_{m\to\infty} \mu(B_m) \le \liminf_{m\to\infty} \mu(E_m).
+\]
+Since $\{B_m\}$ is an expanding (monotone increasing) sequence, $\lim_{m\to\infty} B_m$ exists and equals $\bigcup_{m=1}^{\infty} B_m$. By continuity from below, $\mu(\lim B_m) = \lim \mu(B_m)$. Thus
+$$\begin{aligned}
+  \mu\!\left(\liminf_{n\to\infty} E_n\right)
+  &amp;= \mu\!\left(\bigcup_{m=1}^{\infty} \bigcap_{n=m}^{\infty} E_n\right)
+   = \mu\!\left(\bigcup_{m=1}^{\infty} B_m\right)
+   = \mu\!\left(\lim_{m\to\infty} B_m\right) \\
+  &amp;= \lim_{m\to\infty} \mu(B_m)
+   = \liminf_{m\to\infty} \mu(B_m)
+   \le \liminf_{n\to\infty} \mu(E_n).
+\end{aligned}$$
+
+<span class="note-date">24.02.26</span>
+
+<strong>(ii)</strong> Let $S = \bigcup_{i=1}^{\infty} E_i$ and set $F_i = S \setminus E_i$. Then $\mu(S) &lt; \infty$ and
+\[
+  \liminf_{i\to\infty} F_i = S \setminus \limsup_{i\to\infty} E_i.
+\]
+Applying part (i) to $\{F_i\}$, we obtain
+$$\begin{aligned}
+  \mu\!\left(\liminf_{i\to\infty} F_i\right) &amp;\le \liminf_{i\to\infty} \mu(F_i) \\
+  \implies \mu\!\left(S \setminus \limsup_{i\to\infty} E_i\right) &amp;\le \liminf_{i\to\infty} \mu(S \setminus E_i) \\
+  \implies \mu(S) - \mu\!\left(\limsup_{i\to\infty} E_i\right) &amp;\le \mu(S) - \limsup_{i\to\infty} \mu(E_i) \\
+  \implies \mu\!\left(\limsup_{i\to\infty} E_i\right) &amp;\ge \limsup_{i\to\infty} \mu(E_i).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes omit “$\mu(S) -$” on the right-hand side of the penultimate line.</span>
+
+<strong>(iii)</strong> Since $\{E_i\}$ is convergent, $\liminf E_i = \limsup E_i = \lim E_i$. From (i) and (ii),
+\[
+  \mu(\lim E_i) \ge \limsup \mu(E_i) \ge \liminf \mu(E_i) \ge \mu(\liminf E_i) = \mu(\lim E_i).
+\]
+Therefore equality holds throughout, giving $\mu(\lim E_i) = \lim \mu(E_i)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Complete Measure and Complete Measure Space).</strong> Let $(X, \mathcal{M}, \mu)$ be a measure space. The measure $\mu$ is called <em>complete</em> if the conditions $Z \subseteq A$, $A \in \mathcal{M}$, and $\mu(A) = 0$ imply that $Z \in \mathcal{M}$. In that case, $(X, \mathcal{M}, \mu)$ is called a <em>complete measure space</em>.</div>
+<div class="thm-box"><strong>Remark.</strong> <span class="ednote"><span class="ednote-lbl">Note:</span> A crossed-out theorem on completion of a measure space ($\overline{\mathcal{M}} = \{M \cup Z : M \in \mathcal{M}, Z \in \mathcal{Z}\}$, $\bar{\mu}(M \cup Z) = \mu(M)$) appears on p. 9 of the handwritten notes and is omitted here as crossed out.</span></div>
+<div class="thm-box"><strong>Theorem (Completeness Statements).</strong> <ol class="note-list"><li>Lebesgue measure is complete.</li><li>Borel measure is not complete.</li></ol>
+
+
+<span class="ednote"><span class="ednote-lbl">Note:</span> Stated without proof in the handwritten notes as exercises/theorems to prove.</span></div>
+        </section><section id="outer-measure-and-carath-eodory-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Outer Measure and Carath\'eodory's Theorem</span><a class="sec-link" href="#outer-measure-and-carath-eodory-s-theorem" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">04.03.26</span></p>
+<div class="thm-box"><strong>Definition (Outer Measure).</strong> Let $X$ be a set and let $\mu^* : \mathcal{P}(X) \to [0, \infty]$ be an extended real-valued function defined on the power set of $X$. Then $\mu^*$ is called an <em>outer measure</em> on $X$ if:
+
+
+<ol class="note-list"><li>$\mu^*(\emptyset) = 0$;</li><li>(Monotonicity) If $A \subseteq B \subseteq X$, then $\mu^*(A) \le \mu^*(B)$;</li><li>(Countable subadditivity) If $\{A_n\}_{n=1}^{\infty}$ is a sequence of subsets of $X$, then
+  \[
+    \mu^*\!\left(\bigcup_{n=1}^{\infty} A_n\right) \le \sum_{n=1}^{\infty} \mu^*(A_n).
+  \]</li></ol>
+
+
+It follows from (i) and (ii) that every outer measure is non-negative.</div>
+<div class="thm-box"><strong>Example.</strong> Let $X = \{1, 2, 3\}$. Define $\mu^*$ on $\mathcal{P}(X)$ by
+\[
+  \mu^*(\emptyset) = 0, \qquad \mu^*(X) = 2, \qquad \mu^*(A) = 1 \quad \text{for every other set } A \subseteq X.
+\]
+It is easy to verify that $\mu^*$ is an outer measure on $X$.</div>
+<div class="thm-box"><strong>Definition ($\mu^*$-Measurable Set (Carath\'eodory Criterion)).</strong> Let $\mu^*$ be an outer measure on $X$. A set $A \subseteq X$ is said to be <em>$\mu^*$-measurable</em> if for every set $E \subseteq X$,
+\[
+  \mu^*(E) = \mu^*(E \cap A) + \mu^*(E \setminus A).
+\]
+This definition requires testing $A$ against every subset $E$ of the space $X$.</div>
+<div class="thm-box"><strong>Example (Non-Measurable Singleton).</strong> Let $X = \{1, 2, 3\}$ and $\mu^*$ be as in the previous example. Consider $A = \{1\}$ and the test set $E = \{1, 2\}$. We have:
+\[
+  \mu^*(E) = 1, \qquad \mu^*(E \cap A) = \mu^*(\{1\}) = 1, \qquad \mu^*(E \setminus A) = \mu^*(\{2\}) = 1.
+\]
+Thus $\mu^*(E) = 1 \ne 1 + 1 = \mu^*(E \cap A) + \mu^*(E \setminus A)$, so $A = \{1\}$ is not $\mu^*$-measurable. Similarly, no singleton and no two-point set is $\mu^*$-measurable; only $\emptyset$ and $X$ are $\mu^*$-measurable.</div>
+<div class="thm-box"><strong>Theorem (Carath\'eodory's Theorem).</strong> Let $X$ be a set, let $\mu^*$ be an outer measure on $X$, and let $\mathcal{M}$ be the class of all $\mu^*$-measurable sets. Then $\mathcal{M}$ is a $\sigma$-algebra and $\mu^*$ is countably additive on $\mathcal{M}$. Therefore, if we define $\mu$ on $\mathcal{M}$ by $\mu(A) = \mu^*(A)$ for all $A \in \mathcal{M}$, then $\mu$ is a measure on $\mathcal{M}$.
+ <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write “$\mu$ is measure on $\mathcal{A}$” in the final line; this means $\mathcal{M}$. Stated without proof in the notes.</span></div>
+        </section><section id="method-i-construction-and-regular-outer-measures" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Method I Construction and Regular Outer Measures</span><a class="sec-link" href="#method-i-construction-and-regular-outer-measures" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">11.03.26</span></p>
+<div class="thm-box"><strong>Definition (Pre-measure and Covering Family).</strong> Let $X$ be a set and let $\mathcal{T}$ be a family of subsets of $X$ such that $\emptyset \in \mathcal{T}$. Let $\tau : \mathcal{T} \to [0, \infty]$ be a function such that $\tau(\emptyset) = 0$. Then $\tau$ is called a <em>pre-measure</em> and $\mathcal{T}$ is called a <em>covering family</em>.</div>
+<div class="thm-box"><strong>Theorem (Construction of Outer Measure — Method I).</strong> Let $\mathcal{T}$ be a covering family for a set $X$ and let $\tau : \mathcal{T} \to [0, \infty]$ satisfy $\tau(\emptyset) = 0$. For $A \subseteq X$, define
+\[
+  \mu^*(A) = \inf\!\left\{ \sum_{n=1}^{\infty} \tau(T_n) : T_n \in \mathcal{T} \text{ and } A \subseteq \bigcup_{n=1}^{\infty} T_n \right\},
+\]
+where the infimum of the empty set is taken as $\infty$. Then $\mu^*$ is an outer measure on $X$.</div>
+<div class="thm-box"><strong>Definition (Regular Outer Measure and Measurable Cover).</strong> An outer measure $\mu^*$ on $X$ is called <em>regular</em> if for every set $E \subseteq X$ there exists a $\mu^*$-measurable set $H$ such that
+\[
+  E \subseteq H \qquad \text{and} \qquad \mu^*(E) = \mu^*(H).
+\]
+Such a set $H$ is called a <em>measurable cover</em> of $E$.</div>
+<p><span class="note-date">17.03.26</span></p>
+<div class="thm-box"><strong>Theorem.</strong> Let $\mu^*$ be a regular outer measure on $X$ and suppose $\mu^*(X) &lt; \infty$. A necessary and sufficient condition that a set $A \subseteq X$ be $\mu^*$-measurable is that
+$$
+  \mu^*(X) = \mu^*(A) + \mu^*(X \setminus A). \tag{1}
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The necessary condition is trivial from the definition of $\mu^*$-measurability (taking $E = X$).
+
+To prove sufficiency, let $A \subseteq X$ satisfy <span class="eqref">(reg meas cond)</span>. Let $E$ be any subset of $X$ and let $H$ be a measurable cover of $E$ (so $E \subseteq H$ and $\mu^*(E) = \mu^*(H)$). By subadditivity, we need only prove
+$$
+  \mu^*(E) \ge \mu^*(E \cap A) + \mu^*(E \setminus A). \tag{2}
+$$
+First note that by subadditivity,
+$$
+  \mu^*(A \setminus H) + \mu^*\bigl((X \setminus A) \setminus H\bigr) \ge \mu^*(X \setminus H). \tag{3}
+$$
+Since $H$ is $\mu^*$-measurable, applying measurability of $H$ to $A$ and to $X \setminus A$ gives:
+$$\begin{aligned}
+  \mu^*(A) &amp;= \mu^*(A \cap H) + \mu^*(A \setminus H), \\
+  \mu^*(X \setminus A) &amp;= \mu^*\bigl((X \setminus A) \cap H\bigr) + \mu^*\bigl((X \setminus A) \setminus H\bigr).
+\end{aligned}$$
+Adding these and using <span class="eqref">(reg meas cond)</span> and <span class="eqref">(reg sub)</span>, we get
+$$\begin{aligned}
+  \mu^*(X) &amp;= \mu^*(A) + \mu^*(X \setminus A) \\
+           &amp;= \mu^*(A \cap H) + \mu^*(A \setminus H) + \mu^*\bigl((X \setminus A) \cap H\bigr) + \mu^*\bigl((X \setminus A) \setminus H\bigr) \\
+           &amp;= \Bigl[\mu^*(A \cap H) + \mu^*\bigl((X \setminus A) \cap H\bigr)\Bigr] + \Bigl[\mu^*(A \setminus H) + \mu^*\bigl((X \setminus A) \setminus H\bigr)\Bigr] \\
+           &amp;\ge \mu^*(H) + \mu^*(X \setminus H) \\
+           &amp;= \mu^*(X).
+\end{aligned}$$
+Since $\mu^*(X) &lt; \infty$, it follows that the inequality above is actually an equality:
+\[
+  \Bigl[\mu^*(A \cap H) + \mu^*(H \setminus A)\Bigr] + \Bigl[\mu^*\bigl((X \setminus H) \setminus A\bigr) + \mu^*(A \setminus H)\Bigr] = \mu^*(H) + \mu^*(X \setminus H).
+\]
+Notice that $(X \setminus A) \cap H = H \setminus A$ and $(X \setminus A) \setminus H = (X \setminus H) \setminus A$. Because the first bracket is $\ge \mu^*(H)$ and the second bracket is $\ge \mu^*(X \setminus H)$, equality forces each bracket to equal its lower bound. In particular,
+\[
+  \mu^*(A \cap H) + \mu^*(H \setminus A) = \mu^*(H) = \mu^*(E).
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes write $\le$ in the last line; in fact equality holds.</span> Since $E \subseteq H$, we have $E \cap A \subseteq A \cap H$ and $E \setminus A \subseteq H \setminus A$, so by monotonicity,
+\[
+  \mu^*(E \cap A) + \mu^*(E \setminus A) \le \mu^*(A \cap H) + \mu^*(H \setminus A) = \mu^*(E),
+\]
+establishing <span class="eqref">(reg goal)</span>. Thus $A$ is $\mu^*$-measurable. <span class="qed">□</span></div>
+<p><span class="note-date">18.03.26</span></p>
+<div class="thm-box"><strong>Theorem.</strong> Let $\mu^*$ be an outer measure constructed by Method I from a covering family $\mathcal{T}$ and a pre-measure $\tau$. If all members of $\mathcal{T}$ are $\mu^*$-measurable, then $\mu^*$ is regular.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $A \subseteq X$. We find a measurable cover of $A$. If $\mu^*(A) = \infty$, then $X$ is a measurable cover of $A$.
+
+Suppose now that $\mu^*(A) &lt; \infty$. For each $m \in \mathbb{N}$, by definition of $\mu^*(A)$, there exists a sequence $\{T_{mn}\}_{n=1}^{\infty}$ of sets from $\mathcal{T}$ such that
+\[
+  A \subseteq \bigcup_{n=1}^{\infty} T_{mn} \qquad \text{and} \qquad \sum_{n=1}^{\infty} \tau(T_{mn}) &lt; \mu^*(A) + \frac{1}{m}.
+\]
+Let
+\[
+  T_m = \bigcup_{n=1}^{\infty} T_{mn} \qquad \text{and} \qquad H = \bigcap_{m=1}^{\infty} T_m.
+\]
+Since each $T_{mn} \in \mathcal{T}$ is $\mu^*$-measurable and $\mathcal{M}$ is a $\sigma$-algebra, each $T_m$ is measurable, and hence $H$ is measurable. Clearly $A \subseteq H$, so $\mu^*(A) \le \mu^*(H)$.
+
+For the opposite inequality, note that for each $m \in \mathbb{N}$, $\mu^*(T_{mn}) \le \tau(T_{mn})$, <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write “$=$” here; in general only $\mu^*(T_{mn}) \le \tau(T_{mn})$ holds.</span> so by countable subadditivity,
+\[
+  \mu^*(T_m) \le \sum_{n=1}^{\infty} \mu^*(T_{mn}) \le \sum_{n=1}^{\infty} \tau(T_{mn}) &lt; \mu^*(A) + \frac{1}{m}.
+\]
+Since $H \subseteq T_m$, monotonicity gives
+\[
+  \mu^*(H) \le \mu^*(T_m) &lt; \mu^*(A) + \frac{1}{m} \quad \forall m \in \mathbb{N}.
+\]
+Because $m \in \mathbb{N}$ is arbitrary, $\mu^*(H) \le \mu^*(A)$. Hence $\mu^*(H) = \mu^*(A)$, i.e., $H$ is a measurable cover of $A$. Therefore $\mu^*$ is regular. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> Lebesgue outer measure $\lambda^*$ on $\mathbb{R}$ is regular.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> To construct Lebesgue outer measure $\lambda^*$, we take the covering family $\mathcal{T}$ to be the collection of all intervals (together with $\emptyset$) and $\tau$ to be the length of the interval. Since all intervals are Lebesgue measurable, every member of the covering family $\mathcal{T}$ is $\lambda^*$-measurable. By the above theorem, $\lambda^*$ is regular. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Suppose $\mu^*$ is an outer measure constructed from a covering family $\mathcal{T}$ and a pre-measure $\tau$ by Method I. Let $(X, \mathcal{M}, \mu)$ be the resulting measure space. If $\mathcal{T}$ is an algebra and $\tau$ is additive on $\mathcal{T}$, then $\mathcal{T} \subseteq \mathcal{M}$, and hence $\mu^*$ is regular.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $T \in \mathcal{T}$ and let $E \subseteq X$. We show
+\[
+  \mu^*(E) \ge \mu^*(E \cap T) + \mu^*(E \cap T^c).
+\]
+If $\mu^*(E) = \infty$, the inequality is obvious. Suppose $\mu^*(E) &lt; \infty$. Let $\varepsilon &gt; 0$ be arbitrary. By definition of $\mu^*(E)$, choose a sequence $\{T_n\}$ from $\mathcal{T}$ such that
+\[
+  E \subseteq \bigcup_{n=1}^{\infty} T_n \qquad \text{and} \qquad \mu^*(E) + \varepsilon \ge \sum_{n=1}^{\infty} \tau(T_n).
+\]
+Since $\mathcal{T}$ is an algebra, $T_n \cap T \in \mathcal{T}$ and $T_n \cap T^c \in \mathcal{T}$ for all $n \in \mathbb{N}$. Since $\tau$ is additive on $\mathcal{T}$, we have
+\[
+  \tau(T_n) = \tau(T_n \cap T) + \tau(T_n \cap T^c) \quad \forall n \in \mathbb{N}.
+\]
+Moreover,
+\[
+  E \cap T \subseteq \bigcup_{n=1}^{\infty} (T_n \cap T) \qquad \text{and} \qquad E \cap T^c \subseteq \bigcup_{n=1}^{\infty} (T_n \cap T^c).
+\]
+Therefore,
+$$\begin{aligned}
+  \mu^*(E) + \varepsilon
+  &amp;\ge \sum_{n=1}^{\infty} \tau(T_n)
+   = \sum_{n=1}^{\infty} \bigl[\tau(T_n \cap T) + \tau(T_n \cap T^c)\bigr] \\
+  &amp;= \sum_{n=1}^{\infty} \tau(T_n \cap T) + \sum_{n=1}^{\infty} \tau(T_n \cap T^c) \\
+  &amp;\ge \mu^*(E \cap T) + \mu^*(E \cap T^c).
+\end{aligned}$$
+Since $\varepsilon &gt; 0$ is arbitrary, $\mu^*(E) \ge \mu^*(E \cap T) + \mu^*(E \cap T^c)$. Thus $T \in \mathcal{M}$, so $\mathcal{T} \subseteq \mathcal{M}$. By the preceding theorem, $\mu^*$ is regular. <span class="qed">□</span></div>
+        </section><section id="metric-outer-measures" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Metric Outer Measures</span><a class="sec-link" href="#metric-outer-measures" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">20.04.26</span></p>
+<p>In general, an outer measure constructed by Method I need not make open sets measurable. We illustrate this with a counterexample in $\mathbb{R}^2$.</p>
+<div class="thm-box"><strong>Example (Non-Measurable Open Squares in $\mathbb{R}^2$).</strong> Let $X = \mathbb{R}^2$ and let $\mathcal{T}$ be the family of all open squares in $\mathbb{R}^2$ (together with $\emptyset$). Define the pre-measure $\tau(T) = \operatorname{diam}(T)$ (with $\tau(\emptyset) = 0$). Construct the outer measure $\mu^*$ by Method I and the resulting measure space $(\mathbb{R}^2, \mathcal{M}, \mu)$.
+
+Let $T_0 \in \mathcal{T}$ be an open square of side length $3$, and let $T_1, T_2, T_3, T_4 \in \mathcal{T}$ be four pairwise disjoint open squares of side length $1$ placed in the four corners of $T_0$, as shown in Figure §6..
+
+
+
+
+   
+  
+
+<figure class="note-fig"><img src="/notes/svg/real-analysis-ii-sray-msc-sem-iv_fig1.svg" alt="Four disjoint open unit squares T_1, T_2, T_3, T_4 inside the open square T_0 of side length 3." width="215" height="189" loading="lazy" decoding="async"><figcaption>Four disjoint open unit squares $T_1, T_2, T_3, T_4$ inside the open square $T_0$ of side length $3$.</figcaption></figure>
+  
+
+
+
+
+Then
+\[
+  \tau(T_1) = \tau(T_2) = \tau(T_3) = \tau(T_4) = \sqrt{2} \qquad \text{and} \qquad \tau(T_0) = 3\sqrt{2}.
+\]
+It is easy to verify that for every $T \in \mathcal{T}$, $\mu^*(T) = \tau(T)$. Since $\bigcup_{i=1}^{4} T_i \subseteq T_0$, monotonicity yields
+\[
+  3\sqrt{2} = \mu^*(T_0) \ge \mu^*\!\left(\bigcup_{i=1}^{4} T_i\right),
+\]
+whereas
+\[
+  \sum_{i=1}^{4} \mu^*(T_i) = 4\sqrt{2}.
+\]
+Therefore,
+\[
+  \mu^*\!\left(\bigcup_{i=1}^{4} T_i\right) &lt; \sum_{i=1}^{4} \mu^*(T_i).
+\]
+Since $T_1, T_2, T_3, T_4$ are pairwise disjoint, they cannot all be $\mu^*$-measurable. This shows that the class $\mathcal{M}$ of measurable sets does not contain all open squares of $\mathbb{R}^2$; hence there exist open sets that are not $\mu^*$-measurable.</div>
+<div class="thm-box"><strong>Definition (Separated Sets).</strong> Let $A, B$ be two non-empty subsets of a metric space $(X, d)$. Define
+\[
+  d(A, B) = \operatorname{dist}(A, B) = \inf_{x \in A,\, y \in B} d(x, y).
+\]
+If $\operatorname{dist}(A, B) &gt; 0$, we say that $A$ and $B$ are <em>separated</em> sets.</div>
+<div class="thm-box"><strong>Definition (Metric Outer Measure).</strong> Let $\mu^*$ be an outer measure on a metric space $X$. If
+\[
+  \mu^*(A \cup B) = \mu^*(A) + \mu^*(B)
+\]
+whenever $A$ and $B$ are separated subsets of $X$, then $\mu^*$ is called a <em>metric outer measure</em>.</div>
+<p><span class="note-date">24.03.26</span></p>
+<div class="thm-box"><strong>Lemma.</strong> Let $\mu^*$ be a metric outer measure on a metric space $X$ and let $G$ be a proper open subset of $X$. Let $A \subseteq G$ and define
+\[
+  A_n = \left\{ x \in A : \operatorname{dist}(x, G^c) \ge \frac{1}{n} \right\} \quad (n \in \mathbb{N}).
+\]
+Then $\mu^*(A) = \lim_{n\to\infty} \mu^*(A_n)$.</div>
+<div class="thm-box"><strong>Remark.</strong> <span class="ednote"><span class="ednote-lbl">Note:</span> The statement in the handwritten notes writes “let $\mu^*$ be an outer measure”; it is applied below to a <em>metric</em> outer measure (in fact, this is the standard Carath\'eodory lemma, proved by setting $B_n = A_{n+1} \setminus A_n$ so that $\operatorname{dist}(B_{n+1}, A_n) \ge \frac{1}{n} - \frac{1}{n+1} &gt; 0$). Stated without proof in the notes.</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $\mu^*$ be an outer measure on a metric space $X$. Then every Borel set in $X$ is $\mu^*$-measurable if and only if $\mu^*$ is a metric outer measure.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>($\Leftarrow$)</strong> Assume first that $\mu^*$ is a metric outer measure. The class of Borel sets is the smallest $\sigma$-algebra containing all closed sets, so it suffices to prove that every closed set is $\mu^*$-measurable.
+
+Let $F$ be a non-empty closed subset of $X$ and let $G = F^c$. Then $G$ is open. (If $F = X$, $F$ is trivially measurable, so assume $G$ is a proper open set.) Let $E \subseteq X$ be arbitrary, and put $A = E \setminus F \subseteq G$. Let $\{A_n\}$ be the sequence from the preceding lemma:
+\[
+  A_n = \left\{ x \in A : \operatorname{dist}(x, F) \ge \frac{1}{n} \right\}.
+\]
+Then $\operatorname{dist}(A_n, F) \ge \frac{1}{n} &gt; 0$ for all $n \in \mathbb{N}$, and $\lim_{n\to\infty} \mu^*(A_n) = \mu^*(A)$.
+
+Since $\mu^*$ is a metric outer measure and $A_n$ is separated from $E \cap F$ (as $E \cap F \subseteq F$), we have for each $n \in \mathbb{N}$:
+\[
+  \mu^*(E) \ge \mu^*\bigl((E \cap F) \cup A_n\bigr) = \mu^*(E \cap F) + \mu^*(A_n).
+\]
+Taking the limit as $n \to \infty$ gives
+\[
+  \mu^*(E) \ge \mu^*(E \cap F) + \lim_{n\to\infty} \mu^*(A_n) = \mu^*(E \cap F) + \mu^*(A) = \mu^*(E \cap F) + \mu^*(E \setminus F).
+\]
+Hence $F$ is $\mu^*$-measurable, and therefore every Borel set is $\mu^*$-measurable.
+
+ 
+<strong>($\Rightarrow$)</strong> Conversely, assume that all Borel sets are $\mu^*$-measurable. Let $A_1$ and $A_2$ be separated sets. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write “separable sets” (slip for “separated sets”).</span> Suppose $\operatorname{dist}(A_1, A_2) = \gamma &gt; 0$. For each $x \in A_1$, let
+\[
+  G(x) = \left\{ z \in X : d(x, z) &lt; \frac{\gamma}{2} \right\},
+\]
+and set $G = \bigcup_{x \in A_1} G(x)$. Then $G$ is open (hence Borel and therefore $\mu^*$-measurable), $A_1 \subseteq G$, and $G \cap A_2 = \emptyset$.
+
+
+
+
+   
+  
+
+<figure class="note-fig"><img src="/notes/svg/real-analysis-ii-sray-msc-sem-iv_fig2.svg" alt="Schematic of separated sets A_1, A_2 with open set G = _{x  A_1} G(x) separating them." width="321" height="139" loading="lazy" decoding="async"><figcaption>Schematic of separated sets $A_1, A_2$ with open set $G = \bigcup_{x \in A_1} G(x)$ separating them.</figcaption></figure>
+  
+
+
+
+
+Since $G$ is $\mu^*$-measurable, applying the Carath\'eodory criterion to $A_1 \cup A_2$ gives
+\[
+  \mu^*(A_1 \cup A_2) = \mu^*\bigl((A_1 \cup A_2) \cap G\bigr) + \mu^*\bigl((A_1 \cup A_2) \cap G^c\bigr).
+\]
+Because $A_1 \subseteq G$ and $G \cap A_2 = \emptyset$, we have $(A_1 \cup A_2) \cap G = A_1$ and $(A_1 \cup A_2) \cap G^c = A_2$. Thus
+\[
+  \mu^*(A_1 \cup A_2) = \mu^*(A_1) + \mu^*(A_2).
+\]
+Therefore $\mu^*$ is a metric outer measure. <span class="qed">□</span></div>
+        </section><section id="lebesgue-stieltjes-measures" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Lebesgue–Stieltjes Measures</span><a class="sec-link" href="#lebesgue-stieltjes-measures" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">25.03.26</span></p>
+<p>Let $f : \mathbb{R} \to \mathbb{R}$ be a non-decreasing function which is continuous from the right at each point. On the class of all open intervals (together with $\emptyset$), define the pre-measure $\tau$ by
+\[
+  \tau(a, b) = f(b) - f(a), \qquad \tau(\emptyset) = 0.
+\]
+Define the <em>Lebesgue–Stieltjes outer measure</em> $\mu_f^*$ by Method I:
+\[
+  \mu_f^*(E) = \inf\!\left\{ \sum_{n=1}^{\infty} \tau(a_n, b_n) : E \subseteq \bigcup_{n=1}^{\infty} (a_n, b_n) \right\}.
+\]</p>
+<div class="thm-box"><strong>Theorem.</strong> For every $a &lt; b$,
+\[
+  \mu_f^*\bigl((a, b]\bigr) = f(b) - f(a).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\varepsilon &gt; 0$ be arbitrary. Then $(a, b] \subseteq (a, b + \varepsilon)$, so
+\[
+  \mu_f^*\bigl((a, b]\bigr) \le \tau(a, b + \varepsilon) = f(b + \varepsilon) - f(a).
+\]
+Taking $\varepsilon \to 0^+$ and using the right-continuity of $f$ at $b$, we obtain
+\[
+  \mu_f^*\bigl((a, b]\bigr) \le f(b) - f(a).
+\]
+
+For the reverse inequality, let $\{(a_n, b_n)\}_{n=1}^{\infty}$ be any countable collection of open intervals such that $(a, b] \subseteq \bigcup_{n=1}^{\infty} (a_n, b_n)$. Let $a &lt; a' \le b$. Then $[a', b] \subseteq \bigcup_{n=1}^{\infty} (a_n, b_n)$. Since $[a', b]$ is compact, there exists a finite subcollection $(a_1, b_1), (a_2, b_2), \ldots, (a_N, b_N)$ covering $[a', b]$.
+
+By discarding redundant intervals and rearranging if necessary, we may assume
+\[
+  a_1 &lt; a' &lt; b_1, \qquad a_{i+1} &lt; b_i &lt; b_{i+1} \quad (i = 1, \ldots, N-1), \qquad a_N &lt; b &lt; b_N.
+\]
+Then, since $f$ is non-decreasing,
+$$\begin{aligned}
+  \sum_{n=1}^{\infty} \tau(a_n, b_n)
+  &amp;\ge \sum_{n=1}^{N} \tau(a_n, b_n)
+   = \sum_{n=1}^{N} \bigl[f(b_n) - f(a_n)\bigr] \\
+  &amp;= \bigl[f(b_N) - f(a_N)\bigr] + \bigl[f(b_{N-1}) - f(a_{N-1})\bigr] + \cdots + \bigl[f(b_1) - f(a_1)\bigr] \\
+  &amp;= f(b_N) - \bigl[f(a_N) - f(b_{N-1})\bigr] - \bigl[f(a_{N-1}) - f(b_{N-2})\bigr] - \cdots - \bigl[f(a_2) - f(b_1)\bigr] - f(a_1).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes have a minor index slip in the middle terms; each bracket is of the form $-[f(a_{i+1}) - f(b_i)] \ge 0$ since $a_{i+1} &lt; b_i$ and $f$ is non-decreasing.</span> Since every term $f(a_{i+1}) - f(b_i) \le 0$, we obtain
+\[
+  \sum_{n=1}^{\infty} \tau(a_n, b_n) \ge f(b_N) - f(a_1) \ge f(b) - f(a').
+\]
+Taking $a' \to a^+$ (from the right) and using the right-continuity of $f$ at $a$, we get
+\[
+  \sum_{n=1}^{\infty} \tau(a_n, b_n) \ge f(b) - f(a).
+\]
+Since this holds for every countable open cover $\{(a_n, b_n)\}$ of $(a, b]$, we conclude $\mu_f^*((a, b]) \ge f(b) - f(a)$. Hence $\mu_f^*((a, b]) = f(b) - f(a)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (All Borel Sets Are $\mu_f^*$-Measurable).</strong> Every Borel set in $\mathbb{R}$ is $\mu_f^*$-measurable.</div>
+<p><span class="note-date">26.03.26</span></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We first prove that every interval of the form $(-\infty, a]$ is $\mu_f^*$-measurable. Let $A \subseteq \mathbb{R}$ be any set, and write
+\[
+  A_1 = A \cap (-\infty, a], \qquad A_2 = A \cap (a, \infty).
+\]
+By subadditivity, $(-\infty, a]$ is $\mu_f^*$-measurable if and only if
+\[
+  \mu_f^*(A) \ge \mu_f^*(A_1) + \mu_f^*(A_2).
+\]
+If $\mu_f^*(A) = \infty$, the result is trivial. Suppose $\mu_f^*(A) &lt; \infty$. For any $\varepsilon &gt; 0$, there exists a countable collection of open intervals $\{I_k\}$, where $I_k = (a_k, b_k)$, such that
+\[
+  A \subseteq \bigcup_{k} I_k \qquad \text{and} \qquad \sum_{k} \tau(I_k) \le \mu_f^*(A) + \varepsilon.
+\]
+Define
+\[
+  I_k' = I_k \cap (-\infty, a], \qquad I_k'' = I_k \cap (a, \infty).
+\]
+Now $A_2 \subseteq \bigcup_{k} I_k''$, and each $I_k''$ is an open interval (or empty), so $\mu_f^*(A_2) \le \sum_{k} \tau(I_k'')$.
+
+Divide the non-empty intervals $I_k'$ into two groups $\mathcal{Q}_1$ and $\mathcal{Q}_2$: put $I_k' \in \mathcal{Q}_1$ if $I_k'$ is open (i.e., $b_k \le a$), and put $I_k' \in \mathcal{Q}_2$ otherwise (i.e., $I_k' = (c, a]$ for some $c = a_k &lt; a &lt; b_k = d$). Define
+\[
+  A_{11} = A_1 \cap \left(\bigcup_{I_k' \in \mathcal{Q}_1} I_k'\right), \qquad
+  A_{12} = A_1 \cap \left(\bigcup_{I_k' \in \mathcal{Q}_2} I_k'\right).
+\]
+Then $A_1 = A_{11} \cup A_{12}$, so $\mu_f^*(A_1) \le \mu_f^*(A_{11}) + \mu_f^*(A_{12})$. For $\mathcal{Q}_1$, each $I_k'$ is open, so
+\[
+  \mu_f^*(A_{11}) \le \sum_{I_k' \in \mathcal{Q}_1} \tau(I_k').
+\]
+For each $I_k' = (c, a] \in \mathcal{Q}_2$, let $\mathring{I}_k' = (c, a)$ denote its interior. By the preceding theorem,
+\[
+  \mu_f^*(I_k') = \mu_f^*\bigl((c, a]\bigr) = f(a) - f(c) = \tau(c, a) = \tau(\mathring{I}_k').
+\]
+Thus, by countable subadditivity,
+\[
+  \mu_f^*(A_{12}) \le \sum_{I_k' \in \mathcal{Q}_2} \mu_f^*(I_k') = \sum_{I_k' \in \mathcal{Q}_2} \tau(\mathring{I}_k').
+\]
+Combining the estimates yields
+\[
+  \mu_f^*(A_1) + \mu_f^*(A_2)
+  \le \mu_f^*(A_{11}) + \mu_f^*(A_{12}) + \mu_f^*(A_2)
+  \le \sum_{I_k' \in \mathcal{Q}_1} \tau(I_k') + \sum_{I_k' \in \mathcal{Q}_2} \tau(\mathring{I}_k') + \sum_{k} \tau(I_k'').
+\]
+For each $k$ such that $I_k = (c, d)$ splits into $I_k' = (c, a] \in \mathcal{Q}_2$ and $I_k'' = (a, d)$, we have
+\[
+  \tau(c, a) + \tau(a, d) = \bigl[f(a) - f(c)\bigr] + \bigl[f(d) - f(a)\bigr] = f(d) - f(c) = \tau(c, d) = \tau(I_k).
+\]
+For $I_k' \in \mathcal{Q}_1$, $I_k'' = \emptyset$ and $\tau(I_k') = \tau(I_k)$; for $I_k' = \emptyset$, $I_k'' = I_k$ and $\tau(I_k'') = \tau(I_k)$. Hence
+\[
+  \mu_f^*(A_1) + \mu_f^*(A_2) \le \sum_{k} \tau(I_k) \le \mu_f^*(A) + \varepsilon.
+\]
+Since $\varepsilon &gt; 0$ is arbitrary, $\mu_f^*(A_1) + \mu_f^*(A_2) \le \mu_f^*(A)$, proving that $(-\infty, a]$ is $\mu_f^*$-measurable for every $a \in \mathbb{R}$.
+
+Now, for each $b \in \mathbb{R}$, $(-\infty, b]$ is $\mu_f^*$-measurable, and taking complements shows $(a, \infty)$ is $\mu_f^*$-measurable for every $a \in \mathbb{R}$. Moreover,
+\[
+  [a, \infty) = \bigcap_{n=1}^{\infty} \left(a - \frac{1}{n}, \infty\right)
+\]
+is $\mu_f^*$-measurable. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write $\bigcup_{n=1}^\infty$ instead of $\bigcap_{n=1}^\infty$.</span> Therefore, for all $a &lt; b$, the closed interval
+\[
+  [a, b] = [a, \infty) \cap (-\infty, b]
+\]
+is $\mu_f^*$-measurable. Since the class of all $\mu_f^*$-measurable sets is a $\sigma$-algebra containing all closed intervals, and the Borel $\sigma$-algebra is the smallest $\sigma$-algebra containing all closed intervals, all Borel sets are $\mu_f^*$-measurable. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Values of $\mu_f^*$ on Singletons and Intervals).</strong> The sets $\{a\}$, $[a, b]$, $(a, b)$, and $[a, b)$ are $\mu_f^*$-measurable, and:
+$$\begin{aligned}
+  \mu_f^*(\{a\}) &amp;= f(a) - f(a-), &amp;
+  \mu_f^*([a, b]) &amp;= f(b) - f(a-), \\
+  \mu_f^*((a, b)) &amp;= f(b-) - f(a), &amp;
+  \mu_f^*([a, b)) &amp;= f(b-) - f(a-).
+\end{aligned}$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $J_k = \bigl(a - \frac{1}{k}, a\bigr]$ for $k = 1, 2, \ldots$. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write $J_k = (\frac{a-1}{k}, a]$ and call it an “increasing” sequence; it should be $J_k = (a - \frac{1}{k}, a]$, a <em>decreasing</em> sequence of sets converging to $\{a\}$.</span> Then $\{J_k\}$ is a decreasing sequence of Borel sets converging to $\bigcap_{k=1}^{\infty} J_k = \{a\}$. Since all Borel sets are $\mu_f^*$-measurable, the restriction of $\mu_f^*$ to the Borel $\sigma$-algebra is a measure. Also, $\mu_f^*(J_1) = f(a) - f(a-1) &lt; \infty$. By continuity from above,
+\[
+  \mu_f^*(\{a\}) = \mu_f^*\!\left(\bigcap_{k=1}^{\infty} J_k\right) = \lim_{k\to\infty} \mu_f^*(J_k) = \lim_{k\to\infty} \left[f(a) - f\!\left(a - \frac{1}{k}\right)\right] = f(a) - f(a-).
+\]
+Next, writing $[a, b] = \{a\} \cup (a, b]$ as a disjoint union of Borel sets,
+\[
+  \mu_f^*([a, b]) = \mu_f^*(\{a\}) + \mu_f^*\bigl((a, b]\bigr) = \bigl[f(a) - f(a-)\bigr] + \bigl[f(b) - f(a)\bigr] = f(b) - f(a-).
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes stop after starting $\mu_f^*((a,b)) = \cdots$. By the same additivity, since $(a, b] = (a, b) \cup \{b\}$ and $[a, b] = [a, b) \cup \{b\}$, we have $\mu_f^*((a,b)) = \mu_f^*((a,b]) - \mu_f^*(\{b\}) = f(b-) - f(a)$ and $\mu_f^*([a,b)) = \mu_f^*([a,b]) - \mu_f^*(\{b\}) = f(b-) - f(a-)$.</span> <span class="qed">□</span></div>
+<p><span class="note-date">01.04.26</span></p>
+<div class="thm-box"><strong>Definition (Distribution Function).</strong> If $\mu_f^*$ is the Lebesgue–Stieltjes (L–S) outer measure induced by $f$, then $f$ is called a <em>distribution function</em> of $\mu_f^*$.</div>
+<div class="thm-box"><strong>Theorem (Properties of $F(x) = \mu((-\infty, x).</strong> )$]
+Let $\mu$ be a finite Borel measure on $\mathbb{R}$, and define $F(x) = \mu\bigl((-\infty, x]\bigr)$. Then $F$ is non-negative, non-decreasing, and right-continuous.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <ol class="note-list"><li><strong>Non-negative:</strong> Since $\mu$ is a measure, $F(x) = \mu((-\infty, x]) \ge 0$ for all $x \in \mathbb{R}$.</li><li><strong>Non-decreasing:</strong> For $b &gt; a$, $(-\infty, b] = (-\infty, a] \cup (a, b]$ is a disjoint union, so
+  \[
+    F(b) = \mu\bigl((-\infty, b]\bigr) = \mu\bigl((-\infty, a]\bigr) + \mu\bigl((a, b]\bigr) = F(a) + \mu\bigl((a, b]\bigr) \ge F(a).
+  \]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write $f(a) + \mu(f(b))$ as a slip for $F(a) + \mu((a,b])$.</span></li><li><strong>Right-continuous:</strong> For any $a &lt; b$, write
+  \[
+    (a, b] = \bigcap_{n=1}^{\infty} \left(a, b + \frac{1}{n}\right].
+  \]
+  Since $\bigl\{\bigl(a, b + \frac{1}{n}\bigr]\bigr\}$ is a decreasing sequence of sets with finite measure (as $\mu$ is finite), continuity from above yields
+  $$\begin{aligned}
+    \mu\bigl((a, b]\bigr)
+    &amp;= \mu\!\left(\lim_{n\to\infty} \left(a, b + \frac{1}{n}\right]\right)
+     = \lim_{n\to\infty} \mu\!\left(\left(a, b + \frac{1}{n}\right]\right) \\
+    &amp;= \lim_{n\to\infty} \left[F\!\left(b + \frac{1}{n}\right) - F(a)\right]
+     = F(b+) - F(a).
+  \end{aligned}$$
+  <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write $\lim_{h \to 0}$ in one line instead of $\lim_{n \to \infty}$.</span> Since $\mu((a, b]) = F(b) - F(a)$, we obtain
+  \[
+    F(b) - F(a) = F(b+) - F(a) \implies F(b) = F(b+),
+  \]
+  i.e., $F$ is right-continuous. </li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Regularity of $\mu_f^*$ via a Borel Cover).</strong> For every set $E \subseteq \mathbb{R}$, there exists a Borel set $B$ such that $E \subseteq B$ and $\mu_f^*(E) = \mu_f^*(B)$. That is, $\mu_f^*$ is regular.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\mu_f^*(E) = \infty$, take $B = \mathbb{R}$. Suppose now that $\mu_f^*(E) &lt; \infty$. For each $n \in \mathbb{N}$, taking $\varepsilon = \frac{1}{n}$, there exists a countable collection of open intervals $\bigl\{(a_i^{(n)}, b_i^{(n)})\bigr\}_{i=1}^{\infty}$ such that
+\[
+  E \subseteq \bigcup_{i=1}^{\infty} \bigl(a_i^{(n)}, b_i^{(n)}\bigr) \qquad \text{and} \qquad \sum_{i=1}^{\infty} \tau\bigl(a_i^{(n)}, b_i^{(n)}\bigr) &lt; \mu_f^*(E) + \frac{1}{n}.
+\]
+Define
+\[
+  B = \bigcap_{n=1}^{\infty} \bigcup_{i=1}^{\infty} \bigl(a_i^{(n)}, b_i^{(n)}\bigr).
+\]
+Then $B$ is a Borel set (a $G_\delta$ set), hence $\mu_f^*$-measurable. Moreover, $E \subseteq B$ because $E \subseteq \bigcup_{i=1}^{\infty} (a_i^{(n)}, b_i^{(n)})$ for every $n$. By monotonicity, $\mu_f^*(E) \le \mu_f^*(B)$.
+
+On the other hand, for every $n \in \mathbb{N}$, $B \subseteq \bigcup_{i=1}^{\infty} (a_i^{(n)}, b_i^{(n)})$, so
+\[
+  \mu_f^*(B) \le \sum_{i=1}^{\infty} \tau\bigl(a_i^{(n)}, b_i^{(n)}\bigr) &lt; \mu_f^*(E) + \frac{1}{n}.
+\]
+Letting $n \to \infty$ gives $\mu_f^*(B) \le \mu_f^*(E)$. Combining both inequalities, we get $\mu_f^*(B) = \mu_f^*(E)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Every Borel measure $\mu$ on $\mathbb{R}$ is the Lebesgue–Stieltjes measure induced by its distribution function $F(x) = \mu\bigl((-\infty, x]\bigr)$.
+ <span class="ednote"><span class="ednote-lbl">Note:</span> Stated without proof in the handwritten notes (for finite/locally finite Borel measures with $F$ normalized appropriately).</span></div>
+        </section><section id="method-ii-construction-of-metric-outer-measures" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Method II Construction of Metric Outer Measures</span><a class="sec-link" href="#method-ii-construction-of-metric-outer-measures" aria-label="Link to this section">#</a></h2>
+          <p>Let $\mathcal{T}$ be a covering family on a metric space $X$, and let $\tau$ be a pre-measure defined on $\mathcal{T}$. For each $n \in \mathbb{N}$, define
+\[
+  \mathcal{T}_n = \left\{ T \in \mathcal{T} : \operatorname{diam}(T) &lt; \frac{1}{n} \right\}.
+\]
+Then $\mathcal{T}_n$ is also a covering family of $X$ (with $\emptyset \in \mathcal{T}_n$), and $\tau$ restricts to a pre-measure on $\mathcal{T}_n$. By Method I, we construct an outer measure $\mu_n^*$ on $X$ using $\mathcal{T}_n$ as the covering family and $\tau$ as the pre-measure.</p>
+<p>Since $\mathcal{T}_{n+1} \subseteq \mathcal{T}_n$, every countable cover from $\mathcal{T}_{n+1}$ is also a cover from $\mathcal{T}_n$, so
+\[
+  \mu_{n+1}^*(E) \ge \mu_n^*(E) \quad \forall E \subseteq X.
+\]
+Thus the non-decreasing sequence $\{\mu_n^*(E)\}_{n=1}^{\infty}$ tends to a finite or infinite limit. We define
+\[
+  \mu_0^*(E) = \lim_{n\to\infty} \mu_n^*(E) \quad (E \subseteq X).
+\]</p>
+<p><span class="note-date">07.04.26</span></p>
+<div class="thm-box"><strong>Theorem (Method II Produces a Metric Outer Measure).</strong> Let $\mu_0^*$ be determined from a pre-measure $\tau$ and a covering family $\mathcal{T}$ by the above method. Then $\mu_0^*$ is a metric outer measure on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We first prove that $\mu_0^*$ is an outer measure. Clearly $\mu_0^*(\emptyset) = \lim_{n\to\infty} \mu_n^*(\emptyset) = 0$. If $A \subseteq B \subseteq X$, then $\mu_n^*(A) \le \mu_n^*(B)$ for all $n$, so taking $n \to \infty$ gives $\mu_0^*(A) \le \mu_0^*(B)$.
+
+To verify countable subadditivity, let $\{A_k\}_{k=1}^{\infty}$ be a sequence of subsets of $X$. Since $\mu_n^*(E) \le \mu_0^*(E)$ for all $E \subseteq X$ and all $n \in \mathbb{N}$, we have
+\[
+  \mu_n^*\!\left(\bigcup_{k=1}^{\infty} A_k\right)
+  \le \sum_{k=1}^{\infty} \mu_n^*(A_k)
+  \le \sum_{k=1}^{\infty} \mu_0^*(A_k).
+\]
+Taking the limit as $n \to \infty$ yields
+\[
+  \mu_0^*\!\left(\bigcup_{k=1}^{\infty} A_k\right) \le \sum_{k=1}^{\infty} \mu_0^*(A_k).
+\]
+Thus $\mu_0^*$ is an outer measure.
+
+Now we show that if $A, B \subseteq X$ are separated, then $\mu_0^*(A \cup B) = \mu_0^*(A) + \mu_0^*(B)$. By subadditivity, $\mu_0^*(A \cup B) \le \mu_0^*(A) + \mu_0^*(B)$. For the reverse inequality, we may assume $\mu_0^*(A \cup B) &lt; \infty$. Choose $N \in \mathbb{N}$ such that
+\[
+  \operatorname{dist}(A, B) &gt; \frac{1}{N}.
+\]
+Let $\varepsilon &gt; 0$ be arbitrary. For every $n \ge N$, there exists a sequence $\{T_{n_k}\}_{k=1}^{\infty}$ in $\mathcal{T}_n$ <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write “for every $N \in \mathbb{N}$” and “in $\mathcal{A}$” as slips for “$n \ge N$” and “in $\mathcal{T}_n$”.</span> such that
+\[
+  A \cup B \subseteq \bigcup_{k=1}^{\infty} T_{n_k} \qquad \text{and} \qquad \sum_{k=1}^{\infty} \tau(T_{n_k}) &lt; \mu_n^*(A \cup B) + \varepsilon.
+\]
+Since each $T_{n_k} \in \mathcal{T}_n$ satisfies $\operatorname{diam}(T_{n_k}) &lt; \frac{1}{n} \le \frac{1}{N} &lt; \operatorname{dist}(A, B)$, no set $T_{n_k}$ can intersect both $A$ and $B$. That is, for every $k$, either $T_{n_k} \cap A = \emptyset$ or $T_{n_k} \cap B = \emptyset$.
+
+Define the disjoint index sets
+\[
+  \mathbb{N}_1 = \{ k \in \mathbb{N} : T_{n_k} \cap A \ne \emptyset \}, \qquad
+  \mathbb{N}_2 = \{ k \in \mathbb{N} : T_{n_k} \cap B \ne \emptyset \}.
+\]
+Then $\mathbb{N}_1 \cap \mathbb{N}_2 = \emptyset$, $A \subseteq \bigcup_{k \in \mathbb{N}_1} T_{n_k}$, and $B \subseteq \bigcup_{k' \in \mathbb{N}_2} T_{n_{k'}}$. Therefore,
+\[
+  \mu_n^*(A) + \mu_n^*(B)
+  \le \sum_{k \in \mathbb{N}_1} \tau(T_{n_k}) + \sum_{k' \in \mathbb{N}_2} \tau(T_{n_{k'}})
+  \le \sum_{k=1}^{\infty} \tau(T_{n_k})
+  &lt; \mu_n^*(A \cup B) + \varepsilon.
+\]
+Since $\varepsilon &gt; 0$ is arbitrary, $\mu_n^*(A) + \mu_n^*(B) \le \mu_n^*(A \cup B)$ for all $n \ge N$. Taking the limit as $n \to \infty$ gives
+\[
+  \mu_0^*(A) + \mu_0^*(B) \le \mu_0^*(A \cup B).
+\]
+Hence $\mu_0^*(A \cup B) = \mu_0^*(A) + \mu_0^*(B)$, so $\mu_0^*$ is a metric outer measure. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If $f$ is continuous and non-decreasing on $\mathbb{R}$, and $\mu_f^*$ is the associated Lebesgue–Stieltjes outer measure, then
+\[
+  \mu_f^*(E) = \lambda^*\bigl(f(E)\bigr) \quad \forall E \subseteq \mathbb{R},
+\]
+where $\lambda^*$ is Lebesgue outer measure on $\mathbb{R}$.
+ <span class="ednote"><span class="ednote-lbl">Note:</span> Stated without proof in the handwritten notes.</span></div>
+        </section><section id="carath-eodory-hahn-extension-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Carath\'eodory–Hahn Extension Theorem</span><a class="sec-link" href="#carath-eodory-hahn-extension-theorem" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">08.04.26</span></p>
+<div class="thm-box"><strong>Definition (Finite and $\sigma$-finite Measures).</strong> Let $\mu$ be a measure on a $\sigma$-algebra $\mathcal{M}$ of subsets of $X$.
+
+
+<ul class="note-list"><li>$\mu$ is said to be <em>finite</em> if $\mu(E) &lt; \infty$ for all $E \in \mathcal{M}$.</li><li>$\mu$ is said to be <em>$\sigma$-finite</em> if there exists a countable collection $\{A_i\} \subseteq \mathcal{M}$ such that $X = \bigcup_{i} A_i$ and $\mu(A_i) &lt; \infty$ for all $i$.</li></ul>
+
+
+For example, Lebesgue measure on $\mathbb{R}$ is $\sigma$-finite but not finite.</div>
+<div class="thm-box"><strong>Theorem (Carath\'eodory–Hahn Extension Theorem).</strong> Let $\mu$ be a measure (i.e., countably additive non-negative set function with $\mu(\emptyset) = 0$) defined on an algebra $\mathcal{A}$ of subsets of $X$. Let $\mu^*$ be the outer measure induced by $\mu$ (via Method I), and let $\mathcal{M}$ be the class of all $\mu^*$-measurable sets. Then:
+
+
+<ol class="note-list"><li>The restriction $\bar{\mu}$ of $\mu^*$ to $\mathcal{M}$ is an extension of $\mu$ (i.e., $\mathcal{A} \subseteq \mathcal{M}$ and $\bar{\mu}(E) = \mu(E)$ for all $E \in \mathcal{A}$).</li><li>If $\mu$ is $\sigma$-finite and $\mathcal{B}$ is a $\sigma$-algebra such that $\mathcal{A} \subseteq \mathcal{B} \subseteq \mathcal{M}$, then $\bar{\mu}$ is the unique extension of $\mu$ to a measure on $\mathcal{B}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> Since $\mathcal{A}$ is an algebra and $\mu$ is additive on $\mathcal{A}$, our earlier theorem shows that $\mathcal{A} \subseteq \mathcal{M}$. Also, since $\mu$ is countably additive on $\mathcal{A}$, $\mu^*(E) = \mu(E)$ for all $E \in \mathcal{A}$. (Indeed, $\mu^*(E) \le \mu(E)$ trivially; conversely, if $E \subseteq \bigcup A_i$ with $A_i \in \mathcal{A}$, countable subadditivity gives $\mu(E) \le \sum \mu(A_i)$, so $\mu(E) \le \mu^*(E)$.) Since $\bar{\mu}$ is the restriction of $\mu^*$ to $\mathcal{M}$, we have
+\[
+  \bar{\mu}(E) = \mu^*(E) = \mu(E) \quad \forall E \in \mathcal{A}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes write “$\mu(E) = \bar{\mu}(E)\ \forall E \in \mathcal{M}$” as a slip for $\forall E \in \mathcal{A}$.</span>
+
+ 
+<strong>(ii)</strong> Let $\lambda$ be any measure on $\mathcal{B}$ which is an extension of $\mu$ to $\mathcal{B}$. Let $E \in \mathcal{B}$ be arbitrary, and let $\{A_i\} \subseteq \mathcal{A}$ be any countable collection such that $E \subseteq \bigcup_{i} A_i$. Then
+\[
+  \lambda(E) \le \sum_{i} \lambda(A_i) = \sum_{i} \mu(A_i).
+\]
+Taking the infimum over all such countable collections $\{A_i\} \subseteq \mathcal{A}$ yields
+$$
+  \lambda(E) \le \inf\!\left\{ \sum_{i} \mu(A_i) \right\} = \mu^*(E) = \bar{\mu}(E) \quad \forall E \in \mathcal{B}. \tag{a}
+$$
+
+To prove the opposite inequality, consider first the special case where there exists $A \in \mathcal{A}$ such that $E \subseteq A$ and $\mu(A) &lt; \infty$. Since $A \in \mathcal{A} \subseteq \mathcal{B}$, $E \in \mathcal{B}$, and $\mathcal{B}$ is a $\sigma$-algebra, we have $A \setminus E \in \mathcal{B}$. By <span class="eqref">(ch ext 1)</span>, $\lambda(A \setminus E) \le \mu^*(A \setminus E)$. Also,
+\[
+  \lambda(E) + \lambda(A \setminus E) = \lambda(A) = \mu(A) = \mu^*(A) = \bar{\mu}(A) = \bar{\mu}(E) + \bar{\mu}(A \setminus E) = \mu^*(E) + \mu^*(A \setminus E).
+\]
+Since $\mu(A) &lt; \infty$, the terms $\lambda(A \setminus E)$ and $\mu^*(A \setminus E)$ are finite; using $\lambda(A \setminus E) \le \mu^*(A \setminus E)$, we obtain
+$$
+  \mu^*(E) \le \lambda(E). \tag{b}
+$$
+From <span class="eqref">(ch ext 1)</span> and <span class="eqref">(ch ext 2)</span>, in this special case $\lambda(E) = \mu^*(E) = \bar{\mu}(E)$.
+
+For the general case, since $\mu$ is $\sigma$-finite, there exists a countable collection $\{A_i\} \subseteq \mathcal{A}$ such that $X = \bigcup_{i=1}^{\infty} A_i$ and $\mu(A_i) &lt; \infty$ for all $i = 1, 2, \ldots$. Since $\mathcal{A}$ is an algebra, by disjointification there exists a pairwise disjoint collection $\{B_i\} \subseteq \mathcal{A}$ such that $B_i \subseteq A_i$ for all $i$ and $\bigcup_{i=1}^{\infty} B_i = \bigcup_{i=1}^{\infty} A_i = X$. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write “disjoint collection $A_i$ s.t. $B_i \subseteq A_i$”.</span>
+
+For each $i$, we have $E \cap B_i \subseteq B_i \in \mathcal{A}$, $E \cap B_i \in \mathcal{B}$, and $\mu(B_i) \le \mu(A_i) &lt; \infty$. By the special case above,
+\[
+  \lambda(E \cap B_i) = \bar{\mu}(E \cap B_i) \quad \forall i.
+\]
+Hence, by countable additivity of $\lambda$ and $\bar{\mu}$,
+$$\begin{aligned}
+  \lambda(E) &amp;= \lambda(E \cap X) = \lambda\!\left(E \cap \bigcup_{i} B_i\right) = \lambda\!\left(\bigcup_{i} (E \cap B_i)\right) = \sum_{i} \lambda(E \cap B_i) \\
+             &amp;= \sum_{i} \bar{\mu}(E \cap B_i) = \bar{\mu}\!\left(\bigcup_{i} (E \cap B_i)\right) = \bar{\mu}(E \cap X) = \bar{\mu}(E).
+\end{aligned}$$
+Since $E \in \mathcal{B}$ was arbitrary, $\lambda = \bar{\mu}$. <span class="qed">□</span></div>
+        </section><section id="signed-measures-hahn-and-jordan-decompositions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Signed Measures, Hahn and Jordan Decompositions</span><a class="sec-link" href="#signed-measures-hahn-and-jordan-decompositions" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">17.04.26</span></p>
+<div class="thm-box"><strong>Definition (Signed Measure).</strong> Let $(X, \mathcal{A})$ be a measurable space and let $\mu : \mathcal{A} \to \overline{\mathbb{R}}$ be a set function defined on $\mathcal{A}$ such that:
+
+
+<ol class="note-list"><li>$\mu(\emptyset) = 0$;</li><li>$\mu$ assumes at most one of the values $+\infty$ and $-\infty$;</li><li>for every sequence of pairwise disjoint measurable sets $\{E_n\}_{n=1}^{\infty} \subseteq \mathcal{A}$,
+  \[
+    \mu\!\left(\bigcup_{n=1}^{\infty} E_n\right) = \sum_{n=1}^{\infty} \mu(E_n).
+  \]</li></ol>
+
+
+A set function $\mu$ satisfying these conditions is called a <em>signed measure</em>. Clearly, every measure is a signed measure.</div>
+<div class="thm-box"><strong>Remark.</strong> Condition (ii) suffices to avoid the indeterminate form $\infty - \infty$. In condition (iii), the right-hand side is <em>absolutely convergent</em> if $\mu(\bigcup E_n)$ is finite, and <em>properly divergent</em> if $\mu(\bigcup E_n)$ is infinite. This is necessary because $\bigcup E_n$ does not depend on the rearrangement of the sets $E_n$, whereas a series $\sum \mu(E_n)$ is invariant under rearrangement only when it is absolutely convergent or properly divergent.</div>
+<div class="thm-box"><strong>Definition (Positive and Negative Sets).</strong> Let $\mu$ be a signed measure on a measurable space $(X, \mathcal{A})$.
+
+
+<ul class="note-list"><li>A set $E$ is called a <em>positive set</em> with respect to $\mu$ if $E \in \mathcal{A}$ and $\mu(F) \ge 0$ whenever $F \in \mathcal{A}$ and $F \subseteq E$.</li><li>Similarly, a set $E$ is called a <em>negative set</em> with respect to $\mu$ if $E \in \mathcal{A}$ and $\mu(F) \le 0$ whenever $F \in \mathcal{A}$ and $F \subseteq E$.</li></ul></div>
+<div class="thm-box"><strong>Lemma.</strong> The union of a countable sequence of positive sets is a positive set. Also, the union of a countable sequence of negative sets is a negative set.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $\mu_1$ and $\mu_2$ be two measures on the same measurable space $(X, \mathcal{A})$ such that at least one of $\mu_1$ and $\mu_2$ is finite. Then $\mu = \mu_1 - \mu_2$ is a signed measure.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The first two conditions of a signed measure are obvious (since $\mu_1(\emptyset) - \mu_2(\emptyset) = 0$, and at most one of $\mu_1, \mu_2$ can assume $\infty$). For the third condition, let $\{E_i\}_{i=1}^{\infty}$ be a sequence of pairwise disjoint measurable sets.
+
+<em>Case 1:</em> Suppose both $\mu_1$ and $\mu_2$ are finite. Then
+\[
+  \sum_{i=1}^{\infty} |\mu(E_i)| \le \sum_{i=1}^{\infty} \mu_1(E_i) + \sum_{i=1}^{\infty} \mu_2(E_i) = \mu_1\!\left(\bigcup E_i\right) + \mu_2\!\left(\bigcup E_i\right) &lt; \infty,
+\]
+so $\sum_{i=1}^{\infty} \mu(E_i)$ is absolutely convergent. Hence
+\[
+  \sum_{i=1}^{\infty} \mu(E_i)
+  = \lim_{N\to\infty} \sum_{i=1}^{N} \bigl\{\mu_1(E_i) - \mu_2(E_i)\bigr\}
+  = \sum_{i=1}^{\infty} \mu_1(E_i) - \sum_{i=1}^{\infty} \mu_2(E_i)
+  = \mu_1\!\left(\bigcup E_i\right) - \mu_2\!\left(\bigcup E_i\right)
+  = \mu\!\left(\bigcup E_i\right).
+\]
+
+<em>Case 2:</em> Suppose $\mu_1$ is infinite (so $\mu_2$ is finite) and $\mu_1(\bigcup E_i) = \infty$. Then $\mu(\bigcup E_i) = \infty$ and $\sum_{i=1}^{\infty} \mu_1(E_i) = \infty$. Since $\sum_{i=1}^{\infty} \mu_2(E_i) = \mu_2(\bigcup E_i) &lt; \infty$, we have $\sum_{i=1}^{\infty} \mu(E_i) = \infty = \mu(\bigcup E_i)$. (Similarly, if $\mu_1(\bigcup E_i) &lt; \infty$, Case 1 applies to the sets $E_i$.)
+
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes mention a single $i \in \mathbb{N}$ with $\mu_1(E_i) = \infty$; more generally, $\mu_1(\bigcup E_i) = \sum \mu_1(E_i) = \infty$ could also arise from a divergent sum of finite values, and the same conclusion holds because $\sum \mu_2(E_i) &lt; \infty$.</span>
+
+<em>Case 3:</em> Similarly, if $\mu_2$ is infinite (so $\mu_1$ is finite) and $\mu_2(\bigcup E_i) = \infty$, then $\mu(\bigcup E_i) = -\infty = \sum_{i=1}^{\infty} \mu(E_i)$. This completes the proof. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (Key Lemma for Hahn Decomposition).</strong> Let $\mu$ be a signed measure on $(X, \mathcal{A})$, and let $E \in \mathcal{A}$ be such that $0 &lt; \mu(E) &lt; \infty$. Then there exists a positive set $A \subseteq E$ such that $\mu(A) &gt; 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $E$ is itself a positive set, take $A = E$ and the result follows.
+
+Suppose $E$ is not a positive set. Then $E$ contains measurable subsets of negative measure. Let $n_1$ be the smallest positive integer such that there exists a measurable set $E_1 \subseteq E$ with $\mu(E_1) &lt; -\frac{1}{n_1}$. Since $\mu(E) &gt; 0$, we must have $E \setminus E_1 \ne \emptyset$. If $E \setminus E_1$ is a positive set, take $A = E \setminus E_1$ and the result follows (since $\mu(A) = \mu(E) - \mu(E_1) &gt; \mu(E) &gt; 0$).
+
+Otherwise, $E \setminus E_1$ is not a positive set, so it contains measurable subsets of negative measure. Let $n_2$ be the smallest positive integer such that there exists a measurable set $E_2 \subseteq E \setminus E_1$ with $\mu(E_2) &lt; -\frac{1}{n_2}$. Clearly $E \setminus (E_1 \cup E_2) \ne \emptyset$. If $E \setminus (E_1 \cup E_2)$ is a positive set, take $A = E \setminus (E_1 \cup E_2)$ and the proof follows. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes reverse the “suppose / otherwise” phrasing here; corrected for clarity.</span>
+
+Proceeding inductively, if the process does not terminate at a finite step, we obtain a sequence of positive integers $\{n_k\}$ and pairwise disjoint measurable sets $\{E_k\}$ such that
+\[
+  E_k \subseteq E \setminus \bigcup_{i=1}^{k-1} E_i \qquad \text{and} \qquad \mu(E_k) &lt; -\frac{1}{n_k},
+\]
+where $n_k$ is the smallest positive integer having this property. Put
+\[
+  A = E \setminus \bigcup_{i=1}^{\infty} E_i.
+\]
+Since the sets $E_i$ are pairwise disjoint and $E = A \cup \bigcup_{i=1}^{\infty} E_i$, we have
+\[
+  \mu(E) = \mu(A) + \sum_{i=1}^{\infty} \mu(E_i).
+\]
+Since $\mu(E_i) &lt; 0$ for all $i$ and $\mu(E) &gt; 0$, it follows that $\mu(A) &gt; 0$ (indeed, $\mu(A) \ge \mu(E) &gt; 0$).
+
+It remains to show that $A$ is a positive set. Since $\mu(E_k) &lt; -\frac{1}{n_k}$ for all $k$, we have $|\mu(E_k)| &gt; \frac{1}{n_k}$. Because $\mu(E)$ is finite and $\mu(E) = \mu(A) + \sum_{k=1}^{\infty} \mu(E_k)$, the series $\sum_{k=1}^{\infty} |\mu(E_k)|$ is convergent. By comparison, $\sum_{k=1}^{\infty} \frac{1}{n_k}$ is convergent, which implies $n_k \to \infty$ as $k \to \infty$.
+
+Let $\varepsilon &gt; 0$ be arbitrary. Then there exists $k_0 \in \mathbb{N}$ such that $\frac{1}{n_{k_0} - 1} &lt; \varepsilon$. (If $n_{k_0} = 1$, choose a larger $k_0$ so that $n_{k_0} \ge 2$.) Since
+\[
+  A \subseteq E \setminus \bigcup_{i=1}^{k_0 - 1} E_i,
+\]
+$A$ cannot contain any measurable subset of measure less than $-\frac{1}{n_{k_0} - 1}$, because $n_{k_0}$ is the smallest positive integer having this property. Since $-\varepsilon &lt; -\frac{1}{n_{k_0} - 1}$, $A$ contains no measurable subset of measure less than $-\varepsilon$. As $\varepsilon &gt; 0$ is arbitrary, $A$ contains no measurable subset of negative measure. Thus $A$ is a positive set with $\mu(A) &gt; 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Hahn Decomposition Theorem).</strong> Let $\mu$ be a signed measure on a measurable space $(X, \mathcal{A})$. Then there exist a positive set $A$ and a negative set $B$ such that
+\[
+  A \cup B = X \qquad \text{and} \qquad A \cap B = \emptyset.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose that $\mu$ does not assume $+\infty$ (the proof when $\mu$ does not assume $-\infty$ is similar, by considering $-\mu$). Let
+\[
+  \lambda = \sup \{ \mu(A) : A \text{ is a positive set} \}.
+\]
+Since $\emptyset$ is a positive set with $\mu(\emptyset) = 0$, we have $\lambda \ge 0$. Choose a sequence $\{A_i\}_{i=1}^{\infty}$ of positive sets such that
+\[
+  \lambda = \lim_{i\to\infty} \mu(A_i).
+\]
+By the earlier lemma (the union of a sequence of positive sets is a positive set),
+\[
+  A = \bigcup_{i=1}^{\infty} A_i
+\]
+is a positive set, so $\lambda \ge \mu(A)$. On the other hand, since $A \setminus A_i \subseteq A$ and $A$ is positive, $\mu(A \setminus A_i) \ge 0$, whence
+\[
+  \mu(A) = \mu(A_i) + \mu(A \setminus A_i) \ge \mu(A_i) \quad \forall i.
+\]
+Taking the limit as $i \to \infty$ gives $\mu(A) \ge \lim_{i\to\infty} \mu(A_i) = \lambda$. Hence $\lambda = \mu(A)$, and since $\mu$ does not assume $+\infty$, we have $0 \le \lambda &lt; \infty$. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write $0 &lt; \lambda &lt; \infty$; strictly $\lambda = 0$ is possible if $X$ is a negative set.</span>
+
+Let $B = X \setminus A$. We claim that $B$ is a negative set. Suppose for the sake of contradiction that $B$ is not negative; then there exists $E \in \mathcal{A}$ with $E \subseteq B$ and $\mu(E) &gt; 0$. Since $\mu$ does not assume $+\infty$, we have $0 &lt; \mu(E) &lt; \infty$. By the Key Lemma, there exists a positive set $E_1 \subseteq E$ such that $\mu(E_1) &gt; 0$. Now $A$ and $E_1$ are disjoint positive sets, so $A \cup E_1$ is a positive set, and
+\[
+  \lambda \ge \mu(A \cup E_1) = \mu(A) + \mu(E_1) = \lambda + \mu(E_1).
+\]
+This implies $\mu(E_1) \le 0$ (since $\lambda$ is finite), a contradiction. Hence $B$ is a negative set, and $X = A \cup B$ with $A \cap B = \emptyset$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/real-analysis-ii-sray-msc-sem-iv_fig3.svg" alt="Schematic of a Hahn decomposition (A, B) of X with respect to a signed measure ." width="273" height="123" loading="lazy" decoding="async"><figcaption>Schematic of a Hahn decomposition $(A, B)$ of $X$ with respect to a signed measure $\mu$.</figcaption></figure>
+  
+<div class="thm-box"><strong>Remark (Non-Uniqueness of Hahn Decomposition).</strong> The partition of $X$ into a positive set $A$ and a negative set $B$ is called a <em>Hahn decomposition</em> of $X$ with respect to $\mu$, written $(A, B)$. It is <em>not unique</em>: if $E \in \mathcal{A}$ is both a positive set and a negative set (i.e., a set with $\mu$-measure zero for all its measurable subsets), then $(A \cup E, B \setminus E)$ and $(A \setminus E, B \cup E)$ are also Hahn decompositions. Hence a Hahn decomposition is unique up to sets of $\mu$-measure zero (null sets).</div>
+<div class="thm-box"><strong>Definition (Mutually Singular Measures).</strong> Let $\mu_1$ and $\mu_2$ be two measures on the same measurable space $(X, \mathcal{A})$. Then $\mu_1$ and $\mu_2$ are said to be <em>mutually singular</em>, written $\mu_1 \perp \mu_2$, if there exist measurable sets $A, B \in \mathcal{A}$ such that
+\[
+  A \cup B = X, \qquad A \cap B = \emptyset, \qquad \text{and} \qquad \mu_1(A) = \mu_2(B) = 0.
+\]</div>
+<div class="thm-box"><strong>Remark.</strong> A mutually singular pair $(\mu_1, \mu_2)$ (with at least one finite) determines a Hahn decomposition with respect to the signed measure $\mu = \mu_1 - \mu_2$. Indeed, if $E \subseteq A$ is measurable, then $\mu_1(E) = 0$, so
+\[
+  \mu(E) = \mu_1(E) - \mu_2(E) = -\mu_2(E) \le 0.
+\]
+Therefore $A$ is a <em>negative</em> set, and similarly $B$ is a <em>positive</em> set. Hence $(B, A)$ is a Hahn decomposition of $X$ with respect to $\mu = \mu_1 - \mu_2$. <span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes have a clerical slip writing “$A$ is a $+$ve set” instead of “$A$ is a $-$ve set”, and “$\mu_1 = \mu_2$” instead of “$\mu_1 - \mu_2$”.</span>
+
+In the previous theorem we saw that if $\mu_1$ and $\mu_2$ are two measures with at least one finite, then $\mu_1 - \mu_2$ is a signed measure. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten notes write “$\mu_1$ and $\mu_2$ are also a sign measure”.</span> This prompts the question: can every signed measure be decomposed in this way?</div>
+<p><span class="note-date">06.05.26</span></p>
+<div class="thm-box"><strong>Theorem (Jordan Decomposition Theorem).</strong> Let $\mu$ be a signed measure on a measurable space $(X, \mathcal{A})$. Then there exist two mutually singular measures $\mu^+$ and $\mu^-$ on $(X, \mathcal{A})$, at least one of which is finite, such that
+\[
+  \mu = \mu^+ - \mu^-.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(A, B)$ be a Hahn decomposition of $X$ with respect to $\mu$. For each $E \in \mathcal{A}$, define
+\[
+  \mu^+(E) = \mu(A \cap E) \qquad \text{and} \qquad \mu^-(E) = -\mu(B \cap E).
+\]
+Since $A$ is a positive set and $B$ is a negative set, both $\mu^+$ and $\mu^-$ are non-negative, vanish at $\emptyset$, and are countably additive; hence $\mu^+$ and $\mu^-$ are measures on $(X, \mathcal{A})$.
+
+Clearly,
+\[
+  \mu^+(B) = \mu(A \cap B) = \mu(\emptyset) = 0 \qquad \text{and} \qquad \mu^-(A) = -\mu(B \cap A) = -\mu(\emptyset) = 0.
+\]
+Since $A \cup B = X$ and $A \cap B = \emptyset$, it follows that $\mu^+ \perp \mu^-$.
+
+Moreover, at least one of $\mu^+$ and $\mu^-$ is finite: if both were infinite, we would have
+$$\begin{aligned}
+  \infty &amp;= \mu^+(X) = \mu^+(A) + \mu^+(B) = \mu^+(A) = \mu(A), \\
+  \infty &amp;= \mu^-(X) = \mu^-(A) + \mu^-(B) = \mu^-(B) = -\mu(B),
+\end{aligned}$$
+meaning $\mu(A) = +\infty$ and $\mu(B) = -\infty$, which is a contradiction since $\mu$ can assume at most one of $+\infty$ and $-\infty$.
+
+Finally, for any $E \in \mathcal{A}$,
+\[
+  \mu^+(E) - \mu^-(E) = \mu(A \cap E) + \mu(B \cap E) = \mu\bigl((A \cap E) \cup (B \cap E)\bigr) = \mu(E).
+\]
+Hence $\mu = \mu^+ - \mu^-$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Uniqueness of Jordan Decomposition).</strong> The Jordan decomposition of a signed measure is unique.
+ <span class="ednote"><span class="ednote-lbl">Note:</span> Stated without proof on the final page (p. 40) of the handwritten notes.</span></div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

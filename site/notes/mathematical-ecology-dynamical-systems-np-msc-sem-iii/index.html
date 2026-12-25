@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Mathematical Ecology Dynamical Systems · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Mathematical Ecology Dynamical Systems: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Mathematical Modeling and the Malthus Model, Modeling Workflow, Different Frameworks, Single-Species Model (Malthus Model), 1D Linear Stability Analysis, The Logistic Model.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/mathematical-ecology-dynamical-systems-np-msc-sem-iii/">
+<meta property="og:title" content="Mathematical Ecology Dynamical Systems · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Mathematical Ecology Dynamical Systems: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Mathematical Modeling and the Malthus Model, Modeling Workflow, Different Frameworks, Single-Species Model (Malthus Model), 1D Linear Stability Analysis, The Logistic Model.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/mathematical-ecology-dynamical-systems-np-msc-sem-iii/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mathematical Ecology Dynamical Systems · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Mathematical Ecology Dynamical Systems", "url": "https://vbmath.pages.dev/notes/mathematical-ecology-dynamical-systems-np-msc-sem-iii/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Differential equations", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="mathematical-ecology-dynamical-systems-np-msc-sem-iii">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=3">M.Sc. · Semester III</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(60)</span></summary><ol><li class="toc-l2"><a href="#mathematical-modeling-and-the-malthus-model"><span class="toc-num">1</span><span>Mathematical Modeling and the Malthus Model</span></a></li><li class="toc-l3"><a href="#modeling-workflow"><span class="toc-num">1.1</span><span>Modeling Workflow</span></a></li><li class="toc-l3"><a href="#different-frameworks"><span class="toc-num">1.2</span><span>Different Frameworks</span></a></li><li class="toc-l3"><a href="#single-species-model-malthus-model"><span class="toc-num">1.3</span><span>Single-Species Model (Malthus Model)</span></a></li><li class="toc-l2"><a href="#1d-linear-stability-analysis"><span class="toc-num">2</span><span>1D Linear Stability Analysis</span></a></li><li class="toc-l2"><a href="#the-logistic-model"><span class="toc-num">3</span><span>The Logistic Model</span></a></li><li class="toc-l3"><a href="#assumptions-and-formulation"><span class="toc-num">3.1</span><span>Assumptions and Formulation</span></a></li><li class="toc-l3"><a href="#analytical-solution"><span class="toc-num">3.2</span><span>Analytical Solution</span></a></li><li class="toc-l3"><a href="#dynamical-system-analysis-of-the-logistic-model"><span class="toc-num">3.3</span><span>Dynamical System Analysis of the Logistic Model</span></a></li><li class="toc-l2"><a href="#one-dimensional-bifurcations"><span class="toc-num">4</span><span>One-Dimensional Bifurcations</span></a></li><li class="toc-l3"><a href="#saddle-node-tangential-bifurcation"><span class="toc-num">4.1</span><span>Saddle-Node (Tangential) Bifurcation</span></a></li><li class="toc-l3"><a href="#transcritical-bifurcation"><span class="toc-num">4.2</span><span>Transcritical Bifurcation</span></a></li><li class="toc-l3"><a href="#supercritical-pitchfork-bifurcation"><span class="toc-num">4.3</span><span>Supercritical Pitchfork Bifurcation</span></a></li><li class="toc-l3"><a href="#homework-1-3-reverse-subcritical-1d-bifurcations"><span class="toc-num">4.4</span><span>Homework 1–3: Reverse/Subcritical 1D Bifurcations</span></a></li><li class="toc-l2"><a href="#the-harvest-model-and-maximum-sustainable-yield"><span class="toc-num">5</span><span>The Harvest Model and Maximum Sustainable Yield</span></a></li><li class="toc-l3"><a href="#equilibrium-points-and-stability"><span class="toc-num">5.1</span><span>Equilibrium Points and Stability</span></a></li><li class="toc-l3"><a href="#analytical-solution-2"><span class="toc-num">5.2</span><span>Analytical Solution</span></a></li><li class="toc-l3"><a href="#sustainable-yield-at-equilibrium-msy"><span class="toc-num">5.3</span><span>Sustainable Yield at Equilibrium (MSY)</span></a></li><li class="toc-l2"><a href="#the-allee-effect-migration-and-bistability"><span class="toc-num">6</span><span>The Allee Effect, Migration, and Bistability</span></a></li><li class="toc-l3"><a href="#stability-analysis-thetak"><span class="toc-num">6.1</span><span>Stability Analysis ($\theta &lt; K$)</span></a></li><li class="toc-l3"><a href="#migration"><span class="toc-num">6.2</span><span>Migration</span></a></li><li class="toc-l3"><a href="#bistability-and-basins-of-attraction"><span class="toc-num">6.3</span><span>Bistability and Basins of Attraction</span></a></li><li class="toc-l3"><a href="#strong-allee-model-with-emigration"><span class="toc-num">6.4</span><span>Strong Allee Model with Emigration</span></a></li><li class="toc-l3"><a href="#analytical-solution-of-the-strong-allee-equation"><span class="toc-num">6.5</span><span>Analytical Solution of the Strong Allee Equation</span></a></li><li class="toc-l2"><a href="#discrete-maps-fibonacci-sequence-and-linear-models"><span class="toc-num">7</span><span>Discrete Maps, Fibonacci Sequence, and Linear Models</span></a></li><li class="toc-l3"><a href="#fibonacci-series-and-rabbit-problem"><span class="toc-num">7.1</span><span>Fibonacci Series and Rabbit Problem</span></a></li><li class="toc-l3"><a href="#linear-map-x-n-1"><span class="toc-num">7.2</span><span>Linear Map $x_{n+1</span></a></li><li class="toc-l3"><a href="#affine-map-x-n-1"><span class="toc-num">7.3</span><span>Affine Map $x_{n+1</span></a></li><li class="toc-l3"><a href="#discrete-malthus-model-and-euler-discretization"><span class="toc-num">7.4</span><span>Discrete Malthus Model and Euler Discretization</span></a></li><li class="toc-l3"><a href="#euler-discretized-logistic-model"><span class="toc-num">7.5</span><span>Euler-Discretized Logistic Model</span></a></li><li class="toc-l2"><a href="#bifurcations-in-1d-discrete-systems"><span class="toc-num">8</span><span>Bifurcations in 1D Discrete Systems</span></a></li><li class="toc-l3"><a href="#discrete-saddle-node-bifurcation-x-n-1"><span class="toc-num">8.1</span><span>Discrete Saddle-Node Bifurcation: $x_{n+1</span></a></li><li class="toc-l3"><a href="#discrete-transcritical-bifurcation-x-n-1"><span class="toc-num">8.2</span><span>Discrete Transcritical Bifurcation: $x_{n+1</span></a></li><li class="toc-l3"><a href="#discrete-pitchfork-bifurcation-x-n-1"><span class="toc-num">8.3</span><span>Discrete Pitchfork Bifurcation: $x_{n+1</span></a></li><li class="toc-l2"><a href="#assignment-1-problems-continuous-and-discrete"><span class="toc-num">9</span><span>Assignment–1 Problems (Continuous and Discrete)</span></a></li><li class="toc-l2"><a href="#cobweb-diagrams-for-x-n-1"><span class="toc-num">10</span><span>Cobweb Diagrams for $x_{n+1</span></a></li><li class="toc-l3"><a href="#case-i-0a1-monotonic-convergence"><span class="toc-num">10.1</span><span>Case I: $0 &lt; a &lt; 1$ (Monotonic Convergence)</span></a></li><li class="toc-l3"><a href="#case-ii-1a0-oscillatory-convergence"><span class="toc-num">10.2</span><span>Case II: $-1 &lt; a &lt; 0$ (Oscillatory Convergence)</span></a></li><li class="toc-l3"><a href="#case-iii-a1-monotonic-divergence"><span class="toc-num">10.3</span><span>Case III: $a &gt; 1$ (Monotonic Divergence)</span></a></li><li class="toc-l3"><a href="#case-iv-a1-oscillatory-divergence"><span class="toc-num">10.4</span><span>Case IV: $a &lt; -1$ (Oscillatory Divergence)</span></a></li><li class="toc-l3"><a href="#case-v-a1"><span class="toc-num">10.5</span><span>Case V: $a = 1$</span></a></li><li class="toc-l3"><a href="#case-vi-a1-period-2-cycle"><span class="toc-num">10.6</span><span>Case VI: $a = -1$ (Period-2 Cycle)</span></a></li><li class="toc-l2"><a href="#flip-bifurcation-logistic-map-and-discrete-modeling"><span class="toc-num">11</span><span>Flip Bifurcation, Logistic Map, and Discrete Modeling</span></a></li><li class="toc-l3"><a href="#logistic-map-x-n-1"><span class="toc-num">11.1</span><span>Logistic Map: $x_{n+1</span></a></li><li class="toc-l3"><a href="#discrete-population-modeling"><span class="toc-num">11.2</span><span>Discrete Population Modeling</span></a></li><li class="toc-l2"><a href="#linearization-jacobian-and-trace-determinant-diagram"><span class="toc-num">12</span><span>Linearization, Jacobian, and Trace–Determinant Diagram</span></a></li><li class="toc-l3"><a href="#trace-determinant-td-stability-diagram"><span class="toc-num">12.1</span><span>Trace–Determinant $(T, D)$ Stability Diagram</span></a></li><li class="toc-l3"><a href="#linear-examples"><span class="toc-num">12.2</span><span>Linear Examples</span></a></li><li class="toc-l2"><a href="#competition-model-rabbits-vs-sheep"><span class="toc-num">13</span><span>Competition Model: “Rabbits vs. Sheep”</span></a></li><li class="toc-l3"><a href="#nullclines-and-phase-plane-rabbits-vs-sheep"><span class="toc-num">13.1</span><span>Nullclines and Phase Plane (Rabbits vs. Sheep)</span></a></li><li class="toc-l3"><a href="#exam-competition-examples"><span class="toc-num">13.2</span><span>Exam Competition Examples</span></a></li><li class="toc-l2"><a href="#predator-prey-models"><span class="toc-num">14</span><span>Predator–Prey Models</span></a></li><li class="toc-l3"><a href="#lotka-volterra-predator-prey-model"><span class="toc-num">14.1</span><span>Lotka–Volterra Predator–Prey Model</span></a></li><li class="toc-l3"><a href="#first-integral-exact-phase-curve-equation"><span class="toc-num">14.2</span><span>First Integral (Exact Phase-Curve Equation)</span></a></li><li class="toc-l3"><a href="#linearized-harmonic-oscillation-around-mcab"><span class="toc-num">14.3</span><span>Linearized Harmonic Oscillation Around $(m/c, a/b)$</span></a></li><li class="toc-l3"><a href="#logistic-prey-predator-prey-model"><span class="toc-num">14.4</span><span>Logistic-Prey Predator–Prey Model</span></a></li><li class="toc-l3"><a href="#nullclines-and-2d-transcritical-bifurcation"><span class="toc-num">14.5</span><span>Nullclines and 2D Transcritical Bifurcation</span></a></li><li class="toc-l2"><a href="#model-formulation-fixed-points-and-stability"><span class="toc-num">15</span><span>Model Formulation, Fixed Points, and Stability</span></a></li><li class="toc-l3"><a href="#fixed-points"><span class="toc-num">15.1</span><span>Fixed Points</span></a></li><li class="toc-l3"><a href="#stability-analysis-of-e0-and-e1"><span class="toc-num">15.2</span><span>Stability Analysis of $E_0$ and $E_1$</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester III · Differential equations</div>
+<h1>Mathematical Ecology Dynamical Systems</h1>
+<p class="note-meta">60 sections · 34 figures · about 32 min read · Source: NP</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1YV9_8wYBC3NB127uoKAhF2mlKNJsWWnL/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=3#msc.mmo31_a4_a5">MMO31 (A4/A5) · Differential Equations in Ecology / Ecological Systems-I</a></div></div>
+</header>
+<div class="note-body">
+<section id="mathematical-modeling-and-the-malthus-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Mathematical Modeling and the Malthus Model</span><a class="sec-link" href="#mathematical-modeling-and-the-malthus-model" aria-label="Link to this section">#</a></h2>
+          <p><span class="boxed">
+<strong>Editorial Scope:</strong> Complete page-by-page transcription of the 61-page handwritten M.Sc. Special Paper notebook covering 1D continuous models and bifurcations (pp. 1–20), 1D discrete dynamical systems, bifurcations, and cobweb diagrams (pp. 21–42), 2D continuous dynamical systems and ecological models (pp. 43–58), and the 1D discrete Allee–migration model (pp. 59–61). All diagrams are redrawn in native TikZ. Minor Bengali margin remarks are translated into English, and obvious handwritten clerical slips are flagged with brief <em>Clerical Note</em> remarks.
+</span></p>
+<h4 class="note-h3 part-h">1D Continuous Models and Bifurcations</h4><p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+        </section><section id="modeling-workflow" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Modeling Workflow</span><a class="sec-link" href="#modeling-workflow" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>Real-world problem</li><li>Make assumptions</li><li>Formulate the mathematical problem</li><li>Solve it mathematically (Analytic solution, Numerical solution, Dynamical system analysis)</li><li>Interpret the solution</li></ul>
+        </section><section id="different-frameworks" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Different Frameworks</span><a class="sec-link" href="#different-frameworks" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>Continuous-time modeling</li><li>Discrete-time modeling</li></ul>
+        </section><section id="single-species-model-malthus-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Single-Species Model (Malthus Model)</span><a class="sec-link" href="#single-species-model-malthus-model" aria-label="Link to this section">#</a></h3>
+          <p>Let $x(t)$ denote the population size at time $t$, with per-capita birth rate $b$ and per-capita death rate $c$:
+\[
+  \frac{dx}{dt} = (\underbrace{b}_{\text{birth rate}} - \underbrace{c}_{\text{death rate}})x.
+\]
+Setting $r = b - c$ (net per-capita growth rate):
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= rx \\
+  \implies \frac{dx}{x} &amp;= r\,dt \\
+  \implies \ln x &amp;= rt + C \\
+  \implies x &amp;= c\,e^{rt}.
+\end{aligned}$$
+Using the initial condition $x(0) = x_0$, we obtain the exact solution:
+\[
+  \boxed{x(t) = x_0 e^{rt}.}
+\]
+Qualitative behavior:</p>
+<ul class="note-list"><li>When $r &lt; 0$: $x \to 0$ as $t \to \infty$ (population decreases and goes to extinction).</li><li>When $r = 0$: $x = x_0$ for all $t$ (population remains constant).</li><li>When $r &gt; 0$: $x \to \infty$ as $t \to \infty$ (population increases and goes to infinity).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig1.svg" alt="Figure 1 in Mathematical Ecology Dynamical Systems" width="640" height="159" loading="lazy" decoding="async"></figure></section><section id="1d-linear-stability-analysis" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">1D Linear Stability Analysis</span><a class="sec-link" href="#1d-linear-stability-analysis" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span></p>
+<p>Consider a general one-dimensional autonomous dynamical system:
+$$
+  \frac{dx}{dt} = f(x). 
+$$
+Let $x^*$ be an equilibrium point, so that $f(x^*) = 0$. Introduce a small perturbation $h(t)$ about $x^*$:
+\[
+  x(t) = x^* + h(t).
+\]
+Substituting into <span class="eqref">(1d sys)</span>:
+$$\begin{aligned}
+  \frac{d(x^* + h(t))}{dt} &amp;= f(x^* + h(t)) \\
+  \implies \frac{dx^*}{dt} + \frac{dh}{dt} &amp;= f(x^*) + h f'(x^*) + \frac{h^2}{2!} f''(x^*) + \cdots \\
+  \implies \frac{dh}{dt} &amp;= h f'(x^*) + O(h^2).
+\end{aligned}$$
+Dropping higher-order terms gives the linearized equation $\dfrac{dh}{dt} = h f'(x^*)$.</p>
+<ul class="note-list"><li><strong>Case I:</strong> $f'(x^*) &lt; 0$. Let $\alpha = f'(x^*) &lt; 0$. Then
+  \[
+    \frac{dh}{dt} = \alpha h \implies h(t) = c_1 e^{\alpha t}.
+  \]
+  Since $\alpha &lt; 0$, $h(t) \to 0$ as $t \to \infty$, so $x(t) \to x^*$ as $t \to \infty$. Therefore, <strong>$x^*$ is stable</strong>.</li><li><strong>Case II:</strong> $f'(x^*) &gt; 0$. Let $\beta = f'(x^*) &gt; 0$. Then
+  \[
+    \frac{dh}{dt} = \beta h \implies h(t) = c_2 e^{\beta t}.
+  \]
+  Since $\beta &gt; 0$, $h(t) \to \infty$ as $t \to \infty$, so $x(t) \not\to x^*$ as $t \to \infty$. Therefore, <strong>$x^*$ is unstable</strong>.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span>
+Applying this to the Malthus model $\dfrac{dx}{dt} = rx$:
+\[
+  \frac{dx}{dt} = 0 \implies rx = 0 \implies \text{equilibrium point } x^* = 0.
+\]
+Since $f'(x) = r$:</p>
+<ul class="note-list"><li>If $r &lt; 0$: $x^* = 0$ is a <strong>stable</strong> equilibrium point.</li><li>If $r &gt; 0$: $x^* = 0$ is an <strong>unstable</strong> equilibrium point.</li></ul>
+        </section><section id="the-logistic-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">The Logistic Model</span><a class="sec-link" href="#the-logistic-model" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="assumptions-and-formulation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Assumptions and Formulation</span><a class="sec-link" href="#assumptions-and-formulation" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>Resources are limited.</li><li>An increase in population size produces a decrease in fertility and an increase in mortality (intraspecific competition).</li></ul>
+<p>Thus,
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= bx - cx - \underbrace{ex^2}_{\text{intraspecific competition}} \\
+  \implies \frac{dx}{dt} &amp;= rx - ex^2, \qquad r = b - c, \\
+  \implies \frac{dx}{dt} &amp;= rx\!\left(1 - \frac{x}{K}\right), \qquad K = \frac{r}{e} = \frac{b-c}{e}.
+\end{aligned}$$</p>
+        </section><section id="analytical-solution" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Analytical Solution</span><a class="sec-link" href="#analytical-solution" aria-label="Link to this section">#</a></h3>
+          <p>Separating variables:
+\[
+  \frac{dx}{rx\!\left(1 - \frac{x}{K}\right)} = dt \implies \frac{dx}{x(K - x)} = \frac{r}{K}\,dt.
+\]
+Using partial fractions,
+$$\begin{aligned}
+  \frac{1}{K}\left(\frac{dx}{K-x} + \frac{dx}{x}\right) &amp;= \frac{r}{K}\,dt \\
+  \implies \frac{1}{K}\bigl[\ln x - \ln(K-x)\bigr] &amp;= \frac{r}{K}t + C_1 \\
+  \implies \ln\frac{x}{K-x} &amp;= rt + C_2.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The crossed-out intermediate lines on p. 3 of the handwritten notes are omitted. Also, in integrating $\int \frac{dx}{K-x} = -\ln(K-x)$, the resulting sign yields $\ln\frac{x}{K-x} = rt + C_2$ as written correctly at the bottom of p. 3.</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span>
+Continuing from $\ln\frac{x}{K-x} = rt + C_2$:
+$$\begin{aligned}
+  \frac{x}{K-x} &amp;= c_3 e^{rt} \\
+  \implies x &amp;= (K-x)c_3 e^{rt} \\
+  \implies x &amp;= \frac{K c_3 e^{rt}}{1 + c_3 e^{rt}} = \frac{K}{1 + c_3' e^{-rt}}, \qquad c_3' = \frac{1}{c_3}.
+\end{aligned}$$
+Applying the initial condition $t = 0$, $x = x_0$:
+\[
+  x_0 = \frac{K}{1 + c_3'} \implies c_3' = \frac{K}{x_0} - 1.
+\]
+Hence,
+\[
+  \boxed{x(t) = \frac{K}{1 + \left(\frac{K}{x_0} - 1\right)e^{-rt}}.}
+\]
+For $r &gt; 0$, $x(t) \to K$ as $t \to \infty$. A population following the logistic equation approaches a finite limit $K = \frac{b-c}{e}$ (the carrying capacity).</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig2.svg" alt="Figure 2 in Mathematical Ecology Dynamical Systems" width="329" height="192" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span></p>
+        </section><section id="dynamical-system-analysis-of-the-logistic-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Dynamical System Analysis of the Logistic Model</span><a class="sec-link" href="#dynamical-system-analysis-of-the-logistic-model" aria-label="Link to this section">#</a></h3>
+          <p>Let $f(x) = rx\!\left(1 - \frac{x}{K}\right)$. Setting $f(x) = 0$:
+\[
+  rx\!\left(1 - \frac{x}{K}\right) = 0 \implies x_1^* = 0, \qquad x_2^* = K.
+\]
+Differentiating:
+\[
+  f'(x) = r - \frac{2rx}{K}.
+\]</p>
+<ul class="note-list"><li>At $x_1^* = 0$: $f'(x_1^*) = r$. So $x_1^* = 0$ is <strong>stable</strong> if $r &lt; 0$, and <strong>unstable</strong> if $r &gt; 0$.</li><li>At $x_2^* = K$: $f'(x_2^*) = r - 2r = -r$. So $x_2^* = K$ is <strong>stable</strong> if $r &gt; 0$, and <strong>unstable</strong> if $r &lt; 0$.</li></ul>
+        </section><section id="one-dimensional-bifurcations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">One-Dimensional Bifurcations</span><a class="sec-link" href="#one-dimensional-bifurcations" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span></p>
+<p>For $\dfrac{dx}{dt} = rx$, the unique equilibrium is $x^* = 0$ with $f'(x^*) = r$. As the parameter $r$ crosses $0$, the stability of $x^* = 0$ changes from stable ($r &lt; 0$) to unstable ($r &gt; 0$); hence $r = 0$ is a <strong>bifurcation point</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig3.svg" alt="Figure 3 in Mathematical Ecology Dynamical Systems" width="232" height="128" loading="lazy" decoding="async"></figure></section><section id="saddle-node-tangential-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Saddle-Node (Tangential) Bifurcation</span><a class="sec-link" href="#saddle-node-tangential-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the system
+$$
+  \frac{dx}{dt} = \mu - x^2.
+$$
+Equilibrium points satisfy $f(x) = \mu - x^2 = 0 \implies x_{1,2} = \pm\sqrt{\mu}$, and $f'(x) = -2x$.</p>
+<ul class="note-list"><li>For $\mu &lt; 0$: $x_{1,2} = \pm\sqrt{\mu}$ are purely imaginary; <strong>no real equilibrium point exists</strong>.</li><li>For $\mu = 0$: a single half-stable (saddle-node) equilibrium exists at $x^* = 0$.</li><li>For $\mu &gt; 0$: two equilibrium points exist: $x_1 = +\sqrt{\mu}$ with $f'(x_1) = -2\sqrt{\mu} &lt; 0$ (<strong>stable</strong>), and $x_2 = -\sqrt{\mu}$ with $f'(x_2) = 2\sqrt{\mu} &gt; 0$ (<strong>unstable</strong>).</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span></p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig4.svg" alt="Figure 4 in Mathematical Ecology Dynamical Systems" width="281" height="177" loading="lazy" decoding="async"></figure><p>Phase curves $\dot{x} = \mu - x^2$ for representative values of $\mu$:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 0$ ($\mu = -9$: $y = -9 - x^2$)</th><th>$\mu = 0$ ($y = -x^2$)</th><th>$\mu &gt; 0$ ($\mu = 9$: $y = 9 - x^2$)</th></tr><tr><td>@@BLOCK1@@</td><td>@@BLOCK2@@</td><td>@@BLOCK3@@</td></tr></table></div>
+<h4 class="note-h4">Angle of the Flow (Graphical Stability Rule)</h4><p>
+<em>(Translated from the Bengali margin note “Flow-<em>er</em> Angle”: checking the direction of flow along the $x$-axis from the sign of $\dot{x}$.)</em>
+When the curve $\dot{x} = f(x)$ crosses the $x$-axis with negative slope ($f'(x^*)&lt;0$), arrows point inward (stable). When it crosses with positive slope ($f'(x^*)&gt;0$), arrows point outward (unstable).</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig8.svg" alt="Figure 5 in Mathematical Ecology Dynamical Systems" width="395" height="156" loading="lazy" decoding="async"></figure></section><section id="transcritical-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Transcritical Bifurcation</span><a class="sec-link" href="#transcritical-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span>
+Consider the system
+$$
+  \frac{dx}{dt} = \mu x - x^2.
+$$
+Equilibria: $f(x) = x(\mu - x) = 0 \implies x_1 = 0$, $x_2 = \mu$.
+Derivative: $f'(x) = \mu - 2x$.</p>
+<ul class="note-list"><li>At $x_1 = 0$: $f'(x_1) = \mu$. Stable for $\mu &lt; 0$; unstable for $\mu &gt; 0$.</li><li>At $x_2 = \mu$: $f'(x_2) = -\mu$. Unstable for $\mu &lt; 0$; stable for $\mu &gt; 0$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig9.svg" alt="Figure 6 in Mathematical Ecology Dynamical Systems" width="220" height="192" loading="lazy" decoding="async"></figure><div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 0$ ($\mu=-3$: $y=-3x-x^2$)</th><th>$\mu = 0$ ($y = -x^2$)</th><th>$\mu &gt; 0$ ($\mu=3$: $y=3x-x^2$)</th></tr><tr><td>@@BLOCK1@@</td><td>@@BLOCK2@@</td><td>@@BLOCK3@@</td></tr></table></div>
+        </section><section id="supercritical-pitchfork-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Supercritical Pitchfork Bifurcation</span><a class="sec-link" href="#supercritical-pitchfork-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span>
+Consider the system
+$$
+  \frac{dx}{dt} = \mu x - x^3.
+$$
+Equilibria: $f(x) = x(\mu - x^2) = 0 \implies x_1 = 0$, $x_{2,3} = \pm\sqrt{\mu}$.
+Derivative: $f'(x) = \mu - 3x^2$.</p>
+<ul class="note-list"><li>At $x_1 = 0$: $f'(x_1) = \mu$. Stable for $\mu &lt; 0$; unstable for $\mu &gt; 0$.</li><li>At $x_{2,3} = \pm\sqrt{\mu}$ (exist for $\mu &gt; 0$): $f'(x_{2,3}) = \mu - 3\mu = -2\mu &lt; 0$, so both branches are <strong>stable</strong>.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig13.svg" alt="Figure 7 in Mathematical Ecology Dynamical Systems" width="220" height="166" loading="lazy" decoding="async"></figure><div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 0$</th><th>$\mu = 0$</th><th>$\mu &gt; 0$</th></tr><tr><td>@@BLOCK1@@</td><td>@@BLOCK2@@</td><td>@@BLOCK3@@</td></tr></table></div>
+        </section><section id="homework-1-3-reverse-subcritical-1d-bifurcations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Homework 1–3: Reverse/Subcritical 1D Bifurcations</span><a class="sec-link" href="#homework-1-3-reverse-subcritical-1d-bifurcations" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span>
+The notebook assigns:
+\[
+  \text{(1) }\frac{dx}{dt} = \mu + x^2, \qquad
+  \text{(2) }\frac{dx}{dt} = \mu x + x^2, \qquad
+  \text{(3) }\frac{dx}{dt} = \mu x + x^3.
+\]</p>
+<div class="thm-box thm-homework"><strong>Homework ($\dot{x} = \mu + x^2$).</strong> 
+Equilibria: $f(x) = \mu + x^2 = 0 \implies x_{1,2}^* = \pm\sqrt{-\mu}$ (exist for $\mu \le 0$).
+Derivative: $f'(x) = 2x$.
+<ul class="note-list"><li>For $\mu &gt; 0$: no real fixed points.</li><li>For $\mu &lt; 0$: $x_1^* = +\sqrt{-\mu}$ has $f'(x_1^*) = 2\sqrt{-\mu} &gt; 0$ (<strong>unstable</strong>); $x_2^* = -\sqrt{-\mu}$ has $f'(x_2^*) = -2\sqrt{-\mu} &lt; 0$ (<strong>stable</strong>).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig17.svg" alt="Figure 8 in Mathematical Ecology Dynamical Systems" width="224" height="163" loading="lazy" decoding="async"></figure><div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 0$ ($y = -9 + x^2$)</th><th>$\mu = 0$ ($y = x^2$)</th><th>$\mu &gt; 0$ ($y = 9 + x^2$)</th></tr><tr><td>@@BLOCK1@@</td><td>@@BLOCK2@@</td><td>@@BLOCK3@@</td></tr></table></div>
+</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span>
+</p><div class="thm-box thm-homework"><strong>Homework ($\dot{x} = \mu x + x^2$).</strong> 
+Equilibria: $x(\mu + x) = 0 \implies x_1^* = 0$, $x_2^* = -\mu$.
+Derivative: $f'(x) = \mu + 2x$.
+<ul class="note-list"><li>At $x_1^* = 0$: $f'(x_1^*) = \mu$. Stable for $\mu &lt; 0$; unstable for $\mu &gt; 0$.</li><li>At $x_2^* = -\mu$: $f'(x_2^*) = \mu - 2\mu = -\mu$. Unstable for $\mu &lt; 0$; stable for $\mu &gt; 0$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig21.svg" alt="Figure 9 in Mathematical Ecology Dynamical Systems" width="218" height="177" loading="lazy" decoding="async"></figure><div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 0$ ($y = -3x + x^2$)</th><th>$\mu = 0$ ($y = x^2$)</th><th>$\mu &gt; 0$ ($y = 3x + x^2$)</th></tr><tr><td>@@BLOCK5@@</td><td>@@BLOCK6@@</td><td>@@BLOCK7@@</td></tr></table></div>
+</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span>
+</p><div class="thm-box thm-homework"><strong>Homework ($\dot{x} = \mu x + x^3$ (Subcritical Pitchfork)).</strong> 
+Equilibria: $x(\mu + x^2) = 0 \implies x_1^* = 0$, $x_{2,3}^* = \pm\sqrt{-\mu}$ (exist for $\mu \le 0$).
+Derivative: $f'(x) = \mu + 3x^2$.
+<ul class="note-list"><li>At $x_1^* = 0$: $f'(x_1^*) = \mu$. Stable for $\mu &lt; 0$; unstable for $\mu &gt; 0$.</li><li>At $x_{2,3}^* = \pm\sqrt{-\mu}$ ($\mu &lt; 0$): $f'(x_{2,3}^*) = \mu - 3\mu = -2\mu &gt; 0$, so both branches are <strong>unstable</strong>.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig25.svg" alt="Figure 10 in Mathematical Ecology Dynamical Systems" width="212" height="163" loading="lazy" decoding="async"></figure><div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 0$ ($y = -4x + x^3$)</th><th>$\mu = 0$ ($y = x^3$)</th><th>$\mu &gt; 0$ ($y = 4x + x^3$)</th></tr><tr><td>@@BLOCK9@@</td><td>@@BLOCK10@@</td><td>@@BLOCK11@@</td></tr></table></div>
+</div>
+        </section><section id="the-harvest-model-and-maximum-sustainable-yield" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">The Harvest Model and Maximum Sustainable Yield</span><a class="sec-link" href="#the-harvest-model-and-maximum-sustainable-yield" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+ Date: 09.09.21</p>
+<p>Consider the logistic population model with linear harvesting:
+\[
+  \frac{dN}{dt} = \underbrace{r}_{\substack{\text{intrinsic}\\\text{growth rate}}} N\!\left(1 - \frac{N}{\underbrace{K}_{\text{carrying cap.}}}\right) - qEN,
+\]
+where $q$ is the catchability coefficient and $E$ is the harvesting effort.</p>
+        </section><section id="equilibrium-points-and-stability" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Equilibrium Points and Stability</span><a class="sec-link" href="#equilibrium-points-and-stability" aria-label="Link to this section">#</a></h3>
+          <p>Setting $f(N) = rN\!\left(1 - \frac{N}{K}\right) - qEN = 0$:
+\[
+  N\!\left[r\!\left(1 - \frac{N}{K}\right) - qE\right] = 0 \implies
+  N_1 = 0, \qquad
+  N_2 = K\!\left(1 - \frac{qE}{r}\right) = \frac{K}{r}(r - qE).
+\]
+Differentiating: $f'(N) = r - \frac{2rN}{K} - qE$.</p>
+<ul class="note-list"><li>At $N_1 = 0$: $f'(N_1) = r - qE$. Thus $N_1 = 0$ is <strong>stable</strong> if $r &lt; qE$, and <strong>unstable</strong> if $r &gt; qE$.</li><li>At $N_2 = \frac{K}{r}(r - qE)$:
+  \[
+    f'(N_2) = r - \frac{2r}{K}\cdot\frac{K}{r}(r - qE) - qE = r - 2(r - qE) - qE = -r + qE.
+  \]
+  Thus $N_2$ is <strong>stable</strong> if $r &gt; qE$, and <strong>unstable</strong> if $r &lt; qE$.</li></ul>
+<p>This is a <strong>transcritical bifurcation</strong> at $qE = r$:</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig29.svg" alt="Figure 11 in Mathematical Ecology Dynamical Systems" width="277" height="176" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span></p>
+        </section><section id="analytical-solution-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Analytical Solution</span><a class="sec-link" href="#analytical-solution-2" aria-label="Link to this section">#</a></h3>
+          <p>Let $\alpha = r - qE$ and $\beta = \frac{r}{K}$. Then $\frac{dN}{dt} = N(\alpha - \beta N)$:
+$$\begin{aligned}
+  \frac{dN}{N(\alpha - \beta N)} &amp;= dt \\
+  \implies \frac{1}{\alpha}\left(\frac{\beta\,dN}{\alpha - \beta N} + \frac{dN}{N}\right) &amp;= dt \\
+  \implies \frac{\beta\,dN}{\alpha - \beta N} + \frac{dN}{N} &amp;= \alpha\,dt \\
+  \implies \ln N - \ln(\alpha - \beta N) &amp;= \alpha t + C_1 \\
+  \implies \ln\frac{N}{\alpha - \beta N} &amp;= \alpha t + C_1 \implies \frac{N}{\alpha - \beta N} = c\,e^{\alpha t}.
+\end{aligned}$$
+Solving for $N$:
+\[
+  N(1 + \beta c_2 e^{\alpha t}) = \alpha c_2 e^{\alpha t} \implies
+  \boxed{N(t) = \frac{\alpha c_2 e^{\alpha t}}{1 + \beta c_2 e^{\alpha t}} = \frac{\alpha/\beta}{\frac{1}{\beta c_2 e^{\alpha t}} + 1}.}
+\]</p>
+<ul class="note-list"><li>If $r &gt; qE$ ($\alpha &gt; 0$): $N(t) \to \frac{\alpha}{\beta} = \frac{r - qE}{r/K} = K\!\left(1 - \frac{qE}{r}\right) = N_2$ as $t \to \infty$.</li><li>If $r &lt; qE$ ($\alpha &lt; 0$): $N(t) \to 0 = N_1$ as $t \to \infty$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span></p>
+        </section><section id="sustainable-yield-at-equilibrium-msy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Sustainable Yield at Equilibrium (MSY)</span><a class="sec-link" href="#sustainable-yield-at-equilibrium-msy" aria-label="Link to this section">#</a></h3>
+          <p>At the non-trivial equilibrium $N_2$, the sustainable yield is
+\[
+  Y = qE N_2 = qEK\!\left(1 - \frac{qE}{r}\right).
+\]
+Maximizing $Y$ with respect to effort $E$:
+\[
+  \frac{dY}{dE} = qK - \frac{2Eq^2 K}{r} = 0 \implies \boxed{E = \frac{r}{2q}.}
+\]
+Substituting $E = \frac{r}{2q}$ back into $Y$:
+\[
+  Y_{\max} = q\left(\frac{r}{2q}\right)K\!\left(1 - \frac{q}{r}\cdot\frac{r}{2q}\right) = \frac{rK}{2} - \frac{rK}{4} = \boxed{\frac{rK}{4}.}
+\]</p>
+        </section><section id="the-allee-effect-migration-and-bistability" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">The Allee Effect, Migration, and Bistability</span><a class="sec-link" href="#the-allee-effect-migration-and-bistability" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span>
+ Date: 11.09.21</p>
+<div class="thm-box"><strong>Definition (Allee Effect, 1931).</strong> An <em>Allee effect</em> is a situation at low population density where the per-capita growth rate is an increasing function of population density.</div>
+<p>The <strong>strong Allee effect</strong> equation is
+\[
+  \boxed{\frac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)(x - \theta),}
+\]
+where $\theta$ is the <strong>Allee threshold</strong> ($0 &lt; \theta &lt; K$).</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th></tr></table></div>
+        </section><section id="stability-analysis-thetak" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Stability Analysis ($\theta &lt; K$)</span><a class="sec-link" href="#stability-analysis-thetak" aria-label="Link to this section">#</a></h3>
+          <p>Setting $f(x) = rx\!\left(1 - \frac{x}{K}\right)(x - \theta) = 0$ gives three equilibria:
+\[
+  x_1 = 0, \qquad x_2 = \theta, \qquad x_3 = K.
+\]
+Differentiating:
+\[
+  f'(x) = r\!\left(1 - \frac{x}{K}\right)(x - \theta) + rx\!\left(1 - \frac{x}{K}\right) - \frac{rx}{K}(x - \theta).
+\]</p>
+<ul class="note-list"><li>$f'(x_1) = f'(0) = -r\theta &lt; 0 \implies$ <strong>stable</strong>.</li><li>$f'(x_2) = f'(\theta) = r\theta\!\left(1 - \frac{\theta}{K}\right) &gt; 0 \implies$ <strong>unstable</strong>.</li><li>$f'(x_3) = f'(K) = -r(K - \theta) &lt; 0 \implies$ <strong>stable</strong>.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span></p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig32.svg" alt="Figure 12 in Mathematical Ecology Dynamical Systems" width="239" height="149" loading="lazy" decoding="async"></figure></section><section id="migration" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Migration</span><a class="sec-link" href="#migration" aria-label="Link to this section">#</a></h3>
+          <p>Migration has two types: (i) Immigration ($+$) and (ii) Emigration ($-$):
+\[
+  \boxed{\frac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)(x - \theta) \pm \alpha x \qquad (\text{H.W.}).}
+\]</p>
+        </section><section id="bistability-and-basins-of-attraction" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Bistability and Basins of Attraction</span><a class="sec-link" href="#bistability-and-basins-of-attraction" aria-label="Link to this section">#</a></h3>
+          <p><em>Bistability</em> occurs when two equilibrium points are stable simultaneously. For the strong Allee model, both $x_1 = 0$ and $x_3 = K$ are stable:</p>
+<ul class="note-list"><li>$x_1 = 0$: Basin of attraction is $[0, \theta)$.</li><li>$x_3 = K$: Basin of attraction is $(\theta, \infty)$.</li></ul>
+<p>Between any two consecutive stable equilibrium points on the 1D phase line, there must be an unstable equilibrium point:</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig33.svg" alt="Figure 13 in Mathematical Ecology Dynamical Systems" width="350" height="137" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span></p>
+<div class="thm-box"><strong>Example.</strong> Given $\dfrac{dx}{dt} = x(x-1)(x-2)(x-3)(x-4)$ with $x(0) = 2.5$, find $\lim_{t\to\infty} x(t)$.</div>
+<p><strong>Method 1 (Derivative test):</strong> Equilibria are $x_1 = 0$, $x_2 = 1$, $x_3 = 2$, $x_4 = 3$, $x_5 = 4$. Differentiating by the product rule, at the neighbors of $2.5$:
+$$\begin{aligned}
+  f'(2) &amp;= 2(1)(-1)(-2) = 4 &gt; 0 \quad (\text{unstable}), \\
+  f'(3) &amp;= 3(2)(1)(-1) = -6 &lt; 0 \quad (\text{stable}).
+\end{aligned}$$
+Hence $\lim_{t\to\infty} x(t) = 3$.</p>
+<p><strong>Method 2 (Sign / phase line):</strong> Evaluating $f(2.5) = (2.5)(1.5)(0.5)(-0.5)(-1.5) &gt; 0$, so $x(t)$ increases from $2.5$ toward the stable equilibrium $3$.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig34.svg" alt="Figure 14 in Mathematical Ecology Dynamical Systems" width="244" height="107" loading="lazy" decoding="async"></figure></section><section id="strong-allee-model-with-emigration" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Strong Allee Model with Emigration</span><a class="sec-link" href="#strong-allee-model-with-emigration" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+Consider
+\[
+  \frac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)(x - \theta) - \alpha x = 0.
+\]
+Factoring out $x$: $x_1 = 0$, or
+$$\begin{aligned}
+  r\!\left(1 - \frac{x}{K}\right)(x - \theta) - \alpha &amp;= 0 \\
+  \implies (K - x)(x - \theta) &amp;= \frac{K\alpha}{r} \\
+  \implies x^2 - (K + \theta)x + \left(\theta K + \frac{K\alpha}{r}\right) &amp;= 0.
+\end{aligned}$$
+By the quadratic formula, the two remaining roots are:
+\[
+  x_{2,3} = \frac{(K+\theta) \pm \sqrt{(K+\theta)^2 - 4\left(\theta K + \frac{K\alpha}{r}\right)}}{2}
+  = \frac{(K+\theta) \pm \sqrt{(K-\theta)^2 - \frac{4K\alpha}{r}}}{2} \equiv p, q.
+\]
+The derivative is
+\[
+  f'(x) = r\!\left(1 - \frac{x}{K}\right)(x - \theta) + rx\!\left(1 - \frac{x}{K}\right) - \frac{rx}{K}(x - \theta) - \alpha,
+\]
+so at $x = 0$, $f'(0) = -r\theta - \alpha &lt; 0$ (stable for $r,\theta,\alpha &gt; 0$).
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 18–19, the notebook crosses out an initial quadratic computation with $\alpha = 0$ and replaces it with the exact formula above; evaluating $f'(p)$ is left unfinished in the manuscript.</span></p>
+        </section><section id="analytical-solution-of-the-strong-allee-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.5</span> <span class="sec-title">Analytical Solution of the Strong Allee Equation</span><a class="sec-link" href="#analytical-solution-of-the-strong-allee-equation" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span>
+Starting from $\dfrac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)(x - \theta)$:
+\[
+  \frac{dx}{x(K-x)(x-\theta)} = \frac{r}{K}\,dt \implies \frac{K}{x(K-x)(x-\theta)} = \frac{A}{x} + \frac{B}{K-x} + \frac{C}{x-\theta}.
+\]
+Multiplying through by $x(K-x)(x-\theta)$:
+\[
+  A(K-x)(x-\theta) + Bx(x-\theta) + Cx(K-x) = K.
+\]
+Equating coefficients yields:
+$$\begin{aligned}
+  -AK\theta &amp;= K \implies A = -\frac{1}{\theta}, \\
+  C &amp;= \frac{AK}{\theta - K} = -\frac{K}{\theta(\theta - K)}, \\
+  B &amp;= A + C = -\frac{1}{\theta} - \frac{K}{\theta(\theta - K)} = -\frac{1}{\theta - K}.
+\end{aligned}$$
+Substituting back and multiplying by $-\theta(\theta - K)$:
+$$\begin{aligned}
+  (\theta - K)\frac{dx}{x} + \theta\frac{dx}{K-x} + K\frac{dx}{x-\theta} &amp;= -r\theta(\theta - K)\,dt \\
+  \implies \ln\!\bigl[x^{\theta - K}(x-\theta)^K\bigr] - \ln(K-x)^\theta &amp;= -r\theta(\theta - K)t + C_1 \\
+  \implies \frac{x^{\theta-K}(x-\theta)^K}{(K-x)^\theta} &amp;= c_1' e^{-r\theta(\theta-K)t}.
+\end{aligned}$$
+Applying $x(0) = x_0$:
+\[
+  \boxed{\frac{x^{\theta-K}(x-\theta)^K}{(K-x)^\theta} = \frac{x_0^{\theta-K}(x_0-\theta)^K}{(K-x_0)^\theta}\,e^{-r\theta(\theta-K)t}.}
+\]</p>
+<h4 class="note-h3 part-h">1D Discrete Dynamical Systems, Bifurcations and Cobweb Diagrams</h4>
+        </section><section id="discrete-maps-fibonacci-sequence-and-linear-models" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Discrete Maps, Fibonacci Sequence, and Linear Models</span><a class="sec-link" href="#discrete-maps-fibonacci-sequence-and-linear-models" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 21</span>
+ Date: 12.09.21</p>
+<p>A 1D discrete dynamical system is written as $x_{n+1} = f(x_n)$.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig35.svg" alt="Figure 15 in Mathematical Ecology Dynamical Systems" width="117" height="52" loading="lazy" decoding="async"></figure></section><section id="fibonacci-series-and-rabbit-problem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Fibonacci Series and Rabbit Problem</span><a class="sec-link" href="#fibonacci-series-and-rabbit-problem" aria-label="Link to this section">#</a></h3>
+          <p>The Fibonacci sequence $1, 1, 2, 3, 5, 8, 13, \dots$ satisfies:
+\[
+  \boxed{x_{n+1} = x_n + x_{n-1}, \qquad x_0 = 1,\; x_1 = 1,\; n &gt; 1.}
+\]
+<em>Problem statement:</em> A man has one pair of rabbits in an enclosed place; each mature pair produces one new pair every month starting from the second month. How many pairs exist after one year?</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig36.svg" alt="Figure 16 in Mathematical Ecology Dynamical Systems" width="248" height="214" loading="lazy" decoding="async"></figure></section><section id="linear-map-x-n-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Linear Map $x_{n+1</span><a class="sec-link" href="#linear-map-x-n-1" aria-label="Link to this section">#</a></h3>
+          <p>= a x_n$
+With $x_0 = \alpha$: $x_1 = a x_0$, $x_2 = a^2 x_0$, $\dots$, $x_n = a^n x_0 = a^n \alpha$.</p>
+<ul class="note-list"><li>If $|a| &lt; 1$: $x_n \to 0$ as $n \to \infty$.</li><li>If $1 &lt; a &lt; \infty$: $x_n \to \infty$ (if $x_0 &gt; 0$) as $n \to \infty$.</li><li>If $-\infty &lt; a &lt; -1$: $x_n$ oscillates between $+\infty$ and $-\infty$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span></p>
+        </section><section id="affine-map-x-n-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Affine Map $x_{n+1</span><a class="sec-link" href="#affine-map-x-n-1" aria-label="Link to this section">#</a></h3>
+          <p>= a x_n + b$
+Iterating:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+If $|a| &lt; 1$, then $x_n \to \dfrac{b}{1-a}$ as $n \to \infty$.
+Fixed point: $ax + b = x \implies x^* = \dfrac{b}{1-a}$. Since $f'(x) = a$, $x^*$ is <strong>stable</strong> if $|a|&lt;1$ and <strong>unstable</strong> if $|a|&gt;1$.</p>
+        </section><section id="discrete-malthus-model-and-euler-discretization" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Discrete Malthus Model and Euler Discretization</span><a class="sec-link" href="#discrete-malthus-model-and-euler-discretization" aria-label="Link to this section">#</a></h3>
+          <p>For $x_{n+1} = r x_n$ with initial population $x_0$, $x_n = r^n x_0$. If $|r| &lt; 1$, $x_n \to 0$ as $n \to \infty$.</p>
+<p><span class="boxed"> 
+<strong>Euler's Discretization</strong> ($h=1$):<br>
+$\displaystyle\frac{dx}{dt} = f(x) \implies \frac{x(t+h) - x(t)}{h} \approx f(x(t)) \implies x_{n+1} = x_n + f(x_n).$
+</span></p>
+        </section><section id="euler-discretized-logistic-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.5</span> <span class="sec-title">Euler-Discretized Logistic Model</span><a class="sec-link" href="#euler-discretized-logistic-model" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+Applying Euler discretization to $\dfrac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)$ gives
+\[
+  x_{n+1} = x_n + rx_n\!\left(1 - \frac{x_n}{K}\right).
+\]
+Fixed points: $f(x) = x \implies rx\!\left(1 - \frac{x}{K}\right) = 0 \implies x_1 = 0$, $x_2 = K$.
+Derivative: $f'(x) = 1 + r - \frac{2rx}{K}$.</p>
+<ul class="note-list"><li>At $x_1 = 0$: $f'(x_1) = 1 + r$. Stable if $|1+r|&lt;1 \iff -2 &lt; r &lt; 0$; unstable if $|1+r|&gt;1$.</li><li>At $x_2 = K$: $f'(x_2) = 1 - r$. Stable if $|1-r|&lt;1 \iff 0 &lt; r &lt; 2$; unstable if $|1-r|&gt;1$.</li></ul>
+        </section><section id="bifurcations-in-1d-discrete-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Bifurcations in 1D Discrete Systems</span><a class="sec-link" href="#bifurcations-in-1d-discrete-systems" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 24</span>
+ Date: 13.09.21</p>
+        </section><section id="discrete-saddle-node-bifurcation-x-n-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Discrete Saddle-Node Bifurcation: $x_{n+1</span><a class="sec-link" href="#discrete-saddle-node-bifurcation-x-n-1" aria-label="Link to this section">#</a></h3>
+          <p>= \mu - x_n^2$
+Fixed points: $\mu - x^2 = x \implies x^2 + x - \mu = 0 \implies x_{1,2} = \dfrac{-1 \pm \sqrt{1 + 4\mu}}{2}$ (exist for $\mu \ge -\frac{1}{4}$).
+Derivative: $f'(x) = -2x$.</p>
+<ul class="note-list"><li>For $x_1 = \frac{-1+\sqrt{1+4\mu}}{2}$: $f'(x_1) = 1 - \sqrt{1+4\mu}$. Stable iff $|1-\sqrt{1+4\mu}|&lt;1 \iff 0 &lt; \sqrt{1+4\mu} &lt; 2 \iff -\frac{1}{4} &lt; \mu &lt; \frac{3}{4}$. Unstable if $\mu &gt; \frac{3}{4}$.</li><li>For $x_2 = \frac{-1-\sqrt{1+4\mu}}{2}$: $f'(x_2) = 1 + \sqrt{1+4\mu}$. Stability would require $-2 &lt; \sqrt{1+4\mu} &lt; 0$, which is impossible; thus $x_2$ is <strong>always unstable</strong>.</li></ul>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 24, the vertex of $x^2 + x - \mu = 0$ is labeled $(-1/2, 1/4)$ in the sketch; in $(\mu, x)$ coordinates the fold vertex is $(-1/4, -1/2)$.</span></p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig37.svg" alt="Figure 17 in Mathematical Ecology Dynamical Systems" width="198" height="172" loading="lazy" decoding="async"></figure></section><section id="discrete-transcritical-bifurcation-x-n-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Discrete Transcritical Bifurcation: $x_{n+1</span><a class="sec-link" href="#discrete-transcritical-bifurcation-x-n-1" aria-label="Link to this section">#</a></h3>
+          <p>= \mu x_n - x_n^2$
+<span class="src-page" title="Page in the handwritten or printed original">p. 25</span>
+Fixed points: $\mu x - x^2 = x \implies x[x + (1 - \mu)] = 0 \implies x_1 = 0$, $x_2 = \mu - 1$.
+Derivative: $f'(x) = \mu - 2x$.</p>
+<ul class="note-list"><li>At $x_1 = 0$: $f'(x_1) = \mu$. Stable if $|\mu| &lt; 1$; unstable if $|\mu| &gt; 1$.</li><li>At $x_2 = \mu - 1$: $f'(x_2) = 2 - \mu$. Stable if $|2-\mu| &lt; 1 \iff 1 &lt; \mu &lt; 3$; unstable if $|2-\mu| &gt; 1$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig38.svg" alt="Figure 18 in Mathematical Ecology Dynamical Systems" width="271" height="174" loading="lazy" decoding="async"></figure></section><section id="discrete-pitchfork-bifurcation-x-n-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.3</span> <span class="sec-title">Discrete Pitchfork Bifurcation: $x_{n+1</span><a class="sec-link" href="#discrete-pitchfork-bifurcation-x-n-1" aria-label="Link to this section">#</a></h3>
+          <p>= \mu x_n - x_n^3$
+<span class="src-page" title="Page in the handwritten or printed original">p. 26</span>
+Fixed points: $\mu x - x^3 = x \implies x(x^2 + 1 - \mu) = 0 \implies x_1 = 0$, $x_{2,3} = \pm\sqrt{\mu - 1}$ (exist for $\mu \ge 1$).
+Derivative: $f'(x) = \mu - 3x^2$.</p>
+<ul class="note-list"><li>At $x_1 = 0$: $f'(x_1) = \mu$. Stable if $|\mu| &lt; 1$; unstable if $|\mu| &gt; 1$.</li><li>At $x_{2,3} = \pm\sqrt{\mu - 1}$: $f'(x_{2,3}) = -2\mu + 3$. Stable if $|-2\mu + 3| &lt; 1 \iff 1 &lt; \mu &lt; 2$; unstable if $|-2\mu + 3| &gt; 1$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig39.svg" alt="Figure 19 in Mathematical Ecology Dynamical Systems" width="252" height="166" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 27</span>
+<strong>Homework (Discrete):</strong>
+(i) $x_{n+1} = \mu + x_n^2$,   (ii) $x_{n+1} = \mu x_n + x_n^2$,   (iii) $x_{n+1} = \mu x_n + x_n^3$.</p>
+        </section><section id="assignment-1-problems-continuous-and-discrete" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Assignment–1 Problems (Continuous and Discrete)</span><a class="sec-link" href="#assignment-1-problems-continuous-and-discrete" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 27</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 36</span></p>
+<div class="thm-box"><strong>Problem (No. 7: $\dot{x} = \mu + x - x^2$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 27</span>
+<em>(Handwritten as $dy/dx$.)</em> Equilibria: $x_{1,2} = \frac{1 \pm \sqrt{1+4\mu}}{2}$, which exist for $\mu \ge -\frac{1}{4}$. Since $f'(x) = 1 - 2x$:
+$f'(x_1) = -\sqrt{1+4\mu} &lt; 0$ (stable) and $f'(x_2) = +\sqrt{1+4\mu} &gt; 0$ (unstable).
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig40.svg" alt="Figure 20 in Mathematical Ecology Dynamical Systems" width="159" height="138" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (No. 8: $\dot{x} = \mu + x + x^2$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 28</span>
+Equilibria: $x_{1,2} = \frac{-1 \pm \sqrt{1-4\mu}}{2}$, i.e. $(x + \frac{1}{2})^2 = \frac{1}{4} - \mu$ (exist for $\mu \le \frac{1}{4}$). Since $f'(x) = 1 + 2x$:
+$f'(x_1) = +\sqrt{1-4\mu} &gt; 0$ (unstable) and $f'(x_2) = -\sqrt{1-4\mu} &lt; 0$ (stable).
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten line for $f'(x_1)$ briefly writes $\sqrt{1+4\mu}$ instead of $\sqrt{1-4\mu}$.</span>
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig41.svg" alt="Figure 21 in Mathematical Ecology Dynamical Systems" width="159" height="138" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (No. 9: $\dot{x} = \mu - x^3$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 28</span>
+Equilibrium: $x^3 = \mu$ (unique real root for all $\mu$; noted as “not of interest” for bifurcation).</div>
+<div class="thm-box"><strong>Problem (No. 15: $x_{n+1} = \mu + x_n^2$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 29</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+Fixed points: $x^2 - x + \mu = 0 \implies x_{1,2} = \frac{1 \pm \sqrt{1-4\mu}}{2}$ (exist for $\mu \le \frac{1}{4}$). Derivative: $f'(x) = 2x$.
+
+
+<ul class="note-list"><li>$f'(x_1) = 1 + \sqrt{1-4\mu} &gt; 1$: <strong>always unstable</strong>.</li><li>$f'(x_2) = 1 - \sqrt{1-4\mu}$: stable iff $|1-\sqrt{1-4\mu}|&lt;1 \iff 0 &lt; \sqrt{1-4\mu} &lt; 2 \iff -\frac{3}{4} &lt; \mu &lt; \frac{1}{4}$.</li></ul>
+
+
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 29, the final inequality line writes $+\frac{1}{4} \not&gt; \mu \not&gt; -\frac{3}{4}$ due to a sign slip while copying; the correct stability interval for $x_2$ is $-\frac{3}{4} &lt; \mu &lt; \frac{1}{4}$.</span>
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig42.svg" alt="Figure 22 in Mathematical Ecology Dynamical Systems" width="159" height="142" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (No. 17: $x_{n+1} = \mu x_n + x_n^2$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+Fixed points: $x(x - 1 + \mu) = 0 \implies x_1 = 0$, $x_2 = 1 - \mu$. Derivative: $f'(x) = \mu + 2x$.
+
+
+<ul class="note-list"><li>$f'(x_1) = \mu$: stable for $|\mu| &lt; 1$; unstable for $|\mu| &gt; 1$.</li><li>$f'(x_2) = 2 - \mu$: stable for $1 &lt; \mu &lt; 3$; unstable otherwise.</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig43.svg" alt="Figure 23 in Mathematical Ecology Dynamical Systems" width="199" height="155" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (No. 19: $x_{n+1} = \mu x_n + x_n^3$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 31</span>
+Fixed points: $x(x^2 - 1 + \mu) = 0 \implies x_1 = 0$, $x_{2,3} = \pm\sqrt{1 - \mu}$ (exist for $\mu \le 1$). Derivative: $f'(x) = \mu + 3x^2$.
+
+
+<ul class="note-list"><li>$f'(x_1) = \mu$: stable for $|\mu| &lt; 1$; unstable for $|\mu| &gt; 1$.</li><li>$f'(x_{2,3}) = \mu + 3(1-\mu) = 3 - 2\mu = 1 + 2(1-\mu) &gt; 1$ for all $\mu &lt; 1$: <strong>always unstable</strong>.</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig44.svg" alt="Figure 24 in Mathematical Ecology Dynamical Systems" width="192" height="148" loading="lazy" decoding="async"></figure></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 32</span>
+<strong>S-shaped Hysteresis Bifurcation Sketch (unlabeled equation in notebook):</strong>
+The notebook draws a double-fold curve with a vertical tangent at $\mu = \frac{1}{16}$:</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig45.svg" alt="Figure 25 in Mathematical Ecology Dynamical Systems" width="172" height="161" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Problem (No. 12: $\dot{x} = x^3 + x^2 - (2+\mu)x + \mu$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 33</span>
+<em>(Handwritten as $dy/dx$.)</em> Equilibrium equation:
+\[
+  x^3 + x^2 - (2+\mu)x + \mu = 0.
+\]
+<em>Remark:</em> This cubic factors cleanly as $(x - 1)(x^2 + 2x - \mu) = 0$.</div>
+<div class="thm-box"><strong>Problem (No. 13: $\dot{x} = x(1-x) - \dfrac{\mu x}{x+5}$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 34</span>
+Equilibria: $x_1 = 0$, or $1 - x = \frac{\mu}{x+5} \implies x^2 + 4x + \mu - 5 = 0 \implies x_{2,3} = \dfrac{-4 \pm \sqrt{16 - 4(\mu-5)}}{2}$.
+Derivative:
+\[
+  f'(x) = 1 - 2x - \frac{\mu}{x+5} + \frac{\mu x}{(x+5)^2}.
+\]
+At $x_1 = 0$: $f'(x_1) = 1 - \frac{\mu}{5}$. Thus $x_1$ is stable if $1 - \frac{\mu}{5} &lt; 0$ ($\mu &gt; 5$) and unstable if $1 - \frac{\mu}{5} &gt; 0$ ($\mu &lt; 5$).</div>
+<div class="thm-box"><strong>Problem (No. 20: $x_{n+1} = \mu + x_n - x_n^2$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 35</span>
+Equilibria: $x^2 - \mu = 0 \implies x_{1,2} = \pm\sqrt{\mu}$ (exist for $\mu \ge 0$). Derivative: $f'(x) = 1 - 2x$.
+
+
+<ul class="note-list"><li>$f'(x_1) = 1 - 2\sqrt{\mu}$: stable iff $|1-2\sqrt{\mu}|&lt;1 \iff 0 &lt; \sqrt{\mu} &lt; 1 \iff 0 &lt; \mu &lt; 1$.</li><li>$f'(x_2) = 1 + 2\sqrt{\mu} &gt; 1$: unstable for all $\mu &gt; 0$.</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig46.svg" alt="Figure 26 in Mathematical Ecology Dynamical Systems" width="166" height="148" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (No. 21: $x_{n+1} = \mu\dfrac{x_n}{2} - 2x_n^2 + x_n^3$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 35</span>
+Equilibrium equation: $\frac{\mu x}{2} - 2x^2 + x^3 = x$. Roots: $x_1 = 0$ and $x^2 - 2x + \left(\frac{\mu}{2} - 1\right) = 0$, giving
+\[
+  x_{2,3} = \frac{2 \pm \sqrt{4 - 4\left(\frac{\mu}{2} - 1\right)}}{2} = 1 \pm \sqrt{2 - \frac{\mu}{2}}.
+\]</div>
+<div class="thm-box"><strong>Problem (No. 13 (alt.): $\dot{x} = \mu - x - e^{-x}$).</strong> <span class="src-page" title="Page in the handwritten or printed original">p. 36</span>
+Derivative: $f'(x) = -1 + e^{-x}$.
+
+
+<ul class="note-list"><li>$f'(x^*) &gt; 0$ when $x^* &lt; 0$ (unstable).</li><li>$f'(x^*) &lt; 0$ when $x^* &gt; 0$ (stable).</li><li>$f'(x^*) = 0$ when $x^* = 0$ (bifurcation at $\mu = 1$).</li></ul>
+
+
+Graphical intersections of $y = e^{-x}$ and $y = \mu - x$:
+
+
+
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$\mu &lt; 1$ (no intersection)</th><th>$\mu = 1$ (tangency at $x=0$)</th><th>$\mu &gt; 1$ (two intersections)</th></tr><tr><td>@@BLOCK7@@</td><td>@@BLOCK8@@</td><td>@@BLOCK9@@</td></tr></table></div>
+
+
+
+
+
+<span class="ednote"><span class="ednote-lbl">Note:</span> The axes on p. 36 are casually labeled $(\mu, x^*)$ in the rough sketch; the curves plotted are $y = e^{-x}$ and $y = \mu - x$ against $x$.</span></div>
+        </section><section id="cobweb-diagrams-for-x-n-1" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Cobweb Diagrams for $x_{n+1</span><a class="sec-link" href="#cobweb-diagrams-for-x-n-1" aria-label="Link to this section">#</a></h2>
+          <p>= ax_n + b$ (All Six Cases)
+<span class="src-page" title="Page in the handwritten or printed original">p. 37</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 40</span>
+ Date: 19.09.21</p>
+<p>For $x_{n+1} = f(x_n) = ax_n + b$, the fixed point satisfies $ax + b = x \implies x^* = \dfrac{b}{1-a}$.
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 37, the vertical axis label of the time-series plot writes $\frac{1}{b-a}$ instead of $\frac{b}{1-a}$.</span></p>
+        </section><section id="case-i-0a1-monotonic-convergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Case I: $0 &lt; a &lt; 1$ (Monotonic Convergence)</span><a class="sec-link" href="#case-i-0a1-monotonic-convergence" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 37</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th><th>@@BLOCK2@@</th></tr></table></div>
+        </section><section id="case-ii-1a0-oscillatory-convergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.2</span> <span class="sec-title">Case II: $-1 &lt; a &lt; 0$ (Oscillatory Convergence)</span><a class="sec-link" href="#case-ii-1a0-oscillatory-convergence" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 38</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th></tr></table></div>
+        </section><section id="case-iii-a1-monotonic-divergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.3</span> <span class="sec-title">Case III: $a &gt; 1$ (Monotonic Divergence)</span><a class="sec-link" href="#case-iii-a1-monotonic-divergence" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 38</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th></tr></table></div>
+        </section><section id="case-iv-a1-oscillatory-divergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.4</span> <span class="sec-title">Case IV: $a &lt; -1$ (Oscillatory Divergence)</span><a class="sec-link" href="#case-iv-a1-oscillatory-divergence" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 39</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th></tr></table></div>
+        </section><section id="case-v-a1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.5</span> <span class="sec-title">Case V: $a = 1$</span><a class="sec-link" href="#case-v-a1" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 39</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$b \neq 0$ (no fixed point; drift)</th><th>$b = 0$ (infinitely many fixed points)</th></tr><tr><td>@@BLOCK0@@</td><td>@@BLOCK1@@</td></tr></table></div>
+        </section><section id="case-vi-a1-period-2-cycle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.6</span> <span class="sec-title">Case VI: $a = -1$ (Period-2 Cycle)</span><a class="sec-link" href="#case-vi-a1-period-2-cycle" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 40</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th></tr></table></div>
+        </section><section id="flip-bifurcation-logistic-map-and-discrete-modeling" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Flip Bifurcation, Logistic Map, and Discrete Modeling</span><a class="sec-link" href="#flip-bifurcation-logistic-map-and-discrete-modeling" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 40</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 42</span>
+ Date: 20.09.21</p>
+<p>For $x_{n+1} = f(x_n)$, linearizing $x_n = x^* + h_n$ yields $h_{n+1} = f'(x^*) h_n + \cdots$:</p>
+<ul class="note-list"><li>$|f'(x^*)| &lt; 1$: <strong>stable</strong>.</li><li>$|f'(x^*)| &gt; 1$: <strong>unstable</strong>.</li><li>If $\lambda = f'(x^*) = -1$: <strong>flip (period-doubling) bifurcation</strong>.</li></ul>
+        </section><section id="logistic-map-x-n-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.1</span> <span class="sec-title">Logistic Map: $x_{n+1</span><a class="sec-link" href="#logistic-map-x-n-1" aria-label="Link to this section">#</a></h3>
+          <p>= r x_n (1 - x_n)$
+Fixed points: $rx(1 - x) = x \implies x[r(1-x) - 1] = 0 \implies x_1 = 0$, $x_2 = 1 - \dfrac{1}{r}$.
+Derivative: $f'(x) = r - 2rx$.</p>
+<ul class="note-list"><li>At $x_1 = 0$: $f'(0) = r$. Stable for $|r| &lt; 1$; unstable for $|r| &gt; 1$.</li><li>At $x_2 = 1 - \frac{1}{r}$: $f'(1 - \frac{1}{r}) = r - 2r(1 - \frac{1}{r}) = 2 - r$.
+  Stable iff $|2 - r| &lt; 1 \iff 1 &lt; r &lt; 3$.</li></ul>
+<p>At the critical parameter values:
+\[
+  \left. f'(x_1)\right|_{r=1} = 1 \quad (\text{Transcritical bifurcation}), \qquad
+  \left. f'(x_2)\right|_{r=3} = 2 - 3 = -1 \quad (\text{Flip bifurcation}).
+\]
+Thus, a small perturbation of $r$ past $r = 3$ produces a period-doubling (flip) bifurcation.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig63.svg" alt="Figure 27 in Mathematical Ecology Dynamical Systems" width="277" height="166" loading="lazy" decoding="async"></figure></section><section id="discrete-population-modeling" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.2</span> <span class="sec-title">Discrete Population Modeling</span><a class="sec-link" href="#discrete-population-modeling" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 41</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 42</span>
+Schematic transition from generation $n$ to $n+1$:</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig64.svg" alt="Figure 28 in Mathematical Ecology Dynamical Systems" width="179" height="57" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>Malthus (discrete):</strong> $x_{n+1} = x_n + (b - c)x_n = x_n + rx_n$.</li><li><strong>Intraspecific competition:</strong> $x_{n+1} = x_n + bx_n - cx_n - ex_n^2 = x_n + rx_n\!\left(1 - \frac{x_n}{K}\right)$.</li><li><strong>Allee effect:</strong> $x_{n+1} = x_n + rx_n\!\left(1 - \frac{x_n}{K}\right)(x_n - \theta)$.</li><li><strong>Migration:</strong> $x_{n+1} = x_n + rx_n\!\left(1 - \frac{x_n}{K}\right)(x_n - \theta) - \alpha x_n$.</li><li><strong>Economics interpretation:</strong> Let $x_n$ denote capital at the $n$-th time step; the same discrete Allee–migration map $x_{n+1} = x_n + rx_n\!\left(1 - \frac{x_n}{K}\right)(x_n - \theta) - \alpha x_n$ models capital dynamics with threshold and depreciation/outflow.</li></ul>
+<h4 class="note-h3 part-h">2D Continuous Dynamical Systems and Ecological Models</h4>
+        </section><section id="linearization-jacobian-and-trace-determinant-diagram" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title">Linearization, Jacobian, and Trace–Determinant Diagram</span><a class="sec-link" href="#linearization-jacobian-and-trace-determinant-diagram" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 43</span>
+ Date: 21.09.21</p>
+<p>Consider a two-dimensional autonomous system:
+\[
+  \frac{dx}{dt} = f(x,y), \qquad \frac{dy}{dt} = g(x,y).
+\]
+Equilibrium points $(x^*, y^*)$ satisfy $f(x,y) = 0$ and $g(x,y) = 0$. Let $x(t) = x^* + h(t)$, $y(t) = y^* + k(t)$. Expanding in Taylor series around $(x^*, y^*)$:
+$$\begin{aligned}
+  \frac{dh}{dt} &amp;= f(x^*,y^*) + h\left.\frac{\partial f}{\partial x}\right|_{(x^*,y^*)} + k\left.\frac{\partial f}{\partial y}\right|_{(x^*,y^*)} + O(h^2, hk, k^2), \\
+  \frac{dk}{dt} &amp;= g(x^*,y^*) + h\left.\frac{\partial g}{\partial x}\right|_{(x^*,y^*)} + k\left.\frac{\partial g}{\partial y}\right|_{(x^*,y^*)} + O(h^2, hk, k^2).
+\end{aligned}$$
+In matrix form:
+\[
+  \begin{pmatrix}\dot{h} \\ \dot{k}\end{pmatrix}
+  = \left.\begin{pmatrix}
+    \dfrac{\partial f}{\partial x} &amp; \dfrac{\partial f}{\partial y} \\[0.6em]
+    \dfrac{\partial g}{\partial x} &amp; \dfrac{\partial g}{\partial y}
+  \end{pmatrix}\right|_{(x^*,y^*)}
+  \begin{pmatrix}h \\ k\end{pmatrix} + \text{higher-order terms}.
+\]
+The Jacobian matrix is denoted $J = \begin{pmatrix}J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22}\end{pmatrix}$, with eigenvalues $\lambda_1, \lambda_2$. Near a hyperbolic equilibrium point ($\operatorname{Re}(\lambda_{1,2}) \neq 0$), the <strong>Hartman–Grobman Theorem</strong> guarantees that the nonlinear flow is locally topologically conjugate to the linearized flow.</p>
+        </section><section id="trace-determinant-td-stability-diagram" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.1</span> <span class="sec-title">Trace–Determinant $(T, D)$ Stability Diagram</span><a class="sec-link" href="#trace-determinant-td-stability-diagram" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 44</span>
+For $A = \begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}$, the characteristic equation $|A - \lambda I| = 0$ gives
+\[
+  \lambda^2 - (a+d)\lambda + (ad - bc) = 0 \implies \boxed{\lambda^2 - T\lambda + D = 0,}
+\]
+where $T = \operatorname{tr}(A) = a+d$ and $D = \det(A) = ad - bc$. The eigenvalues are
+\[
+  \lambda_{1,2} = \frac{T}{2} \pm \sqrt{\frac{T^2}{4} - D}.
+\]
+The parabola $T^2 = 4D$ separates real eigenvalues ($T^2 &gt; 4D$) from complex conjugate eigenvalues ($T^2 &lt; 4D$):</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig65.svg" alt="Figure 29 in Mathematical Ecology Dynamical Systems" width="529" height="323" loading="lazy" decoding="async"></figure></section><section id="linear-examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.2</span> <span class="sec-title">Linear Examples</span><a class="sec-link" href="#linear-examples" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 45</span></p>
+<div class="thm-box"><strong>Example.</strong> Consider $X' = \begin{pmatrix}1 &amp; 3 \\ 2 &amp; 5\end{pmatrix} X$, so $T = 6$, $D = -1$.
+\[
+  \begin{vmatrix}1 - \lambda &amp; 3 \\ 2 &amp; 5 - \lambda\end{vmatrix} = 0
+  \implies \lambda^2 - 6\lambda - 1 = 0
+  \implies \lambda_{1,2} = \frac{6 \pm \sqrt{40}}{2} = 3 \pm \sqrt{10}.
+\]
+Since $\lambda_1 = 3 + \sqrt{10} &gt; 0$ and $\lambda_2 = 3 - \sqrt{10} &lt; 0$, the origin is a <strong>saddle point</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> Consider $\dot{x} = y$, $\dot{y} = -x$. Equilibrium point: $(0,0)$.
+\[
+  \begin{vmatrix}-\lambda &amp; 1 \\ -1 &amp; -\lambda\end{vmatrix} = 0 \implies \lambda^2 + 1 = 0 \implies \lambda = \pm i \quad (\text{Center}).
+\]
+Direction check at $(1,0)$: $\begin{pmatrix}0 &amp; 1 \\ -1 &amp; 0\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix} = \begin{pmatrix}0 \\ -1\end{pmatrix}$, so trajectories rotate <strong>clockwise</strong>.
+
+<em>Classical (polar) approach:</em> $x = r\cos\theta$, $y = r\sin\theta$, $\theta = \tan^{-1}(y/x)$:
+\[
+  \dot{\theta} = \frac{1}{1 + y^2/x^2}\left[\frac{x\dot{y} - y\dot{x}}{x^2}\right]
+  = \frac{x\dot{y} - y\dot{x}}{x^2 + y^2}
+  = \frac{x(-x) - y(y)}{x^2 + y^2} = -1 &lt; 0 \quad (\text{decreasing } \theta \implies \text{clockwise}).
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig66.svg" alt="Figure 30 in Mathematical Ecology Dynamical Systems" width="154" height="150" loading="lazy" decoding="async"></figure></div>
+        </section><section id="competition-model-rabbits-vs-sheep" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">13</span> <span class="sec-title">Competition Model: “Rabbits vs. Sheep”</span><a class="sec-link" href="#competition-model-rabbits-vs-sheep" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 46</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 50</span>
+ Date: 25.09.21</p>
+<p>General two-species Lotka–Volterra competition model:
+\[
+  \dot{x} = r_1 x\!\left(1 - \frac{x}{K_1}\right) - \alpha xy, \qquad
+  \dot{y} = r_2 y\!\left(1 - \frac{y}{K_2}\right) - \beta xy.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> $\dot{x} = 3x - x^2 - 2xy$,   $\dot{y} = 2y - y^2 - xy$.</div>
+<p><strong>Equilibria:</strong></p>
+<ul class="note-list"><li>$x(3 - x - 2y) = 0 \implies x = 0$ or $x + 2y = 3$.</li><li>$y(2 - y - x) = 0 \implies y = 0$ or $x + y = 2$.</li></ul>
+<p>Solving the pairs gives four equilibrium points: $(0,0)$, $(0,2)$, $(3,0)$, $(1,1)$.</p>
+<p><strong>Jacobian matrix:</strong>
+\[
+  J(x,y) = \begin{pmatrix}3 - 2x - 2y &amp; -2x \\ -y &amp; 2 - 2y - x\end{pmatrix}.
+\]</p>
+<ol class="note-list"><li>At $(0,0)$: $J_1 = \begin{pmatrix}3 &amp; 0 \\ 0 &amp; 2\end{pmatrix}$. Eigenvalues: $\lambda = 3, 2$ (<strong>unstable node</strong>).
+  Eigenvectors: for $\lambda = 3$, $\begin{pmatrix}1 \\ 0\end{pmatrix}$; for $\lambda = 2$, $\begin{pmatrix}0 \\ 1\end{pmatrix}$.</li><li>At $(0,2)$: $J_2 = \begin{pmatrix}-1 &amp; 0 \\ -2 &amp; -2\end{pmatrix}$. Eigenvalues: $\lambda = -1, -2$ (<strong>stable node</strong>).
+  Eigenvectors:
+  
+
+<ul class="note-list"><li>For $\lambda = -1$: $\begin{pmatrix}0 &amp; 0 \\ -2 &amp; -1\end{pmatrix}\begin{pmatrix}u_1 \\ v_1\end{pmatrix} = \mathbf{0} \implies -2u_1 - v_1 = 0 \implies \begin{pmatrix}1 \\ -2\end{pmatrix}$.</li><li>For $\lambda = -2$: $\begin{pmatrix}1 &amp; 0 \\ -2 &amp; 0\end{pmatrix}\begin{pmatrix}u_2 \\ v_2\end{pmatrix} = \mathbf{0} \implies \begin{pmatrix}0 \\ 1\end{pmatrix}$.</li></ul></li><li>At $(3,0)$: $J_3 = \begin{pmatrix}-3 &amp; -6 \\ 0 &amp; -1\end{pmatrix}$. Eigenvalues: $\lambda = -3, -1$ (<strong>stable node</strong>).
+  Eigenvectors:
+  
+
+<ul class="note-list"><li>For $\lambda = -1$: $\begin{pmatrix}-2 &amp; -6 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}u_1 \\ v_1\end{pmatrix} = \mathbf{0} \implies \begin{pmatrix}3 \\ -1\end{pmatrix}$.</li><li>For $\lambda = -3$: $\begin{pmatrix}0 &amp; -6 \\ 0 &amp; 2\end{pmatrix}\begin{pmatrix}u_2 \\ v_2\end{pmatrix} = \mathbf{0} \implies \begin{pmatrix}1 \\ 0\end{pmatrix}$.</li></ul>
+
+
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On p. 48, the top-left entry of $J_3 - (-3)I$ is written slightly smudged as $0$; it is indeed $0$, giving eigenvector $(1,0)^T$.</span></li><li>At $(1,1)$: $J_4 = \begin{pmatrix}-1 &amp; -2 \\ -1 &amp; -1\end{pmatrix}$. Characteristic equation:
+  \[
+    \lambda^2 + 2\lambda - 1 = 0 \implies \lambda = \frac{-2 \pm \sqrt{8}}{2} = -1 \pm \sqrt{2} \quad (\textbf{saddle}).
+  \]
+  Eigenvectors (p. 49):
+  
+
+<ul class="note-list"><li>For $\lambda = -1 + \sqrt{2}$: $\begin{pmatrix}-\sqrt{2} &amp; -2 \\ -1 &amp; -\sqrt{2}\end{pmatrix}\begin{pmatrix}v_1 \\ v_2\end{pmatrix} = \mathbf{0} \implies \begin{pmatrix}-\sqrt{2} \\ 1\end{pmatrix}$.</li><li>For $\lambda = -1 - \sqrt{2}$: $\begin{pmatrix}\sqrt{2} &amp; -2 \\ -1 &amp; \sqrt{2}\end{pmatrix}\begin{pmatrix}u_1 \\ u_2\end{pmatrix} = \mathbf{0} \implies \begin{pmatrix}\sqrt{2} \\ 1\end{pmatrix}$.</li></ul></li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 50</span></p>
+        </section><section id="nullclines-and-phase-plane-rabbits-vs-sheep" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.1</span> <span class="sec-title">Nullclines and Phase Plane (Rabbits vs. Sheep)</span><a class="sec-link" href="#nullclines-and-phase-plane-rabbits-vs-sheep" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig67.svg" alt="Figure 31 in Mathematical Ecology Dynamical Systems" width="212" height="168" loading="lazy" decoding="async"></figure></section><section id="exam-competition-examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.2</span> <span class="sec-title">Exam Competition Examples</span><a class="sec-link" href="#exam-competition-examples" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 50</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 52</span></p>
+<div class="thm-box"><strong>Example (Exam 1: $\dot{x} = x(3 - x - y)$, $\dot{y} = y(2 - x - y)$).</strong> Equilibria: $(0,0)$, $(0,2)$, $(3,0)$ (the lines $x+y=3$ and $x+y=2$ are parallel and do not intersect).
+Jacobian: $J = \begin{pmatrix}3 - 2x - y &amp; -x \\ -y &amp; 2 - x - 2y\end{pmatrix}$.
+
+
+<ul class="note-list"><li>$J|_{(0,0)} = \begin{pmatrix}3 &amp; 0 \\ 0 &amp; 2\end{pmatrix}$: $\lambda = 3, 2$ (<strong>unstable node</strong>).</li><li>$J|_{(0,2)} = \begin{pmatrix}1 &amp; 0 \\ -2 &amp; -2\end{pmatrix}$: $\lambda = 1, -2$ (<strong>saddle</strong>).</li><li>$J|_{(3,0)} = \begin{pmatrix}-3 &amp; -3 \\ 0 &amp; -1\end{pmatrix}$: $\lambda = -3, -1$ (<strong>stable node</strong>).</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig68.svg" alt="Figure 32 in Mathematical Ecology Dynamical Systems" width="179" height="141" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Example (Exam 2: $\dot{x} = x(3 - 2x - 2y)$, $\dot{y} = y(2 - x - y)$).</strong> Equilibria: $(0,0)$, $(0,2)$, $(\frac{3}{2}, 0)$ (lines $x+y=\frac{3}{2}$ and $x+y=2$ are parallel).
+Jacobian: $J = \begin{pmatrix}3 - 4x - 2y &amp; -2x \\ -y &amp; 2 - x - 2y\end{pmatrix}$.
+
+
+<ul class="note-list"><li>$J|_{(0,0)} = \begin{pmatrix}3 &amp; 0 \\ 0 &amp; 2\end{pmatrix}$: $\lambda = 3, 2$ (<strong>unstable node</strong>).</li><li>$J|_{(0,2)} = \begin{pmatrix}-1 &amp; 0 \\ -2 &amp; -2\end{pmatrix}$: $\lambda = -1, -2$ (<strong>stable node</strong>).</li><li>$J|_{(3/2,0)} = \begin{pmatrix}-3 &amp; -3 \\ 0 &amp; 1/2\end{pmatrix}$: $\lambda = -3, \frac{1}{2}$ (<strong>saddle</strong>).</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig69.svg" alt="Figure 33 in Mathematical Ecology Dynamical Systems" width="203" height="141" loading="lazy" decoding="async"></figure></div>
+        </section><section id="predator-prey-models" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">14</span> <span class="sec-title">Predator–Prey Models</span><a class="sec-link" href="#predator-prey-models" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 53</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 58</span>
+ Date: 26.09.21</p>
+        </section><section id="lotka-volterra-predator-prey-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.1</span> <span class="sec-title">Lotka–Volterra Predator–Prey Model</span><a class="sec-link" href="#lotka-volterra-predator-prey-model" aria-label="Link to this section">#</a></h3>
+          <p>Let $x$ = prey population and $y$ = predator population:
+\[
+  \boxed{\frac{dx}{dt} = ax - bxy, \qquad \frac{dy}{dt} = cxy - my.}
+\]
+Equilibria: $(0,0)$ and $\left(\frac{m}{c}, \frac{a}{b}\right)$.
+Jacobian:
+\[
+  J(x,y) = \begin{pmatrix}a - by &amp; -bx \\ cy &amp; cx - m\end{pmatrix}.
+\]</p>
+<ul class="note-list"><li>At $(0,0)$: $J|_{(0,0)} = \begin{pmatrix}a &amp; 0 \\ 0 &amp; -m\end{pmatrix} \implies$ <strong>saddle point</strong>.</li><li>At $\left(\frac{m}{c}, \frac{a}{b}\right)$: $J|_{\left(\frac{m}{c},\frac{a}{b}\right)} = \begin{pmatrix}0 &amp; -\frac{bm}{c} \\ \frac{ac}{b} &amp; 0\end{pmatrix}$.
+  Characteristic equation:
+  \[
+    \lambda^2 + \frac{abcm}{bc} = 0 \implies \lambda^2 = -am \implies \boxed{\lambda = \pm i\sqrt{am} \quad (\text{Center}).}
+  \]</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 54</span></p>
+        </section><section id="first-integral-exact-phase-curve-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.2</span> <span class="sec-title">First Integral (Exact Phase-Curve Equation)</span><a class="sec-link" href="#first-integral-exact-phase-curve-equation" aria-label="Link to this section">#</a></h3>
+          <p>Dividing $\dot{y}$ by $\dot{x}$:
+$$\begin{aligned}
+  \frac{dy}{dx} = \frac{y(cx - m)}{x(a - by)}
+  &amp;\implies \frac{a - by}{y}\,dy = \frac{cx - m}{x}\,dx \\
+  &amp;\implies a\ln y - by = cx - m\ln x + \ln C \\
+  &amp;\implies \ln(y^a x^m) = cx + by + \ln C_1 \\
+  &amp;\implies \boxed{x^m y^a = c_1 e^{cx + by}.}
+\end{aligned}$$
+For constant $x$: $y^a = \mu_1 e^{by}$. For constant $y$: $\mu_2 x^m = e^{cx}$.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$y^a = \mu_1 e^{by}$</th><th>$\mu_2 x^m = e^{cx}$</th><th>Closed orbits around $(m/c, a/b)$</th></tr><tr><td>@@BLOCK0@@</td><td>@@BLOCK1@@</td><td>@@BLOCK2@@</td></tr></table></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 54</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 55</span></p>
+        </section><section id="linearized-harmonic-oscillation-around-mcab" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.3</span> <span class="sec-title">Linearized Harmonic Oscillation Around $(m/c, a/b)$</span><a class="sec-link" href="#linearized-harmonic-oscillation-around-mcab" aria-label="Link to this section">#</a></h3>
+          <p>Setting $x(t) = \frac{m}{c} + h$ and $y(t) = \frac{a}{b} + k$ and dropping quadratic terms $hk$:
+\[
+  \frac{dh}{dt} = -\frac{bm}{c}k, \qquad \frac{dk}{dt} = \frac{ca}{b}h.
+\]
+Differentiating the first equation:
+\[
+  \frac{d^2 h}{dt^2} = -\frac{bm}{c}\frac{dk}{dt} = -\frac{bm}{c}\cdot\frac{ca}{b}h = -amh \implies \boxed{\frac{d^2 h}{dt^2} + amh = 0.}
+\]
+Therefore,
+\[
+  h(t) = c_1\sin(\sqrt{am}\,t) + c_2\cos(\sqrt{am}\,t).
+\]
+<em>Remark:</em> Substituting $\dot{h}$ back into $k = -\frac{c}{bm}\dot{h}$ gives $k(t) = -\frac{c}{b}\sqrt{\frac{a}{m}}\bigl[c_1\cos(\sqrt{am}\,t) - c_2\sin(\sqrt{am}\,t)\bigr]$.</p>
+<figure class="note-fig"><img src="/notes/svg/mathematical-ecology-dynamical-systems-np-msc-sem-iii_fig73.svg" alt="Figure 34 in Mathematical Ecology Dynamical Systems" width="159" height="128" loading="lazy" decoding="async"></figure></section><section id="logistic-prey-predator-prey-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.4</span> <span class="sec-title">Logistic-Prey Predator–Prey Model</span><a class="sec-link" href="#logistic-prey-predator-prey-model" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 56</span>–<span class="src-page" title="Page in the handwritten or printed original">p. 58</span>
+ Date: 27.09.21</p>
+<p>\[
+  \frac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right) - pxy, \qquad
+  \frac{dy}{dt} = cpxy - my,
+\]
+where $r$ = prey growth rate, $K$ = carrying capacity, $p$ = predation parameter, $c$ = conversion efficiency, $m$ = predator mortality rate.</p>
+<p><strong>Equilibria and Existence:</strong>
+\[
+  E_0 = (0,0), \qquad E_1 = (K,0), \qquad E^* = \left(\frac{m}{cp},\; \frac{r}{p}\!\left(1 - \frac{m}{cpK}\right)\right).
+\]
+$E_0$ and $E_1$ always exist; the coexistence equilibrium $E^*$ exists in the positive quadrant iff $cpK &gt; m$.</p>
+<p><strong>Jacobian Matrix and Stability:</strong>
+\[
+  J(x,y) = \begin{pmatrix}r - \frac{2rx}{K} - py &amp; -px \\ cpy &amp; cpx - m\end{pmatrix}.
+\]</p>
+<ul class="note-list"><li>At $E_0 = (0,0)$: $J|_{E_0} = \begin{pmatrix}r &amp; 0 \\ 0 &amp; -m\end{pmatrix} \implies$ <strong>saddle (unstable)</strong>.</li><li>At $E_1 = (K,0)$: $J|_{E_1} = \begin{pmatrix}-r &amp; -pK \\ 0 &amp; cpK - m\end{pmatrix} \implies$ <strong>stable</strong> if $cpK &lt; m$.</li><li>At $E^* = (x^*, y^*)$:
+  \[
+    J|_{E^*} = \begin{pmatrix}-\frac{mr}{cpK} &amp; -\frac{m}{c} \\ cr - \frac{mr}{pK} &amp; 0\end{pmatrix}
+    = \begin{pmatrix}-\frac{rx^*}{K} &amp; -px^* \\ cpy^* &amp; 0\end{pmatrix}.
+  \]
+  Hence $T = -\dfrac{mr}{cpK} = -\dfrac{rx^*}{K} &lt; 0$ and $D = \dfrac{mr}{c}\!\left(\dfrac{cpK - m}{pK}\right) = cp^2 x^* y^* &gt; 0$ (when $cpK &gt; m$). Therefore, <strong>$E^*$ is locally asymptotically stable</strong> whenever it exists.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 58</span></p>
+        </section><section id="nullclines-and-2d-transcritical-bifurcation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.5</span> <span class="sec-title">Nullclines and 2D Transcritical Bifurcation</span><a class="sec-link" href="#nullclines-and-2d-transcritical-bifurcation" aria-label="Link to this section">#</a></h3>
+          <p>Example parameters noted in manuscript: $c = 1$, $p = 2$, $m = 1$, $r = 1$, $K = 5$ (prey nullcline $\frac{x}{5} + \frac{y}{2} = 1$).</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>@@BLOCK0@@</th><th>@@BLOCK1@@</th></tr></table></div>
+<h4 class="note-h3 part-h">1D Discrete Allee + Migration Model</h4>
+        </section><section id="model-formulation-fixed-points-and-stability" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">15</span> <span class="sec-title">Model Formulation, Fixed Points, and Stability</span><a class="sec-link" href="#model-formulation-fixed-points-and-stability" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 59</span>
+ Date: 01.10.21</p>
+<p>The hierarchy of 1D continuous population models reviewed is:</p>
+<ol class="note-list"><li>$\dfrac{dx}{dt} = rx$ (Malthus),</li><li>$\dfrac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)$ (Logistic),</li><li>$\dfrac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)\!\left(\frac{x}{A} - 1\right)$ (Strong Allee effect),</li><li>$\dfrac{dx}{dt} = rx\!\left(1 - \frac{x}{K}\right)\!\left(\frac{x}{A} - 1\right) - \alpha x$ (Allee effect with emigration).</li></ol>
+<p>Applying Euler's discretization with step size $h = 1$ ($x_{t+1} = x_t + f(x_t)$) yields the discrete model:
+\[
+  \boxed{x_{n+1} = x_n + rx_n\!\left(1 - \frac{x_n}{K}\right)\!\left(\frac{x_n}{A} - 1\right) - \alpha x_n \equiv g(x_n).}
+\]
+Define the auxiliary constants:
+\[
+  \boxed{
+    \beta_1 = (K - A)^2 - \frac{4\alpha AK}{r}, \qquad
+    \beta_2 = r\!\left(\frac{A}{K} + \frac{K}{A}\right), \qquad
+    \beta_3 = r\!\left(\frac{1}{K} + \frac{1}{A}\right).
+  }
+\]</p>
+        </section><section id="fixed-points" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">15.1</span> <span class="sec-title">Fixed Points</span><a class="sec-link" href="#fixed-points" aria-label="Link to this section">#</a></h3>
+          <p>Setting $g(x) = x$:
+\[
+  x\!\left[r\!\left(1 - \frac{x}{K}\right)\!\left(\frac{x}{A} - 1\right) - \alpha\right] = 0.
+\]
+Hence $E_0 = 0$, or:
+$$\begin{aligned}
+  r\!\left(1 - \frac{x}{K}\right)\!\left(\frac{x}{A} - 1\right) &amp;= \alpha \\
+  \implies -\frac{x^2}{AK} + \frac{x}{K} + \frac{x}{A} - 1 &amp;= \frac{\alpha}{r} \\
+  \implies x^2 - (A + K)x + \left(AK + \frac{\alpha AK}{r}\right) &amp;= 0.
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 60</span>
+Solving the quadratic gives:
+\[
+  x_{1,2} = \frac{A + K \pm \sqrt{(A+K)^2 - 4\left(AK + \frac{\alpha AK}{r}\right)}}{2}
+  = \frac{A + K \pm \sqrt{(K-A)^2 - \frac{4\alpha AK}{r}}}{2}
+  = \frac{A + K \pm \sqrt{\beta_1}}{2}.
+\]
+Thus, for $\beta_1 &gt; 0$, the three fixed points are:
+\[
+  E_0 = 0, \qquad E_1 = \frac{(K+A) + \sqrt{\beta_1}}{2}, \qquad E_2 = \frac{(K+A) - \sqrt{\beta_1}}{2}.
+\]</p>
+        </section><section id="stability-analysis-of-e0-and-e1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">15.2</span> <span class="sec-title">Stability Analysis of $E_0$ and $E_1$</span><a class="sec-link" href="#stability-analysis-of-e0-and-e1" aria-label="Link to this section">#</a></h3>
+          <p>Differentiating $g(x)$:
+\[
+  g'(x) = 1 - \alpha + r\!\left(1 - \frac{x}{K}\right)\!\left(\frac{x}{A} - 1\right) + \frac{rx}{A}\!\left(1 - \frac{x}{K}\right) - \frac{rx}{K}\!\left(\frac{x}{A} - 1\right).
+\]</p>
+<ul class="note-list"><li><strong>At $E_0 = 0$:</strong> $g'(0) = 1 - \alpha - r$. Thus $E_0$ is <strong>locally asymptotically stable</strong> iff
+  \[
+    |1 - \alpha - r| &lt; 1 \iff -1 &lt; 1 - \alpha - r &lt; 1 \iff 0 &lt; \alpha + r &lt; 2.
+  \]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> On p. 60, a brief line states “$E_0 = 0$, always stable” right before deriving the exact discrete stability condition $0 &lt; \alpha + r &lt; 2$.</span></li><li><strong>At $E_1 = \dfrac{K + A + \sqrt{\beta_1}}{2}$:</strong>
+  Substituting $x = E_1$ into $g'(x)$:
+  $$\begin{aligned}
+    g'(E_1) &amp;= 1 - \alpha + r\!\left(1 - \frac{K+A+\sqrt{\beta_1}}{2K}\right)\!\left(\frac{K+A+\sqrt{\beta_1}}{2A} - 1\right) \\
+    &amp;\quad + \frac{r(K+A+\sqrt{\beta_1})}{2A}\!\left(1 - \frac{K+A+\sqrt{\beta_1}}{2K}\right) \\
+    &amp;\quad - \frac{r(K+A+\sqrt{\beta_1})}{2K}\!\left(\frac{K+A+\sqrt{\beta_1}}{2A} - 1\right).
+  \end{aligned}$$</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 61</span>
+Expanding and grouping like terms using $\beta_3 = r\!\left(\frac{1}{K} + \frac{1}{A}\right)$:
+$$\begin{aligned}
+  g'(E_1) &amp;= 1 - \alpha + \frac{r}{A}(K+A+\sqrt{\beta_1}) - r - \frac{r(K+A+\sqrt{\beta_1})^2}{4AK} \\
+  &amp;\quad + \frac{r}{K}(K+A+\sqrt{\beta_1}) - \frac{r(K+A+\sqrt{\beta_1})^2}{4AK} - \frac{r(K+A+\sqrt{\beta_1})^2}{4AK} \\
+  &amp;= 1 - \alpha - r + \beta_3(K + A + \sqrt{\beta_1}) - \frac{3r}{4AK}(K + A + \sqrt{\beta_1})^2 \\
+  &amp;= 1 - \alpha - r + \beta_3(K + A + \sqrt{\beta_1}) - \frac{3r}{4AK}\!\left[(K+A)^2 + \beta_1 + 2(K+A)\sqrt{\beta_1}\right].
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The final line on p. 61 of the handwritten notes omits the $-\frac{3r}{4AK}[\cdots]$ term when rewriting $g'(E_1) = 1 - \alpha - r + (K+A)\beta_3 + \beta_3\sqrt{\beta_1}$. The complete expression retaining all three terms is shown above.</span></p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

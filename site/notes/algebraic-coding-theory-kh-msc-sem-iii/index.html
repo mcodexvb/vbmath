@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Algebraic Coding Theory · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Algebraic Coding Theory: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Field Extensions and Minimal Polynomials, The Subring K[c] and the Subfield K(c), Explicit Constructions of F_4 and F_9, Orthogonal Complements and Counting Bases, Counting Ordered Bases of an">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/algebraic-coding-theory-kh-msc-sem-iii/">
+<meta property="og:title" content="Algebraic Coding Theory · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Algebraic Coding Theory: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Field Extensions and Minimal Polynomials, The Subring K[c] and the Subfield K(c), Explicit Constructions of F_4 and F_9, Orthogonal Complements and Counting Bases, Counting Ordered Bases of an">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/algebraic-coding-theory-kh-msc-sem-iii/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Algebraic Coding Theory · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Algebraic Coding Theory", "url": "https://vbmath.pages.dev/notes/algebraic-coding-theory-kh-msc-sem-iii/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Algebra", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="algebraic-coding-theory-kh-msc-sem-iii">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=3">M.Sc. · Semester III</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(21)</span></summary><ol><li class="toc-l2"><a href="#field-extensions-and-minimal-polynomials"><span class="toc-num">1</span><span>Field Extensions and Minimal Polynomials</span></a></li><li class="toc-l3"><a href="#the-subring-kc-and-the-subfield-kc"><span class="toc-num">1.1</span><span>The Subring $K[c]$ and the Subfield $K(c)$</span></a></li><li class="toc-l3"><a href="#explicit-constructions-of-f4-and-f9"><span class="toc-num">1.2</span><span>Explicit Constructions of $\mathbb{F}_4$ and $\mathbb{F}_9$</span></a></li><li class="toc-l2"><a href="#orthogonal-complements-and-counting-bases"><span class="toc-num">2</span><span>Orthogonal Complements and Counting Bases</span></a></li><li class="toc-l3"><a href="#counting-ordered-bases-of-an-n-dimensional-vector-space-over-zp"><span class="toc-num">2.1</span><span>Counting Ordered Bases of an $n$-Dimensional Vector Space over $\mathbb{Z}_p$</span></a></li><li class="toc-l2"><a href="#multiplicative-group-of-a-finite-field-and-primitive-elements"><span class="toc-num">3</span><span>Multiplicative Group of a Finite Field and Primitive Elements</span></a></li><li class="toc-l2"><a href="#cyclotomic-cosets-and-minimal-polynomials"><span class="toc-num">4</span><span>Cyclotomic Cosets and Minimal Polynomials</span></a></li><li class="toc-l3"><a href="#basic-congruence-properties-and-divisibility"><span class="toc-num">4.1</span><span>Basic Congruence Properties and Divisibility</span></a></li><li class="toc-l3"><a href="#size-of-cyclotomic-cosets-when-nqm1"><span class="toc-num">4.2</span><span>Size of Cyclotomic Cosets when $n = q^m - 1$</span></a></li><li class="toc-l2"><a href="#dimension-of-the-orthogonal-complement"><span class="toc-num">5</span><span>Dimension of the Orthogonal Complement</span></a></li><li class="toc-l2"><a href="#linear-codes-and-dual-codes"><span class="toc-num">6</span><span>Linear Codes and Dual Codes</span></a></li><li class="toc-l2"><a href="#generator-matrix-and-encoding-scheme"><span class="toc-num">7</span><span>Generator Matrix and Encoding Scheme</span></a></li><li class="toc-l2"><a href="#parity-check-matrix"><span class="toc-num">8</span><span>Parity-Check Matrix</span></a></li><li class="toc-l2"><a href="#extended-codes-and-minimum-distance"><span class="toc-num">9</span><span>Extended Codes and Minimum Distance</span></a></li><li class="toc-l2"><a href="#hamming-spheres-and-coding-bounds"><span class="toc-num">10</span><span>Hamming Spheres and Coding Bounds</span></a></li><li class="toc-l2"><a href="#perfect-codes-hamming-codes-and-simplex-codes"><span class="toc-num">11</span><span>Perfect Codes, Hamming Codes, and Simplex Codes</span></a></li><li class="toc-l3"><a href="#number-of-1-dimensional-subspaces-of-fqn"><span class="toc-num">11.1</span><span>Number of $1$-Dimensional Subspaces of $\mathbb{F}_q^n$</span></a></li><li class="toc-l2"><a href="#the-binary-golay-codes-g-24"><span class="toc-num">12</span><span>The Binary Golay Codes $G_{24</span></a></li><li class="toc-l2"><a href="#the-singleton-bound-and-mds-codes"><span class="toc-num">13</span><span>The Singleton Bound and MDS Codes</span></a></li><li class="toc-l2"><a href="#endomorphism-rings-and-modules"><span class="toc-num">14</span><span>Endomorphism Rings and Modules</span></a></li><li class="toc-l3"><a href="#submodules"><span class="toc-num">14.1</span><span>Submodules</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester III · Algebra</div>
+<h1>Algebraic Coding Theory</h1>
+<p class="note-meta">21 sections · 6 figures · about 29 min read · Source: KH</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1bjdLcFkflU7ByPBH6lbxQ-jzJZdfmmDW/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=3#msc.mmo31_p5">MMO31 (P5) · Algebraic Coding Theory-I</a></div></div>
+</header>
+<div class="note-body">
+<section id="field-extensions-and-minimal-polynomials" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Field Extensions and Minimal Polynomials</span><a class="sec-link" href="#field-extensions-and-minimal-polynomials" aria-label="Link to this section">#</a></h2>
+          <p>
+    <strong>Structure of these notes.</strong> This document is a unified, faithful transcription of the three handwritten lecture-note sets from the M.Sc. Semester III Special Paper on <em>Algebraic Coding Theory</em> (KH Sir, Visva-Bharati University, 2025):</p>
+<ul class="note-list"><li><strong>Part I</strong> (<code>kh1.pdf</code>, 7 pages): Field Extensions, Finite Fields, Minimal Polynomials, Orthogonal Complements, Primitive Elements, and Cyclotomic Cosets.</li><li><strong>Part II</strong> (<code>kh2.pdf</code>, 4 pages): Orthogonal Complement Dimension Theorem, Linear Codes, Dual Codes, Generator Matrices, and Parity-Check Matrices.</li><li><strong>Part III</strong> (<code>kh3.pdf</code>, 10 pages): Extended Codes, Hamming Spheres and Bounds, Perfect/Hamming Codes, Binary Golay Codes ($G_{24}, G_{23}$), Singleton Bound, MDS Codes, Endomorphism Rings, and Modules.</li></ul>
+<p>Minor clerical slips in the handwritten originals are corrected silently in formulas or noted briefly in <em>Editorial remarks</em>.</p>
+<h4 class="note-h3 part-h">Field Extensions, Finite Fields, and Cyclotomic Cosets</h4><div class="thm-box"><strong>Definition (Field Extension).</strong> Let $F$ and $K$ be fields. If $K$ is a subfield of $F$, we say that $F$ is a <em>field extension</em> of $K$, denoted $F/K$ (or $F_K$ in shorthand). In this case $F$ forms a vector space over $K$ under field addition and scalar multiplication restricted to $K$.</div>
+<div class="thm-box"><strong>Remark.</strong> In the handwritten notes, the parenthetical reminder reads “$F$ is subfield of $K$”; the intended relation for an extension $F/K$ is that $K$ is a subfield of $F$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Any field $F$ is an extension of either $\mathbb{Q}$ (if $\operatorname{char} F = 0$) or $\mathbb{Z}_p \cong \mathbb{F}_p$ (if $\operatorname{char} F = p$, a prime).</div>
+<ul class="note-list"><li>If $\operatorname{char} \mathbb{F} = 3$, then $\mathbb{F}$ is an extension of $\mathbb{Z}_3$, and hence $\mathbb{F}$ is a vector space over $\mathbb{Z}_3$.</li><li>In general, if $\operatorname{char} \mathbb{F} = p$ and $\dim_{\mathbb{Z}_p} \mathbb{F} = n$, then the cardinality (order) of $\mathbb{F}$ is $|\mathbb{F}| = p^n$.</li><li>Any finite field with $4$ elements is denoted by
+  \[
+    \mathbb{F}_4 \cong \mathbb{F}_2[x]/\langle 1 + x + x^2 \rangle,
+  \]
+  and satisfies $\dim_{\mathbb{Z}_2} \mathbb{F}_4 = 2$.</li></ul>
+<div class="thm-box"><strong>Definition (Root and Minimal Polynomial).</strong> Let $F/K$ be a field extension, $f(x) \in K[x]$, and $\alpha \in F$. We say $\alpha$ is a <em>root</em> of $f(x)$ if $f(\alpha) = 0_K$. Consider the ideal
+\[
+  I_\alpha = \{ f(x) \in K[x] : f(\alpha) = 0 \}.
+\]
+When $\alpha$ is algebraic over $K$, the unique monic polynomial $m_\alpha(x) \in K[x]$ of least positive degree generating $I_\alpha$ is called the <em>minimal polynomial</em> of $\alpha$ over $K$. It satisfies the divisibility property:
+\[
+  m_\alpha(x) \mid f(x) \quad \text{for every } f(x) \in K[x] \text{ with } f(\alpha) = 0.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> For $\sqrt{2}$ over $\mathbb{Q}$ (the extension $\mathbb{Q}(\sqrt{2})/\mathbb{Q}$; the handwritten notes write $\mathbb{R}_{\sqrt{2}}$), the minimal polynomial is $m_{\sqrt{2}}(x) = x^2 - 2$.</div>
+        </section><section id="the-subring-kc-and-the-subfield-kc" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">The Subring $K[c]$ and the Subfield $K(c)$</span><a class="sec-link" href="#the-subring-kc-and-the-subfield-kc" aria-label="Link to this section">#</a></h3>
+          <p>For an element $c \in F$ in a field extension $F/K$, let
+$$\begin{aligned}
+  K[x] &amp;= \{ f(x) = a_0 + a_1 x + \cdots + a_n x^n : a_0, \dots, a_n \in K \}, \\
+  K[c] &amp;= \{ f(c) = a_0 + a_1 c + \cdots + a_n c^n : a_0, \dots, a_n \in K \}.
+\end{aligned}$$
+Since every integral domain embeds in its field of fractions, the smallest subfield of $F$ containing both $K$ and $c$ is denoted $K(c)$, and satisfies $K(c) = Q(K[c])$ (the field of fractions of $K[c]$). If $T$ is any subfield of $F$ containing $K$ and $c$, then every $g \in K[c]$ satisfies $g \in T$, so $K[c] \subseteq T$.</p>
+<figure class="note-fig"><img src="/notes/svg/algebraic-coding-theory-kh-msc-sem-iii_fig1.svg" alt="Containment of the subring K[c] and the generated subfield K(c) = Q(K[c]) inside a field extension F/K (redrawn from kh1.pdf, p.&amp;nbsp;1, combined with the summa" width="601" height="183" loading="lazy" decoding="async"><figcaption>Containment of the subring $K[c]$ and the generated subfield $K(c) = Q(K[c])$ inside a field extension $F/K$ (redrawn from <code>kh1.pdf</code>, p. 1, combined with the summary box in <code>kh3.pdf</code>, p. 7).</figcaption></figure>
+  
+<div class="thm-box"><strong>Theorem.</strong> Let $F/K$ be a field extension and let $c \in F$ be algebraic over $K$ (so its minimal polynomial $m_c(x) \in K[x]$ exists). If $n = \deg m_c(x)$, then
+\[
+  \dim_K K(c) = \deg m_c(x) = n,
+\]
+and the set $\{1, c, c^2, \dots, c^{n-1}\}$ is a basis of $K(c)$ over $K$.</div>
+        </section><section id="explicit-constructions-of-f4-and-f9" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Explicit Constructions of $\mathbb{F}_4$ and $\mathbb{F}_9$</span><a class="sec-link" href="#explicit-constructions-of-f4-and-f9" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Construction of $\mathbb{F}_4$).</strong> The polynomial $1 + x + x^2$ is irreducible over $\mathbb{Z}_2$ (it has no roots in $\mathbb{Z}_2$: at $x=0$ it gives $1$, and at $x=1$ it gives $1$). Hence $\langle 1 + x + x^2 \rangle$ is a maximal ideal in $\mathbb{F}_2[x]$, and
+\[
+  \mathbb{F}_4 \cong \mathbb{F}_2[x]/\langle 1 + x + x^2 \rangle.
+\]
+Let $\alpha$ be a root of $m_\alpha(x) = 1 + x + x^2$, so $1 + \alpha + \alpha^2 = 0$. Then $\dim_{\mathbb{Z}_2} \mathbb{Z}_2(\alpha) = 2$, a basis is $\{1, \alpha\}$, and
+\[
+  \mathbb{F}_4 = \{ a + b\alpha : a, b \in \mathbb{Z}_2 \} = \{ 0, 1, \alpha, 1 + \alpha \}.
+\]</div>
+<div class="thm-box"><strong>Example (Construction of $\mathbb{F}_9$).</strong> $\mathbb{F}_9$ is a field with $9$ elements and $\operatorname{char} \mathbb{F}_9 = 3$, so its prime subfield is $\mathbb{Z}_3$. The polynomial $2 + x + x^2 \in \mathbb{Z}_3[x]$ is irreducible over $\mathbb{Z}_3$ (evaluating at $0,1,2$ yields $2, 1, 2 \not\equiv 0 \pmod 3$). Thus
+\[
+  \mathbb{F}_9 \cong \mathbb{Z}_3[x]/\langle 2 + x + x^2 \rangle \cong \mathbb{Z}_3(\alpha),
+\]
+where $\alpha$ is a root of $2 + x + x^2$. The set $\{1, \alpha\}$ is a basis of $\mathbb{Z}_3(\alpha)$ over $\mathbb{Z}_3$, and
+\[
+  \mathbb{Z}_3(\alpha) = \{ a + b\alpha : a, b \in \mathbb{Z}_3 \} = \{ 0, 1, 2, \alpha, 1+\alpha, 2+\alpha, 2\alpha, 1+2\alpha, 2+2\alpha \},
+\]
+which has $9$ elements.</div>
+        </section><section id="orthogonal-complements-and-counting-bases" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Orthogonal Complements and Counting Bases</span><a class="sec-link" href="#orthogonal-complements-and-counting-bases" aria-label="Link to this section">#</a></h2>
+          <p>Let $V = \mathbb{F}^n$ be the $n$-dimensional vector space over a finite field $\mathbb{F}$ of characteristic $p$. For $\alpha = (x_1, x_2, \dots, x_n)$ and $\beta = (y_1, y_2, \dots, y_n)$ in $\mathbb{F}^n$, the <em>standard inner (dot) product</em> is
+\[
+  \alpha \cdot \beta = x_1 y_1 + x_2 y_2 + \cdots + x_n y_n.
+\]
+We say $\alpha$ is <em>orthogonal</em> to $\beta$ if $\alpha \cdot \beta = 0$. For any subset $S \subseteq \mathbb{F}^n$, the <em>orthogonal complement</em> of $S$ is
+\[
+  S^\perp = \{ \alpha \in \mathbb{F}^n : \alpha \cdot \beta = 0 \text{ for all } \beta \in S \}.
+\]</p>
+<ol class="note-list"><li>$S^\perp$ is always a subspace of $\mathbb{F}^n$ (regardless of whether $S$ is a subspace).</li><li>If $S$ is a subspace of $\mathbb{F}^n$, then $\dim S + \dim S^\perp = \dim \mathbb{F}^n = n$.</li></ol>
+        </section><section id="counting-ordered-bases-of-an-n-dimensional-vector-space-over-zp" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Counting Ordered Bases of an $n$-Dimensional Vector Space over $\mathbb{Z}_p$</span><a class="sec-link" href="#counting-ordered-bases-of-an-n-dimensional-vector-space-over-zp" aria-label="Link to this section">#</a></h3>
+          <p>If $\dim V = n$ and $\operatorname{char} F = p$, with $F = \mathbb{Z}_p$, then $|V| = p^{\dim V} = p^n$. To form a basis $B = \{v_1, v_2, \dots, v_n\}$ of $V$, the vectors must be linearly independent and satisfy $L(B) = V$:</p>
+<ul class="note-list"><li>$v_1 \neq \mathbf{0}$, so $v_1$ has $p^n - 1$ choices.</li><li>$v_2 \notin L(v_1) = \{ c_1 v_1 : c_1 \in \mathbb{Z}_p \}$, so $v_2$ has $p^n - p$ choices.</li><li>$v_3 \notin L\{v_1, v_2\} = \{ c_1 v_1 + c_2 v_2 : c_1, c_2 \in \mathbb{Z}_p \}$, so $v_3$ has $p^n - p^2$ choices.</li><li>Continuing in this way, $v_n$ has $p^n - p^{n-1}$ choices.</li></ul>
+<p>(Recall the fundamental counting rules noted in the margin: addition rule for “either/or”, yielding $2p$ when adding two sets of size $p$; multiplication rule for “both”, yielding $p^2$.)</p>
+        </section><section id="multiplicative-group-of-a-finite-field-and-primitive-elements" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Multiplicative Group of a Finite Field and Primitive Elements</span><a class="sec-link" href="#multiplicative-group-of-a-finite-field-and-primitive-elements" aria-label="Link to this section">#</a></h2>
+          <p>Any finite field of order $p^n$ is denoted $\operatorname{GF}(p^n)$ or $\mathbb{F}_{p^n}$.</p>
+<div class="thm-box"><strong>Theorem.</strong> If $F$ is a finite field, then its multiplicative group $(F^\times, \cdot)$ (also written $F^* = F \setminus \{0\}$) is cyclic.</div>
+<div class="thm-box"><strong>Example.</strong> For $\mathbb{F}_7 = (\mathbb{Z}_7, +_7, \cdot_7)$, the multiplicative group is $U_6 = \{ \bar{1}, \bar{2}, \bar{3}, \bar{4}, \bar{5}, \bar{6} \}$. Checking powers of $\bar{3}$ modulo $7$:
+\[
+  \bar{3}^1 = \bar{3}, \quad \bar{3}^2 = \bar{2}, \quad \bar{3}^3 = \bar{6}, \quad \bar{3}^4 = \bar{4}, \quad \bar{3}^5 = \bar{5}, \quad \bar{3}^6 = \bar{1}.
+\]
+Thus $o(\bar{3}) = 6 = |U_6|$, so $U_6 = \langle \bar{3} \rangle$ is cyclic, and $\bar{3}$ is a <em>primitive element</em> of $\mathbb{F}_7$.</div>
+<div class="thm-box"><strong>Note (Fundamental Result).</strong> A finite group of order $n$ is cyclic if and only if there exists an element of order $n$.</div>
+<div class="thm-box"><strong>Definition (Primitive Element).</strong> A <em>primitive element</em> of $\mathbb{F}_{q^n}$ is a generator of the cyclic multiplicative group $(\mathbb{F}_{q^n}^\times, \cdot)$.</div>
+<p>Since $|\mathbb{F}_{q^n}^\times| = q^n - 1$, by Lagrange's theorem every $\alpha \in \mathbb{F}_{q^n}^\times$ satisfies
+\[
+  \alpha^{q^n - 1} = 1 \implies \alpha^{q^n} = \alpha.
+\]
+(Note that $\alpha = 0$ also satisfies $0^{q^n} = 0$.) Hence every element $\alpha \in \mathbb{F}_{q^n}$ is a root of the polynomial $x^{q^n} - x \in \mathbb{Z}_q[x]$ (or $\mathbb{F}_q[x]$).</p>
+        </section><section id="cyclotomic-cosets-and-minimal-polynomials" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Cyclotomic Cosets and Minimal Polynomials</span><a class="sec-link" href="#cyclotomic-cosets-and-minimal-polynomials" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Cyclotomic Coset).</strong> Let $q$ be a prime power and $n$ a positive integer coprime to $q$, i.e., $\gcd(n, q) = 1$. For $i \in \mathbb{Z}_n$, the <em>cyclotomic coset of $q$ modulo $n$ containing $i$</em> is
+\[
+  C_i = \{ (i \cdot q^j \bmod n) \in \mathbb{Z}_n : j = 0, 1, 2, \dots \}.
+\]
+In particular, $C_0 = \{0\}$.</div>
+<div class="thm-box"><strong>Example (Cyclotomic Cosets of $q = 3$ modulo $n = 8$).</strong> Here $\gcd(3, 8) = 1$:
+$$\begin{aligned}
+  C_0 &amp;= \{0\}, \\
+  C_1 &amp;= \{1, 3\} = C_3, \\
+  C_2 &amp;= \{2, 6\} = C_6, \\
+  C_4 &amp;= \{4\}, \\
+  C_5 &amp;= \{5, 7\} = C_7.
+\end{aligned}$$
+<em>Editorial remark:</em> The handwritten notes stop at $C_5 = \{5\}$ and omit $7$; since $5 \cdot 3 = 15 \equiv 7 \pmod 8$ and $7 \cdot 3 = 21 \equiv 5 \pmod 8$, the complete coset is $C_5 = \{5, 7\} = C_7$.</div>
+        </section><section id="basic-congruence-properties-and-divisibility" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Basic Congruence Properties and Divisibility</span><a class="sec-link" href="#basic-congruence-properties-and-divisibility" aria-label="Link to this section">#</a></h3>
+          <p>If $a \equiv b \pmod n$ (meaning $n \mid (a - b)$), then for any integer $c$ and positive integer $k$:
+\[
+  ac \equiv bc \pmod n, \qquad a + c \equiv b + c \pmod n, \qquad a^k \equiv b^k \pmod n.
+\]
+Consequently, for any polynomial $f(x) = a_0 x^r + a_1 x^{r-1} + \cdots + a_r \in \mathbb{Z}[x]$, summing the congruences $a_{r-k} a^k \equiv a_{r-k} b^k \pmod n$ gives
+\[
+  \boxed{f(a) \equiv f(b) \pmod n.}
+\]</p>
+<div class="thm-box"><strong>Example (Divisibility Test for $9$).</strong> For a decimal integer $N = a_r 10^r + a_{r-1} 10^{r-1} + \cdots + a_1 10 + a_0 = f(10)$, let $S = a_0 + a_1 + \cdots + a_r = f(1)$. (Similarly, $T = a_0 - a_1 + \cdots + (-1)^r a_r = f(-1)$ gives the divisibility test for $11$ since $10 \equiv -1 \pmod{11}$.) Since $10 \equiv 1 \pmod 9$, we have
+\[
+  N = f(10) \equiv f(1) = S \pmod 9 \implies \boxed{9 \mid N \iff 9 \mid S.}
+\]
+For example, $123 = 1\cdot 100 + 2\cdot 10 + 3\cdot 1 \equiv 1+2+3 = 6 \pmod 9$. (Likewise, $10 \equiv 0 \pmod 5$ gives the divisibility test for $5$.)</div>
+        </section><section id="size-of-cyclotomic-cosets-when-nqm1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Size of Cyclotomic Cosets when $n = q^m - 1$</span><a class="sec-link" href="#size-of-cyclotomic-cosets-when-nqm1" aria-label="Link to this section">#</a></h3>
+          <p>When $n = q^m - 1$, we have $\gcd(q^m - 1, q) = 1$ and $q^m \equiv 1 \pmod n$, so for every $i \in \mathbb{Z}_n$:
+\[
+  i q^m \equiv i \pmod n, \quad i q^{m+1} \equiv i q \pmod n, \quad i q^{m+2} \equiv i q^2 \pmod n, \dots
+\]
+Hence every cyclotomic coset $C_i$ has length at most $m$:
+\[
+  C_i \subseteq \{ i \bmod n,\; iq \bmod n,\; \dots,\; iq^{m-1} \bmod n \}.
+\]
+Furthermore, if $\gcd(i, q^m - 1) = 1$ (for instance, $i = 1$), then for $0 \le l \le k \le m - 1$:
+\[
+  i q^k \equiv i q^l \pmod{q^m - 1} \implies q^m - 1 \mid i(q^k - q^l) \implies q^m - 1 \mid (q^k - q^l)
+\]
+by Euclid's lemma (if $n \mid c(a-b)$ and $\gcd(n,c)=1$, then $n \mid (a-b)$). Since $0 \le q^k - q^l &lt; q^m - 1$, we must have $q^k - q^l = 0$, i.e., $k = l$. Thus $|C_i| = m$.</p>
+<div class="thm-box"><strong>Example (Cyclotomic Cosets of $q = 2$ modulo $n = 15 = 2^4 - 1$).</strong> Every coset has length at most $4$ (and divides $4$):
+$$\begin{aligned}
+  C_0 &amp;= \{0\}, \\
+  C_1 &amp;= \{1, 2, 4, 8\} = C_2 = C_4 = C_8, \\
+  C_3 &amp;= \{3, 6, 9, 12\} = C_6 = C_9 = C_{12}, \\
+  C_5 &amp;= \{5, 10\} = C_{10}, \\
+  C_7 &amp;= \{7, 11, 13, 14\} = C_{11} = C_{13} = C_{14}.
+\end{aligned}$$</div>
+<figure class="note-fig"><img src="/notes/svg/algebraic-coding-theory-kh-msc-sem-iii_fig2.svg" alt="Orbits of multiplication by q = 2 modulo n = 15 giving the cyclotomic cosets C_0, C_1, C_3, C_5, C_7." width="497" height="125" loading="lazy" decoding="async"><figcaption>Orbits of multiplication by $q = 2$ modulo $n = 15$ giving the cyclotomic cosets $C_0, C_1, C_3, C_5, C_7$.</figcaption></figure>
+  
+<div class="thm-box"><strong>Theorem (Minimal Polynomial via Cyclotomic Cosets).</strong> Let $\alpha$ be a primitive element of $\mathbb{F}_{q^m}$. Then the minimal polynomial of $\alpha^i$ over $\mathbb{F}_q$ is given by
+\[
+  m_{\alpha^i}(x) = \prod_{k \in C_i} (x - \alpha^k),
+\]
+where $C_i$ is the cyclotomic coset of $q$ modulo $q^m - 1$ containing $i$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $\alpha$ be a root of the irreducible polynomial $2 + x + x^2 \in \mathbb{F}_3[x]$, so $\mathbb{F}_9 = \mathbb{Z}_3[x]/\langle 2 + x + x^2 \rangle \cong \mathbb{Z}_3(\alpha)$ and $\alpha$ is a primitive element of $\mathbb{F}_9$ ($\alpha^8 = 1$). Since $C_1 = \{1, 3\}$ modulo $8$, the minimal polynomial of $\alpha$ over $\mathbb{F}_3$ is
+$$
+  m_\alpha(x) = \prod_{k \in C_1} (x - \alpha^k) = (x - \alpha)(x - \alpha^3) = x^2 - (\alpha + \alpha^3)x + \alpha^4.
+$$
+From $2 + \alpha + \alpha^2 = 0$ over $\mathbb{Z}_3$, we compute:
+$$\begin{aligned}
+  \alpha &amp;= -2 - \alpha^2, \\
+  \alpha^3 &amp;= -(\alpha^2 + 2)^3 = -(\alpha^6 + 8) \equiv -(\alpha^6 + 2) \equiv 1 - \alpha^6 \pmod 3, \\
+  \alpha^4 &amp;= (2 + \alpha)^2 = 4 + 4\alpha + \alpha^2 \equiv 1 + \alpha + \alpha^2 \equiv 1 - 2 = -1 \equiv 2 \pmod 3, \\
+  \alpha^6 &amp;= \alpha^4 \cdot \alpha^2 = 2\alpha^2, \\
+  \alpha^3 &amp;= 1 - 2\alpha^2 \equiv 1 + \alpha^2 \pmod 3, \\
+  \alpha + \alpha^3 &amp;= 1 + \alpha + \alpha^2 \equiv 2 \pmod 3.
+\end{aligned}$$
+Substituting $\alpha + \alpha^3 = 2$ and $\alpha^4 = 2$ into <span class="eqref">(m alpha f9)</span> over $\mathbb{Z}_3$ (where $-2 \equiv 1$):
+\[
+  m_\alpha(x) = x^2 - 2x + 2 \equiv x^2 + x + 2 \pmod 3.
+\]
+<em>Editorial remark:</em> The handwritten sheet wrote $x^2 + 2(\alpha+\alpha^3)x + \alpha^4 = x^2 + 4x + 2$, which reduces to the same polynomial $x^2 + x + 2$ in $\mathbb{Z}_3[x]$ because $2 \equiv -1 \pmod 3$ and $4 \equiv 1 \pmod 3$.</div>
+<h4 class="note-h3 part-h">Linear Codes, Generator Matrices, and Parity-Check Matrices</h4>
+        </section><section id="dimension-of-the-orthogonal-complement" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Dimension of the Orthogonal Complement</span><a class="sec-link" href="#dimension-of-the-orthogonal-complement" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> Let $V$ be a vector space over the finite field $\mathbb{F}_q$ of dimension $n$, and let $W$ be a subspace of $V$. Then
+\[
+  \dim W + \dim W^\perp = n.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality, identify $V = \mathbb{F}_q^n$. Recall that
+\[
+  W^\perp = \{ u \in V : u \cdot w = 0 \text{ for all } w \in W \},
+\]
+where $u \cdot w = x_1 y_1 + x_2 y_2 + \cdots + x_n y_n$ for $u = (x_1, \dots, x_n)$ and $w = (y_1, \dots, y_n)$.
+
+Let $\{v_1, v_2, \dots, v_r\}$ be a basis of $W$, where $r = \dim W$. Write each basis vector as
+\[
+  v_i = (a_{i1}, a_{i2}, \dots, a_{in}), \qquad i = 1, 2, \dots, r.
+\]
+An arbitrary vector $u = (x_1, x_2, \dots, x_n) \in V$ belongs to $W^\perp$ if and only if $u \cdot v_i = 0$ for all $i = 1, \dots, r$. This yields the homogeneous system of linear equations $A U = \mathbf{0}$, where
+\[
+  A = \begin{pmatrix}
+    a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
+    a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    a_{r1} &amp; a_{r2} &amp; \cdots &amp; a_{rn}
+  \end{pmatrix}_{r \times n},
+  \qquad
+  U = \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}.
+\]
+The solution space of $AU = \mathbf{0}$ is precisely $W^\perp$, so $\dim W^\perp = \operatorname{nullity}(A)$. Since the rows of $A$ form a basis of $W$, we have $\operatorname{rank}(A) = \dim W = r$. By the rank-nullity theorem,
+\[
+  \operatorname{rank}(A) + \operatorname{nullity}(A) = n \implies \dim W + \dim W^\perp = n. 
+\] <span class="qed">□</span></div>
+        </section><section id="linear-codes-and-dual-codes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Linear Codes and Dual Codes</span><a class="sec-link" href="#linear-codes-and-dual-codes" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Linear Code).</strong> Let $\mathbb{F}_q$ be a finite field. Any subspace $C$ of $\mathbb{F}_q^n$ is called a <em>linear code</em> of length $n$ over $\mathbb{F}_q$. Trivial examples are $\{\mathbf{0}\}$ and $\mathbb{F}_q^n$.
+
+A $k$-dimensional linear code $C$ of length $n$ ($n \ge k$) over $\mathbb{F}_q$ is denoted as an $[n, k]$ code (or $[n, k]_q$ code); $n$ and $k$ are called the <em>parameters</em> of $C$. Its cardinality is $|C| = q^k$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $n = 4$, $k = 1$, $q = 2$. Then
+\[
+  C = \langle (1010) \rangle = \{ 0000, 1010 \}
+\]
+is a $[4, 1]$ binary linear code over $\mathbb{Z}_2$, with $|C| = 2^1 = 2$.</div>
+<div class="thm-box"><strong>Theorem (Dual Code).</strong> Let $C$ be an $[n, k]$ linear code over $\mathbb{F}_q$, and let $C^\perp = \{ x \in \mathbb{F}_q^n : x \cdot \beta = 0 \;\forall \beta \in C \}$ be its orthogonal complement (called the <em>dual code</em> of $C$). Then:
+
+
+<ol class="note-list"><li>$C^\perp$ is an $[n, n - k]$ linear code over $\mathbb{F}_q$.</li><li>$\dim C + \dim C^\perp = n$.</li><li>$(C^\perp)^\perp = C$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $C^\perp$ is a subspace of $\mathbb{F}_q^n$ and $\dim C + \dim C^\perp = n$ by the previous theorem, $\dim C^\perp = n - k$, proving (1) and (2).
+
+For (3), let $\theta \in C$. Then $\theta \cdot \alpha = 0$ for all $\alpha \in C^\perp$, which implies $\theta \in (C^\perp)^\perp$. Thus $C \subseteq (C^\perp)^\perp$. Applying (2) to $C^\perp$ gives
+\[
+  \dim (C^\perp)^\perp = n - \dim C^\perp = n - (n - k) = k = \dim C.
+\]
+Since $C$ is a subspace of $(C^\perp)^\perp$ with the same finite dimension, $(C^\perp)^\perp = C$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/algebraic-coding-theory-kh-msc-sem-iii_fig3.svg" alt="Schematic of a linear code C of dimension k and its dual code C^ of dimension n-k inside {F}_q^n. (Note: over a finite field, C  C^ need not be \{{0}\}, e.g., s" width="338" height="158" loading="lazy" decoding="async"><figcaption>Schematic of a linear code $C$ of dimension $k$ and its dual code $C^\perp$ of dimension $n-k$ inside $\mathbb{F}_q^n$. (Note: over a finite field, $C \cap C^\perp$ need not be $\{\mathbf{0}\}$, e.g., self-dual codes satisfy $C = C^\perp$.)</figcaption></figure>
+  
+        </section><section id="generator-matrix-and-encoding-scheme" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Generator Matrix and Encoding Scheme</span><a class="sec-link" href="#generator-matrix-and-encoding-scheme" aria-label="Link to this section">#</a></h2>
+          <p>Let $C \subseteq \mathbb{F}_q^n$ be an $[n, k]$ linear code with basis $\{v_1, v_2, \dots, v_k\}$, where
+\[
+  v_i = (x_{i1}, x_{i2}, \dots, x_{in}), \qquad i = 1, 2, \dots, k.
+\]
+Every codeword $c \in C$ can be written uniquely as a linear combination
+\[
+  c = r_1 v_1 + r_2 v_2 + \cdots + r_k v_k
+    = (r_1, r_2, \dots, r_k) \begin{pmatrix} v_1 \\ v_2 \\ \vdots \\ v_k \end{pmatrix}
+    = m G,
+\]
+where $m = (r_1, r_2, \dots, r_k) \in \mathbb{F}_q^k$ is the <em>message vector</em> and
+\[
+  G = \begin{pmatrix}
+    x_{11} &amp; x_{12} &amp; \cdots &amp; x_{1n} \\
+    x_{21} &amp; x_{22} &amp; \cdots &amp; x_{2n} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    x_{k1} &amp; x_{k2} &amp; \cdots &amp; x_{kn}
+  \end{pmatrix}_{k \times n}
+\]
+is called a <em>generator matrix</em> of $C$. Note that $\operatorname{rank}(G) = k$ and $\operatorname{nullity}(G) = n - k$. The map
+\[
+  \boxed{c = m G}
+\]
+defines the linear <em>encoding scheme</em>, which adds $n - k$ redundant symbols to each $k$-symbol message.</p>
+<figure class="note-fig"><img src="/notes/svg/algebraic-coding-theory-kh-msc-sem-iii_fig4.svg" alt="Linear encoding scheme c = mG mapping a k-symbol message m  {F}_q^k to an n-symbol codeword c  {F}_q^n (redrawn from kh2.pdf, p.&amp;nbsp;3)." width="416" height="131" loading="lazy" decoding="async"><figcaption>Linear encoding scheme $c = mG$ mapping a $k$-symbol message $m \in \mathbb{F}_q^k$ to an $n$-symbol codeword $c \in \mathbb{F}_q^n$ (redrawn from <code>kh2.pdf</code>, p. 3).</figcaption></figure>
+  
+<div class="thm-box"><strong>Problem.</strong> Consider the binary matrix
+\[
+  G = \begin{pmatrix}
+    1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 \\
+    0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0
+  \end{pmatrix}
+  \begin{array}{l}
+    \leftarrow \alpha_1 \\
+    \leftarrow \alpha_2 \\
+    \leftarrow \alpha_3
+  \end{array}
+\]
+Since $\{\alpha_1, \alpha_2, \alpha_3\}$ is linearly independent over $\mathbb{F}_2$, it forms a basis of a $3$-dimensional subspace of $\mathbb{F}_2^9$. Hence the linear code is $C = L\{\alpha_1, \alpha_2, \alpha_3\}$, a $[9, 3]$ binary linear code. Each message consists of $3$ bits, and each codeword consists of $9$ bits. For the message $m = (0, 1, 0)$, the encoded codeword is
+\[
+  c = m G = (0, 1, 0) G = \alpha_2 = (0, 0, 0, 1, 0, 1, 1, 0, 0).
+\]</div>
+        </section><section id="parity-check-matrix" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Parity-Check Matrix</span><a class="sec-link" href="#parity-check-matrix" aria-label="Link to this section">#</a></h2>
+          <p>If a generator matrix of an $[n, k]$ linear code $C$ over $\mathbb{F}_q$ is in <em>standard form</em>
+\[
+  G = (I_k \mid X)_{k \times n} = \begin{pmatrix}
+    1 &amp; 0 &amp; \cdots &amp; 0 &amp; x_{11} &amp; x_{12} &amp; \cdots &amp; x_{1,n-k} \\
+    0 &amp; 1 &amp; \cdots &amp; 0 &amp; x_{21} &amp; x_{22} &amp; \cdots &amp; x_{2,n-k} \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; x_{k1} &amp; x_{k2} &amp; \cdots &amp; x_{k,n-k}
+  \end{pmatrix},
+\]
+then the $(n - k) \times n$ matrix
+\[
+  H = (-X^T \mid I_{n-k})_{(n-k) \times n} = \begin{pmatrix}
+    -x_{11} &amp; -x_{21} &amp; \cdots &amp; -x_{k1} &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \ddots &amp; \vdots \\
+    -x_{1,n-k} &amp; -x_{2,n-k} &amp; \cdots &amp; -x_{k,n-k} &amp; 0 &amp; \cdots &amp; 0 &amp; 1
+  \end{pmatrix}
+\]
+is called the <em>parity-check matrix</em> of $C$, and it is a generator matrix of the dual code $C^\perp$.</p>
+<p>Indeed, take any codeword $\alpha \in C$. For some $t_1, t_2, \dots, t_k \in \mathbb{F}_q$,
+\[
+  \alpha = \bigl(t_1, t_2, \dots, t_k,\; t_1 x_{11} + t_2 x_{21} + \cdots + t_k x_{k1},\; \dots,\; t_1 x_{1,n-k} + \cdots + t_k x_{k,n-k}\bigr).
+\]
+Taking the inner product of the $j$-th row of $H$ with $\alpha$ yields
+\[
+  \sum_{i=1}^{k} (-x_{ij}) t_i + 1 \cdot \sum_{i=1}^{k} t_i x_{ij} = 0,
+\]
+so $H \alpha^T = \mathbf{0}$ for every $\alpha \in C$. Since $\operatorname{rank}(H) = n - k = \dim C^\perp$, the rows of $H$ form a basis of $C^\perp$.</p>
+<div class="thm-box"><strong>Lemma.</strong> Let $C$ be an $[n, k]$ linear code over $\mathbb{F}_q$ with generator matrix $G$. Then for any $v \in \mathbb{F}_q^n$,
+\[
+  v \in C^\perp \iff v G^T = \mathbf{0}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let the rows of $G$ be $\alpha_1, \alpha_2, \dots, \alpha_k$, where $\alpha_i = (a_{i1}, a_{i2}, \dots, a_{in})$, and write $v = (b_1, b_2, \dots, b_n)$. Then $v \in C^\perp$ if and only if $v \cdot \alpha_i = 0$ for every basis vector $\alpha_i$ of $C$ ($i = 1, \dots, k$), i.e.,
+\[
+  (b_1, b_2, \dots, b_n) \begin{pmatrix} a_{i1} \\ a_{i2} \\ \vdots \\ a_{in} \end{pmatrix} = 0 \quad \text{for all } i = 1, \dots, k,
+\]
+which is precisely the matrix equation $v G^T = \mathbf{0}$. <span class="qed">□</span></div>
+<h4 class="note-h3 part-h">Extended Codes, Bounds, Perfect &amp; Golay Codes, and Modules</h4>
+        </section><section id="extended-codes-and-minimum-distance" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Extended Codes and Minimum Distance</span><a class="sec-link" href="#extended-codes-and-minimum-distance" aria-label="Link to this section">#</a></h2>
+          <p>Given an $[n, k]$ linear code $C$ over $\mathbb{F}_q$ with parity-check matrix $H$ having rows $\alpha_1, \alpha_2, \dots, \alpha_{n-k} \in \mathbb{F}_q^n$, the <em>extended code</em> $\overline{C} \subseteq \mathbb{F}_q^{n+1}$ is obtained by appending an overall parity-check coordinate $-\sum_{i=1}^n x_i$ to every codeword $x = (x_1, \dots, x_n) \in C$. Its parity-check matrix $\overline{H}$ has the $n - k + 1$ rows
+\[
+  (\alpha_1, 0),\; (\alpha_2, 0),\; \dots,\; (\alpha_{n-k}, 0),\; (\mathbf{1}, 1),
+\]
+where $\mathbf{1} = (1, 1, \dots, 1) \in \mathbb{F}_q^n$.</p>
+<p><strong class="para-h">Proof of linear independence of the rows of $\overline{H}$.</strong>
+Suppose there exist scalars $d_1, \dots, d_{n-k+1} \in \mathbb{F}_q$ such that
+\[
+  d_1(\alpha_1, 0) + d_2(\alpha_2, 0) + \cdots + d_{n-k}(\alpha_{n-k}, 0) + d_{n-k+1}(\mathbf{1}, 1) = (\mathbf{0}_{\mathbb{F}_q^n}, 0).
+\]
+This expands to
+\[
+  \bigl(d_1\alpha_1 + d_2\alpha_2 + \cdots + d_{n-k}\alpha_{n-k} + d_{n-k+1}\mathbf{1},\; d_{n-k+1}\bigr) = (\mathbf{0}_{\mathbb{F}_q^n}, 0).
+\]
+Comparing the last coordinate immediately gives $d_{n-k+1} = 0$. Substituting this back yields
+\[
+  d_1\alpha_1 + d_2\alpha_2 + \cdots + d_{n-k}\alpha_{n-k} = \mathbf{0}_{\mathbb{F}_q^n}.
+\]
+Because the rows $\alpha_1, \dots, \alpha_{n-k}$ of $H$ are linearly independent, we conclude $d_1 = d_2 = \cdots = d_{n-k} = 0$.</p>
+<div class="thm-box"><strong>Example (Binary Extended Codes).</strong> $$\begin{aligned}
+  C_1 &amp;= \{000, 110, 011, 101\} \;\; ([3,2,2]\text{ code}) &amp;\implies \overline{C_1} &amp;= \{0000, 1100, 0110, 1010\} \;\; ([4,2,2]\text{ code}), \\
+  C_2 &amp;= \{000, 100, 011, 111\} \;\; ([3,2,1]\text{ code}) &amp;\implies \overline{C_2} &amp;= \{0000, 1001, 0110, 1111\} \;\; ([4,2,2]\text{ code}).
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Theorem.</strong> If $C$ is an $(n, M, d)$ code over $\mathbb{F}_q$ (with $M = A_q(n, d)$), then its extended code $\overline{C}$ is an $(n+1, M, d')$ code where $d \le d' \le d + 1$. Specifically, for binary codes:
+
+
+<ul class="note-list"><li>If $d$ is odd, then $d' = d + 1$.</li><li>If $d$ is even, then $d' = d$.</li></ul></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since appending a single coordinate can increase the Hamming weight of a codeword by at most $1$ and cannot decrease it, we have $d \le d' \le d + 1$. For a binary code $C$, every codeword $\bar{x} = (x, -\sum x_i) \in \overline{C}$ has even weight.
+
+
+<ul class="note-list"><li>If $d$ is odd, then no codeword of $\overline{C}$ can have weight $d$ (which is odd). Hence every nonzero codeword of $\overline{C}$ has weight at least $d + 1$, so $d' = d + 1$.</li><li>If $d$ is even, take a codeword $x \in C$ of weight $d$. Its parity bit is $0$, so $\bar{x} = (x, 0) \in \overline{C}$ has weight $d$. No nonzero codeword of $\overline{C}$ can have weight $\le d - 1$ (deleting the last coordinate would yield a nonzero codeword of $C$ of weight $\le d - 1$, a contradiction). Hence $d' = d$. </li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> For binary linear codes (where $B_q(n,d)$ denotes the maximum size of a linear $q$-ary code of length $n$ and minimum distance $d$):
+
+
+<ul class="note-list"><li>A binary $[n, k, d]$ linear code (with $d$ odd) exists $\iff$ a binary $[n+1, k, d+1]$ linear code exists.</li><li>Consequently,
+  \[
+    B_2(n+1, d+1) = B_2(n, d) \quad (d\text{ odd}), \qquad B_2(n-1, d-1) = B_2(n, d) \quad (d\text{ even}).
+  \]</li></ul></div>
+<div class="thm-box"><strong>Remark.</strong> The handwritten sheet wrote “$n$ is odd / $n$ is even” as a clerical slip; the correct parity condition is on the minimum distance $d$ (odd vs. even).</div>
+        </section><section id="hamming-spheres-and-coding-bounds" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Hamming Spheres and Coding Bounds</span><a class="sec-link" href="#hamming-spheres-and-coding-bounds" aria-label="Link to this section">#</a></h2>
+          <p>Let $A = \{a_1, a_2, \dots, a_q\}$ be an alphabet of size $q$, and let $A^n = \{(x_1, x_2, \dots, x_n) : x_i \in A\}$. For a center $u \in A^n$ and radius $r \ge 0$, the <em>Hamming sphere</em> (ball) of radius $r$ centered at $u$ is
+\[
+  S_A(u, r) = \{ x \in A^n : d(u, x) \le r \}.
+\]
+Its size (volume) depends only on $q$, $n$, and $r$, and is given by
+\[
+  V_q^n(r) = |S_A(u, r)| = \begin{cases}
+    \displaystyle\sum_{i=0}^{r} \binom{n}{i}(q - 1)^i = \binom{n}{0} + \binom{n}{1}(q-1) + \cdots + \binom{n}{r}(q-1)^r, &amp; 0 \le r \le n, \\[10pt]
+    q^n, &amp; r \ge n.
+  \end{cases}
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/algebraic-coding-theory-kh-msc-sem-iii_fig5.svg" alt="Left: A Hamming sphere S_A(u,r) of radius r (redrawn from kh3.pdf, p.&amp;nbsp;2). Right: Disjoint sphere packing underlying the Hamming bound (equality holds for p" width="526" height="150" loading="lazy" decoding="async"><figcaption>Left: A Hamming sphere $S_A(u,r)$ of radius $r$ (redrawn from <code>kh3.pdf</code>, p. 2). Right: Disjoint sphere packing underlying the Hamming bound (equality holds for perfect codes).</figcaption></figure>
+  
+<div class="thm-box"><strong>Example.</strong> For $n = 3$ and $q = 2$:
+\[
+  V_2^3(1) = \binom{3}{0} + \binom{3}{1} = 1 + 3 = 4, \qquad V_2^3(r) = 2^3 = 8 \text{ for } r \ge 3.
+\]
+For any $u \in \mathbb{Z}_2^3$ (e.g., $u = 100$), $|S_{\mathbb{Z}_2}(100, 2)| = V_2^3(2) = 1 + 3 + 3 = 7$. (Similarly, one can compute $S_{\mathbb{Z}_3}(100, 2)$ and $S_{\mathbb{Z}_3}(111, 2)$ for $n = q = 3$.)</div>
+<div class="thm-box"><strong>Theorem (Sphere-Covering / Gilbert–Varshamov Bound and Hamming Bound).</strong> For integers $q \ge 2$ and $1 \le d \le n$, let $A_q(n, d)$ denote the maximum cardinality of a $q$-ary code of length $n$ and minimum distance $d$. Then:
+$$\begin{aligned}
+  A_q(n, d) &amp;\ge \frac{q^n}{\displaystyle\sum_{i=0}^{d-1} \binom{n}{i}(q - 1)^i} \qquad \text{\emph{(Sphere-covering / Gilbert--Varshamov bound)},} \\
+  A_q(n, d) &amp;\le \frac{q^n}{\displaystyle\sum_{i=0}^{\lfloor (d-1)/2 \rfloor} \binom{n}{i}(q - 1)^i} \qquad \text{\emph{(Sphere-packing / Hamming bound)}.}
+\end{aligned}$$</div>
+        </section><section id="perfect-codes-hamming-codes-and-simplex-codes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Perfect Codes, Hamming Codes, and Simplex Codes</span><a class="sec-link" href="#perfect-codes-hamming-codes-and-simplex-codes" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Perfect Code).</strong> A code $C$ of length $n$ and minimum distance $d$ over an alphabet of size $q$ is called a <em>perfect code</em> if it achieves equality in the sphere-packing (Hamming) bound:
+\[
+  |C| = \frac{q^n}{\displaystyle\sum_{i=0}^{\lfloor (d-1)/2 \rfloor} \binom{n}{i}(q - 1)^i}.
+\]</div>
+<div class="thm-box"><strong>Example (Binary Hamming Code $\operatorname{Ham}(3, 2)$).</strong> Take $q = 2$, $r = 3$, and $n = 2^r - 1 = 7$. Consider the $3 \times 7$ binary parity-check matrix whose columns are all $7$ distinct nonzero vectors of $\mathbb{F}_2^3$:
+\[
+  H = \begin{pmatrix}
+    1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\
+    0 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1
+  \end{pmatrix}_{3 \times 7}.
+\]
+Recall that a linear code has minimum distance $d$ if and only if every $d - 1$ columns of $H$ are linearly independent and some $d$ columns are linearly dependent. Here every $2$ columns are linearly independent (no zero column and no two identical columns), while columns $1, 2, 4$ sum to $\mathbf{0}$, so $d(C) = 3$. Thus $C$ is a $[7, 4, 3]$ binary linear code.
+
+Checking the Hamming bound with $t = \lfloor (3-1)/2 \rfloor = 1$:
+\[
+  \frac{2^7}{\binom{7}{0} + \binom{7}{1}} = \frac{128}{1 + 7} = 16 = 2^4 = |C|.
+\]
+Hence $\operatorname{Ham}(3, 2)$ is a <em>perfect code</em>.</div>
+<p>In general, for any $r \ge 2$, the binary Hamming code $\operatorname{Ham}(r, 2)$ has parameters
+\[
+  [2^r - 1,\; 2^r - 1 - r,\; 3], \qquad |\operatorname{Ham}(r, 2)| = 2^{2^r - 1 - r},
+\]
+and is a perfect single-error-correcting code.</p>
+<ul class="note-list"><li><strong>Simplex code:</strong> The dual of the Hamming code is the <em>simplex code</em>, denoted $S(r, 2) = \operatorname{Ham}(r, 2)^\perp$.</li><li><strong>Extended Hamming code:</strong> Adding an overall parity check to $\operatorname{Ham}(r, 2)$ yields a code with parameters
+  \[
+    [2^r,\; 2^r - 1 - r,\; 4].
+  \]</li></ul>
+<p><em>Editorial remark:</em> The handwritten sheet wrote $[2^r, 2^r - 1 - r, 1]$ for the extended Hamming code; since $d = 3$ is odd, extending increases the minimum distance to $d' = 3 + 1 = 4$.</p>
+        </section><section id="number-of-1-dimensional-subspaces-of-fqn" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.1</span> <span class="sec-title">Number of $1$-Dimensional Subspaces of $\mathbb{F}_q^n$</span><a class="sec-link" href="#number-of-1-dimensional-subspaces-of-fqn" aria-label="Link to this section">#</a></h3>
+          <p>For $q \ge 2$ and any nonzero vector $v \in \mathbb{F}_q^n \setminus \{\mathbf{0}\}$, we have $\dim\langle v \rangle = 1$ and $|\langle v \rangle| = |\{cv : c \in \mathbb{F}_q\}| = q$, containing $q - 1$ nonzero vectors. (The zero subspace satisfies $\dim\langle\mathbf{0}\rangle = 0$ with basis $\varnothing$.) For $u, w \in \mathbb{F}_q^n \setminus \{\mathbf{0}\}$,
+\[
+  \langle u \rangle = \langle w \rangle \iff u = \lambda w \text{ for some } \lambda \in \mathbb{F}_q^\times.
+\]
+Distinct $1$-dimensional subspaces intersect only at $\mathbf{0}$, so each contributes $q - 1$ distinct nonzero vectors (e.g., two distinct lines contain $2(q-1)$ nonzero vectors). Since $|\mathbb{F}_q^n \setminus \{\mathbf{0}\}| = q^n - 1$, the number of $1$-dimensional subspaces of $\mathbb{F}_q^n$ is
+\[
+  \frac{q^n - 1}{q - 1}.
+\]</p>
+        </section><section id="the-binary-golay-codes-g-24" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title">The Binary Golay Codes $G_{24</span><a class="sec-link" href="#the-binary-golay-codes-g-24" aria-label="Link to this section">#</a></h2>
+          <p>$ and $G_{23}$</p>
+<div class="thm-box"><strong>Definition (Extended Binary Golay Code $G_{24}$).</strong> Let $G_{24}$ be the $[24, 12]$ binary linear code generated by the $12 \times 24$ matrix
+\[
+  G = (I_{12} \mid A)_{12 \times 24},
+\]
+where $A$ is the standard $12 \times 12$ symmetric binary matrix whose first row has weight $11$ (a zero followed by eleven $1$'s) and whose remaining rows form the bordered circulant pattern of weight $7$ (each row of $G$ has weight $12$ or $8$).</div>
+<p>Because every two rows $\alpha_i, \alpha_j$ of $G$ have weight divisible by $4$ ($\operatorname{wt}(\alpha_i) \in \{8, 12\}$) and even overlap $\operatorname{wt}(\alpha_i \cap \alpha_j)$, using the binary weight identity
+\[
+  \operatorname{wt}(\alpha_i + \alpha_j) = \operatorname{wt}(\alpha_i) + \operatorname{wt}(\alpha_j) - 2\operatorname{wt}(\alpha_i \cap \alpha_j)
+\]
+shows inductively (and via $\operatorname{wt}(\alpha_1 + \alpha_2 + \alpha_3) = \operatorname{wt}(\alpha_1 + \alpha_2) + \operatorname{wt}(\alpha_3) - 2\operatorname{wt}((\alpha_1+\alpha_2)\cap\alpha_3)$) that every codeword has weight a multiple of $4$.</p>
+<p><strong class="para-h">Key properties of $G_{24}$.</strong></p>
+<ol class="note-list"><li>Length $n = 24$ and dimension $k = 12$.</li><li>$G_{24}$ is <em>self-dual</em>: $G_{24}^\perp = G_{24}$.</li><li>A parity-check matrix is $H = (A \mid I_{12})$ (since $A^T = A$ over $\mathbb{F}_2$).</li><li>Since $G_{24}$ is self-dual, the parity-check matrix and generator matrix are equivalent.</li><li>The weight of every codeword in $G_{24}$ is a multiple of $4$.</li><li>There does not exist any codeword of weight $4$. (For two distinct rows $\alpha_i, \alpha_j$, the sum $\alpha_i + \alpha_j$ has weight $\ge 8$.)</li><li>The minimum distance is $d(G_{24}) = 8$.</li><li>The cardinality is $|G_{24}| = 2^{12}$.</li></ol>
+<div class="thm-box"><strong>Definition (Binary Golay Code $G_{23}$).</strong> Let $\widehat{G}$ be the $12 \times 23$ matrix given by
+\[
+  \widehat{G} = (I_{12} \mid \widehat{A}),
+\]
+where $\widehat{A}$ is the $12 \times 11$ matrix obtained from $A$ by deleting its last column (puncturing). The binary linear code generated by $\widehat{G}$ is called the <em>binary Golay code</em>, denoted $G_{23}$.</div>
+<p><strong class="para-h">Key properties of $G_{23}$.</strong></p>
+<ol class="note-list"><li>Length $n = 23$ and dimension $k = 12$.</li><li>A parity-check matrix of $G_{23}$ is $\widehat{H} = (\widehat{A}^T \mid I_{11})$.</li><li>Extending $G_{23}$ recovers $G_{24}$: $\overline{G_{23}} = G_{24}$.</li><li>The minimum distance is $d(G_{23}) = 7$.</li></ol>
+<div class="proof-box"><span class="proof-lbl">Proof that $d(G_{23}) = 7$.</span> There is a codeword $x \in G_{23}$ of weight $7$ (obtained by puncturing a weight-$8$ codeword of $G_{24}$ whose last coordinate is $1$). If there existed a nonzero codeword $y \in G_{23}$ with $\operatorname{wt}(y) \le 6$, then extending $y$ to $\bar{y} \in \overline{G_{23}} = G_{24}$ would give a nonzero codeword of weight at most $7$, contradicting $d(G_{24}) = 8$. Therefore $d(G_{23}) = 7$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/algebraic-coding-theory-kh-msc-sem-iii_fig6.svg" alt="Relationship between the extended binary Golay code G_{24} and the perfect binary Golay code G_{23}." width="450" height="123" loading="lazy" decoding="async"><figcaption>Relationship between the extended binary Golay code $G_{24}$ and the perfect binary Golay code $G_{23}$.</figcaption></figure>
+  
+        </section><section id="the-singleton-bound-and-mds-codes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">13</span> <span class="sec-title">The Singleton Bound and MDS Codes</span><a class="sec-link" href="#the-singleton-bound-and-mds-codes" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Singleton Bound).</strong> For any integer $q &gt; 1$, any positive integer $n$, and any integer $d$ with $1 \le d \le n$,
+$$
+  A_q(n, d) \le q^{n - d + 1}.
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $C$ be an $(n, M, d)$ code over an alphabet $A$ of size $q$, where $M = A_q(n, d)$. From each codeword $x = (x_1, x_2, \dots, x_n) \in C$, delete the last $d - 1$ coordinates to obtain a word of length $n - d + 1$:
+\[
+  \bar{x} = (x_1, x_2, \dots, x_{n-d+1}) \in A^{n-d+1}.
+\]
+Suppose two distinct codewords $x, y \in C$ satisfy $\bar{x} = \bar{y}$. Then $x$ and $y$ agree in the first $n - d + 1$ coordinates, so they can differ in at most the remaining $d - 1$ coordinates; hence $d(x, y) \le d - 1$, contradicting the minimum distance $d(x, y) \ge d$.
+
+Thus the map $x \mapsto \bar{x}$ is injective from $C$ into $A^{n-d+1}$, and therefore
+\[
+  |C| = M \le |A^{n-d+1}| = q^{n - d + 1}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> If $C$ is a linear $[n, k, d]$ code over $\mathbb{F}_q$, then
+\[
+  B_q(n, d) = q^k \le q^{n - d + 1} \implies k \le n - d + 1 \iff \boxed{k + d \le n + 1.}
+\]</div>
+<div class="thm-box"><strong>Definition (Maximum Distance Separable (MDS) Code).</strong> A linear $[n, k, d]$ code that achieves equality in the Singleton bound, i.e.,
+\[
+  k + d = n + 1,
+\]
+is called a <em>Maximum Distance Separable (MDS) code</em>.</div>
+        </section><section id="endomorphism-rings-and-modules" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">14</span> <span class="sec-title">Endomorphism Rings and Modules</span><a class="sec-link" href="#endomorphism-rings-and-modules" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Endomorphism Rings).</strong> <ol class="note-list"><li>Let $V$ be a vector space over a field $K$. The set
+  \[
+    \operatorname{End}_K(V) = \{ f : V \to V \mid f \text{ is a $K$-linear transformation} \}
+  \]
+  is a ring under pointwise addition $(f+g)(v) = f(v)+g(v)$ and composition $(f\circ g)(v) = f(g(v))$.</li><li>For an abelian group $(G, +)$, the set
+  \[
+    \operatorname{End}_{\mathbb{Z}}(G) = \{ f : G \to G \mid f \text{ is a group homomorphism} \}
+  \]
+  is a ring under pointwise addition and composition, called the <em>endomorphism ring</em> of $G$.</li></ol>
+
+
+Clearly $\operatorname{End}_K(V)$ is a subring of $\operatorname{End}_{\mathbb{Z}}(V)$.</div>
+<div class="thm-box"><strong>Theorem.</strong> The ring $\operatorname{End}_K(V)$ is a simple ring if and only if $V$ is a finite-dimensional (nonzero) vector space over $K$.</div>
+<div class="thm-box"><strong>Definition (Left $R$-Module).</strong> Let $R$ be a ring and $(M, +)$ an abelian group. A scalar multiplication $R \times M \to M$, $(r, m) \mapsto r \cdot m$, makes $M$ a <em>left $R$-module</em> if for all $r_1, r_2 \in R$ and $m, m_1, m_2 \in M$:
+
+
+<ol class="note-list"><li>$r_1 \cdot (m_1 + m_2) = r_1 \cdot m_1 + r_1 \cdot m_2$,</li><li>$(r_1 + r_2) \cdot m = r_1 \cdot m + r_2 \cdot m$,</li><li>$(r_1 r_2) \cdot m = r_1 \cdot (r_2 \cdot m)$.</li></ol>
+
+
+If $R$ is a ring with unity $1_R$, $M$ is called a <em>unitary</em> left $R$-module if additionally $1_R \cdot m = m$ for all $m \in M$. (When $R$ is commutative, left and right module structures coincide and $M$ is simply called an $R$-module.)</div>
+<div class="thm-box"><strong>Theorem (Characterization of Left $R$-Modules via $\operatorname{End}(M)$).</strong> Let $(M, +)$ be an abelian group and let $\operatorname{End}(M) = \{ \varphi : M \to M \mid \varphi \text{ is a group homomorphism} \}$. Then $M$ is a left $R$-module if and only if there exists a ring homomorphism $\psi : R \to \operatorname{End}(M)$. Moreover, $M$ is a unitary left $R$-module if and only if $\psi(1_R) = \mathrm{Id}_M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Rightarrow)$ Suppose $M$ is a left $R$-module. Define $\psi : R \to \operatorname{End}(M)$ by $\psi(r) = \tau_r$, where $\tau_r : M \to M$ is left multiplication $\tau_r(m) = r \cdot m$.
+
+
+<ul class="note-list"><li><em>Well-definedness ($\tau_r \in \operatorname{End}(M)$):</em> By (M1),
+  \[
+    \tau_r(m_1 + m_2) = r \cdot (m_1 + m_2) = r \cdot m_1 + r \cdot m_2 = \tau_r(m_1) + \tau_r(m_2).
+  \]</li><li><em>Additivity of $\psi$:</em> For all $m \in M$, by (M2),
+  \[
+    \tau_{r_1 + r_2}(m) = (r_1 + r_2) \cdot m = r_1 \cdot m + r_2 \cdot m = \tau_{r_1}(m) + \tau_{r_2}(m) = (\tau_{r_1} + \tau_{r_2})(m),
+  \]
+  so $\psi(r_1 + r_2) = \psi(r_1) + \psi(r_2)$.</li><li><em>Multiplicativity of $\psi$:</em> For all $m \in M$, by (M3),
+  \[
+    \tau_{r_1 r_2}(m) = (r_1 r_2) \cdot m = r_1 \cdot (r_2 \cdot m) = \tau_{r_1}(\tau_{r_2}(m)) = (\tau_{r_1}\tau_{r_2})(m),
+  \]
+  so $\psi(r_1 r_2) = \psi(r_1)\psi(r_2)$.</li></ul>
+
+
+Thus $\psi$ is a ring homomorphism.
+
+$(\Leftarrow)$ Conversely, suppose $\psi : R \to \operatorname{End}(M)$ is a ring homomorphism. Define a scalar multiplication $\cdot : R \times M \to M$ by $r \cdot m = \psi(r)(m)$. We verify (M1)–(M3):
+
+
+<ol class="note-list"><li>Since $\psi(r) \in \operatorname{End}(M)$ is a group homomorphism,
+  \[
+    r \cdot (m_1 + m_2) = \psi(r)(m_1 + m_2) = \psi(r)(m_1) + \psi(r)(m_2) = r \cdot m_1 + r \cdot m_2.
+  \]</li><li>Since $\psi$ preserves addition,
+  \[
+    (r_1 + r_2) \cdot m = \psi(r_1 + r_2)(m) = (\psi(r_1) + \psi(r_2))(m) = \psi(r_1)(m) + \psi(r_2)(m) = r_1 \cdot m + r_2 \cdot m.
+  \]</li><li>Since $\psi$ preserves multiplication (composition in $\operatorname{End}(M)$),
+  \[
+    (r_1 r_2) \cdot m = \psi(r_1 r_2)(m) = (\psi(r_1)\psi(r_2))(m) = \psi(r_1)(\psi(r_2)(m)) = \psi(r_1)(r_2 \cdot m) = r_1 \cdot (r_2 \cdot m).
+  \]</li></ol>
+
+
+Finally, $1_R \cdot m = m$ for all $m \in M \iff \psi(1_R)(m) = m$ for all $m \in M \iff \psi(1_R) = \mathrm{Id}_M$. <span class="qed">□</span></div>
+        </section><section id="submodules" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.1</span> <span class="sec-title">Submodules</span><a class="sec-link" href="#submodules" aria-label="Link to this section">#</a></h3>
+          <p>Every vector space over a field $F$ is an $F$-module. A nonempty subset $S$ of a left $R$-module $M$ is called a <em>submodule</em> of $M$ if $(S, +, \cdot)$ is itself a left $R$-module.</p>
+<div class="thm-box"><strong>Proposition (Submodule Criterion).</strong> A nonempty subset $S$ of a left $R$-module $M$ is a submodule if and only if:
+
+
+<ol class="note-list"><li>$x - y \in S$ for all $x, y \in S$, and</li><li>$r \cdot x \in S$ for all $r \in R$ and $x \in S$.</li></ol>
+
+
+Equivalently, $r \cdot x + y \in S$ for all $r \in R$ and $x, y \in S$ (when $R$ is a ring with unity; in general, checking both (1) and (2) suffices).</div>
+<div class="thm-box"><strong>Example (Abelian Groups as $\mathbb{Z}$-Modules).</strong> Every abelian group $(M, +)$ is a unitary $\mathbb{Z}$-module via the action $\mathbb{Z} \times M \to M$, $(a, m) \mapsto am$, defined by
+\[
+  am = \begin{cases}
+    \underbrace{m + m + \cdots + m}_{a \text{ times}}, &amp; a &gt; 0, \\[4pt]
+    0_M, &amp; a = 0, \\[4pt]
+    \underbrace{(-m) + (-m) + \cdots + (-m)}_{|a| \text{ times}}, &amp; a &lt; 0.
+  \end{cases}
+\]</div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<section id="underline-linear-stability-analysis-for-scalar-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title"><u>Linear stability analysis for scalar equations:</u></span><a class="sec-link" href="#underline-linear-stability-analysis-for-scalar-equations" aria-label="Link to this section">#</a></h2>
+          <p><u>Linear Stability Analysis</u><br>
+   B.Sc. Sem-VI CBCS — Mathematical Modelling, Visva-Bharati University</p>
+<p>Linear stability of dynamical equations can be analysed in two parts: one for scalar equations and the other for two-dimensional systems.</p>
+<p>To analyse the ODE
+\[
+  \frac{dx}{dt} = f(x)
+\]
+locally about the equilibrium $x = x^*$, we expand the function $f(x)$ in a Taylor's series about the equilibrium point $x^*$.
+\[
+  x(t) = x^* + \bar{x}(t) \quad \longrightarrow \text{(Method of perturbation.)}
+\]
+$$\begin{aligned}
+  \frac{d\bar{x}}{dt} &amp;= f(x^* + \bar{x}) \\
+  &amp;= f(x^*) + \bar{x} f'(x^*) + \frac{f''(x^*)}{2}\,\bar{x}^2(t) + \cdots \\
+  &amp;\simeq f'(x^*)\,\bar{x}(t) \quad \bigl(\because f(x^*) = 0,\; \bar{x}(t) \ll 1\bigr)
+\end{aligned}$$
+<span class="ednote">[Ed.: Here $\bar{x}(t) \ll 1$ means $|\bar{x}(t)| \ll 1$ (a small perturbation).]</span></p>
+<p> <strong>Solving the linearised equation:</strong>
+$$\begin{aligned}
+  \frac{d\bar{x}}{\bar{x}} &amp;= f'(x^*)\,dt \\
+  \Rightarrow\quad \bar{x} &amp;= c\,e^{f'(x^*)t}
+\end{aligned}$$
+At $t = 0$, $\bar{x} = \bar{x}_0$ $\therefore\; c = \bar{x}_0$.
+\[
+  \Rightarrow\quad \bar{x}(t) = \bar{x}_0\,e^{f'(x^*)t} \quad ;\; t = 0,\; \bar{x} = \bar{x}_0 \text{ (a constant)}.
+\]</p>
+<p>Hence the solution is growing if $f'(x^*) &gt; 0$ &amp; decaying if $f'(x^*) &lt; 0$. As a result, the equilibrium point $x^*$ is stable if $f'(x^*) &lt; 0$, unstable if $f'(x^*) &gt; 0$.</p>
+<p> 
+ <strong><u>Note:</u></strong> If $f'(x^*) = 0$, then the case is inconclusive; further investigation needed.</p>
+<p> 
+As an example, consider the Logistic growth equation (the rate of population density):
+\[
+  \frac{dx}{dt} = r x \left(1 - \frac{x}{K}\right), \quad \text{where } r, K &gt; 0,
+\]
+with</p>
+<ul class="note-list"><li>$K =$ Carrying capacity of $x$-species,</li><li>$r \Rightarrow$ Intrinsic growth rate of $x$-species,</li><li>$r =$ Birth rate $(b) - \text{death rate } (d)$.</li></ul>
+<p> <strong><u>Equilibrium point:</u></strong>
+\[
+  \frac{dx}{dt} = 0 \quad \text{(Time independent situation)} \quad \Rightarrow\quad x = 0,\; K.
+\]
+Let $f(x) = r x \left(1 - \dfrac{x}{K}\right)$.
+\[
+  \Rightarrow\quad f'(x) = r - \frac{2rx}{K}.
+\]
+Now,
+$$\begin{aligned}
+  f'(0) &amp;= r &gt; 0 \; ;\; x = 0 \text{ is unstable equilibrium point.} \\
+  f'(x = K) &amp;= -r &lt; 0 \; ;\; x = K \text{ is stable equilibrium point.}
+\end{aligned}$$</p>
+        </section><section id="problem-1" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Problem 1</span><a class="sec-link" href="#problem-1" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Determine all equilibria &amp; their linearised stability of the following one-dimensional autonomous systems:</p>
+<ol class="note-list custom-list"><li>$\dfrac{dx}{dt} = x(x-1)^2$;   (ii) $\dfrac{dx}{dt} = \tan x$;</li><li><strong>(iii)</strong> $\dfrac{dx}{dt} = e^{-3x} - 5$;   (iv) $\dfrac{dx}{dt} = \sin x$;</li><li><strong>(v)</strong> $\dfrac{dx}{dt} = x(x-1)$;   (vi) $\dfrac{dx}{dt} = x^3$.</li></ol>
+<p><span class="ednote">[Ed.: Parts (v) and (vi) are stated in the problem list but are not solved in the handwritten notes.]</span></p>
+<p> 
+ <strong>Solution:</strong></p>
+<p> <strong>(i)</strong> <u>Equilibrium point:</u> $\dfrac{dx}{dt} = 0$
+$$\begin{aligned}
+  \Rightarrow\quad x(x-1)^2 &amp;= 0 \\
+  \Rightarrow\quad x &amp;= 0, 1, 1.
+\end{aligned}$$
+Let $f(x) = x(x-1)^2$. Then
+\[
+  f'(x) = (x-1)^2 + 2x(x-1).
+\]</p>
+<ul class="note-list"><li>$f'(x = 0) = 1 &gt; 0 \; ;\; x = 0$ is unstable equilibrium point.</li><li>$f'(x = 1) = 0 \; ;$ inconclusive case.</li></ul>
+<p>Differentiating again:
+$$\begin{aligned}
+  f''(x) &amp;= 2(x-1) + 2(x-1) + 2x \\
+  f''(x = 1) &amp;= 2 &gt; 0 \; ;\; x = 1 \text{ is unstable equilibrium point.}
+\end{aligned}$$
+<span class="ednote">[Ed.: For a 1D ODE $\dot{x}=f(x)$ with $f(x^*)=f'(x^*)=0$ and $f''(x^*)&gt;0$, $x^*$ is strictly speaking <em>semi-stable</em> (attracting from the left $x&lt;1$ and repelling to the right $x&gt;1$), which is unstable in the Lyapunov sense.]</span></p>
+<p> 
+ <strong>(ii)</strong> <u>Equilibrium point:</u> $\dfrac{dx}{dt} = 0$
+$$\begin{aligned}
+  \Rightarrow\quad \tan x &amp;= 0 \\
+  \Rightarrow\quad x &amp;= n\pi \; ;\; n \in \mathbb{Z}.
+\end{aligned}$$
+Let $f(x) = \tan x \;\Rightarrow\; f'(x) = \sec^2 x$.
+\[
+  f'(x = n\pi) = \sec^2 n\pi = 1 &gt; 0 \; ;\; x = n\pi \text{ unstable equilibrium point.}
+\]</p>
+<p> 
+ <strong>(iii)</strong> <u>Equilibrium point:</u> $\dfrac{dx}{dt} = 0$
+$$\begin{aligned}
+  \Rightarrow\quad e^{-3x} - 5 &amp;= 0 \\
+  \Rightarrow\quad e^{-3x} &amp;= 5 \\
+  \Rightarrow\quad -3x &amp;= \log 5 \\
+  \Rightarrow\quad x &amp;= -\frac{1}{3}(\log 5).
+\end{aligned}$$
+Let $f(x) = e^{-3x} - 5 \;\Rightarrow\; f'(x) = -3e^{-3x}$.
+\[
+  f'\!\left(x = -\frac{1}{3}\log 5\right) = -3e^{+\log 5} = -15 &lt; 0 \; ;\; x = -\frac{1}{3}(\log 5) \text{ is stable equilibrium point.}
+\]</p>
+<p> 
+ <strong>(iv)</strong> $\dfrac{dx}{dt} = \sin x$</p>
+<p> <u>Equilibrium point:</u> $\dfrac{dx}{dt} = 0 \;\Rightarrow\; x = n\pi \; ;\; n \in \mathbb{Z}$.
+\[
+  f'(x) = \cos x
+\]
+\[
+  f'(x = n\pi) = \begin{cases}
+    1 \; ; &amp; n = \text{even}, \\
+    -1 \; ; &amp; n = \text{odd}.
+  \end{cases}
+\]</p>
+<ul class="note-list"><li>$x = n\pi$ ($n$ even) is unstable.</li><li>$x = n\pi$ ($n$ odd) is stable.</li></ul>
+        </section><section id="problem-2" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Problem 2</span><a class="sec-link" href="#problem-2" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Graph the phase portrait given the eigenvalues &amp; the eigenvectors:
+\[
+  \lambda_1 = 1,\; \vec{v}_1 = \begin{pmatrix} 2 \\ 1 \end{pmatrix} \quad ; \quad
+  \lambda_2 = -1,\; \vec{v}_2 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Biological System II" width="370" height="370" loading="lazy" decoding="async"></figure><p>\[
+  (0,0) \;\Rightarrow\; \text{Saddle point.}
+\]</p>
+        </section><section id="problem-3" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Problem 3</span><a class="sec-link" href="#problem-3" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Sketch the trajectories in the phase plane for the first-order system corresponding to the unforced undamped spring-mass system:
+\[
+  m\frac{d^2x}{dt^2} + kx = 0 \qquad (m, k &gt; 0).
+\]</p>
+<p> <strong>Solution:</strong> Let $x_1 = x$ &amp; $\dfrac{dx_1}{dt} = \dfrac{dx}{dt} = x_2$, so that $\dfrac{d^2x}{dt^2} = \dfrac{dx_2}{dt}$.</p>
+<p>Now,
+$$\begin{aligned}
+  m\frac{dx_2}{dt} + kx_1 &amp;= 0 \\
+  \Rightarrow\quad \frac{dx_2}{dt} &amp;= -\frac{k}{m} x_1 = -a^2 x_1 \qquad \left(\frac{k}{m} = a^2 &gt; 0\right).
+\end{aligned}$$
+<span class="ednote">[Ed.: Original notes momentarily write $-ax_1$ before writing $-a^2 x_1$ in the very next line.]</span></p>
+<p>Thus the first-order system is
+$$\begin{aligned}
+  \frac{dx_1}{dt} &amp;= x_2, \\
+  \frac{dx_2}{dt} &amp;= -a^2 x_1.
+\end{aligned}$$
+In matrix form:
+\[
+  \frac{d}{dt}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+  = \begin{pmatrix} 0 &amp; 1 \\ -a^2 &amp; 0 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix},
+  \qquad
+  A = \begin{pmatrix} 0 &amp; 1 \\ -a^2 &amp; 0 \end{pmatrix}.
+\]
+Characteristic equation:
+\[
+  |A - \lambda I_2| = 0 \quad\Rightarrow\quad
+  \begin{vmatrix} -\lambda &amp; 1 \\ -a^2 &amp; -\lambda \end{vmatrix} = 0
+\]</p>
+<p>$$\begin{aligned}
+  \Rightarrow\quad \lambda^2 + a^2 &amp;= 0 \\
+  \Rightarrow\quad \lambda &amp;= \pm i a.
+\end{aligned}$$
+So, eigenvalues are purely imaginary.</p>
+<p> 
+ <u>General solution:</u>
+$$\begin{aligned}
+  x &amp;= c_1 \cos at + c_2 \sin at, \\
+  \frac{dx}{dt} &amp;= -a c_1 \sin at + a c_2 \cos at.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original handwritten notes contain a slip writing $\cos ax$ and $\sin ax$ instead of $\cos at$ and $\sin at$.]</span></p>
+<p>Eliminating $t$:
+$$\begin{aligned}
+  (x)^2 + \left(\frac{1}{a}\frac{dx}{dt}\right)^2 &amp;= c_1^2 + c_2^2 \\
+  \Rightarrow\quad \frac{x^2}{c_1^2 + c_2^2} + \frac{(dx/dt)^2}{a^2(c_1^2 + c_2^2)} &amp;= 1.
+\end{aligned}$$
+Checking the direction of motion at $(1,0)$:
+\[
+  \begin{pmatrix} 0 &amp; 1 \\ -a^2 &amp; 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix}
+  = \begin{pmatrix} 0 \\ -a^2 \end{pmatrix}.
+\]
+(Clockwise orientation around $(0,0)$.)</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig2.svg" alt="Figure 2 in Biological System II" width="268" height="275" loading="lazy" decoding="async"></figure></section><section id="underline-almost-linear-system" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title"><u>Almost linear system:</u></span><a class="sec-link" href="#underline-almost-linear-system" aria-label="Link to this section">#</a></h2>
+          
+<p>Consider the non-linear system in the form
+\begin{align*}
+  \frac{dx}{dt} &amp;= a_1 x + b_1 y + f(x,y) \tag{i} \\
+  \frac{dy}{dt} &amp;= a_2 x + b_2 y + g(x,y). \tag{ii}
+\end{align*}
+In matrix form, equations (i) &amp; (ii) can be written as
+$$
+  \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix}
+  = \begin{pmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+  + \begin{pmatrix} f(x,y) \\ g(x,y) \end{pmatrix}, \tag{iii}
+$$
+where $a_1, b_1, a_2, b_2$ are constants.</p>
+<p>Then by ignoring the non-linear terms $f(x,y)$ &amp; $g(x,y)$, we get the related linear system as:
+$$
+  \left.
+  \begin{aligned}
+    \frac{dx}{dt} &amp;= a_1 x + b_1 y \\
+    \frac{dy}{dt} &amp;= a_2 x + b_2 y
+  \end{aligned}
+  \right\} \tag{iv}
+$$
+For system (iii) we may assume that:</p>
+<ol class="note-list"><li>$\begin{vmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{vmatrix} \neq 0$,</li><li>$f(x,y)$ &amp; $g(x,y)$ are continuous and have continuous partial derivatives for all $(x,y)$,</li><li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{f(x,y)}{\sqrt{x^2+y^2}} = 0$  &amp;  $\displaystyle\lim_{(x,y)\to(0,0)} \frac{g(x,y)}{\sqrt{x^2+y^2}} = 0$.</li></ol>
+<p>Then $(0,0)$ is called a <em>simple fixed point</em> of the system (iii) &amp; system (iii) is called an <em>almost linear system</em>.</p>
+        </section><section id="problem-4" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Problem 4</span><a class="sec-link" href="#problem-4" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> For the system of equations
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= x - y + xy, \\
+  \frac{dy}{dt} &amp;= 3x - 2y - xy,
+\end{aligned}$$
+verify that $(0,0)$ is a fixed point, show that the system is almost linear &amp; discuss the type &amp; stability of the fixed point $(0,0)$.</p>
+<p> 
+ <strong>Solution:</strong> For fixed point,
+$$\begin{aligned}
+  \frac{dx}{dt} = 0 &amp;\;\Rightarrow\; x - y + xy = 0, \\
+  \frac{dy}{dt} = 0 &amp;\;\Rightarrow\; 3x - 2y - xy = 0.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original page contains a crossed-out box attempting to solve for the other fixed point ($4x = 3y$, $\frac{3y}{4} - y + \frac{3y^2}{4} = 0$). Clearly $(0,0)$ satisfies both equations.]</span></p>
+<p>In matrix representation one may write:
+\[
+  \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix}
+  = \begin{pmatrix} 1 &amp; -1 \\ 3 &amp; -2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+  + \begin{pmatrix} xy \\ -xy \end{pmatrix}.
+\]</p>
+<p> <u>Eigenvalues:</u>
+\[
+  \lambda^2 + \lambda + 1 = 0
+\]
+\[
+  \lambda = \frac{-1 \pm \sqrt{1 - 4}}{2} = -\frac{1 \pm i\sqrt{3}}{2}.
+\]
+\[
+  (0,0) \;\Rightarrow\; \text{Stable focus / spiral.}
+\]</p>
+<p>Checking direction at $(1,0)$:
+\[
+  \begin{pmatrix} 1 &amp; -1 \\ 3 &amp; -2 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix}
+  = \begin{pmatrix} 1 \\ 3 \end{pmatrix}.
+\]
+(Counter-clockwise inward spiral.)</p>
+<p> 
+ <u>Phase portrait:</u></p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig3.svg" alt="Figure 3 in Biological System II" width="232" height="198" loading="lazy" decoding="async"></figure><p> <u>To prove almost linear system:</u></p>
+<ol class="note-list"><li>$\begin{vmatrix} 1 &amp; -1 \\ 3 &amp; -2 \end{vmatrix} = -2 + 3 = 1 \neq 0$.</li><li>Clearly $f(x,y)$ &amp; $g(x,y)$ are continuous &amp; have continuous partial derivatives:
+  $$\begin{aligned}
+    f(x,y) = xy &amp;\quad\Rightarrow\quad \frac{\partial f}{\partial x} = y \; ;\; \frac{\partial f}{\partial y} = x, \\
+    g(x,y) = -xy &amp;\quad\Rightarrow\quad \frac{\partial g}{\partial x} = -y \; ;\; \frac{\partial g}{\partial y} = -x.
+  \end{aligned}$$</li><li>\[
+    \frac{f(x,y)}{\sqrt{x^2+y^2}} = \frac{xy}{\sqrt{x^2+y^2}}.
+  \]
+  \[
+    \left|\frac{xy}{\sqrt{x^2+y^2}} - 0\right|
+    = \frac{|xy|}{\sqrt{x^2+y^2}}
+    \le \frac{\sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}
+    = \sqrt{x^2+y^2} &lt; \varepsilon
+  \]
+  whenever $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \varepsilon$.
+  \[
+    \therefore\quad \lim_{(x,y)\to(0,0)} \frac{xy}{\sqrt{x^2+y^2}} = 0.
+  \]
+  Similarly,
+  \[
+    \frac{g(x,y)}{\sqrt{x^2+y^2}} = \frac{-xy}{\sqrt{x^2+y^2}}.
+  \]
+  \[
+    \left|\frac{-xy}{\sqrt{x^2+y^2}} - 0\right|
+    = \frac{|xy|}{\sqrt{x^2+y^2}}
+    \le \sqrt{x^2+y^2} &lt; \varepsilon
+  \]
+  whenever $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \varepsilon$.
+  \[
+    \therefore\quad \lim_{(x,y)\to(0,0)} \frac{-xy}{\sqrt{x^2+y^2}} = 0.
+  \]</li></ol>
+<p>$\therefore$ The system (iii) is an almost linear system.</p>
+        </section><section id="problem-5" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Problem 5</span><a class="sec-link" href="#problem-5" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Consider the set of non-linear differential equations
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= x - xy, \\
+  \frac{dy}{dt} &amp;= xy - y.
+\end{aligned}$$</p>
+<ol class="note-list"><li>Show that $(0,0)$ &amp; $(1,1)$ are the equilibrium points of the system.</li><li>Show that $(0,0)$ is a saddle point &amp; $(1,1)$ is a centre of the given system.</li></ol>
+<p> <strong>Solution:</strong></p>
+<p> <strong>(i)</strong> Setting derivatives to zero:
+\begin{align*}
+  x - xy &amp;= 0 \tag{1} \\
+  xy - y &amp;= 0. \tag{2}
+\end{align*}
+Adding (1) and (2):
+\[
+  x - y = 0 \;\Rightarrow\; x = y.
+\]
+From (1):
+\[
+  x - x^2 = 0 \;\Rightarrow\; x = 0, 1.
+\]
+$\therefore\;(0,0)$ &amp; $(1,1)$ are the equilibrium points.</p>
+<p> 
+ <strong>(ii)</strong> Let
+$$\begin{aligned}
+  f(x,y) &amp;= -xy + x, &amp; g(x,y) &amp;= xy - y.
+\end{aligned}$$
+Partial derivatives:
+\[
+  \frac{\partial f}{\partial x} = 1 - y \; ;\; \frac{\partial f}{\partial y} = -x,
+  \qquad
+  \frac{\partial g}{\partial x} = y \; ;\; \frac{\partial g}{\partial y} = x - 1.
+\]</p>
+<p>Jacobian matrix:
+\[
+  J = \begin{pmatrix} 1 - y &amp; -x \\ y &amp; x - 1 \end{pmatrix}.
+\]</p>
+<p> <strong>At $(0,0)$:</strong>
+\[
+  J|_{(0,0)} = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}
+  
+\] <span class="ednote ednote-block">[Ed.: Typo in original notes: the $(1,1)$ entry is $1 - 0 = 1$, not $-1$, as correctly used in the determinant right next to it.]</span>
+Characteristic equation:
+\[
+  |A - \lambda I_2| = 0 \;\Rightarrow\;
+  \begin{vmatrix} 1 - \lambda &amp; 0 \\ 0 &amp; -1 - \lambda \end{vmatrix} = 0.
+\]
+<u>Eigenvalues:</u> $1, -1$.
+\[
+  (0,0) \;\Rightarrow\; \text{Saddle point.}
+\]
+<u>Eigenvectors:</u></p>
+<ul class="note-list"><li>For $\lambda = 1$:
+  \[
+    \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; -2 \end{pmatrix} \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \;\Rightarrow\; \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}.
+  \]</li><li>For $\lambda = -1$:
+  \[
+    \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 0 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \;\Rightarrow\; \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+  \]</li></ul>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig4.svg" alt="Figure 4 in Biological System II" width="286" height="236" loading="lazy" decoding="async"></figure><p> <strong>At $(1,1)$:</strong>
+\[
+  J|_{(1,1)} = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}.
+\]
+<u>Eigenvalues:</u> $\pm i$ (purely imaginary).
+\[
+  (0,0) \;\Rightarrow\; \text{Neutrally stable centre.}
+  
+\] <span class="ednote ednote-block">[Ed.: Typo in original notes: this refers to $(1,1)$, not $(0,0)$. Also, for a nonlinear system, purely imaginary eigenvalues only show a linear centre; proving a true nonlinear centre requires a first integral (here $x e^{-x} y e^{-y} = C$).]</span></p>
+<p>Checking direction near $(1,1)$:
+\[
+  \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+  = \begin{pmatrix} -2 \\ 1 \end{pmatrix}.
+\]
+(Counter-clockwise closed curve around $(1,1)$.)</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig5.svg" alt="Figure 5 in Biological System II" width="181" height="145" loading="lazy" decoding="async"></figure><p><span class="ednote">[Ed.: Original page also contains a rough scribbled sketch above this clean diagram.]</span></p>
+        </section><section id="problem-6" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Problem 6</span><a class="sec-link" href="#problem-6" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Determine the type and stability of the equilibrium point $(0,0)$ of the following non-linear system:
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= 4x + 2y + 2x^2 - 3y^2, \\
+  \frac{dy}{dt} &amp;= 4x - 3y + 7xy.
+\end{aligned}$$</p>
+<p> <strong>Solution:</strong> Let
+$$\begin{aligned}
+  f(x,y) &amp;= 4x + 2y + 2x^2 - 3y^2, \\
+  g(x,y) &amp;= 4x - 3y + 7xy.
+\end{aligned}$$
+Jacobian matrix:
+\[
+  J = \begin{pmatrix} 4 + 4x &amp; 2 - 6y \\ 4 + 7y &amp; -3 + 7x \end{pmatrix},
+  \qquad
+  J|_{(0,0)} = \begin{pmatrix} 4 &amp; 2 \\ 4 &amp; -3 \end{pmatrix}.
+\]</p>
+<p> <u>Eigenvalues:</u>
+$$\begin{aligned}
+  \lambda^2 - \lambda - 20 &amp;= 0 \\
+  \Rightarrow\quad \lambda^2 - 5\lambda + 4\lambda - 20 &amp;= 0 \\
+  \Rightarrow\quad (\lambda - 5)(\lambda + 4) &amp;= 0 \\
+  \Rightarrow\quad \lambda = 5,\; \lambda &amp;= -4.
+\end{aligned}$$
+\[
+  (0,0) \;\Rightarrow\; \text{unstable saddle point.}
+\]</p>
+<p> <u>Eigenvectors:</u></p>
+<ul class="note-list"><li>For $\lambda = 5$:
+  \[
+    \begin{pmatrix} -1 &amp; 2 \\ 4 &amp; -8 \end{pmatrix} \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \quad\Rightarrow\quad
+    \begin{aligned}
+      -u_1 + 2u_2 &amp;= 0, \\
+      4u_1 - 8u_2 &amp;= 0.
+    \end{aligned}
+  \]
+  \[
+    \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}.
+  \]</li><li>For $\lambda = -4$:
+  \[
+    \begin{pmatrix} 8 &amp; 2 \\ 4 &amp; 1 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \quad\Rightarrow\quad
+    \begin{aligned}
+      8v_1 + 2v_2 &amp;= 0, \\
+      4v_1 + v_2 &amp;= 0.
+    \end{aligned}
+  \]
+  \[
+    \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 1 \\ -4 \end{pmatrix}.
+  \]</li></ul>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig6.svg" alt="Figure 6 in Biological System II" width="324" height="373" loading="lazy" decoding="async"></figure><p>(<u>Saddle point</u>)</p>
+        </section><section id="problem-7" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Problem 7</span><a class="sec-link" href="#problem-7" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Find all real equilibrium points of the following system of equations; discuss their types &amp; stability:
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= x + y^2, \\
+  \frac{dy}{dt} &amp;= x + y.
+\end{aligned}$$</p>
+<p> <strong>Solution:</strong> Setting derivatives to zero:
+$$\begin{aligned}
+  x + y^2 &amp;= 0, \\
+  x + y &amp;= 0.
+\end{aligned}$$
+Subtracting: $y^2 = y \;\Rightarrow\; y = 0, 1$.
+Corresponding $x$-values: $x = 0,\; x = -1$.
+Equilibrium points: $(0,0)$ &amp; $(-1,1)$.</p>
+<p>Jacobian matrix:
+\[
+  J = \begin{pmatrix} 1 &amp; 2y \\ 1 &amp; 1 \end{pmatrix}.
+\]
+\[
+  J|_{(0,0)} = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix},
+  \qquad
+  J|_{(-1,1)} = \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 1 \end{pmatrix}.
+\]</p>
+<p> <u>Eigenvalues at $(0,0)$:</u>
+\[
+  (1 - \lambda)^2 = 0 \;\Rightarrow\; \lambda = 1, 1.
+\]
+\[
+  (0,0) \;\Rightarrow\; \text{unstable improper node.}
+\]</p>
+<p> <u>Eigenvalues at $(-1,1)$:</u>
+$$\begin{aligned}
+  (1 - \lambda)^2 - 2 &amp;= 0 \\
+  \Rightarrow\quad \lambda^2 - 2\lambda - 1 &amp;= 0 \\
+  \lambda &amp;= \frac{2 \pm \sqrt{4 + 4}}{2} = 1 \pm \sqrt{2}.
+\end{aligned}$$
+\[
+  (-1,1) \;\Rightarrow\; \text{unstable saddle point.}
+\]</p>
+        </section><section id="problem-8" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Problem 8</span><a class="sec-link" href="#problem-8" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Find the equilibrium point of the system
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= -y, \\
+  \frac{dy}{dt} &amp;= x,
+\end{aligned}$$
+and discuss its nature &amp; stability. Sketch the trajectories.</p>
+<p> <strong>Solution:</strong>
+\[
+  (0,0) \;\Rightarrow\; \text{equilibrium point.}
+\]
+\[
+  J = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix},
+  \qquad
+  \lambda^2 + 1 = 0 \;\Rightarrow\; \lambda = \pm i.
+\]
+\[
+  (0,0) \;\Rightarrow\; \text{Neutrally stable centre.}
+\]
+Direction check at $(1,0)$:
+\[
+  \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix}
+  = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+\]
+(Counter-clockwise closed circular trajectories.)</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-ii-sem-vi-cbcs_fig7.svg" alt="Figure 7 in Biological System II" width="199" height="163" loading="lazy" decoding="async"></figure></section><section id="exercise-unsolved-in-notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Exercise (Unsolved in notes)</span><a class="sec-link" href="#exercise-unsolved-in-notes" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong>
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= x - xy, \\
+  \frac{dy}{dt} &amp;= -y + xy.
+\end{aligned}$$
+<span class="ednote">[Ed.: Below this system in the original notes, there is a crossed-out circle containing $x - y = 0 \Rightarrow x = y$, $x + x^2 = 0$; no complete solution is given.]</span></p>
+        </section><section id="problem-9" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title">Problem 9</span><a class="sec-link" href="#problem-9" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong> Find the equilibrium points &amp; dynamics of
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= y^2 - 5x + 6, \\
+  \frac{dy}{dt} &amp;= x - y.
+\end{aligned}$$</p>
+<p> <strong>Solution:</strong> From $\dfrac{dy}{dt} = 0$, $x = y$. Substituting into $\dfrac{dx}{dt} = 0$:
+$$\begin{aligned}
+  x^2 - 5x + 6 &amp;= 0 \\
+  \Rightarrow\quad x = 2,\; x &amp;= 3.
+\end{aligned}$$
+<u>Equilibrium points:</u> $(2,2)$ &amp; $(3,3)$.</p>
+<p> 
+Jacobian matrix:
+\[
+  J = \begin{pmatrix} -5 &amp; 2y \\ 1 &amp; -1 \end{pmatrix}.
+\]</p>
+<p> <strong>At $(2,2)$:</strong>
+\[
+  J|_{(2,2)} = \begin{pmatrix} -5 &amp; 4 \\ 1 &amp; -1 \end{pmatrix}
+  \;\Rightarrow\; \lambda^2 + 6\lambda + 1 = 0.
+\]
+\[
+  \lambda = \frac{-6 \pm \sqrt{36 - 4}}{2}
+  = \frac{-6 \pm 4\sqrt{2}}{2}
+  = -3 \pm 2\sqrt{2}.
+\]
+(Both eigenvalues are negative since $2\sqrt{2} = \sqrt{8} &lt; 3$.)
+\[
+  (2,2) \;\Rightarrow\; \text{Stable node.}
+\]</p>
+<p> <strong>At $(3,3)$:</strong>
+\[
+  J|_{(3,3)} = \begin{pmatrix} -5 &amp; 6 \\ 1 &amp; -1 \end{pmatrix}
+  \;\Rightarrow\; \lambda^2 + 6\lambda - 1 = 0.
+\]
+\[
+  \lambda = \frac{-6 \pm \sqrt{36 + 4}}{2}
+  = \frac{-6 \pm 2\sqrt{10}}{2}
+  = -3 \pm \sqrt{10}.
+\]
+(Eigenvalues have opposite signs since $\sqrt{10} &gt; 3$.)
+\[
+  (3,3) \;\Rightarrow\; \text{Saddle point.}
+\]</p>
+        </section><section id="problem-10" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">13</span> <span class="sec-title">Problem 10</span><a class="sec-link" href="#problem-10" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q.</strong>
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= -x + \alpha y, \\
+  \frac{dy}{dt} &amp;= x - y.
+\end{aligned}$$
+Discuss the nature &amp; stability of the equilibrium $(0,0)$ if:</p>
+<ol class="note-list"><li>$\alpha = 0$,</li><li>$\alpha &lt; 0$,</li><li>$0 &lt; \alpha &lt; 1$.</li></ol>
+<p> <strong>Solution:</strong> From $x - y = 0 \;\Rightarrow\; y = x$. Substituting into the first equation:
+\[
+  -x + \alpha x = 0 \;\Rightarrow\; x = 0 \qquad (\text{since } \alpha &lt; 1).
+\]
+$(0,0) \;\Rightarrow\;$ only equilibrium point.</p>
+<p>Jacobian matrix:
+\[
+  J = \begin{pmatrix} -1 &amp; \alpha \\ 1 &amp; -1 \end{pmatrix}.
+\]</p>
+<p> <strong>(i) If $\alpha = 0$:</strong> eigenvalues $\Rightarrow -1, -1$.
+\[
+  (0,0) \;\Rightarrow\; \text{Stable improper node.}
+\]</p>
+<p> <strong>(ii) $\alpha &lt; 0$:</strong>
+\[
+  J = \begin{pmatrix} -1 &amp; \alpha \\ 1 &amp; -1 \end{pmatrix}.
+\]
+Characteristic equation:
+\[
+  \lambda^2 + 2\lambda + (1 - \alpha) = 0.
+\]
+Here $\operatorname{tr} J = -2 &lt; 0$ and $\det J = 1 - \alpha &gt; 0$ ($\because \alpha &lt; 0$).</p>
+<p><u>Eigenvalues:</u>
+\[
+  \lambda = \frac{-2 \pm \sqrt{4\alpha}}{2} = -1 \pm \sqrt{\alpha} \qquad (\text{complex, } \because \alpha &lt; 0).
+\]
+\[
+  (0,0) \;\Rightarrow\; \text{Stable focus / spiral.}
+\]</p>
+<p> <strong>(iii) $0 &lt; \alpha &lt; 1$:</strong>
+\[
+  \operatorname{tr} J = -2 &lt; 0, \qquad \det(J) = 1 - \alpha &gt; 0.
+\]</p>
+<p><u>Eigenvalues:</u>
+$$\begin{aligned}
+  \lambda^2 + 2\lambda + (1 - \alpha) &amp;= 0 \\
+  \lambda &amp;= \frac{-2 \pm \sqrt{4 - 4(1 - \alpha)}}{2} \\
+  &amp;= \frac{-2 \pm \sqrt{4\alpha}}{2} \\
+  &amp;= -1 \pm \sqrt{\alpha} &lt; 0 \qquad (\because 0 &lt; \alpha &lt; 1).
+\end{aligned}$$
+So, both the eigenvalues are negative.
+\[
+  \therefore\quad (0,0) \;\Rightarrow\; \text{Stable node.}
+\]</p>
+        </section>

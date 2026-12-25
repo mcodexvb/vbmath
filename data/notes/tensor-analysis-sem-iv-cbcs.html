@@ -1,0 +1,672 @@
+<section id="tensor-calculus-hfill-normalsize-13-02-23" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Tensor Calculus    13/02/23</span><a class="sec-link" href="#tensor-calculus-hfill-normalsize-13-02-23" aria-label="Link to this section">#</a></h2>
+          
+<ul class="note-list"><li>Field $\longrightarrow$ underlying concept</li><li>Difference between a free vector and a vector field.</li></ul>
+<p>$\Rightarrow$ Free vector's magnitude and direction does not depends <span class="ednote">[Ed.: sic: depend]</span> on point of application.</p>
+<p>Vector field's magnitude and direction depends on point of application.</p>
+<ul class="note-list"><li>$\rho, \phi, z \longrightarrow$ cylindrical polar <span class="ednote">[Ed.: original spells “sylindrical polar”]</span></li><li>$r, \theta, \phi \longrightarrow$ spherical polar.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig1.svg" alt="Figure 1 in Tensor Analysis" width="197" height="176" loading="lazy" decoding="async"></figure><p>$$\begin{aligned}
+\vec{r} &amp;= x\hat{i} + y\hat{j} + z\hat{k} \\
+\vec{A}(\vec{r}) &amp;= A_1(\vec{r})\hat{i} + A_2(\vec{r})\hat{j} + A_3(\vec{r})\hat{k} \\
+&amp;= A_1(x,y,z)\hat{i} + A_2(x,y,z)\hat{j} + A_3(x,y,z)\hat{k} \\
+&amp;= \vec{A}(x,y,z) \\
+&amp;= \bigl(A_1(x,y,z),\, A_2(x,y,z),\, A_3(x,y,z)\bigr) \\
+&amp;= \bigl(A^1(x,y,z),\, A^2(x,y,z),\, A^3(x,y,z)\bigr) \\
+&amp;= A_i(x,y,z) \\
+&amp;= A^i(x,y,z)
+\end{aligned}$$</p>
+<p> <strong>Page 2</strong>   <strong>20/2/23</strong></p>
+<p class="fig-missing">Figure not available here; it is in the PDF.</p>
+<p>$$\begin{aligned}
+0 \le \rho &lt; \infty, \qquad \rho &amp;= \rho(x,y,z) = \sqrt{x^2 + y^2} &amp; (x,y,z) &amp;\leftrightarrow (\rho,\phi,z) \\
+-\pi &lt; \phi \le \pi, \qquad \phi &amp;= \phi(x,y,z) = \tan^{-1}\frac{y}{x} &amp; (x,y,z) &amp;\leftrightarrow (r,\theta,\phi) \\
+-\infty &lt; z &lt; \infty, \qquad z &amp;= z(x,y,z) = z &amp; (r,\theta,\phi) &amp;\leftrightarrow (\rho,\phi,z)
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+z &amp;= r\cos\theta \implies \theta = \cos^{-1}\frac{z}{r} = \cos^{-1}\frac{z}{\sqrt{x^2+y^2+z^2}} \\
+OP' &amp;= r\sin\theta \qquad \left[\text{as } \sin\theta = \frac{OP'}{OP} = \frac{OP'}{r} \text{ from } \triangle OPP'\right] \\
+x &amp;= OP'\cos\phi = r\sin\theta\cos\phi, \qquad\qquad \tan\phi = \frac{y}{x} \\
+y &amp;= OP'\sin\phi = r\sin\theta\sin\phi
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+-\infty &lt; x &lt; \infty, \qquad x &amp;= x(r,\theta,\phi) = r\sin\theta\cos\phi \\
+-\infty &lt; y &lt; \infty, \qquad y &amp;= y(r,\theta,\phi) = r\sin\theta\sin\phi \\
+-\infty &lt; z &lt; \infty, \qquad z &amp;= z(r,\theta,\phi) = r\cos\theta
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+0 \le r &lt; \infty, \qquad r &amp;= r(x,y,z) = \sqrt{x^2 + y^2 + z^2} \\
+0 \le \theta \le \pi, \qquad \theta &amp;= \theta(x,y,z) = \cos^{-1}\frac{z}{\sqrt{x^2 + y^2 + z^2}} \\
+-\pi \le \phi &lt; \pi, \qquad \phi &amp;= \phi(x,y,z) = \tan^{-1}\frac{y}{x}
+\end{aligned}$$
+<span class="ednote">[Ed.: Original notes write $-\pi &lt; \phi \le \pi$ for cylindrical polar and $-\pi \le \phi &lt; \pi$ for spherical polar; standard convention is usually $-\pi &lt; \phi \le \pi$ or $0 \le \phi &lt; 2\pi$. Also $\phi = \tan^{-1}(y/x)$ requires quadrant adjustment (i.e. $\operatorname{atan2}(y,x)$).]</span></p>
+<p> <strong>Page 3</strong></p>
+<figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig3.svg" alt="Figure 2 in Tensor Analysis" width="137" height="121" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig4.svg" alt="Figure 3 in Tensor Analysis" width="153" height="124" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig5.svg" alt="Figure 4 in Tensor Analysis" width="152" height="125" loading="lazy" decoding="async"></figure><p>$$\begin{aligned}
+\overrightarrow{OP} &amp;= x\hat{i} + y\hat{j} + z\hat{k} = r\hat{r} = \rho\hat{\rho} + z\hat{k} \\
+\vec{A}(\vec{r}) &amp;= A_1(P)\hat{i} + A_2(P)\hat{j} + A_3(P)\hat{k} = A_r(P)\hat{r} + A_\theta(P)\hat{\theta} + A_\phi(P)\hat{\phi}
+\end{aligned}$$</p>
+<p>  <strong>24/02/23</strong></p>
+<figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig6.svg" alt="Figure 5 in Tensor Analysis" width="295" height="207" loading="lazy" decoding="async"></figure><p>$$\begin{aligned}
+\vec{A} &amp;= \bigl\{ A_1(x,y,z)\hat{i} + A_2(x,y,z)\hat{j} + A_3(x,y,z)\hat{k} \bigr\} \\
+\vec{A} &amp;= \bigl\{ \bar{A}_1(\rho,\phi,z)\hat{\rho} + \bar{A}_2(\rho,\phi,z)\hat{\phi} + \bar{A}_3(\rho,\phi,z)\hat{k} \bigr\}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+x_i &amp;= x_i(\tilde{x}) \quad \longrightarrow \text{$x$ tilde bar} \\
+\tilde{\bar{x}} &amp;= (\bar{x}_1, \bar{x}_2, \bar{x}_3) \\
+\tilde{x} &amp;= (x_1, x_2, x_3)
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+x^1 &amp;= x^1(\bar{x}^1, \bar{x}^2, \bar{x}^3) \longrightarrow \text{value of the map from } \mathbb{R}^3 \text{ to } \mathbb{R} &amp; \bar{x}^1 &amp;= \bar{x}^1(x^1, x^2, x^3) \\
+x^2 &amp;= x^2(\bar{x}^1, \bar{x}^2, \bar{x}^3) &amp; \bar{x}^2 &amp;= \bar{x}^2(x^1, x^2, x^3) \\
+x^3 &amp;= x^3(\bar{x}^1, \bar{x}^2, \bar{x}^3) &amp; \bar{x}^3 &amp;= \bar{x}^3(x^1, x^2, x^3)
+\end{aligned}$$</p>
+<p> <strong>Page 4</strong></p>
+<p>Major Component of Bar Variable:
+\[
+A^i(\bar{x}^1,\bar{x}^2,\bar{x}^3) = \bigl(\bar{A}(1,\bar{x}^1,\bar{x}^2,\bar{x}^3),\, \bar{A}(2,\bar{x}^1,\bar{x}^2,\bar{x}^3),\, \bar{A}(3,\bar{x}^1,\bar{x}^2,\bar{x}^3)\bigr)
+\]
+Major Component of Bar-free Variable:
+\[
+\bigl(A(1,x^1,x^2,x^3),\, A(2,x^1,x^2,x^3),\, A(3,x^1,x^2,x^3)\bigr)
+\]</p>
+<p>\[
+\bar{A}(i,\bar{x}^1,\bar{x}^2,\bar{x}^3) = f_i\bigl(x^1,x^2,x^3,\, A(1,x^1,x^2,x^3),\, A(2,x^1,x^2,x^3),\, A(3,x^1,x^2,x^3)\bigr)
+\]</p>
+<p>$$\begin{aligned}
+\text{Contra:} \quad A^i(\bar{x}^1,\bar{x}^2,\bar{x}^3) &amp;= \frac{\partial \bar{x}^i}{\partial x^1} A(1,x^1,x^2,x^3) + \frac{\partial \bar{x}^i}{\partial x^2} A(1,x^1,x^2,x^3) + \frac{\partial \bar{x}^i}{\partial x^3} A(1,x^1,x^2,x^3) \\
+\text{Co:} \quad A_i(\bar{x}^1,\bar{x}^2,\bar{x}^3) &amp;= \frac{\partial x^1}{\partial \bar{x}^i} A(1,x^1,x^2,x^3) + \frac{\partial x^2}{\partial \bar{x}^i} A(1,x^1,x^2,x^3) + \frac{\partial x^3}{\partial \bar{x}^i} A(1,x^1,x^2,x^3)
+\end{aligned}$$
+<span class="ednote">[Ed.: Original notes repeat $A(1,x^1,x^2,x^3)$ in all three terms instead of $A(1,\cdot), A(2,\cdot), A(3,\cdot)$ (i.e. $A^1,A^2,A^3$ / $A_1,A_2,A_3$), and omit the bar on the LHS $A^i, A_i$.]</span></p>
+<p>\[
+A(k,x^1,x^2,x^3) = g_k\bigl(\bar{x}^1,\bar{x}^2,\bar{x}^3,\, \bar{A}(1,\bar{x}^1,\bar{x}^2,\bar{x}^3),\, \bar{A}(2,\bar{x}^1,\bar{x}^2,\bar{x}^3),\, \bar{A}(3,\bar{x}^1,\bar{x}^2,\bar{x}^3)\bigr)
+\]</p>
+<p> <strong>Contravariant tensor:</strong> <span class="ednote">[Ed.: Bengali marginal annotation beside “Contravariant” / “Covariant” gives short Bengali label “[<strong>illegible</strong>: possibly term for contravariant/covariant]”.]</span></p>
+<p> <strong>Covariant Tensor:</strong></p>
+<p>$$\begin{aligned}
+x^i &amp;= x^i(\tilde{\bar{x}}) \\
+\bar{x}^k &amp;= \bar{x}^k(\tilde{x}) \\
+\bar{A}_k(\tilde{\bar{x}}) &amp;= \frac{\partial x^i}{\partial \bar{x}^k} A_i(\tilde{x}) \\
+\bar{B}^k(\tilde{\bar{x}}) &amp;= \frac{\partial \bar{x}^k}{\partial x^i} B^i(\tilde{x})
+\end{aligned}$$</p>
+<p> <strong>Page 5</strong></p>
+<p># $\bar{x}^k = \bar{x}^k(x^1, \ldots, x^n)$. $\therefore\; d\bar{x}^k = \dfrac{\partial \bar{x}^k}{\partial x^1}\,dx^1 + \cdots + \dfrac{\partial \bar{x}^k}{\partial x^n}\,dx^n$
+\[
+d\bar{x}^k = \frac{\partial \bar{x}^k}{\partial x^i}\,dx^i
+\]</p>
+<p>$\{dx^1, \ldots, dx^n\}$ may be regarded as a Contravariant vector field.</p>
+<p># Let us take another set $\left\{\dfrac{\partial}{\partial x^1}, \ldots, \dfrac{\partial}{\partial x^n}\right\}$ and $\left\{\dfrac{\partial}{\partial \bar{x}^1}, \ldots, \dfrac{\partial}{\partial \bar{x}^n}\right\}$.</p>
+<p>$$\begin{aligned}
+\frac{\partial}{\partial x} &amp;= \frac{\partial g}{\partial x}\cdot\frac{\partial}{\partial g} + \frac{\partial h}{\partial x}\cdot\frac{\partial}{\partial h} \\
+\frac{\partial}{\partial \bar{x}^1} &amp;=
+\end{aligned}$$
+<span class="ednote">[Ed.: Line left unfinished in the original notes; completed on page 6.]</span></p>
+<p>$$\begin{aligned}
+f(x^1, \ldots, x^n) &amp;= \bar{f}(\bar{x}^1, \ldots, \bar{x}^n) \\
+&amp;= f(\bar{x}^1(\tilde{x}), \ldots, \bar{x}^n(\tilde{x}))  \\
+&amp;= f(x^1(\tilde{\bar{x}}), \ldots, x^n(\tilde{\bar{x}}))
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: sic: $\bar{f}(\bar{x}^1(\tilde{x}),\ldots,\bar{x}^n(\tilde{x}))$]</span></p>
+<p>$$\begin{aligned}
+f(x^1, x^2) &amp;= \sqrt{(x^1)^2 + (x^2)^2} = \bar{f}(\bar{x}^1, \bar{x}^2) \\
+x^1 &amp;= \bar{x}^1\cos\bar{x}^2 \\
+x^2 &amp;= \bar{x}^1\sin\bar{x}^2
+\end{aligned}$$</p>
+<p> <strong>Page 6</strong></p>
+<figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig7.svg" alt="Figure 6 in Tensor Analysis" width="413" height="157" loading="lazy" decoding="async"></figure><p><strong>Scalar field:</strong> <span class="ednote">[Ed.: Bengali margin note: “The type of function for which this kind of equality holds.”]</span></p>
+<p>\[
+\left(\frac{\partial}{\partial \bar{x}^1}, \ldots, \frac{\partial}{\partial \bar{x}^n}\right) f(x^1, \ldots, x^n) = \frac{\partial f}{\partial \bar{x}^k}\bigl(x^1(\tilde{\bar{x}}), \ldots, x^n(\tilde{\bar{x}})\bigr) \qquad k = 1, 2, \ldots, n
+\]</p>
+<p>$$\begin{aligned}
+\frac{\partial}{\partial \bar{x}^1} f\bigl(x^1(\tilde{\bar{x}}), \ldots, x^n(\tilde{\bar{x}})\bigr) &amp;= \frac{\partial x^1}{\partial \bar{x}^1}\cdot\frac{\partial f}{\partial x^1} + \frac{\partial x^2}{\partial \bar{x}^1}\cdot\frac{\partial f}{\partial x^2} + \cdots + \frac{\partial x^n}{\partial \bar{x}^1}\cdot\frac{\partial f}{\partial x^n} \\
+&amp;= \frac{\partial x^k}{\partial \bar{x}^1}\cdot\frac{\partial f}{\partial x^k}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\frac{\partial f}{\partial \bar{x}^i} &amp;= \frac{\partial f}{\partial x^k}\cdot\frac{\partial x^k}{\partial \bar{x}^i} \\
+\bar{A}(i) &amp;= A_k\cdot\frac{\partial x^k}{\partial \bar{x}^i} 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: original has stray $A(k)$ at the end and omits bar on $x^i$ in denominator]</span></p>
+<p>$\Rightarrow \dfrac{\partial f}{\partial x^k} \longrightarrow$ may be regarded as covariant vector field.</p>
+<p>$$\begin{aligned}
+df = df(x^1, \ldots, x^n) &amp;= \frac{\partial f}{\partial x^1}\,dx^1 + \cdots + \frac{\partial f}{\partial x^n}\,dx^n \\
+&amp;= \frac{\partial f}{\partial \bar{x}^1}\,d\bar{x}^1 + \cdots + \frac{\partial f}{\partial \bar{x}^n}\,d\bar{x}^n
+\end{aligned}$$</p>
+<p> <strong>Page 7</strong>   $d\bar{x}^i = \dfrac{\partial \bar{x}^i}{\partial x^k}\,dx^k$ <span class="ednote">[Ed.: original writes $\frac{d\bar{x}^i}{\partial x^k}$]</span></p>
+<p>Rule of transformation   WOE (chapter-8)</p>
+<p>Rule of Correspondence</p>
+        </section><section id="algebra-of-tensor" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Algebra of Tensor</span><a class="sec-link" href="#algebra-of-tensor" aria-label="Link to this section">#</a></h3>
+          
+<p>If $A(x^1, \ldots, x^n)$ or $A(i, \tilde{x})$ and $B(x^1, \ldots, x^n)$ or $B(i, \tilde{x})$ are two vector fields of same type, then their sum or difference <span class="ednote">[Ed.: original writes “sum of difference”]</span>:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $A(i, \tilde{x}) \pm B(i, \tilde{x})$ are also vector field of same type.</li><li><strong>(ii)</strong> $m A(i, \tilde{x}) \longrightarrow$ is also vector field of same type.</li></ol>
+<p>If $A(i_1, \ldots, i_p, j_1, \ldots, j_q, \tilde{x})$, $B(i_1, \ldots, i_p, j_1, \ldots, j_q, \tilde{x})$ are two tensor fields of same type then their sum is also a tensor field of same type.</p>
+<p>Multiplication of a tensor field $A(i_1, \ldots, i_p, j_1, \ldots, j_q, \tilde{x})$ by a smooth scalar field $f(x_1, \ldots, x_n)$ is also a tensor field of same type as is the type of $A$.</p>
+        </section><section id="outer-product" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Outer Product</span><a class="sec-link" href="#outer-product" aria-label="Link to this section">#</a></h3>
+          
+<p>Let $A^{i_1, \ldots, i_p}_{j_1, \ldots, j_q}(\tilde{x})$ and $B^{l_1, \ldots, l_r}_{m_1, \ldots, m_s}(\tilde{x})$ be two tensor fields, then
+\[
+C^{i_1, \ldots, i_p,\, l_1, \ldots, l_r}_{j_1, \ldots, j_q,\, m_1, \ldots, m_s}(\tilde{x}) = A^{i_1, \ldots, i_p}_{j_1, \ldots, j_q}(\tilde{x}) \cdot B^{l_1, \ldots, l_r}_{m_1, \ldots, m_s}(\tilde{x})
+\]
+$\hookrightarrow$ outer product of $A^{i_1,\ldots,i_p}_{j_1,\ldots,j_q}$ &amp; $B^{l_1,\ldots,l_r}_{m_1,\ldots,m_s}$.</p>
+<p>This rule of definition of the tensor field is called outer product of tensor fields $A$ and $B$.</p>
+<p> <strong>Page 8</strong></p>
+        </section><section id="contraction-of-a-tensor-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Contraction of a Tensor field</span><a class="sec-link" href="#contraction-of-a-tensor-field" aria-label="Link to this section">#</a></h3>
+          
+<p>Let $A^{i_1, \ldots, i_p}_{j_1, \ldots, j_q}(\tilde{x})$ be a tensor field with contravariant index $p$ and covariant index $q$.</p>
+<p>Then the algebraic operation,
+$$\begin{aligned}
+A^{i_1, \ldots, i_{p-1}}_{j_1, \ldots, j_{q-1}}(\tilde{x}) &amp;= \text{Contraction of }\Bigl(A^{i_1, \ldots, i_p}_{j_1, \ldots, j_q}(\tilde{x})\Bigr) \\
+&amp;= A^{i_1, \ldots, i_{p-1}, 1}_{j_1, \ldots, j_{q-1}, 1}(\tilde{x}) + \cdots + A^{i_1, \ldots, i_{p-1}, n}_{j_1, \ldots, j_{q-1}, n}(\tilde{x})
+\end{aligned}$$</p>
+<p><strong>13/3/23</strong></p>
+<p>$p \longrightarrow$ contravariant indices $i_1, \ldots, i_p$</p>
+<p>&amp; covariant indices $j_1, \ldots, j_q$ <span class="ednote">[Ed.: original writes $j_1, \ldots, j_p$]</span></p>
+<p>Contraction of indices of a mixed tensor $t^{i_1 i_2 i_3 \cdots i_p}_{j_1 j_2 \cdots j_q}(\tilde{x})$:</p>
+<ul class="note-list"><li>mixed tensor of contravariant order $p$</li><li>covariant order $q$</li><li>rank $\longrightarrow (p + q)$</li></ul>
+<p>Contraction of $t$ w.r.t. indices $i_l$ and $j_m$, $l = 1, 2, \ldots, p$, $m = 1, 2, \ldots, q$, is a tensor of rank $p + q - 2$ with contravariant order $p - 1$ &amp; covariant order $q - 1$:
+\[
+S^{i_1 \cdots i_{l-1} i_{l+1} \cdots i_p}_{j_1 \cdots j_{m-1} j_{m+1} \cdots j_q}(\tilde{x}) = \sum_{i=1}^{n} t^{i_1 \cdots i_{l-1}\, i\, i_{l+1} \cdots i_p}_{j_1 \cdots j_{m-1}\, i\, j_{m+1} \cdots j_q}(\tilde{x})
+\]</p>
+<p> <strong>Page 9</strong></p>
+<p>\[
+t^i_j(\tilde{x}) =
+\begin{array}{ccc}
+t^1_1(\tilde{x}) &amp; t^2_1(\tilde{x}) &amp; t^3_1(\tilde{x}) \\
+t^1_2(\tilde{x}) &amp; t^2_2(\tilde{x}) &amp; t^3_2(\tilde{x}) \\
+t^1_3(\tilde{x}) &amp; t^2_3(\tilde{x}) &amp; t^3_3(\tilde{x})
+\end{array}
+\]</p>
+<p><strong>Contraction:</strong>   $t^i_i(\tilde{x}) = \displaystyle\sum_{i=1}^{3} t^i_i(\tilde{x})$   (trace)</p>
+<p><strong>Outer Product</strong> of $a^{i_1 \cdots i_{p_1}}_{j_1 \cdots j_{q_1}}(\tilde{x})$ &amp; $b^{i_1 \cdots i_{p_2}}_{j_1 \cdots j_{q_2}}(\tilde{x})$:
+\[
+= c^{i^1_1 \cdots i^1_{p_1}\, i^2_1 \cdots i^2_{p_2}}_{j^1_1 \cdots j^1_{q_1}\, j^2_1 \cdots j^2_{q_2}} = \left(a^{i^1_1 \cdots i^1_{p_1}}_{j^1_1 \cdots j^1_{q_1}}(\tilde{x})\right)\left(b^{i^2_1 \cdots i^2_{p_2}}_{j^2_1 \cdots j^2_{q_2}}(\tilde{x})\right)
+\]
+<span class="ednote">[Ed.: Original has $j^1_1 \cdots j^1_{p_1}$ in subscript of $c$; corrected to $j^1_1 \cdots j^1_{q_1}$.]</span>
+$= \text{a } (p_1 + p_2,\, q_1 + q_2) \text{ tensor.}$</p>
+<p><strong>Inner Product</strong> of $a^{i^1_1 \cdots i^1_{p_1}}_{j^1_1 \cdots j^1_{q_1}}(\tilde{x})$ and $b^{i^2_1 \cdots i^2_{p_2}}_{j^2_1 \cdots j^2_{q_2}}(\tilde{x})$ w.r.t. indices $i^1_l$ &amp; $j^2_m$ is
+$$\begin{aligned}
+d^{i^1_1 \cdots i^1_{l-1} i^1_{l+1} \cdots i^1_{p_1}\, i^2_1 \cdots i^2_{p_2}}_{j^1_1 \cdots j^1_{q_1}\, j^2_1 \cdots j^2_{m-1} j^2_{m+1} \cdots j^2_{q_2}} &amp;= \sum_{i=1}^{n} \left(a^{i^1_1 \cdots i^1_{l-1}\, i\, i^1_{l+1} \cdots i^1_{p_1}}_{j^1_1 \cdots j^1_{q_1}}(\tilde{x})\right) \left(b^{i^2_1 \cdots i^2_{p_2}}_{j^2_1 \cdots j^2_{m-1}\, i\, j^2_{m+1} \cdots j^2_{q_2}}(\tilde{x})\right)
+\end{aligned}$$
+is a $(p_1 + p_2 - 1,\, q_1 + q_2 - 1)$ tensor.</p>
+<p># Let $a^{i_1 \cdots i_p}_{j_1 \cdots j_q}(\tilde{x})$ be a mixed $(p,q)$-tensor with covariant order $q$ &amp; contravariant order $p$.</p>
+<p>It is said to be a symmetric tensor w.r.t. either two contravariant indices $i_{l_1}, i_{l_2}$ ($1 \le l_1, l_2 \le p$) <span class="ednote">[Ed.: original writes $1 \le l, m \le p$]</span> or two co-variant indices $j_{m_1}$ &amp; $j_{m_2}$ ($1 \le m_1, m_2 \le q$)</p>
+<p> <strong>Page 10</strong></p>
+<p>if the components remain the same after inter-change of the respective indices.</p>
+<p><span class="boxed">Every Tensor of Contravariant or Covariant indices greater than equal to $2$ can be expressed as a Sum of a Symmetric and an anti-Symmetric Tensor.</span></p>
+<p>Let $a_{ij}(\tilde{x})$ be a Covariant tensor of rank $2$.
+$$\begin{aligned}
+a_{ij}(\tilde{x}) &amp;= (a_{ij} + a_{ji}) - a_{ji} \\
+&amp;= \frac{a_{ij} + a_{ji}}{2} + \frac{a_{ij} - a_{ji}}{2} \\
+&amp;= b_{ij} + c_{ij}
+\end{aligned}$$
+where
+\[
+b_{ij} = \frac{a_{ij} + a_{ji}}{2}, \qquad c_{ij} = \frac{a_{ij} - a_{ji}}{2}.
+\]
+Now,
+\[
+b_{ji} = \frac{a_{ji} + a_{ij}}{2} = \frac{a_{ij} + a_{ji}}{2} = b_{ij}
+\]
+$\therefore\; b_{ij}$ is a Symmetric $(0,2)$-tensor.</p>
+<p>Similarly,
+\[
+c_{ji} = \frac{a_{ji} - a_{ij}}{2} = -\frac{a_{ij} - a_{ji}}{2} = -c_{ij}
+\]
+$\therefore\; c_{ij}$ is an anti-Symmetric $(0,2)$-tensor.</p>
+<p>Therefore, it can be written as a sum of symmetric and anti-symmetric tensor.</p>
+<p> <strong>Page 11</strong>   <strong>17/03/23</strong></p>
+<ul class="note-list"><li>$Q(y^1, y^2, y^3)$ <span class="ednote">[Ed.: with $x^i + h^i$ written beneath $y^i$]</span></li><li>$P(x^1, x^2, x^3)$, $(\bar{x}^1, \bar{x}^2, \bar{x}^3)$</li></ul>
+<p>$$\begin{aligned}
+x^i &amp;= x^i(\bar{x}^1, \bar{x}^2, \bar{x}^3) \\
+dx^i &amp;= \frac{\partial x^i}{\partial \bar{x}^k}\,d\bar{x}^k \qquad (i = 1, 2, 3)
+\end{aligned}$$</p>
+<p>\[
+s^2 = PQ^2 = (y^1 - x^1)^2 + (y^2 - x^2)^2 + (y^3 - x^3)^2
+\]</p>
+<p><strong>Metric:</strong>
+$$\begin{aligned}
+ds^2 = (dx^1)^2 + (dx^2)^2 + (dx^3)^2 &amp;= dx^1 dx^1 + dx^2 dx^2 + dx^3 dx^3 \\
+&amp;= g_{ij}\,dx^i dx^j = g_{kl}\,d\bar{x}^k d\bar{x}^l
+\end{aligned}$$
+where $g_{ij}$ is the metric tensor:
+\[
+\Rightarrow g_{ij} = \begin{cases} 1 &amp; \text{if } i = j \\ 0 &amp; \text{if } i \neq j \end{cases}
+\]</p>
+<div class="thm-box"><strong>Problem:</strong> Prove that $g_{ij} = \begin{cases} 1 &amp; \text{if } i = j \\ 0 &amp; \text{if } i \neq j \end{cases}$ is a tensor.</div>
+<p>$$\begin{aligned}
+\bar{g}_{kl}(\tilde{\bar{x}})\,d\bar{x}^k d\bar{x}^l &amp;= g_{ij}(\tilde{x})\,dx^i dx^j \\
+&amp;= g_{ij}(\tilde{x})\,\frac{\partial x^i}{\partial \bar{x}^k}\,d\bar{x}^k \cdot \frac{\partial x^j}{\partial \bar{x}^l}\,d\bar{x}^l \\
+&amp;= g_{ij}(\tilde{x})\,\frac{\partial x^i}{\partial \bar{x}^k}\cdot\frac{\partial x^j}{\partial \bar{x}^l}\cdot d\bar{x}^k d\bar{x}^l
+\end{aligned}$$
+\[
+\Rightarrow \boxed{\bar{g}_{kl}(\tilde{\bar{x}}) = \frac{\partial x^i}{\partial \bar{x}^k}\cdot\frac{\partial x^j}{\partial \bar{x}^l}\cdot g_{ij}(\tilde{x})}
+\]
+$\Rightarrow g_{ij}(\tilde{x})$ is a Covariant <span class="ednote">[Ed.: original crossed out “Contravariant” and corrected to “Covariant”]</span> tensor of order $2$.</p>
+<p>In Cartesian Co-ordinate System, $g_{ij}(x^1,x^2,x^3) = \begin{cases} 1 &amp; i = j \\ 0 &amp; i \neq j \end{cases}$.</p>
+<p>So,
+\[
+g_{ij} \stackrel{\text{Cartesian}}{=}
+\begin{pmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{pmatrix}
+\quad
+\stackrel{\text{Cylindrical polar}}{=}
+\begin{pmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; \rho^2 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{pmatrix}
+\quad
+\stackrel{\text{Spherical polar}}{=}
+\begin{pmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; r^2 &amp; 0 \\
+0 &amp; 0 &amp; r^2\sin^2\theta
+\end{pmatrix}
+\]</p>
+<p> <strong>Page 12</strong></p>
+<p>For cylindrical Co-ordinate System ($\rho$-$\phi$-$z$), choose
+$$\begin{aligned}
+\bar{x}^1 &amp;= \rho = \sqrt{x^2 + y^2}, &amp; x^1 &amp;= \rho\cos\phi, \\
+\bar{x}^2 &amp;= \phi = \tan^{-1}\frac{x^2}{x^1}, &amp; x^2 &amp;= \rho\sin\phi, \\
+\bar{x}^3 &amp;= x^3 = z, &amp; x^3 &amp;= \bar{x}^3.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\bar{g}_{\rho\rho} &amp;= \frac{\partial x^i}{\partial \bar{x}^1}\cdot\frac{\partial x^j}{\partial \bar{x}^1}\,g_{ij} = \frac{\partial x^1}{\partial \rho}\cdot\frac{\partial x^1}{\partial \rho}\,g_{11} + \frac{\partial x^2}{\partial \rho}\cdot\frac{\partial x^2}{\partial \rho}\,g_{22} \\
+&amp;= \cos^2\phi + \sin^2\phi = 1
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\bar{g}_{\phi\phi} &amp;= \frac{\partial x^i}{\partial \bar{x}^2}\cdot\frac{\partial x^j}{\partial \bar{x}^2}\,g_{ij} = \frac{\partial x^1}{\partial \phi}\cdot\frac{\partial x^1}{\partial \phi}\,g_{11} + \frac{\partial x^2}{\partial \phi}\cdot\frac{\partial x^2}{\partial \phi}\,g_{22} \\
+&amp;= \rho(-\sin\phi)\cdot\rho(-\sin\phi) + (\rho\cos\phi)(\rho\cos\phi) \\
+&amp;= \rho^2
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\bar{g}_{33} &amp;= \frac{\partial x^1}{\partial \bar{x}^3}\cdot\frac{\partial x^1}{\partial \bar{x}^3} + \frac{\partial x^2}{\partial \bar{x}^3}\cdot\frac{\partial x^2}{\partial \bar{x}^3} + \frac{\partial x^3}{\partial \bar{x}^3}\cdot\frac{\partial x^3}{\partial \bar{x}^3} \\
+&amp;= 0 + 0 + 1 \\
+&amp;= 1
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\bar{g}_{\rho\phi} &amp;= \frac{\partial x^1}{\partial \rho}\cdot\frac{\partial x^1}{\partial \phi} + \frac{\partial x^2}{\partial \rho}\cdot\frac{\partial x^2}{\partial \phi} + \frac{\partial x^3}{\partial \rho}\cdot\frac{\partial x^3}{\partial \phi} \\
+&amp;= -\rho\sin\phi\cos\phi + \rho\sin\phi\cos\phi + 0 = 0
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $\bar{g}_{\rho\rho}$ on LHS by slip; this is the off-diagonal component $\bar{g}_{\rho\phi}$.]</span></p>
+<p><strong>H.W.:</strong>
+$$\begin{aligned}
+\bar{g}_{\phi z} &amp;= \frac{\partial x^1}{\partial \phi}\cdot\frac{\partial x^1}{\partial x^3} + \frac{\partial x^2}{\partial \phi}\cdot\frac{\partial x^2}{\partial x^3} + \frac{\partial x^3}{\partial \phi}\cdot\frac{\partial x^3}{\partial x^3} = 0 + 0 + 0 = 0 \\
+\bar{g}_{\rho z} &amp;= \frac{\partial x^1}{\partial \rho}\cdot\frac{\partial x^1}{\partial x^3} + \frac{\partial x^2}{\partial \rho}\cdot\frac{\partial x^2}{\partial x^3} + \frac{\partial x^3}{\partial \rho}\cdot\frac{\partial x^3}{\partial x^3} = 0 + 0 + 0 = 0
+\end{aligned}$$</p>
+<p> <strong>Page 13</strong></p>
+        </section><section id="spherical-polar-co-ordinate-system-rthetaphi" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Spherical polar Co-ordinate System ($r, \theta, \phi$)</span><a class="sec-link" href="#spherical-polar-co-ordinate-system-rthetaphi" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+x^1 = r\sin\theta\cos\phi, \qquad x^2 = r\sin\theta\sin\phi, \qquad x^3 = r\cos\theta
+\]</p>
+<p><span class="boxed">
+$$\begin{aligned}
+(x^1)^2 + (x^2)^2 &amp;= r^2\sin^2\theta \\
+\Rightarrow r\sin\theta &amp;= \sqrt{(x^1)^2 + (x^2)^2} \\
+x^1 &amp;= \sqrt{(x^1)^2 + (x^2)^2}\,\cos\phi \\
+\Rightarrow \phi &amp;= \cos^{-1}\frac{x^1}{\sqrt{(x^1)^2 + (x^2)^2}}
+\end{aligned}$$
+</span>
+ 
+
+$$\begin{aligned}
+\bar{g}_{rr} &amp;= \frac{\partial x^1}{\partial r}\cdot\frac{\partial x^1}{\partial r} + \frac{\partial x^2}{\partial r}\cdot\frac{\partial x^2}{\partial r} + \frac{\partial x^3}{\partial r}\cdot\frac{\partial x^3}{\partial r} \\
+&amp;= \sin^2\theta\cos^2\phi + \sin^2\theta\sin^2\phi + \cos^2\theta \\
+&amp;= \sin^2\theta + \cos^2\theta = 1
+\end{aligned}$$
+</p>
+<p>$$\begin{aligned}
+\bar{g}_{\theta\theta} &amp;= \frac{\partial x^1}{\partial \theta}\cdot\frac{\partial x^1}{\partial \theta} + \frac{\partial x^2}{\partial \theta}\cdot\frac{\partial x^2}{\partial \theta} + \frac{\partial x^3}{\partial \theta}\cdot\frac{\partial x^3}{\partial \theta} \\
+&amp;= (r\cos\theta\cos\phi)^2 + (r\cos\theta\sin\phi)^2 + (-r\sin\theta)^2 \\
+&amp;= r^2\cos^2\theta + r^2\sin^2\theta \\
+&amp;= r^2
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\bar{g}_{\phi\phi} &amp;= \frac{\partial x^1}{\partial \phi}\cdot\frac{\partial x^1}{\partial \phi} + \frac{\partial x^2}{\partial \phi}\cdot\frac{\partial x^2}{\partial \phi} + \frac{\partial x^3}{\partial \phi}\cdot\frac{\partial x^3}{\partial \phi} \\
+&amp;= r^2\sin^2\theta\sin^2\phi + r^2\sin^2\theta\cos^2\phi + 0 \\
+&amp;= r^2\sin^2\theta
+\end{aligned}$$</p>
+<p><strong>Metric:</strong>
+$$\begin{aligned}
+ds^2 &amp;= h_1^2(d\bar{x}^1)^2 + h_2^2(d\bar{x}^2)^2 + h_3^2(d\bar{x}^3)^2 \\
+&amp;= \begin{cases}
+(dx^1)^2 + (dx^2)^2 + (dx^3)^2 &amp; \text{in Cartesian Co-ordinate system} \\
+d\rho^2 + \rho^2\,d\phi^2 + dz^2 &amp; \text{in cylindrical polar Co-ordinate system} \\
+dr^2 + r^2\,d\theta^2 + r^2\sin^2\theta\,d\phi^2 &amp; \text{in Spherical polar Co-ordinate system}
+\end{cases}
+\end{aligned}$$</p>
+<p>A curvilinear <span class="ednote">[Ed.: original writes “cartesian”]</span> system is said to be orthogonal if $g_{ij} = 0\;\forall\, i \neq j$.</p>
+<p> <strong>Page 14</strong>   <strong>weight factor</strong></p>
+<p>$$\begin{aligned}
+\text{Cartesian} &amp;\longrightarrow h_x = 1, \quad h_y = 1, \quad h_z = 1 \\
+\text{Cylindrical Polar} &amp;\longrightarrow h_\rho = 1, \quad h_\phi = \rho, \quad h_z = 1 \\
+\text{Spherical polar} &amp;\longrightarrow h_r = 1, \quad h_\theta = r, \quad h_\phi = r\sin\theta
+\end{aligned}$$</p>
+<p>\[
+\left(\frac{1}{h_1}\frac{\partial}{\partial \bar{x}^1},\; \frac{1}{h_2}\frac{\partial}{\partial \bar{x}^2},\; \frac{1}{h_3}\frac{\partial}{\partial \bar{x}^3}\right) \equiv \vec{\nabla} =
+\begin{cases}
+\left(\dfrac{\partial}{\partial \rho},\; \dfrac{1}{\rho}\dfrac{\partial}{\partial \phi},\; \dfrac{\partial}{\partial z}\right) &amp; \text{cyl.} \\[8pt]
+\left(\dfrac{\partial}{\partial x},\; \dfrac{\partial}{\partial y},\; \dfrac{\partial}{\partial z}\right) &amp; \text{Cartesian} \\[8pt]
+\left(\dfrac{\partial}{\partial r},\; \dfrac{1}{r}\dfrac{\partial}{\partial \theta},\; \dfrac{1}{r\sin\theta}\dfrac{\partial}{\partial \phi}\right) &amp; \text{Spherical polar}
+\end{cases}
+\]</p>
+<p>\[
+\nabla^2 \equiv \vec{\nabla}\cdot\vec{\nabla} = \frac{1}{h_1 h_2 h_3}
+\left\{
+\frac{\partial}{\partial \bar{x}^1}\left(\frac{h_2 h_3}{h_1}\cdot\frac{\partial}{\partial \bar{x}^1}\right)
++ \frac{\partial}{\partial \bar{x}^2}\left(\frac{h_1 h_3}{h_2}\cdot\frac{\partial}{\partial \bar{x}^2}\right)
++ \frac{\partial}{\partial \bar{x}^3}\left(\frac{h_1 h_2}{h_3}\cdot\frac{\partial}{\partial \bar{x}^3}\right)
+\right\}
+\]</p>
+<p> <strong>Page 15</strong>   <strong>20/3/23</strong></p>
+        </section><section id="reciprocal-tensor" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Reciprocal Tensor</span><a class="sec-link" href="#reciprocal-tensor" aria-label="Link to this section">#</a></h3>
+          
+<p>Metric tensor:   $ds^2 = g_{ij}(\tilde{x})\,dx^i dx^j$</p>
+<p>\[
+g_{ij}(\tilde{x}) =
+\begin{pmatrix}
+g_{11}(\tilde{x}) &amp; \cdots &amp; g_{1n}(\tilde{x}) \\
+\vdots &amp; &amp; \vdots \\
+g_{n1}(\tilde{x}) &amp; \cdots &amp; g_{nn}(\tilde{x})
+\end{pmatrix}
+\]</p>
+<p>For the existence of inverse of this matrix at every $\tilde{x}$ we assume $(\det g)(\tilde{x}) \neq 0$.</p>
+<p>Then we can find elements
+\[
+g^{kl}(\tilde{x}) =
+\begin{pmatrix}
+g^{11}(\tilde{x}) &amp; \cdots &amp; g^{1n}(\tilde{x}) \\
+\vdots &amp; &amp; \vdots \\
+g^{n1}(\tilde{x}) &amp; \cdots &amp; g^{nn}(\tilde{x})
+\end{pmatrix}
+\]
+such that
+\[
+g^{ki}(\tilde{x})\,g_{ij}(\tilde{x}) = \begin{cases} 1 &amp; k = j \\ 0 &amp; \text{otherwise} \end{cases}
+\]
+<span class="ednote">[Ed.: Original writes $g^{kl}(\tilde{x}) g_{ij}(\tilde{x})$ with a dummy index mismatch; corrected to $g^{ki}(\tilde{x}) g_{ij}(\tilde{x}) = \delta^k_j$.]</span></p>
+<p>$g_{ij}(\tilde{x})$ for Cartesian Co-ordinate $\longrightarrow
+\begin{pmatrix}
+1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+\vdots &amp; &amp; \ddots &amp; &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; &amp; 1
+\end{pmatrix}$</p>
+<p>Find $g^{kl}(\tilde{x})$ for Cartesian Co-ordinate:   Ans:
+$\begin{pmatrix}
+1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0 \\
+\vdots &amp; &amp; &amp; \ddots &amp; \vdots \\
+0 &amp; \cdots &amp; &amp; &amp; 1
+\end{pmatrix}$</p>
+<p><span class="ednote">[Ed.: Two lines crossed out in original: $g_{ij}(\tilde{x})$ for Cylindrical polar Co-ordinate $(\rho,\phi,z)$ and Spherical polar Co-ordinate $(r,\theta,\phi)$ matrices.]</span></p>
+<p>\[
+\frac{\operatorname{adj} A}{|A|} = \frac{\begin{pmatrix} \rho^2 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \rho^2 \end{pmatrix}^T}{\rho^2} = \frac{1}{\rho^2}\begin{pmatrix} \rho^2 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \rho^2 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{\rho^2} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}
+\]</p>
+<p> <strong>Page 16</strong></p>
+<p><strong>Cylindrical Polar:</strong>
+\[
+g_{ij}(\rho,\phi,z) = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \rho^2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}, \qquad
+g^{ij}(\tilde{x}) = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{\rho^2} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}
+\]
+<span class="ednote">[Ed.: Original writes $g_{ij}(\tilde{x})$ for the inverse matrix; should be $g^{ij}(\tilde{x})$.]</span></p>
+<p><strong>Spherical Polar:</strong>
+\[
+g_{ij}(r,\theta,\phi) = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; r^2 &amp; 0 \\ 0 &amp; 0 &amp; r^2\sin^2\theta \end{pmatrix}, \qquad
+g^{ij}(\tilde{x}) = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{r^2} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{r^2\sin^2\theta} \end{pmatrix}
+\]</p>
+<p><strong>Q.</strong> Let $A^i$ <span class="ednote">[Ed.: original writes $A_i$]</span> be a contravariant tensor. Verify the nature of $g_{ij} A^j$.</p>
+<p><strong>Ans:</strong> Let $B_i(\tilde{x}) = g_{ij}(\tilde{x})\,A^j(\tilde{x})$. <span class="ednote">[Ed.: original writes $B(i)(\tilde{x})$]</span>
+$$\begin{aligned}
+\bar{B}_m(\tilde{\bar{x}}) &amp;= \bar{g}_{ml}(\tilde{\bar{x}})\,\bar{A}^l(\tilde{\bar{x}}) \\
+&amp;= \left(\frac{\partial x^i}{\partial \bar{x}^m}\cdot\frac{\partial x^j}{\partial \bar{x}^l}\,g_{ij}(\tilde{x})\right)\left(\frac{\partial \bar{x}^l}{\partial x^k}\,A^k(\tilde{x})\right) \\
+&amp;= \frac{\partial x^i}{\partial \bar{x}^m}\left(\frac{\partial x^j}{\partial \bar{x}^l}\cdot\frac{\partial \bar{x}^l}{\partial x^k}\right) g_{ij}(\tilde{x})\,A^k(\tilde{x}) \\
+&amp;= \frac{\partial x^i}{\partial \bar{x}^m}\cdot\delta^j_k\cdot g_{ij}(\tilde{x})\,A^k(\tilde{x}) \\
+&amp;= \frac{\partial x^i}{\partial \bar{x}^m}\cdot g_{ij}\,A^j = \frac{\partial x^i}{\partial \bar{x}^m}\,B_i(\tilde{x})
+\end{aligned}$$</p>
+<p> <strong>Page 17</strong></p>
+<p>So, $g_{ij}(A^j)$ is a Co-variant <span class="ednote">[Ed.: original crossed out “Contravariant” and wrote “Co-variant”]</span> tensor of rank $1$.</p>
+<p>  <strong>24/03/23</strong></p>
+<p><strong>Contraction:</strong> $a^{ijk}_{pq}(\tilde{x})$ — $(3,2)$-tensor field. Tensor obtained by equating one subscript &amp; one superscript. (Diagonal Sum)
+\[
+a^{ijk}_{iq}, \qquad \sum_{i=1}^{n} a^{ijk}_{iq} \text{ is known as contraction between indices } i \text{ and } p.
+\]</p>
+<p><strong>Quotient Law:</strong>
+\[
+a^{ij}\,b_j = c^i 
+\] <span class="ednote ednote-block">[Ed.: original writes $c_i$; by index position $a^{ij}b_j = c^i$]</span>
+\[
+a^{i_1 \cdots i_m}_{j_1 \cdots j_m}(\tilde{x})\; b^{k_1 \cdots k_p}_{l_1 \cdots l_q}(\tilde{x}) = c^{i_1 \cdots i_m i_{m+1} \cdots i_{m+p}}_{j_1 \cdots j_m j_{m+1} \cdots j_{m+q}}(\tilde{x}) \qquad (m+p-1,\, m+q-1)
+\]
+<span class="ednote">[Ed.: When contracting one upper and one lower index between $a$ and $b$, the resulting order is $(m+p-1,\, m+q-1)$.]</span></p>
+<p>$$\begin{aligned}
+\bar{A}_l(\tilde{\bar{x}}) = \bar{g}_{lm}\,\bar{B}^m &amp;= \frac{\partial x^p}{\partial \bar{x}^l}\left(\frac{\partial x^q}{\partial \bar{x}^m}\cdot\frac{\partial \bar{x}^m}{\partial x^s}\right) g_{pq}\,B^s \\
+&amp;= \frac{\partial x^p}{\partial \bar{x}^l}\,g_{ps}\,B^s = \frac{\partial x^p}{\partial \bar{x}^l}\,A_p(\tilde{x})
+\end{aligned}$$
+$\downarrow$</p>
+<p>$A_p \longrightarrow$ covariant vector field.</p>
+<p>$$\begin{aligned}
+g^{pq} A_q &amp;= B^p \qquad \text{} \\
+(2,0) + (0,1) &amp;= (2,1) \\
+A_q &amp;= g_{pq} A^p
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: original writes $B^q$]</span></p>
+<p>$\Rightarrow$ Covariant tensor. <span class="ednote">[Ed.: original crossed out “Contravariant tensor”]</span></p>
+<p> <strong>Page 18</strong></p>
+<p>$$\begin{aligned}
+g^{rq} A_q &amp;= g^{rq} g_{pq} A^p \\
+&amp;= \delta^r_p A^p = A^r
+\end{aligned}$$
+<span class="ednote">[Ed.: Original first attempt at top-left wrote $g^{rp} A_q = g^{rp} g_{pq} A^p$; corrected on the right to $g^{rq} A_q = g^{rq} g_{pq} A^p = \delta^r_p A^p = A^r$.]</span></p>
+        </section><section id="christoffel-symbol-of-1-text-st" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Christoffel Symbol of $1^{\text{st</span><a class="sec-link" href="#christoffel-symbol-of-1-text-st" aria-label="Link to this section">#</a></h3>
+          <p>}$ and $2^{nd}$ Kind
+</p>
+<p>$$\begin{aligned}
+1^{\text{st}} \text{ kind:} \quad \Gamma_{ijk} &amp;= [ij, k] = \frac{1}{2}\bigl(g_{ik,j} + g_{jk,i} - g_{ij,k}\bigr) \\
+2^{\text{nd}} \text{ kind:} \quad \Gamma^k_{ij} &amp;= \left\{\begin{matrix} k \\ ij \end{matrix}\right\} = g^{kl}\,\Gamma_{ijl} = g^{kl}\,[ij, l] 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: original writes $\{ij,l\}$]</span>
+Notation:   $A_{,j} = \dfrac{\partial A}{\partial x^j}$.</p>
+<p><strong>Task:</strong> Find 27 components of Christoffel Symbol of $1^{\text{st}}$ &amp; $2^{\text{nd}}$ kind in Cartesian, cylindrical polar, Spherical polar Co-ordinate.</p>
+<p> <strong>Page 19</strong></p>
+        </section><section id="christoffel-symbol-ednote-original-spells-christoffee-symbol" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Christoffel Symbol <span class="ednote">[Ed.: original spells “Christoffee Symbol']</span></span><a class="sec-link" href="#christoffel-symbol-ednote-original-spells-christoffee-symbol" aria-label="Link to this section">#</a></h3>
+          
+<p><strong>First kind:</strong>
+\[
+[pq, r] = \frac{1}{2}\left[\frac{\partial g_{pr}}{\partial x^q} + \frac{\partial g_{qr}}{\partial x^p} - \frac{\partial g_{pq}}{\partial x^r}\right]
+\]</p>
+<p>In orthogonal co-ordinates, $g_{pq} = 0$ if $p \neq q$.</p>
+<ul class="note-list"><li>If $p \neq q \neq r$, then $[pq, r] = 0$.</li><li>If $p = q = r$, then $[pq, r] = [pp, p] = \dfrac{1}{2}\dfrac{\partial g_{pp}}{\partial x^p}$.</li><li>If $p = q \neq r$, then $[pq, r] = [pp, r] = \dfrac{1}{2}\left[\dfrac{\partial g_{pr}}{\partial x^p} + \dfrac{\partial g_{pr}}{\partial x^p} - \dfrac{\partial g_{pp}}{\partial x^r}\right] = -\dfrac{1}{2}\cdot\dfrac{\partial g_{pp}}{\partial x^r}$.</li><li>If $p \neq r = q$, then $[pq, r] = \dfrac{1}{2}\left[\dfrac{\partial g_{pq}}{\partial x^q} + \dfrac{\partial g_{qq}}{\partial x^p} - \dfrac{\partial g_{pq}}{\partial x^q}\right] = \dfrac{1}{2}\dfrac{\partial g_{qq}}{\partial x^p}$.</li><li>If $p = r \neq q$, then $[pq, r] = \dfrac{1}{2}\cdot\dfrac{\partial g_{pp}}{\partial x^q}$.</li></ul>
+<p><strong>(i) Cartesian co-ordinate:</strong>
+$$\begin{aligned}
+x^1 &amp;= x, \quad x^2 = y, \quad x^3 = z \\
+g_{11} &amp;= g_{22} = g_{33} = 1 \\
+\text{Then } [pq, r] &amp;= 0 \quad \forall\, p, q, r
+\end{aligned}$$
+So, all Christoffel symbols are zero.</p>
+<p><strong>(ii) Cylindrical Polar:</strong>
+$$\begin{aligned}
+x^1 &amp;= \rho, \quad x^2 = \phi, \quad x^3 = z \\
+g_{11} &amp;= 1, \quad g_{22} = \rho^2, \quad g_{33} = 1 \\
+[22, 1] &amp;= -\frac{1}{2}\frac{\partial g_{22}}{\partial x^1} = -\frac{1}{2}\frac{\partial}{\partial \rho}(\rho^2) = -\rho \\
+[21, 2] &amp;= \frac{1}{2}\frac{\partial g_{22}}{\partial x^1} = \frac{1}{2}\frac{\partial}{\partial \rho}(\rho^2) = \rho \\
+[12, 2] &amp;= \frac{1}{2}\frac{\partial g_{22}}{\partial x^1} = \frac{1}{2}\frac{\partial}{\partial \rho}(\rho^2) = \rho
+\end{aligned}$$
+Except these all other Christoffel symbols are zero.</p>
+<p><strong>(iii) Spherical polar:</strong>
+$$\begin{aligned}
+x^1 &amp;= r, \quad x^2 = \theta, \quad x^3 = \phi \\
+g_{11} &amp;= 1, \quad g_{22} = r^2, \quad g_{33} = r^2\sin^2\theta \\
+\therefore\; [22, 1] &amp;= -\frac{1}{2}\cdot\frac{\partial g_{22}}{\partial x^1} = -\frac{1}{2}\cdot\frac{\partial}{\partial r}(r^2) = -r
+\end{aligned}$$</p>
+<p> <strong>Page 20</strong></p>
+<p>$$\begin{aligned}
+[21, 2] &amp;= \frac{1}{2}\cdot\frac{\partial g_{22}}{\partial x^1} = \frac{1}{2}\cdot\frac{\partial}{\partial r}(r^2) = r \\
+[12, 2] &amp;= \frac{1}{2}\cdot\frac{\partial g_{22}}{\partial x^1} = r \\
+[33, 1] &amp;= -\frac{1}{2}\cdot\frac{\partial g_{33}}{\partial x^1} = -\frac{1}{2}\frac{\partial}{\partial r}(r^2\sin^2\theta) = -r\sin^2\theta \\
+[33, 2] &amp;= -\frac{1}{2}\cdot\frac{\partial g_{33}}{\partial x^2} = -\frac{1}{2}\frac{\partial}{\partial \theta}(r^2\sin^2\theta) = -r^2\sin\theta\cos\theta \\
+[31, 3] &amp;= \frac{1}{2}\cdot\frac{\partial g_{33}}{\partial x^1} = r\sin^2\theta \\
+[13, 3] &amp;= r\sin^2\theta \\
+[32, 3] &amp;= \frac{1}{2}\cdot\frac{\partial g_{33}}{\partial x^2} = r^2\sin\theta\cos\theta \\
+[23, 3] &amp;= r^2\sin\theta\cos\theta
+\end{aligned}$$
+All other symbols are zero.</p>
+<p><strong>$\mathbf{2^{\text{nd}}}$ Kind:</strong>
+\[
+\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = g^{sr}[pq, r] 
+\] <span class="ednote ednote-block">[Ed.: original writes $g^{sp}[pq,r]$]</span></p>
+<ul class="note-list"><li>If $r \neq s$, then $g^{sr} = 0$, so only $r = s$ contributes. <span class="ednote">[Ed.: original writes “if $p \neq s$, then $\left\{\begin{smallmatrix}s\\pq\end{smallmatrix}\right\}=0$”]</span></li><li>If $r = s$, then $\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = g^{ss}[pq, s] = \dfrac{[pq, s]}{g_{ss}}$.</li><li>If $p = q = s$,   $\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = \left\{\begin{matrix} p \\ pp \end{matrix}\right\} = \dfrac{[pp, p]}{g_{pp}}$.</li><li>If $p = q \neq s$,   $\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = \left\{\begin{matrix} s \\ pp \end{matrix}\right\} = \dfrac{[pp, s]}{g_{ss}}$.</li><li>If $p = s \neq q$,   $\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = \left\{\begin{matrix} p \\ pq \end{matrix}\right\} = \dfrac{[pq, p]}{g_{pp}}$.</li><li>If $p \neq q = s$,   $\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = g^{qq}[pq, q] = \left\{\begin{matrix} q \\ pq \end{matrix}\right\} = \dfrac{[pq, q]}{g_{qq}}$.</li></ul>
+<p> <strong>Page 21</strong></p>
+<p><strong>(i) Cartesian Co-ordinate:</strong></p>
+<p>Since $[pq, r] = 0\;\forall\, p, q, r$, then
+\[
+\left\{\begin{matrix} s \\ pq \end{matrix}\right\} = 0.
+\]</p>
+<p><strong>(ii) Cylindrical Co-ordinates:</strong>   $g_{11} = 1,\; g_{22} = \rho^2,\; g_{33} = 1$
+$$\begin{aligned}
+\left\{\begin{matrix} 1 \\ 22 \end{matrix}\right\} &amp;= \frac{[22, 1]}{g_{11}} = -\rho \\
+\left\{\begin{matrix} 2 \\ 21 \end{matrix}\right\} &amp;= \frac{[21, 2]}{g_{22}} = \frac{\rho}{\rho^2} = \frac{1}{\rho} \\
+\left\{\begin{matrix} 2 \\ 12 \end{matrix}\right\} &amp;= \frac{[12, 2]}{g_{22}} = \frac{\rho}{\rho^2} = \frac{1}{\rho}
+\end{aligned}$$
+All other symbols are zero.</p>
+<p><strong>(iii) Spherical Polar Co-ordinates:</strong>   $g_{11} = 1,\; g_{22} = r^2,\; g_{33} = r^2\sin^2\theta$
+$$\begin{aligned}
+\left\{\begin{matrix} 1 \\ 22 \end{matrix}\right\} &amp;= \frac{[22, 1]}{g_{11}} = -r &amp;
+\left\{\begin{matrix} 3 \\ 32 \end{matrix}\right\} &amp;= \frac{[32, 3]}{g_{33}} = \frac{r^2\sin\theta\cos\theta}{r^2\sin^2\theta} = \cot\theta \\
+\left\{\begin{matrix} 2 \\ 21 \end{matrix}\right\} &amp;= \frac{[21, 2]}{g_{22}} = \frac{r}{r^2} = \frac{1}{r} &amp;
+\left\{\begin{matrix} 3 \\ 23 \end{matrix}\right\} &amp;= \frac{[23, 3]}{g_{33}} = \frac{r^2\sin\theta\cos\theta}{r^2\sin^2\theta} = \cot\theta \\
+\left\{\begin{matrix} 2 \\ 12 \end{matrix}\right\} &amp;= \frac{[12, 2]}{g_{22}} = \frac{r}{r^2} = \frac{1}{r} \\
+\left\{\begin{matrix} 1 \\ 33 \end{matrix}\right\} &amp;= \frac{[33, 1]}{g_{11}} = -r\sin^2\theta \\
+\left\{\begin{matrix} 2 \\ 33 \end{matrix}\right\} &amp;= \frac{[33, 2]}{g_{22}} = -\frac{r^2\sin\theta\cos\theta}{r^2} = -\sin\theta\cos\theta \\
+\left\{\begin{matrix} 3 \\ 31 \end{matrix}\right\} &amp;= \frac{[31, 3]}{g_{33}} = \frac{r\sin^2\theta}{r^2\sin^2\theta} = \frac{1}{r} \\
+\left\{\begin{matrix} 3 \\ 13 \end{matrix}\right\} &amp;= \frac{[13, 3]}{g_{33}} = \frac{r\sin^2\theta}{r^2\sin^2\theta} = \frac{1}{r}
+\end{aligned}$$
+All other symbols are zero.</p>
+<p> <strong>Page 22</strong></p>
+<p>If $g_{ij}(\tilde{x})$ be the metric tensor in $\tilde{x}$-variable, Christoffel symbol of first &amp; second kind.</p>
+<p>Let $\phi(\tilde{x}) \longrightarrow$ be scalar field.   $\phi(\tilde{x}) = \bar{\phi}(\tilde{\bar{x}})$ <span class="ednote">[Ed.: original writes $\phi(\tilde{x}) = \phi(\tilde{\bar{x}})$]</span>
+$$\begin{aligned}
+\frac{\partial}{\partial \bar{x}^k} &amp;= \frac{\partial x^1}{\partial \bar{x}^k}\cdot\frac{\partial}{\partial x^1} + \frac{\partial x^2}{\partial \bar{x}^k}\cdot\frac{\partial}{\partial x^2} + \frac{\partial x^3}{\partial \bar{x}^k}\cdot\frac{\partial}{\partial x^3} \\
+\frac{\partial \phi(\tilde{\bar{x}})}{\partial \bar{x}^k} &amp;= \frac{\partial x^l}{\partial \bar{x}^k}\cdot\frac{\partial \phi}{\partial x^l} \\
+\bar{B}_k(\tilde{\bar{x}}) &amp;= \frac{\partial x^l}{\partial \bar{x}^k}\,B_l(\tilde{x})
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\bar{B}_{k,m}(\tilde{\bar{x}}) = \frac{\partial}{\partial \bar{x}^m}\bar{B}_k(\tilde{\bar{x}}) &amp;= \frac{\partial}{\partial \bar{x}^m}\left\{\frac{\partial x^l(\tilde{\bar{x}})}{\partial \bar{x}^k}\cdot B_l(\tilde{x})\right\} \\
+&amp;= \frac{\partial^2 x^l}{\partial \bar{x}^m \partial \bar{x}^k}\,B_l(\tilde{x}) + \frac{\partial x^l}{\partial \bar{x}^k}(\tilde{\bar{x}})\,\frac{\partial}{\partial \bar{x}^m} B_l(\tilde{x}) \\
+&amp;= \frac{\partial^2 x^l}{\partial \bar{x}^m \partial \bar{x}^k}\,B_l(\tilde{x}) + \frac{\partial x^l}{\partial \bar{x}^k}(\tilde{\bar{x}})\cdot\frac{\partial x^m}{\partial \bar{x}^n}\cdot\left(\frac{\partial B_l}{\partial x^m}\right) \\
+&amp;= \frac{\partial^2 x^l}{\partial \bar{x}^m \partial \bar{x}^k}\,B_l(\tilde{x}) + \frac{\partial x^l}{\partial \bar{x}^k}(\tilde{\bar{x}})\cdot\frac{\partial x^m}{\partial \bar{x}^n}\cdot B_{l,m}(\tilde{x})
+\end{aligned}$$
+<span class="ednote">[Ed.: Original notes write $\frac{\partial^2 x^l}{\partial \bar{x}^m \partial \bar{x}^l}$ in the first term (typo for $\partial \bar{x}^k$) and reuse $m$ as both free and dummy index in the second term (should be $\frac{\partial x^r}{\partial \bar{x}^m} B_{l,r}$).]</span></p>
+<p><span class="ednote">[Ed.: Bottom line crossed out in original: $A^l_{j,k}(\tilde{x}) = A^l_{,jk} + \Gamma^l_{kr} A^r$ — rewritten cleanly at the top of page 23.]</span></p>
+<p> <strong>Page 23</strong></p>
+        </section><section id="covariant-differentiation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Covariant Differentiation</span><a class="sec-link" href="#covariant-differentiation" aria-label="Link to this section">#</a></h3>
+          
+<p>$$\begin{aligned}
+A^l_{,k}(\tilde{x}) &amp;= A^l_{,k} + \Gamma^l_{kr} A^r  \\
+A_{l;k}(\tilde{x}) &amp;= A_{l,k} - \Gamma^r_{lk} A_r \\
+A^p_{q;r}(\tilde{x}) &amp;= A^p_{q,r} - \Gamma^s_{qr} A^p_s + \Gamma^p_{sr} A^s_q
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: original writes $A^l_{jk}(\tilde{x}) = A^l_{jk} + \Gamma^l_{kr} A^r$; standard notation uses semicolon $A^l_{;k} = A^l_{,k} + \Gamma^l_{kr} A^r$]</span></p>
+<p><strong>Q.</strong> Assume that $g_{pq;r} = [pr, q] + [qr, p]$. <span class="ednote">[Ed.: note: here the author uses semicolon for partial derivative $g_{pq,r}$ in the identity $[pr,q] + [qr,p] = \frac{\partial g_{pq}}{\partial x^r}$]</span> Find $g_{ij,k}$.</p>
+<p><strong>RHS:</strong>
+$$\begin{aligned}
+[pr, q] + [qr, p] &amp;= \frac{1}{2}\left\{\frac{\partial g_{pq}}{\partial x^r} + \frac{\partial g_{rq}}{\partial x^p} - \frac{\partial g_{pr}}{\partial x^q}\right\} + \frac{1}{2}\left\{\frac{\partial g_{qp}}{\partial x^r} + \frac{\partial g_{rp}}{\partial x^q} - \frac{\partial g_{qr}}{\partial x^p}\right\} \\
+&amp;= \frac{\partial g_{pq}}{\partial x^r}
+\end{aligned}$$
+So,
+\[
+g_{ij,k} = \frac{\partial g_{ij}}{\partial x^k}.
+\]</p>
+<p> <strong>Page 24</strong>   <strong>17/04/23</strong></p>
+        </section><section id="problem-46" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Problem – 46</span><a class="sec-link" href="#problem-46" aria-label="Link to this section">#</a></h3>
+          
+<p>Derive the transformation rule for Christoffel symbols of first and second kind.</p>
+<p><strong>(a)</strong>
+\[
+\overline{[jk, m]} = \frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial x^q}{\partial \bar{x}^k}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\,[pq, r] + \frac{\partial^2 x^p}{\partial \bar{x}^j \partial \bar{x}^k}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\,g_{pr}
+\]
+<span class="ednote">[Ed.: Right edge of original is slightly clipped; standard term $+\frac{\partial^2 x^p}{\partial \bar{x}^j \partial \bar{x}^k}\frac{\partial x^r}{\partial \bar{x}^m} g_{pr}$ shown.]</span></p>
+<p><strong>Proof:</strong>
+$$\begin{aligned}
+\overline{[jk, m]} &amp;= \frac{1}{2}\bigl[\bar{g}_{jm;k} + \bar{g}_{km;j} - \bar{g}_{jk;m}\bigr] \\
+&amp;= \frac{1}{2}\left[\frac{\partial \bar{g}_{jm}}{\partial \bar{x}^k} + \frac{\partial \bar{g}_{km}}{\partial \bar{x}^j} - \frac{\partial \bar{g}_{jk}}{\partial \bar{x}^m}\right]
+\end{aligned}$$
+<span class="ednote">[Ed.: Side margin note: “partial” (crossed out “Covariant”).]</span></p>
+<p>Now,
+$$\begin{aligned}
+\frac{\partial \bar{g}_{jm}}{\partial \bar{x}^k} &amp;= \frac{\partial}{\partial \bar{x}^k}\left\{\frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\,g_{pr}\right\} \\
+&amp;= \frac{\partial^2 x^p}{\partial \bar{x}^k \partial \bar{x}^j}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\,g_{pr} + \frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial^2 x^r}{\partial \bar{x}^k \partial \bar{x}^m}\,g_{pr} + \frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\cdot\frac{\partial}{\partial \bar{x}^k} g_{pr}(\tilde{x}) \\
+&amp;= \frac{\partial^2 x^p}{\partial \bar{x}^k \partial \bar{x}^j}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\,g_{pr} + \frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial^2 x^r}{\partial \bar{x}^k \partial \bar{x}^m}\,g_{pr} + \frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial x^r}{\partial \bar{x}^m}\cdot\frac{\partial x^q}{\partial \bar{x}^k}\left(\frac{\partial g_{pr}}{\partial x^q}\right)
+\end{aligned}$$
+<span class="ednote">[Ed.: Original omits the first two terms on the last line and shows only the final chain-rule term, with arrow pointing to $\frac{\partial g_{pr}}{\partial x^q} = g_{pr,q}$.]</span></p>
+<p> <strong>Page 25</strong></p>
+<p><strong>(b)</strong>
+\[
+\boxed{\overline{\left\{\begin{matrix} m \\ jk \end{matrix}\right\}} = \frac{\partial \bar{x}^m}{\partial x^s}\cdot\frac{\partial x^p}{\partial \bar{x}^j}\cdot\frac{\partial x^q}{\partial \bar{x}^k}\left\{\begin{matrix} s \\ pq \end{matrix}\right\} + \frac{\partial^2 x^p}{\partial \bar{x}^j \partial \bar{x}^k}\cdot\frac{\partial \bar{x}^m}{\partial x^p}}
+\]</p>
+<p>Prove that,   <strong>chap-8 [See from book]</strong>
+\[
+\frac{\partial^2 x^m}{\partial \bar{x}^j \partial \bar{x}^k} = \overline{\left\{\begin{matrix} n \\ jk \end{matrix}\right\}}\frac{\partial x^m}{\partial \bar{x}^n} - \frac{\partial x^p}{\partial \bar{x}^j}\frac{\partial x^q}{\partial \bar{x}^k}\left\{\begin{matrix} m \\ pq \end{matrix}\right\}
+\]</p>
+<p>Prove that Covariant derivative of $A^i$ and $A_j$ <span class="ednote">[Ed.: original writes $A^j$]</span> are $(1,1)$ and $(0,2)$ tensors.   <strong>[See from book]</strong></p>
+<p> <strong>Page 26</strong>   <strong>21/04/23</strong></p>
+<p>Prove that $A_{i,k}$ or $B^i_{j,k}$ are tensors.</p>
+<p>From def$^{\text{n}}$:   $A_{i,k}(\tilde{x}) = A_{i;k}(\tilde{x}) - \left\{\begin{matrix} s \\ ik \end{matrix}\right\}(\tilde{x})\,A_s(\tilde{x})$ <span class="ednote">[Ed.: original mixes comma/semicolon: standard form is $A_{i;k} = \frac{\partial A_i}{\partial x^k} - \left\{\begin{smallmatrix}s\\ik\end{smallmatrix}\right\} A_s$]</span></p>
+<p>\[
+\bar{A}_i(\tilde{\bar{x}}) = \frac{\partial x^k}{\partial \bar{x}^i}\,A_k(\tilde{x})
+\]</p>
+<p>$$\begin{aligned}
+\frac{\partial \bar{A}_i}{\partial \bar{x}^p} = \frac{\partial}{\partial \bar{x}^p}\left[\frac{\partial x^k}{\partial \bar{x}^i}\,A_k(\tilde{x})\right] &amp;= \frac{\partial^2 x^k}{\partial \bar{x}^p \partial \bar{x}^i}\,A_k(\tilde{x}) + \frac{\partial x^k}{\partial \bar{x}^i}\cdot\frac{\partial A_k}{\partial \bar{x}^p} \\
+&amp;= \frac{\partial x^k}{\partial \bar{x}^i}\cdot\frac{\partial x^q}{\partial \bar{x}^p}\cdot\frac{\partial A_k}{\partial x^q} + \frac{\partial^2 x^k}{\partial \bar{x}^p \partial \bar{x}^i}\,A_k(\tilde{x})
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\frac{\partial \bar{A}_r}{\partial \bar{x}^p} &amp;= \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial A_k}{\partial x^l} + \frac{\partial^2 x^k}{\partial \bar{x}^p \partial \bar{x}^r}\,A_k(\tilde{x}) \\
+&amp;= \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial A_k}{\partial x^l} + \left[\overline{\left\{\begin{matrix} s \\ pr \end{matrix}\right\}}\frac{\partial x^k}{\partial \bar{x}^s} - \left\{\begin{matrix} k \\ lm \end{matrix}\right\}\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial x^m}{\partial \bar{x}^r}\right] A_k(\tilde{x}) \\
+&amp;= \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial A_k}{\partial x^l} + \overline{\left\{\begin{matrix} s \\ pr \end{matrix}\right\}}\frac{\partial x^k}{\partial \bar{x}^s}\,A_k - \left\{\begin{matrix} k \\ lm \end{matrix}\right\}\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial x^m}{\partial \bar{x}^r}\,A_k
+\end{aligned}$$</p>
+<p><span class="boxed">$\#\;\; \bar{A}_s(\tilde{\bar{x}}) = \dfrac{\partial x^k}{\partial \bar{x}^s}\,A_k$</span></p>
+<p>\[
+\therefore\; \frac{\partial \bar{A}_r}{\partial \bar{x}^p} - \overline{\left\{\begin{matrix} s \\ pr \end{matrix}\right\}}\bar{A}_s = \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial A_k}{\partial x^l} - \left\{\begin{matrix} k \\ lm \end{matrix}\right\}\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial x^m}{\partial \bar{x}^r}\,A_k
+\]</p>
+<p> <strong>Page 27</strong></p>
+<p>Replacing $l$ by $k$ <span class="ednote">[Ed.: in the second term: relabelling dummy indices $k \to j$ and $m \to k$]</span>:
+$$\begin{aligned}
+&amp;= \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial A_k}{\partial x^l} - \left\{\begin{matrix} j \\ lk \end{matrix}\right\}\frac{\partial x^l}{\partial \bar{x}^p}\cdot\frac{\partial x^k}{\partial \bar{x}^r}\,A_j(\tilde{x}) \\
+&amp;= \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\left[\frac{\partial A_k}{\partial x^l} - \left\{\begin{matrix} j \\ lk \end{matrix}\right\} A_j\right]
+\end{aligned}$$
+\[
+\bar{A}_{r,p} = \frac{\partial x^k}{\partial \bar{x}^r}\cdot\frac{\partial x^l}{\partial \bar{x}^p}\cdot A_{k,l}
+\]
+<span class="ednote">[Ed.: Here $A_{k,l}$ denotes the covariant derivative $A_{k;l}$.]</span></p>
+
+<p>
+Position vector of $P \equiv \vec{r}(t) \equiv \vec{r}(s)$</p>
+<figure class="note-fig"><img src="/notes/svg/tensor-analysis-sem-iv-cbcs_fig8.svg" alt="Figure 7 in Tensor Analysis" width="187" height="126" loading="lazy" decoding="async"></figure><p>Velocity of the particle:   $\dot{\vec{r}} = \dfrac{d\vec{r}}{dt} \parallel \hat{T}$
+\[
+\frac{d\vec{r}}{ds} = \hat{T}
+\]</p>
+<p> <strong>Page 28</strong></p>
+<p>$$\begin{aligned}
+\text{Acceleration} &amp;= \frac{d^2\vec{r}}{dt^2} \\
+&amp;= \frac{d^2\vec{r}}{ds^2} = \frac{d}{ds}\hat{T} = \kappa\hat{N}
+\end{aligned}$$
+<span class="ednote">[Ed.: Note: $\frac{d^2\vec{r}}{ds^2} = \kappa\hat{N}$ is the curvature vector (acceleration only when speed $\frac{ds}{dt} = 1$).]</span></p>
+<p>$$\begin{aligned}
+\frac{d\vec{r}}{dt} &amp;= \frac{ds}{dt}\cdot\frac{d\vec{r}}{ds} = \left(\frac{ds}{dt}\right)\hat{T} = v\hat{T} \\
+\therefore\; \left|\frac{d\vec{r}}{dt}\right| &amp;= \left|\frac{ds}{dt}\right| \\
+\frac{d\vec{r}}{dt} &amp;= \vec{T} = \frac{ds}{dt}\,\hat{T} \\
+\frac{d^2\vec{r}}{dt^2} &amp;= \frac{d}{dt}\left(\frac{ds}{dt}\,\hat{T}\right) = \frac{d^2 s}{dt^2}\,\hat{T} + \frac{ds}{dt}\cdot\frac{d\hat{T}}{dt} \\
+&amp;= \frac{d^2 s}{dt^2}\cdot\hat{T} + \left(\frac{ds}{dt}\right)^2\cdot\kappa\hat{N}
+\end{aligned}$$</p>
+<p>Since $\dfrac{ds}{dt} = v$:
+$$\begin{aligned}
+\frac{d^2\vec{r}}{dt^2} &amp;= \frac{dv}{dt}\,\hat{T} + v^2\kappa\hat{N} \\
+&amp;= \frac{dv}{dt}\,\hat{T} + \frac{v^2}{\rho}\,\hat{N}
+\end{aligned}$$</p>
+        </section>

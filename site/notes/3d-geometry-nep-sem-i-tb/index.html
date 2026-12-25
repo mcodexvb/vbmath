@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>3D Geometry · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="3D Geometry: typed notes for Visva-Bharati B.Sc. NEP · Semester I, with maths and figures. Covers Preliminaries: Plane and Straight Line, The Sphere, Section of a Sphere by a Plane, Worked Problems on Spheres, Tangent Plane to a Sphere, Sphere Through a Circle.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/3d-geometry-nep-sem-i-tb/">
+<meta property="og:title" content="3D Geometry · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="3D Geometry: typed notes for Visva-Bharati B.Sc. NEP · Semester I, with maths and figures. Covers Preliminaries: Plane and Straight Line, The Sphere, Section of a Sphere by a Plane, Worked Problems on Spheres, Tangent Plane to a Sphere, Sphere Through a Circle.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/3d-geometry-nep-sem-i-tb/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D Geometry · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "3D Geometry", "url": "https://vbmath.pages.dev/notes/3d-geometry-nep-sem-i-tb/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Geometry, vectors & tensors", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="3d-geometry-nep-sem-i-tb">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=1">B.Sc. NEP · Semester I</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(6)</span></summary><ol><li class="toc-l2"><a href="#preliminaries-plane-and-straight-line"><span class="toc-num">1</span><span>Preliminaries: Plane and Straight Line</span></a></li><li class="toc-l2"><a href="#the-sphere"><span class="toc-num">2</span><span>The Sphere</span></a></li><li class="toc-l2"><a href="#section-of-a-sphere-by-a-plane"><span class="toc-num">3</span><span>Section of a Sphere by a Plane</span></a></li><li class="toc-l2"><a href="#worked-problems-on-spheres"><span class="toc-num">4</span><span>Worked Problems on Spheres</span></a></li><li class="toc-l2"><a href="#tangent-plane-to-a-sphere"><span class="toc-num">5</span><span>Tangent Plane to a Sphere</span></a></li><li class="toc-l2"><a href="#sphere-through-a-circle"><span class="toc-num">6</span><span>Sphere Through a Circle</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. NEP · Semester I · Geometry, vectors &amp; tensors</div>
+<h1>3D Geometry</h1>
+<p class="note-meta">6 sections · 4 figures · about 13 min read · Source: TB</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1iKbiiwKv2qEGOcmNuxO7Cw8dKVFu4Vsm/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=1#nep.mjma02.u1">MJMA02 (Unit I) · Analytical Geometry (2D &amp; 3D)</a></div></div>
+</header>
+<div class="note-body">
+<section id="preliminaries-plane-and-straight-line" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Preliminaries: Plane and Straight Line</span><a class="sec-link" href="#preliminaries-plane-and-straight-line" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem.</strong> Consider the plane and the straight line given by
+$$\begin{aligned}
+  ax + by + cz + d &amp;= 0, \\
+  \frac{x - x_1}{l} = \frac{y - y_1}{m} &amp;= \frac{z - z_1}{n}. 
+\end{aligned}$$
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> When are <span class="eqref">(plane)</span> and <span class="eqref">(line)</span> perpendicular?</li><li><strong>(ii)</strong> When are <span class="eqref">(plane)</span> and <span class="eqref">(line)</span> parallel?</li></ol></div>
+<p><strong>Solution:</strong></p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\dfrac{a}{l} = \dfrac{b}{m} = \dfrac{c}{n}$.</li><li><strong>(ii)</strong> $al + bm + cn = 0$.</li></ol>
+        </section><section id="the-sphere" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">The Sphere</span><a class="sec-link" href="#the-sphere" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Sphere).</strong> A <em>sphere</em> is a surface traced out by a moving point in space such that its distance from a fixed point is constant. The fixed point is called the <em>centre</em> of the sphere, and the constant distance is called the <em>radius</em> of the sphere.</div>
+<div class="thm-box"><strong>Proposition (Centre-Radius Form).</strong> If the centre and radius of a sphere are given, find the equation of the sphere.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(\alpha, \beta, \gamma)$ be the centre and $r$ be the radius of the sphere. Let $C$ be the centre, and choose a moving point $P$ on the surface of the sphere having coordinates $(x, y, z)$.
+
+
+
+
+   
+  
+
+<figure class="note-fig"><img src="/notes/svg/3d-geometry-nep-sem-i-tb_fig1.svg" alt="Sphere with centre C(,,) and moving point P(x,y,z)." width="213" height="194" loading="lazy" decoding="async"><figcaption>Sphere with centre $C(\alpha,\beta,\gamma)$ and moving point $P(x,y,z)$.</figcaption></figure>
+
+
+
+
+Thus, $|CP| = r$, which gives
+\[
+  \sqrt{(x - \alpha)^2 + (y - \beta)^2 + (z - \gamma)^2} = r
+\]
+\[
+  \implies \boxed{(x - \alpha)^2 + (y - \beta)^2 + (z - \gamma)^2 = r^2.}
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note (General Equation of a Sphere).</strong> From the centre-radius form above, we expand:
+\begin{align*}
+  x^2 - 2\alpha x + \alpha^2 + y^2 - 2\beta y + \beta^2 + z^2 - 2\gamma z + \gamma^2 &amp;= r^2 \\
+  \implies x^2 + y^2 + z^2 - 2\alpha x - 2\beta y - 2\gamma z &amp;= r^2 - \alpha^2 - \beta^2 - \gamma^2 \\
+  \implies x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d &amp;= 0, \tag{i}
+\end{align*}
+where $u = -\alpha$, $v = -\beta$, $w = -\gamma$, and $d = \alpha^2 + \beta^2 + \gamma^2 - r^2$.
+
+This equation represents a sphere whose centre is $(-u, -v, -w)$ and whose radius is $\sqrt{u^2 + v^2 + w^2 - d}$.</div>
+<div class="thm-box"><strong>Proposition (Sphere Through Four Given Points).</strong> Find the equation of a sphere which passes through four given points.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let the equation of the sphere be
+\[
+  x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0. \tag{i}
+\]
+Let $(x_1, y_1, z_1)$, $(x_2, y_2, z_2)$, $(x_3, y_3, z_3)$, and $(x_4, y_4, z_4)$ be the four points on the sphere. Then we have
+\begin{align*}
+  x_1^2 + y_1^2 + z_1^2 + 2ux_1 + 2vy_1 + 2wz_1 + d &amp;= 0, \tag{ii} \\
+  x_2^2 + y_2^2 + z_2^2 + 2ux_2 + 2vy_2 + 2wz_2 + d &amp;= 0, \tag{iii} \\
+  x_3^2 + y_3^2 + z_3^2 + 2ux_3 + 2vy_3 + 2wz_3 + d &amp;= 0, \tag{iv} \\
+  x_4^2 + y_4^2 + z_4^2 + 2ux_4 + 2vy_4 + 2wz_4 + d &amp;= 0. \tag{v}
+\end{align*}
+Eliminating $u, v, w$, and $d$ from equations (i)–(v), we obtain
+\[
+  \begin{vmatrix}
+    x^2 + y^2 + z^2 &amp; x &amp; y &amp; z &amp; 1 \\
+    x_1^2 + y_1^2 + z_1^2 &amp; x_1 &amp; y_1 &amp; z_1 &amp; 1 \\
+    x_2^2 + y_2^2 + z_2^2 &amp; x_2 &amp; y_2 &amp; z_2 &amp; 1 \\
+    x_3^2 + y_3^2 + z_3^2 &amp; x_3 &amp; y_3 &amp; z_3 &amp; 1 \\
+    x_4^2 + y_4^2 + z_4^2 &amp; x_4 &amp; y_4 &amp; z_4 &amp; 1
+  \end{vmatrix} = 0. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Diameter Form of a Sphere).</strong> Find the equation of a sphere when the coordinates of the extremities of a diameter are given.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let the two points $A(x_1, y_1, z_1)$ and $B(x_2, y_2, z_2)$ be the extremities of a diameter $AB$ of a sphere, and let $P(x, y, z)$ be any point on the surface of the sphere.
+
+
+
+
+   
+  
+
+<figure class="note-fig"><img src="/notes/svg/3d-geometry-nep-sem-i-tb_fig2.svg" alt="Sphere with diameter AB and point P(x,y,z) on the surface." width="262" height="133" loading="lazy" decoding="async"><figcaption>Sphere with diameter $AB$ and point $P(x,y,z)$ on the surface.</figcaption></figure>
+
+
+
+
+Now, the direction cosines of the line $AP$ are
+\[
+  l_1 = \frac{x - x_1}{|AP|}, \qquad m_1 = \frac{y - y_1}{|AP|}, \qquad n_1 = \frac{z - z_1}{|AP|}.
+\]
+Similarly, the direction cosines of $BP$ are
+\[
+  l_2 = \frac{x - x_2}{|BP|}, \qquad m_2 = \frac{y - y_2}{|BP|}, \qquad n_2 = \frac{z - z_2}{|BP|}.
+\]
+Since $AP \perp BP$, we have
+\[
+  \frac{x - x_1}{|AP|}\cdot\frac{x - x_2}{|BP|} + \frac{y - y_1}{|AP|}\cdot\frac{y - y_2}{|BP|} + \frac{z - z_1}{|AP|}\cdot\frac{z - z_2}{|BP|} = 0,
+\]
+and therefore
+\[
+  \boxed{(x - x_1)(x - x_2) + (y - y_1)(y - y_2) + (z - z_1)(z - z_2) = 0.} 
+\] <span class="qed">□</span></div>
+        </section><section id="section-of-a-sphere-by-a-plane" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Section of a Sphere by a Plane</span><a class="sec-link" href="#section-of-a-sphere-by-a-plane" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Proposition.</strong> Find the section of a sphere by a plane.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $C$ be the centre of the given sphere, and suppose a plane $DEFG$ represents the section of the sphere by a given plane.
+
+
+
+
+   
+  
+
+<figure class="note-fig"><img src="/notes/svg/3d-geometry-nep-sem-i-tb_fig3.svg" alt="Plane section DEFG of a sphere with centre C and perpendicular CN." width="150" height="139" loading="lazy" decoding="async"><figcaption>Plane section $DEFG$ of a sphere with centre $C$ and perpendicular $CN$.</figcaption></figure>
+
+
+
+
+Draw a perpendicular from the centre $C$ to the plane, and suppose it meets the plane at $N$. Let $P$ be any point lying on the section $DEFG$. Join $N$ and $P$, and join $P$ and $C$. Since $N$ and $P$ lie in the same plane and $CN$ is perpendicular to the plane, we have $PN \perp CN$.
+
+From the right-angled triangle $CPN$, we have
+\[
+  CP^2 = PN^2 + CN^2,
+\]
+that is,
+\[
+  PN^2 = CP^2 - CN^2. \tag{i}
+\]
+Now, for a given sphere, $CP$ is the radius and hence is of constant length; similarly, $CN$ is the fixed perpendicular distance from $C$ to the plane. So from (i), $NP$ is of constant length. Since $P$ is an arbitrary point on the section $DEFG$, the locus of $P$ is a circle. That is, the section $DEFG$ is a circle. <span class="qed">□</span></div>
+        </section><section id="worked-problems-on-spheres" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Worked Problems on Spheres</span><a class="sec-link" href="#worked-problems-on-spheres" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem.</strong> Find the equation of a sphere passing through the origin and cutting the coordinate axes in the lengths $a, b$, and $c$.</div>
+<p><strong>Solution:</strong> Since the sphere cuts the $x$-axis, $y$-axis, and $z$-axis in lengths $a, b$, and $c$, we may choose three points $A, B$, and $C$ on the three coordinate axes whose coordinates are $(a,0,0)$, $(0,b,0)$, and $(0,0,c)$.</p>
+<figure class="note-fig"><img src="/notes/svg/3d-geometry-nep-sem-i-tb_fig4.svg" alt="Sphere passing through the origin O and cutting the axes at A(a,0,0), B(0,b,0), and C(0,0,c)." width="192" height="183" loading="lazy" decoding="async"><figcaption>Sphere passing through the origin $O$ and cutting the axes at $A(a,0,0)$, $B(0,b,0)$, and $C(0,0,c)$.</figcaption></figure>
+<p>Let the equation of the sphere be
+\[
+  x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0. \tag{i}
+\]</p>
+<ul class="note-list"><li>Since (i) passes through $(0,0,0)$, we get $d = 0$.</li><li>Since (i) passes through $(a,0,0)$, we get $a^2 + 2ua = 0$, i.e., $2u = -a$.</li><li>Since (i) passes through $(0,b,0)$, we get $2v = -b$.</li><li>Since (i) passes through $(0,0,c)$, we get $2w = -c$.</li></ul>
+<p>Thus, the equation of the sphere is
+\[
+  x^2 + y^2 + z^2 - ax - by - cz = 0.
+\]
+Its centre is $\left(\dfrac{a}{2}, \dfrac{b}{2}, \dfrac{c}{2}\right)$, and its radius is $\sqrt{\dfrac{a^2}{4} + \dfrac{b^2}{4} + \dfrac{c^2}{4}}$ (since $d = 0$).</p>
+<div class="thm-box"><strong>Problem.</strong> Show that the equation of the sphere passing through the points $(0,-2,-4)$ and $(2,-1,-1)$ and having its centre on the straight line $2x - 3y = 0 = 5y + 2z$ is
+\[
+  x^2 + y^2 + z^2 - 6x - 4y + 10z + 12 = 0.
+\]</div>
+<p><strong>Solution:</strong> Let the equation of the sphere be
+\[
+  x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0. \tag{i}
+\]
+Then the centre is $(-u, -v, -w)$. Since the sphere passes through $(0,-2,-4)$ and $(2,-1,-1)$, we get:
+\begin{align*}
+  0 + 4 + 16 - 4v - 8w + d &amp;= 0 \implies 20 - 4v - 8w + d = 0, \tag{ii} \\
+  4 + 1 + 1 + 4u - 2v - 2w + d &amp;= 0 \implies 6 + 4u - 2v - 2w + d = 0. \tag{iii}
+\end{align*}
+Subtracting (iii) from (ii), we have
+\[
+  14 - 4u - 2v - 6w = 0 \implies 2u + v + 3w = 7. \tag{iv}
+\]
+Again, since the centre $(-u, -v, -w)$ lies on the line $2x - 3y = 0 = 5y + 2z$, we have
+\begin{align*}
+  -2u + 3v &amp;= 0, \tag{v} \\
+  -5v - 2w &amp;= 0. \tag{vi}
+\end{align*}
+Adding (iv) and (v):
+\begin{align*}
+  (2u + v + 3w) + (-2u + 3v) &amp;= 7 + 0 \\
+  \implies 4v + 3w &amp;= 7. \tag{vii}
+\end{align*}
+Taking $\text{(vi)} \times 3 + \text{(vii)} \times 2$:
+$$\begin{aligned}
+  (-15v - 6w) + (8v + 6w) &amp;= 0 + 14 \\
+  \implies -7v &amp;= 14 \implies v = -2.
+\end{aligned}$$
+Substituting $v = -2$ into (vii) gives $3w = 7 + 8 = 15 \implies w = 5$.</p>
+<p>Substituting $v = -2, w = 5$ into (iv) gives $2u - 2 + 15 = 7 \implies 2u = -6 \implies u = -3$.</p>
+<p>Finally, substituting $v = -2, w = 5$ into (ii) gives
+\[
+  20 + 8 - 40 + d = 0 \implies d = 12.
+\]
+Hence, from (i), the required equation of the sphere is
+\[
+  x^2 + y^2 + z^2 - 6x - 4y + 10z + 12 = 0.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> A sphere of constant radius $r$ passes through the origin $O$ and cuts the coordinate axes at the points $A, B$, and $C$. Prove that the locus of the foot of the perpendicular from $O$ to the plane $ABC$ is given by
+\[
+  (x^2 + y^2 + z^2)^2 \left(\frac{1}{x^2} + \frac{1}{y^2} + \frac{1}{z^2}\right) = 4r^2.
+\]</div>
+<p><strong>Solution:</strong> Let the coordinates of $A, B$, and $C$ be $(a,0,0)$, $(0,b,0)$, and $(0,0,c)$ respectively. Then the equation of the sphere passing through $O, A, B$, and $C$ is
+\[
+  x^2 + y^2 + z^2 - ax - by - cz = 0. \tag{i}
+\]
+Its radius is $\dfrac{\sqrt{a^2 + b^2 + c^2}}{2} = r$, so
+\[
+  a^2 + b^2 + c^2 = 4r^2. \tag{ii}
+\]
+Now, the equation of the plane $ABC$ is
+\[
+  \frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1.
+\]
+The equation of the line through $O$ and perpendicular to the plane $ABC$ is
+\[
+  \frac{x}{1/a} = \frac{y}{1/b} = \frac{z}{1/c} = k.
+\]
+We have $x = \dfrac{k}{a}$, $y = \dfrac{k}{b}$, $z = \dfrac{k}{c}$. Thus, the line meets the plane at the point $\left(\dfrac{k}{a}, \dfrac{k}{b}, \dfrac{k}{c}\right)$. Substituting into the equation of the plane,
+\[
+  \frac{1}{a}\cdot\frac{k}{a} + \frac{1}{b}\cdot\frac{k}{b} + \frac{1}{c}\cdot\frac{k}{c} = 1
+  \implies k = \frac{1}{\dfrac{1}{a^2} + \dfrac{1}{b^2} + \dfrac{1}{c^2}}.
+\]
+Therefore,
+\[
+  x = \frac{1}{a}\cdot\frac{1}{\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}}, \qquad
+  y = \frac{1}{b}\cdot\frac{1}{\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}}, \qquad
+  z = \frac{1}{c}\cdot\frac{1}{\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}}.
+\]
+So
+\[
+  x^2 + y^2 + z^2
+  = \frac{\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}}{\left(\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}\right)^2}
+  = \frac{1}{\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}},
+\]
+and thus
+\[
+  (x^2 + y^2 + z^2)^2 = \frac{1}{\left(\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}\right)^2}. \tag{iii}
+\]
+Again,
+\[
+  \frac{1}{x^2} + \frac{1}{y^2} + \frac{1}{z^2} = (a^2 + b^2 + c^2)\left(\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}\right)^2. \tag{iv}
+\]
+Multiplying (iii) and (iv) and using (ii), we obtain
+\[
+  (x^2 + y^2 + z^2)^2 \left(\frac{1}{x^2} + \frac{1}{y^2} + \frac{1}{z^2}\right) = a^2 + b^2 + c^2 = 4r^2.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> A plane passes through a fixed point $(p, q, r)$ and cuts the coordinate axes at the points $A, B$, and $C$. Prove that the locus of the centre of the sphere $OABC$, where $O$ is the origin, is
+\[
+  \frac{p}{x} + \frac{q}{y} + \frac{r}{z} = 2.
+\]</div>
+<p><strong>Solution:</strong> Let the coordinates of $A, B$, and $C$ be $(a,0,0)$, $(0,b,0)$, and $(0,0,c)$. Then the equation of the plane $ABC$ is
+\[
+  \frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1.
+\]
+Since the plane $ABC$ passes through the point $(p, q, r)$, we get
+\[
+  \frac{p}{a} + \frac{q}{b} + \frac{r}{c} = 1. \tag{i}
+\]
+Now, the equation of the sphere $OABC$ is
+\[
+  x^2 + y^2 + z^2 - ax - by - cz = 0.
+\]
+The centre of the sphere is $\left(\dfrac{a}{2}, \dfrac{b}{2}, \dfrac{c}{2}\right)$. If $(u, v, w)$ is the centre of the sphere, then
+\[
+  u = \frac{a}{2}, \quad v = \frac{b}{2}, \quad w = \frac{c}{2},
+\]
+or $a = 2u$, $b = 2v$, $c = 2w$. Substituting into (i), we get
+\[
+  \frac{p}{2u} + \frac{q}{2v} + \frac{r}{2w} = 1 \implies \frac{p}{u} + \frac{q}{v} + \frac{r}{w} = 2.
+\]
+Therefore, the locus of the centre of the sphere is
+\[
+  \frac{p}{x} + \frac{q}{y} + \frac{r}{z} = 2. \qquad \text{(Proved)}
+\]</p>
+        </section><section id="tangent-plane-to-a-sphere" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Tangent Plane to a Sphere</span><a class="sec-link" href="#tangent-plane-to-a-sphere" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> A necessary and sufficient condition that the plane $lx + my + nz = p$ be a tangent plane to the sphere
+\[
+  x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0
+\]
+is
+\[
+  (ul + vm + wn + p)^2 = (l^2 + m^2 + n^2)(u^2 + v^2 + w^2 - d).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Necessity:</strong> First assume that the plane $lx + my + nz - p = 0$ (i.e., $lx + my + nz = p$) is a tangent plane to the sphere $x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0$.
+
+The centre of the sphere is $(-u, -v, -w)$ and its radius is $\sqrt{u^2 + v^2 + w^2 - d}$. The perpendicular distance from $(-u, -v, -w)$ to the plane $lx + my + nz - p = 0$ is
+\[
+  \left|\frac{l(-u) + m(-v) + n(-w) - p}{\sqrt{l^2 + m^2 + n^2}}\right|
+  = \left|\frac{ul + vm + wn + p}{\sqrt{l^2 + m^2 + n^2}}\right|.
+\]
+Since the plane is tangent to the sphere, this distance equals the radius:
+\[
+  \sqrt{u^2 + v^2 + w^2 - d} = \left|\frac{ul + vm + wn + p}{\sqrt{l^2 + m^2 + n^2}}\right|
+\]
+\[
+  \implies (ul + vm + wn + p)^2 = (l^2 + m^2 + n^2)(u^2 + v^2 + w^2 - d).
+\]
+
+<strong>Sufficiency:</strong> Conversely, suppose that the plane $lx + my + nz = p$ and the given sphere satisfy the relation
+\[
+  (ul + vm + wn + p)^2 = (l^2 + m^2 + n^2)(u^2 + v^2 + w^2 - d).
+\]
+For a real non-degenerate sphere ($u^2 + v^2 + w^2 - d &gt; 0$) and a valid plane ($l^2 + m^2 + n^2 &gt; 0$), this relation implies that
+\[
+  ul + vm + wn + p \neq 0. \tag{2}
+\]
+We now consider the following system of equations in $x, y, z$, and $t$:
+$$
+  \left.
+  \begin{aligned}
+    ux + vy + wz + pt &amp;= -d, \\
+    1\cdot x + 0\cdot y + 0\cdot z - l\cdot t &amp;= -u, \\
+    0\cdot x + 1\cdot y + 0\cdot z - m\cdot t &amp;= -v, \\
+    0\cdot x + 0\cdot y + 1\cdot z - n\cdot t &amp;= -w.
+  \end{aligned}
+  \right\} \tag{3}
+$$
+From (3), the coefficient determinant is
+$$\begin{aligned}
+  \begin{vmatrix}
+    u &amp; v &amp; w &amp; p \\
+    1 &amp; 0 &amp; 0 &amp; -l \\
+    0 &amp; 1 &amp; 0 &amp; -m \\
+    0 &amp; 0 &amp; 1 &amp; -n
+  \end{vmatrix}
+  &amp;= u
+  \begin{vmatrix}
+    0 &amp; 0 &amp; -l \\
+    1 &amp; 0 &amp; -m \\
+    0 &amp; 1 &amp; -n
+  \end{vmatrix}
+  -
+  \begin{vmatrix}
+    v &amp; w &amp; p \\
+    1 &amp; 0 &amp; -m \\
+    0 &amp; 1 &amp; -n
+  \end{vmatrix} \\
+  &amp;= -ul - vm - wn - p \\
+  &amp;= -(ul + vm + wn + p) \neq 0 \qquad \text{by (2)}.
+\end{aligned}$$
+Hence the system of equations (3) has a unique solution. Let $(x_1, y_1, z_1, t_1)$ be the solution of (3). Then
+\[
+  ux_1 + vy_1 + wz_1 + d = -pt_1, \qquad x_1 + u = lt_1, \qquad y_1 + v = mt_1, \qquad z_1 + w = nt_1.
+\]
+So we have
+\[
+  \frac{x_1 + u}{l} = \frac{y_1 + v}{m} = \frac{z_1 + w}{n} = \frac{ux_1 + vy_1 + wz_1 + d}{-p} = t_1.
+\]
+For the sphere $x^2 + y^2 + z^2 + 2ux + 2vy + 2wz + d = 0$, the tangent plane at $(x_1, y_1, z_1)$ is
+$$\begin{aligned}
+  xx_1 + yy_1 + zz_1 + u(x + x_1) + v(y + y_1) + w(z + z_1) + d &amp;= 0 \\
+  \implies x(x_1 + u) + y(y_1 + v) + z(z_1 + w) + ux_1 + vy_1 + wz_1 + d &amp;= 0.
+\end{aligned}$$
+From the proportionality relation above, it follows that the equations
+\[
+  x(x_1 + u) + y(y_1 + v) + z(z_1 + w) + ux_1 + vy_1 + wz_1 + d = 0
+\]
+and
+\[
+  lx + my + nz - p = 0
+\]
+are identical. Since the former is the tangent plane to the given sphere at $(x_1, y_1, z_1)$, it follows that $lx + my + nz - p = 0$ is a tangent plane to the given sphere. <span class="qed">□</span></div>
+        </section><section id="sphere-through-a-circle" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Sphere Through a Circle</span><a class="sec-link" href="#sphere-through-a-circle" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem.</strong> Determine the equation of the sphere passing through the circle
+\[
+  x^2 + y^2 + z^2 + 6x - 8y - 4z + 4 = 0, \qquad x + 2y + 3z - 6 = 0
+\]
+and through the point $(2, 3, 1)$.</div>
+<p><strong>Setup (as recorded at the end of the class notes):</strong> Any sphere passing through the given circle has an equation of the form
+\[
+  (x^2 + y^2 + z^2 + 6x - 8y - 4z + 4) + k(x + 2y + 3z - 6) = 0.
+\]</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

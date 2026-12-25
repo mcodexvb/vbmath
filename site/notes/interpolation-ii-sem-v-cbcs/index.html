@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Interpolation II · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Interpolation II: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Lagrange&#x27;s Interpolation, Error Term, Problems, Advantages &amp; Disadvantages of Lagrange&#x27;s Interpolation Formula, Advantages, Disadvantages.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/interpolation-ii-sem-v-cbcs/">
+<meta property="og:title" content="Interpolation II · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Interpolation II: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Lagrange&#x27;s Interpolation, Error Term, Problems, Advantages &amp; Disadvantages of Lagrange&#x27;s Interpolation Formula, Advantages, Disadvantages.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/interpolation-ii-sem-v-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interpolation II · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Interpolation II", "url": "https://vbmath.pages.dev/notes/interpolation-ii-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Numerical analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="interpolation-ii-sem-v-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=5">B.Sc. CBCS · Semester V</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(10)</span></summary><ol><li class="toc-l2"><a href="#lagrange-s-interpolation"><span class="toc-num">1</span><span>Lagrange's Interpolation</span></a></li><li class="toc-l3"><a href="#error-term"><span class="toc-num">1.1</span><span>Error Term</span></a></li><li class="toc-l2"><a href="#problems"><span class="toc-num">2</span><span>Problems</span></a></li><li class="toc-l2"><a href="#advantages-disadvantages-of-lagrange-s-interpolation-formula"><span class="toc-num">3</span><span>Advantages &amp; Disadvantages of Lagrange's Interpolation Formula</span></a></li><li class="toc-l3"><a href="#advantages"><span class="toc-num">3.1</span><span>Advantages</span></a></li><li class="toc-l3"><a href="#disadvantages"><span class="toc-num">3.2</span><span>Disadvantages</span></a></li><li class="toc-l2"><a href="#for-making-partial-fraction"><span class="toc-num">4</span><span>For Making Partial Fraction</span></a></li><li class="toc-l2"><a href="#inverse-interpolation"><span class="toc-num">5</span><span>Inverse Interpolation</span></a></li><li class="toc-l3"><a href="#i-method-of-iteration-equally-spaced-data"><span class="toc-num">5.1</span><span>(I) Method of Iteration (Equally spaced data)</span></a></li><li class="toc-l3"><a href="#ii-unequally-spaced-data"><span class="toc-num">5.2</span><span>(II) Unequally Spaced Data</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester V · Numerical analysis</div>
+<h1>Interpolation II</h1>
+<p class="note-meta">10 sections · about 9 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1RCpZjyYA3GmqJtL5u5Xw2u3olFsjK7gw/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma16">MJMA16 · Numerical Analysis</a></div></div>
+</header>
+<div class="note-body">
+<section id="lagrange-s-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Lagrange's Interpolation</span><a class="sec-link" href="#lagrange-s-interpolation" aria-label="Link to this section">#</a></h2>
+          <p> <strong>[Page 1]</strong> <span class="ednote">[Ed.: Top right corner of the scanned page shows a cropped fragment from a preceding page ending in $h^{n+1}$.]</span></p><p>Let $f : [a,b] \to \mathbb{R}$ be continuous.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th></tr><tr><td>$x_0$</td><td>$y_0$</td></tr><tr><td>$x_1$</td><td>$y_1$</td></tr><tr><td>$x_2$</td><td>$\vdots$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$x_n$</td><td>$y_n$</td></tr></table></div>
+<p>where $x_0, x_1, \dots, x_n$ are not necessarily equally spaced.</p>
+<p>We approximate $f(x) \simeq \phi_n(x)$ with $f(x) = \phi_n(x)$ for all $x = x_i$, $i = 0, 1, \dots, n$.</p>
+<p>Let $\phi_n(x)$ be of the form
+$$\begin{aligned}
+\phi_n(x) &amp;= a_0 (x - x_1)(x - x_2)\cdots(x - x_n) \\
+          &amp;\quad + a_1 (x - x_0)(x - x_2)\cdots(x - x_n) \\
+          &amp;\quad + a_2 (x - x_0)(x - x_1)(x - x_3)\cdots(x - x_n) + \cdots \\
+          &amp;\quad + a_k (x - x_0)\cdots(x - x_{k-1})(x - x_{k+1})\cdots(x - x_n) \\
+          &amp;\quad + \cdots + a_n (x - x_0)\cdots(x - x_{n-1}).
+\end{aligned}$$</p>
+<p> 
+ <strong>[Page 2]</strong></p>
+<p>Put $x = x_0$,
+\[
+\phi_n(x_0) = f(x_0) = y_0 = a_0 (x_0 - x_1)(x_0 - x_2)\cdots(x_0 - x_n)
+\]
+\[
+\implies a_0 = \frac{y_0}{(x_0 - x_1)(x_0 - x_2)\cdots(x_0 - x_n)}.
+\]
+Similarly,
+\[
+a_1 = \frac{y_1}{(x_1 - x_0)(x_1 - x_2)\cdots(x_1 - x_n)},
+\]
+\[
+\vdots
+\]
+\[
+a_n = \frac{y_n}{(x_n - x_0)(x_n - x_1)\cdots(x_n - x_{n-1})}.
+\]
+Therefore,
+$$\begin{aligned}
+\phi_n(x) &amp;= \frac{(x - x_1)(x - x_2)\cdots(x - x_n)}{(x_0 - x_1)(x_0 - x_2)\cdots(x_0 - x_n)}\, y_0  \\
+          &amp;\quad + \frac{(x - x_0)(x - x_2)\cdots(x - x_n)}{(x_1 - x_0)(x_1 - x_2)\cdots(x_1 - x_n)}\, y_1  \\
+          &amp;\quad + \cdots + \frac{(x - x_0)(x - x_2)\cdots(x - x_{n-1})}{(x_n - x_0)(x_n - x_1)\cdots(x_n - x_{n+1})}\, y_n 
+\end{aligned}$$
+<span class="ednote">[Ed.: In the original note for the last term of <span class="eqref">(lagrange)</span>, the factor $(x - x_1)$ is omitted in the numerator and the last denominator factor is written $(x_n - x_{n+1})$ instead of $(x_n - x_{n-1})$.]</span></p>
+<p>$\longrightarrow$ <strong>Lagrange's interpolating polynomial.</strong></p>
+<p>Equation <span class="eqref">(lagrange)</span> can be written as
+\[
+\phi_n(x) = \sum_{i=0}^{n} l_i(x)\, y_i,
+\]</p>
+<p> 
+ <strong>[Page 3]</strong></p>
+<p>where $l_i(x)$ is a polynomial of degree $n$ for each $i$:
+\[
+l_i(x) = \frac{(x - x_0)(x - x_1)\cdots(x - x_{i-1})(x - x_{i+1})\cdots(x - x_n)}{(x_i - x_0)(x_i - x_1)\cdots(x_i - x_{i-1})(x_i + x_{i+1})\cdots(x_i - x_n)}
+
+\] <span class="ednote ednote-block">[Ed.: Original note writes $(x_i + x_{i+1})$ instead of $(x_i - x_{i+1})$ in the denominator (and similarly in $\Omega'(x_i)$ below).]</span>
+Let
+\[
+\Omega(x) = (x - x_0)(x - x_1)\cdots(x - x_n).
+\]
+Then
+\[
+\Omega'(x_i) = (x_i - x_0)\cdots(x_i - x_{i-1})(x_i + x_{i+1})\cdots(x_i - x_n),
+\]
+so
+\[
+l_i(x) = \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)}.
+\]
+\[
+\boxed{\therefore\; \phi_n(x) = \sum_{i=0}^{n} \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)}\, y_i.}
+\]</p>
+        </section><section id="error-term" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Error Term</span><a class="sec-link" href="#error-term" aria-label="Link to this section">#</a></h3>
+          <p>\[
+f(x) - \phi_n(x) = R_{n+1}(x) = \frac{(x - x_0)(x - x_1)\cdots(x - x_n)}{(n+1)!}\, f^{(n+1)}(\xi),
+\]
+where
+\[
+\min\{x_0, \dots, x_n, x\} &lt; \xi &lt; \max\{x_0, \dots, x_n, x\}.
+\]
+If $\exists\, M &gt; 0$ such that
+\[
+\bigl|f^{(n+1)}(\xi)\bigr| \le M,
+\]</p>
+<p> 
+ <strong>[Page 4]</strong></p>
+<p>then the error in Lagrange's interpolation is
+\[
+E_L = \|R_{n+1}(x)\|_\infty \le \frac{M}{(n+1)!} \sup_{\alpha \le x \le \beta} \bigl|(x - x_0)\cdots(x - x_n)\bigr|,
+\]
+where
+\[
+\alpha = \min\{x_0, \dots, x_n\}, \qquad \beta = \max\{x_0, \dots, x_n\}.
+\]
+<span class="ednote">[Ed.: For interpolation, $x \in [\alpha,\beta]$, so $\min\{x_0,\dots,x_n,x\}=\alpha$ and $\max\{x_0,\dots,x_n,x\}=\beta$.]</span></p>
+        </section><section id="problems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Problems</span><a class="sec-link" href="#problems" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Crossed-out draft table in original note:)</em></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$-2$</th><th>$-1$</th><th>$0$</th><th>$1$</th><th>$3$</th><th>$4$</th></tr><tr><td>$f(x)$</td><td><em>(blank and struck through)</em></td></tr></table></div>
+<p> 
+ <strong>(1)</strong> Given the table:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$1.0$</th><th>$1.5$</th><th>$2.0$</th><th>$2.5$</th><th>$3.0$</th></tr><tr><td>$f(x)$</td><td>$0.11246$</td><td>$0.14032$</td><td>$0.16800$</td><td>$0.19547$</td><td>$0.22270$</td></tr></table></div>
+<p>Find $f(1.6)$.</p>
+<p> 
+ <strong>(2)</strong> <em>Forward difference table for Problem (1):</em> <span class="ednote">[Ed.: Original note labels this difference table “(2)” even though it solves Problem (1) above.]</span></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y$</th><th>$\Delta$</th><th>$\Delta^2$</th><th>$\Delta^3$</th></tr><tr><td>$x_0$</td><td>$0.11246$</td><td>$0.02786$</td><td>$-0.00018$</td><td>$-0.00003$</td></tr><tr><td>$x_1$</td><td>$0.14032$</td><td>$0.02768$</td><td>$-0.00021$</td><td>$-0.00003$</td></tr><tr><td>$x_2$</td><td>$0.16800$</td><td>$0.02747$</td><td>$-0.00024$</td><td></td></tr><tr><td>$x_3$</td><td>$0.19547$</td><td>$0.02723$</td><td></td><td></td></tr><tr><td>$x_4$</td><td>$0.22270$</td><td></td><td></td><td></td></tr></table></div>
+<p> 
+ <strong>[Page 5]</strong></p>
+<p>Here,
+\[
+u = \frac{x - x_0}{h} = \frac{1.6 - 1.0}{0.5} = \frac{0.6}{0.5} = \frac{6}{5}.
+\]
+Now, by Newton's forward interpolation formula:
+$$\begin{aligned}
+f(1.6) &amp;= y_0 + u\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \frac{u(u-1)(u-2)}{3!}\Delta^3 y_0 \\
+       &amp;= 0.11246 + \frac{6}{5} \times 0.02786 + \frac{6}{5} \times \frac{1}{5} \times \frac{1}{2} \times (-0.00018) \\
+       &amp;\quad + \frac{\frac{6}{5} \times \left(\frac{1}{5}\right)\left(-\frac{4}{5}\right)}{6} \times (-0.00003) \\
+       &amp;= 0.11246 + 0.033432 - 0.0000216 + 0.00000096 \\
+       &amp;= 0.14587136.
+\end{aligned}$$
+<span class="ednote">[Ed.: Margin scratch work notes $\frac{6}{5} - 2 = -\frac{4}{5}$. Verified: $0.11246 + 0.033432 - 0.0000216 + 0.00000096 = 0.14587136$.]</span></p>
+<p> 
+ <strong>[Page 6]</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Year</th><th>$2015$</th><th>$2017$</th><th>$2019$</th><th>$2021$</th><th>$2023$</th></tr><tr><td>Sales</td><td>$40$</td><td>$43$</td><td>$48$</td><td>$52$</td><td>$57$</td></tr></table></div>
+<p>Estimate the sales for the year $2022$.</p>
+<p> 
+ <strong>(3)</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$-1$</th><th>$1$</th><th>$4$</th><th>$7$</th></tr><tr><td>$f(x)$</td><td>$-2$</td><td>$0$</td><td>$63$</td><td>$342$</td></tr></table></div>
+<p> 
+ <strong>(2)</strong> <em>Backward difference table for the Year/Sales problem:</em></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y$</th><th>$\nabla$</th><th>$\nabla^2$</th><th>$\nabla^3$</th><th>$\nabla^4$</th></tr><tr><td>$2015$</td><td>$40$</td><td></td><td></td><td></td><td></td></tr><tr><td>$2017$</td><td>$43$</td><td>$3$</td><td></td><td></td><td></td></tr><tr><td>$2019$</td><td>$48$</td><td>$5$</td><td>$2$</td><td></td><td></td></tr><tr><td>$2021$</td><td>$52$</td><td>$4$</td><td>$-1$</td><td>$-3$</td><td></td></tr><tr><td>$2023$</td><td>$57$</td><td>$5$</td><td>$1$</td><td>$2$</td><td>$5$</td></tr></table></div>
+<p>\[
+u = \frac{x - x_n}{h} = \frac{2022 - 2023}{2} = -\frac{1}{2}.
+\]</p>
+<p> 
+ <strong>[Page 7]</strong></p>
+<p>$$\begin{aligned}
+f(2022) &amp;= y_n + u\nabla y_n + \frac{u(u+1)}{2!}\nabla^2 y_n + \frac{u(u+1)(u+2)}{3!}\nabla^3 y_n \\
+        &amp;\quad + \frac{u(u+1)(u+2)(u+3)}{4!}\nabla^4 y_n \\
+        &amp;= 57 + \left(-\frac{1}{2}\right) \times 5 + \frac{\left(-\frac{1}{2}\right) \times \left(\frac{1}{2}\right)}{2} \times 1 \\
+        &amp;\quad + \frac{\left(-\frac{1}{2}\right)\left(\frac{1}{2}\right)\left(\frac{3}{2}\right)}{6} \times 2 + \frac{\left(-\frac{1}{2}\right)\left(\frac{1}{2}\right)\left(\frac{3}{2}\right)\left(\frac{5}{2}\right)}{24} \times 5 \\
+        &amp;= 57 - \frac{5}{2} - \frac{1}{8} - \frac{1}{8} - \frac{25}{128} \\
+        &amp;= 57 - 2.5 - \frac{1}{4} - \frac{25}{128} \\
+        &amp;= 57 - 2.5 - 0.25 - 0.1953125 \\
+        &amp;= 54.0546875.
+\end{aligned}$$</p>
+<p> 
+ <strong>[Page 8]</strong></p>
+<p> <strong>(3)</strong> From Problem (3) on page 6:
+\[
+x_0 = -1,\quad x_1 = 1,\quad x_2 = 4,\quad x_3 = 7,
+\]
+\[
+y_0 = -2,\quad y_1 = 0,\quad y_2 = 63,\quad y_3 = 342.
+\]
+$$\begin{aligned}
+l_0 &amp;= \frac{(x - 1)(x - 4)(x - 7)}{(-2)(-5)(-8)} = \frac{(x - 1)(x - 4)(x - 7)}{-80}, \\
+l_1 &amp;= \frac{(x + 1)(x - 4)(x - 7)}{2 \times (-3)(-6)} = \frac{(x + 1)(x - 4)(x - 7)}{36}, \\
+l_2 &amp;= \frac{(x + 1)(x - 1)(x - 7)}{5 \times 3 \times (-3)} = \frac{(x + 1)(x - 1)(x - 7)}{-60}, \\
+l_3 &amp;= \frac{(x + 1)(x - 1)(x - 4)}{8 \times 6 \times 3} = \frac{(x^2 - 1)(x - 4)}{144}.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original note computes the denominator of $l_2$ as $-60$ (writing $2$ overwritten with $3$ in the middle factor); the true product is $5 \times 3 \times (-3) = -45$, which is corrected directly in the substitution for $f(5)$ below.]</span></p>
+<p>Now, evaluating at $x = 5$:
+$$\begin{aligned}
+f(5) &amp;\simeq \frac{(5 - 1)(5 - 4)(5 - 7)}{-80} \times (-2) + \frac{(5 + 1)(5 - 4)(5 - 7)}{36} \times 0 \\
+     &amp;\quad + \frac{(5 + 1)(5 - 1)(5 - 7)}{-45} \times 63 + \frac{(5^2 - 1)(5 - 4)}{144} \times 342
+\end{aligned}$$
+<span class="ednote">[Ed.: At the bottom of page 8 there is a struck-through draft line showing $\frac{1}{10}\times(-2) = \frac{1}{36}\times 0 + \dots$ before continuing cleanly on page 9.]</span></p>
+<p> 
+ <strong>[Page 9]</strong></p>
+<p>$$\begin{aligned}
+&amp;= -\frac{1}{5} + \frac{24 \times 2}{45} \times 63 + \frac{1}{6} \times 342 \qquad \left(\text{cancelling } 9: \frac{63}{45} = \frac{7}{5}\right) \\
+&amp;= \frac{-6 + 2016 + 1710}{30} \\
+&amp;= \frac{3720}{30} = 124.
+\end{aligned}$$</p>
+<p> 
+ <strong>[Page 10]</strong></p>
+        </section><section id="advantages-disadvantages-of-lagrange-s-interpolation-formula" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Advantages &amp; Disadvantages of Lagrange's Interpolation Formula</span><a class="sec-link" href="#advantages-disadvantages-of-lagrange-s-interpolation-formula" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="advantages" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Advantages</span><a class="sec-link" href="#advantages" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list custom-list"><li><strong>(i)</strong> Lagrange's interpolation formula is applicable for both equally spaced &amp; unequally spaced interpolating nodes.</li><li><strong>(ii)</strong> While using Lagrange's interpolation formula, we need not to check the position (from the beginning or from the ending) in the given table of the point at which we have to calculate the value.</li></ol>
+        </section><section id="disadvantages" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Disadvantages</span><a class="sec-link" href="#disadvantages" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list custom-list"><li><strong>(i)</strong> For large number of data, the method is very complicated &amp; laborious for calculation.</li><li><strong>(ii)</strong> If we add suddenly one data to the given table of a problem, then for Lagrange's interpolation formula we have to do the process from the beginning. But for Newton's (forward or backward) interpolation formula, we need not to do the process from beginning, we just add one extra term with the computed value.</li></ol>
+<p> 
+ <strong>[Page 11]</strong></p>
+        </section><section id="for-making-partial-fraction" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">For Making Partial Fraction</span><a class="sec-link" href="#for-making-partial-fraction" aria-label="Link to this section">#</a></h2>
+          <p>Let $g(x) = 3x^2 + x + 1$, and
+\[
+f(x) = \frac{3x^2 + x + 1}{(x - 1)(x - 2)(x - 3)}.
+\]</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$1$</th><th>$2$</th><th>$3$</th></tr><tr><td>$g(x)$</td><td>$5$</td><td>$15$</td><td>$31$</td></tr></table></div>
+<p>By Lagrange's interpolation:
+$$\begin{aligned}
+g(x) \simeq \phi_n(x) &amp;= \frac{(x - 2)(x - 3)}{(1 - 2)(1 - 3)} \cdot 5 + \frac{(x - 1)(x - 3)}{(2 - 1)(2 - 3)} \cdot 15 + \frac{(x - 1)(x - 2)}{(3 - 1)(3 - 2)} \cdot 31 \\
+                      &amp;= \frac{5}{2}(x - 2)(x - 3) - 15(x - 1)(x - 3) + \frac{31}{2}(x - 1)(x - 2).
+\end{aligned}$$
+Therefore,
+$$\begin{aligned}
+f(x) &amp;= \frac{\frac{5}{2}(x - 2)(x - 3) - 15(x - 1)(x - 3) + \frac{31}{2}(x - 1)(x - 2)}{(x - 1)(x - 2)(x - 3)} \\
+     &amp;= \frac{5}{2}\,\frac{1}{x - 1} - \frac{15}{x - 2} + \frac{31}{2}\,\frac{1}{x - 3}.
+\end{aligned}$$</p>
+<p> 
+ <strong>Question:</strong>
+\[
+f(x) = \frac{x^2 + x - 3}{x^3 - 2x^2 - x + 2} = \frac{x^2 + x - 3}{(x - 1)(x + 1)(x - 2)}.
+\]
+<em>Factorization shown on the right:</em>
+$$\begin{aligned}
+x^2(x - 1) - x(x - 1) - 2(x - 1) &amp;= (x - 1)(x^2 - x - 2) \\
+                                 &amp;= (x - 1)(x^2 - 2x + x - 2) \\
+                                 &amp;= (x - 1)(x - 2)(x + 1).
+\end{aligned}$$</p>
+<p> 
+ <strong>[Page 12]</strong></p>
+<p> <strong>Problem:</strong> Determine the interpolating polynomial of degree at most two from the following data:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$-1$</th><th>$0$</th><th>$3$</th></tr><tr><td>$f(x)$</td><td>$-4$</td><td>$-7$</td><td>$32$</td></tr></table></div>
+<p>Hence estimate the value of $f(2.1)$. Also obtain the maximum error if $\left|\dfrac{d^3 f}{dx^3}\right| &lt; 0.5$ in $[-1, 3]$.</p>
+<p> 
+ <strong>Solution:</strong>
+$$\begin{aligned}
+f(x) \simeq \phi_n(x) &amp;= \frac{(x - 0)(x - 3)}{(-1 - 0)(-1 - 3)}(-4) + \frac{(x + 1)(x - 3)}{(0 + 1)(0 - 3)}(-7) + \frac{(x + 1)(x - 0)}{(3 + 1)(3 - 0)}\,32 \\
+                      &amp;= -x(x - 3) + \frac{7}{3}(x + 1)(x - 3) + \frac{32}{12}(x + 1)(x - 0).
+\end{aligned}$$
+Evaluating at $x = 2.1$:
+$$\begin{aligned}
+f(2.1) &amp;= -2.1(2.1 - 3) + \frac{7}{3}(2.1 + 1)(2.1 - 3) + \frac{32}{12}(2.1 + 1)(2.1 - 0) \\
+       &amp;= \frac{189}{100} - \frac{651}{100} + \frac{434}{25} \\
+       &amp;= \frac{1274}{100} = 12.74.
+\end{aligned}$$</p>
+<p> 
+ <strong>[Page 13]</strong></p>
+<p>\[
+E_L = \max_{[-1,3]} \left|(x + 1)(x - 0)(x - 3)\,\frac{f'''(\xi)}{3!}\right| &lt; \frac{0.5}{6} \times 3 \times 4 = 1.0.
+\]
+<em>Side calculation:</em>
+$$\begin{aligned}
+|(x + 1)(x - 3)| &amp;= |x^2 - 2x - 3| \\
+                 &amp;= |4 - (x - 1)^2| \\
+                 &amp;\le 4 \quad \text{in } [-1, 3].
+\end{aligned}$$
+<span class="ednote">[Ed.: The bound uses $\max_{[-1,3]}|x| = 3$ and $\max_{[-1,3]}|(x+1)(x-3)| = 4$ separately, yielding $E_L &lt; 1.0$ (a valid upper bound, though not the exact supremum of $|x(x+1)(x-3)|$ on $[-1,3]$).]</span></p>
+<p> 
+ <strong>[Page 14]</strong></p>
+        </section><section id="inverse-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Inverse Interpolation</span><a class="sec-link" href="#inverse-interpolation" aria-label="Link to this section">#</a></h2>
+          <p>Let $f : C^1[a,b] \to \mathbb{R}$ <span class="ednote">[Ed.: Original note writes $f : C^1[a,b] \to \mathbb{R}$, meaning $f \in C^1[a,b]$.]</span> and a set of values $x$ &amp; $y$ are given. The process of finding the value of $x$ for a given $y$ is called <strong>inverse interpolation</strong>, provided the function $y = f(x)$ has a unique inverse $x = f^{-1}(y) = F(y)$ on the range of the table.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$y$</th><th>$x = F(y)$</th></tr><tr><td>$y_0$</td><td>$x_0$</td></tr><tr><td>$y_1$</td><td>$x_1$</td></tr><tr><td>$y_2$</td><td>$x_2$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$y_n$</td><td>$x_n$</td></tr></table></div>
+        </section><section id="i-method-of-iteration-equally-spaced-data" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">(I) Method of Iteration (Equally spaced data)</span><a class="sec-link" href="#i-method-of-iteration-equally-spaced-data" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Case I: $y$ is near the beginning of the table.</strong></p>
+<p>We know that
+\[
+y = f(x) \simeq \phi_n(x) = y_0 + u\Delta y_0 + \frac{u(u - 1)}{2!}\Delta^2 y_0 + \cdots + \frac{u(u - 1)\cdots(u - \overline{n-1})}{n!}\Delta^n y_0,
+\]
+where $u = \dfrac{x - x_0}{h}$.</p>
+<p> 
+ <strong>[Page 15]</strong></p>
+<p>Since $u = \dfrac{x - x_0}{h} \implies x = x_0 + uh$.</p>
+<p>Now,
+\[
+\frac{y - y_0}{\Delta y_0} = u + \frac{u(u - 1)}{2!}\,\frac{\Delta^2 y_0}{\Delta y_0} + \cdots + \frac{u(u - 1)\cdots(u - \overline{n-1})}{n!}\,\frac{\Delta^n y_0}{\Delta y_0}.
+\]</p>
+<p> <u>1st approximation:</u> (By neglecting 2nd &amp; higher order forward differences)
+\[
+u^{(1)} = \frac{y - y_0}{\Delta y_0}.
+\]</p>
+<p> <u>2nd approximation:</u> (By neglecting 3rd &amp; higher order forward differences)
+\[
+u^{(2)} = u^{(1)} - \frac{u^{(1)}\bigl(u^{(1)} - 1\bigr)}{2!}\,\frac{\Delta^2 y_0}{\Delta y_0}.
+\]
+\[
+\vdots
+\]</p>
+<p> <u>$(k+1)$-th approximation:</u>
+$$\begin{aligned}
+u^{(k+1)} &amp;= u^{(1)} - \frac{u^{(k)}\bigl(u^{(k)} - 1\bigr)}{2!}\,\frac{\Delta^2 y_0}{\Delta y_0} \\
+          &amp;\quad - \frac{u^{(k)}\bigl(u^{(k)} - 1\bigr)\bigl(u^{(k)} - 2\bigr)}{3!}\,\frac{\Delta^3 y_0}{\Delta y_0} \\
+          &amp;\quad - \cdots - \frac{u^{(k)}\bigl(u^{(k)} - 1\bigr)\cdots\bigl(u^{(k)} - k\bigr)}{(k+1)!}\,\frac{\Delta^{k+1} y_0}{\Delta y_0}.
+\end{aligned}$$</p>
+<p> 
+ <strong>[Page 16]</strong></p>
+        </section><section id="ii-unequally-spaced-data" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">(II) Unequally Spaced Data</span><a class="sec-link" href="#ii-unequally-spaced-data" aria-label="Link to this section">#</a></h3>
+          <p>\[
+y = f(x) \simeq \phi_n(x) = \sum_{i=0}^{n} \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)}\, y_i.
+\]</p>
+<p> <strong>Inverse Lagrange's interpolation:</strong>
+\[
+x = F(y) \simeq \overline{\phi}_n(y) = \sum_{i=0}^{n} \frac{\Omega(y)}{(y - y_i)\,\Omega'(y_i)}\, x_i.
+\]</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

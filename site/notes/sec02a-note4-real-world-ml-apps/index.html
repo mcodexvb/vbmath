@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Real-World ML Applications (Note 4) · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Real-World ML Applications (Note 4): typed notes for Visva-Bharati B.Sc. NEP · Semester II, with maths and figures. Covers The Recommendation Problem, Collaborative Filtering: The Power of Users, Content-Based Filtering, Hybrid Systems, The Ethics of Recommendation Systems, Image Recognition.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/sec02a-note4-real-world-ml-apps/">
+<meta property="og:title" content="Real-World ML Applications (Note 4) · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Real-World ML Applications (Note 4): typed notes for Visva-Bharati B.Sc. NEP · Semester II, with maths and figures. Covers The Recommendation Problem, Collaborative Filtering: The Power of Users, Content-Based Filtering, Hybrid Systems, The Ethics of Recommendation Systems, Image Recognition.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/sec02a-note4-real-world-ml-apps/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real-World ML Applications (Note 4) · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Real-World ML Applications (Note 4)", "url": "https://vbmath.pages.dev/notes/sec02a-note4-real-world-ml-apps/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Programming", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="sec02a-note4-real-world-ml-apps">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=2">B.Sc. NEP · Semester II</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(16)</span></summary><ol><li class="toc-l2"><a href="#the-recommendation-problem"><span class="toc-num">1</span><span>The Recommendation Problem</span></a></li><li class="toc-l3"><a href="#collaborative-filtering-the-power-of-users"><span class="toc-num">1.1</span><span>Collaborative Filtering: The Power of Users</span></a></li><li class="toc-l3"><a href="#content-based-filtering"><span class="toc-num">1.2</span><span>Content-Based Filtering</span></a></li><li class="toc-l3"><a href="#hybrid-systems"><span class="toc-num">1.3</span><span>Hybrid Systems</span></a></li><li class="toc-l3"><a href="#the-ethics-of-recommendation-systems"><span class="toc-num">1.4</span><span>The Ethics of Recommendation Systems</span></a></li><li class="toc-l2"><a href="#image-recognition"><span class="toc-num">2</span><span>Image Recognition</span></a></li><li class="toc-l3"><a href="#how-computers-represent-images"><span class="toc-num">2.1</span><span>How Computers Represent Images</span></a></li><li class="toc-l3"><a href="#convolutional-neural-networks"><span class="toc-num">2.2</span><span>Convolutional Neural Networks</span></a></li><li class="toc-l3"><a href="#applications-of-image-recognition"><span class="toc-num">2.3</span><span>Applications of Image Recognition</span></a></li><li class="toc-l2"><a href="#voice-assistants-and-chatbots"><span class="toc-num">3</span><span>Voice Assistants and Chatbots</span></a></li><li class="toc-l3"><a href="#speech-recognition"><span class="toc-num">3.1</span><span>Speech Recognition</span></a></li><li class="toc-l3"><a href="#natural-language-processing"><span class="toc-num">3.2</span><span>Natural Language Processing</span></a></li><li class="toc-l3"><a href="#word-embeddings"><span class="toc-num">3.3</span><span>Word Embeddings</span></a></li><li class="toc-l3"><a href="#the-transformer"><span class="toc-num">3.4</span><span>The Transformer</span></a></li><li class="toc-l3"><a href="#how-chatbots-work"><span class="toc-num">3.5</span><span>How Chatbots Work</span></a></li><li class="toc-l3"><a href="#voice-assistants"><span class="toc-num">3.6</span><span>Voice Assistants</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. NEP · Semester II · Programming</div>
+<h1>Real-World ML Applications (Note 4)</h1>
+<p class="note-meta">16 sections · about 17 min read</p>
+<div class="note-tools"><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+
+</header>
+<div class="note-body">
+<section id="the-recommendation-problem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">The Recommendation Problem</span><a class="sec-link" href="#the-recommendation-problem" aria-label="Link to this section">#</a></h2>
+          <p> Real World Applications of Machine Learning 
+  
+   Note No: SEC02A_Note4 </p>
+<p>We next attempt to understand the clever mathematics behind why Instagram keeps showing the things you want to watch, how Spotify builds your perfect playlist, and why Amazon always knows what to show you next. And then we will ponder the question: what does it mean when a system seems to know you?</p><p>Say, you are content creator and running Youtube. You have 2 million subscribers and 1500 reels and videos. Each subscriber has only watched a tiny fraction of your catalog. Your job is to recommend, from those 1500 options, the handful of things that each subscriber is most likely to enjoy next. This is the recommendation problem. Given a large set of items and a large set of users, with sparse information about user preferences (most users have only rated or watched a small fraction of items), the goal is to predict which items each user may like.</p>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+Netflix has estimated that its recommendation system is worth about 1 billion dollars per year in retained subscriptions. Users who cannot find something to watch within a few minutes of opening the app are significantly more likely to cancel. The recommendation engine is central to the business model.
+</div>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+In 2006, Netflix launched the Netflix Prize, offering 1 million dollars to any team that could improve their recommendation algorithm by 10%. Over 40,000 teams from 186 countries competed over 3 years. The winning team (BellKor's Pragmatic Chaos) achieved a 10.06% improvement using an ensemble of 107 different algorithms. The entire competition became a landmark event in ML history.
+</div>
+        </section><section id="collaborative-filtering-the-power-of-users" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Collaborative Filtering: The Power of Users</span><a class="sec-link" href="#collaborative-filtering-the-power-of-users" aria-label="Link to this section">#</a></h3>
+          <p>Collaborative filtering is based on the intuition that the best source of recommendations is people who have similar taste. If you and Nibedita both liked the same 20 books, and Nibedita also liked three books that you have not read yet, then those three books are good choices to recommend to you.</p>
+<h4 class="note-h4">User-Based Collaborative Filtering</h4>
+<p>The algorithm:</p>
+<ul class="note-list"><li>Construct user-item interaction matrix. Each row is a user, each column is an item, and each cell is the user's rating (or purchase, click, watch, etc.) of that item. Most cells are empty (the user has not interacted with most items).</li><li>For a target user, find other users who have the most similar interaction patterns (similar ratings on the items both have rated). Similarity is often measured with cosine similarity or Pearson correlation.</li><li>Recommend items that those similar users liked but the target user has not seen yet.</li></ul>
+<div class="thm-box thm-examplebox"><strong>Example.</strong> 
+Say, Sarbari has rated these Bengali books: ‘Pather Panchali’ (5 stars), ‘Devdas’ (5 stars), ‘Chokher Bali’ (4 stars), ‘Gora’ (5 stars), and ‘Kapalkundala’ (3 stars). The algorithm finds that Puja has rated these same books in a similar way. Puja has also given 5 stars to ‘Aranyak’, which Sarbari has not read. So, the algorithm recommends Aranyak to Sarbari.
+</div>
+<p>The main challenges with user-based collaborative filtering are:</p>
+<ul class="note-list"><li>Scalability: When the number of users becomes very large, computing similarity between every pair of users becomes costly. The total work grows as $O(n^2)$, which means it increases very fast as the number of users increases, making it impractical at large scale.</li><li>Sparsity: Most users have rated very few items, making it hard to find genuine similarities.</li><li>Cold start problem: New users with no ratings cannot be matched to similar users.</li></ul>
+<h4 class="note-h4">Item-Based Collaborative Filtering</h4>
+<p>Instead of finding similar users, find similar items. The idea is if you liked ‘Pather Panchali’, and people who like ‘Pather Panchali’ also tended to like Chander Pahar, then Chander Pahar can be recommended to you. This is often more stable than user-based CF because item similarity tends to be more consistent over time (movies do not change), while user preferences can shift. Amazon's ‘Customers who bought this also bought’ feature is a classic item-based collaborative filter. When Nibedita buys an ‘Introduction to Python’ textbook, Amazon shows her other books that were frequently purchased together with it (other Python books, ML books, etc.)</p>
+<h4 class="note-h4">Matrix Factorization</h4>
+<p>The most powerful collaborative filtering approaches use matrix factorization. The idea is to find a lower-dimensional representation for both users and items such that the dot product of a user's vector and an item's vector predicts the user's rating of that item. Specifically, you decompose the user-item rating matrix $R$ ($n$ users $\times m$ items) into two smaller matrices: a user matrix $U$ ($n$ users $\times k$ latent factors) and an item matrix $V$ ($m$ items $\times k$ latent factors). The product $UV^T$ should approximate $R$. The latent factors $k$ might represent abstract concepts like ‘how much the user likes action movies’ or ‘how action-oriented this movie is’. The algorithm learns these factors from the data without being told what they represent.</p>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+The Netflix Prize winning solution used a matrix factorization technique called Singular Value Decomposition (SVD), combined with many other methods. The latent factors learned by SVD for movies might correspond to interpretable concepts like genre, tone, or era - not because the algorithm was told about genres, but because these patterns emerge naturally from the collaborative patterns of millions of user ratings.
+</div>
+        </section><section id="content-based-filtering" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Content-Based Filtering</span><a class="sec-link" href="#content-based-filtering" aria-label="Link to this section">#</a></h3>
+          <p>Content-based filtering recommends items similar to ones the user already liked, based on the properties of the items themselves rather than other users' behavior. Suppose, you liked <em>Inception</em> (genre: sci-fi/thriller, director: Christopher Nolan, year: 2010), content-based filtering would recommend other Christopher Nolan movies, or other sci-fi thrillers, or movies from around the same era. The algorithm:</p>
+<ul class="note-list"><li>Construct a feature vector for each item (genre, cast, director, themes, duration, rating, etc.).</li><li>Construct a profile vector for each user (a weighted average of the feature vectors of items they liked).</li><li>Recommend items whose feature vectors are most similar (cosine similarity) to the user's profile vector.</li></ul>
+<p>The main strength and weakness of content based filtering are</p>
+<p><strong>Strengths</strong></p>
+<ul class="note-list"><li>No cold start (random recommendation) for new items.</li><li>No need for other users' data. Transparent (can explain why: ‘because you liked director X’ or ‘genre Y’).</li><li>Works for niche users with unusual tastes.</li></ul>
+<p><strong>Weaknesses</strong></p>
+<ul class="note-list"><li>Tends to recommend more of the same.</li><li>Requires good item features.</li><li>Does not capture whether an item is generally good on its own, independent of how well it matches a user's personal taste.</li></ul>
+        </section><section id="hybrid-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Hybrid Systems</span><a class="sec-link" href="#hybrid-systems" aria-label="Link to this section">#</a></h3>
+          <p>Real recommendation systems almost always use hybrid approaches that combine collaborative filtering and content-based filtering, along with other signals:</p>
+<ul class="note-list"><li>Context: Time of day, device, location, recent activity. Instagram will show you different things on a Friday evening than on a Monday morning.</li><li>Popularity and trending: Give an extra boost to items that are currently popular (such as Bengal elections, IPL or Dhurandhar)</li><li>Diversity: Intentionally include some less-predicted items to avoid filter bubbles and increase serendipity.</li><li>Deep learning: Modern recommendation systems like YouTube's and Instagram's use deep neural networks that can process enormous amounts of user behavior data and learn extremely complex preference patterns.</li></ul>
+<div class="thm-box thm-examplebox"><strong>Example.</strong> 
+Spotify's Discover Weekly (the playlist of 30 songs updated every Monday) uses a combination of collaborative filtering (what are users similar to you listening to), audio content analysis (the acoustic properties of songs you have liked, using ML to find musically similar songs), and natural language processing (analyzing playlists, blog posts, and reviews to understand cultural associations between artists). It synthesizes all these signals to create a playlist that feels almost eerily personalized.
+</div>
+        </section><section id="the-ethics-of-recommendation-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">The Ethics of Recommendation Systems</span><a class="sec-link" href="#the-ethics-of-recommendation-systems" aria-label="Link to this section">#</a></h3>
+          <p>Recommendation systems are not neutral. They have profound effects on what information people see, what they believe, and what they buy. Some concerns worth knowing:</p>
+<ul class="note-list"><li>When recommendation systems only show you content similar to what you already like, they can create information bubbles where you are only exposed to one perspective, potentially reinforcing existing beliefs and reducing exposure to diverse viewpoints.</li><li>Many recommendation systems (especially social media) optimize for engagement (clicks, time spent, reactions). Research suggests that outrage, fear, and controversy generate more engagement than balanced information. Systems optimizing for engagement may inadvertently promote extreme content.</li><li>The system recommends what similar users liked. If biases exist in the historical data (e.g., certain types of users were shown certain types of content), the system will continue and even strengthen those biases over time.</li></ul>
+<p>Recommendation systems look at your past behavior to predict what you may like in the future. Because of this, they may keep showing you similar things again and again, instead of helping you explore new interests or change your preferences.</p>
+        </section><section id="image-recognition" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Image Recognition</span><a class="sec-link" href="#image-recognition" aria-label="Link to this section">#</a></h2>
+          <p>In the 1960s, AI pioneer Marvin Minsky assigned a student a summer project: <em>`Connect a camera to a computer and have the computer describe what it sees.'</em> The student could not finish that summer assignment. It took researchers working on computer vision almost fifty years from then with only modest success. Then, in 2012, a team from the University of Toronto entered the ImageNet challenge (a competition to classify 1.2 million images into 1000 categories) with a deep convolutional neural network they called AlexNet. AlexNet achieved a top-5 error rate of 15.3%, compared to the second-place entry's 26.2%. The gap was so large, so sudden, and so unexpected that it marked an inflection point. Computer vision was never the same again. What changed? The convolutional neural network (CNN), which AlexNet used, combined with large training data (ImageNet), and powerful GPUs.</p>
+        </section><section id="how-computers-represent-images" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">How Computers Represent Images</span><a class="sec-link" href="#how-computers-represent-images" aria-label="Link to this section">#</a></h3>
+          <p>A digital image is a grid of pixels. A pixel is a tiny square of a single color. Each pixel's color is represented by three numbers: the intensity of red (R), green (G), and blue (B), each on a scale from 0 to 255. So a $28 \times 28$ pixel grayscale image (like MNIST handwritten digits) is represented as a 784-dimensional vector ($28 \times 28$ numbers). A $224 \times 224$ color image (a standard input size for many CNNs) is represented as $224 \times 224 \times 3 = 150528$ numbers. To a computer, an image is just a large array of numbers. The ML algorithm's job is to learn which patterns of numbers correspond to which concepts: which arrangements of pixel values constitute a cat, a dog, a cancer cell, a stop sign.</p>
+<p>Before deep learning, computer vision researchers manually designed features to describe images. They created mathematical descriptions of edges (places where pixel values change sharply), corners, textures, and shapes. Then they fed these handcrafted features to traditional ML classifiers like SVMs. This approach worked for limited, well-constrained tasks (recognizing specific objects in controlled conditions). But it was brittle, required enormous domain expertise to design good features, and did not generalize well. The breakthrough insight of deep learning was: what if we let the algorithm learn its own features from the data, rather than having humans design them? Convolutional neural networks do exactly this.</p>
+        </section><section id="convolutional-neural-networks" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Convolutional Neural Networks</span><a class="sec-link" href="#convolutional-neural-networks" aria-label="Link to this section">#</a></h3>
+          <p>A Convolutional Neural Network (CNN) is a specialized neural network architecture designed for processing grid-structured data like images. It consists of several types of layers:</p>
+<h4 class="note-h4">Convolutional Layers</h4>
+<p>The main idea behind a CNN is convolution. A small grid of numbers, called a filter (or kernel), moves across the image. At each step, it looks at a small part of the image and produces a single number based on what it sees. Repeating this across the whole image creates a feature map. This new image shows where a certain pattern is present. For example, one filter may detect horizontal edges, another vertical edges, and another simple shapes. A CNN uses many such filters at the same time, so it can detect many different patterns. All the feature maps together form the output of one layer.</p>
+<p>The real strength of CNNs comes from stacking many convolutional layers:</p>
+<ul class="note-list"><li>First layer: Learns simple features like edges (lines at different angles) and color gradients.</li><li>Second layer: Combines first-layer features into slightly more complex patterns: corners, simple curves, color patches.</li><li>Third and fourth layers: Combines these into more complex patterns: textures, parts of objects</li><li>Deeper layers: Combines these parts into whole objects: a complete face, a car, a dog.</li></ul>
+<p>The network learns all these layers of features automatically from labeled images, without any human telling it what to look for. It builds understanding step by step, starting from simple patterns. When researchers study what the network has learned, they find something interesting: the first layers detect simple edges, similar to what scientists observed in the early visual system V1 of primates. In a way, the network independently learns patterns that are similar to those developed in biological vision systems over a long time.</p>
+<h4 class="note-h4">Pooling Layers</h4>
+<p>Pooling layers reduce the size of the feature maps, discarding precise positional information and keeping only the presence/absence of features. Max pooling, the most common type, divides the feature map into small regions and takes the maximum value in each region. Pooling serves two purposes: it reduces the computational cost of subsequent layers, and it makes the feature detectors somewhat position-invariant (a cat detector can still detect a cat even if the cat moves a bit or changes size).</p>
+<h4 class="note-h4">Fully Connected Layers</h4>
+<p>After several convolutional and pooling layers, the output is flattened into a one-dimensional vector and fed to traditional fully connected layers. The features learned earlier are combined to make the final decision, such as classifying the image.</p>
+        </section><section id="applications-of-image-recognition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Applications of Image Recognition</span><a class="sec-link" href="#applications-of-image-recognition" aria-label="Link to this section">#</a></h3>
+          <p>The applications of image recognition technology span almost every domain:</p>
+<p><strong>Healthcare</strong></p>
+<ul class="note-list"><li>Detecting diabetic retinopathy in retinal photographs, often at accuracy exceeding specialist ophthalmologists</li><li>Classifying skin lesions (melanoma vs. benign) from dermoscopy images</li><li>Reading chest X-rays to detect pneumonia, COVID-19, and other conditions</li><li>Analyzing pathology slides to detect cancer cells</li><li>Measuring tumor size and monitoring response to treatment over time</li></ul>
+<p><strong>Autonomous Vehicles</strong></p>
+<ul class="note-list"><li>Detecting pedestrians, cyclists, other vehicles, and obstacles</li><li>Reading road signs, traffic lights, and lane markings</li><li>Estimating distance and predicting the motion of other road users</li><li>Identifying safe and unsafe driving areas in real-time</li></ul>
+<p><strong>Agriculture:</strong></p>
+<ul class="note-list"><li>Detecting crop diseases and pests from drone and satellite imagery</li><li>Monitoring livestock health by analyzing gait and posture</li><li>Estimating crop yield from field images</li><li>Identifying weeds for targeted herbicide application</li></ul>
+<p><strong>Security and Surveillance</strong></p>
+<ul class="note-list"><li>Facial recognition for identification and access control</li><li>License plate recognition</li><li>Detecting suspicious behavior in security footage</li><li>Verifying identity for bank account access</li></ul>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+The security and surveillance applications of image recognition are among the most controversial. Facial recognition in particular has been shown to have significantly higher error rates for darker-skinned faces and women compared to lighter-skinned men, raising serious concerns about discriminatory deployment. Several US cities have banned government use of facial recognition technology. This is an active area of ethical and policy debate.
+</div>
+        </section><section id="voice-assistants-and-chatbots" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Voice Assistants and Chatbots</span><a class="sec-link" href="#voice-assistants-and-chatbots" aria-label="Link to this section">#</a></h2>
+          <p>Language is humanity's most sophisticated communication system. A single sentence can be ironic, sarcastic, ambiguous, context-dependent, culturally specific, and emotionally nuanced simultaneously. Humans navigate this complexity effortlessly because we have a lifetime of embodied experience, cultural knowledge, and social context. Teaching machines to understand and generate language has been called the ‘ultimate test of intelligence’. Early AI researchers tried to create explicit rules for language (grammars, dictionaries). They largely failed. Natural language is too complex, too variable, too full of exceptions, idioms, and context-dependence for rules to capture. Machine learning changed the game. Rather than writing rules, researchers trained models on massive amounts of human language data, letting the patterns emerge from the data.</p>
+        </section><section id="speech-recognition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Speech Recognition</span><a class="sec-link" href="#speech-recognition" aria-label="Link to this section">#</a></h3>
+          <p>A voice assistant must first convert audio (sound waves recorded by a microphone) into text. This is called Automatic Speech Recognition (ASR). The challenge is speech is continuous (words blend together with no clear boundary), variable (the same word spoken at different speeds, pitches, accents, and emotional states), noisy (background sounds, overlapping speech), and speaker-dependent (every person's voice is unique).</p>
+<h4 class="note-h4">How ASR Works</h4>
+<p>Modern ASR systems use deep neural networks (specifically, recurrent or transformer architectures) trained on thousands of hours of transcribed speech. The input is a sequence of audio features (typically the frequency spectrum of short audio frames, computed 10-100 times per second). The output is the sequence of words most likely to correspond to that audio. The key idea involves two models. One is an acoustic model, which converts audio signals into basic sound units called phonemes. The other is a language model, which checks which word sequences make sense in a given context. That is why speech recognition systems can use context to choose the correct words, even when different phrases sound similar.</p>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+OpenAI's Whisper model (2022) is one of the most impressive ASR systems ever built. It was trained on 680,000 hours of multilingual audio from the internet. It achieves near-human accuracy on many transcription tasks, handles heavy accents, multiple languages, and noisy environments remarkably well.
+</div>
+        </section><section id="natural-language-processing" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Natural Language Processing</span><a class="sec-link" href="#natural-language-processing" aria-label="Link to this section">#</a></h3>
+          <p>Converting speech to text is only the first step. Understanding the meaning of the text is the domain of Natural Language Processing (NLP). The key tasks of NLP are</p>
+<ul class="note-list"><li>Named Entity Recognition (NER): Identifying names, places, dates, and other specific entities in text. ‘Set a timer for twenty minutes’ contains no entities. `Book a table at Dinner in the Dark for Friday at 7 PM for two people' contains restaurant name, day, time, and party size.</li><li>Classification of intents: What does the user want to do? ‘What’s the weather tomorrow' = weather query intent. ‘Open Spotify’ = instruction intent.</li><li>Slot Filling: Extracting specific parameter values for the intent. For ‘Order red shoe’, the ‘color’ slot is ‘red’.</li><li>Analyze the text positive, negative, or neutral? Is the user frustrated, happy, or confused?</li><li>Given a question and a passage, the task is to find the answer from within that passage.</li></ul>
+        </section><section id="word-embeddings" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Word Embeddings</span><a class="sec-link" href="#word-embeddings" aria-label="Link to this section">#</a></h3>
+          <p>Before neural networks can process text, words must be converted to numbers. The naive approach (assigning each word an integer: ‘cat’=1, ‘dog’=2, ‘car’=3) does not capture any relationships between words. Word embeddings are dense vector representations that capture semantic relationships<span class="ednote"><span class="ednote-lbl">Note:</span> A semantic relation is a meaningful association or connection between concepts, words, or phrases based on their meaning, essential for language structure and understanding</span>. The idea is to represent each word as a point in a high-dimensional space (typically 100-300 dimensions) such that words with similar meanings are close together, and the geometric relationships between vectors capture semantic relationships.</p>
+        </section><section id="the-transformer" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">The Transformer</span><a class="sec-link" href="#the-transformer" aria-label="Link to this section">#</a></h3>
+          <p>In 2017, a team at Google Brain published a paper titled ‘Attention Is All You Need’ and introduced the Transformer architecture, which would go on to be the foundation of virtually every major language AI system: GPT, BERT, ChatGPT, Claude, Gemini, and hundreds more.</p>
+<h4 class="note-h4">Self-Attention</h4>
+<p>The fundamental mechanism in a Transformer is called self-attention (or multi-head attention). The idea is when processing a word, the model is allowed to attend to (look at and weight the importance of) every other word in the sentence simultaneously. For the sentence ‘The bank by the river where I fish’, the word ‘bank’ is ambiguous (financial institution or riverbank). Self-attention allows the model to look at the word ‘river’ two positions away and give it high weight when processing ‘bank’. The context from ‘river’ shifts the meaning of ‘bank’ from financial to geographical. This ability to capture long-range dependencies (how words relate to other words far away in the sentence) is what makes Transformers so powerful for language tasks.</p>
+<h4 class="note-h4">Pre-training and Fine-tuning</h4>
+<p>Large Transformer models are pre-trained on enormous text datasets using a self-supervised objective: given a sequence of text, predict the next word. This requires learning deep patterns of language, world knowledge, reasoning, and common sense because all of these help predict what words are likely to come next. After pre-training, the model can be fine-tuned on specific tasks (question answering, summarization, translation) with much smaller labeled datasets. The general language understanding from pre-training transfers to the specific task.</p>
+<div class="thm-box thm-examplebox"><strong>Example.</strong> 
+GPT-4 was pre-trained on hundreds of billions of words from books, websites, code, and other sources. It learned to predict text so well that, as a side effect, it developed the ability to write code, solve math problems, answer questions, translate between languages, write poetry, and engage in conversation- simply because all of these abilities help with the underlying task of predicting text.
+</div>
+        </section><section id="how-chatbots-work" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.5</span> <span class="sec-title">How Chatbots Work</span><a class="sec-link" href="#how-chatbots-work" aria-label="Link to this section">#</a></h3>
+          <p>Modern chatbots like ChatGPT, Claude, and Gemini are large language models (LLMs) that have been further trained with a technique called Reinforcement Learning from Human Feedback (RLHF). An overall algorithm is presented below:</p>
+<ul class="note-list"><li>Start with a pre-trained language model.</li><li>Have human trainers write example conversations showing ideal assistant behavior.</li><li>Fine-tune the model on these examples so it learns to follow instructions and maintain a helpful, conversational style.</li><li>Have human raters evaluate different responses and rate which ones are better (more helpful, safer, more accurate).</li><li>Train a reward model that learns to predict which responses humans would prefer.</li><li>Use reinforcement learning (specifically, Proximal Policy Optimization) to fine-tune the language model to generate responses that the reward model would rate highly.</li></ul>
+<p>The result is a model that is not just good at predicting text but is specifically optimized to be helpful, harmless, and honest in conversations.</p>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+The fact that models like GPT-4 and Claude can have apparently intelligent conversations does not mean they ‘understand’ language in the way humans do. They are extraordinarily good at pattern matching and learning statistical patterns at a scale that mimics many aspects of understanding. Whether this constitutes genuine understanding is one of the most profound open questions in AI research and philosophy of mind.
+</div>
+        </section><section id="voice-assistants" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.6</span> <span class="sec-title">Voice Assistants</span><a class="sec-link" href="#voice-assistants" aria-label="Link to this section">#</a></h3>
+          <p>Modern voice assistants like Amazon Alexa, Apple Siri, Google Assistant and recently ChatGPTs, Gemini combine multiple ML subsystems:</p>
+<ul class="note-list"><li>A small, efficient ML model runs continuously on-device, listening only for the wake word (‘Hey Siri’, ‘Alexa’, ‘OK Google’). When it detects the wake word with high confidence, it activates the full system.</li><li>It recognizes the speech and converts the spoken query to text using an ASR model.</li><li>Then it attempts to identify the intent and extracts entities.</li><li>Next, it handles multi-turn conversations, resolves ambiguity, asks clarifying questions.</li><li>After this, it generates or retrieves the appropriate response.</li><li>And finally converts the text response to audio using a speech synthesis model.</li></ul>
+<p>Each of these components is a sophisticated ML system in its own way. When you say ‘Alexa, play this romantic Arijit Singh’s song', the chain of events in milliseconds: (1) Wake word detector identifies ‘Alexa’. (2) ASR converts ‘play this Arijit Singh’s song' to text. (3) NLU identifies intent=PlayMusic, genre=romantic, artist= Arijit Singh. (4) Music service API is called with these parameters. (5) The song is selected. (6) TTS generates the response ‘Playing Arijit Singh’s song' and speaks it. (7) Music begins playing. Total elapsed time: typically under 1-2 seconds.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

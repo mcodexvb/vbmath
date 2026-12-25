@@ -1,0 +1,679 @@
+<section id="angular-momentum-inertia-tensor-and-kinetic-energy" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Angular Momentum, Inertia Tensor and Kinetic Energy</span><a class="sec-link" href="#angular-momentum-inertia-tensor-and-kinetic-energy" aria-label="Link to this section">#</a></h2>
+          
+<p>
+<strong>Editorial Scope:</strong> This document faithfully transcribes every page (pp. 1–19) of the handwritten Visva-Bharati University M.Sc. Classical Mechanics lecture notes (<code>Sir NOTE.pdf</code>). All original equations, diagrams, boxed results, and questions are preserved in page order. Small Bengali margin annotations are translated into English inside square brackets or remarks, and minor handwritten clerical slips are flagged inline with <em>Clerical Note</em> remarks without altering the author's notation ($\vec{\Omega}$ for angular momentum, $\vec{\Lambda}$ for torque, $OXYZ$ for the fixed/inertial frame, and $oxyz$ for the body-fixed/moving frame).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+        </section><section id="space-motion-of-a-system-of-particles-rigidly-connected-to-each-other-rotational" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Space Motion of a System of Particles Rigidly Connected to Each Other (Rotational)</span><a class="sec-link" href="#space-motion-of-a-system-of-particles-rigidly-connected-to-each-other-rotational" aria-label="Link to this section">#</a></h3>
+          <p>Consider a system of $n$ particles of masses $m_1, m_2, \dots, m_n$ having position vectors $\vec{r}_1, \vec{r}_2, \dots, \vec{r}_n$ relative to a moving coordinate system $oxyz$ attached to the system of particles, which are rigidly connected to each other and move relative to a fixed coordinate system $OXYZ$.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig1.svg" alt="Rigidly connected n-particle system moving in the body-fixed frame oxyz relative to the fixed inertial frame OXYZ (Manuscript p. 1)." width="239" height="244" loading="lazy" decoding="async"><figcaption>Rigidly connected $n$-particle system moving in the body-fixed frame $oxyz$ relative to the fixed inertial frame $OXYZ$ (Manuscript p. 1).</figcaption></figure>
+<p>Using the kinematic relation between the time derivatives in the fixed frame ($F$) and moving frame ($M$),
+$$
+  \left.\frac{d\vec{r}}{dt}\right|_F
+  = \underbrace{\left.\frac{d\vec{r}}{dt}\right|_M}_{=\,0}
+    + \vec{\omega}\times\vec{r},
+$$
+where $\vec{\omega}$ is the angular velocity of the $oxyz$ frame with respect to $OXYZ$. Since the particles are rigidly connected, $\left.\frac{d\vec{r}_i}{dt}\right|_M = 0$, and therefore
+$$
+  \vec{v} = \vec{\omega}\times\vec{r}
+  \implies \vec{v}_i = \vec{\omega}\times\vec{r}_i.
+$$</p>
+<p>The <strong>angular momentum</strong> $\vec{\Omega}$ of the system is
+$$
+  \vec{\Omega} = \sum_{i=1}^{n}\bigl[\vec{r}_i \times (m_i \vec{v}_i)\bigr].
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span></p>
+<p>Substituting $\vec{v}_i = \vec{\omega}\times\vec{r}_i$ and applying the vector triple product identity $\vec{a}\times(\vec{b}\times\vec{c}) = (\vec{a}\cdot\vec{c})\vec{b} - (\vec{a}\cdot\vec{b})\vec{c}$, we obtain
+$$\begin{aligned}
+  \vec{\Omega}
+  &amp;= \sum_{i=1}^{n} m_i (\vec{r}_i \times \vec{v}_i)
+   = \sum_{i=1}^{n} m_i\,\vec{r}_i \times (\vec{\omega}\times\vec{r}_i) \\
+  &amp;= \sum_{i=1}^{n} m_i (\vec{r}_i\cdot\vec{r}_i)\vec{\omega}
+     - \sum_{i=1}^{n} m_i (\vec{r}_i\cdot\vec{\omega})\vec{r}_i \\
+  &amp;= \sum_{i=1}^{n} m_i (x_i^2 + y_i^2 + z_i^2)\vec{\omega}
+     - \sum_{i=1}^{n} m_i (x_i\omega_x + y_i\omega_y + z_i\omega_z)\vec{r}_i.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig2.svg" alt="Margin sketch of force decomposition into components perpendicular (F^) and parallel (F^) to the position vector {r} (Manuscript p. 2)." width="292" height="124" loading="lazy" decoding="async"><figcaption>Margin sketch of force decomposition into components perpendicular ($F^\perp$) and parallel ($F^\parallel$) to the position vector $\vec{r}$ (Manuscript p. 2).</figcaption></figure>
+<div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+In the p. 2 margin sketch, the manuscript writes $\vec{F}\cdot\hat{n}$ for $F^{\parallel}$; with $\hat{r} = \vec{r}/|\vec{r}|$ along $\vec{r}$, the parallel component is $\vec{F}\cdot\hat{r} = F\cos\theta$ and the perpendicular component magnitude is $|\vec{F}\times\hat{r}| = F\sin\theta$ (contributing to the moment $|\vec{r}\times\vec{F}| = rF\sin\theta$).
+</div>
+<p>Expanding in the Cartesian basis $(\hat{i},\hat{j},\hat{k})$:
+$$\begin{aligned}
+  \vec{\Omega}
+  &amp;= \sum_{i=1}^{n} m_i(x_i^2+y_i^2+z_i^2)\omega_x\hat{i}
+   + \sum_{i=1}^{n} m_i(x_i^2+y_i^2+z_i^2)\omega_y\hat{j}
+   + \sum_{i=1}^{n} m_i(x_i^2+y_i^2+z_i^2)\omega_z\hat{k} \\
+  &amp;\quad - \sum_{i=1}^{n} m_i(x_i\omega_x+y_i\omega_y+z_i\omega_z)x_i\hat{i}
+   - \sum_{i=1}^{n} m_i(x_i\omega_x+y_i\omega_y+z_i\omega_z)y_i\hat{j} \\
+  &amp;\quad - \sum_{i=1}^{n} m_i(x_i\omega_x+y_i\omega_y+z_i\omega_z)z_i\hat{k}.
+\end{aligned}$$
+Collecting coefficients:
+$$\begin{aligned}
+  \text{Coeff.\ of }\hat{i}:&amp;\quad
+    \omega_x\sum_{i=1}^{n} m_i(y_i^2+z_i^2)
+    - \omega_y\sum_{i=1}^{n} m_i x_i y_i
+    - \omega_z\sum_{i=1}^{n} m_i x_i z_i
+    = \omega_x I_{xx} + \omega_y I_{xy} + \omega_z I_{xz}, \\
+  \text{Coeff.\ of }\hat{j}:&amp;\quad
+    \omega_x I_{yx} + \omega_y I_{yy} + \omega_z I_{yz}, \\
+  \text{Coeff.\ of }\hat{k}:&amp;\quad
+    \omega_x I_{zx} + \omega_y I_{zy} + \omega_z I_{zz},
+\end{aligned}$$
+where the moments of inertia are $I_{xx} = \sum_i m_i(y_i^2+z_i^2)$, $I_{yy} = \sum_i m_i(z_i^2+x_i^2)$, $I_{zz} = \sum_i m_i(x_i^2+y_i^2)$, and the products of inertia are $I_{xy} = I_{yx} = -\sum_i m_i x_i y_i$, $I_{xz} = I_{zx} = -\sum_i m_i x_i z_i$, $I_{yz} = I_{zy} = -\sum_i m_i y_i z_i$.</p>
+<p>In matrix form:
+$$
+  \vec{\Omega} =
+  \begin{pmatrix}\Omega_x \\ \Omega_y \\ \Omega_z\end{pmatrix}
+  =
+  \begin{pmatrix}
+    I_{xx} &amp; I_{xy} &amp; I_{xz} \\
+    I_{yx} &amp; I_{yy} &amp; I_{yz} \\
+    I_{zx} &amp; I_{zy} &amp; I_{zz}
+  \end{pmatrix}
+  \begin{pmatrix}\omega_x \\ \omega_y \\ \omega_z\end{pmatrix}
+  = I\vec{\omega}.
+$$
+Thus:
+$$
+  \boxed{\vec{\Omega} = I\vec{\omega}}
+  \qquad\text{where}\qquad
+  I =
+  \begin{pmatrix}
+    I_{xx} &amp; I_{xy} &amp; I_{xz} \\
+    I_{yx} &amp; I_{yy} &amp; I_{yz} \\
+    I_{zx} &amp; I_{zy} &amp; I_{zz}
+  \end{pmatrix}
+  \text{ is the inertia matrix (tensor).}
+$$</p>
+<div class="thm-box"><strong>Definition (Principal Axes of a Rigid Body).</strong> A coordinate frame in which the products of inertia (the off-diagonal elements of the inertia matrix $I$) are all zero is known as the <strong>principal axes</strong> of the body.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span></p>
+<p>With reference to principal axes ($I_{xy}=I_{xz}=I_{yz}=0$), the angular momentum simplifies to
+$$
+  \vec{\Omega} = I_{xx}\omega_x\hat{i} + I_{yy}\omega_y\hat{j} + I_{zz}\omega_z\hat{k}.
+$$</p>
+<p><strong>Question:</strong> When are $\vec{\Omega}$ and $\vec{\omega}$ parallel?<br>
+<strong>Answer:</strong> If $I_{xx} = I_{yy} = I_{zz} = k$, then
+\[
+  \vec{\Omega} = k\vec{\omega} \implies \vec{\Omega} \parallel \vec{\omega}.
+\]</p>
+<div class="thm-box"><strong>Note.</strong> A body with the above property ($I_{xx}=I_{yy}=I_{zz}=k$) is known as a <strong>fully symmetric rigid body</strong> (e.g., a cube or a sphere with its centre at the origin).</div>
+        </section><section id="rotational-kinetic-energy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Rotational Kinetic Energy</span><a class="sec-link" href="#rotational-kinetic-energy" aria-label="Link to this section">#</a></h3>
+          <p>The kinetic energy of the rigid body is
+$$\begin{aligned}
+  T &amp;= \sum_{i=1}^{n} \frac{1}{2} m_i (\dot{\vec{r}}_i \cdot \dot{\vec{r}}_i)
+     = \frac{1}{2} \sum_{i=1}^{n} m_i (\vec{\omega}\times\vec{r}_i)\cdot(\vec{\omega}\times\vec{r}_i) \\
+    &amp;= \frac{1}{2} \sum_{i=1}^{n} m_i \bigl[\vec{\omega}\times\vec{r}_i,\;\vec{\omega},\;\vec{r}_i\bigr] \\
+    &amp;= \frac{1}{2} \sum_{i=1}^{n} m_i \bigl[\vec{\omega},\;\vec{r}_i,\;\underbrace{\vec{\omega}\times\vec{r}_i}_{\vec{v}_i}\bigr]
+       \qquad\bigl(\text{using }[\vec{a},\vec{b},\vec{c}]=[\vec{b},\vec{c},\vec{a}]\bigr) \\
+    &amp;= \frac{1}{2}\,\vec{\omega}\cdot\sum_{i=1}^{n} m_i(\vec{r}_i\times\vec{v}_i) \\
+    &amp;= \frac{1}{2}\,\vec{\omega}\cdot\vec{\Omega}.
+\end{aligned}$$
+(Check from the bottom margin of p. 3: $\sum_i m_i[\vec{\omega},\vec{r}_i,\vec{\omega}\times\vec{r}_i] = \sum_i m_i\,\vec{\omega}\cdot(\vec{r}_i\times(\vec{\omega}\times\vec{r}_i)) = \vec{\omega}\cdot\sum_i m_i\{\vec{r}_i\times(\vec{\omega}\times\vec{r}_i)\}$.)</p>
+<p>In matrix form (taking the <em>dot product with both</em> — translating the Bengali margin note):
+$$
+  T = \frac{1}{2}
+  \begin{pmatrix}\omega_x &amp; \omega_y &amp; \omega_z\end{pmatrix}
+  \begin{pmatrix}
+    I_{xx} &amp; I_{xy} &amp; I_{xz} \\
+    I_{yx} &amp; I_{yy} &amp; I_{yz} \\
+    I_{zx} &amp; I_{zy} &amp; I_{zz}
+  \end{pmatrix}
+  \begin{pmatrix}\omega_x \\ \omega_y \\ \omega_z\end{pmatrix}
+  = \frac{1}{2}\,\vec{\omega}^{\mathsf{T}} I \vec{\omega}.
+$$</p>
+        </section><section id="euler-s-equations-of-rotational-motion-and-free-symmetric-top" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Euler's Equations of Rotational Motion and Free Symmetric Top</span><a class="sec-link" href="#euler-s-equations-of-rotational-motion-and-free-symmetric-top" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span></p>
+        </section><section id="evolution-equation-describing-rotational-motion-of-a-rigid-body-euler-s-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Evolution Equation Describing Rotational Motion of a Rigid Body (Euler's Equations)</span><a class="sec-link" href="#evolution-equation-describing-rotational-motion-of-a-rigid-body-euler-s-equations" aria-label="Link to this section">#</a></h3>
+          <p>Let the $oxyz$ frame be attached to the rigid body, and let $\vec{\omega}(t) = \omega_1\hat{i} + \omega_2\hat{j} + \omega_3\hat{k}$ be the angular velocity of the rotational motion of the rigid body (with the index convention $1\equiv x$, $2\equiv y$, $3\equiv z$).</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig3.svg" alt="Body-fixed coordinate frame oxyz attached to a rigid body (Manuscript p. 4)." width="171" height="176" loading="lazy" decoding="async"><figcaption>Body-fixed coordinate frame $oxyz$ attached to a rigid body (Manuscript p. 4).</figcaption></figure>
+<p>The principle of rotational motion states that the rate of change of angular momentum equals the applied external torque $\vec{\Lambda}$:
+$$
+  \left.\frac{d\vec{\Omega}}{dt}\right|_F = \vec{\Lambda},
+$$
+where $\vec{\Omega} = I\vec{\omega}$ is the angular momentum of the rigid body due to its rotational motion and $\vec{\Lambda} = (\Lambda_1,\Lambda_2,\Lambda_3)^{\mathsf{T}}$ is the external torque applied on the body resulting in its rotational motion.</p>
+<div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+On p. 4, the manuscript initially writes $\frac{d}{dt}(I\vec{\omega}(t)) = \vec{\Lambda}$ (giving $I_{11}\dot\omega_1 + I_{12}\dot\omega_2 + I_{13}\dot\omega_3 = \Lambda_1$, etc.), which ignores the rotation of the body-fixed basis $(\hat{i},\hat{j},\hat{k})$ and is immediately superseded by the exact rotating-frame equation below (which holds for <em>any</em> rigid body with body-fixed frame $M$, not only symmetric bodies). Also the index shorthand on p. 4 reads “$3\equiv x$” by slip; it means $3\equiv z$.
+</div>
+<p>Transforming from the fixed frame ($F$) to the body-fixed moving frame ($M$):
+$$\begin{aligned}
+  \left.\frac{d\vec{\Omega}}{dt}\right|_F &amp;= \vec{\Lambda} \\
+  \implies \left.\frac{d\vec{\Omega}}{dt}\right|_M + \vec{\omega}\times\vec{\Omega} &amp;= \vec{\Lambda} \\
+  \implies \frac{d}{dt}\bigl(I\vec{\omega}(t)\bigr) + \vec{\omega}\times(I\vec{\omega}) &amp;= \vec{\Lambda}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span></p>
+<p>Choosing $oxyz$ to be the **principal axes** of the rigid body at $O$, the inertia matrix is diagonal:
+\[
+  I = \begin{pmatrix} I_1 &amp; 0 &amp; 0 \\ 0 &amp; I_2 &amp; 0 \\ 0 &amp; 0 &amp; I_3 \end{pmatrix},
+  \qquad
+  \vec{\Omega} = I\vec{\omega} = \begin{pmatrix} I_1\omega_1 \\ I_2\omega_2 \\ I_3\omega_3 \end{pmatrix}.
+\]
+The equation of motion becomes
+$$
+  \frac{d}{dt}\begin{pmatrix} I_1\omega_1 \\ I_2\omega_2 \\ I_3\omega_3 \end{pmatrix}
+  + (\omega_1\hat{i} + \omega_2\hat{j} + \omega_3\hat{k})
+    \times (I_1\omega_1\hat{i} + I_2\omega_2\hat{j} + I_3\omega_3\hat{k})
+  = \vec{\Lambda}.
+$$
+Evaluating the cross product explicitly yields
+\[
+  \frac{d}{dt}\begin{pmatrix} I_1\omega_1 \\ I_2\omega_2 \\ I_3\omega_3 \end{pmatrix}
+  + \begin{pmatrix}
+      (I_3 - I_2)\omega_2\omega_3 \\
+      (I_1 - I_3)\omega_1\omega_3 \\
+      (I_2 - I_1)\omega_1\omega_2
+    \end{pmatrix}
+  = \begin{pmatrix} \Lambda_1 \\ \Lambda_2 \\ \Lambda_3 \end{pmatrix}.
+\]
+</p><div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+In the middle column vector on p. 5, the manuscript briefly wrote a stray minus sign $-(I_2-I_1)\omega_1\omega_2$, which it correctly removes in the final boxed equations immediately below.
+</div>
+<p>Thus <strong>Euler's equations for rotational motion of a rigid body</strong> are:
+$$
+  \boxed{
+  \begin{aligned}
+    I_1\dot{\omega}_1 + (I_3 - I_2)\omega_2\omega_3 &amp;= \Lambda_1, \\
+    I_2\dot{\omega}_2 + (I_1 - I_3)\omega_1\omega_3 &amp;= \Lambda_2, \\
+    I_3\dot{\omega}_3 + (I_2 - I_1)\omega_1\omega_2 &amp;= \Lambda_3.
+  \end{aligned}}
+$$</p>
+        </section><section id="study-of-free-rotational-motion-of-a-rigid-body" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Study of Free Rotational Motion of a Rigid Body</span><a class="sec-link" href="#study-of-free-rotational-motion-of-a-rigid-body" aria-label="Link to this section">#</a></h3>
+          <p>For <strong>free rotation</strong>, there is no external force (torque): $\vec{\Lambda} = \vec{0} \implies \Lambda_1 = \Lambda_2 = \Lambda_3 = 0$. Euler's equations become
+$$\begin{aligned}
+  I_1\dot{\omega}_1 + (I_3 - I_2)\omega_2\omega_3 &amp;= 0, \\
+  I_2\dot{\omega}_2 + (I_1 - I_3)\omega_1\omega_3 &amp;= 0, \\
+  I_3\dot{\omega}_3 + (I_2 - I_1)\omega_1\omega_2 &amp;= 0.
+\end{aligned}$$</p>
+<p>If the body is <strong>symmetric about the $z$-axis</strong>, i.e. $I_1 = I_2 = I$ (say), then
+$$\begin{aligned}
+  I\dot{\omega}_1 + (I_3 - I)\omega_2\omega_3 &amp;= 0, \\
+  I\dot{\omega}_2 + (I - I_3)\omega_1\omega_3 &amp;= 0, \\
+  I_3\dot{\omega}_3 &amp;= 0.
+\end{aligned}$$
+From the third equation,
+$$
+  \boxed{\omega_3 = A \quad (\text{a constant}).}
+$$
+Substituting $\omega_3 = A$ into the first two equations gives
+$$
+  \dot{\omega}_1 = \frac{I - I_3}{I}\,A\,\omega_2
+  \qquad\text{and}\qquad
+  \dot{\omega}_2 = \frac{I_3 - I}{I}\,A\,\omega_1.
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span></p>
+<p>Let $\alpha = \dfrac{I - I_3}{I}\,A$ (note: on p. 7, $\alpha$ is reused for the angle between $\hat{k}$ and $\vec{\Omega}$; on p. 9 this precession rate is renamed $\mu = \frac{I-I_3}{I}A$). Then
+$$
+  \dot{\omega}_1 = \alpha\omega_2, \qquad \dot{\omega}_2 = -\alpha\omega_1.
+$$
+Differentiating the first equation:
+$$
+  \ddot{\omega}_1 = \alpha\dot{\omega}_2 = -\alpha^2\omega_1
+  \implies \ddot{\omega}_1 + \alpha^2\omega_1 = 0.
+$$
+The general solution is
+$$
+  \boxed{\omega_1(t) = A_1\cos\alpha t + B_1\sin\alpha t}
+  \qquad (A_1, B_1 \text{ arbitrary constants}).
+$$
+Since $\dot{\omega}_2 = -\alpha\omega_1 = -\alpha(A_1\cos\alpha t + B_1\sin\alpha t)$, integrating gives
+$$
+  \boxed{\omega_2(t) = -A_1\sin\alpha t + B_1\cos\alpha t.}
+$$</p>
+<p><strong>Initial condition:</strong> Suppose at $t=0$, $\vec{\omega}(0)$ lies in the $yz$-plane (so the $\hat{i}$-component vanishes):
+\[
+  \vec{\omega}(0) = B\hat{j} + A\hat{k}
+  \implies \omega_1(0) = 0,\quad \omega_2(0) = B.
+\]
+This yields $A_1 = 0$ and $B_1 = B$. Hence:
+$$
+  \omega_1(t) = B\sin\alpha t, \qquad \omega_2(t) = B\cos\alpha t, \qquad \omega_3(t) = A.
+$$
+Therefore,
+$$
+  \boxed{\vec{\omega}(t)
+  = B\sin\!\left(\frac{I - I_3}{I}At\right)\hat{i}
+  + B\cos\!\left(\frac{I - I_3}{I}At\right)\hat{j}
+  + A\hat{k},}
+$$
+which shows that $\vec{\omega}(t)$ describes a <strong>circle of radius $B$</strong> about the $z$-axis (the axis of symmetry of the rigid body), tracing a cone in the body frame.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig4.svg" alt="Left: Instantaneous angular velocity {}(t) in the body frame. Right: Circular precession of the tip of {}(t) of radius B at height A about {k} (Manuscript p. 6)" width="426" height="170" loading="lazy" decoding="async"><figcaption>Left: Instantaneous angular velocity $\vec{\omega}(t)$ in the body frame. Right: Circular precession of the tip of $\vec{\omega}(t)$ of radius $B$ at height $A$ about $\hat{k}$ (Manuscript p. 6).</figcaption></figure>
+<p>The angular momentum $\vec{\Omega}(t)$ due to the rotational motion is
+$$
+  \vec{\Omega}(t) = I\vec{\omega}(t)
+  = \begin{pmatrix} I &amp; 0 &amp; 0 \\ 0 &amp; I &amp; 0 \\ 0 &amp; 0 &amp; I_3 \end{pmatrix}
+    \begin{pmatrix} \omega_1(t) \\ \omega_2(t) \\ \omega_3(t) \end{pmatrix}
+  = I\omega_1(t)\hat{i} + I\omega_2(t)\hat{j} + I_3\omega_3(t)\hat{k}.
+$$
+</p><div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+The manuscript omits the unit vectors $\hat{i},\hat{j},\hat{k}$ on the last line of p. 6; they are restored above.
+</div>
+<p><strong>Question:</strong> Is $\vec{\omega}(t) \parallel \vec{\Omega}(t)$?<br>
+<strong>Answer:</strong> No, in general. Only when $I_3 = I$ (spherical top) is $\vec{\omega}(t) \parallel \vec{\Omega}(t)$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span></p>
+        </section><section id="angles-alpha-and-beta-between-the-symmetry-axis-vect-omega" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Angles $\alpha$ and $\beta$ Between the Symmetry Axis, $\vec{{}\Omega</span><a class="sec-link" href="#angles-alpha-and-beta-between-the-symmetry-axis-vect-omega" aria-label="Link to this section">#</a></h3>
+          <p>(t)$, and $\vec{\omega}(t)$</p>
+<p>Let the origins coincide ($O \equiv o$), where $oxyz$ are the principal axes of the body and $OXYZ$ is the inertial (fixed) frame of reference.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig5.svg" alt="Coincident frames OXYZ (fixed) and oxyz (principal axes), showing angles  = ({k},{}) and  = ({k},{}) (Manuscript p. 7)." width="251" height="225" loading="lazy" decoding="async"><figcaption>Coincident frames $OXYZ$ (fixed) and $oxyz$ (principal axes), showing angles $\alpha = \angle(\hat{k},\vec{\Omega})$ and $\beta = \angle(\hat{k},\vec{\omega})$ (Manuscript p. 7).</figcaption></figure>
+<p>From $\left.\frac{d\vec{\Omega}}{dt}\right|_F = \vec{\Lambda}$ and $\left.\frac{d\vec{\Omega}}{dt}\right|_M + \vec{\omega}\times\vec{\Omega} = \vec{\Lambda}$, setting $\vec{\Lambda} = \vec{0}$ gave:
+$$\begin{aligned}
+  \dot{\omega}_1(t) &amp;= \frac{I - I_3}{I}\,A\omega_2, &amp;
+  \dot{\omega}_2(t) &amp;= \frac{I_3 - I}{I}\,A\omega_1, &amp;
+  \omega_3(t) &amp;= A,
+\end{aligned}$$
+and therefore
+$$
+  \vec{\omega}(t)
+  = B\sin\!\left(\frac{I-I_3}{I}At\right)\hat{i}
+  + B\cos\!\left(\frac{I-I_3}{I}At\right)\hat{j}
+  + A\hat{k}, \tag{1}
+$$
+with $\omega_1^2(t) + \omega_2^2(t) = B^2$. The angular momentum in the moving frame is
+$$
+  \vec{\Omega}(t)\big|_M = I\vec{\omega}
+  = IB\sin\!\left(\frac{I-I_3}{I}At\right)\hat{i}
+  + IB\cos\!\left(\frac{I-I_3}{I}At\right)\hat{j}
+  + I_3 A\hat{k}. \tag{2}
+$$
+Meanwhile, in the fixed (inertial) frame, since the external torque vanishes:
+$$
+  \left.\frac{d\vec{\Omega}}{dt}\right|_F = \vec{0}
+  \implies \vec{\Omega}(t)\big|_F = \text{constant} = \vec{\Omega}\big|_F.
+$$</p>
+<p>Let $\alpha$ and $\beta$ be the angles between the axis of symmetry of the body (i.e., the $z$-axis, $\hat{k}$) and $\vec{\Omega}$ and $\vec{\omega}$, respectively. Using $\vec{A}\cdot\vec{B} = |\vec{A}||\vec{B}|\cos\theta$:
+$$\begin{aligned}
+  \hat{k}\cdot\vec{\Omega} &amp;= |\vec{\Omega}|\cos\alpha
+  \implies \sqrt{I^2 B^2 + I_3^2 A^2}\,\cos\alpha = I_3 A, \\
+  \hat{k}\cdot\vec{\omega} &amp;= |\vec{\omega}|\cos\beta
+  \implies \sqrt{B^2 + A^2}\,\cos\beta = A.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span></p>
+<p>Hence from (1) and (2):
+$$\begin{aligned}
+  \cos\alpha &amp;= \frac{I_3 A}{\sqrt{I^2 B^2 + (I_3 A)^2}}, &amp;
+  \sin\alpha &amp;= \frac{IB}{\sqrt{I^2 B^2 + (I_3 A)^2}}, \\
+  \cos\beta  &amp;= \frac{A}{\sqrt{B^2 + A^2}}, &amp;
+  \sin\beta  &amp;= \frac{B}{\sqrt{B^2 + A^2}}.
+\end{aligned}$$
+Dividing gives
+$$
+  \tan\alpha = \frac{IB}{I_3 A}, \qquad \tan\beta = \frac{B}{A},
+$$
+and therefore the fundamental ratio is
+$$
+  \boxed{\frac{\tan\alpha}{\tan\beta} = \frac{I}{I_3}}
+  \qquad\Bigl(\frac{\text{moment of inertia \emph{perpendicular to} the axis of symmetry}}{\text{moment of inertia \emph{about} the axis of symmetry}}\Bigr).
+$$
+*(The wording above translates the Bengali margin annotations on p. 8: “perpendicular to / about the axis of symmetry”.)*</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig6.svg" alt="Comparison of prolate (I_3 &amp;lt; I,  &amp;gt; ) and oblate (I_3 &amp;gt; I,  &amp;lt; ) symmetric rigid bodies (Manuscript p. 8)." width="564" height="177" loading="lazy" decoding="async"><figcaption>Comparison of prolate ($I_3 &lt; I$, $\alpha &gt; \beta$) and oblate ($I_3 &gt; I$, $\alpha &lt; \beta$) symmetric rigid bodies (Manuscript p. 8).</figcaption></figure>
+<div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+Next to the cylinder and disc sketches on p. 8, the manuscript jots down $\frac{Ma^2}{3}$ (which is the standard moment of inertia of a thin uniform rod of half-length $a$ about a perpendicular axis through its centre; for a uniform solid cylinder of mass $M$, radius $R$, and length $L$, the exact principal moments are $I_3 = \frac{1}{2}MR^2$ and $I = \frac{1}{4}MR^2 + \frac{1}{12}ML^2$). The qualitative conclusion ($I_3 &lt; I$ for slender/prolate bodies, $I_3 &gt; I$ for flat/oblate bodies) holds identically.
+</div>
+<p>Because $\tan x$ is strictly monotonically increasing on $(0,\frac{\pi}{2})$:</p>
+<ul class="note-list"><li><strong>Oblate body ($I_3 &gt; I$):</strong> $\dfrac{I}{I_3} &lt; 1 \implies \tan\alpha &lt; \tan\beta \implies \alpha &lt; \beta$.</li><li><strong>Prolate body ($I_3 &lt; I$):</strong> $\dfrac{I}{I_3} &gt; 1 \implies \tan\alpha &gt; \tan\beta \implies \alpha &gt; \beta$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig7.svg" alt="Monotonicity of  x and vector angle ordering for an oblate body ( &amp;lt; ; manuscript margin writes &amp;ldquo; &amp;lt; b&amp;rdquo; by slip) (Manuscript p. 8)." width="454" height="176" loading="lazy" decoding="async"><figcaption>Monotonicity of $\tan x$ and vector angle ordering for an oblate body ($\alpha &lt; \beta$; manuscript margin writes “$\alpha &lt; b$” by slip) (Manuscript p. 8).</figcaption></figure>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span></p>
+        </section><section id="coplanarity-of-uvec-k" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Coplanarity of $\hat{{}k</span><a class="sec-link" href="#coplanarity-of-uvec-k" aria-label="Link to this section">#</a></h3>
+          <p>$, $\vec{\omega}(t)$, and $\vec{\Omega}(t)$</p>
+<div class="thm-box"><strong>Theorem.</strong> Show that $\hat{k}$ (the axis of symmetry of a symmetric rigid body), $\vec{\omega}(t)$, and $\vec{\Omega}(t)$ are coplanar throughout the motion, i.e.,
+\[
+  \bigl[\hat{k},\;\vec{\omega}(t),\;\vec{\Omega}(t)\bigr] = 0.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\mu = \dfrac{I - I_3}{I}\,A$. In the body-fixed principal frame $oxyz$:
+$$\begin{aligned}
+  \hat{k} &amp;= (0,\; 0,\; 1), \\
+  \vec{\omega}(t) &amp;= (B\sin\mu t,\; B\cos\mu t,\; A), \\
+  \vec{\Omega}(t) &amp;= (IB\sin\mu t,\; IB\cos\mu t,\; I_3 A).
+\end{aligned}$$
+Evaluating the scalar triple product:
+$$
+  \bigl[\hat{k},\;\vec{\omega}(t),\;\vec{\Omega}(t)\bigr]
+  = \begin{vmatrix}
+      0 &amp; 0 &amp; 1 \\
+      B\sin\mu t &amp; B\cos\mu t &amp; A \\
+      IB\sin\mu t &amp; IB\cos\mu t &amp; I_3 A
+    \end{vmatrix}
+  = B^2 I\sin\mu t\cos\mu t - B^2 I\cos\mu t\sin\mu t = 0.
+$$
+Hence $\hat{k}$, $\vec{\omega}(t)$, and $\vec{\Omega}(t)$ remain coplanar throughout the motion. <span class="qed">□</span></div>
+<p>Summary of frames and angles:</p>
+<ul class="note-list"><li>$OXYZ$: frame fixed in space (inertial).</li><li>$oxyz$: frame fixed in the body (principal axes at $O$ with $oz$ as the axis of symmetry).</li><li>$\alpha = \angle(\hat{k}, \vec{\Omega}(t))$, $\beta = \angle(\hat{k}, \vec{\omega}(t))$.</li><li>For $I_3 &lt; I$ (prolate): $\tan\beta &lt; \tan\alpha \implies \beta &lt; \alpha$.</li><li>For $I_3 &gt; I$ (oblate): $\tan\beta &gt; \tan\alpha \implies \beta &gt; \alpha$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig8.svg" alt="Relative orientation of {k}, {}(t), and {}(t) in the body frame oxyz for prolate ( &amp;lt; ) and oblate ( &amp;gt; ) bodies, and their circular locus cones (Manuscript" width="596" height="173" loading="lazy" decoding="async"><figcaption>Relative orientation of $\hat{k}$, $\vec{\omega}(t)$, and $\vec{\Omega}(t)$ in the body frame $oxyz$ for prolate ($\beta &lt; \alpha$) and oblate ($\beta &gt; \alpha$) bodies, and their circular locus cones (Manuscript p. 9).</figcaption></figure>
+<p>In the <strong>fixed frame</strong> $OXYZ$, for free rotation:
+\[
+  \left.\frac{d\vec{\Omega}}{dt}\right|_F = \vec{0}
+  \implies \vec{\Omega}(t) = \text{constant vector}.
+\]
+</p><div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+The small margin box on p. 9 writes “Poiso vector” for <em>position vector</em> (of a point), contrasting it with a free vector (a directed line segment).
+</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
+        </section><section id="body-cone-and-space-cone-geometry" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Body Cone and Space Cone Geometry</span><a class="sec-link" href="#body-cone-and-space-cone-geometry" aria-label="Link to this section">#</a></h3>
+          <p>Since $[\hat{k},\,\vec{\omega}(t),\,\vec{\Omega}(t)] = 0$, the three vectors $\hat{k}$, $\vec{\omega}(t)$, and $\vec{\Omega}(t)$ lie in a single plane throughout the motion.</p>
+<div class="thm-box"><strong>Definition (Body Cone and Space Cone).</strong> 
+
+
+<ul class="note-list"><li>The cone described by the angular velocity $\vec{\omega}(t)$ with $\hat{k}$ (the axis of symmetry of the rigid body) as its axis is known as the <strong>body cone</strong>.</li><li>The cone described by the angular velocity $\vec{\omega}(t)$ with $\vec{\Omega}$ (fixed in $OXYZ$) as its axis is known as the <strong>space cone</strong>.</li></ul></div>
+<p>*(Margin note on p. 10: “can take any value” — referring to the orientation angle $\alpha$ / $\beta$ of the symmetry axis relative to the cone.)*</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig9.svg" alt="Relative geometry of the body cone and space cone for I_3 &amp;lt; I (prolate) and I_3 &amp;gt; I (oblate) symmetric tops (Manuscript p. 10)." width="440" height="359" loading="lazy" decoding="async"><figcaption>Relative geometry of the body cone and space cone for $I_3 &lt; I$ (prolate) and $I_3 &gt; I$ (oblate) symmetric tops (Manuscript p. 10).</figcaption></figure>
+<ul class="note-list"><li>For <strong>$I_3 &lt; I$</strong>: The space cone is described by $\vec{\omega}(t)$ <em>outside</em> the body cone, which is described by $\vec{\omega}(t)$ with $z$ ($\hat{k}$) as its axis.</li><li>For <strong>$I_3 &gt; I$</strong>: When $\vec{\Omega}(t)$ is fixed, $\vec{\omega}(t)$ describes the space cone with $\vec{\Omega}(t)$ as its fixed axis <em>inside</em> the body cone, which is described by $\vec{\omega}(t)$ with $z$ ($\hat{k}$) as its axis.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span></p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig10.svg" alt="Physical picture of free rotational precession of the Earth and an oblate symmetric body (Manuscript p. 11)." width="424" height="136" loading="lazy" decoding="async"><figcaption>Physical picture of free rotational precession of the Earth and an oblate symmetric body (Manuscript p. 11).</figcaption></figure>
+<p>Recall:
+$$\begin{aligned}
+  \vec{\omega}(t) &amp;= B\sin\!\left(\frac{I-I_3}{I}At\right)\hat{i}
+                    + B\cos\!\left(\frac{I-I_3}{I}At\right)\hat{j} + A\hat{k}, \\
+  \vec{\Omega}(t) &amp;= IB\sin\!\left(\frac{I-I_3}{I}At\right)\hat{i}
+                    + IB\cos\!\left(\frac{I-I_3}{I}At\right)\hat{j} + I_3 A\hat{k}.
+\end{aligned}$$</p>
+<p><strong>Applications:</strong> Rotation of the Earth about an axis passing through the north and south poles; <em>spinning top (lattu), missile</em> *(translated from Bengali margin note)*.</p>
+        </section><section id="euler-angles-texorpdfstring-phithetapsi" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Euler Angles ($\phi,\theta,\psi$</span><a class="sec-link" href="#euler-angles-texorpdfstring-phithetapsi" aria-label="Link to this section">#</a></h2>
+          <p>phi, theta, psi) and Rotation Matrices</p>
+        </section><section id="motion-of-a-heavy-top-three-types-of-motion" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Motion of a Heavy Top: Three Types of Motion</span><a class="sec-link" href="#motion-of-a-heavy-top-three-types-of-motion" aria-label="Link to this section">#</a></h3>
+          <p>During the rotational motion of a heavy top (*lattu*, where the axis of symmetry of a rigid body rotates about a fixed point — translated from Bengali margin note), three types of rotational motion occur:</p>
+<ol class="note-list"><li><strong>Precessional motion</strong> (axis of symmetry sweeps out a cone about the vertical),</li><li><strong>Nutational motion</strong> (oscillation/nodding of the inclination angle $\theta$),</li><li><strong>Spin</strong> (rotation about the body's axis of symmetry).</li></ol>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig11.svg" alt="The three fundamental motions of a heavy symmetric top: precession, nutation, and spin (Manuscript p. 11)." width="510" height="123" loading="lazy" decoding="async"><figcaption>The three fundamental motions of a heavy symmetric top: precession, nutation, and spin (Manuscript p. 11).</figcaption></figure>
+        </section><section id="first-rotation-precession-angle-phi-about-uvec-k" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">First Rotation: Precession Angle $\phi$ About $\hat{{}K</span><a class="sec-link" href="#first-rotation-precession-angle-phi-about-uvec-k" aria-label="Link to this section">#</a></h3>
+          <p>$</p>
+<p>Let $(\hat{I},\hat{J},\hat{K})$ be unit vectors along the fixed frame $OXYZ$, and $(\hat{i}_1,\hat{j}_1,\hat{k}_1)$ be unit vectors along the first rotated frame $Ox^1y^1z^1$ obtained by a rotation through angle $\phi$ about the $Z$-axis ($\hat{K}$):
+$$\begin{aligned}
+  \hat{k}_1 &amp;= \hat{K}, \\
+  \hat{i}_1 &amp;= \hat{I}\cos\phi + \hat{J}\sin\phi + 0\cdot\hat{K}, \\
+  \hat{j}_1 &amp;= -\hat{I}\sin\phi + \hat{J}\cos\phi + 0\cdot\hat{K}.
+\end{aligned}$$
+In matrix form (and its orthogonal inverse):
+$$
+  \begin{pmatrix}\hat{i}_1 \\ \hat{j}_1 \\ \hat{k}_1\end{pmatrix}
+  = \begin{pmatrix}
+      \cos\phi &amp; \sin\phi &amp; 0 \\
+      -\sin\phi &amp; \cos\phi &amp; 0 \\
+      0 &amp; 0 &amp; 1
+    \end{pmatrix}
+    \begin{pmatrix}\hat{I} \\ \hat{J} \\ \hat{K}\end{pmatrix};
+  \qquad
+  \begin{pmatrix}\hat{I} \\ \hat{J} \\ \hat{K}\end{pmatrix}
+  = \begin{pmatrix}
+      \cos\phi &amp; -\sin\phi &amp; 0 \\
+      \sin\phi &amp; \cos\phi &amp; 0 \\
+      0 &amp; 0 &amp; 1
+    \end{pmatrix}
+    \begin{pmatrix}\hat{i}_1 \\ \hat{j}_1 \\ \hat{k}_1\end{pmatrix}.
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span></p>
+        </section><section id="second-and-third-rotations-nutation-angle-theta-and-spin-angle-psi" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Second and Third Rotations: Nutation Angle $\theta$ and Spin Angle $\psi$</span><a class="sec-link" href="#second-and-third-rotations-nutation-angle-theta-and-spin-angle-psi" aria-label="Link to this section">#</a></h3>
+          <p>Let $(\hat{i}_2,\hat{j}_2,\hat{k}_2)$ be unit vectors along $Ox^2y^2z^2$, obtained by rotating $Ox^1y^1z^1$ through angle $\theta$ about $\hat{i}_1$ (the line of nodes, $x^1 = x^2$):
+$$\begin{aligned}
+  \hat{i}_2 &amp;= \hat{i}_1, \\
+  \hat{j}_2 &amp;= \hat{j}_1\cos\theta + \hat{k}_1\sin\theta, \\
+  \hat{k}_2 &amp;= -\hat{j}_1\sin\theta + \hat{k}_1\cos\theta.
+\end{aligned}$$</p>
+<p>Let $(\hat{i}_3,\hat{j}_3,\hat{k}_3)$ be unit vectors along the final body-fixed frame $Ox^3y^3z^3$, obtained by rotating $Ox^2y^2z^2$ through angle $\psi$ about $\hat{k}_2$ ($z^2 = z^3$):
+$$\begin{aligned}
+  \hat{i}_3 &amp;= \hat{i}_2\cos\psi + \hat{j}_2\sin\psi, \\
+  \hat{j}_3 &amp;= -\hat{i}_2\sin\psi + \hat{j}_2\cos\psi, \\
+  \hat{k}_3 &amp;= \hat{k}_2.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig12.svg" alt="Successive Euler angle rotations:  about {i}_1 (left) and the combined frames OXYZ {} Ox^1y^1z^1 {} Ox^2y^2z^2 {} Ox^3y^3z^3 (right) (Manuscript pp. 11&amp;ndash;12" width="471" height="221" loading="lazy" decoding="async"><figcaption>Successive Euler angle rotations: $\theta$ about $\hat{i}_1$ (left) and the combined frames $OXYZ \xrightarrow{\phi} Ox^1y^1z^1 \xrightarrow{\theta} Ox^2y^2z^2 \xrightarrow{\psi} Ox^3y^3z^3$ (right) (Manuscript pp. 11–12).</figcaption></figure>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span></p>
+        </section><section id="summary-of-the-three-successive-euler-rotations-phithetapsi" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Summary of the Three Successive Euler Rotations $(\phi, \theta, \psi)$</span><a class="sec-link" href="#summary-of-the-three-successive-euler-rotations-phithetapsi" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>$\phi$: Rotation about $\hat{K}$ with angular velocity $\dot{\phi}$; new unit vectors $(\hat{i}_1, \hat{j}_1, \hat{k}_1)$.</li><li>$\theta$: Rotation about $\hat{i}_1$ with angular velocity $\dot{\theta}$; new unit vectors $(\hat{i}_2, \hat{j}_2, \hat{k}_2)$.</li><li>$\psi$: Rotation about $\hat{k}_2$ with angular velocity $\dot{\psi}$; new unit vectors $(\hat{i}_3, \hat{j}_3, \hat{k}_3)$.</li></ol>
+<p>The corresponding elementary angular velocity vectors expressed in their respective frames are:
+$$\begin{aligned}
+  \vec{\omega}_1\big|_{OXYZ} &amp;= \dot{\phi}\,\hat{K}, \\
+  \vec{\omega}_2\big|_{Ox^1y^1z^1} &amp;= \dot{\theta}\,\hat{i}_1 = \dot{\theta}(\hat{I}\cos\phi + \hat{J}\sin\phi), \\
+  \vec{\omega}_3\big|_{Ox^3y^3z^3} &amp;= \dot{\psi}\,\hat{k}_3
+  = \dot{\psi}(\sin\theta\sin\phi\,\hat{I} - \sin\theta\cos\phi\,\hat{J} + \cos\theta\,\hat{K}).
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig13.svg" alt="Euler angles (, , ) and their corresponding angular velocities {}, {}, {} about {K}, {i}_1, {k}_2 (Manuscript p. 13)." width="238" height="256" loading="lazy" decoding="async"><figcaption>Euler angles $(\phi, \theta, \psi)$ and their corresponding angular velocities $\dot{\phi}, \dot{\theta}, \dot{\psi}$ about $\hat{K}, \hat{i}_1, \hat{k}_2$ (Manuscript p. 13).</figcaption></figure>
+<p>The three successive orthogonal transformation matrices are:
+$$\begin{aligned}
+  \begin{pmatrix}\hat{i}_1 \\ \hat{j}_1 \\ \hat{k}_1\end{pmatrix}
+  &amp;= \begin{pmatrix}
+       \cos\phi &amp; \sin\phi &amp; 0 \\
+       -\sin\phi &amp; \cos\phi &amp; 0 \\
+       0 &amp; 0 &amp; 1
+     \end{pmatrix}
+     \begin{pmatrix}\hat{I} \\ \hat{J} \\ \hat{K}\end{pmatrix}, \\
+  \begin{pmatrix}\hat{i}_2 \\ \hat{j}_2 \\ \hat{k}_2\end{pmatrix}
+  &amp;= \begin{pmatrix}
+       1 &amp; 0 &amp; 0 \\
+       0 &amp; \cos\theta &amp; \sin\theta \\
+       0 &amp; -\sin\theta &amp; \cos\theta
+     \end{pmatrix}
+     \begin{pmatrix}\hat{i}_1 \\ \hat{j}_1 \\ \hat{k}_1\end{pmatrix}, \\
+  \begin{pmatrix}\hat{i}_3 \\ \hat{j}_3 \\ \hat{k}_3\end{pmatrix}
+  &amp;= \begin{pmatrix}
+       \cos\psi &amp; \sin\psi &amp; 0 \\
+       -\sin\psi &amp; \cos\psi &amp; 0 \\
+       0 &amp; 0 &amp; 1
+     \end{pmatrix}
+     \begin{pmatrix}\hat{i}_2 \\ \hat{j}_2 \\ \hat{k}_2\end{pmatrix}.
+\end{aligned}$$</p>
+<p>Composing all three rotations:
+$$\begin{aligned}
+  \begin{pmatrix}\hat{i}_3 \\ \hat{j}_3 \\ \hat{k}_3\end{pmatrix}
+  &amp;= \begin{pmatrix}
+       \cos\psi &amp; \sin\psi &amp; 0 \\
+       -\sin\psi &amp; \cos\psi &amp; 0 \\
+       0 &amp; 0 &amp; 1
+     \end{pmatrix}
+     \begin{pmatrix}
+       1 &amp; 0 &amp; 0 \\
+       0 &amp; \cos\theta &amp; \sin\theta \\
+       0 &amp; -\sin\theta &amp; \cos\theta
+     \end{pmatrix}
+     \begin{pmatrix}
+       \cos\phi &amp; \sin\phi &amp; 0 \\
+       -\sin\phi &amp; \cos\phi &amp; 0 \\
+       0 &amp; 0 &amp; 1
+     \end{pmatrix}
+     \begin{pmatrix}\hat{I} \\ \hat{J} \\ \hat{K}\end{pmatrix} \\
+  &amp;= \begin{pmatrix}
+       \cos\psi &amp; \sin\psi &amp; 0 \\
+       -\sin\psi &amp; \cos\psi &amp; 0 \\
+       0 &amp; 0 &amp; 1
+     \end{pmatrix}
+     \begin{pmatrix}
+       \hat{I}\cos\phi + \hat{J}\sin\phi \\
+       -\hat{I}\sin\phi\cos\theta + \hat{J}\cos\phi\cos\theta + \hat{K}\sin\theta \\
+       \hat{I}\sin\theta\sin\phi - \hat{J}\sin\theta\cos\phi + \hat{K}\cos\theta
+     \end{pmatrix}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span></p>
+<p>Multiplying out gives the full transformation of the body-fixed basis $(\hat{i}_3,\hat{j}_3,\hat{k}_3)$ in terms of $(\hat{I},\hat{J},\hat{K})$:
+$$\begin{aligned}
+  \hat{i}_3 &amp;= (\cos\psi\cos\phi - \sin\psi\sin\phi\cos\theta)\hat{I}
+              + (\cos\psi\sin\phi + \sin\psi\cos\phi\cos\theta)\hat{J}
+              + (\sin\psi\sin\theta)\hat{K}, \\
+  \hat{j}_3 &amp;= (-\sin\psi\cos\phi - \cos\psi\sin\phi\cos\theta)\hat{I}
+              + (-\sin\psi\sin\phi + \cos\psi\cos\phi\cos\theta)\hat{J}
+              + (\cos\psi\sin\theta)\hat{K}, \\
+  \hat{k}_3 &amp;= (\sin\theta\sin\phi)\hat{I}
+              + (-\sin\theta\cos\phi)\hat{J}
+              + (\cos\theta)\hat{K}.
+\end{aligned}$$</p>
+<div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+On p. 14, the manuscript extracts $\hat{k}_3 = (-\sin\theta\sin\phi)\hat{I} + (-\sin\theta\cos\phi)\hat{J} + (\cos\theta)\hat{K}$ with an extra minus sign on the $\hat{I}$ term (and carries it into the next line for $\vec{\omega}_1$). Directly from the third row of the product on p. 13, the exact component is $+\sin\theta\sin\phi\,\hat{I} - \sin\theta\cos\phi\,\hat{J} + \cos\theta\,\hat{K}$. Note that expressing $\hat{K}$ in the body frame $(\hat{i}_3,\hat{j}_3,\hat{k}_3)$ gives the <em>transpose</em> (third column of the combined matrix):
+\[
+  \hat{K} = \sin\theta\sin\psi\,\hat{i}_3 + \sin\theta\cos\psi\,\hat{j}_3 + \cos\theta\,\hat{k}_3,
+\]
+which matches the manuscript's final formula for $\vec{\omega}_1|_{Ox^3y^3z^3}$ at the bottom of p. 14!
+</div>
+<p>Using the inverse rotation ($\theta \to -\theta$ and $\psi \to -\psi$) to express $(\hat{i}_1,\hat{j}_1,\hat{k}_1)$ in terms of $(\hat{i}_3,\hat{j}_3,\hat{k}_3)$:
+$$\begin{aligned}
+  \begin{pmatrix}\hat{i}_1 \\ \hat{j}_1 \\ \hat{k}_1\end{pmatrix}
+  &amp;= \begin{pmatrix}
+       1 &amp; 0 &amp; 0 \\
+       0 &amp; \cos\theta &amp; -\sin\theta \\
+       0 &amp; \sin\theta &amp; \cos\theta
+     \end{pmatrix}
+     \begin{pmatrix}
+       \cos\psi &amp; -\sin\psi &amp; 0 \\
+       \sin\psi &amp; \cos\psi &amp; 0 \\
+       0 &amp; 0 &amp; 1
+     \end{pmatrix}
+     \begin{pmatrix}\hat{i}_3 \\ \hat{j}_3 \\ \hat{k}_3\end{pmatrix}.
+\end{aligned}$$
+Therefore,
+$$
+  \hat{i}_1 = \cos\psi\,\hat{i}_3 - \sin\psi\,\hat{j}_3.
+$$
+*(Margin note on p. 14: “rotation w.r.t. $Ox^2y^2z^2$ is taking place with respect to the angular velocity”.)*</p>
+<p>Hence, expressed in the body-fixed frame $Ox^3y^3z^3$:
+$$\begin{aligned}
+  \vec{\omega}_1\big|_{Ox^3y^3z^3}
+    &amp;= \dot{\phi}\bigl(\sin\theta\sin\psi\,\hat{i}_3 + \sin\theta\cos\psi\,\hat{j}_3 + \cos\theta\,\hat{k}_3\bigr), \\
+  \vec{\omega}_2\big|_{Ox^3y^3z^3}
+    &amp;= \dot{\theta}\bigl(\cos\psi\,\hat{i}_3 - \sin\psi\,\hat{j}_3\bigr), \\
+  \vec{\omega}_3\big|_{Ox^3y^3z^3}
+    &amp;= \dot{\psi}\,\hat{k}_3.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span></p>
+        </section><section id="theorem-of-addition-of-angular-velocities" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.5</span> <span class="sec-title">Theorem of Addition of Angular Velocities</span><a class="sec-link" href="#theorem-of-addition-of-angular-velocities" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Addition of Angular Velocities).</strong> If a frame $S_2$ has an angular velocity $\vec{\omega}_2$ with respect to a frame $S_1$ having a common origin, and frame $S_1$ has angular velocity $\vec{\omega}_1$ with respect to a frame $S$ having the same origin, then the angular velocity $\vec{\omega}$ of frame $S_2$ with respect to $S$ is $\vec{\omega} = \vec{\omega}_1 + \vec{\omega}_2$.</div>
+<p>Applying this to the three Euler rotations:
+$$\begin{aligned}
+  \vec{\omega}\big|_{Ox^3y^3z^3}
+  &amp;= \vec{\omega}_1 + \vec{\omega}_2 + \vec{\omega}_3 \\
+  &amp;= \dot{\phi}\bigl(\sin\theta\sin\psi\,\hat{i}_3 + \sin\theta\cos\psi\,\hat{j}_3 + \cos\theta\,\hat{k}_3\bigr)
+   + \dot{\theta}\bigl(\cos\psi\,\hat{i}_3 - \sin\psi\,\hat{j}_3\bigr)
+   + \dot{\psi}\,\hat{k}_3 \\
+  &amp;= (\dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi)\hat{i}_3
+   + (\dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi)\hat{j}_3
+   + (\dot{\phi}\cos\theta + \dot{\psi})\hat{k}_3 \\
+  &amp;= \omega_{x^3}\hat{i}_3 + \omega_{y^3}\hat{j}_3 + \omega_{z^3}\hat{k}_3.
+\end{aligned}$$
+Thus:
+$$
+  \boxed{
+  \begin{pmatrix}\omega_{x^3} \\ \omega_{y^3} \\ \omega_{z^3}\end{pmatrix}
+  = \begin{pmatrix}
+      \dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi \\
+      \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi \\
+      \dot{\phi}\cos\theta + \dot{\psi}
+    \end{pmatrix}.}
+$$</p>
+<div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+On p. 15 (and in the first two matrix expressions on p. 16), the manuscript accidentally writes $\cos\theta\,\dot{\theta} + \dot{\psi}$ instead of $\cos\theta\,\dot{\phi} + \dot{\psi}$ for $\omega_{z^3}$ (and labels the third component $\omega_{x^3}$ once by slip). On p. 16 (bottom line) and p. 17, the manuscript uses the correct expression $\cos\theta\,\dot{\phi} + \dot{\psi}$.
+</div>
+<p>Now consider the rotational motion of a symmetric rigid body with its axis of symmetry along the $z^3$-axis and any two orthogonal principal axes as $x^3$ and $y^3$ (so $I_1 = I_2 = I$).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span></p>
+        </section><section id="angular-momentum-and-kinetic-energy-in-terms-of-euler-angles" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.6</span> <span class="sec-title">Angular Momentum and Kinetic Energy in Terms of Euler Angles</span><a class="sec-link" href="#angular-momentum-and-kinetic-energy-in-terms-of-euler-angles" aria-label="Link to this section">#</a></h3>
+          <p>The angular momentum due to the rotation $(\phi,\theta,\psi)$ is
+$$
+  \vec{\Omega}
+  = \begin{pmatrix} I &amp; 0 &amp; 0 \\ 0 &amp; I &amp; 0 \\ 0 &amp; 0 &amp; I_3 \end{pmatrix}
+    \begin{pmatrix}\omega_{x^3} \\ \omega_{y^3} \\ \omega_{z^3}\end{pmatrix}
+  = \begin{pmatrix} I &amp; 0 &amp; 0 \\ 0 &amp; I &amp; 0 \\ 0 &amp; 0 &amp; I_3 \end{pmatrix}
+    \begin{pmatrix}
+      \dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi \\
+      \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi \\
+      \dot{\phi}\cos\theta + \dot{\psi}
+    \end{pmatrix}.
+$$
+This gives the angular momentum in terms of Euler's angles and their time derivatives.</p>
+<p>The rotational kinetic energy $T = \frac{1}{2}\vec{\omega}^{\mathsf{T}} I \vec{\omega}$ is:
+$$\begin{aligned}
+  T(\phi,\theta,\psi,\dot{\phi},\dot{\theta},\dot{\psi})
+  &amp;= \frac{1}{2}\,I\Bigl[(\dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi)^2
+     + (\dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi)^2\Bigr] \\
+  &amp;\quad + \frac{1}{2}\,I_3(\dot{\phi}\cos\theta + \dot{\psi})^2.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span></p>
+<p>Expanding the squares and using $\sin^2\psi + \cos^2\psi = 1$ (the cross terms $\pm 2\dot{\phi}\dot{\theta}\sin\theta\sin\psi\cos\psi$ cancel):
+$$
+  \boxed{
+  T = \frac{1}{2}\,I\bigl(\dot{\phi}^2\sin^2\theta + \dot{\theta}^2\bigr)
+    + \frac{1}{2}\,I_3\bigl(\dot{\phi}\cos\theta + \dot{\psi}\bigr)^2.}
+$$</p>
+        </section><section id="motion-of-a-heavy-symmetric-top" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Motion of a Heavy Symmetric Top</span><a class="sec-link" href="#motion-of-a-heavy-symmetric-top" aria-label="Link to this section">#</a></h2>
+          <p>Let $O$ be the fixed point on the axis of symmetry of the symmetric rigid body (heavy top) about which the body is rotating.</p>
+<p>Let $oxyz$ be the reference frame fixed in the body *before the spin rotation $\psi$* *(translated from Bengali margin note: “form before $\psi$ rotation”)*, such that $oz$ is the axis of symmetry and $oy$, $OZ$, and $oz$ are coplanar throughout the motion.</p>
+<p>Let $\dot{\psi} = s$ be the **spin** of the body about its axis of symmetry $oz$.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig14.svg" alt="Heavy symmetric top with fixed point O, centre of gravity at distance l from O, spin s = {}, and reference frame oxyz before the  rotation (Manuscript p. 17)." width="289" height="223" loading="lazy" decoding="async"><figcaption>Heavy symmetric top with fixed point $O$, centre of gravity at distance $l$ from $O$, spin $s = \dot{\psi}$, and reference frame $oxyz$ before the $\psi$ rotation (Manuscript p. 17).</figcaption></figure>
+<p>Then:</p>
+<ul class="note-list"><li>Angular velocity of the frame $oxyz$ (excluding spin):
+    \[
+      \vec{\omega}(t) = \omega_1(t)\hat{i} + \omega_2(t)\hat{j} + \omega_3(t)\hat{k}.
+    \]</li><li>Total angular momentum $\vec{\Omega}(t)$ of the body:
+    $$
+      \boxed{\vec{\Omega}(t) = I\bigl(\omega_1(t)\hat{i} + \omega_2(t)\hat{j}\bigr)
+             + I_3\bigl(\omega_3(t) + s\bigr)\hat{k}.}
+    $$</li><li>Force $\vec{F} = \text{weight } mg$ acting vertically downwards at the centre of gravity (C.G.) of the top.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span></p>
+<p>Assume that the C.G. is at a distance $l$ from the fixed point $O$, so $\vec{r} = l\hat{k}$.</p>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig15.svg" alt="Decomposition of the gravitational force {F} = -mg\,{j} - mg\,{k} in the coplanar OZyz plane (Manuscript p. 18; Bengali margin note translated)." width="335" height="181" loading="lazy" decoding="async"><figcaption>Decomposition of the gravitational force $\vec{F} = -mg\sin\theta\,\hat{j} - mg\cos\theta\,\hat{k}$ in the coplanar $OZyz$ plane (Manuscript p. 18; Bengali margin note translated).</figcaption></figure>
+<p>The gravitational force in the $oxyz$ frame is
+\[
+  \vec{F} = 0\cdot\hat{i} - mg\sin\theta\,\hat{j} - mg\cos\theta\,\hat{k}.
+\]
+The torque about $O$ is
+$$
+  \vec{\Lambda} = \vec{r}\times\vec{F}
+  = l\hat{k}\times(-mg\sin\theta\,\hat{j} - mg\cos\theta\,\hat{k})
+  = mgl\sin\theta\,\hat{i}.
+$$
+</p><div class="thm-box thm-clerical"><strong>Transcription note.</strong> 
+In the first line of the torque computation on p. 18, the manuscript momentarily writes $+mg\sin\theta\,\hat{j}$, then switches to $-mg\sin\theta\,\hat{j}$ on the next line (matching $\vec{F}$ and $\hat{k}\times(-\hat{j})=+\hat{i}$), obtaining the correct torque $\vec{\Lambda} = mgl\sin\theta\,\hat{i}$.
+</div>
+<p>The equation of motion is $\left.\dfrac{d\vec{\Omega}}{dt}\right|_F = \vec{\Lambda}$, i.e.,
+$$
+  \left.\frac{d\vec{\Omega}}{dt}\right|_M + \vec{\omega}\times\vec{\Omega} = \vec{\Lambda}.
+$$
+Substituting $\vec{\omega}$ and $\vec{\Omega}$:
+$$\begin{aligned}
+  I\dot{\omega}_1\hat{i} + I\dot{\omega}_2\hat{j} + I_3(\dot{\omega}_3 + \dot{s})\hat{k}
+  + (\omega_1\hat{i} + \omega_2\hat{j} + \omega_3\hat{k})
+    \times \bigl[I\omega_1\hat{i} + I\omega_2\hat{j} + I_3(\omega_3 + s)\hat{k}\bigr]
+  = mgl\sin\theta\,\hat{i}.
+\end{aligned}$$
+Equating the $\hat{i}$, $\hat{j}$, and $\hat{k}$ components:
+$$\begin{aligned}
+  \hat{i}\text{-component}:&amp;\quad I\dot{\omega}_1 + (I_3 - I)\omega_2\omega_3 + I_3\omega_2 s = mgl\sin\theta, \\
+  \hat{j}\text{-component}:&amp;\quad I\dot{\omega}_2 + (I - I_3)\omega_1\omega_3 - I_3\omega_1 s = 0, \\
+  \hat{k}\text{-component}:&amp;\quad I_3(\dot{\omega}_3 + \dot{s}) = 0
+    \implies \frac{d}{dt}(\omega_3 + s) = 0
+    \implies \omega_3 + s = A \quad (\text{constant}).
+\end{aligned}$$</p>
+<p>Since $oxyz$ is the frame **before the third rotation $\psi$** ($\psi = 0$ — translated from Bengali margin note “before $\psi$ rotation”), setting $\psi = 0$ in the general Euler-angle formulas gives:
+$$\begin{aligned}
+  \omega_1(t) &amp;= \bigl[\dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi\bigr]_{\psi=0} = \dot{\theta}, \\
+  \omega_2(t) &amp;= \bigl[\dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi\bigr]_{\psi=0} = \dot{\phi}\sin\theta, \\
+  \omega_3(t) &amp;= \bigl[\dot{\phi}\cos\theta + \dot{\psi}\bigr]_{\psi=0,\;\text{excl.\ spin}} = \dot{\phi}\cos\theta.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span></p>
+<p>Substituting $\omega_1 = \dot{\theta}$, $\omega_2 = \dot{\phi}\sin\theta$, and $\omega_3 = \dot{\phi}\cos\theta$ into the three component equations yields:
+$$\begin{aligned}
+  \hat{i}\text{-component}:&amp;\quad
+    I\ddot{\theta} + (I_3 - I)\dot{\phi}^2\sin\theta\cos\theta + I_3 s\dot{\phi}\sin\theta = mgl\sin\theta, \\
+  \hat{j}\text{-component}:&amp;\quad
+    I(\ddot{\phi}\sin\theta + \dot{\phi}\dot{\theta}\cos\theta) + (I - I_3)\dot{\theta}\dot{\phi}\cos\theta - I_3 s\dot{\theta} = 0, \\
+  \hat{k}\text{-component}:&amp;\quad
+    \ddot{\phi}\cos\theta - \dot{\phi}\dot{\theta}\sin\theta + \dot{s} = 0
+    \qquad (\text{since } I_3 \neq 0).
+\end{aligned}$$</p>
+<p>From the $\hat{k}$-component, $\omega_3 + s = A$ (constant):
+$$
+  \boxed{\dot{\phi}\cos\theta + s = A
+  \implies s = A - \dot{\phi}\cos\theta.}
+$$</p>
+<div class="thm-box"><strong>Note.</strong> Substituting $s = A - \dot{\phi}\cos\theta$ into the $\hat{i}$- and $\hat{j}$-component equations expresses the entire system purely <em>in terms of $\theta$ and $\phi$</em> *(translated from Bengali margin note)*. These equations are:
+
+
+<ul class="note-list"><li>dependent in $\theta$ and $\phi$,</li><li>of order $2$,</li><li>coupled ordinary differential equations (ODEs),</li><li>highly nonlinear.</li></ul></div>
+<figure class="note-fig"><img src="/notes/svg/classical-mechanics-rigid-body-top-msc-sem-ii_fig16.svg" alt="Closing schematic sketch of a general rigid body / configuration point (Manuscript p. 19)." width="101" height="95" loading="lazy" decoding="async"><figcaption>Closing schematic sketch of a general rigid body / configuration point (Manuscript p. 19).</figcaption></figure>
+        </section>

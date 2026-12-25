@@ -1,0 +1,373 @@
+<section id="taylor-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Taylor's Theorem</span><a class="sec-link" href="#taylor-s-theorem" aria-label="Link to this section">#</a></h2>
+          <p> Analysis: Taylor's Theorem<br>
+   B.Sc. Semester–II (CBCS)<br>
+   Faithful transcription of <code>Analysis (Taylor_s Theorem).pdf</code> (16 pages)</p>
+<div class="thm-box"><strong>Theorem (Taylor's Theorem).</strong> Let $f : [a,b] \to \mathbb{R}$ be such that
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f$ and its derivatives $f', f'', \dots, f^{n}$ are continuous on $[a,b]$.</li><li><strong>(ii)</strong> $f^{n+1}$ exists and is finite on $(a,b)$.</li></ol>
+
+
+If $x_0 \in [a,b]$, then for any $x \in [a,b]$ there exists $c$ in between $x$ and $x_0$ such that
+\[
+  f(x) - P_n(x) = \frac{(x - x_0)^{n+1}}{(n+1)!} f^{n+1}(c).
+\]</div>
+<p>
+  
+    \[
+      P_n(x) = f(x_0) + (x - x_0) f'(x_0) + \frac{(x - x_0)^2}{2!} f''(x_0) + \dots + \frac{(x - x_0)^n}{n!} f^{n}(x_0)
+    \]
+    is called the $n$th Taylor Polynomial for $f$ at $x_0$.
+  
+</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us define $F$ on $J$, where $J = [x, x_0]$ (or $[x_0, x]$), by
+\[
+  F(t) = f(x) - f(t) - (x - t) f'(t) - \frac{(x - t)^2}{2!} f''(t) - \dots - \frac{(x - t)^{n-1}}{(n-1)!} f^{n-1}(t) - \frac{(x - t)^n}{n!} f^{n}(t).
+\]
+Now,
+$$\begin{aligned}
+  F'(t) &amp;= -f'(t) - \bigl\{-f'(t) + (x - t) f''(t)\bigr\} \\
+        &amp;\quad - \left\{-(x - t) f''(t) + \frac{(x - t)^2}{2!} f'''(t)\right\} \\
+        &amp;\quad - \dots - \left\{-\frac{(x - t)^{n-2}}{(n-2)!} f^{n-1}(t) + \frac{(x - t)^{n-1}}{(n-1)!} f^{n}(t)\right\} \\
+        &amp;\quad - \left\{-\frac{(x - t)^{n-1}}{(n-1)!} f^{n}(t) + \frac{(x - t)^n}{n!} f^{n+1}(t)\right\} \\
+        &amp;= -\frac{(x - t)^n}{n!} f^{n+1}(t).
+\end{aligned}$$
+Now, let us define $G$ on $J$ by
+\[
+  G(t) = F(t) - \left(\frac{x - t}{x - x_0}\right)^{n+1} F(x_0).
+\]
+Then
+\[
+  G'(t) = F'(t) + (n + 1)\frac{(x - t)^n}{(x - x_0)^{n+1}} F(x_0).
+\]
+Also,
+$$\begin{aligned}
+  G(x) &amp;= F(x) = 0, \\
+  G(x_0) &amp;= F(x_0) - F(x_0) = 0.
+\end{aligned}$$
+So, by Rolle's theorem, $\exists\, c$ in between $x$ and $x_0$ such that $G'(c) = 0$.
+$$\begin{aligned}
+  &amp;\Rightarrow F'(c) + (n + 1)\frac{(x - c)^n}{(x - x_0)^{n+1}} F(x_0) = 0 \\
+  &amp;\Rightarrow F'(c) = -(n + 1)\frac{(x - c)^n}{(x - x_0)^{n+1}} F(x_0) \\
+  &amp;\Rightarrow -\frac{(x - c)^n}{n!} f^{n+1}(c) = -(n + 1)\frac{(x - c)^n}{(x - x_0)^{n+1}} F(x_0) \\
+  &amp;\Rightarrow F(x_0) = \frac{(x - x_0)^{n+1}}{(n + 1)!} f^{n+1}(c) \\
+  &amp;\Rightarrow f(x) - f(x_0) - (x - x_0) f'(x_0) - \dots - \frac{(x - x_0)^n}{n!} f^{n}(x_0) = \frac{(x - x_0)^{n+1}}{(n + 1)!} f^{n+1}(c) \\
+  &amp;\Rightarrow f(x) - P_n(x) = \frac{(x - x_0)^{n+1}}{(n + 1)!} f^{n+1}(c). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<p>We may write the conclusion of Taylor's theorem as
+\[
+  f(x) = P_n(x) + R_n(x),
+\]
+where $R_n$ is given by
+\[
+  R_n(x) = \frac{(x - x_0)^{n+1}}{(n + 1)!} f^{n+1}(c)
+\]
+for some point $c$ in between $x$ and $x_0$.</p>
+<p>This formula for $R_n$ is called the <em>Lagrange form</em> (or the <em>derivative form</em>) of the remainder.</p>
+<p>\[
+  R_n = \frac{(x - x_0)(x - c)^n}{n!} f^{(n+1)}(c)
+\]
+is called <em>Cauchy's form of remainder</em>.</p>
+<p>The last term of $G(t)$ is to be chosen as $\left(\dfrac{x - t}{x - x_0}\right)^{n+1} F(x_0)$ or as $\left(\dfrac{x - t}{x - x_0}\right) F(x_0)$ according as $R_n$ is desired in Lagrange's form or in Cauchy's form.</p>
+        </section><section id="series" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Series</span><a class="sec-link" href="#series" aria-label="Link to this section">#</a></h2>
+          <p>Let $\{x_n\}$ be a sequence. Let us define a sequence $\{S_n\}$ where
+\[
+  S_n = x_1 + x_2 + \dots + x_n.
+\]
+Then we denote $\lim\limits_{n \to \infty} S_n$ by $\displaystyle\sum_{i=1}^{\infty} x_i$.
+\[
+  \therefore\ \sum_{i=1}^{\infty} x_i = \lim_{n \to \infty} \sum_{i=1}^{n} x_i.
+\]
+Suppose $f^{n}$ exists on $[a,b]$ for all $n$ and $x_0 \in [a,b]$. Then by Taylor's Theorem,
+\[
+  f(x) = \sum_{i=0}^{n} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0) + R_n.
+\]
+Further suppose that $\lim\limits_{n \to \infty} R_n = 0$. Now,
+\[
+  \lim_{n \to \infty} f(x) = \lim_{n \to \infty}\left[\sum_{i=0}^{n} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0) + R_n\right].
+\]
+\[
+  \therefore\ f(x) = \lim_{n \to \infty} \sum_{i=0}^{n} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0) = \sum_{i=0}^{\infty} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0).
+\]</p>
+        </section><section id="taylor-s-infinite-series" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Taylor's Infinite Series</span><a class="sec-link" href="#taylor-s-infinite-series" aria-label="Link to this section">#</a></h2>
+          <p>Let $f(x)$ be a function and $f^{n}$ exist for all $n \in \mathbb{N}$. Then by Taylor's Theorem,
+$$\begin{aligned}
+  f(x) &amp;= \sum_{i=0}^{n} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0) + R_n  \\
+       &amp;= f(x_0) + (x - x_0) f'(x_0) + \frac{(x - x_0)^2}{2!} f''(x_0) + \dots + \frac{(x - x_0)^n}{n!} f^{(n)}(x_0) + R_n. 
+\end{aligned}$$
+Since $f^{n}$ exists for all $n \in \mathbb{N}$, the polynomial in <span class="eqref">(taylor finite)</span> forms an infinite series as $n \to \infty$. This series converges to $f(x)$ if $\lim\limits_{n \to \infty} R_n = 0$.</p>
+<p>Now,
+\[
+  \lim_{n \to \infty} f(x) = \lim_{n \to \infty} \sum_{i=0}^{n} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0) + \lim_{n \to \infty} R_n,
+\]
+\[
+  f(x) = \sum_{i=0}^{\infty} \frac{(x - x_0)^i}{i!} f^{(i)}(x_0).
+\]
+This series is called the <em>Taylor's infinite series</em> for $f$.</p>
+<p>In particular, if $x_0 = 0$ and $f^{n}$ exists for all $n \in \mathbb{N}$ in some neighbourhood of zero, then
+\[
+  f(x) = \sum_{i=0}^{\infty} \frac{x^i}{i!} f^{(i)}(0), \quad \text{provided } \lim_{n \to \infty} R_n = 0.
+\]
+This series is called <em>Maclaurin's infinite series</em>.</p>
+        </section><section id="xtheta-form-of-remainder-in-taylor-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">$(x - \theta)$ Form of Remainder in Taylor's Theorem</span><a class="sec-link" href="#xtheta-form-of-remainder-in-taylor-s-theorem" aria-label="Link to this section">#</a></h2>
+          <p>$$\begin{aligned}
+  R_n &amp;= \frac{(x - x_0)^{n+1}}{(n + 1)!} f^{(n+1)}(c) \qquad [\text{Lagrange's form}] \\
+  R_n &amp;= \frac{(x - c)^n (x - x_0)}{n!} f^{(n+1)}(c) \qquad [\text{Cauchy's form}]
+\end{aligned}$$
+Put $x_0 = 0$, and $c$ is in between $0$ and $x$, where $c = \theta x$ for $0 &lt; \theta &lt; 1$.
+$$\begin{aligned}
+  R_n &amp;= \frac{x^{n+1}}{(n + 1)!} f^{(n+1)}(\theta x) \qquad [\text{Lagrange's form}] \\
+  R_n &amp;= \frac{(x - \theta x)^n (x - 0)}{n!} f^{(n+1)}(\theta x) \\
+      &amp;= \frac{x^{n+1}(1 - \theta)^n}{n!} f^{(n+1)}(\theta x) \qquad [\text{Cauchy's form}].
+\end{aligned}$$</p>
+        </section><section id="maclaurin-s-infinite-series-expansions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Maclaurin's Infinite Series Expansions</span><a class="sec-link" href="#maclaurin-s-infinite-series-expansions" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Problem:</strong> Expand $e^x$, $\sin x$, $\cos x$, $\log(1 + x)$ in Maclaurin's infinite series.</p>
+        </section><section id="i-fxex" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">(i) $f(x) = e^x$</span><a class="sec-link" href="#i-fxex" aria-label="Link to this section">#</a></h3>
+          <p>Let $f(x) = e^x$. Then $f^{n}(x) = e^x$, $\forall\, x \in \mathbb{R}$ and $n \in \mathbb{N}$.</p>
+<p>Now, if $x &gt; 0$:
+\[
+  0 &lt; \theta &lt; 1 \Rightarrow 0 &lt; \theta x &lt; x \Rightarrow 1 &lt; e^{\theta x} &lt; e^x.
+\]
+And if $x &lt; 0$:
+\[
+  0 &lt; \theta &lt; 1 \Rightarrow x &lt; \theta x &lt; 0 \Rightarrow e^x &lt; e^{\theta x} &lt; 1.
+\]
+And if $x = 0$, $e^{\theta x} = 0$.<span class="ednote"><span class="ednote-lbl">Note:</span> Transcription note: the handwritten notes write $e^{\theta x} = 0$ here; mathematically $e^0 = 1$.</span></p>
+<p>So, $e^{\theta x}$ is bounded for all $x \in \mathbb{R}$. So, $e^{\theta x}$ is a bounded function of $\theta$.</p>
+<p>Now,
+\[
+  R_n = \frac{x^{n+1}}{(n + 1)!} f^{(n+1)}(\theta x) = \frac{x^{n+1}}{(n + 1)!} e^{\theta x}.
+\]
+Now, let $u_n = \dfrac{x^{n+1}}{(n + 1)!}$. Then
+\[
+  \frac{u_{n+1}}{u_n} = \frac{x}{n + 2}.
+\]
+Since $\dfrac{u_{n+1}}{u_n} \to 0$ as $n \to \infty$, we have $u_n \to 0$ as $n \to \infty$.</p>
+<p>Since $e^{\theta x}$ is bounded, then $R_n \to 0$ as $n \to \infty$. Then $f(x) = e^x$ can be expanded in Maclaurin's series:
+$$\begin{aligned}
+  \therefore\ f(x) = e^x &amp;= \sum_{i=0}^{\infty} \frac{x^i}{i!} f^{(i)}(0) \\
+                         &amp;= \sum_{i=0}^{\infty} \frac{x^i}{i!} \\
+                         &amp;= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots + \frac{x^n}{n!} + \dots
+\end{aligned}$$</p>
+        </section><section id="ii-fxsinx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">(ii) $f(x) = \sin x$</span><a class="sec-link" href="#ii-fxsinx" aria-label="Link to this section">#</a></h3>
+          <p>$f^{n}$ exists for all $n \in \mathbb{N}$, and
+\[
+  f^{n}(x) = \sin\!\left(\frac{n\pi}{2} + x\right).
+\]
+Now, $f^{n}(0) = \sin\dfrac{n\pi}{2}$.</p>
+<p>When $n$ is odd, let $n = 2i + 1$; then
+\[
+  f^{(2i+1)}(0) = \sin(2i + 1)\frac{\pi}{2} = \sin\!\left(\frac{\pi}{2} + i\pi\right) = \cos i\pi = (-1)^i.
+\]
+When $n$ is even, let $n = 2i$; then
+\[
+  f^{(2i)}(0) = \sin i\pi = 0.
+\]
+Now,
+\[
+  R_n = \frac{x^{n+1}}{(n + 1)!} f^{(n+1)}(\theta x) = \frac{x^{n+1}}{(n + 1)!} \sin\!\left((n + 1)\frac{\pi}{2} + \theta x\right).
+\]
+$\sin\!\left((n + 1)\dfrac{\pi}{2} + \theta x\right)$ is a bounded function and $\dfrac{x^{n+1}}{(n + 1)!} \to 0$ as $n \to \infty$. So, $\lim\limits_{n \to \infty} R_n = 0$.</p>
+<p>Then $f(x) = \sin x$ can be expanded in Maclaurin's infinite series:
+$$\begin{aligned}
+  \therefore\ \sin x &amp;= \sum_{i=0}^{\infty} \frac{x^i}{i!} f^{(i)}(0) \\
+                     &amp;= \sum_{i=0}^{\infty} \frac{x^{2i}}{(2i)!} f^{(2i)}(0) + \sum_{i=0}^{\infty} \frac{x^{2i+1}}{(2i+1)!} f^{(2i+1)}(0) \\
+                     &amp;= 0 + \sum_{i=0}^{\infty} (-1)^i \frac{x^{2i+1}}{(2i+1)!} \\
+                     &amp;= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + (-1)^n \frac{x^{2n+1}}{(2n+1)!} + \dots
+\end{aligned}$$</p>
+        </section><section id="iii-fxcosx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">(iii) $f(x) = \cos x$</span><a class="sec-link" href="#iii-fxcosx" aria-label="Link to this section">#</a></h3>
+          <p>$f^{n}(x)$ exists for all $x \in \mathbb{R}$ and $n \in \mathbb{N}$.</p>
+<p>Now, $f^{(n)}(0) = \cos\dfrac{n\pi}{2}$.</p>
+<p>When $n$ is odd, $n = 2i + 1$; then
+\[
+  f^{(2i+1)}(0) = \cos(2i + 1)\frac{\pi}{2} = \cos\!\left(\frac{\pi}{2} + i\pi\right) = -\sin i\pi = 0.
+\]
+When $n$ is even, $n = 2i$; then
+\[
+  f^{(2i)}(0) = \cos i\pi = (-1)^i.
+\]
+Now,
+\[
+  R_n = \frac{x^{n+1}}{(n + 1)!} f^{(n+1)}(\theta x) = \frac{x^{n+1}}{(n + 1)!} \cos\!\left((n + 1)\frac{\pi}{2} + \theta x\right).
+\]
+Since $\cos\!\left((n + 1)\dfrac{\pi}{2} + \theta x\right)$ is a bounded function and $\dfrac{x^{n+1}}{(n + 1)!} \to 0$ as $n \to \infty$, then $\lim\limits_{n \to \infty} R_n = 0$.</p>
+<p>So, Maclaurin's infinite series expansion is possible:
+$$\begin{aligned}
+  \therefore\ f(x) = \cos x &amp;= \sum_{i=0}^{\infty} \frac{x^i}{i!} f^{(i)}(0) \\
+                            &amp;= \sum_{i=0}^{\infty} \frac{x^{2i}}{(2i)!} f^{(2i)}(0) + \sum_{i=0}^{\infty} \frac{x^{2i+1}}{(2i+1)!} f^{(2i+1)}(0) \\
+                            &amp;= \sum_{i=0}^{\infty} (-1)^i \frac{x^{2i}}{(2i)!} + 0 \\
+                            &amp;= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \dots + (-1)^n \frac{x^{2n}}{(2n)!} + \dots
+\end{aligned}$$</p>
+        </section><section id="iv-fxlog1x-x1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">(iv) $f(x) = \log(1 + x)$, $x &gt; -1$</span><a class="sec-link" href="#iv-fxlog1x-x1" aria-label="Link to this section">#</a></h3>
+          <p>\[
+  f(x) = \log(1 + x) \implies f^{n}(x) = \frac{(-1)^{n-1}(n - 1)!}{(1 + x)^n}.
+\]</p>
+<p><strong><u>Case–I:</u></strong> $0 &lt; x \le 1$. We take $R_n$ in Lagrange's form:
+$$\begin{aligned}
+  R_n &amp;= \frac{x^{n+1}}{(n + 1)!} f^{(n+1)}(\theta x) \\
+      &amp;= \frac{x^{n+1}}{(n + 1)!} \cdot \frac{(-1)^n n!}{(1 + \theta x)^{n+1}} \\
+      &amp;= \frac{(-1)^n}{n + 1} \cdot \left(\frac{x}{1 + \theta x}\right)^{n+1}.
+\end{aligned}$$
+Again, for $0 &lt; x &lt; 1$:
+\[
+  1 + \theta x &gt; x &gt; 0 \Rightarrow 0 &lt; \frac{x}{1 + \theta x} &lt; 1.
+\]
+And if $x = 1$,
+\[
+  \frac{x}{1 + \theta x} = \frac{1}{1 + \theta} &lt; 1.
+\]
+So, in $0 &lt; x \le 1$, $0 &lt; \dfrac{x}{1 + \theta x} &lt; 1$ and hence $0 &lt; \left(\dfrac{x}{1 + \theta x}\right)^{n+1} &lt; 1$.<span class="ednote"><span class="ednote-lbl">Note:</span> Transcription note: in the handwritten notes the exponent on the top line of page 10 is written as $n$ (or $n+1$ clipped).</span>
+\[
+  \therefore\ \lim_{n \to \infty} R_n = 0,
+\]
+since $\dfrac{1}{n + 1} \to 0$ as $n \to \infty$ and $\left(\dfrac{x}{1 + \theta x}\right)^{n+1} \to 0$ as $n \to \infty$.</p>
+<p><strong><u>Case–II:</u></strong> $-1 &lt; x &lt; 0$. We take $R_n$ in Cauchy's form:
+$$\begin{aligned}
+  R_n &amp;= \frac{x^{n+1}(1 - \theta)^n}{n!} f^{(n+1)}(\theta x) \\
+      &amp;= \frac{x^{n+1}(1 - \theta)^n}{n!} \cdot \frac{(-1)^n n!}{(1 + \theta x)^{n+1}} \\
+      &amp;= (-1)^n x^{n+1} \frac{(1 - \theta)^n}{(1 + \theta x)^{n+1}} \\
+      &amp;= (-1)^n \cdot x^{n+1} \left(\frac{1 - \theta}{1 + \theta x}\right)^n \times \frac{1}{1 + \theta x}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+  -1 &lt; x &lt; 0 &amp;\Rightarrow -\theta &lt; \theta x &lt; 0 \\
+             &amp;\Rightarrow 1 - \theta &lt; 1 + \theta x &lt; 1 \\
+             &amp;\Rightarrow 0 &lt; 1 - \theta &lt; 1 + \theta x \\
+             &amp;\Rightarrow 0 &lt; \frac{1 - \theta}{1 + \theta x} &lt; 1 \\
+             &amp;\Rightarrow 0 &lt; \left(\frac{1 - \theta}{1 + \theta x}\right)^n &lt; 1.
+\end{aligned}$$
+And, for real $x$, $-|x| \le x \le |x| \Rightarrow -|x| &lt; -\theta|x| \le \theta x \le \theta|x| &lt; |x|$, since $0 &lt; \theta &lt; 1$.</p>
+<p>For $-1 &lt; x &lt; 0$:
+\[
+  0 &lt; 1 - |x| &lt; 1 + \theta x \Rightarrow \frac{1}{1 + \theta x} &lt; \frac{1}{1 - |x|}.
+\]
+\[
+  \therefore\ \lim_{n \to \infty} R_n = 0,
+\]
+since $x^{n+1} \to 0$ as $n \to \infty$ ($-1 &lt; x &lt; 0$), $\left(\dfrac{1 - \theta}{1 + \theta x}\right)^n \to 0$ as $n \to \infty$, and $\dfrac{1}{1 + \theta x}$ is bounded.</p>
+<p>Then $f(x) = \log(1 + x)$ can be expanded in Maclaurin's infinite series:
+\[
+  \therefore\ \log(1 + x) = \sum_{i=0}^{\infty} \frac{x^i}{i!} f^{(i)}(0) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots \qquad \text{for all } x \in (-1, 1].
+\]</p>
+        </section><section id="irrationality-of-e" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Irrationality of $e$</span><a class="sec-link" href="#irrationality-of-e" aria-label="Link to this section">#</a></h2>
+          <p> <strong>* Prove that $e$ is an irrational number.</strong></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose that $e$ is a rational number, i.e., $e = \dfrac{p}{q}$ where $p, q \in \mathbb{Z}$, $q \ne 0$, and $\gcd(p, q) = 1$.
+
+Now, $e = \displaystyle\sum_{i=0}^{\infty} \frac{1}{i!}$.
+$$\begin{aligned}
+  \frac{p}{q} &amp;= 1 + 1 + \frac{1}{2!} + \dots + \frac{1}{q!} + \frac{1}{(q + 1)!} + \dots  \\
+  \Rightarrow q!\cdot \frac{p}{q} - \left(1 + 1 + \frac{1}{2!} + \dots + \frac{1}{q!}\right) q! &amp;= \frac{1}{q + 1} + \frac{1}{(q + 1)(q + 2)} + \dots  \\
+  \Rightarrow (q - 1)!\cdot p - \left(1 + 1 + \frac{1}{2!} + \dots + \frac{1}{q!}\right) q! &amp;= \frac{1}{q + 1} + \frac{1}{(q + 1)(q + 2)} + \dots 
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+  \frac{1}{q + 1} + \frac{1}{(q + 1)(q + 2)} + \dots &amp;&lt; \frac{1}{q + 1} + \frac{1}{(q + 1)^2} + \dots \\
+                                                      &amp;= \frac{\dfrac{1}{q + 1}}{1 - \dfrac{1}{q + 1}} = \frac{1}{q}.
+\end{aligned}$$
+So the left hand side of <span class="eqref">(e irrational)</span> is an integer and the right hand side of <span class="eqref">(e irrational)</span> is less than $\dfrac{1}{q}$ but it is positive, which is a contradiction.
+
+So, $e$ is an irrational number. <span class="qed">□</span></div>
+        </section><section id="generalised-cauchy-s-mean-value-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Generalised Cauchy's Mean Value Theorem</span><a class="sec-link" href="#generalised-cauchy-s-mean-value-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Generalised Cauchy's Mean Value Theorem).</strong> Let $f(x)$ and $g(x)$ be two functions such that $f^{(n)}$ and $g^{(n)}$ exist on $[a,b]$ and $g^{(n)}(x) \ne 0$, $\forall\, x \in [a,b]$. Then $\exists\, \xi \in (a,b)$ such that
+\[
+  \frac{f(b) - \displaystyle\sum_{i=0}^{n-1} \frac{(b - a)^i}{i!} f^{(i)}(a)}{g(b) - \displaystyle\sum_{i=0}^{n-1} \frac{(b - a)^i}{i!} g^{(i)}(a)} = \frac{f^{(n)}(\xi)}{g^{(n)}(\xi)}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us define $F$ on $[a,b]$ by
+\[
+  F(x) = f(b) - \sum_{i=0}^{n-1} \frac{(b - x)^i}{i!} f^{(i)}(x)
+\]
+and define $G$ on $[a,b]$ by
+\[
+  G(x) = g(b) - \sum_{i=0}^{n-1} \frac{(b - x)^i}{i!} g^{(i)}(x).
+\]
+Now define $\phi$ on $[a,b]$ by
+\[
+  \phi(x) = F(x) + A G(x),
+\]
+where $A$ is a constant such that $\phi(a) = \phi(b)$.
+
+Now,
+$$
+  \phi'(x) = F'(x) + A G'(x). 
+$$
+Now,
+$$\begin{aligned}
+  F'(x) &amp;= 0 - \left\{-\sum_{i=1}^{n-1} \frac{(b - x)^{i-1}}{(i - 1)!} f^{(i)}(x) + \sum_{i=0}^{n-1} \frac{(b - x)^i}{i!} f^{(i+1)}(x)\right\} \\
+        &amp;= \sum_{j=0}^{n-2} \frac{(b - x)^j}{j!} f^{(j+1)}(x) - \sum_{i=0}^{n-1} \frac{(b - x)^i}{i!} f^{(i+1)}(x) \\
+        &amp;= -\frac{(b - x)^{n-1}}{(n - 1)!} f^{(n)}(x).
+\end{aligned}$$
+<em>Transcription note:</em> In the handwritten notes the index reads $j = 1$ to $n - 2$; substituting $j = i - 1$ for $i = 1, \dots, n - 1$ gives $j = 0$ to $n - 2$.
+Similarly,
+\[
+  G'(x) = -\frac{(b - x)^{n-1}}{(n - 1)!} g^{(n)}(x).
+\]
+$\phi$ satisfies all the conditions of Rolle's theorem, so $\exists\, \xi \in (a,b)$ such that
+$$\begin{aligned}
+  \phi'(\xi) = 0 &amp;\Rightarrow -\frac{(b - \xi)^{n-1}}{(n - 1)!} f^{(n)}(\xi) - A \frac{(b - \xi)^{n-1}}{(n - 1)!} g^{(n)}(\xi) = 0  \\
+                 &amp;\Rightarrow A = -\frac{f^{(n)}(\xi)}{g^{(n)}(\xi)}. 
+\end{aligned}$$
+Again, $\phi(b) = F(b) + A G(b) = 0$, then $\phi(a) = 0$:
+$$
+  F(a) + A G(a) = 0 \Rightarrow A = -\frac{F(a)}{G(a)}. 
+$$
+Now from <span class="eqref">(gcmvt 2)</span> and <span class="eqref">(gcmvt 3)</span> we get,
+$$\begin{aligned}
+  -\frac{F(a)}{G(a)} &amp;= -\frac{f^{(n)}(\xi)}{g^{(n)}(\xi)} \\
+  \Rightarrow \frac{f(b) - \displaystyle\sum_{i=0}^{n-1} \frac{(b - a)^i}{i!} f^{(i)}(a)}{g(b) - \displaystyle\sum_{i=0}^{n-1} \frac{(b - a)^i}{i!} g^{(i)}(a)} &amp;= \frac{f^{(n)}(\xi)}{g^{(n)}(\xi)}. 
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="limit-formula-for-the-nth-derivative" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Limit Formula for the $n$th Derivative</span><a class="sec-link" href="#limit-formula-for-the-nth-derivative" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> If $f^{(n)}$ exists, then
+\[
+  f^{(n)}(x) = \lim_{h \to 0} \frac{f(x + h) - \displaystyle\sum_{i=0}^{n-1} \frac{h^i}{i!} f^{(i)}(x)}{h^n / n!}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let
+$$\begin{aligned}
+  F(h) &amp;= f(x + h) - \sum_{i=0}^{n-1} \frac{h^i}{i!} f^{(i)}(x) \\
+       &amp;= f(x + h) - f(x) - h f'(x) - \frac{h^2}{2!} f''(x) - \dots - \frac{h^{n-1}}{(n - 1)!} f^{(n-1)}(x).
+\end{aligned}$$
+\[
+  \therefore\ F'(h) = f'(x + h) - f'(x) - h f''(x) - \dots - \frac{h^{n-2}}{(n - 2)!} f^{(n-1)}(x).
+\]
+Now, $F'(0) = f'(x) - f'(x) = 0$. Similarly, $F''(0) = 0, \dots, F^{(n-2)}(0) = 0$.
+
+Now let $G(h) = \dfrac{h^n}{n!}$. Then $G'(h) = \dfrac{h^{n-1}}{(n - 1)!}$. So, $G^{(i)}(0) = 0$, $i = 1, 2, \dots, n - 2$.
+
+Now,
+$$\begin{aligned}
+  \frac{F(h)}{G(h)} &amp;= \frac{F(h) - \displaystyle\sum_{i=0}^{n-2} \frac{h^i}{i!} F^{(i)}(0)}{G(h) - \displaystyle\sum_{i=0}^{n-2} \frac{h^i}{i!} G^{(i)}(0)} \\
+                    &amp;= \frac{F^{(n-1)}(\xi)}{G^{(n-1)}(\xi)} \qquad [\text{By Generalised Cauchy's MVT where } 0 &lt; \xi &lt; h].
+\end{aligned}$$
+<em>Transcription note:</em> The handwritten notes write lowercase $f^{(i)}(0)$ and $g^{(i)}(0)$ in the numerator/denominator sums; they represent $F^{(i)}(0)$ and $G^{(i)}(0)$.
+Now,
+\[
+  F^{(n-1)}(h) = f^{(n-1)}(x + h) - f^{(n-1)}(x) \implies F^{(n-1)}(\xi) = f^{(n-1)}(x + \xi) - f^{(n-1)}(x).
+\]
+And,
+\[
+  G^{(n-1)}(h) = h \implies G^{(n-1)}(\xi) = \xi.
+\]
+Now,
+\[
+  \frac{F(h)}{G(h)} = \frac{f^{(n-1)}(x + \xi) - f^{(n-1)}(x)}{\xi}.
+\]
+As $h \to 0$ we get $\xi \to 0$.
+$$\begin{aligned}
+  \lim_{h \to 0} \frac{F(h)}{G(h)} &amp;= \lim_{\xi \to 0} \frac{f^{(n-1)}(x + \xi) - f^{(n-1)}(x)}{\xi} \\
+                                   &amp;= f^{(n)}(x).
+\end{aligned}$$
+\[
+  \therefore\ f^{(n)}(x) = \lim_{h \to 0} \frac{f(x + h) - \displaystyle\sum_{i=0}^{n-1} \frac{h^i}{i!} f^{(i)}(x)}{h^n / n!}. 
+\] <span class="qed">□</span></div>
+        </section>

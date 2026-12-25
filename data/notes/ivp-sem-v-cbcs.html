@@ -1,0 +1,445 @@
+<section id="underline-discretization" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title"><u>Discretization</u></span><a class="sec-link" href="#underline-discretization" aria-label="Link to this section">#</a></h2>
+          <p> <strong><u>Initial value problem</u></strong> <br>
+     (Numerical Solution of Ordinary Differential Equations)</p>
+<p> 
+  <u><u>IVP</u></u>:
+$$\begin{aligned}
+    \frac{dy}{dx} &amp;= f(x, y) \\
+    y(x_0) &amp;= y_0
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/ivp-sem-v-cbcs_fig1.svg" alt="Figure 1 in Initial Value Problems" width="344" height="30" loading="lazy" decoding="async"></figure><p>\[
+        y_{i+1} = y(x_{i+1})
+    \]
+    \[
+        y_i = y(x_i)
+    \]</p>
+<p>\[
+        x_i = x_0 + ih;\quad i = 1, 2, \dots, n
+    \]</p>
+<figure class="note-fig"><img src="/notes/svg/ivp-sem-v-cbcs_fig2.svg" alt="Figure 2 in Initial Value Problems" width="177" height="58" loading="lazy" decoding="async"></figure><p>  $h \to$ mesh size / grid size / step length.</p>
+<p><span class="ednote">[Ed.: Original page 1 lists $i = 1, 2, \dots, n$; $i = 0$ corresponds to the starting point $x_0 = a$.]</span></p>
+<p> 
+  <strong>Methods to solve IVP:</strong></p>
+<figure class="note-fig"><img src="/notes/svg/ivp-sem-v-cbcs_fig3.svg" alt="Figure 3 in Initial Value Problems" width="358" height="67" loading="lazy" decoding="async"></figure></section><section id="underline-definition" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title"><u>Definition</u></span><a class="sec-link" href="#underline-definition" aria-label="Link to this section">#</a></h2>
+          
+<p>  <strong>Single step methods,</strong> in which $y_{i+1}$ depends on the knowledge of the previous value $y_i$ only.</p>
+<p> 
+  <strong>Multi-step methods,</strong> in which $y_{i+1}$ depends on the knowledge of the previous values $\underbrace{y_i, y_{i-1}, \dots, y_{i-k+1}}_{k\text{-step method}}$ only.</p>
+        </section><section id="underline-picard-s-method-of-successive-approximations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title"><u>Picard's method of successive approximations:</u></span><a class="sec-link" href="#underline-picard-s-method-of-successive-approximations" aria-label="Link to this section">#</a></h2>
+          
+<p>$$\begin{aligned}
+    \frac{dy}{dx} &amp;= f(x, y) \\
+    y(x_0) &amp;= y_0 \\
+    \int_{x_0}^{x} dy &amp;= \int_{x_0}^{x} f(x, y)\,dx \\
+    \implies y &amp;= y_0 + \int_{x_0}^{x} f(x, y)\,dx.
+\end{aligned}$$</p>
+<p>  <u>1st approximation:</u> $\implies$
+\[
+    y^{(1)} = y_0 + \int_{x_0}^{x} f(x, y^{(0)})\,dx \quad \text{where } y^{(0)} = y_0
+\]</p>
+<p>  <u>2nd approximation:</u> $\implies$
+\[
+    y^{(2)} = y_0 + \int_{x_0}^{x} f(x, y^{(1)})\,dx
+\]
+\[
+    \vdots
+\]</p>
+<p>  <u>$n$ approximation</u>
+\[
+    y^{(n)} = y_0 + \int_{x_0}^{x} f(x, y^{(n-1)})\,dx
+\]</p>
+<p>  <u>Stopping criteria</u>
+\[
+    \left|y^{(n)} - y^{(n-1)}\right| &lt; \varepsilon.
+\]</p>
+        </section><section id="underline-underline-problem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title"><u><u>Problem</u></u></span><a class="sec-link" href="#underline-underline-problem" aria-label="Link to this section">#</a></h2>
+          <p> $\implies$</p>
+<p>\[
+    \frac{dy}{dx} = x^3 + y, \qquad y(0) = 0. \qquad \text{Find } y(0.1).
+\]</p>
+<p>$$\begin{aligned}
+    y^{(1)} &amp;= y_0 + \int_{0}^{0.1} (x^3 + y^{(0)})\,dx \\
+            &amp;= 0 + \int_{0}^{0.1} x^3\,dx \\
+            &amp;= \left(\frac{x^4}{4}\right)_{0}^{0.1} = \frac{1}{4}(0.0001) \\
+            &amp;= 0.000025.
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: At the bottom of page 3 and top of page 4, there is a crossed-out/boxed calculation where the numerical constant $0.000025$ was substituted for $y^{(1)}$ into the integral before being corrected to keep $y^{(1)}(x) = \frac{x^4}{4}$ as a function of $x$. The crossed-out lines are transcribed below for completeness.]</span></p>
+<p>  <em>[Crossed out in original notes (pp. 3–4):]</em>
+$$\begin{aligned}
+    y^{(2)} &amp;= y_0 + \int_{0}^{0.1} (x^3 + 0.000025)\,dx \\
+            &amp;= 0 + 0.000025 + 0.0000025 = 0.0000275 \\
+    y^{(3)} &amp;= 0 + \int_{0}^{0.1} (x^3 + 0.0000275)\,dx \\
+            &amp;= 0.000025 + 0.00000\ldots
+\end{aligned}$$</p>
+<p>  <em>[Corrected derivation on page 4:]</em>
+$$\begin{aligned}
+    y^{(2)} &amp;= \int_{0}^{x} f(x, y^{(1)})\,dx \\
+            &amp;= \int_{0}^{x} f\!\left(x, \frac{x^4}{4}\right)dx \\
+            &amp;= \int_{0}^{x} \left(x^3 + \frac{x^4}{4}\right)dx \\
+            &amp;= \frac{x^4}{4} + \frac{x^5}{20}.
+\end{aligned}$$
+$$\begin{aligned}
+    \left. y^{(2)} \right|_{0.1} &amp;= 0.000025 + 0.0000005 \\
+                                 &amp;= 0.0000255.
+\end{aligned}$$
+$$\begin{aligned}
+    y^{(3)} &amp;= \int_{0}^{x} \left(x^3 + \frac{x^4}{4} + \frac{x^5}{20}\right)dx \\
+            &amp;= \frac{x^4}{4} + \frac{x^5}{20} + \frac{x^6}{120}.
+\end{aligned}$$
+$$\begin{aligned}
+    \left. y^{(3)} \right|_{0.1} &amp;= 0.0000255 \quad \text{(rounded)} \\
+                                 &amp;= \underline{\underline{0.0000255}}.
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: Exact evaluation at $x = 0.1$ gives $\frac{(0.1)^6}{120} \approx 8.33 \times 10^{-9}$, so $y^{(3)}(0.1) \approx 0.0000255083$, which matches $0.0000255$ to 7 decimal places.]</span></p>
+        </section><section id="problem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Problem #</span><a class="sec-link" href="#problem" aria-label="Link to this section">#</a></h2>
+          <p>\[
+    \frac{dy}{dx} = \frac{x^2}{y^2 + 1}, \qquad y(0) = 0. \qquad y(0.25) = \, ?
+\]</p>
+<p>$$\begin{aligned}
+    y^{(1)} &amp;= y_0 + \int_{0}^{x} \frac{x^2}{1}\,dx \\
+            &amp;= 0 + \int_{0}^{x} x^2\,dx \\
+            &amp;= 0 + \frac{x^3}{3}.
+\end{aligned}$$
+\[
+    \left. y^{(1)} \right|_{0.25} = 0.005208333.
+\]</p>
+<p>$$\begin{aligned}
+    y^{(2)} &amp;= y_0 + \int_{0}^{x} \frac{x^2}{\left(\frac{x^3}{3}\right)^2 + 1}\,dx \\
+            &amp;= 0 + \int_{0}^{x} \frac{9x^2}{x^6 + 9}\,dx \\
+            &amp;= 0 + \int_{0}^{x} \frac{3x\,d(x^3)}{(x^3)^2 + 9}\,dx \\
+            &amp;= 0 + 3 \times \frac{1}{3}\tan^{-1}\!\left(\frac{x^3}{3}\right) \\
+            &amp;= \tan^{-1}\!\left(\frac{x^3}{3}\right).
+\end{aligned}$$
+\[
+    \left. y^{(2)} \right|_{0.25} = 0.005208.
+\]</p>
+<p><span class="ednote">[Ed.: In the side margin there is a small crossed-out circle containing the substitution $x^3 = z \implies 3x^2\,dx = dz$. In the third line of $y^{(2)}$, the note writes $\frac{3x\,d(x^3)}{(x^3)^2+9}\,dx$, which has an extra $x$ and $dx$; since $d(x^3) = 3x^2\,dx$, the correct integrand is $\frac{3\,d(x^3)}{(x^3)^2+9}$. Also $\tan^{-1}(0.25^3/3) = \tan^{-1}(0.005208333\ldots) \approx 0.005208286 \approx 0.005208$.]</span></p>
+        </section><section id="underline-taylor-s-series-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title"><u>Taylor's series method</u></span><a class="sec-link" href="#underline-taylor-s-series-method" aria-label="Link to this section">#</a></h2>
+          
+<p>\[
+    \frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0.
+\]</p>
+<p>  <u>Assumption:</u> $f(x, y)$ is continuously differentiable upto a sufficient number of times in a region $D$ containing $(x_0, y_0)$ so that $y(x)$ is also continuously differentiable upto sufficient number of times in $D$.</p>
+<p>$$\begin{aligned}
+        y' &amp;= f(x, y). \\
+        y'' &amp;= \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y}\frac{dy}{dx} \\
+            &amp;= f_x + f_y f. \\
+        y''' &amp;= \frac{d}{dx} f_x + f\frac{d}{dx} f_y + f_y \frac{d}{dx} f \\
+             &amp;= f_{xx} + f_{yx} f + f(f_{xy} + f_{yy} f) \\
+             &amp;\quad + f_y(f_x + f_y f).
+    \end{aligned}$$</p>
+
+<p>$$\begin{aligned}
+        y' &amp;= f(x, y) \\
+        y(x) &amp;= y_0 + (x - x_0) y'(x_0) \\
+             &amp;\quad + \frac{(x - x_0)^2}{2!} y''(x_0) + \cdots
+    \end{aligned}$$</p>
+<p><span class="ednote">[Ed.: By Clairaut's theorem ($f_{yx} = f_{xy}$), $y'''$ simplifies to $f_{xx} + 2ff_{xy} + f^2 f_{yy} + f_y(f_x + f f_y)$, as used on page 15.]</span></p>
+        </section><section id="underline-underline-error-estimate" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title"><u><u>Error Estimate:</u></u></span><a class="sec-link" href="#underline-underline-error-estimate" aria-label="Link to this section">#</a></h2>
+          <p> $\implies$</p>
+<p>$$\begin{aligned}
+    y(x_{i+1}) &amp;= y(x_i + h) \\
+               &amp;= y(x_i) + h y'(x_i) + \cdots + \frac{h^p}{p!} y^{(p)}(x_i) + T_{i+1}
+\end{aligned}$$
+where
+\[
+    y_{i+1} = y(x_{i+1}) \text{ with the errors}
+\]
+\[
+    T_{i+1} = \frac{h^{p+1}}{(p+1)!} y^{(p+1)}(\xi) \quad \text{where } x_i &lt; \xi &lt; x_{i+1}.
+\]</p>
+<p>  The number of terms to be included is fixed by a permissible error
+$$\begin{aligned}
+    \left|\frac{h^{p+1}}{(p+1)!} y^{(p+1)}(\xi)\right| &amp;&lt; \varepsilon \\
+    \implies h^{p+1}\left|f^{(p)}(\xi, y(\xi))\right| &amp;&lt; (p+1)!\cdot\varepsilon.
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: Here $f^{(p)}(\xi, y(\xi))$ denotes the $p$-th total derivative $\frac{d^p}{dx^p}f(x, y(x))\big|_{x=\xi} = y^{(p+1)}(\xi)$.]</span></p>
+        </section><section id="underline-underline-general-form-of-single-step-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title"><u><u>General form of Single-step method</u></u></span><a class="sec-link" href="#underline-underline-general-form-of-single-step-method" aria-label="Link to this section">#</a></h2>
+          
+<p>We determine a function $F(x, y; h)$ depending on $f(x, y)$ and its derivative such that
+$$
+    y(x + h) = y(x) + h F(x, y; h) + O(h^{p+1}) \tag{1}
+$$
+where $p$ is a positive integer, called the order of the method.</p>
+<p> 
+  Now put $x = x_i;\ i = 0, 1, 2, \dots$:
+$$
+    y_{i+1} = y_i + h F(x_i, y_i; h) + O(h^{p+1}) \tag{2}
+$$
+where $\left|O(h^{p+1})\right| \le K h^{p+1}$, $K$ is a constant.</p>
+<p> 
+  Neglecting the error term in (2):
+\[
+    \bar{y}_{i+1} = \bar{y}_i + h F(\bar{x}_i, \bar{y}_i; h); \qquad \bar{y}_0 = y(x_0).
+\]</p>
+<p><span class="ednote">[Ed.: The mesh points are exact, so $\bar{x}_i = x_i$ (as written on page 19).]</span></p>
+        </section><section id="underline-underline-euler-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title"><u><u>Euler method</u></u></span><a class="sec-link" href="#underline-underline-euler-method" aria-label="Link to this section">#</a></h2>
+          <p> $\implies$</p>
+<p>Expanding $y(x + h)$ by Taylor's theorem,
+$$\begin{aligned}
+    f(x + h) &amp;= y(x) + h y'(x) + \frac{h^2}{2!} y''(x) + \cdots + \frac{h^p}{p!} y^{(p)}(x) \\
+             &amp;\quad + \frac{h^{p+1}}{(p+1)!} y^{(p+1)}(x + \theta h), \qquad 0 &lt; \theta &lt; 1 \\
+             &amp;= y(x) + h F_T(x, y; h) + O(h^{p+1})
+\end{aligned}$$
+where
+\[
+    F_T(x, y; h) = y'(x) + \frac{h}{2!} y''(x) + \cdots + \frac{h^{p-1}}{p!} y^{(p)}(x).
+\]
+\[
+    \bar{y}_{i+1} = \bar{y}_i + h F_T(\bar{x}_i, \bar{y}_i; h) \quad (i = 0, 1, \dots, n-1)
+\]
+where $\bar{y}_0 = y(x_0)$.</p>
+<p>  $\hookrightarrow$ This is known as <strong>Taylor's Series method of order $p$</strong>.</p>
+<p> 
+  <u><u>When $p = 1$:</u></u> $\implies$
+\[
+    \bar{y}_{i+1} = \bar{y}_i + h y'(\bar{x}_i) \quad (i = 0, 1, \dots, n-1)
+\]</p>
+<p><span class="ednote">[Ed.: The first line writes $f(x+h)$ as a slip for $y(x+h)$.]</span></p>
+<p>\[
+    \left.
+    \begin{aligned}
+        \implies \bar{y}_{i+1} &amp;= \bar{y}_i + h f(\bar{x}_i, \bar{y}_i) \\
+        \text{where } \bar{y}_0 &amp;= y(x_0).
+    \end{aligned}
+    \right\} \text{ \underline{Euler method}}
+\]
+  (Taylor's series method of order 1).</p>
+<p><span class="ednote">[Ed.: Original page 10 has a small stray mark between $\bar{y}_i$ and $+$.]</span></p>
+        </section><section id="underline-underline-geometrical-interpretation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title"><u><u>Geometrical Interpretation:</u></u></span><a class="sec-link" href="#underline-underline-geometrical-interpretation" aria-label="Link to this section">#</a></h2>
+          <p> $\implies$</p>
+<figure class="note-fig"><img src="/notes/svg/ivp-sem-v-cbcs_fig4.svg" alt="Figure 4 in Initial Value Problems" width="315" height="259" loading="lazy" decoding="async"></figure><p>$$\begin{aligned}
+    \bar{y}_7 &amp;= 1.06505 \\
+    \bar{y}_8 &amp;= 1.07365 \\
+    \bar{y}_9 &amp;= 1.08210 \\
+    \bar{y}_{10} &amp;= 1.091.
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: The four values $\bar{y}_7$–$\bar{y}_{10}$ at the top of page 11 are carried over from a worked example whose preceding page is not present in <code>IVP.pdf</code>.]</span></p>
+
+        </section><section id="underline-important-euler-s-method-modified-euler-method-euler-cauchy-heun-s-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title"><u>Important: Euler's method / modified Euler method / Euler–Cauchy / Heun's method</u></span><a class="sec-link" href="#underline-important-euler-s-method-modified-euler-method-euler-cauchy-heun-s-method" aria-label="Link to this section">#</a></h2>
+          
+<p>(<u>predictor–corrector method</u>)</p>
+<p>\[
+    \frac{dy}{dx} = f(x, y); \qquad y(x_0) = y_0.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/ivp-sem-v-cbcs_fig5.svg" alt="Figure 5 in Initial Value Problems" width="130" height="34" loading="lazy" decoding="async"></figure><p>$$\begin{aligned}
+    f(x_i) &amp;= y_i \\
+    f(x_{i+1}) &amp;= y_{i+1}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+    \frac{dy}{dx} &amp;= f(x, y) \\
+    \implies y_{i+1} &amp;= y_i + \int_{x_i}^{x_{i+1}} f(x, y)\,dx \\
+                     &amp;= \frac{h}{2}\bigl[f(x_{i+1}, y_{i+1}) + f(x_i, y_i)\bigr] \\
+    \implies y_{i+1} &amp;= y_i + \frac{h}{2}\bigl[f(x_{i+1}, y_{i+1}) + f(x_i, y_i)\bigr] - \frac{h^3}{12} f'''(\xi)
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: Original page 12 omits the leading $y_i +$ on the third line (included on the fourth line) and crosses out an earlier line containing $-\frac{h^3}{12}f^{iv}(\xi)$. For the trapezoidal rule applied to $f(x, y(x))$, the local truncation error is $-\frac{h^3}{12} y'''(\xi) = -\frac{h^3}{12} \left.\frac{d^2 f}{dx^2}\right|_{x=\xi}$.]</span></p>
+<p>\[
+    \bar{y}_{i+1} = \bar{y}_i + \frac{h}{2}\bigl[f(\bar{x}_i, \bar{y}_i) + f(\bar{x}_{i+1}, \bar{y}_{i+1})\bigr].
+\]</p>
+<p>  The usual choice of initial approximation $y_{i+1}^{(0)}$ is based on Euler's method:
+\[
+    \bar{y}_{i+1}^{(0)} = y_i + h\bigl(f(x_i, \bar{y}_i)\bigr) \qquad \hookrightarrow \text{predictor formula.}
+\]</p>
+<p>$$\begin{aligned}
+    y_{i+1}^{(k+1)} &amp;= \bar{y}_i + \frac{h}{2}\bigl[f(x_i, \bar{y}_i) + f(x_{i+1}, \bar{y}_{i+1}^{(k)})\bigr] \\
+                    &amp;\qquad k = 0, 1, 2, \dots \\
+                    &amp;\qquad i = 0, 1, 2, \dots \\
+                    &amp;\hookrightarrow \text{corrector formula.}
+\end{aligned}$$</p>
+        </section><section id="underline-underline-runge-kutta-method-r-k-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title"><u><u>Runge–Kutta Method (R–K method)</u></u></span><a class="sec-link" href="#underline-underline-runge-kutta-method-r-k-method" aria-label="Link to this section">#</a></h2>
+          
+<p>This method uses a weighted average of slopes on the interval $[x_i, x_{i+1}]$ instead of single slope.</p>
+<p> 
+  The general R–K method may be defined as
+\[
+    y_{i+1} = y_i + K \quad \hookrightarrow \text{weighted average of slopes on the given interval } [x_i, x_{i+1}].
+\]</p>
+<p>  Consider $m$ slopes on $[x_i, x_{i+1}]$:
+$$\begin{aligned}
+    K_1 &amp;= h f(x_i + c_1 h,\, y_i + a_{11} K_1 + a_{12} K_2 + \cdots + a_{1m} K_m) \\
+    K_2 &amp;= h f(x_i + c_2 h,\, y_i + a_{21} K_1 + a_{22} K_2 + \cdots + a_{2m} K_m) \\
+        &amp;\;\;\vdots \\
+    K_m &amp;= h f(x_i + c_m h,\, y_i + a_{m1} K_1 + a_{m2} K_2 + \cdots + a_{mm} K_m)
+\end{aligned}$$</p>
+<p>Then R–K method for $m$-slopes is defined by
+\[
+    y_{i+1} = y_i + w_1 K_1 + w_2 K_2 + \cdots + w_m K_m
+\]
+  $\hookrightarrow$ $m$-stage R–K method.</p>
+        </section><section id="underline-derivation-of-2nd-order-runge-kutta-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">13</span> <span class="sec-title"><u>Derivation of 2nd order Runge–Kutta Method</u></span><a class="sec-link" href="#underline-derivation-of-2nd-order-runge-kutta-method" aria-label="Link to this section">#</a></h2>
+          
+<p>Two slopes $\implies K_1, K_2$.
+$$
+    y_{i+1} = y_i + w_1 K_1 + w_2 K_2 \tag{1}
+$$
+$$\begin{aligned}
+    K_1 &amp;= h f(x_i, y_i) \\
+    K_2 &amp;= h f(x_i + c_2 h,\, y_i + a_{21} K_1)
+\end{aligned}$$</p>
+<p>  <u><u>Aim:</u></u> To determine $c_2, a_{21}, w_1, w_2$.</p>
+<p>$$\begin{aligned}
+    y(x_{i+1}) &amp;= y(x_i + h) \\
+               &amp;= y(x_i) + h y'(x_i) + \frac{h^2}{2!} y''(x_i) + \frac{h^3}{3!} y'''(x_i)
+\end{aligned}$$</p>
+<p>\begin{align*}
+    &amp;\quad + \cdots \\
+    &amp;= y(x_i) + h f(x_i, y(x_i)) \\
+    &amp;\quad + \left.\frac{h^2}{2!}(f_x + f f_y)\right|_{(x_i, y_i)} \\
+    &amp;\quad + \left.\frac{h^3}{3!}\bigl[f_{xx} + 2f f_{xy} + f^2 f_{yy} + f_y(f_x + f f_y)\bigr]\right|_{(x_i, y_i)} \\
+    &amp;\quad + \cdots \tag{2}
+\end{align*}</p>
+<p>  We also have,
+$$\begin{aligned}
+    K_1 &amp;= h f(x_i, y_i) = h f_i \\
+    K_2 &amp;= h f(x_i + c_2 h,\, y_i + a_{21} K_1) \\
+        &amp;= h\biggl[f_i + \left.h(c_2 f_x + a_{21} f f_y)\right|_{(x_i, y_i)} \\
+        &amp;\qquad + \left.\frac{h^2}{2!}\bigl(c_2^2 f_{xx} + 2c_2 a_{21} f f_{xy} + a_{21}^2 f^2 f_{yy}\bigr)\right|_{(x_i, y_i)} + \cdots\biggr]
+\end{aligned}$$</p>
+<p>  <u>From (1),</u>
+\begin{align*}
+    &amp;y_i + h f(x_i, y_i) + \left.\frac{h^2}{2!}(f_x + f f_y)\right|_{(x_i, y_i)} \\
+    &amp;\quad + \left.\frac{h^3}{3!}\bigl[f_{xx} + 2f f_{xy} + f^2 f_{yy} + f_y(f_x + f f_y)\bigr]\right|_{(x_i, y_i)} \\
+    &amp;= y_i + w_1 h f_i \\
+    &amp;\quad + w_2 h\biggl[f_i + \left.h(c_2 f_x + a_{21} f f_y)\right|_{(x_i, y_i)} \\
+    &amp;\qquad + \left.\frac{h^2}{2!}\bigl(c_2^2 f_{xx} + 2c_2 a_{21} f f_{xy} + a_{21}^2 f^2 f_{yy}\bigr)\right|_{(x_i, y_i)} + \cdots\biggr] \\
+    &amp;= y_i + (w_1 + w_2) h f_i \\
+    &amp;\quad + \left.h^2(w_2 c_2 f_x + w_2 a_{21} f f_y)\right|_{(x_i, y_i)} \\
+    &amp;\quad + \left.\frac{h^3}{2} w_2\bigl(c_2^2 f_{xx} + 2c_2 a_{21} f f_{xy} + a_{21}^2 f^2 f_{yy}\bigr)\right|_{(x_i, y_i)} + \cdots \tag{3}
+\end{align*}</p>
+<p><span class="ednote">[Ed.: Original page 16 writes a faint “$w_1 h f_i + w_2 h$” line where the $+$ before $w_1$ and the $w_2$ subscript are slightly cramped; the expanded line immediately below correctly collects $(w_1 + w_2)hf_i$.]</span></p>
+<p>  Comparing coefficients of $h^2$ &amp; $h^3$ in (2) &amp; (3):</p>
+<p><span class="ednote">[Ed.: Original page 17 says “$h^2$ &amp; $h^3$”, which is a slip for comparing the coefficients of $h$ and $h^2$.]</span></p>
+<p>\[
+    w_1 + w_2 = 1
+\]
+\[
+    \left.
+    \begin{aligned}
+        c_2 w_2 &amp;= \frac{1}{2} \\
+        a_{21} w_2 &amp;= \frac{1}{2}
+    \end{aligned}
+    \right\}
+    \begin{aligned}
+        &amp;\implies c_2 = a_{21} \\
+        &amp;\implies w_2 = \frac{1}{2c_2} \\
+        &amp;\quad \&amp;\; w_1 = 1 - \frac{1}{2c_2} \\
+        &amp;\quad \text{where } \underline{c_2 \neq 0}.
+    \end{aligned}
+\]</p>
+<p> 
+  Set $c_2 = a_{21} = 1$.
+\[
+    w_1 = w_2 = \frac{1}{2}.
+\]
+\[
+    \left.
+    \begin{aligned}
+        K_1 &amp;= h f(x_i, y_i) \\
+        K_2 &amp;= h f(x_i + h,\, y_i + K_1) \\
+        y_{i+1} &amp;= y_i + \frac{1}{2} K_1 + \frac{1}{2} K_2.
+    \end{aligned}
+    \right\}
+    \begin{array}{c}
+        \underline{\text{R--K}} \\
+        \underline{\text{method}} \\
+        \text{of order } 2.
+    \end{array}
+\]
+  or 2nd order R–K method.</p>
+        </section><section id="underline-r-k-method-of-order-4" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">14</span> <span class="sec-title"><u>R–K method of order 4</u></span><a class="sec-link" href="#underline-r-k-method-of-order-4" aria-label="Link to this section">#</a></h2>
+          
+<p>$$\begin{aligned}
+    K_1 &amp;= h f(x_i, y_i) \\
+    K_2 &amp;= h f\!\left(x_i + \frac{h}{2},\, y_i + \frac{K_1}{2}\right) \\
+    K_3 &amp;= h f\!\left(x_i + \frac{h}{2},\, y_i + \frac{K_2}{2}\right) \\
+    K_4 &amp;= h f(x_i + h,\, y_i + K_3) \\
+    y_{i+1} &amp;= y_i + \frac{1}{6}(K_1 + 2K_2 + 2K_3 + K_4).
+\end{aligned}$$</p>
+        </section><section id="underline-underline-error-estimate-2" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">15</span> <span class="sec-title"><u><u>Error estimate</u></u></span><a class="sec-link" href="#underline-underline-error-estimate-2" aria-label="Link to this section">#</a></h2>
+          <p> (Single step method)</p>
+<p>$$
+    y_{i+1} = y_i + h F(x_i, y_i; h) + O(h^{p+1}) \tag{1}
+$$
+$$
+    \bar{y}_{i+1} = \bar{y}_i + h F(x_i, \bar{y}_i; h); \qquad \bar{y}_0 = y(x_0) \tag{2}
+$$</p>
+<p>\[
+    D:\quad a \le x \le b, \quad -\infty &lt; y &lt; \infty.
+\]</p>
+<p>If $f$ has sufficiently many continuous partial derivatives for $(x, y) \in D$, then $F(x, y; h)$ &amp; its first order derivatives are also continuous &amp; hence bounded in $D$.</p>
+<p> 
+  Let
+$$
+    \left|F_y(x, y; h)\right| \le \underset{\substack{\uparrow \\ \text{constant}}}{M} \quad \text{in } D. \tag{*}
+$$</p>
+<p>  For any $y$ &amp; $\bar{y}$, using Lagrange's Mean Value theorem</p>
+<p>$$
+    F(x, y; h) - F(x, \bar{y}; h) = (y - \bar{y}) F_y(x, \eta; h) \tag{3}
+$$
+where $\min\{y, \bar{y}\} &lt; \eta &lt; \max\{y, \bar{y}\}$.</p>
+<p>$$
+    \implies \left|F(x, y; h) - F(x, \bar{y}; h)\right| \le M|y - \bar{y}| \qquad [\text{using } *] \tag{4}
+$$</p>
+<p>  From (1) &amp; (2) $\implies$
+\begin{align*}
+    \left|y_{i+1} - \bar{y}_{i+1}\right|
+    &amp;\le \left|y_i - \bar{y}_i\right| + h\left|F(x_i, y_i; h) - F(x_i, \bar{y}_i; h)\right| + \left|O(h^{p+1})\right| \\
+    &amp;\le \left|y_i - \bar{y}_i\right| + M h\left|y_i - \bar{y}_i\right| + K h^{p+1} \\
+    &amp;= (1 + Mh)\left|y_i - \bar{y}_i\right| + K h^{p+1}. \tag{5}
+\end{align*}</p>
+<p>$$
+    \underset{\substack{\uparrow \\ \text{Error in } (i+1)\text{th step}}}{|\varepsilon_{i+1}|}
+    \le (1 + Mh)\underset{\substack{\uparrow \\ \text{error in } i\text{th step}}}{\varepsilon_i} + K h^{p+1} \tag{6}
+$$</p>
+<p><span class="ednote">[Ed.: Original page 21 omits the absolute value bars on $\varepsilon_i$ in eq. (6), then restores $|\varepsilon_i|$ in the subsequent lines.]</span></p>
+<p>  Set $\lambda = 1 + Mh$, $\mu = K h^{p+1}$.</p>
+<p>  Then from (6) $\implies$
+\[
+    |\varepsilon_{i+1}| \le \lambda |\varepsilon_i| + \mu; \qquad i = 0, 1, 2, \dots
+\]
+$$\begin{aligned}
+    |\varepsilon_{i+1}| &amp;\le \lambda |\varepsilon_i| + \mu \\
+                        &amp;\le \lambda(\lambda |\varepsilon_{i-1}| + \mu) + \mu \\
+                        &amp;= \lambda^2 |\varepsilon_{i-1}| + \mu(1 + \lambda) \\
+                        &amp;\le \lambda^3 |\varepsilon_{i-2}| + \mu(1 + \lambda + \lambda^2) \\
+                        &amp;\;\;\vdots \\
+                        &amp;\le \lambda^{i+1} |\varepsilon_0| + \mu(1 + \lambda + \lambda^2 + \cdots + \lambda^i).
+\end{aligned}$$</p>
+<p>  Now $\underline{\varepsilon_0 = 0}$:
+\[
+    |\varepsilon_{i+1}| \le \mu \frac{\lambda^{i+1} - 1}{\lambda - 1} \qquad \text{where } i = 0, 1, 2, \dots
+\]</p>
+<p>$$\begin{aligned}
+    \implies |\varepsilon_i| &amp;\le \mu \frac{\lambda^i - 1}{\lambda - 1}; \qquad i = 1, 2, \dots, n \\
+                             &amp;= \mu \frac{(1 + Mh)^i - 1}{Mh}; \qquad i = 1, 2, \dots, n \\
+                             &amp;\le \frac{\mu(1 + Mh)^n - 1}{Mh} \\
+                             &amp;\le \mu \frac{e^{nMh} - 1}{Mh} \\
+    \therefore |\varepsilon_i| &amp;\le K h^p \cdot \frac{e^{nMh} - 1}{M} \\
+                              &amp;= \frac{K h^p}{M}\left[e^{(b-a)M} - 1\right].
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: The third line writes $\frac{\mu(1+Mh)^n - 1}{Mh}$ where the numerator represents $\mu\bigl[(1+Mh)^n - 1\bigr]$. The fourth and fifth lines use $1 + Mh \le e^{Mh}$ and $\mu = K h^{p+1}$, and the last line uses $nh = b - a$.]</span></p>
+<p>$$\begin{aligned}
+    \underset{\substack{\uparrow \\ \text{Grid error / Global error}}}{\underline{\underline{E = \text{Error}}} = \max_{1 \le i \le n} |\varepsilon_i|}
+    &amp;\le \frac{K h^p}{M}\left[e^{(b-a)M} - 1\right] \\
+    &amp;= O(h^p).
+\end{aligned}$$</p>
+<p>  As $h \to 0$, $E \to 0$.
+\[
+    \therefore \text{ Single step method is convergent.}
+\]</p>
+        </section>

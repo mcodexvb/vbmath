@@ -1,0 +1,551 @@
+<section id="color-primary" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§1.</span> 
+
+</h2><p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span><span class="note-date">17/02/2026</span></p>
+        <section id="color-primary-2" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.1.</span> 
+</h3><p>The subject of magnetohydrodynamics deals with the study of how a fluid consisting of charged particles (electrons, ions, etc.) moves in the presence of electromagnetic fields ($\vec{E}$ and $\vec{B}$). The study is done in the fluid approximation, in which the properties of the particles are averaged over volumes that are small compared to the macroscopic volume, but large compared to the inter-particle distance. We will derive the MHD equations by using the basic laws of Newtonian mechanics, thermodynamics, and electrodynamics.</p>
+<p>Before we derive the MHD equations, let us first distinguish among electrostatic waves, electromagnetic waves, and MHD waves. <span class="ednote"><span class="ednote-lbl">Note:</span> Marked “Important” in margin.</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 1–2</span></p>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong></strong></th><th><strong></strong></th><th><strong></strong></th></tr><tr><td>(i) It is a longitudinal wave.</td><td>(i) It is a transverse wave.</td><td>(i) It is a transverse wave.</td></tr><tr><td>(ii) There is a fluctuation of electric field, but no magnetic field fluctuation.</td><td>(ii) Fluctuation of both electric and magnetic fields.</td><td>(ii) Fluctuation of both electric and magnetic fields.</td></tr><tr><td>(iii) <strong>Length scale:</strong> Debye length.  
+<strong>Time scale:</strong> Electron/ion plasma period ($\omega_p^{-1} / \omega_{p_i}^{-1}$).</td><td>(iii) <strong>Length scale:</strong> Debye length / plasma skin depth ($c/\omega_p$). <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “plasma screen length”.</span>  
+<strong>Time scale:</strong> Electron/ion gyro period or plasma period ($\omega_c^{-1} / \omega_{c_i}^{-1} / \omega_p^{-1}$). <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “zyro”.</span></td><td>(iii) <strong>Length scale:</strong> Electron/ion gyro radius. <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “zyro radius”.</span>  
+<strong>Time scale:</strong> $\omega_{c_i}^{-1}$.</td></tr><tr><td>(iv) Electrostatic waves can have smaller or larger wavelength <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “value length”.</span>, so Poisson's equation (which gives charge separation effects) is to be used. Quasineutrality holds only for long-wavelength waves.</td><td>(iv) Same as electrostatic waves.</td><td>(iv) Quasineutrality is a good assumption for MHD waves.</td></tr><tr><td>(v) Langmuir wave, ion-acoustic wave, etc.</td><td>(v) Cyclotron wave, upper-hybrid wave, circularly polarized wave.</td><td>(v) Alfv\'en wave, magnetosonic wave.</td></tr></table></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span><span class="note-date">18/02/2026</span></p>
+        <section id="color-primary-3" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.2.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Marked “Important” in margin.</span>
+</h3><p>We derive fluid equations for a single particle species. For simplicity, we consider a two-fluid plasma consisting of electrons and positive ions. In the MHD description of fluids, we obtain the equations by summing over the average particle motion to find the macroscopic plasma motion and treating the thermal motion by using kinetic theory and thermodynamics.</p>
+<h4 class="note-h4">The Equation of Continuity</h4><p>
+The conservation of particles requires that the rate of increase of the number of fluid particles in an arbitrary volume $V$ bounded by a surface $S$ must be the negative rate at which the particles flow out through the surface. Thus,
+\[\frac{d}{dt}\int_V N\,dv = -\oint_S N\langle\vec{v}\rangle\cdot d\vec{s},\]
+where $N$ is the number density of particles in the volume $V$, $\langle\vec{v}\rangle$ is the average velocity of the particles, and $d\vec{s} = ds\,\hat{n}$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span>
+Using the Gauss divergence theorem,
+\[-\oint_S N\langle\vec{v}\rangle\cdot d\vec{s} = -\int_V \operatorname{div}(N\langle\vec{v}\rangle)\,dv.\]
+Hence,
+\[\int_V \left(\frac{\partial N}{\partial t} + \operatorname{div}(N\langle\vec{v}\rangle)\right) dv = 0.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes write $\frac{dN}{dt}$ inside the Eulerian integral; the partial derivative $\frac{\partial N}{\partial t}$ is standard.</span> Since $V$ is arbitrary,
+\[\frac{\partial N}{\partial t} + \operatorname{div}(N\langle\vec{v}\rangle) = 0 \implies \frac{\partial N}{\partial t} + \nabla\cdot(N\langle\vec{v}\rangle) = 0.\]</p>
+<h4 class="note-h4">Momentum Equation</h4><p>
+For the motion of a cold plasma particle moving with a mean fluid velocity $\langle\vec{v}\rangle$ under the electromagnetic force, we have
+\[\frac{d\langle\vec{v}\rangle}{dt} = \frac{q}{m}\bigl(\vec{E} + \langle\vec{v}\rangle\times\vec{B}\bigr),\]
+where
+\[\frac{d}{dt} \equiv \frac{\partial}{\partial t} + \langle\vec{v}\rangle\cdot\nabla.\]</p>
+<h4 class="note-h4">Contribution of Plasma Pressure</h4><p>
+In a plasma, particles have thermal velocity and thereby the plasma exerts (creates) a pressure.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span>
+If the plasma moves with mean fluid velocity, then due to its thermal motion the particles do not remain with the fluid element, but are exchanged with neighbouring fluid elements. If the plasma is uniform, this has no effect. However, if it is non-uniform—for example, if there is a pressure gradient <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “gradient pressure gradient”.</span>—then the effective force due to momentum transfer integrated over the fluid element is
+\[\vec{F} = -\int_V \nabla p\,dv = -\oint_S p\,\hat{n}\,ds.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes write $-\oint p\hat{n}\,d\vec{s}$ with “(??)”; the scalar element $ds$ with outward unit normal $\hat{n}$ is the correct form.</span> Here the “$-$” sign indicates that the force acts inward when pressure increases outward, and $\hat{n}$ is the outward-drawn unit normal. If the volume $V$ is small ($\delta v$), then
+\[-\int_V \nabla p\,dv \approx -\nabla p\,\delta v.\]
+Thus the force per unit volume $-\nabla p$ is added to the momentum equation:</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span>
+\[mN\frac{d\langle\vec{v}\rangle}{dt} = qN\bigl(\vec{E} + \langle\vec{v}\rangle\times\vec{B}\bigr) - \nabla p.\]</p>
+<h4 class="note-h4">Effect of Collision</h4><p>
+Suppose we consider collisions between two species with masses $m_1, m_2$, densities $N_1, N_2$, and mean velocities $\langle\vec{v}_1\rangle, \langle\vec{v}_2\rangle$. Then the velocity in the centre-of-mass frame of the two species is given by
+\[\langle\vec{v}\rangle = \frac{N_1 m_1 \langle\vec{v}_1\rangle + N_2 m_2 \langle\vec{v}_2\rangle}{N_1 m_1 + N_2 m_2}.\]
+If collisions between the two species take place with frequency $\nu$, then the rate of change in momentum density (collision force on species 1 due to species 2) is
+\[\vec{f}_{\text{coll}} = \frac{m_1 m_2 N_1 N_2 \nu}{N_1 m_1 + N_2 m_2}\bigl(\langle\vec{v}_2\rangle - \langle\vec{v}_1\rangle\bigr).\]
+In this case, the momentum equation is modified to
+\[mN\frac{d\langle\vec{v}\rangle}{dt} = qN\bigl(\vec{E} + \langle\vec{v}\rangle\times\vec{B}\bigr) - \nabla p + \sum_{\text{species}} \vec{f}_{\text{coll}}.\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span><span class="note-date">19/02/2026</span></p>
+        <section id="color-primary-4" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.3.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in top margin.</span>
+</h3><p>For plasma oscillations:</p>
+<h4 class="note-h4">Debye Length</h4><p>
+\[\lambda_D = \sqrt{\frac{\varepsilon_0 k_B T}{N q^2}}.\]
+Only inside a Debye sphere of radius $\lambda_D$ is there a significant departure from charge neutrality. All plasma physics problems deal with length scales compared to (and in MHD, much larger than) the Debye length.</p>
+<h4 class="note-h4">Plasma Frequency</h4><p>
+\[\omega_p^2 = \frac{N q^2}{\varepsilon_0 m},\]
+\[\omega_p^2 = \omega_{p_e}^2 + \omega_{p_i}^2 = \frac{n_e e^2}{\varepsilon_0 m_e} + \frac{n_i e^2}{\varepsilon_0 m_i} \approx \omega_{p_e}^2 \qquad (n_e \approx n_i,\; m_e \ll m_i).\]</p>
+<h4 class="note-h4">Gyro Frequency</h4><p>
+\[\omega_{c_e} = \frac{e B_0}{m_e}, \qquad \omega_{c_i} = \frac{e B_0}{m_i}.\]
+Hence $\omega_{c_e} &gt; \omega_{c_i}$, and
+\[\omega_{c_i} = \frac{e B_0}{m_e}\cdot\frac{m_e}{m_i} = \left(\frac{m_e}{m_i}\right)\omega_{c_e} \ll \omega_{c_e} \qquad (\because\, m_e \ll m_i).\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span>
+</p><h4 class="note-h4">Characteristic Speeds</h4><p>
+Two main forces responsible for the description of MHD waves are:</p>
+<ol class="note-list"><li>Pressure gradient force (acoustic nature),</li><li>$\vec{J}\times\vec{B}$ force or Lorentz force (magnetic nature).</li></ol>
+<p>These forces are associated with two characteristic speeds, namely the acoustic (sound) speed and the Alfv\'en speed. They are defined as:
+\[c_s = \sqrt{\frac{\gamma p}{\rho}} = \sqrt{\frac{\gamma k_B T}{m}},\]
+where $\gamma = C_p/C_v$, $\dfrac{p}{p_0} = \left(\dfrac{\rho}{\rho_0}\right)^{\gamma}$, $p = n k_B T$ <span class="ednote"><span class="ednote-lbl">Note:</span> Notes label this “isothermal”; it is the ideal gas law (isothermal corresponds to $\gamma=1$).</span>, and $\rho = nm$.</p>
+<p>The Alfv\'en speed is
+\[v_A = \frac{B}{\sqrt{\rho \mu_0}} \qquad (\mu_0 \to \text{permeability of free space}).\]
+Comparing $v_A$ with the speed of light $c$ (using $1/c^2 = \mu_0\varepsilon_0$ and $\rho = m_e n_e + m_i n_i \approx (m_e + m_i)n \approx m_i n$):
+\[\frac{v_A^2}{c^2} = \frac{B^2}{\rho\mu_0 c^2} = \frac{B^2}{n m_i \mu_0 c^2} = \left(\frac{e^2 B^2}{m_i^2}\right)\left(\frac{\varepsilon_0 m_i}{n e^2}\right) = \frac{\omega_{c_i}^2}{\omega_{p_i}^2}.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes accidentally keep an extra $c^2$ in the denominator of the first factor; since $\mu_0 c^2 = 1/\varepsilon_0$, the $c^2$ cancels completely as shown.</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span><span class="note-date">24/02/2026</span></p>
+        <section id="color-primary-5" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.4.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in top margin.</span>
+</h3><p>There are two different types of forces in the description of MHD: one arises from plasma pressure and another from the magnetic field force. Their relative importance is characterized by a parameter $\beta$, called the <strong>plasma $\beta$</strong>, which is the ratio between the kinetic pressure and magnetic pressure:
+\[\beta = \frac{P}{B^2/(2\mu_0)} \sim \frac{c_s^2}{v_A^2},\]
+where $P$ is the kinetic pressure, $B$ is the magnetic field, and $\mu_0$ is the permeability of free space.</p>
+<ul class="note-list"><li><strong>Case 1 ($\beta \ll 1$):</strong> The magnetic pressure dominates over the kinetic pressure, and the problem reduces to an incompressible MHD flow.</li><li><strong>Case 2 ($\beta \gg 1$):</strong> The magnetic field force is negligible compared to the pressure gradient force, and the plasma motion is the same as ordinary fluid dynamics.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
+<ul class="note-list"><li><strong>Case 3 ($\beta \sim 1$):</strong> Both the magnetic field and pressure gradient forces influence the plasma motion, and the problem reduces to one of compressible MHD.</li></ul>
+<p>In MHD, the characteristics of plasma motion as a fluid motion are based on the validity of certain approximations associated with time ($\tau$) and length ($\lambda$) scales. Thus, the validity of MHD requires two approximations:</p>
+<ol class="note-list"><li>The time scale ($\tau$) must be long compared to the gyro period of the heavier species (for example, ions in an electron–ion plasma):
+  \[\frac{\omega}{\omega_{c_i}} \equiv \xi_1 \ll 1, \qquad \text{i.e.,} \quad \tau \gg \omega_{c_i}^{-1},\]
+  where $\omega = 2\pi/\tau$ and $\omega_{c_i} = e B_0/m_i$.</li><li>The Alfv\'en speed ($v_A$) must be much smaller than the speed of light in vacuum ($c$):
+  \[\frac{v_A}{c} = \frac{\omega_{c_i}}{\omega_{p_i}} \equiv \xi_2 \ll 1.\]</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span>
+The condition that the Debye length must be small compared to the system size ($\lambda$) is also automatically satisfied:
+\[\frac{\lambda_D}{\lambda} = \frac{c_s/\omega_{p_i}}{\lambda} = \frac{\omega}{\omega_{p_i}}\cdot\frac{c_s}{\omega\lambda} = \frac{\omega}{\omega_{c_i}}\cdot\frac{\omega_{c_i}}{\omega_{p_i}}\cdot\frac{c_s}{\omega\lambda} = \xi_1\,\xi_2\cdot\frac{\lambda_s}{\lambda} \ll 1,\]
+where $\lambda_s \sim c_s/\omega$ <span class="ednote"><span class="ednote-lbl">Note:</span> Notes label $\lambda_s$ “plasma skin depth”; it is the acoustic wavelength scale $c_s/\omega$, whereas the plasma skin depth is $c/\omega_p$.</span>. Therefore,
+\[\boxed{\omega \ll \omega_{c_i} \ll \omega_{p_i}.}\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span></p>
+        <section id="color-primary-6" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.5.</span> 
+<h4 class="note-h4">MHD Variables</h4></h3><p>
+We consider a fully ionized plasma consisting of singly charged positive ions and electrons. Assuming that the conditions for the parameter approximation in the description of MHD waves hold, i.e. $\omega \ll \omega_{c_i} \ll \omega_{p_i}$ with $\xi_1, \xi_2 \ll 1$, we have the following consequences:</p>
+<p> 
+ <strong>1) Charge neutrality condition is satisfied.</strong> <br>
+We have $\eta = e(N_i - N_e) = e\,\Delta N$, so $\dfrac{\Delta N}{N} = \dfrac{\eta}{eN}$. From Gauss's law, $\nabla\cdot\vec{E} = \eta/\varepsilon_0$, giving $\eta \sim \varepsilon_0 E/\lambda$ ($\lambda$ = system length scale). Also from Faraday's law,
+\[\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t} \implies \frac{E}{\lambda} \sim \omega B.\]
+Therefore,
+\[\frac{\Delta N}{N} \sim \frac{\varepsilon_0 \omega B}{eN} = \frac{\omega B}{\mu_0 c^2 eN} = \frac{B^2}{\rho\mu_0}\cdot\frac{1}{c^2}\cdot\frac{\omega\rho}{BeN} = \left(\frac{B^2/(\rho\mu_0)}{c^2}\right)\frac{\omega\rho m_i}{BeNm_i},\]
+where we used $\varepsilon_0\mu_0 = 1/c^2$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+Simplifying with $v_A^2 = B^2/(\rho\mu_0)$ and $\omega_{c_i} = eB/m_i$:
+\[\frac{\Delta N}{N} \sim \left(\frac{v_A^2}{c^2}\right)\left(\frac{m_i}{eB}\right)\frac{\omega\rho}{Nm_i} = \frac{v_A^2}{c^2}\cdot\frac{\omega}{\omega_{c_i}}\cdot\frac{\rho}{Nm_i} = \xi_1\,\xi_2^2\left(\frac{\rho}{Nm_i}\right) \ll 1.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes write $\frac{\rho}{Nm_i} = \frac{N_e m_e + N_i m_i}{(N_e + N_i)m_i} \ll 1$; in fact $\frac{\rho}{Nm_i} \approx 1$ for $N_e \approx N_i \approx N$ and $m_e \ll m_i$, and $\frac{\Delta N}{N} \ll 1$ still follows directly from $\xi_1 \xi_2^2 \ll 1$.</span> Thus $\Delta N \sim 0 \implies \boxed{N_e \approx N_i}$.</p>
+<p> 
+ <strong>2) The relative velocity of ions and electrons is much smaller than the Alfv\'en speed.</strong> <br>
+Let $\Delta\vec{v} = \vec{v}_i - \vec{v}_e$ be the relative velocity of ions and electrons. The current density is
+\[\vec{J} = \sum_j q_j N_j \vec{v}_j = eN(-\vec{v}_e + \vec{v}_i) = eN\,\Delta\vec{v} \qquad (N_e \approx N_i \approx N).\]
+Thus $\Delta\vec{v} = \vec{J}/(eN)$. From Amp‘ere’s law, $\nabla\times\vec{B} = \mu_0\vec{J}$, so $J \sim B/(\lambda\mu_0)$. Therefore,
+\[\frac{|\Delta\vec{v}|^2}{v_A^2} = \frac{B^2}{e^2 N^2 \lambda^2 \mu_0^2}\cdot\frac{\rho\mu_0}{B^2}\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span>
+\[= \frac{\rho}{\lambda^2 \mu_0 e^2 N^2} = \frac{Nm_i \varepsilon_0 c^2}{\lambda^2 e^2 N^2} = \frac{m_i \varepsilon_0 c^2}{\lambda^2 N e^2} = \frac{c^2}{\lambda^2 \omega_{p_i}^2} = \frac{v_A^2}{\lambda^2 \omega_{c_i}^2},\]
+since $\rho \sim Nm_i$, $\mu_0 = 1/(\varepsilon_0 c^2)$, and $\dfrac{m_i\varepsilon_0}{Ne^2} = \dfrac{1}{\omega_{p_i}^2}$. Indeed,
+\[\frac{c^2}{\omega_{p_i}^2} = \frac{c^2\varepsilon_0 m_i}{Ne^2} = \frac{1}{\mu_0}\cdot\frac{m_i}{Ne^2} = \frac{B^2}{Nm_i\mu_0}\cdot\frac{m_i^2}{e^2 B^2} = \frac{v_A^2}{\omega_{c_i}^2}.\]
+With $v_A/\lambda \sim \omega$ (frequency, speed, length), we get $|\Delta\vec{v}|^2/v_A^2 \sim (\omega/\omega_{c_i})^2 = \xi_1^2 \ll 1$.</p>
+<p> 
+Thus we can define a set of MHD variables as follows:</p>
+<ol class="note-list"><li><strong>Mass density:</strong>
+  \[\rho = m_e N_e + m_i N_i \approx N(m_e + m_i) \approx Nm_i \qquad (\because\, N_e \sim N_i \sim N,\; m_e \ll m_i).\]
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 15</span></li><li><strong>Fluid velocity in the centre-of-mass frame:</strong>
+  \[\vec{v} = \frac{m_e\vec{v}_e + m_i\vec{v}_i}{m_e + m_i} \approx \vec{v}_i + \frac{m_e}{m_i}\vec{v}_e.\]</li><li><strong>Total plasma pressure</strong> (sum of electron and ion pressures):
+  \[P = P_e + P_i.\]</li><li><strong>Current density:</strong>
+  \[\vec{J} = \sum_j q_j N_j \vec{v}_j = eN(\vec{v}_i - \vec{v}_e) \qquad (\because\, N_e \approx N_i \approx N).\]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> Notes omit the factor $e$ in the second line.</span></li><li><strong>Electromagnetic fields:</strong> $\vec{E}$ and $\vec{B}$.</li></ol>
+<p><span class="note-date">04/03/2026</span>
+Using the above variables in items (i)–(v), we can now define a set of single-fluid equations as follows:</p>
+<h4 class="note-h4">1) Equation of Continuity</h4><p>
+The equations of continuity for electrons and ions are:
+\begin{align*}
+  \frac{\partial N_e}{\partial t} + \nabla\cdot(N_e\vec{v}_e) &amp;= 0, \tag{1}\\
+  \frac{\partial N_i}{\partial t} + \nabla\cdot(N_i\vec{v}_i) &amp;= 0. \tag{2}
+\end{align*}</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span>
+Computing $(1)\times m_e + (2)\times m_i$ (with $N_e \approx N_i \approx N$ and $\rho = N(m_e + m_i)$):
+\[(m_e + m_i)\frac{\partial N}{\partial t} + \nabla\cdot\bigl[N(m_e\vec{v}_e + m_i\vec{v}_i)\bigr] = 0\]
+\[\boxed{\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) = 0.}\]</p>
+<h4 class="note-h4">2) Momentum Balance Equation</h4><p>
+The momentum balance equations for electrons and ions are:
+\begin{align*}
+  m_e N_e \frac{d\vec{v}_e}{dt} &amp;= -eN_e\bigl(\vec{E} + \vec{v}_e\times\vec{B}\bigr) - \nabla P_e + \vec{f}_{ie}, \tag{1}\\
+  m_i N_i \frac{d\vec{v}_i}{dt} &amp;= eN_i\bigl(\vec{E} + \vec{v}_i\times\vec{B}\bigr) - \nabla P_i + \vec{f}_{ei}, \tag{2}
+\end{align*}
+where $\vec{f}_{ie}$ and $\vec{f}_{ei}$ denote the collision force densities <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “collision frequencies”.</span> between ion–electron and electron–ion species, respectively. Adding (1) and (2) (using $\vec{J} = \sum_j n_j q_j \vec{v}_j$ and $\vec{f}_{ie} = -\vec{f}_{ei}$): <span class="ednote"><span class="ednote-lbl">Note:</span> Notes say “and dividing throughout by $(m_e+m_i)$”; they are simply added directly.</span>
+\[N(m_e + m_i)\frac{d\vec{v}}{dt} = (\vec{J}\times\vec{B}) - \nabla P\]
+\[\boxed{\rho\frac{d\vec{v}}{dt} = (\vec{J}\times\vec{B}) - \nabla P.}\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span>
+</p><h4 class="note-h4">3) Adiabatic Pressure Law</h4><p>
+The adiabatic pressure equations for electrons and ions are:
+\[\frac{P_e}{P_{e_0}} = \left(\frac{N_e}{N_{e_0}}\right)^{\gamma}, \qquad \frac{P_i}{P_{i_0}} = \left(\frac{N_i}{N_{i_0}}\right)^{\gamma},\]
+where $\gamma = \dfrac{2+D}{D}$ is the adiabatic index and $D$ is the number of degrees of freedom. Alternatively,
+\[\frac{dP_e}{P_e} = \gamma\frac{dN_e}{N_e}, \qquad \frac{dP_i}{P_i} = \gamma\frac{dN_i}{N_i}.\]
+With $N_e = N_i = N$ and $P = P_e + P_i$, adding gives
+\[d(P_e + P_i) = \gamma\frac{dN}{N}(P_e + P_i)\]
+\[\boxed{\begin{aligned}\frac{dP}{P} = \gamma\frac{d\rho}{\rho}   \bigl[\because  \rho = N(m_e + m_i)\bigr].\end{aligned}}\]</p>
+<h4 class="note-h4">Generalized Ohm's Law</h4><p>
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in margin.</span>
+To derive the generalized Ohm's law, we consider the electron and ion momentum balance equations multiplied respectively by $m_i$ and $m_e$:</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span><span class="note-date">11/03/2026</span>
+\begin{align*}
+  m_e m_i N\left(\frac{\partial\vec{v}_e}{\partial t} + \vec{v}_e\cdot\nabla\vec{v}_e\right) &amp;= -m_i eN\bigl(\vec{E} + \vec{v}_e\times\vec{B}\bigr) - m_i\nabla P_e - m_i\vec{f}_{ei}, \tag{1}\\
+  m_e m_i N\left(\frac{\partial\vec{v}_i}{\partial t} + \vec{v}_i\cdot\nabla\vec{v}_i\right) &amp;= m_e eN\bigl(\vec{E} + \vec{v}_i\times\vec{B}\bigr) - m_e\nabla P_i + m_e\vec{f}_{ei}, \tag{2}
+\end{align*}
+where $\vec{f}_{ei} = -\vec{f}_{ie}$ is the electron–ion collision force density <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “collision frequency”.</span>. Next, $(2) - (1)$ gives:
+\begin{align*}
+  m_e m_i N\left[\frac{\partial}{\partial t}(\vec{v}_i - \vec{v}_e) + (\vec{v}_i\cdot\nabla)\vec{v}_i - (\vec{v}_e\cdot\nabla)\vec{v}_e\right]
+  &amp;= \rho e\vec{E} + eN(m_e\vec{v}_i + m_i\vec{v}_e)\times\vec{B} \\
+  &amp;\quad - m_e\nabla P_i + m_i\nabla P_e + Nm_e m_i\nu(\vec{v}_e - \vec{v}_i), \tag{$*$}
+\end{align*}
+since $\vec{f}_{ei} = \dfrac{m_e m_i N^2\nu(\vec{v}_e - \vec{v}_i)}{N(m_e + m_i)}$, so $(m_e + m_i)\vec{f}_{ei} = Nm_e m_i\nu(\vec{v}_e - \vec{v}_i)$.</p>
+<p>Now we have:
+\begin{align*}
+  \vec{J} &amp;= eN(\vec{v}_i - \vec{v}_e), \tag{3}\\
+  m_e\vec{v}_e + m_i\vec{v}_i &amp;= (m_e + m_i)\vec{v}. \tag{4}
+\end{align*}
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes write $\approx$ in (4); it is the exact definition of $\vec{v}$.</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+Solving equations (3) and (4) for $\vec{v}_i$ and $\vec{v}_e$, we get:
+$$
+  \vec{v}_i = \vec{v} + \frac{\vec{J}}{eN}\frac{m_e}{m_i + m_e}, \qquad
+  \vec{v}_e = \vec{v} - \frac{\vec{J}}{eN}\frac{m_i}{m_i + m_e}. \tag{5}
+$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes compress (5) as $(\vec{v}_e,\vec{v}_i) = \vec{v} + \frac{\vec{J}}{eN}\frac{(m_i,m_e)}{m_i+m_e}$ without the minus sign on $\vec{v}_e$, though the correct signs are used below.</span></p>
+<p>Thus,
+\begin{align*}
+  (\vec{v}_i\cdot\nabla)\vec{v}_i - (\vec{v}_e\cdot\nabla)\vec{v}_e
+  &amp;= \left(\vec{v} + \frac{\vec{J}}{eN}\frac{m_e}{m_i+m_e}\right)\cdot\nabla\left(\vec{v} + \frac{\vec{J}}{eN}\frac{m_e}{m_i+m_e}\right) \\
+  &amp;\quad - \left(\vec{v} - \frac{\vec{J}}{eN}\frac{m_i}{m_i+m_e}\right)\cdot\nabla\left(\vec{v} - \frac{\vec{J}}{eN}\frac{m_i}{m_i+m_e}\right) \\
+  &amp;= \frac{(\vec{J}\cdot\nabla)\vec{v}}{eN} + (\vec{v}\cdot\nabla)\frac{\vec{J}}{eN}. \tag{6}
+\end{align*}
+Also,
+$$\begin{aligned}
+  m_e\vec{v}_i + m_i\vec{v}_e
+  &amp;= m_e\left(\vec{v} + \frac{\vec{J}}{eN}\frac{m_e}{m_i+m_e}\right) + m_i\left(\vec{v} - \frac{\vec{J}}{eN}\frac{m_i}{m_i+m_e}\right) \\
+  &amp;= (m_e + m_i)\vec{v} + \frac{\vec{J}}{eN}(m_e - m_i).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes briefly simplify this to $2m_e\vec{v}$ via an erroneous note $\vec{J}=eN\vec{v}$, then recover the exact expression $eN(m_e+m_i)\vec{v}\times\vec{B} + (m_e-m_i)\vec{J}\times\vec{B}$ on p. 20.</span></p>
+<p>Substituting into ($*$):
+$$\begin{aligned}
+  m_e m_i N\left[\frac{1}{e}\frac{\partial}{\partial t}\left(\frac{\vec{J}}{N}\right) + \frac{(\vec{J}\cdot\nabla)\vec{v}}{eN} + (\vec{v}\cdot\nabla)\frac{\vec{J}}{eN}\right]
+  &amp;= \rho e\vec{E} + \rho e\,\vec{v}\times\vec{B} + (m_e - m_i)\vec{J}\times\vec{B} \\
+  &amp;\quad - m_e\nabla P_i + m_i\nabla P_e - \frac{m_e m_i \nu}{e}\vec{J}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span>
+Defining the electrical conductivity of the medium as
+\[\sigma = \frac{Ne^2(m_e + m_i)}{m_e m_i \nu} = \frac{\rho e^2}{m_e m_i \nu},\]
+the last term becomes $-\dfrac{\rho e\vec{J}}{\sigma}$:
+\begin{align*}
+  m_e m_i N\left[\frac{1}{e}\frac{\partial}{\partial t}\left(\frac{\vec{J}}{N}\right) + \frac{(\vec{J}\cdot\nabla)\vec{v}}{eN} + (\vec{v}\cdot\nabla)\frac{\vec{J}}{eN}\right]
+  &amp;= \rho e\vec{E} + \rho e\,\vec{v}\times\vec{B} + (m_e - m_i)\vec{J}\times\vec{B} \\
+  &amp;\quad - m_e\nabla P_i + m_i\nabla P_e - \frac{\rho e\vec{J}}{\sigma}. \tag{8}
+\end{align*}
+Dividing equation (8) by $\rho e m_i = N e m_i^2$ (for $\rho \approx N m_i$) and proceeding to the limit $m_e/m_i \to 0$, we get:
+\[0 = \frac{1}{m_i}\bigl(\vec{E} + \vec{v}\times\vec{B}\bigr) - \frac{\vec{J}\times\vec{B}}{\rho e} + \frac{\nabla P_e}{\rho e} - \frac{\vec{J}}{m_i\sigma}.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Multiplying through by $m_i$ (and noting $\rho/m_i \approx N$) isolates $\vec{E} + \vec{v}\times\vec{B}$; notes drop the $1/m_i$ factor in the next line and write $+\frac{\vec{J}\times\vec{B}}{\rho e}$ before correcting the sign in the boxed result.</span>
+Thus,
+E + v×B = 1Ne(J×B -  P_e) + J.9
+This is called the <strong>generalized Ohm's law</strong>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 21</span><span class="note-date">17/03/2026</span>
+Next, we reduce equation (9) in some particular cases as follows:</p>
+<ol class="note-list"><li>For a <strong>magnetospheric plasma</strong>, the time scale for electron–ion collisions is longer than the ion-cyclotron period. So in this environment the term $\vec{J}/\sigma$ can be neglected. Thus equation (9) reduces to
+  \[\vec{E} + \vec{v}\times\vec{B} = \frac{1}{Ne}\bigl(\vec{J}\times\vec{B} - \nabla P_e\bigr).\]</li><li>Since the mean velocity of the fluid particles is small compared to the Alfv\'en velocity, the term proportional to $\vec{J}\times\vec{B}$ can be neglected compared to the left side of equation (9). Furthermore, MHD is generally of interest when the $\vec{J}\times\vec{B}$ force is comparable to or dominates over the pressure gradient force. Thus, in this case equation (9) reduces to
+  \[\vec{E} + \vec{v}\times\vec{B} = 0.\]</li></ol>
+<h4 class="note-h4">Maxwell's Equations</h4><p>
+To complete the set of MHD equations starting from the continuity equation to generalized Ohm's law, we require two Maxwell's equations, namely Faraday's law and Amp‘ere’s law:</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span>
+\[\nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}, \qquad \nabla\times\vec{B} = \mu_0\vec{J} \quad (\text{neglecting the displacement current}).\]</p>
+        <section id="color-primary-7" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.6.</span> 
+We obtain a set of reduced MHD equations by eliminating variables. First, we eliminate $\vec{J}$ from the momentum balance equation using Amp‘ere’s law:
+\[\rho\frac{d\vec{v}}{dt} = \frac{1}{\mu_0}(\nabla\times\vec{B})\times\vec{B} - \nabla P = \frac{1}{\mu_0}\left[(\vec{B}\cdot\nabla)\vec{B} - \frac{1}{2}\nabla B^2\right] - \nabla P.\]
+dvdt = - (P + B^22_0) + 1_0(B·)B.10
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes omit the factor of $\frac{1}{2}$ in $\frac{B^2}{2\mu_0}$ inside boxed eq. (10), though it is correctly written as $\frac{B^2}{2\mu_0}$ on pp. 9, 26, 35, 36, and 42.</span>
+</h3><p>The continuity equation can be written as
+\[\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) = 0 \implies \frac{\partial\rho}{\partial t} + \vec{v}\cdot\nabla\rho + \rho\,\nabla\cdot\vec{v} = 0,\]
+ddt ≡  t + v· = - ·v.11</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+The pressure law can be written as
+\[\frac{dP}{d\rho} = \frac{\gamma P}{\rho} \implies \frac{dP}{dt} = \frac{\gamma P}{\rho}\frac{d\rho}{dt} = \frac{\gamma P}{\rho}(-\rho\,\nabla\cdot\vec{v}),\]
+dPdt = - P ·v.12</p>
+<p>The electric field can be eliminated from ideal Ohm's law $\vec{E} + \vec{v}\times\vec{B} = 0$ and Faraday's law $\nabla\times\vec{E} = -\partial\vec{B}/\partial t$:
+\[\frac{\partial\vec{B}}{\partial t} = \nabla\times(\vec{v}\times\vec{B}) = \vec{v}(\nabla\cdot\vec{B}) - \vec{B}(\nabla\cdot\vec{v}) + (\vec{B}\cdot\nabla)\vec{v} - (\vec{v}\cdot\nabla)\vec{B}.\]
+Using $\nabla\cdot\vec{B} = 0$ and $\dfrac{d\vec{B}}{dt} \equiv \dfrac{\partial\vec{B}}{\partial t} + (\vec{v}\cdot\nabla)\vec{B}$, we get
+dBdt = (B·)v - B(·v).13
+Here we used the vector identity
+\[\nabla\times(\vec{A}\times\vec{B}) = \vec{A}(\nabla\cdot\vec{B}) - \vec{B}(\nabla\cdot\vec{A}) + (\vec{B}\cdot\nabla)\vec{A} - (\vec{A}\cdot\nabla)\vec{B}\]
+and $\nabla\cdot\vec{B} = 0$. Equations (10), (11), (12), and (13) are the set of <strong>reduced MHD equations</strong>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 24</span></p>
+        <section id="color-primary-8" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.7.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in top margin.</span>
+</h3><p>The basic equations describing the dynamics of MHD waves in an electron–ion plasma in the centre-of-mass frame are:
+\begin{align*}
+  \frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) &amp;= 0, \tag{1}\\
+  \rho\frac{d\vec{v}}{dt} &amp;= \vec{J}\times\vec{B} - \nabla P, \tag{2}\\
+  \frac{dP}{dt} &amp;= -\gamma P\,\nabla\cdot\vec{v}, \tag{3}\\
+  \nabla\times\vec{B} &amp;= \mu_0\vec{J}, \tag{4}\\
+  \nabla\times\vec{E} &amp;= -\frac{\partial\vec{B}}{\partial t}, \tag{5}\\
+  \vec{E} + \vec{v}\times\vec{B} &amp;= \frac{\vec{J}}{\sigma}. \tag{6}
+\end{align*}
+Eliminating $\vec{J}$ from (2) and (4), we obtain
+$$
+  \rho\frac{d\vec{v}}{dt} = \frac{1}{\mu_0}(\nabla\times\vec{B})\times\vec{B} - \nabla P. \tag{7}
+$$
+Taking the dot product with $\vec{v}$, we get
+$$
+  \rho\vec{v}\cdot\frac{d\vec{v}}{dt} = \frac{1}{\mu_0}\vec{v}\cdot\bigl[(\nabla\times\vec{B})\times\vec{B}\bigr] - \vec{v}\cdot\nabla P. \tag{8a}
+$$
+The left-hand side is:
+\[\mathrm{LHS} = \rho\vec{v}\cdot\frac{d\vec{v}}{dt} = \rho\vec{v}\cdot\left(\frac{\partial}{\partial t} + \vec{v}\cdot\nabla\right)\vec{v} = \frac{1}{2}\rho\left(\frac{\partial v^2}{\partial t} + (\vec{v}\cdot\nabla)v^2\right)\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span>
+\begin{align*}
+  &amp;= \frac{\partial}{\partial t}\left(\frac{1}{2}\rho v^2\right) - \frac{1}{2}v^2\frac{\partial\rho}{\partial t} + \frac{1}{2}\rho(\vec{v}\cdot\nabla)v^2 \\
+  &amp;= \frac{\partial}{\partial t}\left(\frac{1}{2}\rho v^2\right) + \frac{1}{2}v^2\nabla\cdot(\rho\vec{v}) + \frac{1}{2}\rho(\vec{v}\cdot\nabla)v^2 \qquad [\text{from (1)}] \\
+  &amp;= \frac{\partial}{\partial t}\left(\frac{1}{2}\rho v^2\right) + \nabla\cdot\left(\frac{1}{2}\rho v^2\vec{v}\right). \tag{8b}
+\end{align*}
+From equation (3), using $\nabla\cdot(P\vec{v}) = P(\nabla\cdot\vec{v}) + (\vec{v}\cdot\nabla)P$:
+\begin{align*}
+  \frac{\partial P}{\partial t} + \vec{v}\cdot\nabla P &amp;= -\gamma P\,\nabla\cdot\vec{v} = -\gamma\bigl[\nabla\cdot(P\vec{v}) - (\vec{v}\cdot\nabla)P\bigr] \\
+  \implies \frac{\partial P}{\partial t} + (1 - \gamma)(\vec{v}\cdot\nabla)P + \gamma\nabla\cdot(P\vec{v}) &amp;= 0. \tag{8c}
+\end{align*}
+From (8c),
+$$
+  (\vec{v}\cdot\nabla)P = -\frac{1}{1-\gamma}\left[\gamma\nabla\cdot(P\vec{v}) + \frac{\partial P}{\partial t}\right]. \tag{8d}
+$$
+Also,
+\[\vec{v}\cdot\bigl[(\nabla\times\vec{B})\times\vec{B}\bigr] = -(\vec{B}\times\vec{v})\cdot(\nabla\times\vec{B}). \tag{$*$}\]
+Using equation (6) for a perfectly conducting fluid, $\vec{E} + \vec{v}\times\vec{B} = 0$ (so $\vec{E} = \vec{B}\times\vec{v}$), then ($*$) becomes</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 26</span>
+\[= -\vec{E}\cdot(\nabla\times\vec{B}) = \vec{B}\cdot(\nabla\times\vec{E}) - \nabla\cdot(\vec{E}\times\vec{B}).\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes drop the leading minus sign on $\vec{E}\cdot(\nabla\times\vec{B})$ in the first line, then use the correct sign $\vec{B}\cdot(\nabla\times\vec{E}) - \nabla\cdot(\vec{E}\times\vec{B})$ in the second line.</span>
+Therefore, using Faraday's law (5):
+\begin{align*}
+  \frac{1}{\mu_0}\vec{v}\cdot\bigl[(\nabla\times\vec{B})\times\vec{B}\bigr]
+  &amp;= -\frac{1}{\mu_0}\vec{B}\cdot\frac{\partial\vec{B}}{\partial t} - \frac{1}{\mu_0}\nabla\cdot(\vec{E}\times\vec{B}) \\
+  &amp;= -\frac{\partial}{\partial t}\left(\frac{B^2}{2\mu_0}\right) - \frac{1}{\mu_0}\nabla\cdot(\vec{E}\times\vec{B}). \tag{8e}
+\end{align*}
+Substituting (8b), (8d), and (8e) into (8a), we get:
+\[\frac{\partial}{\partial t}\left(\frac{1}{2}\rho v^2\right) + \nabla\cdot\left(\frac{1}{2}\rho v^2\vec{v}\right) = -\frac{\partial}{\partial t}\left(\frac{B^2}{2\mu_0}\right) - \frac{1}{\mu_0}\nabla\cdot(\vec{E}\times\vec{B}) + \frac{1}{1-\gamma}\left(\frac{\partial P}{\partial t} + \gamma\nabla\cdot(P\vec{v})\right).\]
+Rearranging with $\vec{B} = \mu_0\vec{H}$:
+$$
+  \frac{\partial}{\partial t}\left(\frac{1}{2}\rho v^2 + \frac{P}{\gamma - 1} + \frac{B^2}{2\mu_0}\right) + \nabla\cdot\left(\frac{1}{2}\rho v^2\vec{v} + \frac{\gamma}{\gamma - 1}P\vec{v} + \vec{E}\times\vec{H}\right) = 0. \tag{9}
+$$</p>
+<p>The first three terms of equation (9) represent the kinetic energy density associated with the macroscopic fluid motion, the thermal energy density, and the magnetic energy density, respectively; while the three terms inside the divergence represent the flux of macroscopic kinetic energy, the flux of thermal energy transported by</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 27</span>
+the fluid mean velocity $\vec{v}$, and the flux of electromagnetic energy (the Poynting vector $\vec{E}\times\vec{H}$). <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “Pointing vector”.</span></p>
+<p>If we integrate equation (9) over the entire fluid volume $V$ bounded by the closed surface $S$ and apply the Gauss divergence theorem, we find:
+$$
+  \int_V \frac{\partial}{\partial t}\left[\frac{1}{2}\rho v^2 + \frac{P}{\gamma - 1} + \frac{B^2}{2\mu_0}\right] dv + \oint_S \left(\frac{1}{2}\rho v^2\vec{v} + \frac{\gamma}{\gamma - 1}P\vec{v} + \vec{E}\times\vec{H}\right)\cdot d\vec{s} = 0. \tag{10}
+$$
+The first two surface integrals vanish because $P$, $\rho$, and $\vec{v}$ are zero outside the fluid. The remaining term associated with the Poynting vector also vanishes for an isolated system. Thus equation (10) reduces to
+\[\frac{d}{dt}\int_V \left(\frac{1}{2}\rho v^2 + \frac{P}{\gamma - 1} + \frac{B^2}{2\mu_0}\right) dv = 0 \implies \int_V \Bigl[\underbrace{\frac{1}{2}\rho v^2}_{\text{K.E.}} + \underbrace{\left(\frac{P}{\gamma - 1} + \frac{B^2}{2\mu_0}\right)}_{\text{P.E.}}\Bigr] dv = \text{constant}.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes drop the volume integral in the final line; strictly, the total energy integrated over $V$ is conserved.</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 28</span>
+Therefore, the total energy is conserved.</p>
+<p><span class="note-date">18/03/2026</span></p>
+        <section id="color-primary-9" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§1.8.</span> 
+</h3><p>The behaviour of the magnetic field $\vec{B}$ is of importance in various MHD wave phenomena. To obtain an equation for the magnetic field, we consider Ohm's law:
+$$
+  \vec{J} = \sigma\bigl(\vec{E} + \vec{v}\times\vec{B}\bigr), \tag{1}
+$$
+where $\sigma$ is the electrical conductivity (assumed constant, $\sigma_0$). Taking the curl of equation (1), we get
+$$
+  \nabla\times\vec{J} = \sigma_0\,\nabla\times\bigl(\vec{E} + \vec{v}\times\vec{B}\bigr). \tag{2}
+$$
+Using Amp‘ere’s law $\nabla\times\vec{B} = \mu_0\vec{J}$ and Faraday's law $\nabla\times\vec{E} = -\partial\vec{B}/\partial t$, equation (2) becomes:
+\[\frac{1}{\mu_0}\nabla\times(\nabla\times\vec{B}) = \sigma_0\left[-\frac{\partial\vec{B}}{\partial t} + \nabla\times(\vec{v}\times\vec{B})\right]\]
+\[\implies \frac{1}{\mu_0}\bigl[\nabla(\nabla\cdot\vec{B}) - \nabla^2\vec{B}\bigr] = \sigma_0\left[-\frac{\partial\vec{B}}{\partial t} + \nabla\times(\vec{v}\times\vec{B})\right].\]
+Using $\nabla\cdot\vec{B} = 0$, we obtain:
+B t = ×(v×B) + _m^2B,3
+where $\eta_m = \dfrac{1}{\sigma_0\mu_0}$ is called the <strong>magnetic viscosity</strong> (or magnetic diffusivity / plasma resistivity).</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 29</span>
+Equation (3) represents an evolution equation of the magnetic field in which the first term on the RHS is the <strong>fluid-flow (convection) term</strong>, while the second term is the <strong>diffusion term</strong>. The relative magnitude of the two terms can be estimated as follows:
+\[|\nabla\times(\vec{v}\times\vec{B})| \sim \frac{1}{L}\cdot vB = \frac{vB}{L}, \qquad |\eta_m\nabla^2\vec{B}| \sim \eta_m\frac{B}{L^2},\]
+where $L$ denotes a characteristic length scale for variation of the parameters. The ratio between the fluid-flow and diffusion terms is called the <strong>magnetic Reynolds number</strong>, defined by
+\[R_m = \frac{vB/L}{\eta_m B/L^2} = \frac{vL}{\eta_m}.\]</p>
+<h4 class="note-h4">Comparison of Magnetic Viscosity and $R_m$ with Ordinary Viscosity ($\eta_k$) and $R$</h4><p>
+From the Navier–Stokes equation, we get
+$$
+  \frac{d\vec{v}}{dt} = \vec{F} - \frac{\nabla P}{\rho} + \eta_k\nabla^2\vec{v}, \tag{4}
+$$
+where $\vec{F}$ denotes force per unit mass of the fluid and $\eta_k$ is the kinematic viscosity.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+Comparing equation (4) with equation (3), we find that the role played by $\eta_m$ in the rate of change of $\vec{B}$ is the same as the role played by $\eta_k$ in the rate of change of fluid velocity $\vec{v}$. Now the ordinary Reynolds number is defined as the ratio of the inertial term $(\vec{v}\cdot\nabla)\vec{v}$ to the viscosity term $\eta_k\nabla^2\vec{v}$:
+\[R = \frac{|(\vec{v}\cdot\nabla)\vec{v}|}{|\eta_k\nabla^2\vec{v}|} \sim \frac{v^2/L}{\eta_k v/L^2} \sim \frac{vL}{\eta_k}.\]</p>
+<p><span class="note-date">24/03/2026</span>
+</p><h4 class="note-h4">Case 1: Diffusion of Magnetic Field Lines ($R_m \ll 1$)</h4><p>
+We start with the magnetic induction equation in the presence of magnetic viscosity:
+$$
+  \frac{\partial\vec{B}}{\partial t} = \nabla\times(\vec{v}\times\vec{B}) + \eta_m\nabla^2\vec{B}. \tag{1}
+$$
+If the fluid-flow term (first term on the RHS) is negligible compared to the diffusion term ($\propto \eta_m$), i.e. $R_m \ll 1$, then equation (1) reduces to
+$$
+  \frac{\partial\vec{B}}{\partial t} = \eta_m\nabla^2\vec{B}. \tag{2}
+$$
+This equation (2) represents a diffusion equation for the magnetic field in a stationary conductor,</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 31</span>
+resulting in the decay of the magnetic field lines. The characteristic decay time $\tau_D$ of the magnetic field can be obtained by dimensional analysis:
+\[\left|\frac{\partial\vec{B}}{\partial t}\right| \sim \frac{B}{\tau_D}, \qquad |\eta_m\nabla^2\vec{B}| \sim \frac{\eta_m}{L^2}B \implies \tau_D \sim \frac{L^2}{\eta_m} = L^2\sigma_0\mu_0.\]
+Equivalently, assuming a plane-wave mode $\vec{B} \sim \tilde{\vec{B}}\exp(i\vec{k}\cdot\vec{r} - i\omega t)$ gives:
+\[-i\omega = -k^2\eta_m \implies \omega = -i k^2\eta_m \implies \vec{B} \sim \tilde{\vec{B}}\exp(i\vec{k}\cdot\vec{r})\,e^{-\eta_m k^2 t},\]
+demonstrating exponential amplitude decay.</p>
+<p>For ordinary conductors, $\tau_D$ is very small; for a copper sphere of radius $1\text{ m}$, $\tau_D \le 10\text{ s}$. On the other hand, for a celestial body, because of its large dimensions, $\tau_D$ can be very large: for the Earth's core (considered molten iron), the free decay time is approximately $10^4\text{ years}$, while for the general magnetic field of the Sun it is of the order of $10^{10}\text{ years}$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 32</span>
+</p><h4 class="note-h4">Case 2: Freezing of Magnetic Field Lines ($R_m \gg 1$)</h4><p>
+Starting again from the magnetic induction equation:
+$$
+  \frac{\partial\vec{B}}{\partial t} = \nabla\times(\vec{v}\times\vec{B}) + \eta_m\nabla^2\vec{B}. \tag{1}
+$$
+If the fluid-flow term dominates over the diffusion term, i.e. when the magnetic Reynolds number $R_m \gg 1$, then equation (1) reduces to
+$$
+  \frac{\partial\vec{B}}{\partial t} = \nabla\times(\vec{v}\times\vec{B}). \tag{2}
+$$
+Equation (2) shows that in a highly conducting fluid, the magnetic field lines move along exactly with the fluid rather than diffusing out. Alfv\'en expressed this behaviour by saying that the magnetic field lines are <strong>frozen in</strong> the conducting fluid. As a result, the fluid can flow freely along the magnetic field lines, but any motion of the fluid perpendicular to the field lines carries them with the fluid.</p>
+        <section id="color-primary-10" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§2.</span> 
+
+</h2><p><span class="src-page" title="Page in the handwritten or printed original">p. 33</span><span class="note-date">27/03/2026</span>
+We consider the propagation of MHD waves in a compressible conducting fluid under the action of an external magnetic field. There are mainly two types of wave motions:</p>
+<ol class="note-list"><li>Parallel to the magnetic field (<strong>Alfv\'en wave</strong>),</li><li>Perpendicular to the magnetic field (<strong>magnetosonic wave</strong>).</li></ol>
+        <section id="color-primary-11" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.1.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in margin.</span>
+</h3><p>In analogy with the transverse vibration of an elastic string, when a conducting fluid is slightly disturbed from its equilibrium state, the magnetic field line exhibits transverse vibrations that propagate with the speed known as the <strong>Alfv\'en speed</strong>, given by
+\[v_A = \left[\frac{\text{tension}}{\text{density}}\right]^{1/2} = \left(\frac{B_0^2}{\rho_0\mu_0}\right)^{1/2}.\]
+This type of low-frequency wave (compared to the ion-cyclotron frequency) motion in a conducting magneto-fluid was first observed by Alfv\'en in 1942.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 34</span></p>
+<figure class="note-fig"><img src="/notes/svg/magnetohydrodynamics-ii-2026-msc-sem-iv_fig1.svg" alt="Figure 1 in Magnetohydrodynamics II 2026" width="191" height="137" loading="lazy" decoding="async"></figure><p>  
+<em>Figure 1: Transverse Alfv\'en wave in a compressible conducting magneto-fluid.</em></p>
+        <section id="color-primary-12" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.2.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in margin.</span>
+</h3><p>We consider the propagation of longitudinal oscillations in a compressible conducting magneto-fluid. For motion of fluid particles and propagation of waves <em>along</em> the magnetic field lines, there will be no magnetic field perturbation, since the particles are free to move along the direction of the magnetic field, for which the Lorentz force $q(\vec{v}\times\vec{B})$ vanishes. In this case, the waves become similar to ordinary longitudinal sound waves propagating with speed $c_s$ along the magnetic field.</p>
+<figure class="note-fig"><img src="/notes/svg/magnetohydrodynamics-ii-2026-msc-sem-iv_fig2.svg" alt="Figure 2 in Magnetohydrodynamics II 2026" width="170" height="86" loading="lazy" decoding="async"></figure><p>  
+<em>Figure 2: Longitudinal electrostatic/acoustic wave propagating parallel to the magnetic field.</em></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 35</span>
+On the other hand, for motion of particles and wave propagation in a direction <em>perpendicular</em> to the magnetic field, a new type of longitudinal motion is possible: in addition to the kinetic pressure $P$, there is also the magnetic pressure $B^2/(2\mu_0)$, so that the total pressure is
+\[P + \frac{B^2}{2\mu_0}.\]
+Consequently, the pressure balance equation gives
+\[\nabla\!\left(P + \frac{B^2}{2\mu_0}\right) = c_m^2\nabla\rho,\]
+such that
+$$
+  c_m^2 = \frac{d}{d\rho}\left(P + \frac{B^2}{2\mu_0}\right)_{\rho=\rho_0}. \tag{1}
+$$
+The MHD waves with phase velocity $c_m$ are called <strong>magnetosonic waves</strong> or <strong>magneto-acoustic waves</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/magnetohydrodynamics-ii-2026-msc-sem-iv_fig3.svg" alt="Figure 3 in Magnetohydrodynamics II 2026" width="178" height="86" loading="lazy" decoding="async"></figure><p>  
+<em>Figure 3: Longitudinal magnetosonic wave propagating perpendicular to the magnetic field lines.</em></p>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> Original caption omits the word “perpendicular”.</span></p>
+<p>Since the magnetic field lines of force are frozen in the conducting fluid, the magnetic flux $B\,ds$ across the surface element $ds$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 36</span>
+(with unit normal along the magnetic field) and the fluid mass $\rho\,ds$ of a unit-length column having $ds$ as base are both conserved during the wave motion, such that
+\[\frac{B}{\rho} = \frac{B_0}{\rho_0}.\]
+Substituting into (1):
+\[c_m^2 = \left(\frac{dP}{d\rho}\right)_{\rho=\rho_0} + \frac{d}{d\rho}\left(\frac{B^2}{2\mu_0}\right)_{\rho=\rho_0} = c_s^2 + \frac{d}{d\rho}\left(\frac{B_0^2\rho^2}{2\mu_0\rho_0^2}\right)_{\rho=\rho_0} = c_s^2 + \frac{B_0^2\rho_0}{\rho_0^2\mu_0} = c_s^2 + v_A^2.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes omit the square on $v_A$ in the final equality ($c_s^2 + v_A$); correctly $c_m^2 = c_s^2 + v_A^2$.</span></p>
+<p><span class="note-date">02/04/2026</span></p>
+        <section id="color-primary-13" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.3.</span> 
+</h3><p>Let us consider the propagation of MHD waves in a conducting magneto-fluid. The governing equations are:
+\begin{align*}
+  \frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) &amp;= 0, \tag{1}\\
+  \rho\left(\frac{\partial\vec{v}}{\partial t} + \vec{v}\cdot\nabla\vec{v}\right) &amp;= -\nabla P + \vec{J}\times\vec{B}, \tag{2}\\
+  \nabla P &amp;= c_s^2\nabla\rho, \tag{3}\\
+  \nabla\times\vec{B} &amp;= \mu_0\vec{J}, \tag{4}\\
+  \vec{E} + \vec{v}\times\vec{B} &amp;= 0, \tag{5}
+\end{align*}
+<span class="src-page" title="Page in the handwritten or printed original">p. 37</span>
+\begin{align*}
+  \nabla\times\vec{E} &amp;= -\frac{\partial\vec{B}}{\partial t}. \tag{6}
+\end{align*}
+To reduce the system (1)–(6), we combine (2), (3), and (4) to get
+$$
+  \rho\left(\frac{\partial\vec{v}}{\partial t} + \vec{v}\cdot\nabla\vec{v}\right) = -c_s^2\nabla\rho + \frac{1}{\mu_0}(\nabla\times\vec{B})\times\vec{B}. \tag{7}
+$$
+From (5) and (6), we get
+$$
+  \frac{\partial\vec{B}}{\partial t} = \nabla\times(\vec{v}\times\vec{B}). \tag{8}
+$$</p>
+<p>Next, we Fourier-analyze equations (1), (7), and (8) by linearizing around a stationary uniform equilibrium:
+\[\vec{v} = 0 + \vec{v}_1, \qquad \vec{B} = \vec{B}_0 + \vec{B}_1, \qquad \rho = \rho_0 + \rho_1,\]
+where $\rho_0$ and $\vec{B}_0$ are constants and perturbations ($\rho_1 \ll \rho_0$, $B_1 \ll B_0$) vary as plane waves $\sim \exp(i\vec{k}\cdot\vec{r} - i\omega t)$, with $\omega(k)$ denoting the wave frequency and $\vec{k}$ the wave vector. <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “wave frequency number (wave number)”.</span> The linearized equations are:
+\begin{align*}
+  \frac{\partial\rho_1}{\partial t} + \rho_0\,\nabla\cdot\vec{v}_1 &amp;= 0, \tag{9}\\
+  \rho_0\frac{\partial\vec{v}_1}{\partial t} + c_s^2\nabla\rho_1 + \frac{1}{\mu_0}\vec{B}_0\times(\nabla\times\vec{B}_1) &amp;= 0, \tag{10}\\
+  \frac{\partial\vec{B}_1}{\partial t} - \nabla\times(\vec{v}_1\times\vec{B}_0) &amp;= 0. \tag{11}
+\end{align*}
+Eliminating $\rho_1$ and $\vec{B}_1$ from (9)–(11) (by taking $\partial/\partial t$ of (10)), we get:
+\[\frac{\partial^2\vec{v}_1}{\partial t^2} - c_s^2\nabla(\nabla\cdot\vec{v}_1) + \frac{1}{\mu_0\rho_0}\vec{B}_0\times\bigl(\nabla\times[\nabla\times(\vec{v}_1\times\vec{B}_0)]\bigr) = 0,\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 38</span>
+$$
+  \implies \frac{\partial^2\vec{v}_1}{\partial t^2} - c_s^2\nabla(\nabla\cdot\vec{v}_1) + \vec{v}_A\times\bigl(\nabla\times[\nabla\times(\vec{v}_1\times\vec{v}_A)]\bigr) = 0, \tag{12}
+$$
+where $\vec{v}_A = \dfrac{\vec{B}_0}{\sqrt{\mu_0\rho_0}}$ is the Alfv\'en velocity vector. <span class="ednote"><span class="ednote-lbl">Note:</span> Notes omit the outer cross-product symbols in (12).</span></p>
+<p><span class="note-date">07/04/2026</span>
+Next, we assume plane-wave perturbations with frequency $\omega$ and wave vector $\vec{k}$:
+\[\vec{v}_1(\vec{r},t) = \vec{v}_1\exp(i\vec{k}\cdot\vec{r} - i\omega t).\]
+Substituting into (12) gives:
+\[-\omega^2\vec{v}_1 + c_s^2(\vec{k}\cdot\vec{v}_1)\vec{k} - \vec{v}_A\times\Bigl[\vec{k}\times\bigl(\vec{k}\times(\vec{v}_1\times\vec{v}_A)\bigr)\Bigr] = 0\]
+$$
+  \implies -\omega^2\vec{v}_1 + \tilde{c}_s^2(\vec{k}\cdot\vec{v}_1)\vec{k} + (\vec{k}\cdot\vec{v}_A)\bigl[(\vec{k}\cdot\vec{v}_A)\vec{v}_1 - (\vec{v}_A\cdot\vec{v}_1)\vec{k} - (\vec{k}\cdot\vec{v}_1)\vec{v}_A\bigr] = 0, \tag{13}
+$$
+where $\tilde{c}_s^2 = c_s^2 + v_A^2$.</p>
+<p>Equation (13) is the <strong>general dispersion relation</strong> for the propagation of MHD waves in a highly conducting fluid. From equation (13) we can obtain the dispersion relations of the Alfv\'en and magnetosonic waves separately in two particular cases:</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 39</span>
+</p><h4 class="note-h4">Case 1: Propagation Perpendicular to the Magnetic Field ($\vec{k}\perp\vec{B}_0$)</h4><p>
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in margin.</span>
+In this case $\vec{k}\cdot\vec{v}_A = 0$, and equation (13) reduces to:
+\[-\omega^2\vec{v}_1 + (c_s^2 + v_A^2)(\vec{k}\cdot\vec{v}_1)\vec{k} = 0 \implies \vec{v}_1 = \frac{c_s^2 + v_A^2}{\omega^2}(\vec{k}\cdot\vec{v}_1)\vec{k}.\]
+Taking the dot product with $\vec{k}$:
+\[\vec{k}\cdot\vec{v}_1 = \frac{c_s^2 + v_A^2}{\omega^2}(\vec{k}\cdot\vec{v}_1)k^2 \implies \frac{\omega^2}{k^2} = c_s^2 + v_A^2\]
+\[\boxed{\frac{\omega}{k} = \sqrt{c_s^2 + v_A^2}   (a constant).}\]
+This is the dispersion relation for <strong>magnetosonic waves</strong> propagating in a plasma perpendicular to the magnetic field. Since the phase velocity $\omega/k$ of the wave is constant, the wave is said to be <strong>dispersionless</strong>.</p>
+<p>Next, the magnetic field perturbation associated with the wave can be obtained from equation (11):
+\[-i\omega\vec{B}_1 - i\vec{k}\times(\vec{v}_1\times\vec{B}_0) = 0 \implies -\omega\vec{B}_1 - \underbrace{(\vec{k}\cdot\vec{B}_0)}_{=\,0}\vec{v}_1 + (\vec{k}\cdot\vec{v}_1)\vec{B}_0 = 0,\]
+\[\boxed{\vec{B}_1 = \frac{\vec{k}\cdot\vec{v}_1}{\omega}\vec{B}_0.}\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes write $+\omega\vec{B}_1 + (\vec{k}\cdot\vec{B}_0)\vec{v}_1 - (\vec{k}\cdot\vec{v}_1)\vec{B}_0 = 0$, yielding the same correct result.</span></p>
+<p>And from equation (5), the perturbed electric field is:</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 40</span>
+\[\vec{E}_1 + \vec{v}_1\times\vec{B}_0 = 0 \implies \boxed{\vec{E}_1 = -\vec{v}_1\times\vec{B}_0.}\]</p>
+<h4 class="note-h4">Case 2: Propagation Parallel to the Magnetic Field ($\vec{k}\parallel\vec{B}_0$)</h4><p>
+In this case $\vec{k}\cdot\vec{v}_A = kv_A$, and equation (13) reduces to:
+\[-\omega^2\vec{v}_1 + \tilde{c}_s^2(\vec{k}\cdot\vec{v}_1)\vec{k} + kv_A\bigl[kv_A\vec{v}_1 - (\vec{v}_A\cdot\vec{v}_1)\vec{k} - (\vec{k}\cdot\vec{v}_1)\vec{v}_A\bigr] = 0.\]
+Using $\tilde{c}_s^2 = c_s^2 + v_A^2$, the $v_A^2(\vec{k}\cdot\vec{v}_1)\vec{k}$ term cancels with $-kv_A(\vec{v}_A\cdot\vec{v}_1)\vec{k}$ (since $\vec{k}\parallel\vec{v}_A$):
+\[-\omega^2\vec{v}_1 + c_s^2(\vec{k}\cdot\vec{v}_1)\vec{k} + k^2 v_A^2\vec{v}_1 - k^2(\vec{v}_1\cdot\vec{v}_A)\vec{v}_A = 0.\]
+Since $\vec{k} = (k/v_A)\vec{v}_A$, we have
+\[c_s^2(\vec{k}\cdot\vec{v}_1)\vec{k} = \frac{c_s^2}{v_A^2}k^2(\vec{v}_1\cdot\vec{v}_A)\vec{v}_A.\]
+Therefore,
+$$
+  (k^2 v_A^2 - \omega^2)\vec{v}_1 + \left(\frac{c_s^2}{v_A^2} - 1\right)k^2(\vec{v}_1\cdot\vec{v}_A)\vec{v}_A = 0. \tag{14}
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 41</span>
+From equation (14) we can consider two types of wave motion:</p>
+<ol class="note-list"><li>$\vec{v}_1 \parallel \vec{B}_0$ and $\vec{B}_0 \parallel \vec{k}$, i.e. $\vec{v}_1 \parallel \vec{B}_0, \vec{k}$,</li><li>$\vec{v}_1 \perp \vec{B}_0$ and $\vec{B}_0 \parallel \vec{k}$, i.e. $\vec{v}_1 \perp \vec{B}_0, \vec{k}$. <span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “$\vec{B}_0 \perp \vec{k}$” by mistake; Case 2 is $\vec{k} \parallel \vec{B}_0$.</span></li></ol>
+<p><strong>Subcase (i):</strong> Equation (14) reduces to
+\[(k^2 v_A^2 - \omega^2)\vec{v}_1 + \left(\frac{c_s^2}{v_A^2} - 1\right)k^2 v_A^2\vec{v}_1 = 0 \implies \frac{\omega^2}{k^2} = c_s^2 \implies \boxed{\frac{\omega}{k} = c_s} \quad (\vec{v}_1 \neq 0).\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Notes write “(where $\vec{v}_1 = 0$)”; non-trivial waves require $\vec{v}_1 \neq 0$.</span>
+Thus we recover a <strong>purely longitudinal mode</strong> (ordinary acoustic wave) propagating along the magnetic field. There is no electric field, current density, or magnetic field perturbation associated with this wave, and it is <strong>dispersionless</strong> (constant phase velocity).</p>
+<p><strong>Subcase (ii):</strong> Since $\vec{v}_1\cdot\vec{v}_A = 0$, equation (14) reduces to
+\[k^2 v_A^2 - \omega^2 = 0 \implies \boxed{\frac{\omega}{k} = v_A.}\]
+Thus we recover a <strong>purely transverse wave</strong> (the <strong>Alfv\'en wave</strong>), which is also <strong>dispersionless</strong>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 42</span><span class="note-date">08/04/2026</span>
+<strong>Note:</strong> For the Alfv\'en wave, the phase and group velocities are equal:
+\[\frac{\omega}{k} = \frac{d\omega}{dk} = v_A.\]
+The magnetic field perturbation associated with the Alfv\'en wave is obtained from the induction equation (8):
+\[-i\omega\vec{B}_1 - i\vec{k}\times(\vec{v}_1\times\vec{B}_0) = 0 \implies -\omega\vec{B}_1 - (\vec{k}\cdot\vec{B}_0)\vec{v}_1 + \underbrace{(\vec{k}\cdot\vec{v}_1)}_{=\,0}\vec{B}_0 = 0.\]
+Since $\vec{k}\cdot\vec{B}_0 = kB_0$:
+\[\boxed{\vec{B}_1 = -\frac{B_0\vec{v}_1}{\omega/k}.}\]
+This implies that the magnetic field perturbation is along the direction of fluid motion and hence perpendicular to the static magnetic field. Also, the associated electric field is given by $\vec{E} + \vec{v}\times\vec{B} = 0$, i.e.
+\[\boxed{\vec{E}_1 = -\vec{v}_1\times\vec{B}_0.}\]</p>
+<p>We note that the Alfv\'en wave does not involve fluctuations in the fluid density or pressure, although both the fluid and the magnetic field lines oscillate in the plane normal to the static magnetic field. The magnetic field energy density is
+\[\mathcal{E} = \frac{B_1^2}{2\mu_0} = \frac{B_0^2 v_1^2}{2(\omega/k)^2\mu_0} = \frac{B_0^2 v_1^2}{2 v_A^2\mu_0} = \frac{1}{2}\rho_0 v_1^2 \qquad \left[\because\,\frac{\omega}{k} = v_A,\; v_A^2 = \frac{B_0^2}{\rho_0\mu_0}\right],\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 43</span>
+which equals the kinetic energy density of the fluid motion. Thus we have <strong>equipartition</strong> of the magnetic and kinetic energy densities. For this reason, the Alfv\'en wave is also known as the <strong>shear Alfv\'en wave</strong> or <strong>slow Alfv\'en wave</strong>.</p>
+        <section id="color-primary-14" class="note-subsec">
+          <div class="sec-head">
+            <h3 class="serif"><span class="sec-num">§2.4.</span> 
+<span class="ednote"><span class="ednote-lbl">Note:</span> Starred important marker in margin.</span>
+</h3><p>The propagation of whistlers is a naturally occurring phenomenon generated by a lightning flash in the atmosphere. During thunderstorms and lightning, a pulse of electromagnetic waves (radiation energy) is produced that can propagate with a frequency below the electron cyclotron frequency. This pulse, in the form of a wave packet, propagates through the ionosphere and is guided by ducts along the Earth's magnetic field lines to a point on the Earth's surface (the <em>magnetic conjugate point</em>). Such waves detected at this point are called <strong>short whistlers</strong>.</p>
+<p>However, the EM pulse can be reflected back at the Earth's surface and guided along the Earth's magnetic field lines back to a point close to the source where it was generated. The whistler waves detected at this point are called <strong>long whistlers</strong>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 44</span></p>
+<figure class="note-fig"><img src="/notes/svg/magnetohydrodynamics-ii-2026-msc-sem-iv_fig4.svg" alt="Figure 4 in Magnetohydrodynamics II 2026" width="413" height="192" loading="lazy" decoding="async"></figure><p>  
+<em>Figure 4: Propagation paths of short and long atmospheric whistler waves along Earth's dipole field lines.</em></p>
+<p><span class="note-date">28/04/2026</span>
+As the electromagnetic wave packet propagates at a low frequency through the ionosphere along the Earth's magnetic field, it gets dispersed in such a way that the higher frequencies move faster than the lower ones. Usually, the frequency of whistler waves lies in the audio-frequency range, i.e. between <strong>100 Hz and 10 kHz</strong>. Thus, at the point of detection, the higher frequencies arrive at the receiver sooner than the lower ones; if the receiver is attached to a loudspeaker, one hears a descending-pitch whistle. This frequency is smaller than the electron-cyclotron frequency in the Earth's ionosphere.</p>
+        
+      </div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section></div></section>

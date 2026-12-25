@@ -1,0 +1,1972 @@
+<section id="well-posedness-hadamard-s-condition" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Well-posedness (Hadamard's Condition)</span><a class="sec-link" href="#well-posedness-hadamard-s-condition" aria-label="Link to this section">#</a></h2>
+          <p>A differential equation is said to be well-posed in a domain subject to the initial / boundary conditions if the following conditions hold:</p>
+<ol class="note-list"><li><strong>Existence:</strong> There exists at least one solution.</li><li><strong>Uniqueness:</strong> There is at most one solution.</li><li><strong>Stability:</strong> The solution continuously depends on the given data (initial / boundary).</li></ol>
+        </section><section id="second-order-linear-ordinary-differential-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Second order linear ordinary differential equation</span><a class="sec-link" href="#second-order-linear-ordinary-differential-equation" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> If an integral included in the complementary function of a second order linear equation be known, then the complete solution can be expressed in terms of that known integral.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let the second order linear equation be
+$$
+\frac{d^2 y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = R(x) \tag{1}
+$$
+Let $y = u$ be the known integral of complementary function, i.e., $y = u$ is a solution of the equation
+$$
+\frac{d^2 y}{dx^2} + P(x)\frac{dy}{dx} + Q(x)y = 0 \tag{2}
+$$
+Let $y = uv$ is the complete solution of (1), where $v$ is a function of $x$ to be determined.
+
+
+Now,
+$$\begin{aligned}
+y &amp;= uv \\
+\Rightarrow \frac{dy}{dx} &amp;= u\frac{dv}{dx} + \frac{du}{dx}\cdot v \\
+\Rightarrow \frac{d^2 y}{dx^2} &amp;= u\frac{d^2 v}{dx^2} + \frac{du}{dx}\frac{dv}{dx} + \frac{du}{dx}\frac{dv}{dx} + \frac{d^2 u}{dx^2}\cdot v \\
+&amp;= u\frac{d^2 v}{dx^2} + v\frac{d^2 u}{dx^2} + 2\frac{du}{dx}\cdot \frac{dv}{dx}
+\end{aligned}$$
+On putting the values of $y$, $\frac{dy}{dx}$ and $\frac{d^2 y}{dx^2}$ in the equation (1), we have
+$$\begin{aligned}
+&amp; u\frac{d^2 v}{dx^2} + v\frac{d^2 u}{dx^2} + 2\frac{du}{dx}\cdot\frac{dv}{dx} + P\left[u\frac{dv}{dx} + v\frac{du}{dx}\right] + Quv = R \\
+\Rightarrow\;&amp; v\left[\frac{d^2 u}{dx^2} + P\frac{du}{dx} + Qu\right] + u\left[\frac{d^2 v}{dx^2} + \frac{2}{u}\frac{du}{dx}\cdot\frac{dv}{dx} + P\frac{dv}{dx}\right] = R \\
+\Rightarrow\;&amp; u\left[\frac{d^2 v}{dx^2} + \left(P + \frac{2}{u}\frac{du}{dx}\right)\frac{dv}{dx}\right] = R
+\end{aligned}$$
+\[
+\left[\because u \text{ is a solution of (2), then } \frac{d^2 u}{dx^2} + P\frac{du}{dx} + Qu = 0.\right]
+\]
+$$
+\Rightarrow \frac{d^2 v}{dx^2} + \left(P + \frac{2}{u}\frac{du}{dx}\right)\frac{dv}{dx} = \frac{R}{u} \tag{3}
+$$
+Again, if we put $\dfrac{dv}{dx} = m$, then the equation (3) reduces to,
+$$
+\frac{dm}{dx} + \left(P + \frac{2}{u}\frac{du}{dx}\right)m = \frac{R}{u} \tag{4}
+$$
+$$\begin{aligned}
+\text{Integrating factor} &amp;= e^{\int \left(P + \frac{2}{u}\frac{du}{dx}\right)dx} \\
+&amp;= e^{\int P\,dx + \int \frac{2}{u}\,du}
+\end{aligned}$$
+
+
+$$\begin{aligned}
+&amp;= e^{\int P\,dx + 2\log u} \\
+&amp;= u^2 e^{\int P\,dx}.
+\end{aligned}$$
+Solution of $m$ is,
+$$\begin{aligned}
+m\cdot u^2 e^{\int P\,dx} &amp;= \int \left(\frac{R}{u}\,u^2 e^{\int P\,dx}\right)dx + c_1 \\
+\Rightarrow \frac{dv}{dx} = m &amp;= \frac{1}{u^2} e^{-\int P\,dx}\int \left(Ru e^{\int P\,dx}\right)dx + \frac{c_1}{u^2} e^{-\int P\,dx} \\
+\therefore v &amp;= \int \left[\frac{e^{-\int P\,dx}}{u^2}\int \left(Ru e^{\int P\,dx}\right)dx\right]dx + c_1\int \frac{e^{-\int P\,dx}}{u^2}\,dx + c_2.
+\end{aligned}$$
+Putting this value of $v$ in $y = uv$, we can obtain the general solution of the equation (1) as it involves two independent arbitrary constants. <span class="qed">□</span></div>
+        </section><section id="example" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Example</span><a class="sec-link" href="#example" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>Solve the differential equation:
+    \[
+    x\frac{d^2 y}{dx^2} - 2(x+1)\frac{dy}{dx} + (x+2)y = (x-2)e^x;
+    \]
+    $u = e^x$ is a given solution of the corresponding homogeneous equation.
+    \begin{align*}
+    \Rightarrow\;&amp; x\frac{d^2 y}{dx^2} - 2(x+1)\frac{dy}{dx} + (x+2)y = (x-2)e^x \\
+    \Rightarrow\;&amp; \frac{d^2 y}{dx^2} - 2\left(\frac{x+1}{x}\right)\frac{dy}{dx} + \left(\frac{x+2}{x}\right)y = \left(\frac{x-2}{x}\right)e^x \tag{1}
+    \end{align*}
+    \[
+    \therefore P = -2\left(\frac{x+1}{x}\right) = -2\left(1 + \frac{1}{x}\right), \quad Q = \frac{x+2}{x} = 1 + \frac{2}{x}, \quad R = \left(1 - \frac{2}{x}\right)e^x.
+    \]
+
+
+<span class="ednote">[Ed.: Duplicate scan of page 2 skipped.]</span>
+
+
+<span class="ednote">[Ed.: Duplicate scan of page 3 skipped.]</span>
+
+
+    Let $y = ve^x$ is the general solution of (1). Then,
+    $$\begin{aligned}
+    \frac{d^2 v}{dx^2} + \left[-2\left(1 + \frac{1}{x}\right) + \frac{2}{e^x}e^x\right]\frac{dv}{dx} &amp;= 1 - \frac{2}{x} \\
+    \Rightarrow \frac{d^2 v}{dx^2} - \frac{2}{x}\frac{dv}{dx} &amp;= 1 - \frac{2}{x}.
+    \end{aligned}$$
+    Put $\dfrac{dv}{dx} = m$, then
+    \[
+    \frac{dm}{dx} - \frac{2}{x}m = 1 - \frac{2}{x}.
+    \]
+    Integrating factor,
+    \[
+    e^{-\int \frac{2}{x}\,dx} = e^{-2\log x} = \frac{1}{x^2}.
+    \]
+    Solution of $m$,
+    $$\begin{aligned}
+    \frac{m}{x^2} &amp;= \int \left(1 - \frac{2}{x}\right)\frac{1}{x^2}\,dx \\
+    &amp;= -\frac{1}{x} + \frac{1}{x^2} + c_1 \\
+    \Rightarrow m &amp;= -x + 1 + c_1 x^2 \\
+    \Rightarrow v &amp;= -\frac{x^2}{2} + x + \frac{c_1 x^3}{3} + c_2.
+    \end{aligned}$$
+    $\therefore$ General solution of (1),
+    \[
+    y = \left(-\frac{x^2}{2} + x + \frac{c_1 x^3}{3} + c_2\right)e^x.
+    \]</li><li>Solve the differential equation:
+    \[
+    \frac{d^2 y}{dx^2} + (1 - \cot x)\frac{dy}{dx} - y\cot x = \sin^2 x;
+    \]
+    given $y = e^{-x}$ is a solution of the corresponding homogeneous equation.
+
+
+    $$
+    \Rightarrow \frac{d^2 y}{dx^2} + (1 - \cot x)\frac{dy}{dx} - y\cot x = \sin^2 x \tag{1}
+    $$
+    \[
+    P = 1 - \cot x, \qquad Q = -\cot x, \qquad R = \sin^2 x.
+    \]
+    Let $y = ve^{-x}$ is the general solution of (1). Then,
+    $$\begin{aligned}
+    \frac{d^2 v}{dx^2} + \left[1 - \cot x + 2e^x(-e^{-x})\right]\frac{dv}{dx} &amp;= \frac{\sin^2 x}{e^{-x}} \\
+    \Rightarrow \frac{d^2 v}{dx^2} - (1 + \cot x)\frac{dv}{dx} &amp;= e^x \sin^2 x.
+    \end{aligned}$$
+    Put $m = \dfrac{dv}{dx}$, then
+    \[
+    \frac{dm}{dx} - (1 + \cot x)m = e^x \sin^2 x.
+    \]
+    Integrating factor,
+    \[
+    e^{-\int (1 + \cot x)\,dx} = e^{-x - \log|\sin x|} = e^{-x}\operatorname{cosec} x.
+    \]
+    Solution of $m$,
+    $$\begin{aligned}
+    m e^{-x}\operatorname{cosec} x &amp;= \int \sin x\,dx + c_1 \\
+    \Rightarrow m &amp;= -e^x \cos x \sin x + c_1 e^x \sin x \\
+    \Rightarrow \frac{dv}{dx} &amp;= -\frac{e^x}{2}\sin 2x + c_1 e^x \sin x \\
+    \Rightarrow v &amp;= -\frac{1}{2}\int e^x \sin 2x\,dx + \int c_1 e^x \sin x\,dx + c_2 \\
+    \therefore v &amp;= -\frac{1}{2}\left[\frac{e^x}{5}(\sin 2x - 2\cos 2x)\right] + c_1\left[\frac{e^x}{2}(\sin x - \cos x)\right] + c_2 \\
+    &amp;= -\frac{1}{10}e^x(\sin 2x - 2\cos 2x) + \frac{c_1}{2}e^x(\sin x - \cos x) + c_2.
+    \end{aligned}$$
+
+
+    General solution of (1);
+    $$\begin{aligned}
+    y &amp;= \left[-\frac{1}{10}e^x(\sin 2x - 2\cos 2x) + \frac{c_1}{2}e^x(\sin x - \cos x) + c_2\right]e^{-x} \\
+    &amp;= -\frac{1}{10}(\sin 2x - 2\cos 2x) + \frac{c_1}{2}(\sin x - \cos x) + c_2 e^{-x}.
+    \end{aligned}$$</li></ol>
+        </section><section id="method-of-removal-of-first-derivative-reduction-to-normal-form-by-removing-the-first-derivative" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Method of removal of first derivative / Reduction to normal form by removing the first derivative</span><a class="sec-link" href="#method-of-removal-of-first-derivative-reduction-to-normal-form-by-removing-the-first-derivative" aria-label="Link to this section">#</a></h2>
+          <p>Consider the differential equation,
+$$
+\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Qy = R \tag{1}
+$$
+Let $y = uv$ is the general solution of (1) where $u$ and $v$ both are functions of $x$ only and none of $u$ &amp; $v$ is a part of complementary function of (1).
+$$\begin{aligned}
+y &amp;= uv \\
+\Rightarrow \frac{dy}{dx} &amp;= u\frac{dv}{dx} + v\frac{du}{dx} \\
+\Rightarrow \frac{d^2 y}{dx^2} &amp;= u\frac{d^2 v}{dx^2} + 2\frac{du}{dx}\frac{dv}{dx} + v\frac{d^2 u}{dx^2}.
+\end{aligned}$$
+Putting these in equation (1), we get
+$$\begin{aligned}
+&amp; u\frac{d^2 v}{dx^2} + 2\frac{du}{dx}\cdot\frac{dv}{dx} + v\frac{d^2 u}{dx^2} + P\left[u\frac{dv}{dx} + v\frac{du}{dx}\right] + Quv = R \\
+\Rightarrow\;&amp; u\frac{d^2 v}{dx^2} + \left[2\frac{du}{dx} + Pu\right]\frac{dv}{dx} + \left(\frac{d^2 u}{dx^2} + P\frac{du}{dx} + Qu\right)v = R
+\end{aligned}$$</p>
+<p>$$
+\Rightarrow \frac{d^2 v}{dx^2} + \left(\frac{2}{u}\frac{du}{dx} + P\right)\frac{dv}{dx} + \left(\frac{1}{u}\frac{d^2 u}{dx^2} + \frac{P}{u}\frac{du}{dx} + Q\right)v = \frac{R}{u} \tag{2}
+$$
+Let us choose $u$ such that
+$$\begin{aligned}
+\frac{2}{u}\frac{du}{dx} + P &amp;= 0 \\
+\Rightarrow 2\frac{du}{u} &amp;= -P\,dx \\
+\Rightarrow \frac{du}{u} &amp;= -\frac{P}{2}\,dx \\
+\Rightarrow u &amp;= e^{-\frac{1}{2}\int P\,dx}.
+\end{aligned}$$
+Now, $\dfrac{2}{u}\dfrac{du}{dx} + P = 0 \Rightarrow \dfrac{du}{dx} = -\dfrac{Pu}{2}$.
+\[
+\Rightarrow \frac{d^2 u}{dx^2} = -\frac{1}{2}\left[P\frac{du}{dx} + u\frac{dP}{dx}\right].
+\]
+So equation (2) reduces to,
+\begin{align*}
+&amp; \frac{d^2 v}{dx^2} + \left[\frac{1}{u}\times\left\{-\frac{1}{2}\left(P\frac{du}{dx} + u\frac{dP}{dx}\right)\right\} + \frac{P}{u}\times\left(-\frac{Pu}{2}\right) + Q\right]v = \frac{R}{u} \\
+\Rightarrow\;&amp; \frac{d^2 v}{dx^2} + \left[Q - \frac{P^2}{4} - \frac{1}{2}\frac{dP}{dx}\right]v = \frac{R}{u} \\
+\Rightarrow\;&amp; \frac{d^2 v}{dx^2} + Iv = \frac{R}{u} \tag{3}
+\end{align*}
+where $I = Q - \dfrac{1}{2}\dfrac{dP}{dx} - \dfrac{P^2}{4}$ and $u = e^{-\frac{1}{2}\int P\,dx}$.</p>
+<p>The equation (3) may easily be integrated. It is said to be normal form of the equation (1).</p>
+        </section><section id="example-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Example</span><a class="sec-link" href="#example-2" aria-label="Link to this section">#</a></h3>
+          <p>Solve: $x^2\dfrac{d^2 y}{dx^2} - 2(x^2 + x)\dfrac{dy}{dx} + (x^2 + 2x + 2)y = 0$.
+$$\begin{aligned}
+\Rightarrow\;&amp; x^2\frac{d^2 y}{dx^2} - 2(x^2 + x)\frac{dy}{dx} + (x^2 + 2x + 2)y = 0 \\
+\Rightarrow\;&amp; \frac{d^2 y}{dx^2} - 2\left(1 + \frac{1}{x}\right)\frac{dy}{dx} + \left(1 + \frac{2}{x} + \frac{2}{x^2}\right)y = 0.
+\end{aligned}$$
+Here,
+$$\begin{aligned}
+P &amp;= -2\left(1 + \frac{1}{x}\right) \Rightarrow \frac{dP}{dx} = +\frac{2}{x^2}, \\
+Q &amp;= 1 + \frac{2}{x} + \frac{2}{x^2}, \qquad R = 0.
+\end{aligned}$$
+Let $y = uv$ is the general solution of the given equation.
+\[
+\therefore u = e^{-\frac{1}{2}\int -2\left(1 + \frac{1}{x}\right)dx} = e^{x + \log|x|} = x e^x.
+\]
+$$\begin{aligned}
+I &amp;= \left(1 + \frac{2}{x} + \frac{2}{x^2}\right) - \frac{1}{2}\times\frac{2}{x^2} - \frac{4\left(1 + \frac{1}{x}\right)^2}{4} \\
+&amp;= 1 + \frac{2}{x} + \frac{2}{x^2} - \frac{1}{x^2} - 1 - \frac{2}{x} - \frac{1}{x^2} = 0.
+\end{aligned}$$
+The normal form of given equation is,
+\[
+\frac{d^2 v}{dx^2} = 0 \Rightarrow v = c_1 x + c_2.
+\]
+General solution of the given equation,
+\[
+y = (c_1 x + c_2) x e^x \quad \text{where } c_1, c_2 \text{ are arbitrary constants.}
+\]</p>
+        </section><section id="example-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Example</span><a class="sec-link" href="#example-3" aria-label="Link to this section">#</a></h3>
+          <p>Solve: $\dfrac{d^2 y}{dx^2} + \dfrac{1}{x^{1/3}}\dfrac{dy}{dx} + \left(\dfrac{1}{4x^{2/3}} - \dfrac{1}{6x^{4/3}} - \dfrac{6}{x^2}\right)y = 0$.</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; P = \frac{1}{x^{1/3}} \Rightarrow \frac{dP}{dx} = -\frac{1}{3}\frac{1}{x^{4/3}} \\
+&amp; Q = \frac{1}{4x^{2/3}} - \frac{1}{6x^{4/3}} - \frac{6}{x^2} \\
+&amp; R = 0.
+\end{aligned}$$
+Let $y = uv$ be the general solution.
+\[
+u = e^{-\frac{1}{2}\int x^{-1/3}\,dx} = e^{-\frac{3}{4}x^{2/3}}.
+\]
+$$\begin{aligned}
+I &amp;= \frac{1}{4x^{2/3}} - \frac{1}{6x^{4/3}} - \frac{6}{x^2} - \frac{1}{6x^{4/3}} - \frac{1}{4x^{2/3}} \\
+\text{}
+&amp;= -\frac{6}{x^2}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original subtracts $\frac{1}{6x^{4/3}}$ instead of adding $\frac{1}{6x^{4/3}}$ (since $-\frac{1}{2}\frac{dP}{dx} = +\frac{1}{6x^{4/3}}$), so the middle terms cancel.]</span>
+Normal form of given equation is,
+$$\begin{aligned}
+&amp; \frac{d^2 v}{dx^2} - \frac{6}{x^2}v = 0 \\
+\Rightarrow\;&amp; x^2\frac{d^2 v}{dx^2} - 6v = 0 \\
+\Rightarrow\;&amp; \left[\theta(\theta - 1) - 6\right]v = 0 \quad \text{where } \theta^n \equiv \frac{d^n}{dz^n},\; x = e^z.
+\end{aligned}$$
+<strong>A.E.:</strong> $m(m-1) - 6 = 0 \Rightarrow m = 3, -2$.
+\[
+v = c_1 e^{3z} + c_2 e^{-2z} = c_1 x^3 + \frac{c_2}{x^2}.
+\]
+<u>General solution:</u>
+\[
+y = \left(c_1 x^3 + \frac{c_2}{x^2}\right)e^{-\frac{3}{4}x^{2/3}}
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="solve-1-x-2-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Solve: $(1 - x^2)\dfrac{d^2 y</span><a class="sec-link" href="#solve-1-x-2-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} - 4x\dfrac{dy}{dx} - (1 + x^2)y = x$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Putting $y = uv$ in the equation
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+it reduces to the normal form
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+where
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+&amp;amp;
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<strong>A.E.:</strong> $m^2 + 1 = 0 \Rightarrow m = \pm i$.</p>
+<p>$$\begin{aligned}
+v_c &amp;= c_1 \cos x + c_2 \sin x \\
+v_p &amp;= \frac{1}{D^2 + 1}(x) \\
+&amp;= (D^2 + 1)^{-1}(x) \\
+&amp;= (1 - D^2 + D^4 - \cdots)(x) = x. \\
+v &amp;= v_c + v_p = c_1 \cos x + c_2 \sin x + x.
+\end{aligned}$$
+<u>General solution:</u> $y = uv$
+\[
+= \frac{1}{1 - x^2}(c_1 \cos x + c_2 \sin x + x)
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="solve-left-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Solve: $\left(\dfrac{d^2 y</span><a class="sec-link" href="#solve-left-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + y\right)\cot x + 2\left(\dfrac{dy}{dx} + y\tan x\right) = \sec x$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Putting $y = uv$ in the equation (1), it reduces to the normal form $\dfrac{d^2 v}{dx^2} + Iv = S$ where</p>
+<p>$$\begin{aligned}
+I &amp;= Q - \frac{1}{2}\frac{dP}{dx} - \frac{P^2}{4} \\
+&amp;= 1 + 2\tan^2 x - \frac{1}{2}\times 2\sec^2 x - \frac{4\tan^2 x}{4} \\
+&amp;= 1 + \tan^2 x - \sec^2 x = 0. \\
+S &amp;= \frac{R}{u} = \frac{\tan x \sec x}{\cos x} = \tan x \sec^2 x.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore\;&amp; \frac{d^2 v}{dx^2} = \tan x \sec^2 x \\
+\Rightarrow\;&amp; \frac{dv}{dx} = \int \tan x \sec^2 x\,dx + c_1 \\
+&amp;= \int \tan x\,d(\tan x) + c_1 \\
+&amp;= \frac{\tan^2 x}{2} + c_1 \\
+\Rightarrow\;&amp; v = \frac{1}{2}\int (\sec^2 x - 1)\,dx + c_1 x + c_2 \\
+&amp;= \frac{1}{2}(\tan x - x) + c_1 x + c_2.
+\end{aligned}$$
+<u>General solution:</u>
+\[
+y = uv = \cos x\left[\frac{1}{2}(\tan x - x) + c_1 x + c_2\right]
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="solve-dfrac-d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.5</span> <span class="sec-title">Solve: $\dfrac{d</span><a class="sec-link" href="#solve-dfrac-d" aria-label="Link to this section">#</a></h3>
+          <p>{dx}\left(\cos^2 x\dfrac{dy}{dx}\right) + (\cos^2 x)y = 0$.
+\begin{align*}
+\Rightarrow\;&amp; \frac{d}{dx}\left(\cos^2 x\frac{dy}{dx}\right) + (\cos^2 x)y = 0 \\
+\Rightarrow\;&amp; \cos^2 x\frac{d^2 y}{dx^2} - 2\cos x \sin x\frac{dy}{dx} + \cos^2 x\,y = 0 \\
+\Rightarrow\;&amp; \frac{d^2 y}{dx^2} - 2\tan x\frac{dy}{dx} + y = 0 \tag{1}
+\end{align*}</p>
+<p>\[
+P = -2\tan x, \qquad Q = 1, \qquad R = 0.
+\]
+\[
+\therefore u = e^{\int \tan x\,dx} = e^{\log|\sec x|} = \sec x.
+\]
+Putting $y = uv$ in (1), it reduces to the normal form,
+\[
+\frac{d^2 v}{dx^2} + Iv = S
+\]
+where
+$$\begin{aligned}
+I &amp;= Q - \frac{1}{2}\frac{dP}{dx} - \frac{P^2}{4} \\
+&amp;= 1 + \frac{1}{2}\times 2\sec^2 x - \tan^2 x \\
+&amp;= 1 + \sec^2 x - \tan^2 x = 1 + 1 = 2
+\end{aligned}$$
+&amp;
+\[
+S = \frac{R}{u} = 0.
+\]
+$$\begin{aligned}
+\therefore\;&amp; \frac{d^2 v}{dx^2} + 2v = 0 \\
+\Rightarrow\;&amp; (D^2 + 2)v = 0 \quad \text{where } D^n \equiv \frac{d^n}{dx^n}.
+\end{aligned}$$
+<strong>A.E.:</strong> $m^2 + 2 = 0 \Rightarrow m = \pm i\sqrt{2}$.
+\[
+\therefore v = c_1 \cos\sqrt{2}x + c_2 \sin\sqrt{2}x.
+\]
+<u>General solution:</u> $y = uv$
+\[
+= \sec x\,(c_1 \cos\sqrt{2}x + c_2 \sin\sqrt{2}x)
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="solve-x-dfrac-d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.6</span> <span class="sec-title">Solve: $x\dfrac{d</span><a class="sec-link" href="#solve-x-dfrac-d" aria-label="Link to this section">#</a></h3>
+          <p>{dx}\left(x\dfrac{dy}{dx} - y\right) - 2x\dfrac{dy}{dx} + 2y + x^2 y = 0$.
+$$\begin{aligned}
+\Rightarrow\;&amp; x\frac{d}{dx}\left(x\frac{dy}{dx} - y\right) - 2x\frac{dy}{dx} + 2y + x^2 y = 0 \\
+\Rightarrow\;&amp; x\left[x\frac{d^2 y}{dx^2} + \frac{dy}{dx} - \frac{dy}{dx}\right] - 2x\frac{dy}{dx} + 2y + x^2 y = 0
+\end{aligned}$$</p>
+<p>\begin{align*}
+\Rightarrow\;&amp; x^2\frac{d^2 y}{dx^2} - 2x\frac{dy}{dx} + (2 + x^2)y = 0 \\
+\Rightarrow\;&amp; \frac{d^2 y}{dx^2} - \frac{2}{x}\frac{dy}{dx} + \left(\frac{2}{x^2} + 1\right)y = 0 \tag{1}
+\end{align*}
+\[
+P = -\frac{2}{x}, \qquad Q = \frac{2}{x^2} + 1, \qquad R = 0.
+\]
+\[
+u = e^{\int \frac{1}{x}\,dx} = e^{\log|x|} = x.
+\]
+$$\begin{aligned}
+I &amp;= Q - \frac{1}{2}\frac{dP}{dx} - \frac{P^2}{4} \\
+&amp;= \frac{2}{x^2} + 1 - \frac{1}{2}\times\frac{2}{x^2} - \frac{4}{4x^2} \\
+&amp;= 1.
+\end{aligned}$$
+\[
+S = 0.
+\]
+Putting $y = uv$ in (1), the equation reduces to the normal form,
+$$\begin{aligned}
+&amp; \frac{d^2 v}{dx^2} + Iv = S \\
+\Rightarrow\;&amp; \frac{d^2 v}{dx^2} + v = 0 \\
+\Rightarrow\;&amp; (D^2 + 1)v = 0 \quad \text{where } D^n \equiv \frac{d^n}{dx^n}.
+\end{aligned}$$
+<strong>A.E.:</strong> $m^2 + 1 = 0 \Rightarrow m = \pm i$.
+\[
+v = c_1 \cos x + c_2 \sin x.
+\]
+<u>General solution:</u> $y = uv$
+\[
+= x(c_1 \cos x + c_2 \sin x)
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+<div class="thm-box"><strong>Theorem.</strong> If $y = u(x)$ is a solution of the differential equation $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = 0$, then show that $y = c_1 u + c_2 v$ is the general solution of the differential equation where $v = u\int \dfrac{e^{-\int P\,dx}}{u^2}\,dx$ and $c_1, c_2$ are arbitrary independent constants.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $y = u(x)$ is a solution of the differential equation
+$$
+\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Qy = 0 \tag{1}
+$$
+Then we can write,
+$$
+\frac{d^2 u}{dx^2} + P\frac{du}{dx} + Qu = 0 \tag{2}
+$$
+Let $y = v(x)$ be other solution of (1). Then
+$$
+\frac{d^2 v}{dx^2} + P\frac{dv}{dx} + Qv = 0 \tag{3}
+$$
+Let $v(x) = u(x)p(x)$. Then,
+$$\begin{aligned}
+\frac{dv}{dx} &amp;= up' + u'p \\
+\frac{d^2 v}{dx^2} &amp;= up'' + 2u'p' + u''p.
+\end{aligned}$$
+Then from (3),
+$$\begin{aligned}
+&amp; up'' + 2u'p' + u''p + P(up' + u'p) + Q(up) = 0 \\
+\Rightarrow\;&amp; up'' + 2u'p' + Pup' + p(u'' + Pu' + Qu) = 0 \\
+\Rightarrow\;&amp; up'' + 2u'p' + Pup' = 0 \quad \text{[By (2)]} \\
+\Rightarrow\;&amp; \frac{d^2 p}{dx^2} + \left(\frac{2u'}{u} + P\right)\frac{dp}{dx} = 0.
+\end{aligned}$$
+
+
+Put $\dfrac{dp}{dx} = W$, then
+$$\begin{aligned}
+&amp; \frac{dW}{dx} + \left(\frac{2u'}{u} + P\right)W = 0 \\
+\Rightarrow\;&amp; \frac{dW}{W} + \left(\frac{2u'}{u} + P\right)dx = 0 \\
+\Rightarrow\;&amp; \log W = -2\log u - \int P\,dx \\
+\Rightarrow\;&amp; \log W = -\log u^2 + \log e^{-\int P\,dx} \\
+\Rightarrow\;&amp; W = \frac{e^{-\int P\,dx}}{u^2} \\
+\Rightarrow\;&amp; \frac{dp}{dx} = \frac{e^{-\int P\,dx}}{u^2} \\
+\Rightarrow\;&amp; p = \int \frac{e^{-\int P\,dx}}{u^2}\,dx.
+\end{aligned}$$
+Then, $v = u\int \dfrac{e^{-\int P\,dx}}{u^2}\,dx$ is other solution of (1).
+
+Now, general solution of (1) will be $c_1 u + c_2 v$ if $u$ &amp; $v$ are two linearly independent solution of (1).
+Now,
+$$\begin{aligned}
+W(u, v) &amp;= \begin{vmatrix} u &amp; v \\ u' &amp; v' \end{vmatrix} \\
+&amp;= \begin{vmatrix} u &amp; up \\ u' &amp; u'p + up' \end{vmatrix} \\
+&amp;= u^2 p' \\
+&amp;= u^2 \frac{dp}{dx} = u^2 \cdot \frac{e^{-\int P\,dx}}{u^2} \\
+&amp;= e^{-\int P\,dx} \neq 0 \quad \forall x.
+\end{aligned}$$
+
+
+So, $u$ &amp; $v$ are two linearly independent solutions of (1), which implies that $y = c_1 u + c_2 v$ is the general solution of (1) where $c_1, c_2$ are two independent constants. <span class="qed">□</span></div>
+        </section><section id="ex" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.7</span> <span class="sec-title">Ex:</span><a class="sec-link" href="#ex" aria-label="Link to this section">#</a></h3>
+          <p>Solve: $(\sin x - x\cos x)\dfrac{d^2 y}{dx^2} - (x\sin x)\dfrac{dy}{dx} + (\sin x)y = 0$; $y = \sin x$ is a solution.
+\begin{align*}
+\Rightarrow\;&amp; (\sin x - x\cos x)\frac{d^2 y}{dx^2} - x\sin x\frac{dy}{dx} + \sin x\,y = 0 \\
+\Rightarrow\;&amp; \frac{d^2 y}{dx^2} - \frac{x\sin x}{\sin x - x\cos x}\frac{dy}{dx} + \frac{\sin x}{\sin x - x\cos x}y = 0 \tag{1}
+\end{align*}
+\[
+P = -\frac{x\sin x}{\sin x - x\cos x}, \qquad Q = \frac{\sin x}{\sin x - x\cos x}.
+\]
+$u = \sin x$ is a solution of (1). Let $y = v$ be other solution of (1). Then
+$$\begin{aligned}
+v &amp;= u\int \frac{e^{-\int P\,dx}}{u^2}\,dx \\
+&amp;= \sin x \int \frac{e^{\int \frac{x\sin x}{\sin x - x\cos x}\,dx}}{\sin^2 x}\,dx \\
+&amp;= \sin x \int \frac{e^{\frac{d(\sin x - x\cos x)}{\sin x - x\cos x}}}{\sin^2 x}\,dx \quad  \\
+&amp;= \sin x \int \frac{e^{\log|\sin x - x\cos x|}}{\sin^2 x}\,dx \\
+&amp;= \sin x \int \frac{\sin x - x\cos x}{\sin^2 x}\,dx.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Integral sign $\int$ omitted in the exponent in the original.]</span></p>
+<p>$$\begin{aligned}
+&amp;= \sin x \int d\!\left(\frac{x}{\sin x}\right) \\
+&amp;= \sin x \times \frac{x}{\sin x} = x.
+\end{aligned}$$
+$\therefore$ General solution:
+\[
+y = c_1 \sin x + c_2 x \quad \text{where } c_1, c_2 \text{ are arbitrary constants.}
+\]</p>
+<p> 
+  $\ast$ Let $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = R$ <span class="ednote">[Ed.: Original writes $R$; Abel's formula applies to the homogeneous equation ($R=0$).]</span> be a differential equation whose two independent solutions are $u$ &amp; $v$. Then $W(u, v) = c e^{-\int P\,dx}$ where $c$ is arbitrary constant.</p>
+        </section><section id="ex-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.8</span> <span class="sec-title">Ex:</span><a class="sec-link" href="#ex-2" aria-label="Link to this section">#</a></h3>
+          <p>Let $y_1 = 1 + x$; $y_2 = e^x$ be two solutions of $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = 0$. Then find $P(x)$.
+$$\begin{aligned}
+\Rightarrow W(y_1, y_2) &amp;= \begin{vmatrix} 1+x &amp; e^x \\ 1 &amp; e^x \end{vmatrix} \\
+&amp;= x e^x. \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $xe^2$ in this line, then $xe^x$ in the next line.]</span>
+$$\begin{aligned}
+\therefore\;&amp; x e^x = c e^{-\int P\,dx} \\
+\Rightarrow\;&amp; \log x + x = \log c - \int P\,dx \\
+\Rightarrow\;&amp; \frac{1}{x} + 1 = -P \\
+\Rightarrow\;&amp; P = -\left(\frac{1}{x} + 1\right).
+\end{aligned}$$</p>
+        </section><section id="transformation-of-the-equation-by-changing-the-independent-variable" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Transformation of the equation by changing the independent variable</span><a class="sec-link" href="#transformation-of-the-equation-by-changing-the-independent-variable" aria-label="Link to this section">#</a></h2>
+          <p>Let the equation be
+$$
+\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Qy = R \tag{1}
+$$
+where $P, Q$ &amp; $R$ are functions of $x$ only. Let the independent variable be changed from $x$ to $z$, where $z$ is a function of $x$.</p>
+<p>Then,
+\[
+\frac{dy}{dx} = \frac{dy}{dz}\cdot\frac{dz}{dx}
+\]
+&amp;
+$$\begin{aligned}
+\frac{d^2 y}{dx^2} &amp;= \frac{dy}{dz}\cdot\frac{d^2 z}{dx^2} + \frac{dz}{dx}\frac{d}{dz}\left(\frac{dy}{dz}\right)\cdot\frac{dz}{dx} \\
+&amp;= \frac{dy}{dz}\cdot\frac{d^2 z}{dx^2} + \left(\frac{dz}{dx}\right)^2\frac{d^2 y}{dz^2}.
+\end{aligned}$$
+Putting these in the equation (1), we get
+\begin{align*}
+&amp; \frac{d^2 y}{dz^2}\left(\frac{dz}{dx}\right)^2 + \frac{dy}{dz}\cdot\frac{d^2 z}{dx^2} + P\left[\frac{dy}{dz}\cdot\frac{dz}{dx}\right] + Qy = R \\
+\Rightarrow\;&amp; \frac{d^2 y}{dz^2} + \frac{dy}{dz}\left[\frac{\frac{d^2 z}{dx^2} + P\frac{dz}{dx}}{\left(\frac{dz}{dx}\right)^2}\right] + \frac{Q}{\left(\frac{dz}{dx}\right)^2}y = \frac{R}{\left(\frac{dz}{dx}\right)^2} \\
+\Rightarrow\;&amp; \frac{d^2 y}{dz^2} + P_1\frac{dy}{dz} + Q_1 y = R_1 \tag{2}
+\end{align*}
+where
+\[
+P_1 = \frac{\frac{d^2 z}{dx^2} + P\frac{dz}{dx}}{\left(\frac{dz}{dx}\right)^2}, \qquad Q_1 = \frac{Q}{\left(\frac{dz}{dx}\right)^2}, \qquad \&amp;\quad R_1 = \frac{R}{\left(\frac{dz}{dx}\right)^2}.
+\]
+$P_1, Q_1$ &amp; $R_1$ are functions of $x$ but may be expressed</p>
+<p>as function of $z$ by the relation $z$ and $x$.</p>
+<p>Now we choose $z$ in such a way that the coefficient of $\dfrac{dy}{dz}$, i.e., $P_1 = 0$.
+$$\begin{aligned}
+\therefore\;&amp; \frac{d^2 z}{dx^2} + P\frac{dz}{dx} = 0 \\
+\Rightarrow\;&amp; \frac{dz}{dx} = e^{-\int P\,dx}.
+\end{aligned}$$
+Then the equation (2) reduces to,
+\[
+\frac{d^2 y}{dz^2} + Q_1 y = R_1,
+\]
+which can be solved easily, provided $Q_1$ comes out constant or a constant multiplied by $\dfrac{1}{z^2}$.</p>
+<p>Again if we choose $z$ such that
+$$\begin{aligned}
+&amp; Q_1 = \frac{Q}{\left(\frac{dz}{dx}\right)^2} = \text{constant} = a^2 \text{ (say)}. \\
+\Rightarrow\;&amp; a\frac{dz}{dx} = \sqrt{Q} \\
+\Rightarrow\;&amp; az = \int \sqrt{Q}\,dx.
+\end{aligned}$$
+Then the equation (2) reduces to
+\[
+\frac{d^2 y}{dz^2} + P_1\frac{dy}{dz} + a^2 y = R_1
+\]
+which can be solved easily, provided $P_1$ comes out to be a constant.</p>
+        </section><section id="note" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>In some cases it may be required to assume both the choices to get a solution of the equation (1).</li><li>In this case, we assume that $\dfrac{dz}{dx} \neq 0$ and so $z = f(x)$ is a monotonic function &amp; hence $z = f(x)$ has a unique inverse function $x = g(z)$.</li></ol>
+        </section><section id="ex-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Ex:</span><a class="sec-link" href="#ex-3" aria-label="Link to this section">#</a></h3>
+          <p>Solve: $\dfrac{d^2 y}{dx^2} + (\cot x)\dfrac{dy}{dx} + (4\operatorname{cosec}^2 x)y = 0$.
+\[
+\Rightarrow \frac{d^2 y}{dx^2} + (\cot x)\frac{dy}{dx} + (4\operatorname{cosec}^2 x)y = 0.
+\]
+\[
+P = \cot x, \qquad Q = 4\operatorname{cosec}^2 x, \qquad R = 0.
+\]
+Now changing the independent variable $x$ to $z$, then the given equation reduces to,
+$$
+\frac{d^2 y}{dz^2} + P_1\frac{dy}{dz} + Q_1 y = R_1 \tag{1}
+$$
+where,
+\[
+P_1 = \frac{\frac{d^2 z}{dx^2} + (\cot x)\frac{dz}{dx}}{\left(\frac{dz}{dx}\right)^2}, \qquad Q_1 = \frac{4\operatorname{cosec}^2 x}{\left(\frac{dz}{dx}\right)^2}, \qquad \&amp;\quad R_1 = 0.
+\]
+Choose $z$ such that $Q_1 = 4$.
+$$\begin{aligned}
+\Rightarrow\;&amp; \frac{4\operatorname{cosec}^2 x}{\left(\frac{dz}{dx}\right)^2} = 4 \\
+\Rightarrow\;&amp; \frac{dz}{dx} = \operatorname{cosec} x
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\therefore z &amp;= \int \operatorname{cosec} x\,dx = \log\left|\tan\frac{x}{2}\right|. \\
+\therefore P_1 &amp;= \frac{\frac{d^2 z}{dx^2} + (\cot x)\frac{dz}{dx}}{\left(\frac{dz}{dx}\right)^2} \\
+&amp;= \frac{-\operatorname{cosec} x\cot x + \operatorname{cosec} x\cot x}{\operatorname{cosec}^2 x} \\
+&amp;= 0.
+\end{aligned}$$
+\[
+\therefore \frac{d^2 y}{dz^2} + 4y = 0.
+\]
+<u>Auxiliary equation:</u> $m^2 + 4 = 0 \Rightarrow m = \pm i2$.</p>
+<p>$\therefore$ General solution:
+$$\begin{aligned}
+y &amp;= c_1 \cos 2z + c_2 \sin 2z \\
+&amp;= c_1 \cos 2\left\{\log\left|\tan\frac{x}{2}\right|\right\} + c_2 \sin 2\left\{\log\left|\tan\frac{x}{2}\right|\right\}
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="ex-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Ex:</span><a class="sec-link" href="#ex-4" aria-label="Link to this section">#</a></h3>
+          <p>Solve: $x\dfrac{d^2 y}{dx^2} - \dfrac{dy}{dx} + 4x^3 y = x^5$.
+$$\begin{aligned}
+\Rightarrow\;&amp; x\frac{d^2 y}{dx^2} - \frac{dy}{dx} + 4x^3 y = x^5 \\
+\Rightarrow\;&amp; \frac{d^2 y}{dx^2} - \frac{1}{x}\frac{dy}{dx} + 4x^2 y = x^4.
+\end{aligned}$$
+\[
+\therefore P = -\frac{1}{x}, \qquad Q = 4x^2, \qquad R = x^4.
+\]</p>
+<p>Now changing the independent variable $x$ to $z$, the given equation reduces to,
+\[
+\frac{d^2 y}{dz^2} + P_1\frac{dy}{dz} + Q_1 y = R_1
+\]
+where
+\[
+P_1 = \frac{\frac{d^2 z}{dx^2} + \left(-\frac{1}{x}\right)\frac{dz}{dx}}{\left(\frac{dz}{dx}\right)^2}, \qquad Q_1 = \frac{4x^2}{\left(\frac{dz}{dx}\right)^2}, \qquad \&amp;\quad R_1 = \frac{x^4}{\left(\frac{dz}{dx}\right)^2}.
+\]
+Choose $z$ such that $P_1 = 0$.
+$$\begin{aligned}
+\Rightarrow\;&amp; \frac{d^2 z}{dx^2} + \left(-\frac{1}{x}\right)\frac{dz}{dx} = 0 \\
+\Rightarrow\;&amp; \frac{dz}{dx} = c_1 x \Rightarrow z = c_1\frac{x^2}{2}.
+\end{aligned}$$
+\[
+Q_1 = \frac{4x^2}{c_1^2 x^2} = \frac{4}{c_1^2}, \qquad R_1 = \frac{x^4}{c_1^2 x^2} = \frac{x^2}{c_1^2}.
+\]
+\[
+\therefore \frac{d^2 y}{dz^2} + \frac{4}{c_1^2}y = \frac{x^2}{c_1^2} = \frac{2z}{c_1^3}.
+\]
+$$\begin{aligned}
+y_c &amp;= A\cos\left(\frac{2}{c_1}z\right) + B\sin\left(\frac{2}{c_1}z\right) \\
+&amp;= A\cos(x^2) + B\sin(x^2).
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+y_p &amp;= \frac{1}{D^2 + \frac{4}{c_1^2}}\left(\frac{2z}{c_1^3}\right) \\
+&amp;= \frac{2}{c_1^3}\cdot\frac{1}{\frac{4}{c_1^2}}\left(1 + \frac{D^2 c_1^2}{4}\right)^{-1}(z).
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+&amp;= \frac{1}{2c_1}z \\
+&amp;= \frac{1}{2c_1}\times\frac{c_1 x^2}{2} \\
+&amp;= \frac{x^2}{4}.
+\end{aligned}$$
+<u>General solution:</u> $y = y_c + y_p$
+\[
+= A\cos(x^2) + B\sin(x^2) + \frac{x^2}{4}
+\]
+where $A$ &amp; $B$ are arbitrary constants.</p>
+        </section><section id="non-linear-ode" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Non-linear ODE</span><a class="sec-link" href="#non-linear-ode" aria-label="Link to this section">#</a></h2>
+          <p>We have no simple method to know about the exactness of non-linear equation, which are exact. We solve non-linear exact equation by the trial and error method, in which the terms of the equation are grouped in such a way that they become perfect differentials and then there <span class="ednote">[Ed.: sic: their]</span> integrals are written directly.</p>
+        </section><section id="q-solve-xy-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Q. Solve: $xy\dfrac{d^2 y</span><a class="sec-link" href="#q-solve-xy-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + x\left(\dfrac{dy}{dx}\right)^2 + y\dfrac{dy}{dx} = 0$
+$$\begin{aligned}
+\Rightarrow\;&amp; xy\frac{d^2 y}{dx^2} + x\left(\frac{dy}{dx}\right)^2 + y\frac{dy}{dx} = 0 \\
+\Rightarrow\;&amp; \frac{d}{dx}\left(xy\frac{dy}{dx}\right) = 0 \\
+\Rightarrow\;&amp; xy\frac{dy}{dx} = c_1 \\
+\Rightarrow\;&amp; \int y\,dy = \int c_1\frac{dx}{x} + c_2 \\
+\Rightarrow\;&amp; \frac{y^2}{2} = c_1\log|x| + c_2 \quad \text{where } c_1, c_2 \text{ are arbitrary constants.}
+\end{aligned}$$</p>
+        </section><section id="q-show-that-the-equation-left-y-2-2x-2-dfrac-dy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Q. Show that the equation $\left(y^2 + 2x^2\dfrac{dy</span><a class="sec-link" href="#q-show-that-the-equation-left-y-2-2x-2-dfrac-dy" aria-label="Link to this section">#</a></h3>
+          <p>{dx}\right)\dfrac{d^2 y}{dx^2} + 2(x+y)\left(\dfrac{dy}{dx}\right)^2 + x\dfrac{dy}{dx} + y = 0$ is exact and find its first integral.
+$$\begin{aligned}
+\Rightarrow\;&amp; \left(y^2 + 2x^2\frac{dy}{dx}\right)\frac{d^2 y}{dx^2} + 2(x+y)\left(\frac{dy}{dx}\right)^2 + x\frac{dy}{dx} + y = 0 \\
+\Rightarrow\;&amp; y^2\frac{d^2 y}{dx^2} + 2x^2\frac{dy}{dx}\frac{d^2 y}{dx^2} + 2x\left(\frac{dy}{dx}\right)^2 + 2y\left(\frac{dy}{dx}\right)^2 + x\frac{dy}{dx} + y = 0
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; \frac{d}{dx}\left(y^2\frac{dy}{dx}\right) + \frac{d}{dx}\left\{x^2\left(\frac{dy}{dx}\right)^2\right\} + \frac{d}{dx}(xy) = 0 \\
+\Rightarrow\;&amp; \frac{d}{dx}\left\{y^2\frac{dy}{dx} + x^2\left(\frac{dy}{dx}\right)^2 + xy\right\} = 0.
+\end{aligned}$$
+So the equation is exact &amp; its first integral is,
+\[
+y^2\frac{dy}{dx} + x^2\left(\frac{dy}{dx}\right)^2 + xy = c_1, \quad \text{where } c_1 \text{ is arbitrary constant.}
+\]</p>
+        </section><section id="q-show-that-the-equation-y-3x-dfrac-dy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Q. Show that the equation $y + 3x\dfrac{dy</span><a class="sec-link" href="#q-show-that-the-equation-y-3x-dfrac-dy" aria-label="Link to this section">#</a></h3>
+          <p>{dx} + 2y\left(\dfrac{dy}{dx}\right)^3 + \left(x^2 + 2y^2\dfrac{dy}{dx}\right)\dfrac{d^2 y}{dx^2} = 0$ is exact &amp; find its first integral.
+\[
+\Rightarrow y + 3x\frac{dy}{dx} + 2y\left(\frac{dy}{dx}\right)^3 + x^2\frac{d^2 y}{dx^2} + 2y^2\frac{dy}{dx}\frac{d^2 y}{dx^2} = 0.
+\]
+Now,
+$$\begin{aligned}
+\frac{d}{dx}\left(x^2\frac{dy}{dx}\right) &amp;= x^2\frac{d^2 y}{dx^2} + 2x\frac{dy}{dx} \\
+\frac{d}{dx}\left\{y^2\left(\frac{dy}{dx}\right)^2\right\} &amp;= 2y^2\frac{dy}{dx}\frac{d^2 y}{dx^2} + 2y\left(\frac{dy}{dx}\right)^3 \\
+\frac{d}{dx}(xy) &amp;= x\frac{dy}{dx} + y.
+\end{aligned}$$
+So the given equation can be written as,
+\[
+\frac{d}{dx}\left\{x^2\frac{dy}{dx} + y^2\left(\frac{dy}{dx}\right)^2 + xy\right\} = 0.
+\]
+So the equation is exact &amp; its first integral is,
+\[
+x^2\frac{dy}{dx} + y^2\left(\frac{dy}{dx}\right)^2 + xy = c_1 \quad \text{where } c_1 \text{ is arbitrary constant.}
+\]</p>
+        </section><section id="q-show-that-x-2-dfrac-d-3-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Q. Show that $x^2\dfrac{d^3 y</span><a class="sec-link" href="#q-show-that-x-2-dfrac-d-3-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^3} + x\dfrac{d^2 y}{dx^2} + (2xy - 1)\dfrac{dy}{dx} + y^2 = 0$ is exact &amp; find its first integral.
+$$\begin{aligned}
+\Rightarrow\;&amp; x^2\frac{d^3 y}{dx^3} + x\frac{d^2 y}{dx^2} + (2xy - 1)\frac{dy}{dx} + y^2 = 0 \\
+\Rightarrow\;&amp; x^2\frac{d^3 y}{dx^3} + x\frac{d^2 y}{dx^2} + 2xy\frac{dy}{dx} - \frac{dy}{dx} + y^2 = 0.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\frac{d}{dx}\left(x^2\frac{d^2 y}{dx^2}\right) &amp;= x^2\frac{d^3 y}{dx^3} + 2x\frac{d^2 y}{dx^2} \\
+\frac{d}{dx}\left(-x\frac{dy}{dx}\right) &amp;= -x\frac{d^2 y}{dx^2} - \frac{dy}{dx} \\
+\frac{d}{dx}(xy^2) &amp;= 2xy\frac{dy}{dx} + y^2.
+\end{aligned}$$
+So the given equation can be written as,
+\[
+\frac{d}{dx}\left[x^2\frac{d^2 y}{dx^2} - x\frac{dy}{dx} + xy^2\right] = 0.
+\]
+Hence the given equation is exact and its first integral is,
+\[
+x^2\frac{d^2 y}{dx^2} - x\frac{dy}{dx} + xy^2 = c \quad \text{where } c \text{ is an arbitrary constant.}
+\]</p>
+        </section><section id="q-show-that-left-x-3-2y-2-dfrac-dy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">Q. Show that $\left(x^3 + 2y^2\dfrac{dy</span><a class="sec-link" href="#q-show-that-left-x-3-2y-2-dfrac-dy" aria-label="Link to this section">#</a></h3>
+          <p>{dx}\right)\dfrac{d^2 y}{dx^2} + 2y\left(\dfrac{dy}{dx}\right)^3 + 4x^2\dfrac{dy}{dx} + 2xy = 0$ is exact &amp; find its first integral.
+$$\begin{aligned}
+\Rightarrow\;&amp; \left(x^3 + 2y^2\frac{dy}{dx}\right)\frac{d^2 y}{dx^2} + 2y\left(\frac{dy}{dx}\right)^3 + 4x^2\frac{dy}{dx} + 2xy = 0 \\
+\Rightarrow\;&amp; x^3\frac{d^2 y}{dx^2} + 2y^2\frac{dy}{dx}\frac{d^2 y}{dx^2} + 2y\left(\frac{dy}{dx}\right)^3 + 4x^2\frac{dy}{dx} + 2xy = 0.
+\end{aligned}$$</p>
+<p>Now,
+$$\begin{aligned}
+\frac{d}{dx}\left(x^3\frac{dy}{dx}\right) &amp;= x^3\frac{d^2 y}{dx^2} + 3x^2\frac{dy}{dx} \\
+\frac{d}{dx}\left\{y^2\left(\frac{dy}{dx}\right)^2\right\} &amp;= 2y^2\frac{dy}{dx}\left(\frac{dy}{dx}\right)^2 + 2y\left(\frac{dy}{dx}\right)^3 \quad  \\
+\frac{d}{dx}(x^2 y) &amp;= x^2\frac{dy}{dx} + 2xy.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $\left(\frac{dy}{dx}\right)^2$ instead of $\frac{d^2 y}{dx^2}$ in the first term.]</span>
+So, the given equation becomes,
+\[
+\frac{d}{dx}\left[x^3\frac{dy}{dx} + y^2\left(\frac{dy}{dx}\right)^2 + x^2 y\right] = 0.
+\]
+So, it is exact &amp; its first integral is,
+\[
+x^3\frac{dy}{dx} + y^2\left(\frac{dy}{dx}\right)^2 + x^2 y = c \quad \text{where } c \text{ is arbitrary constant.}
+\]</p>
+        </section><section id="q-solve-x-2-y-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.6</span> <span class="sec-title">Q. Solve: $x^2 y\dfrac{d^2 y</span><a class="sec-link" href="#q-solve-x-2-y-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + \left(x\dfrac{dy}{dx} - y\right)^2 - 3y^2 = 0$.
+$$\begin{aligned}
+\Rightarrow\;&amp; x^2 y\frac{d^2 y}{dx^2} + \left(x\frac{dy}{dx} - y\right)^2 - 3y^2 = 0 \\
+\Rightarrow\;&amp; x^2 y\frac{d^2 y}{dx^2} + x^2\left(\frac{dy}{dx}\right)^2 - 2xy\frac{dy}{dx} - 2y^2 = 0.
+\end{aligned}$$
+$$\begin{aligned}
+\frac{d}{dx}\left[x^2 y\frac{dy}{dx}\right] &amp;= x^2 y\frac{d^2 y}{dx^2} + x^2\left(\frac{dy}{dx}\right)^2 + 2xy\frac{dy}{dx} \\
+\frac{d}{dx}\left[-2xy^2\right] &amp;= -4xy\frac{dy}{dx} - 2y^2.
+\end{aligned}$$
+So the given equation can be written as,
+$$\begin{aligned}
+&amp; \frac{d}{dx}\left[x^2 y\frac{dy}{dx} - 2xy^2\right] = c_1 \quad  \\
+\Rightarrow\;&amp; x^2 y\frac{dy}{dx} - 2xy^2 = c_1.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $= c_1$ instead of $= 0$ before integrating.]</span></p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; y\frac{dy}{dx} - 2\frac{y^2}{x} = \frac{c_1}{x^2}.
+\end{aligned}$$
+Put $y^2 = z \Rightarrow 2y\dfrac{dy}{dx} = \dfrac{dz}{dx}$.
+$$\begin{aligned}
+\therefore\;&amp; \frac{1}{2}\frac{dz}{dx} - 2\frac{z}{x} = \frac{c_1}{x^2} \\
+\Rightarrow\;&amp; \frac{dz}{dx} - \frac{4z}{x} = \frac{2c_1}{x^2}.
+\end{aligned}$$
+<strong>I.F.</strong> $\to e^{-\int \frac{4}{x}\,dx} = e^{-4\log|x|} = x^{-4} = \dfrac{1}{x^4}$.</p>
+<p><u>Solution:</u>
+$$\begin{aligned}
+\frac{z}{x^4} &amp;= -\frac{2c_1}{5x^5} + c_2 \\
+\Rightarrow y^2 &amp;= -\frac{2}{5}\frac{c_1}{x} + c_2 x^4
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="q-solve-cos-y-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.7</span> <span class="sec-title">Q. Solve: $(\cos y)\dfrac{d^2 y</span><a class="sec-link" href="#q-solve-cos-y-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} - (\sin y)\left(\dfrac{dy}{dx}\right)^2 + (\cos y)\dfrac{dy}{dx} = x + 1$.
+$$\begin{aligned}
+\Rightarrow\;&amp; \frac{d}{dx}\left(\cos y\frac{dy}{dx}\right) = (\cos y)\frac{d^2 y}{dx^2} - \sin y\left(\frac{dy}{dx}\right)^2 \\
+&amp; \frac{d}{dx}(\sin y) = (\cos y)\frac{dy}{dx}.
+\end{aligned}$$
+So the given equation becomes,
+$$\begin{aligned}
+&amp; \frac{d}{dx}\left[\cos y\frac{dy}{dx} + \sin y\right] = x + 1 \\
+\Rightarrow\;&amp; \cos y\frac{dy}{dx} + \sin y = \frac{x^2}{2} + x + c_1.
+\end{aligned}$$</p>
+<p>Put $\sin y = z \Rightarrow \cos y\dfrac{dy}{dx} = \dfrac{dz}{dx}$.
+\[
+\therefore \frac{dz}{dx} + z = \frac{x^2}{2} + x + c_1.
+\]
+<strong>I.F.</strong> $\to e^{\int dx} = e^x$.</p>
+<p><u>Solution:</u>
+$$\begin{aligned}
+z e^x &amp;= \int \left(\frac{x^2 e^x}{2} + x e^x + c_1 e^x\right)dx \\
+&amp;= \frac{x^2 e^x}{2} - \frac{2x e^x}{2} + \frac{2 e^x}{2} + x e^x - e^x + c_1 e^x + c_2 \\
+\Rightarrow \sin y &amp;= \frac{x^2}{2} + \frac{A}{2} + \frac{B}{2}e^{-x} \\
+\Rightarrow 2\sin y &amp;= x^2 + A + B e^{-x}
+\end{aligned}$$
+where $A$ &amp; $B$ are arbitrary constants.</p>
+        </section><section id="ordinary-simultaneous-differential-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Ordinary Simultaneous Differential Equation</span><a class="sec-link" href="#ordinary-simultaneous-differential-equation" aria-label="Link to this section">#</a></h2>
+          <p>Let $x$ and $y$ be two dependent variables and $t$ be the independent variable. The equations will contain derivatives of $x$ &amp; $y$ with respect to $t$. Let $D \equiv \dfrac{d}{dt}$, then such equations can be put in the form
+\begin{align*}
+f_1(D)x + f_2(D)y &amp;= f(t) \tag{1} \\
+g_1(D)x + g_2(D)y &amp;= g(t) \tag{2}
+\end{align*}
+where $f(t), g(t)$ are some functions of the independent variable $t$. Here $f_1(D), f_2(D), g_1(D), g_2(D)$ are all rational integer functions of $D$ with constant coefficients.</p>
+<p>Now, define the determinant $\Delta$ such that
+\[
+\Delta = \begin{vmatrix} f_1(D) &amp; f_2(D) \\ g_1(D) &amp; g_2(D) \end{vmatrix}.
+\]
+If $\Delta$ vanishes then the system is dependent. In the general solution of (1) and (2), the number of independent constant is equal to the degree of $D$ in $\Delta$.</p>
+        </section><section id="solve-the-simultaneous-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Solve the simultaneous equation:</span><a class="sec-link" href="#solve-the-simultaneous-equation" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+\frac{dx}{dt} &amp;= 7x - y \tag{1} \\
+\frac{dy}{dt} &amp;= 2x + 5y \tag{2}
+\end{align*}</p>
+        </section><section id="method-i-method-of-differentiation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Method–I: Method of Differentiation</span><a class="sec-link" href="#method-i-method-of-differentiation" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+\frac{dx}{dt} &amp;= 7x - y \\
+\Rightarrow \frac{d^2 x}{dt^2} &amp;= 7\frac{dx}{dt} - \frac{dy}{dt}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\Rightarrow \frac{d^2 x}{dt^2} &amp;= 7\frac{dx}{dt} - 2x - 5y \\
+&amp;= 7\frac{dx}{dt} - 2x - 5\left(7x - \frac{dx}{dt}\right) \\
+&amp;= 12\frac{dx}{dt} - 37x \\
+\Rightarrow \frac{d^2 x}{dt^2} - 12\frac{dx}{dt} + 37x &amp;= 0 \quad \text{(2nd order linear homogenous ODE with constant coefficient)}
+\end{aligned}$$
+Let $x = e^{mt}$ be a trial solution.</p>
+<p><u>Auxiliary equation:</u> $m^2 - 12m + 37 = 0$
+$$\begin{aligned}
+\Rightarrow m &amp;= \frac{12 \pm \sqrt{144 - 148}}{2} \\
+&amp;= 6 \pm i.
+\end{aligned}$$
+$$
+x = e^{6t}(c_1 \cos t + c_2 \sin t) \tag{1}
+$$
+$$\begin{aligned}
+\therefore y &amp;= 7x - \frac{dx}{dt} \\
+&amp;= 7\left\{e^{6t}(c_1 \cos t + c_2 \sin t)\right\} - \frac{d}{dt}\left\{e^{6t}(c_1 \cos t + c_2 \sin t)\right\} \\
+&amp;= 7e^{6t}(c_1 \cos t + c_2 \sin t) - 6e^{6t}(c_1 \cos t + c_2 \sin t) - e^{6t}(-c_1 \sin t + c_2 \cos t) \\
+&amp;= e^{6t}\left[(c_1 - c_2)\cos t + (c_1 + c_2)\sin t\right].
+\end{aligned}$$
+The required general solution of the given equations:
+\begin{align*}
+x &amp;= e^{6t}(c_1 \cos t + c_2 \sin t) \\
+y &amp;= e^{6t}\left[(c_1 - c_2)\cos t + (c_1 + c_2)\sin t\right] \tag{2}
+\end{align*}
+(1) &amp; (2) together give the general solution, where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="method-of-elimination-symbolic" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Method of elimination (Symbolic)</span><a class="sec-link" href="#method-of-elimination-symbolic" aria-label="Link to this section">#</a></h3>
+          <p>Put $D \equiv \dfrac{d}{dt}$, given equation can be written as
+\begin{align*}
+(D - 7)x + y &amp;= 0 \tag{1} \\
+-2x + (D - 5)y &amp;= 0 \tag{2}
+\end{align*}
+$$\begin{aligned}
+\Delta = \begin{vmatrix} D - 7 &amp; 1 \\ -2 &amp; D - 5 \end{vmatrix} &amp;= (D - 7)(D - 5) + 2 \\
+&amp;= D^2 - 12D + 37 \neq 0.
+\end{aligned}$$
+There are only $2$ independent arbitrary constants in the general solution.</p>
+<p>Let us eliminate $y$ from (1) &amp; (2) by operating on both sides of (1) by $(D - 5)$ and then subtracting (2) from it, we get
+$$\begin{aligned}
+&amp; (D - 5)(D - 7)x + 2x = 0 \\
+\Rightarrow\;&amp; \left[(D - 5)(D - 7) + 2\right]x = 0.
+\end{aligned}$$
+<u>Auxiliary equation:</u> $(m - 5)(m - 7) + 2 = 0$
+$$\begin{aligned}
+\Rightarrow\;&amp; m^2 - 12m + 37 = 0 \\
+&amp; m = 6 \pm i.
+\end{aligned}$$
+$$\begin{aligned}
+x &amp;= e^{6t}(c_1 \cos t + c_2 \sin t) \\
+\frac{dx}{dt} &amp;= 6e^{6t}(c_1 \cos t + c_2 \sin t) + e^{6t}(-c_1 \sin t + c_2 \cos t).
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+y &amp;= 7x - \frac{dx}{dt} \\
+&amp;= e^{6t}\left[(c_1 - c_2)\cos t + (c_1 + c_2)\sin t\right].
+\end{aligned}$$
+<u>The general solution:</u>
+$$\begin{aligned}
+x &amp;= e^{6t}(c_1 \cos t + c_2 \sin t) \\
+y &amp;= e^{6t}\left[(c_1 - c_2)\cos t + (c_1 + c_2)\sin t\right]
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="q-solve-dfrac-dx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.4</span> <span class="sec-title">Q. Solve: $\dfrac{dx</span><a class="sec-link" href="#q-solve-dfrac-dx" aria-label="Link to this section">#</a></h3>
+          <p>{dt} = -\omega y$; $\dfrac{dy}{dt} = \omega x$.
+$$\begin{aligned}
+\Rightarrow\;&amp; \frac{dx}{dt} = -\omega y \Rightarrow \frac{d^2 x}{dt^2} = -\omega\frac{dy}{dt} = -\omega^2 x \\
+\Rightarrow\;&amp; \frac{d^2 x}{dt^2} + \omega^2 x = 0.
+\end{aligned}$$
+$$
+\therefore x = c_1 \cos\omega t + c_2 \sin\omega t \tag{1}
+$$
+\[
+\frac{dx}{dt} = -c_1\omega\sin\omega t + c_2\omega\cos\omega t.
+\]
+\begin{align*}
+\therefore y &amp;= -\frac{1}{\omega}\frac{dx}{dt} \\
+&amp;= -\frac{1}{\omega}(-c_1\omega\sin\omega t + c_2\omega\cos\omega t) \\
+&amp;= c_1\sin\omega t - c_2\cos\omega t \tag{2}
+\end{align*}
+(1) &amp; (2) together give the general solution.</p>
+        </section><section id="q-solve-the-simultaneous-differential-equation-x-dfrac-dy" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.5</span> <span class="sec-title">Q. Solve the simultaneous differential equation: $x\dfrac{dy</span><a class="sec-link" href="#q-solve-the-simultaneous-differential-equation-x-dfrac-dy" aria-label="Link to this section">#</a></h3>
+          <p>{dx} + z = 0$; $x\dfrac{dz}{dx} + y = 0$
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Put $x = e^t$. Then
+\begin{align*}
+&amp; \left[D(D - 1) + D - 1\right]y = 0, \quad \text{where } D^n \equiv \frac{d^n}{dt^n} \\
+\Rightarrow\;&amp; (D^2 - 1)y = 0 \\
+&amp; y = c_1 e^t + c_2 e^{-t} \\
+&amp; y = c_1 x + \frac{c_2}{x}. \tag{1}
+\end{align*}
+\begin{align*}
+z &amp;= -x\frac{dy}{dx} = -x\left(c_1 - \frac{c_2}{x^2}\right) \\
+z &amp;= \frac{c_2}{x} - c_1 x. \tag{2}
+\end{align*}
+(1) &amp; (2) together give the general solution.</p>
+        </section><section id="q-solve" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.6</span> <span class="sec-title">Q. Solve:</span><a class="sec-link" href="#q-solve" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+\frac{dx}{dt} + 2\frac{dy}{dt} - 2x + 2y &amp;= 3e^t \tag{1} \\
+3\frac{dx}{dt} + \frac{dy}{dt} + 2x + y &amp;= 4e^{2t} \tag{2}
+\end{align*}
+(1) &amp; (2) can be written as,
+\begin{align*}
+(D - 2)x + (2D + 2)y &amp;= 3e^t \tag{3} \\
+(3D + 2)x + (D + 1)y &amp;= 4e^{2t} \tag{4}
+\end{align*}
+where $D \equiv \dfrac{d}{dt}$.</p>
+<p>Multiplying (4) by $2$ &amp; subtracting, we get
+$$\begin{aligned}
+&amp; (D - 2)x - (6D + 4)x = 3e^t - 8e^{2t} \\
+\Rightarrow\;&amp; (5D + 6)x = 8e^{2t} - 3e^t.
+\end{aligned}$$
+$$\begin{aligned}
+x_{CF} &amp;= c_1 e^{-\frac{6}{5}t} \\
+x_{PI} &amp;= \frac{1}{5D + 6}(-3e^t + 8e^{2t}) \\
+&amp;= -\frac{3}{11}e^t + \frac{8}{16}e^{2t}
+\end{aligned}$$
+$$
+\therefore x = c_1 e^{-\frac{6}{5}t} - \frac{3}{11}e^t + \frac{1}{2}e^{2t}. \tag{5}
+$$
+\[
+\frac{dx}{dt} = -\frac{6}{5}c_1 e^{-\frac{6}{5}t} - \frac{3}{11}e^t + e^{2t}.
+\]
+From (1),
+$$\begin{aligned}
+&amp; \left(-\frac{6}{5}c_1 e^{-\frac{6}{5}t} - \frac{3}{11}e^t + e^{2t}\right) + 2\frac{dy}{dt} - 2\left(\frac{1}{2}e^{2t} - \frac{3}{11}e^t + c_1 e^{-\frac{6}{5}t}\right) + 2y = 3e^t \\
+\Rightarrow\;&amp; -\frac{16}{5}c_1 e^{-\frac{6}{5}t} + \frac{3}{11}e^t + 2\frac{dy}{dt} + 2y = 3e^t \\
+\Rightarrow\;&amp; 2\frac{dy}{dt} + 2y = \frac{16}{5}c_1 e^{-\frac{6}{5}t} + \frac{30}{11}e^t \\
+\Rightarrow\;&amp; \frac{dy}{dt} + y = \frac{8}{5}c_1 e^{-\frac{6}{5}t} + \frac{15}{11}e^t.
+\end{aligned}$$
+<u>Integrating factor:</u>
+\[
+e^{\int dt} = e^t.
+\]
+<u>Solution:</u>
+\[
+y e^t = \int \left(\frac{8}{5}c_1 e^{-\frac{1}{5}t} + \frac{15}{11}e^{2t}\right)dt + c_2
+\]</p>
+<p>\begin{align*}
+\Rightarrow\;&amp; y e^t = \frac{8}{5}(-5)c_1 e^{-\frac{1}{5}t} + \frac{15}{22}e^{2t} + c_2 \\
+\Rightarrow\;&amp; y = \frac{15}{22}e^t - 8c_1 e^{-\frac{6}{5}t} + c_2 e^{-t} \tag{6}
+\end{align*}
+(5) &amp; (6) together give the complete solution.</p>
+        </section><section id="q-solve-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.7</span> <span class="sec-title">Q. Solve:</span><a class="sec-link" href="#q-solve-2" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+t\,dx &amp;= (t - 2x)\,dt \tag{1} \\
+t\,dy &amp;= (tx + ty + 2x - t)\,dt \tag{2}
+\end{align*}
+From (1), one can write,
+$$\begin{aligned}
+&amp; \frac{dx}{dt} = 1 - \frac{2}{t}x \\
+\Rightarrow\;&amp; \frac{dx}{dt} + \frac{2}{t}x = 1.
+\end{aligned}$$
+Integrating factor,
+\[
+e^{\int \frac{2}{t}\,dt} = e^{2\log t} = t^2.
+\]
+Solution of $x$,
+\begin{align*}
+x t^2 &amp;= \int t^2\,dt = \frac{t^3}{3} + c_1 \\
+\Rightarrow x &amp;= \frac{t}{3} + \frac{c_1}{t^2} \tag{3}
+\end{align*}
+Adding (1) &amp; (2), we get
+$$\begin{aligned}
+&amp; t(dx + dy) = (tx + ty)\,dt \\
+\Rightarrow\;&amp; t\,d(x + y) = t(x + y)\,dt \\
+\Rightarrow\;&amp; \frac{d(x + y)}{x + y} = dt \\
+\Rightarrow\;&amp; \int \frac{d(x + y)}{x + y} = \int dt + \log c_2
+\end{aligned}$$</p>
+<p>\begin{align*}
+\Rightarrow\;&amp; \log(x + y) = t + \log c_2 \\
+\Rightarrow\;&amp; \frac{x + y}{c_2} = e^t \Rightarrow x + y = c_2 e^t \\
+\Rightarrow\;&amp; y = -x + c_2 e^t \\
+\therefore\;&amp; y = c_2 e^t - \frac{t}{3} - \frac{c_1}{t^2}. \tag{4}
+\end{align*}
+The equations (3) &amp; (4) give the required general solution of the given equations.</p>
+        </section><section id="q-solve-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.8</span> <span class="sec-title">Q. Solve:</span><a class="sec-link" href="#q-solve-3" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+\frac{dx}{dt} + \frac{2}{t}(x - y) &amp;= 1 \tag{1} \\
+\frac{dy}{dt} + \frac{1}{t}(x + 5y) &amp;= t \tag{2}
+\end{align*}
+\begin{align*}
+\Rightarrow\;&amp; t\frac{dx}{dt} + 2(x - y) = t \tag{3} \\
+&amp; t\frac{dy}{dt} + x + 5y = t^2 \tag{4}
+\end{align*}
+Differentiating (3) w.r.t. $t$, we get
+$$
+t\frac{d^2 x}{dt^2} + \frac{dx}{dt} + 2\frac{dx}{dt} - 2\frac{dy}{dt} = 1 \tag{5}
+$$
+Putting the value of $\dfrac{dy}{dt}$ from (4) in equation (5)
+$$\begin{aligned}
+&amp; t\frac{d^2 x}{dt^2} + \frac{dx}{dt} + 2\frac{dx}{dt} - 2\left[\frac{t^2 - x - 5y}{t}\right] = 1 \\
+\Rightarrow\;&amp; t\frac{d^2 x}{dt^2} + 3\frac{dx}{dt} - 2t + \frac{2x}{t} + \frac{10y}{t} = 1.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; t\frac{d^2 x}{dt^2} + 3\frac{dx}{dt} - 2t + \frac{2x}{t} + 5\left(\frac{dx}{dt} + \frac{2x}{t} - 1\right) = 1 \\
+\Rightarrow\;&amp; t\frac{d^2 x}{dt^2} + 8\frac{dx}{dt} + \frac{12x}{t} = 6 + 2t \\
+\Rightarrow\;&amp; t^2\frac{d^2 x}{dt^2} + 8t\frac{dx}{dt} + 12x = 6t + 2t^2.
+\end{aligned}$$
+Put $t = e^z$.
+\[
+\therefore \left[D(D - 1) + 8D + 12\right]x = 6e^z + 2e^{2z}
+\]
+where $D^n \equiv \dfrac{d^n}{dt^n}$ <span class="ednote">[Ed.: Original writes $\frac{d^n}{dt^n}$; after $t=e^z$, $D^n \equiv \frac{d^n}{dz^n}$.]</span>
+$$\begin{aligned}
+\Rightarrow\;&amp; (D^2 + 7D + 12)x = 6e^z + 2e^{2z}. \\
+\therefore\;&amp; x_{CF} = c_1 e^{-3z} + c_2 e^{-4z} \\
+&amp;\phantom{x_{CF}} = c_1 t^{-3} + c_2 t^{-4}.
+\end{aligned}$$
+&amp;
+$$\begin{aligned}
+x_{PI} &amp;= \frac{1}{D^2 + 7D + 12}(6e^z + 2e^{2z}) \\
+&amp;= \frac{6e^z}{20} + \frac{2e^{2z}}{30} \\
+&amp;= \frac{3t}{10} + \frac{t^2}{15}.
+\end{aligned}$$
+$$
+\therefore x = x_{CF} + x_{PI} = \frac{c_1}{t^3} + \frac{c_2}{t^4} + \frac{3t}{10} + \frac{t^2}{15} \tag{6}
+$$
+From (3),
+$$\begin{aligned}
+&amp; t\left[-\frac{3c_1}{t^4} - \frac{4c_2}{t^5} + \frac{3}{10} + \frac{2t}{15}\right] + 2\left(\frac{c_1}{t^3} + \frac{c_2}{t^4} + \frac{3t}{10} + \frac{t^2}{15}\right) - 2y = t \\
+\Rightarrow\;&amp; y = \frac{1}{2}\left[-\frac{3c_1}{t^3} - \frac{4c_2}{t^4} + \frac{3t}{10} + \frac{2t^2}{15} + \frac{2c_1}{t^3} + \frac{2c_2}{t^4} + \frac{6t}{10} + \frac{2t^2}{15} - t\right]
+\end{aligned}$$</p>
+<p>\begin{align*}
+&amp;= \frac{1}{2}\left[-\frac{c_1}{t^3} - \frac{2c_2}{t^4} + \frac{4}{15}t^2 - \frac{t}{10}\right] \\
+y &amp;= -\frac{c_1}{2t^3} - \frac{c_2}{t^4} + \frac{2}{15}t^2 - \frac{t}{20}. \tag{7}
+\end{align*}
+Equations (6) &amp; (7) give the complete solution.</p>
+        </section><section id="second-type" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.9</span> <span class="sec-title">Second type</span><a class="sec-link" href="#second-type" aria-label="Link to this section">#</a></h3>
+          
+        </section><section id="q-solve-the-simultaneous-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.10</span> <span class="sec-title">Q. Solve the simultaneous equation:</span><a class="sec-link" href="#q-solve-the-simultaneous-equation" aria-label="Link to this section">#</a></h3>
+          <p>\[
+\frac{a\,dx}{(b-c)yz} = \frac{b\,dy}{(c-a)zx} = \frac{c\,dz}{(a-b)xy}.
+\]
+\begin{align*}
+\Rightarrow\;&amp; \frac{a\,dx}{(b-c)yz} = \frac{b\,dy}{(c-a)zx} = \frac{c\,dz}{(a-b)xy} = \frac{ax\,dx + by\,dy + cz\,dz}{0} \tag{1} \\
+\&amp;\;&amp; \frac{a\,dx}{(b-c)yz} = \frac{b\,dy}{(c-a)zx} = \frac{c\,dz}{(a-b)xy} = \frac{a^2 x\,dx + b^2 y\,dy + c^2 z\,dz}{0} \tag{2}
+\end{align*}
+From (1) &amp; (2) we get,
+\begin{align*}
+ax\,dx + by\,dy + cz\,dz &amp;= 0 \\
+\Rightarrow ax^2 + by^2 + cz^2 &amp;= c_1 \tag{3} \\
+a^2 x\,dx + b^2 y\,dy + c^2 z\,dz &amp;= 0 \\
+\Rightarrow a^2 x^2 + b^2 y^2 + c^2 z^2 &amp;= c_2 \tag{4}
+\end{align*}
+These two equations (1) &amp; (2) <span class="ednote">[Ed.: Original refers to (1) &amp; (2); the two integral equations are (3) &amp; (4).]</span> constitute complete solution.</p>
+        </section><section id="q-solve-dfrac-dx-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.11</span> <span class="sec-title">Q. Solve: $\dfrac{dx</span><a class="sec-link" href="#q-solve-dfrac-dx-2" aria-label="Link to this section">#</a></h3>
+          <p>{\cos(x+y)} = \dfrac{dy}{\sin(x+y)} = \dfrac{dz}{z}$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Put $x + y = u \Rightarrow 1 + \dfrac{dy}{dx} = \dfrac{du}{dx}$.
+\begin{align*}
+\Rightarrow\;&amp; \frac{dy}{dx} = \tan(x+y) \\
+\Rightarrow\;&amp; \frac{du}{dx} - 1 = \tan u \\
+\Rightarrow\;&amp; \frac{du}{dx} = \frac{\sin u}{\cos u} + 1 \\
+\Rightarrow\;&amp; \frac{\cos u\,du}{\sin u + \cos u} = dx \\
+\Rightarrow\;&amp; \frac{1}{2}\frac{(\cos u + \sin u) + (\cos u - \sin u)}{\sin u + \cos u}\,du = dx \\
+\Rightarrow\;&amp; \frac{1}{2}\left[\int du + \int \frac{d(\sin u + \cos u)}{\sin u + \cos u}\right] = \int dx \\
+\Rightarrow\;&amp; u + \log|\sin u + \cos u| = 2x + c_1 \\
+\Rightarrow\;&amp; x + y + \log|\sin(x+y) + \cos(x+y)| = 2x + c_1 \\
+\Rightarrow\;&amp; y - x + \log|\cos(x+y) + \sin(x+y)| = c_1. \tag{1}
+\end{align*}
+Again,
+$$\begin{aligned}
+&amp; \frac{dx + dy}{\cos(x+y) + \sin(x+y)} = \frac{dz}{z} \\
+\Rightarrow\;&amp; \frac{dx + dy}{\frac{1}{\sqrt{2}}(x+y) + \frac{1}{\sqrt{2}}\sin(x+y)} = \frac{\sqrt{2}\,dz}{z} \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits $\cos$ in $\frac{1}{\sqrt{2}}\cos(x+y)$.]</span></p>
+<p>\begin{align*}
+\Rightarrow\;&amp; \frac{dx + dy}{\sin(x + y + \pi/4)} = \sqrt{2}\,\frac{dz}{z} \\
+\Rightarrow\;&amp; \operatorname{cosec}\!\left(x + y + \frac{\pi}{4}\right) d(x + y + \pi/4) = \sqrt{2}\,\frac{dz}{z} \\
+\Rightarrow\;&amp; \log\left|\tan\frac{1}{2}(x + y + \pi/4)\right| = \sqrt{2}\log z + \log c_2 \\
+\Rightarrow\;&amp; \tan\frac{1}{2}(x + y + \pi/4) = c_2 z^{\sqrt{2}}. \tag{2}
+\end{align*}
+The complete solution consists of equations (1) &amp; (2).</p>
+        </section><section id="q-solve-dfrac-dx-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.12</span> <span class="sec-title">Q. Solve: $\dfrac{dx</span><a class="sec-link" href="#q-solve-dfrac-dx-3" aria-label="Link to this section">#</a></h3>
+          <p>{x} = \dfrac{dy}{y} = \dfrac{dz}{z - 2023\sqrt{x^2 + y^2 + z^2}}$.
+<u>Solution:</u>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Again, each fraction $= \dfrac{x dx + y dy + z dz}{(x^2 + y^2 + z^2) - 2023z\sqrt{x^2 + y^2 + z^2}}$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Put $x^2 + y^2 + z^2 = u^2 \Rightarrow x dx + y dy + z dz = u du$.
+$$\begin{aligned}
+\Rightarrow\;&amp; \frac{dy}{y} = \frac{dz}{z - 2023u} = \frac{u\,du}{u^2 - 2023zu} \\
+\Rightarrow\;&amp; \frac{dy}{y} = \frac{dz}{z - 2023u} = \frac{du}{u - 2023z}
+\end{aligned}$$</p>
+<p>\begin{align*}
+\Rightarrow\;&amp; \frac{dy}{y} = \frac{dz + du}{z + u - 2023u - 2023z} \\
+\Rightarrow\;&amp; \frac{dy}{y} = \frac{d(z + u)}{(z + u)(1 - 2023)} \\
+\Rightarrow\;&amp; -2022\,\frac{dy}{y} = \frac{d(z + u)}{z + u} \\
+\Rightarrow\;&amp; -2022\log y = \log|z + u| + \log c_2 \\
+\Rightarrow\;&amp; (z + u)y^{2022} c_2 = 1 \\
+\Rightarrow\;&amp; \left(\sqrt{x^2 + y^2 + z^2} + z\right) y^{2022} c_2 = 1. \tag{2}
+\end{align*}
+The complete solution consists of equations (1) &amp; (2).</p>
+        </section><section id="q-solve-dfrac-dx-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.13</span> <span class="sec-title">Q. Solve: $\dfrac{dx</span><a class="sec-link" href="#q-solve-dfrac-dx-4" aria-label="Link to this section">#</a></h3>
+          <p>{x^2} = \dfrac{dy}{y^2} = \dfrac{dz}{2023xy}$.
+<u>Solution:</u>
+\begin{align*}
+&amp; \frac{dx}{x^2} = \frac{dy}{y^2} \\
+\Rightarrow\;&amp; -\frac{1}{x} = -\frac{1}{y} + c_1 \\
+\Rightarrow\;&amp; \frac{1}{y} - \frac{1}{x} = c_1 \\
+\Rightarrow\;&amp; x - y = c_1 xy. \tag{1}
+\end{align*}
+Each fraction:
+\[
+\frac{dx}{x^2} = \frac{dy}{y^2} = \frac{c_1\,dz}{2023(x - y)}.
+\]</p>
+<p>Each fraction $= \dfrac{\frac{dx}{x} - \frac{dy}{y} - \left(\frac{c_1}{2023}\right)dz}{0}$.
+\begin{align*}
+\therefore\;&amp; \frac{dx}{x} - \frac{dy}{y} - \frac{c_1}{2023}\,dz = 0 \\
+\Rightarrow\;&amp; \log\frac{x}{y} - \frac{c_1}{2023}(z) = c_2 \\
+\Rightarrow\;&amp; \log\frac{x}{y} - \frac{(x - y)z}{2023xy} = c_2 \\
+\Rightarrow\;&amp; \log\frac{x}{y} - \frac{(x - y)z}{2023xy} = c_2. \tag{2}
+\end{align*}
+The complete solution consists of equation (1) &amp; (2).</p>
+        </section><section id="q-solve-dfrac-dx-5" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.14</span> <span class="sec-title">Q. Solve: $\dfrac{dx</span><a class="sec-link" href="#q-solve-dfrac-dx-5" aria-label="Link to this section">#</a></h3>
+          <p>{x^2 + y^2 + yz} = \dfrac{dy}{x^2 + y^2 - zx} = \dfrac{dz}{z(x + y)}$.
+<u>Solution:</u>
+\begin{align*}
+&amp; \frac{dx - dy}{z(x + y)} = \frac{dz}{z(x + y)} \\
+\Rightarrow\;&amp; dx - dy = dz \\
+\Rightarrow\;&amp; x - y = c_1 + z \\
+\Rightarrow\;&amp; x - y - z = c_1. \tag{1}
+\end{align*}
+Again,
+\begin{align*}
+&amp; \frac{x\,dx + y\,dy}{x^3 + xy^2 + x^2 y + y^3} = \frac{dz}{z(x + y)} \\
+\Rightarrow\;&amp; \frac{x\,dx + y\,dy}{(x^2 + y^2)(x + y)} = \frac{dz}{z(x + y)} \\
+\Rightarrow\;&amp; \frac{d(x^2 + y^2)}{x^2 + y^2} = \frac{2\,dz}{z} \\
+\Rightarrow\;&amp; x^2 + y^2 = z^2 c_2. \tag{2}
+\end{align*}</p>
+<p>The complete solution consists of equation (1) &amp; (2).</p>
+        </section><section id="q-solve-dfrac-dx-6" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.15</span> <span class="sec-title">Q. Solve: $\dfrac{dx</span><a class="sec-link" href="#q-solve-dfrac-dx-6" aria-label="Link to this section">#</a></h3>
+          <p>{x^2 - yz} = \dfrac{dy}{y^2 - zx} = \dfrac{dz}{z^2 - xy}$.
+<u>Sol.:</u>
+\begin{align*}
+&amp; \frac{dx - dy}{x^2 - y^2 + z(x - y)} = \frac{dy - dz}{y^2 - z^2 + x(y - z)} \\
+\Rightarrow\;&amp; \frac{d(x - y)}{(x - y)(x + y + z)} = \frac{d(y - z)}{(y - z)(x + y + z)} \\
+\Rightarrow\;&amp; \frac{d(x - y)}{x - y} = \frac{d(y - z)}{y - z} \\
+\Rightarrow\;&amp; x - y = c_1(y - z). \tag{1}
+\end{align*}
+Again,
+\begin{align*}
+&amp; \frac{dx + dy + dz}{x^2 + y^2 + z^2 - xy - xyz - zx} = \frac{x\,dx + y\,dy + z\,dz}{x^3 + y^3 + z^3 - 3xyz} \quad  \\
+\Rightarrow\;&amp; \frac{d(x + y + z)}{x^2 + y^2 + z^2 - xy - yz - zx} = \frac{x\,dx + y\,dy + z\,dz}{(x + y + z)(x^2 + y^2 + z^2 - xy - yz - zx)} \\
+\Rightarrow\;&amp; (x + y + z)\,d(x + y + z) = x\,dx + y\,dy + z\,dz \\
+\Rightarrow\;&amp; \frac{(x + y + z)^2}{2} = \frac{x^2}{2} + \frac{y^2}{2} + \frac{z^2}{2} + c_2 \\
+\Rightarrow\;&amp; xy + yz + zx = c_2. \tag{2}
+\end{align*} <span class="ednote ednote-block">[Ed.: Original writes $-xyz$ instead of $-yz$ in the first denominator.]</span>
+The complete solution consists of equation (1) &amp; (2).</p>
+        </section><section id="total-differential-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Total Differential Equations</span><a class="sec-link" href="#total-differential-equations" aria-label="Link to this section">#</a></h2>
+          <p><strong><u>Definition:</u></strong> An equation of the form $P\,dx + Q\,dy + R\,dz = 0$, where $P, Q$ &amp; $R$ are functions of $x, y$ &amp; $z$, is known as single or total differential equation.</p>
+<p>This differential equation is said to be integrable if there exists a relation of the form $u(x, y, z) = c$ (Here $c$ is an arbitrary constant), which on differentiation gives the given differential equation.</p>
+<p>The relation $u(x, y, z) = c$ is called the complete integral of the given differential equation.</p>
+<p>In general if $F_1, F_2, \dots, F_n$ are functions of $n$ variables $x_1, x_2, \dots, x_n$, then the equation $F_1\,dx_1 + F_2\,dx_2 + \dots + F_n\,dx_n = 0$, i.e., $\displaystyle\sum_{i=1}^{n} F_i\,dx_i = 0$ is called a Pfaffian differential equation in $n$ variables.</p>
+<p> 
+ <span class="boxed">Ex:</span> (1) $(y^2 + yz)\,dx + (z^2 + zx)\,dy + (y^2 - xy)\,dz = 0$.</p>
+<div class="thm-box"><strong>Theorem.</strong> The necessary &amp; sufficient condition for integrability of the total differential equation $P\,dx + Q\,dy + R\,dz = 0$; $P, Q$ &amp; $R$ are functions of $x, y, z$ is
+\[
+P\left(\frac{\partial Q}{\partial z} - \frac{\partial R}{\partial y}\right) + Q\left(\frac{\partial R}{\partial x} - \frac{\partial P}{\partial z}\right) + R\left(\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}\right) = 0.
+\]</div>
+        </section><section id="q-check-whether-the-given-total-differential-equation-is-integrable-or-not-y2yzdxz2zxdyy2xydz0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Q. Check whether the given total differential equation is integrable or not: $(y^2 + yz)\,dx + (z^2 + zx)\,dy + (y^2 - xy)\,dz = 0$</span><a class="sec-link" href="#q-check-whether-the-given-total-differential-equation-is-integrable-or-not-y2yzdxz2zxdyy2xydz0" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+\Rightarrow\;&amp; P\left(\frac{\partial Q}{\partial z} - \frac{\partial R}{\partial y}\right) + Q\left(\frac{\partial R}{\partial x} - \frac{\partial P}{\partial z}\right) + R\left(\frac{\partial P}{\partial y} - \frac{\partial Q}{\partial x}\right) \\
+&amp;= (y^2 + yz)\left[2z + x - 2y + x\right] + (z^2 + zx)(-y - y) + (y^2 - xy)(2y + z - z) \\
+&amp;= (y^2 + yz)(2z + 2x - 2y) - 2y(z^2 + zx) + 2y(y^2 - xy) \\
+&amp;= 2zy^2 + 2yz^2 + 2xy^2 + 2xyz - 2y^3 - 2y^2 z - 2yz^2 - 2yzx + 2y^3 - 2xy^2 \\
+&amp;= 0.
+\end{aligned}$$
+So, the given equation is integrable.</p>
+        </section><section id="q-find-fz-such-that-the-equation-dfrac-y-2-z-2-x-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Q. Find $f(z)$ such that the equation $\dfrac{y^2 + z^2 - x^2</span><a class="sec-link" href="#q-find-fz-such-that-the-equation-dfrac-y-2-z-2-x-2" aria-label="Link to this section">#</a></h3>
+          <p>{2x} dx - y dy + f(z) dz = 0$ is integrable.
+$$\begin{aligned}
+\Rightarrow\;&amp; \frac{y^2 + z^2 - x^2}{2x}\,dx - y\,dy + f(z)\,dz = 0 \\
+\Rightarrow\;&amp; (y^2 + z^2 - x^2)\,dx - 2xy\,dy + 2xf(z)\,dz = 0.
+\end{aligned}$$
+Since the given equation is integrable, then
+$$\begin{aligned}
+&amp; (y^2 + z^2 - x^2)(0 - 0) - 2xy\left[2f(z) - 2z\right] + 2xf(z)\left[2y + 2y\right] = 0 \\
+\Rightarrow\;&amp; -xy f(z) + xyz + xy f(z) + xy f(z) = 0 \\
+\Rightarrow\;&amp; f(z) = -\frac{xyz}{xy} = -z.
+\end{aligned}$$</p>
+        </section><section id="process-for-solving-total-differential-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Process for solving total differential equation:</span><a class="sec-link" href="#process-for-solving-total-differential-equation" aria-label="Link to this section">#</a></h3>
+          <p><strong><u>Process–I: Method of inspection:</u></strong></p>
+        </section><section id="ex-1-solve-yzdxdydz0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Ex: (1) Solve: $(y + z)\,dx + dy + dz = 0$</span><a class="sec-link" href="#ex-1-solve-yzdxdydz0" aria-label="Link to this section">#</a></h3>
+          <p><u>Solution:</u>
+$$\begin{aligned}
+&amp; (y + z)(0 - 0) + 1(0 - 1) + 1(1 - 0) \\
+&amp;= -1 + 1 = 0.
+\end{aligned}$$
+Thus condition of integrability is satisfied.</p>
+<p>$$\begin{aligned}
+&amp; (y + z)\,dx + dy + dz = 0 \\
+\Rightarrow\;&amp; (y + z)\,dx + d(y + z) = 0 \\
+\Rightarrow\;&amp; \frac{d(y + z)}{y + z} + dx = 0 \\
+\Rightarrow\;&amp; \log|y + z| = -x + \log c \\
+\Rightarrow\;&amp; y + z = c e^{-x} \quad \text{where } c \text{ is an arbitrary constant.}
+\end{aligned}$$</p>
+<p><strong><u>Process–II: One variable regarded as constant.</u></strong></p>
+        </section><section id="1-solve-yzdxdydz0-quad-text-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.5</span> <span class="sec-title">(1) Solve: $(y + z)\,dx + dy + dz = 0$   — (1)</span><a class="sec-link" href="#1-solve-yzdxdydz0-quad-text-1" aria-label="Link to this section">#</a></h3>
+          <p>
+<u>Solution:</u> Condition of integrability:
+$$\begin{aligned}
+&amp; (y + z)(0 - 0) + 1(0 - 1) + 1(1 - 0) \\
+&amp;= -1 + 1 = 0.
+\end{aligned}$$
+So, condition of integrability is satisfied.</p>
+<p>Let us assume, $x = \text{constant}$, then $dx = 0$.</p>
+<p>Equation (1) gives,
+\begin{align*}
+&amp; dy + dz = 0 \\
+\Rightarrow\;&amp; y + z = \phi(x) \text{ (say)} \tag{2}
+\end{align*}
+where $\phi(x)$ is some function of $x$ alone.</p>
+<p>Taking the differentiation of both sides of (2),
+$$
+dy + dz = d\phi \tag{3}
+$$</p>
+<p>Comparing (1) &amp; (3), we get
+$$\begin{aligned}
+&amp; (y + z)\,dx + d\phi = 0 \\
+\Rightarrow\;&amp; \frac{d\phi}{dx} = -(y + z) = -\phi \\
+\Rightarrow\;&amp; \frac{d\phi}{\phi} = -dx \\
+\Rightarrow\;&amp; \log\phi = -x + \log c \\
+\Rightarrow\;&amp; \phi = c e^{-x} \\
+\Rightarrow\;&amp; y + z = c e^{-x}, \quad \text{where } c \text{ is an arbitrary constant.}
+\end{aligned}$$</p>
+        </section><section id="q-solve-y2yzdxxzz2dyy2xydz0-quad-text-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.6</span> <span class="sec-title">Q. Solve: $(y^2 + yz)\,dx + (xz + z^2)\,dy + (y^2 - xy)\,dz = 0$   — (1)</span><a class="sec-link" href="#q-solve-y2yzdxxzz2dyy2xydz0-quad-text-1" aria-label="Link to this section">#</a></h3>
+          <p>
+<u>Solution:</u> Condition of integrability:
+$$\begin{aligned}
+&amp; (y^2 + yz)\left[x + 2z - 2y + x\right] + (xz + z^2)(-y - y) + (y^2 - xy)(2y + z - z) \\
+&amp;= (y^2 + yz)(2x - 2y + 2z) - 2y(xz + z^2) + (y^2 - xy)2y \\
+&amp;= 2xy^2 + 2xyz - 2y^3 - 2y^2 z + 2y^2 z + 2yz^2 - 2xyz - 2yz^2 + 2y^3 - 2xy^2 \\
+&amp;= 0.
+\end{aligned}$$</p>
+<p>So condition of integrability is satisfied.</p>
+<p>Now let us assume $z = \text{constant} \Rightarrow dz = 0$.
+$$\begin{aligned}
+\therefore\;&amp; (y^2 + yz)\,dx + (xz + z^2)\,dy = 0 \\
+\Rightarrow\;&amp; \frac{dx}{z(x + z)} + \frac{dy}{y(y + z)} = 0 \\
+\Rightarrow\;&amp; \frac{dx}{x + z} + \frac{z\,dy}{y(y + z)} = 0 \\
+\Rightarrow\;&amp; \frac{dx}{x + z} + \left[\frac{1}{y} - \frac{1}{y + z}\right]dz = 0 \quad  \\
+\Rightarrow\;&amp; \log|x + z| + \log|y| - \log|y + z| = \log\{\phi(z)\} \\
+\Rightarrow\;&amp; \frac{(x + z)y}{y + z} = \phi(z)
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $dz$ instead of $dy$.]</span>
+where $\phi(z)$ is some function of $z$ alone.</p>
+<p>Taking differential both sides of (1), we get
+$$\begin{aligned}
+&amp; \frac{(y + z)\{(dx + dz)y + (x + z)\,dy\} - (x + z)y(dy + dz)}{(y + z)^2} = d\phi \\
+\Rightarrow\;&amp; \frac{dx(y^2 + yz) + dy(xy + xz + yz + z^2 - xy - yz) + dz(y^2 + yz - xy - yz)}{(y + z)^2} = d\phi \\
+\Rightarrow\;&amp; d\phi = \frac{dx(y^2 + yz) + dy(xz + z^2) + dz(y^2 - xy)}{(y + z)^2}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; d\phi = 0 \quad \text{(from (1))} \\
+\Rightarrow\;&amp; \phi = \text{constant} = c \\
+\Rightarrow\;&amp; \frac{(x + z)y}{y + z} = c
+\end{aligned}$$
+where $c$ is an arbitrary constant.</p>
+        </section><section id="q-solve-y2z2x2dx2xydy2xzdz0-quad-text-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.7</span> <span class="sec-title">Q. Solve: $(y^2 + z^2 - x^2)\,dx - 2xy\,dy - 2xz\,dz = 0$   — (1)</span><a class="sec-link" href="#q-solve-y2z2x2dx2xydy2xzdz0-quad-text-1" aria-label="Link to this section">#</a></h3>
+          <p>
+<u>Solution:</u> Condition of integrability:
+$$\begin{aligned}
+&amp; (y^2 + z^2 - x^2)[-2x + 2x] - 2xy[-2z - 2z] - 2xz[2y + 2y] \\
+&amp;= 4xyz + 4xyz - 8xyz = 0.
+\end{aligned}$$
+So, condition of integrability is satisfied.</p>
+<p>Let us assume, $x = \text{constant} \Rightarrow dx = 0$.
+\begin{align*}
+\therefore\;&amp; -2xy\,dy - 2xz\,dz = 0 \\
+\Rightarrow\;&amp; y^2 + z^2 = \phi(x), \quad \text{where } \phi(x) \text{ is a function of } x \text{ alone.} \tag{2}
+\end{align*}
+Taking differential both sides of (2), we get
+$$
+2y\,dy + 2z\,dz = d\phi. \tag{3}
+$$</p>
+<p>Comparing (1) &amp; (3),
+$$\begin{aligned}
+\frac{d\phi}{dx} &amp;= \frac{y^2 + z^2 - x^2}{x} \\
+\Rightarrow \frac{d\phi}{dx} &amp;= \frac{\phi - x^2}{x} \\
+\Rightarrow \frac{d\phi}{dx} - \frac{\phi}{x} &amp;= -x.
+\end{aligned}$$
+<u>Integrating factor:</u>
+\[
+e^{-\int \frac{1}{x}\,dx} = e^{-\log x} = \frac{1}{x}.
+\]
+$$\begin{aligned}
+\therefore\;&amp; \frac{\phi}{x} = -\int dx + c \\
+\Rightarrow\;&amp; y^2 + z^2 = -x^2 + cx \\
+\Rightarrow\;&amp; x^2 + y^2 + z^2 = cx \quad \text{where } c \text{ is an arbitrary constant.}
+\end{aligned}$$</p>
+        </section><section id="q-solve-the-following-pfaffian-differential-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.8</span> <span class="sec-title">Q. Solve the following Pfaffian differential equation:</span><a class="sec-link" href="#q-solve-the-following-pfaffian-differential-equation" aria-label="Link to this section">#</a></h3>
+          <p>$$
+z^2\,dx + (z^2 - 2yz)\,dy + (2y^2 - yz - zx)\,dz = 0. \tag{1}
+$$
+<u>Condition of integrability:</u>
+$$\begin{aligned}
+&amp; z^2(2z - 2y - 4y + z) + (z^2 - 2zy)(-z - 2z) + (2y^2 - yz - zx)(0 - 0) \\
+&amp;= 3z^3 - 6yz^2 - 3z^2 + 6yz^2 = 0. \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $-3z^2$ instead of $-3z^3$.]</span></p>
+<p>So condition of integrability is satisfied.</p>
+<p>Let us assume, $z = \text{constant} \Rightarrow dz = 0$.
+The differential equation reduces to,
+\begin{align*}
+&amp; z^2\,dx + (z^2 - 2yz)\,dy = 0 \\
+\Rightarrow\;&amp; z^2\,dx + z(z - 2y)\,dy = 0 \\
+\Rightarrow\;&amp; z^2 x + z^2 y - y^2 z = \phi(z), \tag{2}
+\end{align*}
+where $\phi(z)$ is some function of $z$ alone.</p>
+<p>Taking the differential,
+\begin{align*}
+&amp; z^2\,dx + 2zx\,dz + z^2\,dy + 2zy\,dz - y^2\,dz - 2yz\,dy = d\phi \\
+\Rightarrow\;&amp; z^2\,dx + (z^2 - 2yz)\,dy + (2zx + 2zy - y^2)\,dz = d\phi. \tag{3}
+\end{align*}
+Comparing (1) &amp; (3),
+$$\begin{aligned}
+&amp; -(2y^2 - yz - zx)\,dz + (2zx + 2zy - y^2)\,dz = d\phi \\
+\Rightarrow\;&amp; 3(zx + zy - y^2) = \frac{d\phi}{dz} \\
+\Rightarrow\;&amp; 3\frac{\phi}{z} = \frac{d\phi}{dz} \quad [\text{from (2)}] \\
+\Rightarrow\;&amp; \frac{dz}{z} = \frac{d\phi}{3\phi} \\
+\Rightarrow\;&amp; \frac{1}{3}\log\phi = \log z + \frac{1}{3}\log c
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; \phi = z^3 c \\
+\Rightarrow\;&amp; z^2 x + z^2 y - y^2 z = z^3 c \\
+\Rightarrow\;&amp; zx + yz - y^2 = z^2 c, \quad \text{where } c \text{ is an arbitrary constant.}
+\end{aligned}$$</p>
+        </section><section id="note-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.9</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note-2" aria-label="Link to this section">#</a></h3>
+          <p>A Pfaffian differential equation $P\,dx + Q\,dy + R\,dz = 0$ is exact if
+\[
+\frac{\partial Q}{\partial z} = \frac{\partial R}{\partial y}; \qquad \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}; \qquad \frac{\partial R}{\partial x} = \frac{\partial P}{\partial z}.
+\]</p>
+<div class="thm-box"><strong>Theorem.</strong> If the Pfaffian differential equation $P\,dx + Q\,dy + R\,dz = 0$ is exact &amp; homogeneous of degree $n$ ($\neq -1$), then $Px + Qy + Rz = c$ is the general solution of it, where $c$ is an arbitrary constant.</div>
+        </section><section id="q-solve-the-pfaffian-differential-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.10</span> <span class="sec-title">Q. Solve the Pfaffian differential equation:</span><a class="sec-link" href="#q-solve-the-pfaffian-differential-equation" aria-label="Link to this section">#</a></h3>
+          <p>\[
+3(x^2 - 2xz)\,dx + (10yz - z^2)\,dy - (3x^2 - 5y^2 + 2yz)\,dz = 0.
+\]
+<u>Solution:</u> The given Pfaffian differential equation is a homogeneous equation of degree $2$ ($\neq -1$).</p>
+<p>Also the given differential equation is exact as
+\[
+\frac{\partial P}{\partial y} = 0 = \frac{\partial Q}{\partial x}; \qquad \frac{\partial Q}{\partial z} = 10y - 2z = \frac{\partial R}{\partial y}; \qquad \frac{\partial R}{\partial x} = -6x = \frac{\partial P}{\partial z}.
+\]
+$\therefore$ The general solution is,
+$$\begin{aligned}
+&amp; 3x(x^2 - 2xz) + y(10yz - z^2) - z(3x^2 - 5y^2 + 2yz) = c_1 \\
+\Rightarrow\;&amp; 3x^3 - 6x^2 z + 10y^2 z - yz^2 - 3x^2 z + 5y^2 z - 2yz^2 = c_1 \\
+\Rightarrow\;&amp; x^3 - 3x^2 z + 5y^2 z - yz^2 = \frac{c_1}{15} = c \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original divides by $15$ instead of $3$ (note $-yz^2 - 2yz^2 = -3yz^2$, so dividing by $3$ yields $x^3 - 3x^2 z + 5y^2 z - yz^2 = c_1/3$).]</span>
+where $c$ is an arbitrary constant.</p>
+        </section><section id="note-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.11</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note-3" aria-label="Link to this section">#</a></h3>
+          <p>In case of $n$ independent variables, the number of independent conditions of integrability is $\dfrac{1}{2}(n-1)(n-2)$, ($n \ge 3$).</p>
+        </section><section id="geometrical-interpretation-of-dfrac-dx" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Geometrical Interpretation of $\dfrac{dx</span><a class="sec-link" href="#geometrical-interpretation-of-dfrac-dx" aria-label="Link to this section">#</a></h2>
+          <p>{P} = \dfrac{dy}{Q} = \dfrac{dz}{R}$</p>
+<p>We know from the geometry of three dimensions that the direction cosines of the tangent to a curve are $\dfrac{dx}{ds}$, $\dfrac{dy}{ds}$ &amp; $\dfrac{dz}{ds}$, i.e., are in the ratio $dx : dy : dz$. Hence, geometrically these equations represents a system curves in space, such that the direction cosines of the tangent to it at any point $(x, y, z)$ are proportional to $P, Q$ &amp; $R$.</p>
+        </section><section id="method-of-operational-factors-for-solving-second-order-linear-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Method of operational Factors [For solving second order linear equation]</span><a class="sec-link" href="#method-of-operational-factors-for-solving-second-order-linear-equation" aria-label="Link to this section">#</a></h2>
+          <p>Let the linear equation of second order $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = R$ be expressed in the form $f(D)y = R$ or $f_1(D)f_2(D)y = R$, i.e., $f(D)$ can be resolved into a product of two factors $f_1(D)$ &amp; $f_2(D)$, such that if $f_2(D)$ operates upon $y$ and then $f_1(D)$ operates upon the result of this operation, the same result is obtained if $f(D)$ operates upon $y$.</p>
+        </section><section id="note-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note-4" aria-label="Link to this section">#</a></h3>
+          <p>With the exception of the classes of equations, the factors $f(D)$ are generally not commutative. Hence a great care is to be taken in writing them in the right order.</p>
+        </section><section id="ex-1-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.2</span> <span class="sec-title">Ex: (1) $\dfrac{d^2 y</span><a class="sec-link" href="#ex-1-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + 5\dfrac{dy}{dx} + 6y = 0$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Let $(D + 3)y = v$. Then
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Now, $\dfrac{dy}{dx} + 3y = c_1 e^{-2x}$.</p>
+<p><u>Integrating factor:</u> $e^{\int 3\,dx} = e^{3x}$.
+$$\begin{aligned}
+\therefore\;&amp; y e^{3x} = \int c_1 e^x\,dx + c_2 \\
+\Rightarrow\;&amp; y e^{3x} = c_1 e^x + c_2 \\
+\Rightarrow\;&amp; y = c_1 e^{-2x} + c_2 e^{-3x}, \quad \text{where } c_1, c_2 \text{ are arbitrary constants.}
+\end{aligned}$$</p>
+        </section><section id="2-solve-x-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.3</span> <span class="sec-title">(2) Solve: $x\dfrac{d^2 y</span><a class="sec-link" href="#2-solve-x-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + (1 - x)\dfrac{dy}{dx} - y = e^x$.
+\[
+\Rightarrow \{xD^2 + (1 - x)D - 1\}y = e^x. \qquad \left[D^n \equiv \frac{d^n}{dx^n}\right]
+\]
+Now,
+$$\begin{aligned}
+&amp; \{xD^2 + (1 - x)D - 1\}y = e^x \\
+\Rightarrow\;&amp; \{(xD + 1)(D - 1)\}y = e^x.
+\end{aligned}$$</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$\checkmark\; \{(xD + 1)(D - 1)\}y$</th><th>$\times\; \{(D - 1)(xD + 1)\}y$</th></tr><tr><td>$= (xD + 1)\!\left(\dfrac{dy}{dx} - y\right)$</td><td>$= (D - 1)\!\left(x\dfrac{dy}{dx} + y\right)$</td></tr><tr><td>$= x\dfrac{d}{dx}\!\left(\dfrac{dy}{dx} - y\right) + \dfrac{dy}{dx} - y$</td><td>$= \dfrac{d}{dx}\!\left(x\dfrac{dy}{dx} + y\right) - x\dfrac{dy}{dx} - y$</td></tr><tr><td>$= x\dfrac{d^2 y}{dx^2} - x\dfrac{dy}{dx} + \dfrac{dy}{dx} - y$</td><td>$= x\dfrac{d^2 y}{dx^2} + \dfrac{dy}{dx} + \dfrac{dy}{dx} - x\dfrac{dy}{dx} - y$</td></tr></table></div>
+<p> 
+Let $(D - 1)y = v$.
+$$\begin{aligned}
+\therefore\;&amp; (xD + 1)v = e^x \\
+\Rightarrow\;&amp; x\frac{dv}{dx} + v = e^x \\
+\Rightarrow\;&amp; \frac{dv}{dx} + \frac{v}{x} = \frac{e^x}{x}.
+\end{aligned}$$
+<strong>I.F.</strong> $\to e^{\int \frac{1}{x}\,dx} = e^{\log x} = x$.
+$$\begin{aligned}
+\therefore\;&amp; v x = \int e^x\,dx + c_1 \\
+\Rightarrow\;&amp; v x = e^x + c_1 \\
+\Rightarrow\;&amp; v = \frac{e^x}{x} + \frac{c_1}{x}.
+\end{aligned}$$
+Now, $\dfrac{dy}{dx} - y = \dfrac{e^x}{x} + \dfrac{c_1}{x}$.</p>
+<p><strong>I.F.</strong> $\to e^{\int -dx} = e^{-x}$.
+$$\begin{aligned}
+\therefore\;&amp; y e^{-x} = \int \frac{1}{x}\,dx + \int \frac{c_1 e^{-x}}{x}\,dx + c_2 \\
+\Rightarrow\;&amp; y e^{-x} = \log|x| + c_1\int \frac{e^{-x}}{x}\,dx + c_2 \\
+\therefore\;&amp; y = e^x\log|x| + c_1 e^x\int \frac{e^{-x}}{x}\,dx + c_2 e^x
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="q-solve-3x-2-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.4</span> <span class="sec-title">Q. Solve: $3x^2\dfrac{d^2 y</span><a class="sec-link" href="#q-solve-3x-2-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + (2 + 6x - 6x^2)\dfrac{dy}{dx} - 4y = 0$.
+In symbolic form the equation is,
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+$\checkmark\; (D - 2)(3x^2 D + 2)y$
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+And, $\times\; (3x^2 D + 2)(D - 2)y$
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Now, let $(3x^2 D + 2)y = v$.
+Then, $(D - 2)v = 0 \Rightarrow \dfrac{dv}{dx} - 2v = 0$.</p>
+<p><strong>I.F.</strong> $\to e^{\int -2\,dx} = e^{-2x}$.
+$$\begin{aligned}
+\therefore\;&amp; v e^{-2x} = c_1 \\
+\Rightarrow\;&amp; v = c_1 e^{2x}.
+\end{aligned}$$
+Now, $(3x^2 D + 2)y = v$
+$$\begin{aligned}
+\Rightarrow\;&amp; 3x^2\frac{dy}{dx} + 2y = c_1 e^{2x} \\
+\Rightarrow\;&amp; \frac{dy}{dx} + \frac{2}{3x^2}y = \frac{c_1 e^{2x}}{3x^2}.
+\end{aligned}$$
+<strong>I.F.</strong> $\to e^{\int \frac{2}{3x^2}\,dx} = e^{-\frac{2}{3x}}$.
+$$\begin{aligned}
+\therefore\;&amp; y e^{-\frac{2}{3x}} = \frac{c_1}{3}\int x^{-2} e^{2x - \frac{2}{3x}}\,dx + c_2 \\
+\Rightarrow\;&amp; y = \frac{c_1}{3} e^{\frac{2}{3x}}\int x^{-2} e^{2x - \frac{2}{3x}}\,dx + c_2 e^{\frac{2}{3x}}
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="solution-of-linear-differential-equation-by-vector-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Solution of linear differential equation by Vector Method</span><a class="sec-link" href="#solution-of-linear-differential-equation-by-vector-method" aria-label="Link to this section">#</a></h2>
+          <p>Normal form in the case of two linear differential equations in two unknown functions.</p>
+        </section><section id="problem-convert-the-following-differential-equation-into-two-first-order-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Problem: Convert the following differential equation into two first order equations.</span><a class="sec-link" href="#problem-convert-the-following-differential-equation-into-two-first-order-equations" aria-label="Link to this section">#</a></h3>
+          <p>\[
+\frac{d^2 y}{dx^2} + 3\frac{dy}{dx} - 10y = 0.
+\]
+Let
+$$\begin{aligned}
+y &amp;= x_1 \\
+\frac{dy}{dx} &amp;= x_2.
+\end{aligned}$$
+\[
+\therefore \frac{dy}{dx} = \frac{dx_1}{dx} \Rightarrow x_2 = \frac{dx_1}{dx} \qquad \&amp;\qquad \frac{d^2 y}{dx^2} = \frac{dx_2}{dx}.
+\]
+So from the given equation,
+$$\begin{aligned}
+&amp; \frac{dx_2}{dx} + 3x_2 - 10x_1 = 0 \\
+\Rightarrow\;&amp; \frac{dx_2}{dx} = 10x_1 - 3x_2.
+\end{aligned}$$
+Therefore two first order linear differential equations are
+$$\begin{aligned}
+\frac{dx_1}{dx} &amp;= 0\cdot x_1 + 1\cdot x_2 \\
+\frac{dx_2}{dx} &amp;= 10x_1 - 3x_2.
+\end{aligned}$$</p>
+        </section><section id="note-5" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.2</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note-5" aria-label="Link to this section">#</a></h3>
+          <p>If the initial conditions are available like $y = 2022$ at $x = 0$ &amp; $\dfrac{dy}{dx} = 2023$ at $x = 0$. Then the above system of equations will be of the</p>
+<p>form
+$$\begin{aligned}
+\frac{dx_1}{dx} &amp;= 0\cdot x_1 + x_2 \\
+\frac{dx_2}{dx} &amp;= 10x_1 - 3x_2;
+\end{aligned}$$
+$x_1(x = 0) = 2022$ &amp; $x_2(x = 0) = 2023$.</p>
+        </section><section id="q-convert-the-following-differential-equation-into-two-first-order-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.3</span> <span class="sec-title">Q. Convert the following differential equation into two first-order equations:</span><a class="sec-link" href="#q-convert-the-following-differential-equation-into-two-first-order-equations" aria-label="Link to this section">#</a></h3>
+          <p>\[
+a\frac{d^2 y}{dx^2} + b\frac{dy}{dx} + cy = 0, \quad a \neq 0.
+\]
+Let $y = x_1$ &amp; $\dfrac{dy}{dx} = x_2$.
+\[
+\frac{dy}{dx} = \frac{dx_1}{dx} \Rightarrow \frac{dx_1}{dx} = x_2 \qquad \&amp;\qquad \frac{d^2 y}{dx^2} = \frac{dx_2}{dx}.
+\]
+So, from the given equation,
+$$\begin{aligned}
+&amp; a\frac{dx_2}{dx} + bx_2 + cx_1 = 0 \\
+\Rightarrow\;&amp; \frac{dx_2}{dx} = -\frac{b}{a}x_2 - \frac{c}{a}x_1.
+\end{aligned}$$
+Therefore two first-order linear differential equations,
+$$\begin{aligned}
+\frac{dx_1}{dx} &amp;= 0\cdot x_1 + 1\cdot x_2 \\
+\frac{dx_2}{dx} &amp;= -\frac{b}{a}x_2 - \frac{c}{a}x_1.
+\end{aligned}$$</p>
+        </section><section id="method-of-solution-by-vector-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Method of solution by Vector Method</span><a class="sec-link" href="#method-of-solution-by-vector-method" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="case-i-when-eigenvalues-of-the-coefficient-matrix-are-real-distinct" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.1</span> <span class="sec-title">Case–I: When eigenvalues of the coefficient matrix are real &amp; distinct.</span><a class="sec-link" href="#case-i-when-eigenvalues-of-the-coefficient-matrix-are-real-distinct" aria-label="Link to this section">#</a></h3>
+          
+        </section><section id="solve-the-following-ode-by-vector-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.2</span> <span class="sec-title">Solve the following ODE by vector method:</span><a class="sec-link" href="#solve-the-following-ode-by-vector-method" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+\frac{dx_1}{dt} &amp;= 4x_1 - 3x_2 \\
+\frac{dx_2}{dt} &amp;= 6x_1 - 7x_2.
+\end{aligned}$$
+Matrix representation,
+\[
+\frac{d}{dt}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 4 &amp; -3 \\ 6 &amp; -7 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
+\]
+<u>Eigenvalues:</u> $|A - \lambda I| = 0$ where $A = \begin{pmatrix} 4 &amp; -3 \\ 6 &amp; -7 \end{pmatrix}$.
+$$\begin{aligned}
+\Rightarrow\;&amp; \begin{vmatrix} 4 - \lambda &amp; -3 \\ 6 &amp; -7 - \lambda \end{vmatrix} = 0 \\
+\Rightarrow\;&amp; (\lambda - 4)(\lambda + 7) + 18 = 0 \\
+\Rightarrow\;&amp; \lambda^2 + 3\lambda - 10 = 0 \\
+\Rightarrow\;&amp; \lambda^2 + 5\lambda - 2\lambda - 10 = 0 \\
+\Rightarrow\;&amp; (\lambda + 5)(\lambda - 2) = 0 \\
+&amp; \lambda = -5,\; \lambda = 2.
+\end{aligned}$$
+<u>Eigenvectors:</u></p>
+<p>For $\lambda = -5$,
+\[
+\begin{pmatrix} 9 &amp; -3 \\ 6 &amp; -2 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\]
+$$\begin{aligned}
+\therefore\;&amp; 9v_1 - 3v_2 = 0 \\
+&amp; 6v_1 - 2v_2 = 0
+\end{aligned}$$</p>
+<p>\[
+\therefore \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}.
+\]
+For $\lambda = 2$,
+\[
+\begin{pmatrix} 2 &amp; -3 \\ 6 &amp; -9 \end{pmatrix}\begin{pmatrix} v_{11} \\ v_{22} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\]
+$$\begin{aligned}
+&amp; 2v_{11} - 3v_{22} = 0 \\
+&amp; 6v_{11} - 9v_{22} = 0
+\end{aligned}$$
+\[
+\therefore \begin{pmatrix} v_{11} \\ v_{22} \end{pmatrix} = \begin{pmatrix} 3 \\ 2 \end{pmatrix}.
+\]
+<u>General solution:</u>
+\[
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = c_1\begin{pmatrix} 3 \\ 2 \end{pmatrix}e^{2t} + c_2\begin{pmatrix} 1 \\ 3 \end{pmatrix}e^{-5t}
+\]
+$$\begin{aligned}
+\therefore x_1 &amp;= 3c_1 e^{2t} + c_2 e^{-5t} \\
+x_2 &amp;= 2c_1 e^{2t} + 3c_2 e^{-5t}
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="case-ii-eigenvalues-are-real-repeated" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.3</span> <span class="sec-title">Case–II: Eigenvalues are real &amp; repeated.</span><a class="sec-link" href="#case-ii-eigenvalues-are-real-repeated" aria-label="Link to this section">#</a></h3>
+          
+        </section><section id="q-solve-the-following-by-vector-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.4</span> <span class="sec-title">Q. Solve the following by vector method:</span><a class="sec-link" href="#q-solve-the-following-by-vector-method" aria-label="Link to this section">#</a></h3>
+          <p>\[
+\dot{x} = \begin{pmatrix} 1 &amp; -4 \\ 4 &amp; -7 \end{pmatrix}x \qquad \text{where } \dot{x} = \begin{pmatrix} \frac{dx_1}{dt} \\ \frac{dx_2}{dt} \end{pmatrix},\quad x = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
+\]
+\[
+x(t = 0) = \begin{pmatrix} -2 \\ 1 \end{pmatrix}.
+\]</p>
+<p><u>Solution:</u> <u>Eigenvalues:</u> $|A - \lambda I| = 0$ where $A = \begin{pmatrix} 1 &amp; -4 \\ 4 &amp; -7 \end{pmatrix}$.
+$$\begin{aligned}
+&amp; \begin{vmatrix} 1 - \lambda &amp; -4 \\ 4 &amp; -7 - \lambda \end{vmatrix} = 0 \\
+\Rightarrow\;&amp; (\lambda - 1)(\lambda + 7) + 16 = 0 \\
+\Rightarrow\;&amp; \lambda^2 + 6\lambda + 9 = 0 \Rightarrow (\lambda + 3)^2 = 0 \\
+\therefore\;&amp; \lambda = -3, -3.
+\end{aligned}$$
+<u>Eigenvectors:</u> $(A - \lambda I)v_1 = 0$
+\[
+\Rightarrow \begin{pmatrix} 4 &amp; -4 \\ 4 &amp; -4 \end{pmatrix}\begin{pmatrix} v_{11} \\ v_{12} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \quad \text{where } v_1 = \begin{pmatrix} v_{11} \\ v_{12} \end{pmatrix}
+\]
+$$\begin{aligned}
+&amp; 4v_{11} - 4v_{12} = 0 \\
+\Rightarrow\;&amp; v_{11} = v_{12} \\
+\therefore\;&amp; v_1 = \begin{pmatrix} v_{11} \\ v_{12} \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}.
+\end{aligned}$$
+Again, $(A - \lambda I)v_2 = v_1$
+\[
+\Rightarrow \begin{pmatrix} 4 &amp; -4 \\ 4 &amp; -4 \end{pmatrix}\begin{pmatrix} v_{21} \\ v_{22} \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \quad \text{where } v_2 = \begin{pmatrix} v_{21} \\ v_{22} \end{pmatrix}
+\]
+$$\begin{aligned}
+\Rightarrow\;&amp; 4v_{21} - 4v_{22} = 1 \\
+\therefore\;&amp; v_2 = \begin{pmatrix} \frac{1}{4} \\ 0 \end{pmatrix}.
+\end{aligned}$$</p>
+<p><u>General solution:</u>
+\[
+x = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = c_1\begin{pmatrix} 1 \\ 1 \end{pmatrix}e^{-3t} + c_2\left[\begin{pmatrix} 1 \\ 1 \end{pmatrix}t e^{-3t} + \begin{pmatrix} \frac{1}{4} \\ 0 \end{pmatrix}e^{-3t}\right]
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+<p>Given $x(t = 0) = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$.
+$$\begin{aligned}
+\therefore\;&amp; -2 = c_1 + \frac{c_2}{4} \Rightarrow c_2 = -12 \\
+\&amp;\;&amp; 1 = c_1.
+\end{aligned}$$
+<u>Particular solution:</u>
+\[
+x = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} -12t - 2 \\ -12t + 1 \end{pmatrix}e^{-3t}.
+\]</p>
+        </section><section id="case-iii-eigenvalues-are-complex" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.5</span> <span class="sec-title">Case–III: Eigenvalues are complex:</span><a class="sec-link" href="#case-iii-eigenvalues-are-complex" aria-label="Link to this section">#</a></h3>
+          <p>Eigenvalues: $\lambda = \alpha \pm i\beta$</p>
+<p>Eigenvectors: $v = a \pm ib$.</p>
+<p><u>General solution:</u>
+\[
+c_1 e^{\alpha t}(a\cos\beta t - b\sin\beta t) + c_2 e^{\alpha t}(a\sin\beta t + b\cos\beta t)
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="q-solve-dot-x" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.6</span> <span class="sec-title">Q. Solve: $\dot{x</span><a class="sec-link" href="#q-solve-dot-x" aria-label="Link to this section">#</a></h3>
+          <p>= \begin{bmatrix} 2 &amp; -5 \ 1 &amp; -2 \end{bmatrix}x$,   $x = \begin{pmatrix} x_1 \ x_2 \end{pmatrix}$.
+<u>Eigenvalues:</u> $A = \begin{pmatrix} 2 &amp; -5 \ 1 &amp; -2 \end{pmatrix}$.</p>
+<p>Now, $|A - \lambda I| = 0$</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; \begin{vmatrix} 2 - \lambda &amp; -5 \\ 1 &amp; -2 - \lambda \end{vmatrix} = 0 \\
+\Rightarrow\;&amp; -(2 - \lambda)(2 + \lambda) + 5 = 0 \\
+\Rightarrow\;&amp; \lambda^2 + 1 = 0 \Rightarrow \lambda = \pm i.
+\end{aligned}$$
+<u>Eigenvectors:</u> $(A - \lambda I)v = 0$</p>
+<p>For $\lambda = i$,
+\[
+\Rightarrow \begin{pmatrix} 2 - i &amp; -5 \\ 1 &amp; -2 - i \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \quad \text{where } v = \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}
+\]
+\[
+\Rightarrow \begin{cases} (2 - i)v_1 - 5v_2 = 0 \\ v_1 + (-2 - i)v_2 = 0 \end{cases}
+\]
+\[
+v = \begin{pmatrix} 5 \\ 2 - i \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix} + i\begin{pmatrix} 0 \\ -1 \end{pmatrix}.
+\]
+<u>General solution:</u>
+$$\begin{aligned}
+x &amp;= c_1 e^{0\cdot t}\left[\begin{pmatrix} 5 \\ 2 \end{pmatrix}\cos t - \begin{pmatrix} 0 \\ -1 \end{pmatrix}\sin t\right] + c_2 e^{0\cdot t}\left[\begin{pmatrix} 5 \\ 2 \end{pmatrix}\sin t + \begin{pmatrix} 0 \\ -1 \end{pmatrix}\cos t\right] \\
+&amp;= c_1\begin{pmatrix} 5\cos t \\ 2\cos t + \sin t \end{pmatrix} + c_2\begin{pmatrix} 5\sin t \\ 2\sin t - \cos t \end{pmatrix}.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore x_1 &amp;= 5c_1\cos t + 5c_2\sin t \\
+x_2 &amp;= c_1(2\cos t + \sin t) + c_2(2\sin t - \cos t)
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</p>
+        </section><section id="series-solution" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title">Series Solution</span><a class="sec-link" href="#series-solution" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="ordinary-and-singular-points" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.1</span> <span class="sec-title">Ordinary and Singular Points:</span><a class="sec-link" href="#ordinary-and-singular-points" aria-label="Link to this section">#</a></h3>
+          <p>A point $x = x_0$ is said to be an <strong>ordinary point</strong> of the ODE $\dfrac{d^2 y}{dx^2} + P(x)\dfrac{dy}{dx} + Q(x)y = 0$ if both coefficients $P(x), Q(x)$ are analytic at $x_0$.</p>
+<p>A point that is not an ordinary point of $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = 0$ is said to be a <strong>singular point</strong> of the ODE.</p>
+        </section><section id="ex-5" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.2</span> <span class="sec-title">Ex:</span><a class="sec-link" href="#ex-5" aria-label="Link to this section">#</a></h3>
+          <p>The differential equation $y_2 + x y_1 + (\log x)y = 0$ is already in standard form. The coefficient functions are $P(x) = x$, $Q(x) = \log x$. Now $P(x) = x$ is analytic at every real number and $Q(x) = \log x$ is analytic at every positive real number. However, $Q = \log x$ is discontinuous at $x = 0$, it cannot be represented by a power series in $x$, i.e., a power series centered at zero. We conclude that $x = 0$ is a singular point of the differential equation.</p>
+        </section><section id="ex-6" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.3</span> <span class="sec-title">Ex:</span><a class="sec-link" href="#ex-6" aria-label="Link to this section">#</a></h3>
+          <p>$y_2 + e^x y_1 + (\sin x)y = 0$.</p>
+<p>$x = 0$ is an ordinary point of the given ODE because both $e^x, \sin x$ are analytic at $x = 0$.</p>
+<p>We assume that at least one of the functions $P(x)$ and $Q(x)$ in $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = 0$ is not analytic at $x = x_0$, so $x_0$ is a singular point. Then functions defined by the products $(x - x_0)P(x)$ and $(x - x_0)^2 Q(x)$ are both analytic at $x = x_0$ then $x_0$ is called a <strong>regular singular point</strong> of the given ODE. If either or both of the functions defined by the products $(x - x_0)P(x)$ and $(x - x_0)^2 Q(x)$ is not analytic at $x_0$, then $x_0$ is called an <strong>irregular singular point</strong>.</p>
+        </section><section id="example-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.4</span> <span class="sec-title">Example:</span><a class="sec-link" href="#example-4" aria-label="Link to this section">#</a></h3>
+          <p>Consider the differential equation
+\[
+2x^2\frac{d^2 y}{dx^2} - x\frac{dy}{dx} + (x - 2023)y = 0
+\]
+\[
+\Rightarrow \frac{d^2 y}{dx^2} + \left(\frac{1}{-2x}\right)\frac{dy}{dx} + \frac{x - 2023}{2x^2} = 0. \quad 
+\] <span class="ednote ednote-block">[Ed.: Original omits $y$ multiplying $\frac{x-2023}{2x^2}$.]</span>
+$x = 0$ is a singular point.</p>
+<p>Now,
+\[
+(x - 0)P(x) = -\frac{1}{2}
+\]
+&amp;
+\[
+(x - 0)^2 Q(x) = \frac{x - 2023}{2}.
+\]
+Both $(x - 0)P(x)$ &amp; $(x - 0)^2 Q(x)$ are analytic at $x = 0$.
+$\therefore x = 0$ is a regular singular point.</p>
+        </section><section id="q-locate-classify-the-singular-points-of-the-following-ode" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.5</span> <span class="sec-title">Q. Locate &amp; classify the singular points of the following ODE:</span><a class="sec-link" href="#q-locate-classify-the-singular-points-of-the-following-ode" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+&amp; x^3(x - 1)y_2 - 3(x - 1)y_1 + 5xy = 0 \\
+\Rightarrow\;&amp; y_2 - \frac{3}{x^3}y_1 + \frac{5}{x^2(x - 1)}y = 0.
+\end{aligned}$$
+Now, $x = 0$ is a singular point.</p>
+<p>$x = 1$ is a singular point.</p>
+<p>Now,
+$$\begin{aligned}
+(x - 0)P(x) &amp;= -\frac{3}{x^2} \\
+(x - 0)^2 Q(x) &amp;= \frac{5}{x - 1}.
+\end{aligned}$$
+$(x - 0)P(x)$ is not analytic at $x = 0$.</p>
+<p>$x = 0$ is an <strong>irregular singular point</strong>.</p>
+<p>Again,
+$$\begin{aligned}
+(x - 1)P(x) &amp;= \frac{-3(x - 1)}{x^3} \\
+(x - 1)^2 Q(x) &amp;= \frac{5(x - 1)}{x^2}.
+\end{aligned}$$
+Both $(x - 1)P(x)$ &amp; $(x - 1)^2 Q(x)$ are analytic at $x = 1$.</p>
+<p>$\therefore x = 1$ is a <strong>regular singular point</strong>.</p>
+        </section><section id="q-solve-the-following-ode-as-a-series-about-x0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.6</span> <span class="sec-title">Q. Solve the following ODE as a series about $x = 0$.</span><a class="sec-link" href="#q-solve-the-following-ode-as-a-series-about-x0" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{d^2 y}{dx^2} + 4y = 0 \tag{1}
+$$
+The generic form of a power series is,
+$$\begin{aligned}
+y(x) &amp;= \sum_{n=0}^{\infty} a_n x^n \\
+\frac{dy}{dx} &amp;= \sum_{n=1}^{\infty} n\cdot a_n x^{n-1} \\
+\frac{d^2 y}{dx^2} &amp;= \sum_{n=2}^{\infty} n(n - 1)a_n x^{n-2}.
+\end{aligned}$$
+Putting all these values in equation (1),
+$$\begin{aligned}
+&amp; \sum_{n=2}^{\infty} n(n - 1)a_n x^{n-2} + 4\sum_{n=0}^{\infty} a_n x^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=0}^{\infty} (n + 2)(n + 1)a_{n+2} x^n + 4\sum_{n=0}^{\infty} a_n x^n = 0 \\
+\Rightarrow\;&amp; \left[\sum_{n=0}^{\infty} (n + 2)(n + 1)a_{n+2} + 4\sum_{n=0}^{\infty} a_n\right]x^n = 0. \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $x^n$ outside the sums; standard form is $\sum_{n=0}^\infty \left[(n+2)(n+1)a_{n+2} + 4a_n\right]x^n = 0$.]</span></p>
+<p> 
+ <strong><u>Note:</u></strong> A polynomial is identically equal to zero if and only if all of its coefficients are equal to zero. These <span class="ednote">[Ed.: sic: This]</span> result also holds for a power series.</p>
+<p>A power series is identically equal to zero if and only if all of its coefficients are equal to zero.</p>
+<p>$$\begin{aligned}
+\therefore\;&amp; (n + 1)(n + 2)a_{n+2} + 4a_n = 0 \quad \forall n = 0, 1, 2, \dots \\
+\Rightarrow\;&amp; a_{n+2} = -\frac{4a_n}{(n + 1)(n + 2)} \quad \forall n = 0, 1, 2, \dots
+\end{aligned}$$
+The above relation is called recurrence relation.
+$$\begin{aligned}
+\therefore\;&amp; a_2 = -\frac{4a_0}{1\cdot 2} \\
+&amp; a_3 = -\frac{4}{2\cdot 3}a_1 \\
+&amp; a_4 = -\frac{4}{3\cdot 4}a_2 = -\frac{4}{3\cdot 4}\left(-\frac{4}{1\cdot 2}a_0\right) = \frac{2^4}{4!}a_0 \\
+&amp; a_5 = -\frac{4}{4\cdot 5}a_3 = -\frac{4}{4\cdot 5}\left(-\frac{4}{2\cdot 3}a_1\right) = \frac{2^5}{2\cdot 5!}a_1.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore y(x) &amp;= \sum_{n=0}^{\infty} a_n x^n \\
+&amp;= a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + \cdots \\
+&amp;= a_0 + a_1 x - \frac{4}{1\cdot 2}a_0 x^2 - \frac{4}{2\cdot 3}a_1 x^3 + \frac{2^4}{4!}a_0 x^4 + \frac{2^5}{2\cdot 5!}a_1 x^5 + \cdots
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+&amp;= a_0\left(1 - \frac{4}{1\cdot 2}x^2 + \frac{2^4}{4!}x^4 - \cdots\right) + a_1\left(x - \frac{4}{3!}x^3 + \frac{2^5}{2\cdot 5!}x^5 - \cdots\right) \\
+&amp;= a_0\left(1 - \frac{2^2 x^2}{2!} + \frac{2^4 x^4}{4!} - \cdots\right) + \frac{a_1}{2}\left(2x - \frac{2^3 x^3}{3!} + \frac{2^5 x^5}{5!} - \cdots\right) \\
+&amp;= a_0\left[1 - \frac{(2x)^2}{2!} + \frac{(2x)^4}{4!} - \cdots\right] + \frac{a_1}{2}\left[2x - \frac{(2x)^3}{3!} + \frac{(2x)^5}{5!} - \cdots\right] \\
+&amp;= a_0\cos 2x + \frac{a_1}{2}\sin 2x
+\end{aligned}$$
+where $a_0, a_1$ are arbitrary constants.</p>
+        </section><section id="q-find-the-power-series-solution-of-the-differential-equation-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.7</span> <span class="sec-title">Q. Find the power series solution of the differential equation $\dfrac{d^2 y</span><a class="sec-link" href="#q-find-the-power-series-solution-of-the-differential-equation-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + x\dfrac{dy}{dx} + (x^2 + 2)y = 0$ about $x = 0$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+$P(x)$ &amp;amp; $Q(x)$ are analytic at $x = 0$. Therefore</p>
+<p>$x = 0$ is an ordinary point.</p>
+<p>To obtain the series solution of the ODE, we take
+$$\begin{aligned}
+y &amp;= \sum_{n=0}^{\infty} c_n(x - 0)^n = \sum_{n=0}^{\infty} c_n x^n \\
+\frac{dy}{dx} &amp;= \sum_{n=1}^{\infty} n c_n x^{n-1} \\
+\frac{d^2 y}{dx^2} &amp;= \sum_{n=2}^{\infty} n(n - 1)c_n x^{n-2}.
+\end{aligned}$$
+Putting the values of $y$, $\dfrac{dy}{dx}$ &amp; $\dfrac{d^2 y}{dx^2}$ in equation (1), we get
+$$\begin{aligned}
+&amp; \sum_{n=2}^{\infty} n(n - 1)c_n x^{n-2} + x\sum_{n=1}^{\infty} n c_n x^{n-1} + (x^2 + 2)\sum_{n=0}^{\infty} c_n x^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=2}^{\infty} n(n - 1)c_n x^{n-2} + \sum_{n=1}^{\infty} n c_n x^n + \sum_{n=0}^{\infty} c_n x^{n+2} + 2\sum_{n=0}^{\infty} c_n x^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=0}^{\infty} (n + 2)(n + 1)c_{n+2} x^n + \sum_{n=1}^{\infty} n c_n x^n + \sum_{n=2}^{\infty} c_{n-2} x^n + 2\sum_{n=0}^{\infty} c_n x^n = 0
+\end{aligned}$$</p>
+<p>\begin{align*}
+\Rightarrow\;&amp; 2c_2 + 6c_3 x + \sum_{n=2}^{\infty} (n + 2)(n + 1)c_{n+2} x^n + c_1 x + \sum_{n=2}^{\infty} n c_n x^n + \sum_{n=2}^{\infty} c_{n-2} x^n \\
+&amp;\qquad + 2(c_0 + c_1 x) + 2\sum_{n=2}^{\infty} c_n x^n = 0 \\
+\Rightarrow\;&amp; (2c_0 + 2c_2) + (6c_3 + 2c_1 + c_1)x + \sum_{n=2}^{\infty} \left\{(n + 2)(n + 1)c_{n+2} + n c_n + c_{n-2} + 2c_n\right\}x^n = 0 \tag{2}
+\end{align*}
+Since equation (2) is an identity, equating the constant term and the coefficients of various powers of $x$ to zero, we get
+\begin{align*}
+c_0 &amp;= -c_2 \\
+c_3 &amp;= -\frac{c_1}{2} \\
+\&amp;\quad (n + 2)(n + 1)c_{n+2} + n c_n + c_{n-2} + 2c_n &amp;= 0 \quad \forall n \ge 2. \tag{3}
+\end{align*}
+The relation (3) is called a recurrence relation.
+\[
+c_{n+2} = -\frac{(n + 2)c_n + c_{n-2}}{(n + 1)(n + 2)} \quad \forall n \ge 2.
+\]</p>
+<p>$$\begin{aligned}
+c_4 &amp;= -\frac{4c_2 + c_0}{3\times 4} = \frac{c_0}{4} \\
+c_5 &amp;= -\frac{5c_3 + c_1}{4\times 5} = -\frac{-\frac{5c_1}{2} + c_1}{20} = \frac{3c_1}{40}.
+\end{aligned}$$
+Putting the values of $c_0, c_1, c_2, c_3, \dots$ in $y = \displaystyle\sum_{n=0}^{\infty} c_n x^n$,
+\begin{align*}
+y = \sum_{n=0}^{\infty} c_n x^n &amp;= c_0 + c_1 x + c_2 x^2 + c_3 x^3 + c_4 x^4 + c_5 x^5 + \cdots \\
+&amp;= c_0 + c_1 x - c_0 x^2 - \frac{c_1}{2}x^3 + \frac{c_0}{4}x^4 + \frac{3c_1}{40}x^5 + \cdots \\
+&amp;= c_0\left(1 - x^2 + \frac{x^4}{4} + \cdots\right) + c_1\left(x - \frac{x^3}{2} + \frac{3}{40}x^5 + \cdots\right) \tag{5}
+\end{align*}
+Equation (5) represents the general solution in powers of $x$, where $c_0, c_1$ are two independent arbitrary constants.</p>
+        </section><section id="note-6" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.8</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note-6" aria-label="Link to this section">#</a></h3>
+          <p>If the initial value is of the form
+\[
+(x^2 - 1)y_2 + 3x y_1 + xy = 0; \qquad y(3) = 4,\; y'(3) = 6
+\]
+substitute $t = x - 3$, then
+\[
+(t^2 + 6t + 8)\frac{d^2 y}{dt^2} + (3t + 9)\frac{dy}{dt} + (t + 3)y = 0
+\]
+\[
+y(t = 0) = 4, \qquad y'(t = 0) = 6.
+\]</p>
+        </section><section id="q-find-a-series-solution-around-x0-for-the-following-ode-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.9</span> <span class="sec-title">Q. Find a series solution around $x = 0$ for the following ODE $\dfrac{d^2 y</span><a class="sec-link" href="#q-find-a-series-solution-around-x0-for-the-following-ode-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} - xy = 0$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+$x = 0$ is ordinary point.
+$$\begin{aligned}
+y &amp;= \sum_{n=0}^{\infty} a_n(x - 0)^n = \sum_{n=0}^{\infty} a_n x^n \\
+\frac{dy}{dx} &amp;= \sum_{n=1}^{\infty} n a_n x^{n-1} \\
+\frac{d^2 y}{dx^2} &amp;= \sum_{n=2}^{\infty} n(n - 1)a_n x^{n-2}.
+\end{aligned}$$
+Putting all these in the given equation,
+\[
+\sum_{n=2}^{\infty} n(n - 1)a_n x^{n-2} - x\sum_{n=0}^{\infty} a_n x^n = 0
+\]</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; \sum_{n=2}^{\infty} n(n - 1)a_n x^{n-2} - \sum_{n=0}^{\infty} a_n x^{n+1} = 0 \\
+\Rightarrow\;&amp; \sum_{n=0}^{\infty} (n + 2)(n + 1)a_{n+2} x^n - \sum_{n=1}^{\infty} a_{n-1} x^n = 0 \\
+\Rightarrow\;&amp; 2a_2 + \sum_{n=1}^{\infty} (n + 2)(n + 1)a_{n+2} x^n - \sum_{n=1}^{\infty} a_{n-1} x^n = 0 \\
+\Rightarrow\;&amp; 2a_2 + \sum_{n=1}^{\infty} \left\{(n + 2)(n + 1)a_{n+2} - a_{n-1}\right\}x^n = 0.
+\end{aligned}$$
+Equating the constant term &amp; coefficients of various powers of $x$ to zero, we get
+\[
+a_2 = 0 \qquad \&amp;\qquad a_{n+2} = \frac{a_{n-1}}{(n + 2)(n + 1)}; \quad n \ge 1 \quad \text{(Recurrence relation)}
+\]
+$$\begin{aligned}
+n = 1,\qquad a_3 &amp;= \frac{a_0}{6} \\
+n = 2,\qquad a_4 &amp;= \frac{a_1}{12} \\
+n = 3,\qquad a_5 &amp;= \frac{a_2}{42} = 0 \quad  \\
+n = 4,\qquad a_6 &amp;= \frac{a_3}{30} = \frac{a_0}{180}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes denominator $42$ instead of $5\cdot 4 = 20$; value is still $0$ since $a_2 = 0$.]</span>
+$$\begin{aligned}
+y &amp;= a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5 + a_6 x^6 + \cdots \\
+&amp;= a_0 + a_1 x + 0 + \frac{a_0}{6}x^3 + \frac{a_1}{12}x^4 + 0 + \frac{a_0}{180}x^6 + \cdots \\
+&amp;= a_0\left(1 + \frac{x^3}{6} + \frac{x^6}{180} + \cdots\right) + a_1\left(x + \frac{x^4}{12} + \cdots\right)
+\end{aligned}$$
+where $a_0, a_1$ are arbitrary constants.</p>
+        </section><section id="q-find-the-first-four-terms-in-each-portion-of-the-series-solution-around-x2-for-the-following-ode" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.10</span> <span class="sec-title">Q. Find the first four terms in each portion of the series solution around $x = -2$ for the following ODE</span><a class="sec-link" href="#q-find-the-first-four-terms-in-each-portion-of-the-series-solution-around-x2-for-the-following-ode" aria-label="Link to this section">#</a></h3>
+          <p>$$
+\frac{d^2 y}{dx^2} - xy = 0. \tag{1}
+$$
+$x = -2$ is an ordinary point. $P(x) = 0$, $Q(x) = -x$.</p>
+<p>Let,
+$$\begin{aligned}
+y(x) &amp;= \sum_{n=0}^{\infty} a_n(x + 2)^n \\
+\frac{dy}{dx} = y'(x) &amp;= \sum_{n=1}^{\infty} n a_n(x + 2)^{n-1} \\
+\frac{d^2 y}{dx^2} = y''(x) &amp;= \sum_{n=2}^{\infty} n(n - 1)a_n(x + 2)^{n-2}.
+\end{aligned}$$
+Putting these in (1), we get
+$$\begin{aligned}
+&amp; \sum_{n=2}^{\infty} n(n - 1)a_n(x + 2)^{n-2} - x\sum_{n=0}^{\infty} a_n(x + 2)^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=2}^{\infty} n a_n(n - 1)(x + 2)^{n-2} - (x + 2 - 2)\sum_{n=0}^{\infty} a_n(x + 2)^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=2}^{\infty} n a_n(n - 1)(x + 2)^{n-2} - \sum_{n=0}^{\infty} a_n(x + 2)^{n+1} + 2\sum_{n=0}^{\infty} a_n(x + 2)^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=0}^{\infty} (n + 2)(n + 1)a_{n+2}(x + 2)^n - \sum_{n=1}^{\infty} a_{n-1}(x + 2)^n + 2\sum_{n=0}^{\infty} a_n(x + 2)^n = 0 \\
+\Rightarrow\;&amp; 2a_2 + \sum_{n=1}^{\infty} (n + 2)(n + 1)a_{n+2}(x + 2)^n - \sum_{n=1}^{\infty} a_{n-1}(x + 2)^n + 2a_0 + 2\sum_{n=1}^{\infty} a_n(x + 2)^n = 0
+\end{aligned}$$</p>
+<p>\[
+\Rightarrow 2a_2 + 2a_0 + \sum_{n=1}^{\infty} \left\{(n + 1)(n + 2)a_{n+2} - a_{n-1} + 2a_n\right\}(x + 2)^n = 0.
+\]
+Equating the constant terms and coefficients of various powers of $x$ <span class="ednote">[Ed.: i.e., powers of $(x+2)$]</span> to zero,
+\[
+2a_2 + 2a_0 = 0 \Rightarrow a_2 = -a_0 \qquad \&amp;\qquad a_{n+2} = \frac{a_{n-1} - 2a_n}{(n + 1)(n + 2)}; \quad n \ge 1.
+\]
+$$\begin{aligned}
+a_3 &amp;= \frac{a_0 - 2a_1}{6} \\
+a_4 &amp;= \frac{a_1 - 2a_2}{12} = \frac{a_1 + 2a_0}{12} \\
+a_5 &amp;= \frac{a_2 - 2a_3}{5\cdot 4} = \frac{-a_0 - \frac{a_0 - 2a_1}{3}}{20} = \frac{-4a_0 + 2a_1}{60} = -\frac{a_0}{15} + \frac{a_1}{30}.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore y(x) &amp;= \sum_{n=0}^{\infty} a_n(x + 2)^n \\
+&amp;= a_0 + a_1(x + 2) + a_2(x + 2)^2 + a_3(x + 2)^3 + a_4(x + 2)^4 + a_5(x + 2)^5 + \cdots \\
+&amp;= a_0 + a_1(x + 2) - a_0(x + 2)^2 + \frac{a_0 - 2a_1}{6}(x + 2)^3 + \frac{a_1 + 2a_0}{12}(x + 2)^4 - \frac{a_0}{15}(x + 2)^5 + \frac{a_1}{30}(x + 2)^5 + \cdots \\
+&amp;= a_0\left\{1 - (x + 2)^2 + \frac{(x + 2)^3}{6} + \frac{1}{6}(x + 2)^4 - \frac{(x + 2)^5}{15} + \cdots\right\} \\
+&amp;\qquad + a_1\left\{(x + 2) - \frac{1}{3}(x + 2)^3 + \frac{(x + 2)^4}{12} + \frac{(x + 2)^5}{30} + \cdots\right\}.
+\end{aligned}$$</p>
+        </section><section id="q-find-the-series-solution-of-the-ode-about-x0-y29xy0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.11</span> <span class="sec-title">Q. Find the series solution of the ODE about $x = 0$, $y_2 + (9 - x)y = 0$.</span><a class="sec-link" href="#q-find-the-series-solution-of-the-ode-about-x0-y29xy0" aria-label="Link to this section">#</a></h3>
+          <p>\[
+P(x) = 0, \qquad Q(x) = 9 - x.
+\]
+$x = 0$ is an ordinary point.
+$$\begin{aligned}
+y &amp;= \sum_{n=0}^{\infty} c_n x^n \\
+\frac{dy}{dx} &amp;= \sum_{n=1}^{\infty} n c_n x^{n-1} \\
+\frac{d^2 y}{dx^2} &amp;= \sum_{n=2}^{\infty} n(n - 1)c_n x^{n-2}.
+\end{aligned}$$
+Putting these values in equation (1) we get
+$$\begin{aligned}
+&amp; \sum_{n=2}^{\infty} n(n - 1)c_n x^{n-2} + (9 - x)\sum_{n=0}^{\infty} c_n x^n = 0 \\
+\Rightarrow\;&amp; \sum_{n=2}^{\infty} n(n - 1)c_n x^{n-2} + 9\sum_{n=0}^{\infty} c_n x^n - \sum_{n=0}^{\infty} c_n x^{n+1} = 0 \\
+\Rightarrow\;&amp; \sum_{n=0}^{\infty} (n + 2)(n + 1)c_{n+2} x^n + 9\sum_{n=0}^{\infty} c_n x^n - \sum_{n=1}^{\infty} c_{n-1} x^n = 0 \\
+\Rightarrow\;&amp; 2c_2 + \sum_{n=1}^{\infty} (n + 2)(n + 1)c_{n+2} x^n + 9c_0 + 9\sum_{n=1}^{\infty} c_n x^n - \sum_{n=1}^{\infty} c_{n-1} x^n = 0 \\
+\Rightarrow\;&amp; (2c_2 + 9c_0) + \sum_{n=1}^{\infty} \left\{(n + 2)(n + 1)c_{n+2} + 9c_n - c_{n-1}\right\}x^n = 0.
+\end{aligned}$$
+Equating the constant term and coefficients of various powers of $x$ to zero,</p>
+<p>$$\begin{aligned}
+2c_2 + 9c_0 &amp;= 0 &amp; c_{n+2} &amp;= \frac{c_{n-1} - 9c_n}{(n + 1)(n + 2)} \\
+c_2 &amp;= -\frac{9}{2}c_0
+\end{aligned}$$
+$$\begin{aligned}
+n = 1,\qquad c_3 &amp;= \frac{c_0 - 9c_1}{6} = \frac{c_0}{6} - \frac{3c_1}{2} \\
+n = 2,\qquad c_4 &amp;= \frac{c_1 - 9c_2}{12} = \frac{c_1 + \frac{81}{2}c_0}{12} = \frac{c_1}{12} + \frac{27}{8}c_0 \\
+n = 3,\qquad c_5 &amp;= \frac{c_2 - 9c_3}{20} = \frac{-\frac{9}{2}c_0 - 9\left(\frac{c_0}{6} - \frac{3c_1}{2}\right)}{20} \\
+&amp;= \frac{\left(-\frac{9}{2}c_0 - \frac{3}{2}c_0\right) + \frac{27c_1}{2}}{20} = -\frac{3}{10}c_0 + \frac{27c_1}{40}.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore y &amp;= \sum_{n=0}^{\infty} c_n x^n \\
+&amp;= c_0 + c_1 x + c_2 x^2 + c_3 x^3 + c_4 x^4 + c_5 x^5 + \cdots \\
+&amp;= c_0 + c_1 x - \frac{9}{2}c_0 x^2 + \frac{c_0}{6}x^3 - \frac{3}{2}c_1 x^3 + \frac{c_1}{12}x^4 + \frac{27}{8}c_0 x^4 - \frac{3c_0}{10}x^5 + \frac{27}{40}c_1 x^5 + \cdots \\
+&amp;= c_0\left[1 - \frac{9}{2}x^2 + \frac{x^3}{6} + \frac{27}{8}x^4 - \frac{3}{10}x^5 + \cdots\right] + c_1\left[x - \frac{3x^3}{2}\right.
+\end{aligned}$$</p>
+<p>\[
+\left. + \frac{x^4}{12} + \frac{27}{40}x^5 + \cdots\right)
+\]
+where $c_0, c_1$ are two independent arbitrary constants.</p>
+        </section><section id="note-7" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.12</span> <span class="sec-title">Note:</span><a class="sec-link" href="#note-7" aria-label="Link to this section">#</a></h3>
+          <p>Let $x = x_0$ be a regular singular point of the differential equation $y_2 + P(x)y_1 + Q(x)y = 0$, then the indicial equation corresponding to $x = x_0$ is given by
+\[
+r(r - 1) + pr + q = 0
+\]
+where
+\[
+p = \lim_{x \to x_0} (x - x_0)P(x), \qquad q = \lim_{x \to x_0} (x - x_0)^2 Q(x).
+\]</p>
+        </section><section id="q-let-alphabeta-with-alphabeta-be-the-roots-of-the-indicial-equation-of-x-2-1-2-dfrac-d-2-y" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.13</span> <span class="sec-title">Q. Let $\alpha, \beta$ with $\alpha &gt; \beta$ be the roots of the indicial equation of $(x^2 - 1)^2\dfrac{d^2 y</span><a class="sec-link" href="#q-let-alphabeta-with-alphabeta-be-the-roots-of-the-indicial-equation-of-x-2-1-2-dfrac-d-2-y" aria-label="Link to this section">#</a></h3>
+          <p>{dx^2} + (x + 1)\dfrac{dy}{dx} - y = 0$ at $x = -1$. Then find the value of $\alpha - 4\beta$.
+$$\begin{aligned}
+\Rightarrow\;&amp; P(x) = \frac{x + 1}{(x^2 - 1)^2} = \frac{1}{(x + 1)(x - 1)^2} \\
+&amp; Q(x) = -\frac{1}{(x^2 - 1)^2} = -\frac{1}{(x - 1)^2(x + 1)^2} \\
+&amp; p = \lim_{x \to -1} (x + 1)P(x) = \lim_{x \to -1} \frac{1}{(x - 1)^2} = \frac{1}{4} \\
+&amp; q = \lim_{x \to -1} (x + 1)^2 Q(x)
+\end{aligned}$$</p>
+<p>\[
+= \lim_{x \to -1} -\frac{1}{(x - 1)^2} = -\frac{1}{4}.
+\]
+Indicial equation, $r(r - 1) + pr + q = 0$
+$$\begin{aligned}
+\Rightarrow\;&amp; r^2 - r + \frac{r}{4} - \frac{1}{4} = 0 \\
+\Rightarrow\;&amp; 4r^2 - 3r - 1 = 0 \\
+\Rightarrow\;&amp; 4r^2 - 4r + r - 1 = 0 \\
+\Rightarrow\;&amp; (4r + 1)(r - 1) = 0 \\
+\therefore\;&amp; r = 1, -\frac{1}{4}.
+\end{aligned}$$
+$\alpha = 1$, $\beta = -\dfrac{1}{4}$ ($\because \alpha &gt; \beta$).
+\[
+\therefore \alpha - 4\beta = 1 - 4\cdot\left(-\frac{1}{4}\right) = 1 + 1 = 2.
+\]</p>
+        </section><section id="q-find-the-indicial-roots-of-the-following-ode-x-2-y-2-x-y-1-left-x-2-frac-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.14</span> <span class="sec-title">Q. Find the indicial roots of the following ODE $x^2 y_2 + x y_1 + \left(x^2 - \frac{1</span><a class="sec-link" href="#q-find-the-indicial-roots-of-the-following-ode-x-2-y-2-x-y-1-left-x-2-frac-1" aria-label="Link to this section">#</a></h3>
+          <p>{4}\right)y = 0$ about the point $x = 0$.
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Indicial equation, $r(r - 1) + pr + q = 0$
+\[
+\Rightarrow r^2 - r + r - \frac{1}{4} = 0
+\]</p>
+<p>$$\begin{aligned}
+\Rightarrow\;&amp; r^2 = \frac{1}{4} \\
+\Rightarrow\;&amp; r = \pm\frac{1}{2}.
+\end{aligned}$$
+Indicial roots are $\dfrac{1}{2}, -\dfrac{1}{2}$.</p>
+        </section><section id="q-consider-the-differential-equation-x1x2y29y17y0-the-sum-of-the-roots-of-the-indicial-equation-for-the-above-differential-equation-in-a-neighbourhood-of-x0-is-equal-to-underline-10" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.15</span> <span class="sec-title">Q. Consider the differential equation $x(1 + x^2)y_2 - 9y_1 + 7y = 0$. The sum of the roots of the indicial equation for the above differential equation in a neighbourhood of $x = 0$ is equal to <u>10</u></span><a class="sec-link" href="#q-consider-the-differential-equation-x1x2y29y17y0-the-sum-of-the-roots-of-the-indicial-equation-for-the-above-differential-equation-in-a-neighbourhood-of-x0-is-equal-to-underline-10" aria-label="Link to this section">#</a></h3>
+          <p>.
+$$\begin{aligned}
+\Rightarrow\;&amp; P(x) = -\frac{9}{x(1 + x^2)} \\
+&amp; Q(x) = \frac{7}{x(1 + x^2)} \\
+&amp; p = \lim_{x \to 0} -x\cdot\frac{9}{x(1 + x^2)} = \lim_{x \to 0} -\frac{9}{1 + x^2} = -9 \\
+&amp; q = \lim_{x \to 0} x^2\cdot\frac{7}{x(1 + x^2)} = \lim_{x \to 0} \frac{7x}{1 + x^2} = 0.
+\end{aligned}$$
+Indicial equation, $r(r - 1) + pr + q = 0$
+$$\begin{aligned}
+\Rightarrow\;&amp; r^2 - r - 9r = 0 \\
+\Rightarrow\;&amp; r^2 - 10r = 0.
+\end{aligned}$$
+Sum of the roots $\Rightarrow 10$.</p>
+        </section>

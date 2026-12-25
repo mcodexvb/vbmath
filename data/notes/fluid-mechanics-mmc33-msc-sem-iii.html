@@ -1,0 +1,1366 @@
+<section id="kinematics-of-fluids-in-motion" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Kinematics of Fluids in Motion</span><a class="sec-link" href="#kinematics-of-fluids-in-motion" aria-label="Link to this section">#</a></h2>
+          <p>There are two methods for studying fluid motion mathematically. These are:</p>
+<ol class="note-list"><li><strong>Lagrangian</strong> $\to$ individual time-rate of change.</li><li><strong>Eulerian</strong> $\to$ local time-rate of change.</li></ol>
+        </section><section id="lagrangian-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Lagrangian Method</span><a class="sec-link" href="#lagrangian-method" aria-label="Link to this section">#</a></h3>
+          <p>Let $(x_0, y_0, z_0)$ be the coordinates of a chosen particle at a given time $t = t_0$. At a later time $t = t$, let the coordinates of the same particle be $(x, y, z)$.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig1.svg" alt="Trajectory of a fluid particle in the Lagrangian description." width="242" height="55" loading="lazy" decoding="async"><figcaption>Trajectory of a fluid particle in the Lagrangian description.</figcaption></figure>
+<ul class="note-list"><li>Then $x = f_1(x_0, y_0, z_0, t)$, $y = f_2(x_0, y_0, z_0, t)$, $z = f_3(x_0, y_0, z_0, t)$.</li><li>Let $u, v, w$ be the velocity components, then
+    \[
+        u = \frac{\partial x}{\partial t}, \qquad v = \frac{\partial y}{\partial t}, \qquad w = \frac{\partial z}{\partial t}.
+    \]</li><li>Let $a_x, a_y, a_z$ be the components of acceleration, then
+    \[
+        a_x = \frac{\partial^2 x}{\partial t^2}, \qquad a_y = \frac{\partial^2 y}{\partial t^2}, \qquad a_z = \frac{\partial^2 z}{\partial t^2}.
+    \]</li></ul>
+        </section><section id="eulerian-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Eulerian Method</span><a class="sec-link" href="#eulerian-method" aria-label="Link to this section">#</a></h3>
+          <p>In this method we select any point fixed in space $(x, y, z)$ at time $t$ and study the changes which take place in velocity, pressure, and density as the fluid passes through the point. Let $u, v, w$ be the components of velocity at the point $(x, y, z)$ at time $t$, then
+\[
+    u = F_1(x, y, z, t), \qquad v = F_2(x, y, z, t), \qquad w = F_3(x, y, z, t).
+\]</p>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>In the Lagrangian method a particle is identified and changes in velocity etc. are studied as that particle moves onwards.</li><li>In the Eulerian method, fluid particles are not identified. Instead, a point is chosen and changes in velocity etc. are studied as the fluid passes through the fixed point.</li></ul></div>
+        </section><section id="lagrangian-to-eulerian" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Lagrangian to Eulerian</span><a class="sec-link" href="#lagrangian-to-eulerian" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $\phi(x_0, y_0, z_0, t)$ is some physical quantity involving the Lagrangian description: $\phi = \phi(x_0, y_0, z_0, t)$. We have
+$$
+    x = f_1(x_0, y_0, z_0, t), \qquad y = f_2(x_0, y_0, z_0, t), \qquad z = f_3(x_0, y_0, z_0, t).
+$$
+Solving (1), we get
+$$
+    x_0 = g_1(x, y, z, t), \qquad y_0 = g_2(x, y, z, t), \qquad z_0 = g_3(x, y, z, t).
+$$
+Thus
+\[
+    \phi = \phi\bigl[g_1(x, y, z, t),\, g_2(x, y, z, t),\, g_3(x, y, z, t),\, t\bigr],
+\]
+which expresses $\phi$ in terms of the Eulerian description.</p>
+        </section><section id="eulerian-to-lagrangian" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Eulerian to Lagrangian</span><a class="sec-link" href="#eulerian-to-lagrangian" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $\psi(x, y, z, t)$ is some physical quantity involving the Eulerian description: $\psi = \psi(x, y, z, t)$. We have
+$$
+    \frac{dx}{dt} = F_1(x, y, z, t), \qquad \frac{dy}{dt} = F_2(x, y, z, t), \qquad \frac{dz}{dt} = F_3(x, y, z, t).
+$$
+With initial conditions at $t = 0$: $x = x_0$, $y = y_0$, $z = z_0$. Integrating (3), we get
+\[
+    x = f_1(x_0, y_0, z_0, t), \qquad y = f_2(x_0, y_0, z_0, t), \qquad z = f_3(x_0, y_0, z_0, t).
+\]
+Hence
+\[
+    \psi = \psi\bigl[f_1(x_0, y_0, z_0, t),\, f_2(x_0, y_0, z_0, t),\, f_3(x_0, y_0, z_0, t),\, t\bigr].
+\]</p>
+<div class="thm-box"><strong>Example.</strong> The velocity distribution of a certain two-dimensional flow is given by $u = Ay + B$ and $v = Ct$, where $A, B, C$ are constants. Obtain the equations of motion of fluid particles in the Lagrangian method.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $u = Ay + B$ and $v = Ct$. Then
+\[
+    \frac{dy}{dt} = Ct \implies y = \frac{Ct^2}{2} + k_1.
+\]
+At $t = 0$, $y = y_0 \implies k_1 = y_0$. Now,
+$$\begin{aligned}
+    \frac{dx}{dt} &amp;= Ay + B = A\left(\frac{Ct^2}{2} + y_0\right) + B \\
+    \implies x &amp;= A\left(\frac{Ct^3}{6} + y_0 t\right) + Bt + k_2.
+\end{aligned}$$
+At $t = 0$, $x = x_0 \implies k_2 = x_0$. Thus
+\[
+    x = A\left(\frac{Ct^3}{6} + y_0 t\right) + Bt + x_0, \qquad y = \frac{Ct^2}{2} + y_0.
+\]</div>
+        </section><section id="velocity-of-a-fluid-particle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Velocity of a Fluid Particle</span><a class="sec-link" href="#velocity-of-a-fluid-particle" aria-label="Link to this section">#</a></h3>
+          <p>Let the fluid particle be at $P$ at any time $t$ and let it be at $Q$ at time $t + \delta t$ such that $\overrightarrow{OP} = \vec{r}$ and $\overrightarrow{OQ} = \vec{r} + \delta\vec{r}$.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig2.svg" alt="Position and displacement of a fluid particle along its trajectory." width="190" height="132" loading="lazy" decoding="async"><figcaption>Position and displacement of a fluid particle along its trajectory.</figcaption></figure>
+<p>The velocity of the fluid particle $\vec{q}$ at $P$ is given by
+\[
+    \vec{q} = \lim_{\delta t \to 0} \frac{\delta\vec{r}}{\delta t} = \frac{d\vec{r}}{dt},
+\]
+assuming such a limit exists uniquely.</p>
+<div class="thm-box"><strong>Remark.</strong> For a surface $f(x, y, z) = c$, taking the differential gives $df = 0 \implies \vec{\nabla} f \cdot d\vec{r} = 0$. Hence $\vec{\nabla} f$ is a normal vector to the surface $f(x, y, z) = c$.</div>
+        </section><section id="material-local-and-convective-derivatives" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Material, Local, and Convective Derivatives</span><a class="sec-link" href="#material-local-and-convective-derivatives" aria-label="Link to this section">#</a></h3>
+          <p>Suppose a fluid particle moves from $P(x, y, z)$ at time $t$ to $Q(x + \delta x, y + \delta y, z + \delta z)$ at time $t + \delta t$. Let $f(x, y, z, t)$ be a scalar function associated with some property of the fluid. Let the total change of $f$ due to movement of the fluid particle from $P$ to $Q$ be $\delta f$. Then
+$$\begin{aligned}
+    \delta f &amp;= \frac{\partial f}{\partial x}\,\delta x + \frac{\partial f}{\partial y}\,\delta y + \frac{\partial f}{\partial z}\,\delta z + \frac{\partial f}{\partial t}\,\delta t, \\
+    \frac{\delta f}{\delta t} &amp;= \frac{\partial f}{\partial x}\frac{\delta x}{\delta t} + \frac{\partial f}{\partial y}\frac{\delta y}{\delta t} + \frac{\partial f}{\partial z}\frac{\delta z}{\delta t} + \frac{\partial f}{\partial t}.
+\end{aligned}$$
+Taking the limit as $\delta t \to 0$:
+$$\begin{aligned}
+    \lim_{\delta t \to 0} \frac{\delta f}{\delta t} &amp;= \frac{\partial f}{\partial x}\lim_{\delta t \to 0}\frac{\delta x}{\delta t} + \frac{\partial f}{\partial y}\lim_{\delta t \to 0}\frac{\delta y}{\delta t} + \frac{\partial f}{\partial z}\lim_{\delta t \to 0}\frac{\delta z}{\delta t} + \frac{\partial f}{\partial t} \\
+    \implies \frac{Df}{Dt} &amp;= \frac{\partial f}{\partial t} + u\frac{\partial f}{\partial x} + v\frac{\partial f}{\partial y} + w\frac{\partial f}{\partial z} = \frac{\partial f}{\partial t} + (\vec{q}\cdot\vec{\nabla})f,
+\end{aligned}$$
+where $\vec{q} = u\hat{i} + v\hat{j} + w\hat{k}$. Here:</p>
+<ul class="note-list"><li>$\dfrac{\partial}{\partial t} \to$ local derivative,</li><li>$\dfrac{D}{Dt} \to$ material derivative (or particle or substantial derivative),</li><li>$\vec{q}\cdot\vec{\nabla} \to$ convective derivative.</li></ul>
+<p>\[
+    \boxed{\frac{D}{Dt} = \frac{\partial}{\partial t} + (\vec{q}\cdot\vec{\nabla})}
+\]</p>
+        </section><section id="acceleration-of-a-fluid-particle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Acceleration of a Fluid Particle</span><a class="sec-link" href="#acceleration-of-a-fluid-particle" aria-label="Link to this section">#</a></h3>
+          <p>The acceleration $\vec{a}$ of a fluid particle of fixed identity can be expressed as the material derivative of the velocity vector $\vec{q}$:
+$$\begin{aligned}
+    \vec{a} &amp;= \frac{D\vec{q}}{Dt} = \frac{\partial\vec{q}}{\partial t} + (\vec{q}\cdot\vec{\nabla})\vec{q} \\
+    \implies \vec{a} &amp;= \frac{\partial\vec{q}}{\partial t} + \left(u\frac{\partial}{\partial x} + v\frac{\partial}{\partial y} + w\frac{\partial}{\partial z}\right)(u\hat{i} + v\hat{j} + w\hat{k}).
+\end{aligned}$$
+Thus
+$$\begin{aligned}
+    a_x\hat{i} + a_y\hat{j} + a_z\hat{k} &amp;= u\frac{\partial}{\partial x}(u\hat{i} + v\hat{j} + w\hat{k}) + v\frac{\partial}{\partial y}(u\hat{i} + v\hat{j} + w\hat{k}) \\
+    &amp;\quad + w\frac{\partial}{\partial z}(u\hat{i} + v\hat{j} + w\hat{k}) + \frac{\partial}{\partial t}(u\hat{i} + v\hat{j} + w\hat{k}).
+\end{aligned}$$
+Therefore, the components of acceleration in Cartesian coordinates are:
+$$\begin{aligned}
+    a_x &amp;= \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z}, \\
+    a_y &amp;= \frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} + w\frac{\partial v}{\partial z}, \\
+    a_z &amp;= \frac{\partial w}{\partial t} + u\frac{\partial w}{\partial x} + v\frac{\partial w}{\partial y} + w\frac{\partial w}{\partial z}.
+\end{aligned}$$</p>
+<h4 class="note-h4">Cylindrical Coordinates $(r, \theta, z)$</h4><p>
+Let $\hat{r} = \hat{i}\cos\theta + \hat{j}\sin\theta$ and $\hat{\theta} = -\hat{i}\sin\theta + \hat{j}\cos\theta$. Then
+\[
+    \frac{\partial\hat{r}}{\partial\theta} = -\hat{i}\sin\theta + \hat{j}\cos\theta = \hat{\theta}, \qquad
+    \frac{\partial\hat{\theta}}{\partial\theta} = -\hat{i}\cos\theta - \hat{j}\sin\theta = -\hat{r}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig3.svg" alt="Resolution of velocity components in polar/cylindrical coordinates." width="215" height="116" loading="lazy" decoding="async"><figcaption>Resolution of velocity components in polar/cylindrical coordinates.</figcaption></figure>
+<p>The components of acceleration in cylindrical coordinates $(r, \theta, z)$ are:
+$$\begin{aligned}
+    a_r &amp;= \frac{\partial v_r}{\partial t} + v_r\frac{\partial v_r}{\partial r} + \frac{v_\theta}{r}\frac{\partial v_r}{\partial\theta} + v_z\frac{\partial v_r}{\partial z} - \frac{v_\theta^2}{r}, \\
+    a_\theta &amp;= \frac{\partial v_\theta}{\partial t} + v_r\frac{\partial v_\theta}{\partial r} + \frac{v_\theta}{r}\frac{\partial v_\theta}{\partial\theta} + v_z\frac{\partial v_\theta}{\partial z} + \frac{v_r v_\theta}{r}, \\
+    a_z &amp;= \frac{\partial v_z}{\partial t} + v_r\frac{\partial v_z}{\partial r} + \frac{v_\theta}{r}\frac{\partial v_z}{\partial\theta} + v_z\frac{\partial v_z}{\partial z}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example.</strong> If the velocity distribution is $\vec{q} = \hat{i}\,Ax^2y + \hat{j}\,By^2zt + \hat{k}\,Czt^2$, where $A, B, C$ are constants, find the velocity and acceleration components.</div>
+<div class="proof-box"><strong>Solution.</strong> Velocity components are $u = Ax^2y$, $v = By^2zt$, $w = Czt^2$. The acceleration components are:
+$$\begin{aligned}
+    a_x &amp;= \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + w\frac{\partial u}{\partial z} \\
+        &amp;= 0 + Ax^2y(2Axy) + By^2zt(Ax^2) + Czt^2(0) \\
+        &amp;= A(2Ax^3y^2 + Bx^2y^2zt), \\
+    a_y &amp;= \frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} + w\frac{\partial v}{\partial z} \\
+        &amp;= By^2z + Ax^2y(0) + By^2zt(2Byzt) + Czt^2(By^2t) \\
+        &amp;= B(y^2z + 2By^3z^2t^2 + Cy^2zt^3), \\
+    a_z &amp;= \frac{\partial w}{\partial t} + u\frac{\partial w}{\partial x} + v\frac{\partial w}{\partial y} + w\frac{\partial w}{\partial z} \\
+        &amp;= 2Czt + Ax^2y(0) + By^2zt(0) + Czt^2(Ct^2) \\
+        &amp;= C(2zt + Czt^4).
+\end{aligned}$$</div>
+        </section><section id="vector-differential-operators-in-orthogonal-curvilinear-coordinates" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Vector Differential Operators in Orthogonal Curvilinear Coordinates</span><a class="sec-link" href="#vector-differential-operators-in-orthogonal-curvilinear-coordinates" aria-label="Link to this section">#</a></h3>
+          <p>For orthogonal curvilinear coordinates $(u_1, u_2, u_3)$ with scale factors $h_1, h_2, h_3$ and unit vectors $\hat{e}_1, \hat{e}_2, \hat{e}_3$, let $\vec{A} = A_1\hat{e}_1 + A_2\hat{e}_2 + A_3\hat{e}_3$:</p>
+<ul class="note-list"><li><strong>Gradient:</strong>
+    \[
+        \vec{\nabla}\phi = \frac{1}{h_1}\frac{\partial\phi}{\partial u_1}\hat{e}_1 + \frac{1}{h_2}\frac{\partial\phi}{\partial u_2}\hat{e}_2 + \frac{1}{h_3}\frac{\partial\phi}{\partial u_3}\hat{e}_3.
+    \]</li><li><strong>Divergence:</strong>
+    \[
+        \vec{\nabla}\cdot\vec{A} = \frac{1}{h_1 h_2 h_3}\left[\frac{\partial}{\partial u_1}(A_1 h_2 h_3) + \frac{\partial}{\partial u_2}(A_2 h_1 h_3) + \frac{\partial}{\partial u_3}(A_3 h_1 h_2)\right].
+    \]</li><li><strong>Curl:</strong>
+    \[
+        \vec{\nabla}\times\vec{A} = \frac{1}{h_1 h_2 h_3}
+        \begin{vmatrix}
+            h_1\hat{e}_1 &amp; h_2\hat{e}_2 &amp; h_3\hat{e}_3 \\
+            \frac{\partial}{\partial u_1} &amp; \frac{\partial}{\partial u_2} &amp; \frac{\partial}{\partial u_3} \\
+            h_1 A_1 &amp; h_2 A_2 &amp; h_3 A_3
+        \end{vmatrix}.
+    \]</li><li><strong>Laplacian:</strong>
+    \[
+        \nabla^2\phi = \vec{\nabla}\cdot(\vec{\nabla}\phi) = \frac{1}{h_1 h_2 h_3}\left[\frac{\partial}{\partial u_1}\left(\frac{h_2 h_3}{h_1}\frac{\partial\phi}{\partial u_1}\right) + \frac{\partial}{\partial u_2}\left(\frac{h_1 h_3}{h_2}\frac{\partial\phi}{\partial u_2}\right) + \frac{\partial}{\partial u_3}\left(\frac{h_1 h_2}{h_3}\frac{\partial\phi}{\partial u_3}\right)\right].
+    \]</li></ul>
+<p><strong class="para-h">Standard Coordinate Systems:</strong></p>
+<ul class="note-list"><li><strong>Cartesian coordinates:</strong> $h_1 = h_2 = h_3 = 1$; $u_1 = x$, $u_2 = y$, $u_3 = z$; $\hat{e}_1 = \hat{i}$, $\hat{e}_2 = \hat{j}$, $\hat{e}_3 = \hat{k}$.</li><li><strong>Cylindrical coordinates:</strong> $h_1 = 1$, $h_2 = r$, $h_3 = 1$; $u_1 = r$, $u_2 = \theta$, $u_3 = z$; $\hat{e}_1 = \hat{r}$, $\hat{e}_2 = \hat{\theta}$, $\hat{e}_3 = \hat{k}$, with $x = r\cos\theta$, $y = r\sin\theta$, $z = z$.
+    $$\begin{aligned}
+        \vec{\nabla}\phi &amp;= \frac{\partial\phi}{\partial r}\hat{r} + \frac{1}{r}\frac{\partial\phi}{\partial\theta}\hat{\theta} + \frac{\partial\phi}{\partial z}\hat{k}, \\
+        \vec{\nabla}\cdot\vec{A} &amp;= \frac{1}{r}\left[\frac{\partial}{\partial r}(r A_1) + \frac{\partial}{\partial\theta}(A_2) + \frac{\partial}{\partial z}(r A_3)\right], \\
+        \vec{\nabla}\times\vec{A} &amp;= \frac{1}{r}
+        \begin{vmatrix}
+            \hat{r} &amp; r\hat{\theta} &amp; \hat{k} \\
+            \frac{\partial}{\partial r} &amp; \frac{\partial}{\partial\theta} &amp; \frac{\partial}{\partial z} \\
+            A_1 &amp; r A_2 &amp; A_3
+        \end{vmatrix}.
+    \end{aligned}$$</li><li><strong>Spherical coordinates:</strong> $h_1 = 1$, $h_2 = r$, $h_3 = r\sin\theta$; $u_1 = r$, $u_2 = \theta$, $u_3 = \phi$; $\hat{e}_1 = \hat{r}$, $\hat{e}_2 = \hat{\theta}$, $\hat{e}_3 = \hat{\phi}$, with $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$.</li></ul>
+<p><strong class="para-h">Derivation of $(\vec{q}\cdot\vec{\nabla})\vec{q}$ in Cylindrical Coordinates:</strong>
+Let $\vec{q} = q_r\hat{r} + q_\theta\hat{\theta} + q_z\hat{k}$. Using $\frac{\partial\hat{r}}{\partial\theta} = \hat{\theta}$ and $\frac{\partial\hat{\theta}}{\partial\theta} = -\hat{r}$:
+$$\begin{aligned}
+    (\vec{q}\cdot\vec{\nabla})\vec{q} &amp;= \left[\left(q_r\hat{r} + q_\theta\hat{\theta} + q_z\hat{k}\right)\cdot\left(\hat{r}\frac{\partial}{\partial r} + \frac{\hat{\theta}}{r}\frac{\partial}{\partial\theta} + \hat{k}\frac{\partial}{\partial z}\right)\right](q_r\hat{r} + q_\theta\hat{\theta} + q_z\hat{k}) \\
+    &amp;= \left(q_r\frac{\partial}{\partial r} + \frac{q_\theta}{r}\frac{\partial}{\partial\theta} + q_z\frac{\partial}{\partial z}\right)(q_r\hat{r} + q_\theta\hat{\theta} + q_z\hat{k}) \\
+    &amp;= q_r\frac{\partial q_r}{\partial r}\hat{r} + q_r\frac{\partial q_\theta}{\partial r}\hat{\theta} + q_r\frac{\partial q_z}{\partial r}\hat{k} \\
+    &amp;\quad + \frac{q_\theta}{r}\frac{\partial q_r}{\partial\theta}\hat{r} + \frac{q_\theta q_r}{r}\hat{\theta} + \frac{q_\theta}{r}\frac{\partial q_\theta}{\partial\theta}\hat{\theta} - \frac{q_\theta^2}{r}\hat{r} + \frac{q_\theta}{r}\frac{\partial q_z}{\partial\theta}\hat{k} \\
+    &amp;\quad + q_z\frac{\partial q_r}{\partial z}\hat{r} + q_z\frac{\partial q_\theta}{\partial z}\hat{\theta} + q_z\frac{\partial q_z}{\partial z}\hat{k} \\
+    &amp;= \left(q_r\frac{\partial q_r}{\partial r} + \frac{q_\theta}{r}\frac{\partial q_r}{\partial\theta} + q_z\frac{\partial q_r}{\partial z} - \frac{q_\theta^2}{r}\right)\hat{r} \\
+    &amp;\quad + \left(q_r\frac{\partial q_\theta}{\partial r} + \frac{q_\theta}{r}\frac{\partial q_\theta}{\partial\theta} + q_z\frac{\partial q_\theta}{\partial z} + \frac{q_\theta q_r}{r}\right)\hat{\theta} \\
+    &amp;\quad + \left(q_r\frac{\partial q_z}{\partial r} + \frac{q_\theta}{r}\frac{\partial q_z}{\partial\theta} + q_z\frac{\partial q_z}{\partial z}\right)\hat{k}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example.</strong> The velocity components of a flow in cylindrical polar coordinates are $r^2 z \cos\theta$, $r z \sin\theta$, $z^2 t$. Determine the components of the acceleration of the fluid particle.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $q_r = r^2 z \cos\theta$, $q_\theta = r z \sin\theta$, $q_z = z^2 t$.
+$$\begin{aligned}
+    a_r &amp;= \frac{Dq_r}{Dt} = \frac{\partial q_r}{\partial t} + q_r\frac{\partial q_r}{\partial r} + \frac{q_\theta}{r}\frac{\partial q_r}{\partial\theta} + q_z\frac{\partial q_r}{\partial z} - \frac{q_\theta^2}{r} \\
+        &amp;= 0 + (r^2 z \cos\theta)(2rz\cos\theta) + (z\sin\theta)(-r^2 z \sin\theta) + (z^2 t)(r^2\cos\theta) - r z^2\sin^2\theta \\
+        &amp;= r z^2\bigl(2r^2\cos^2\theta - r\sin^2\theta + rt\cos\theta - \sin^2\theta\bigr), \\
+    a_\theta &amp;= \frac{Dq_\theta}{Dt} = \frac{\partial q_\theta}{\partial t} + q_r\frac{\partial q_\theta}{\partial r} + \frac{q_\theta}{r}\frac{\partial q_\theta}{\partial\theta} + q_z\frac{\partial q_\theta}{\partial z} + \frac{q_\theta q_r}{r} \\
+        &amp;= 0 + (r^2 z\cos\theta)(z\sin\theta) + (z\sin\theta)(rz\cos\theta) + (z^2 t)(r\sin\theta) + r^2 z^2\sin\theta\cos\theta \\
+        &amp;= r z^2\bigl(2r\sin\theta\cos\theta + \sin\theta\cos\theta + t\sin\theta\bigr), \\
+    a_z &amp;= \frac{Dq_z}{Dt} = \frac{\partial q_z}{\partial t} + q_r\frac{\partial q_z}{\partial r} + \frac{q_\theta}{r}\frac{\partial q_z}{\partial\theta} + q_z\frac{\partial q_z}{\partial z} \\
+        &amp;= z^2 + (z^2 t)(2zt) = z^2(1 + 2t^2 z).
+\end{aligned}$$</div>
+        </section><section id="equation-of-continuity" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Equation of Continuity</span><a class="sec-link" href="#equation-of-continuity" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="the-equation-of-continuity-by-euler-s-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">The Equation of Continuity by Euler's Method</span><a class="sec-link" href="#the-equation-of-continuity-by-euler-s-method" aria-label="Link to this section">#</a></h3>
+          <p>Let $S$ be an arbitrary small closed surface drawn in the compressible fluid enclosing a volume $V$, and let $S$ be taken fixed in space. Let $P(x, y, z)$ be any point of $S$ and $\rho(x, y, z, t)$ be the fluid density at $P$ at any time $t$.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig4.svg" alt="Fixed control volume V bounded by closed surface S for Euler's equation of continuity." width="132" height="148" loading="lazy" decoding="async"><figcaption>Fixed control volume $V$ bounded by closed surface $S$ for Euler's equation of continuity.</figcaption></figure>
+<p>Let $\delta S$ denote the element of surface $S$ enclosing $P$. Let $\hat{n}$ be the unit outward-drawn normal at $\delta S$ and let $\vec{q}$ be the fluid velocity at $P$. Then the normal component of $\vec{q}$ measured outwards from $V$ is $\hat{n}\cdot\vec{q}$.
+$$\begin{aligned}
+    \text{Rate of mass flow across }\delta S &amp;= \rho(\hat{n}\cdot\vec{q})\,\delta S, \\
+    \text{Total rate of mass flow across }S &amp;= \int_S \rho(\hat{n}\cdot\vec{q})\,dS = \int_V \vec{\nabla}\cdot(\rho\vec{q})\,dV \qquad \text{(by Gauss divergence theorem)}.
+\end{aligned}$$
+The total mass of the fluid within $S$ at time $t$ is $\int_V \rho\,dV$, so the total rate of mass increase within $S$ is
+\[
+    \frac{\partial}{\partial t}\int_V \rho\,dV = \int_V \frac{\partial\rho}{\partial t}\,dV.
+\]
+By conservation of mass,
+$$\begin{aligned}
+    \int_V \frac{\partial\rho}{\partial t}\,dV &amp;= -\int_V \vec{\nabla}\cdot(\rho\vec{q})\,dV \\
+    \implies \int_V \left[\frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot(\rho\vec{q})\right]dV &amp;= 0.
+\end{aligned}$$
+Since $V$ is arbitrary,
+$$\begin{aligned}
+    \frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot(\rho\vec{q}) &amp;= 0 \\
+    \implies \frac{\partial\rho}{\partial t} + \rho\,\vec{\nabla}\cdot\vec{q} + \vec{q}\cdot\vec{\nabla}\rho &amp;= 0 \\
+    \implies \frac{\partial\rho}{\partial t} + \vec{q}\cdot\vec{\nabla}\rho + \rho\,\vec{\nabla}\cdot\vec{q} &amp;= 0 \\
+    \implies \boxed{\frac{D\rho}{Dt} + \rho\,\vec{\nabla}\cdot\vec{q} = 0,}
+\end{aligned}$$
+where $\frac{D}{Dt} \equiv \frac{\partial}{\partial t} + \vec{q}\cdot\vec{\nabla}$.</p>
+<p><strong class="para-h">Incompressible Fluid:</strong>
+In the case of an incompressible fluid, $\rho$ is constant, so
+\[
+    \boxed{\vec{\nabla}\cdot\vec{q} = 0.}
+\]</p>
+        </section><section id="the-equation-of-continuity-by-lagrangian-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">The Equation of Continuity by Lagrangian Method</span><a class="sec-link" href="#the-equation-of-continuity-by-lagrangian-method" aria-label="Link to this section">#</a></h3>
+          <p>Let $R_0$ be the region occupied by a portion of a fluid at time $t = 0$, and let $R$ be the region occupied by the same fluid at any time $t$.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig5.svg" alt="Deformation of a material fluid volume from R_0 at t=0 to R at time t." width="251" height="104" loading="lazy" decoding="async"><figcaption>Deformation of a material fluid volume from $R_0$ at $t=0$ to $R$ at time $t$.</figcaption></figure>
+<p>Let $(a, b, c)$ be the initial coordinates of a fluid particle $P_0$ enclosed in this element and $\rho_0$ be its density. Then the mass of the fluid element at $t = 0$ is $\rho_0\,\delta a\,\delta b\,\delta c$. Let $P$ be the subsequent position of $P_0$ at time $t$ and let $\rho$ be the density of the fluid there. Then the mass of the fluid element at time $t$ is $\rho\,\delta x\,\delta y\,\delta z$. By conservation of mass,
+$$\begin{aligned}
+    \int_{R_0} \rho_0\,da\,db\,dc &amp;= \int_R \rho\,dx\,dy\,dz \\
+    \implies \int_{R_0} \rho_0\,da\,db\,dc &amp;= \int_{R_0} \rho J\,da\,db\,dc \qquad (\text{since } dx\,dy\,dz = J\,da\,db\,dc) \\
+    \implies \int_{R_0} (\rho_0 - \rho J)\,da\,db\,dc &amp;= 0 \\
+    \implies \rho_0 - \rho J &amp;= 0 \implies \boxed{\rho_0 = \rho J.}
+\end{aligned}$$</p>
+        </section><section id="equivalence-between-eulerian-and-lagrangian-forms-of-equations-of-continuity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Equivalence Between Eulerian and Lagrangian Forms of Equations of Continuity</span><a class="sec-link" href="#equivalence-between-eulerian-and-lagrangian-forms-of-equations-of-continuity" aria-label="Link to this section">#</a></h3>
+          <p>The equation of continuity in Lagrangian form is
+$$
+    \rho J = \rho_0,
+$$
+and the equation of continuity in Eulerian form is
+$$
+    \frac{D\rho}{Dt} + \rho\,\vec{\nabla}\cdot\vec{q} = 0.
+$$
+Now, the Jacobian is
+\[
+    J = \frac{\partial(x, y, z)}{\partial(a, b, c)} =
+    \begin{vmatrix}
+        \frac{\partial x}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial z}{\partial a} \\[4pt]
+        \frac{\partial x}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial z}{\partial b} \\[4pt]
+        \frac{\partial x}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix}.
+\]
+Differentiating with respect to $t$ (where $u = \frac{dx}{dt}$, $v = \frac{dy}{dt}$, $w = \frac{dz}{dt}$, $\frac{\partial u}{\partial a} = \frac{\partial}{\partial a}\left(\frac{dx}{dt}\right) = \frac{d}{dt}\left(\frac{\partial x}{\partial a}\right)$ etc., and $\frac{d}{dt} \equiv \frac{D}{Dt}$):
+\[
+    \frac{DJ}{Dt} =
+    \begin{vmatrix}
+        \frac{\partial u}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial z}{\partial a} \\[4pt]
+        \frac{\partial u}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial z}{\partial b} \\[4pt]
+        \frac{\partial u}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix}
+    +
+    \begin{vmatrix}
+        \frac{\partial x}{\partial a} &amp; \frac{\partial v}{\partial a} &amp; \frac{\partial z}{\partial a} \\[4pt]
+        \frac{\partial x}{\partial b} &amp; \frac{\partial v}{\partial b} &amp; \frac{\partial z}{\partial b} \\[4pt]
+        \frac{\partial x}{\partial c} &amp; \frac{\partial v}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix}
+    +
+    \begin{vmatrix}
+        \frac{\partial x}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial w}{\partial a} \\[4pt]
+        \frac{\partial x}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial w}{\partial b} \\[4pt]
+        \frac{\partial x}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial w}{\partial c}
+    \end{vmatrix}
+    = J_1 + J_2 + J_3.
+\]
+Now, by the chain rule,
+$$\begin{aligned}
+    J_1 &amp;=
+    \begin{vmatrix}
+        \frac{\partial u}{\partial x}\frac{\partial x}{\partial a} + \frac{\partial u}{\partial y}\frac{\partial y}{\partial a} + \frac{\partial u}{\partial z}\frac{\partial z}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial z}{\partial a} \\[4pt]
+        \frac{\partial u}{\partial x}\frac{\partial x}{\partial b} + \frac{\partial u}{\partial y}\frac{\partial y}{\partial b} + \frac{\partial u}{\partial z}\frac{\partial z}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial z}{\partial b} \\[4pt]
+        \frac{\partial u}{\partial x}\frac{\partial x}{\partial c} + \frac{\partial u}{\partial y}\frac{\partial y}{\partial c} + \frac{\partial u}{\partial z}\frac{\partial z}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix} \\
+    &amp;= \frac{\partial u}{\partial x}
+    \begin{vmatrix}
+        \frac{\partial x}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial z}{\partial a} \\[3pt]
+        \frac{\partial x}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial z}{\partial b} \\[3pt]
+        \frac{\partial x}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix}
+    + \frac{\partial u}{\partial y}
+    \begin{vmatrix}
+        \frac{\partial y}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial z}{\partial a} \\[3pt]
+        \frac{\partial y}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial z}{\partial b} \\[3pt]
+        \frac{\partial y}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix}
+    + \frac{\partial u}{\partial z}
+    \begin{vmatrix}
+        \frac{\partial z}{\partial a} &amp; \frac{\partial y}{\partial a} &amp; \frac{\partial z}{\partial a} \\[3pt]
+        \frac{\partial z}{\partial b} &amp; \frac{\partial y}{\partial b} &amp; \frac{\partial z}{\partial b} \\[3pt]
+        \frac{\partial z}{\partial c} &amp; \frac{\partial y}{\partial c} &amp; \frac{\partial z}{\partial c}
+    \end{vmatrix} \\
+    &amp;= \frac{\partial u}{\partial x} J + 0 + 0.
+\end{aligned}$$
+Similarly, $J_2 = \frac{\partial v}{\partial y} J$ and $J_3 = \frac{\partial w}{\partial z} J$. Thus
+\[
+    \frac{DJ}{Dt} = J_1 + J_2 + J_3 = J\left(\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z}\right) = J\,\vec{\nabla}\cdot\vec{q},
+\]
+where $\vec{q} = u\hat{i} + v\hat{j} + w\hat{k}$. Also note that when $x = a$, $y = b$, $z = c$ (at $t = 0$),
+\[
+    J = \begin{vmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{vmatrix} = 1.
+\]</p>
+<p><strong class="para-h">Lagrangian $\to$ Eulerian:</strong>
+Starting from $\rho J = \rho_0$, we differentiate materially:
+$$\begin{aligned}
+    \frac{D}{Dt}(\rho J) = 0 &amp;\implies \frac{D\rho}{Dt} J + \rho \frac{DJ}{Dt} = 0 \\
+    &amp;\implies \frac{D\rho}{Dt} J + \rho J\,\vec{\nabla}\cdot\vec{q} = 0 \\
+    &amp;\implies \boxed{\frac{D\rho}{Dt} + \rho\,\vec{\nabla}\cdot\vec{q} = 0.}
+\end{aligned}$$</p>
+<p><strong class="para-h">Eulerian $\to$ Lagrangian:</strong>
+Starting from $\frac{D\rho}{Dt} + \rho\,\vec{\nabla}\cdot\vec{q} = 0$:
+$$\begin{aligned}
+    \frac{D\rho}{Dt} + \rho \frac{1}{J}\frac{DJ}{Dt} = 0 &amp;\implies J\frac{D\rho}{Dt} + \rho\frac{DJ}{Dt} = 0 \\
+    &amp;\implies \frac{D}{Dt}(\rho J) = 0 \implies \rho J = C.
+\end{aligned}$$
+When $x = a$, $y = b$, $z = c$, we have $J = 1$ and $\rho = \rho_0$, so $C = \rho_0$, giving $\boxed{\rho J = \rho_0}$.</p>
+        </section><section id="worked-examples-on-the-equation-of-continuity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Worked Examples on the Equation of Continuity</span><a class="sec-link" href="#worked-examples-on-the-equation-of-continuity" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Show that in a 2-dimensional incompressible steady flow field, the equation of continuity is satisfied with the velocity components in rectangular coordinates given by
+\[
+    u(x, y) = \frac{k(x^2 - y^2)}{(x^2 + y^2)^2}, \qquad v(x, y) = \frac{2xyk}{(x^2 + y^2)^2},
+\]
+where $k$ is an arbitrary constant.</div>
+<div class="proof-box"><strong>Solution.</strong> The equation of continuity for incompressible steady flow is $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$ (since $\vec{\nabla}\cdot\vec{q} = 0$). In two dimensions this reduces to $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$. Now,
+$$\begin{aligned}
+    \frac{\partial u}{\partial x} &amp;= \frac{(x^2 + y^2)^2 \cdot 2kx - k(x^2 - y^2)\cdot 2(x^2 + y^2)\cdot 2x}{(x^2 + y^2)^4} \\
+    &amp;= \frac{(x^2 + y^2)2kx - 4kx(x^2 - y^2)}{(x^2 + y^2)^3} \\
+    &amp;= \frac{2kx^3 + 2kxy^2 - 4kx^3 + 4kxy^2}{(x^2 + y^2)^3} = \frac{-2kx^3 + 6kxy^2}{(x^2 + y^2)^3}, \\
+    \frac{\partial v}{\partial y} &amp;= \frac{(x^2 + y^2)^2 \cdot 2xk - 2xyk \cdot 2(x^2 + y^2)\cdot 2y}{(x^2 + y^2)^4} \\
+    &amp;= \frac{2kx^3 + 2kxy^2 - 8kxy^2}{(x^2 + y^2)^3} = \frac{2kx^3 - 6kxy^2}{(x^2 + y^2)^3}.
+\end{aligned}$$
+Thus $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$. Hence the equation of continuity is satisfied.</div>
+<div class="thm-box"><strong>Example.</strong> Consider a 2-dimensional incompressible steady flow field with velocity components in spherical polar coordinates $(r, \theta, \phi)$ given by
+\[
+    v_r = C_1\left(1 - \frac{3}{2}\frac{r_0}{r} + \frac{1}{2}\frac{r_0^3}{r^3}\right)\cos\theta, \qquad
+    v_\theta = -C_1\left(1 - \frac{3}{4}\frac{r_0}{r} - \frac{1}{4}\frac{r_0^3}{r^3}\right)\sin\theta, \qquad
+    v_\phi = 0,
+\]
+for $r \ge r_0 &gt; 0$, where $C_1$ and $r_0$ are arbitrary constants. Is the equation of continuity satisfied?</div>
+<div class="proof-box"><strong>Solution.</strong> In spherical polar coordinates, $h_1 = 1$, $h_2 = r$, $h_3 = r\sin\theta$. Thus
+\[
+    \vec{\nabla}\cdot\vec{q} = \frac{1}{h_1 h_2 h_3}\left[\frac{\partial}{\partial r}(h_2 h_3 v_r) + \frac{\partial}{\partial\theta}(h_1 h_3 v_\theta) + \frac{\partial}{\partial\phi}(h_1 h_2 v_\phi)\right]
+    = \frac{1}{r^2\sin\theta}\left[\frac{\partial}{\partial r}(r^2\sin\theta\,v_r) + \frac{\partial}{\partial\theta}(r\sin\theta\,v_\theta)\right].
+\]
+Now,
+$$\begin{aligned}
+    \frac{\partial}{\partial r}\left[r^2\sin\theta\,C_1\left(1 - \frac{3}{2}\frac{r_0}{r} + \frac{1}{2}\frac{r_0^3}{r^3}\right)\cos\theta\right]
+    &amp;= \frac{\partial}{\partial r}\left[r^2 - \frac{3}{2}r_0 r + \frac{1}{2}\frac{r_0^3}{r}\right] C_1\sin\theta\cos\theta \\
+    &amp;= C_1\sin\theta\cos\theta\left(2r - \frac{3}{2}r_0 - \frac{r_0^3}{2r^2}\right),
+\end{aligned}$$
+and
+$$\begin{aligned}
+    \frac{\partial}{\partial\theta}\left[r\sin\theta(-C_1)\left(1 - \frac{3}{4}\frac{r_0}{r} - \frac{1}{4}\frac{r_0^3}{r^3}\right)\sin\theta\right]
+    &amp;= -C_1\left(r - \frac{3}{4}r_0 - \frac{1}{4}\frac{r_0^3}{r^2}\right)\cdot 2\sin\theta\cos\theta \\
+    &amp;= -C_1\sin\theta\cos\theta\left(2r - \frac{3}{2}r_0 - \frac{1}{2}\frac{r_0^3}{r^2}\right).
+\end{aligned}$$
+Thus $\vec{\nabla}\cdot\vec{q} = \frac{1}{r^2\sin\theta}[0] = 0$. Hence the equation of continuity is satisfied.</div>
+<div class="thm-box"><strong>Example.</strong> Does the 3-dimensional incompressible flow given by
+\[
+    u(x, y, z) = \frac{kx}{(x^2 + y^2 + z^2)^{3/2}}, \qquad
+    v(x, y, z) = \frac{ky}{(x^2 + y^2 + z^2)^{3/2}}, \qquad
+    w(x, y, z) = \frac{kz}{(x^2 + y^2 + z^2)^{3/2}},
+\]
+where $k$ is an arbitrary constant, satisfy the equation of continuity?</div>
+<div class="proof-box"><strong>Solution.</strong> Equation of continuity: $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$. Let $r^2 = x^2 + y^2 + z^2$, so $2r\frac{\partial r}{\partial x} = 2x \implies \frac{\partial r}{\partial x} = \frac{x}{r}$, $\frac{\partial r}{\partial y} = \frac{y}{r}$, $\frac{\partial r}{\partial z} = \frac{z}{r}$. Thus
+$$\begin{aligned}
+    u = \frac{kx}{r^3} &amp;\implies \frac{\partial u}{\partial x} = \left(r^3 k - kx\cdot 3r^2\frac{x}{r}\right)\frac{1}{r^6}, \\
+    v = \frac{ky}{r^3} &amp;\implies \frac{\partial v}{\partial y} = \left(r^3 k - ky\cdot 3r^2\frac{y}{r}\right)\frac{1}{r^6}, \\
+    w = \frac{kz}{r^3} &amp;\implies \frac{\partial w}{\partial z} = \left(r^3 k - kz\cdot 3r^2\frac{z}{r}\right)\frac{1}{r^6}.
+\end{aligned}$$
+Then
+\[
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = \frac{1}{r^6}\bigl[3kr^3 - 3kr(x^2 + y^2 + z^2)\bigr] = \frac{1}{r^6}(3kr^3 - 3kr^3) = 0.
+\]
+Hence the equation of continuity is satisfied.</div>
+<div class="thm-box"><strong>Example (H.W.).</strong> Does the 2-dimensional incompressible flow given by
+\[
+    v_r(r, \theta) = C_1\left(\frac{1}{r^2} - 1\right)\cos\theta, \qquad v_\theta(r, \theta) = C_1\left(\frac{1}{r^2} + 1\right)\sin\theta, \qquad v_z = 0,
+\]
+where $C_1 &gt; 0$ is an arbitrary constant, satisfy the equation of continuity?</div>
+<div class="proof-box"><strong>Solution.</strong> In cylindrical coordinates ($h_1 = 1$, $h_2 = r$, $h_3 = 1$), the equation of continuity is $\vec{\nabla}\cdot\vec{q} = 0$:
+$$\begin{aligned}
+    \vec{\nabla}\cdot\vec{q} &amp;= \frac{1}{h_1 h_2 h_3}\left[\frac{\partial}{\partial r}(h_2 h_3 v_r) + \frac{\partial}{\partial\theta}(h_1 h_3 v_\theta)\right] \\
+    &amp;= \frac{1}{r}\left[\frac{\partial}{\partial r}\left\{C_1\left(\frac{1}{r^2} - 1\right)r\cos\theta\right\} + \frac{\partial}{\partial\theta}\left\{C_1\sin\theta\left(\frac{1}{r^2} + 1\right)\right\}\right] \\
+    &amp;= \frac{C_1}{r}\left\{\frac{\partial}{\partial r}\left(\frac{1}{r} - r\right)\cos\theta + \left(\frac{1}{r^2} + 1\right)\frac{\partial}{\partial\theta}(\sin\theta)\right\} \\
+    &amp;= \frac{C_1}{r}\left[\left(-\frac{1}{r^2} - 1\right)\cos\theta + \left(\frac{1}{r^2} + 1\right)\cos\theta\right] = 0.
+\end{aligned}$$
+Hence the equation of continuity is satisfied.</div>
+<div class="thm-box"><strong>Example (H.W.).</strong> Does the 2-dimensional incompressible flow given by
+\[
+    v_r(r, \theta) = \frac{C_1}{r^2} + C_2\cos\theta, \qquad v_\theta(r, \theta) = -C_2\sin\theta, \qquad v_\phi = 0,
+\]
+where $C_1, C_2 &gt; 0$ are arbitrary constants, satisfy the equation of continuity?</div>
+<div class="proof-box"><strong>Solution.</strong> In spherical polar coordinates ($h_1 = 1$, $h_2 = r$, $h_3 = r\sin\theta$),
+$$\begin{aligned}
+    \vec{\nabla}\cdot\vec{q} &amp;= \frac{1}{h_1 h_2 h_3}\left[\frac{\partial}{\partial r}(h_2 h_3 v_r) + \frac{\partial}{\partial\theta}(h_1 h_3 v_\theta)\right] \\
+    &amp;= \frac{1}{r^2\sin\theta}\left[\frac{\partial}{\partial r}\left(r^2\sin\theta\left(\frac{C_1}{r^2} + C_2\cos\theta\right)\right) + \frac{\partial}{\partial\theta}\bigl(r\sin\theta(-C_2\sin\theta)\bigr)\right] \\
+    &amp;= \frac{1}{r^2\sin\theta}\left[\sin\theta\frac{\partial}{\partial r}(C_1 + C_2 r^2\cos\theta) - r C_2\frac{\partial}{\partial\theta}(\sin^2\theta)\right] \\
+    &amp;= \frac{1}{r^2\sin\theta}\bigl[\sin\theta\cdot 2C_2 r\cos\theta - C_2 r\cdot 2\sin\theta\cos\theta\bigr] = 0.
+\end{aligned}$$
+Thus the equation of continuity is satisfied.</div>
+        </section><section id="boundary-surface-of-a-moving-fluid" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Boundary Surface of a Moving Fluid</span><a class="sec-link" href="#boundary-surface-of-a-moving-fluid" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Boundary Surface Condition).</strong> Find the condition that the surface $F(x, y, z, t) = 0$ or $F(\vec{r}, t) = 0$ may be a boundary surface of a moving fluid.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider the moving boundary surface $F(\vec{r}, t) = 0$, and let $P$ be a point on it. Let the fluid velocity be $\vec{q}$ and the surface velocity be $\vec{u}$. In order to preserve contact, the fluid and the surface with which contact is to be maintained must have the same velocity normal to the surface. Thus,
+$$
+    \vec{q}\cdot\hat{n} = \vec{u}\cdot\hat{n},
+$$
+where $\hat{n}$ is the unit normal vector drawn at $P$ on the boundary surface.
+
+The direction ratios of $\hat{n}$ are $\frac{\partial F}{\partial x}, \frac{\partial F}{\partial y}, \frac{\partial F}{\partial z}$. Again,
+\[
+    \vec{\nabla} F = \frac{\partial F}{\partial x}\hat{i} + \frac{\partial F}{\partial y}\hat{j} + \frac{\partial F}{\partial z}\hat{k}.
+\]
+This shows that $\hat{n}$ and $\vec{\nabla} F$ are parallel vectors ($\hat{n} = \frac{\vec{\nabla} F}{|\vec{\nabla} F|} = k\,\vec{\nabla} F$). Substituting into (6),
+$$
+    \vec{q}\cdot\frac{\vec{\nabla} F}{|\vec{\nabla} F|} = \vec{u}\cdot\frac{\vec{\nabla} F}{|\vec{\nabla} F|} \implies \vec{q}\cdot\vec{\nabla} F = \vec{u}\cdot\vec{\nabla} F.
+$$
+Let $P(\vec{r}, t)$ move to a point $Q(\vec{r} + \delta\vec{r}, t + \delta t)$ in time $\delta t$. Then $Q$ must satisfy the equation at $t + \delta t$, i.e., $F(\vec{r} + \delta\vec{r}, t + \delta t) = 0$. Expanding to first order,
+$$\begin{aligned}
+    F(\vec{r}, t) + \delta\vec{r}\cdot\vec{\nabla} F + \delta t\,\frac{\partial F}{\partial t} &amp;= 0 \\
+    \implies \delta\vec{r}\cdot\vec{\nabla} F + \delta t\,\frac{\partial F}{\partial t} &amp;= 0 \\
+    \implies \frac{\delta\vec{r}}{\delta t}\cdot\vec{\nabla} F + \frac{\partial F}{\partial t} &amp;= 0 \\
+    \implies \lim_{\delta t \to 0}\left[\frac{\delta\vec{r}}{\delta t}\cdot\vec{\nabla} F + \frac{\partial F}{\partial t}\right] &amp;= 0 \\
+    \implies \frac{\partial F}{\partial t} + \vec{u}\cdot\vec{\nabla} F &amp;= 0.
+\end{aligned}$$
+Now from (7), $\frac{\partial F}{\partial t} + \vec{q}\cdot\vec{\nabla} F = 0$, i.e.,
+\[
+    \frac{DF}{Dt} = 0.
+\]
+This is the required condition for $F(\vec{r}, t) = 0$ to be a boundary surface. <span class="qed">□</span></div>
+<p><strong class="para-h">Normal Velocity of the Boundary:</strong>
+The normal velocity of the boundary is
+\[
+    \vec{u}\cdot\hat{n} = \vec{q}\cdot\frac{\vec{\nabla} F}{|\vec{\nabla} F|} = -\frac{\frac{\partial F}{\partial t}}{|\vec{\nabla} F|} = \frac{-\frac{\partial F}{\partial t}}{\sqrt{\left(\frac{\partial F}{\partial x}\right)^2 + \left(\frac{\partial F}{\partial y}\right)^2 + \left(\frac{\partial F}{\partial z}\right)^2}},
+\]
+since $\frac{\partial F}{\partial t} + \vec{q}\cdot\vec{\nabla} F = 0 \implies \vec{q}\cdot\vec{\nabla} F = -\frac{\partial F}{\partial t}$.</p>
+<div class="thm-box"><strong>Example.</strong> Show that the surface $\dfrac{x^2}{a^2 k^2 t^4} + kt^2\left(\dfrac{y^2}{b^2} + \dfrac{z^2}{c^2}\right) = 1$ is a possible form of boundary surface of a liquid at time $t$.</div>
+<div class="proof-box"><strong>Solution.</strong> Let
+\[
+    F(x, y, z, t) = \frac{x^2}{a^2 k^2 t^4} + kt^2\left(\frac{y^2}{b^2} + \frac{z^2}{c^2}\right) - 1 = 0.
+\]
+$F$ can be a possible form of boundary surface of a liquid at time $t$ if it satisfies the boundary condition $\frac{DF}{Dt} = 0$ and the velocity components $u, v, w$ satisfy the equation of continuity. Now,
+$$\begin{aligned}
+    \frac{\partial F}{\partial t} &amp;= -\frac{4x^2}{a^2 k^2 t^5} + 2kt\left(\frac{y^2}{b^2} + \frac{z^2}{c^2}\right), \\
+    \frac{\partial F}{\partial x} &amp;= \frac{2x}{a^2 k^2 t^4}, \qquad
+    \frac{\partial F}{\partial y} = \frac{2kt^2 y}{b^2}, \qquad
+    \frac{\partial F}{\partial z} = \frac{2kt^2 z}{c^2}.
+\end{aligned}$$
+Substituting into $\frac{DF}{Dt} = \frac{\partial F}{\partial t} + u\frac{\partial F}{\partial x} + v\frac{\partial F}{\partial y} + w\frac{\partial F}{\partial z} = 0$:
+$$\begin{aligned}
+    -\frac{4x^2}{a^2 k^2 t^5} + 2kt\left(\frac{y^2}{b^2} + \frac{z^2}{c^2}\right) + u\frac{2x}{a^2 k^2 t^4} + v\frac{2kt^2 y}{b^2} + w\frac{2kt^2 z}{c^2} &amp;= 0 \\
+    \implies \frac{2x}{a^2 k^2 t^4}\left(u - \frac{2x}{t}\right) + \frac{2kt^2 y}{b^2}\left(v + \frac{y}{t}\right) + \frac{2kt^2 z}{c^2}\left(w + \frac{z}{t}\right) &amp;= 0.
+\end{aligned}$$
+This is identically satisfied if
+\[
+    u = \frac{2x}{t}, \qquad v = -\frac{y}{t}, \qquad w = -\frac{z}{t}.
+\]
+Checking the equation of continuity:
+\[
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = \frac{2}{t} - \frac{1}{t} - \frac{1}{t} = 0.
+\]
+Thus $u, v, w$ satisfy the equation of continuity. Hence the given equation is a possible form of boundary surface.</div>
+<div class="thm-box"><strong>Example.</strong> Determine the restriction on $f_1, f_2, f_3$ if $\dfrac{x^2}{a^2}f_1(t) + \dfrac{y^2}{b^2}f_2(t) + \dfrac{z^2}{c^2}f_3(t) = 1$ is a possible boundary surface of a liquid.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $F(x, y, z, t) = \frac{x^2}{a^2}f_1(t) + \frac{y^2}{b^2}f_2(t) + \frac{z^2}{c^2}f_3(t) - 1 = 0$. It is a possible boundary surface if $\frac{DF}{Dt} = 0$ and $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$. We have
+\[
+    \frac{\partial F}{\partial t} = \frac{x^2}{a^2}f_1'(t) + \frac{y^2}{b^2}f_2'(t) + \frac{z^2}{c^2}f_3'(t), \qquad
+    \frac{\partial F}{\partial x} = \frac{2x}{a^2}f_1(t), \quad
+    \frac{\partial F}{\partial y} = \frac{2y}{b^2}f_2(t), \quad
+    \frac{\partial F}{\partial z} = \frac{2z}{c^2}f_3(t).
+\]
+Then $\frac{DF}{Dt} = 0$ reduces to
+$$\begin{aligned}
+    \frac{x^2 f_1'}{a^2} + \frac{y^2 f_2'}{b^2} + \frac{z^2 f_3'}{c^2} + u\frac{2x f_1}{a^2} + v\frac{2y f_2}{b^2} + w\frac{2z f_3}{c^2} &amp;= 0 \\
+    \implies \frac{2x}{a^2}f_1\left(u + \frac{x}{2}\frac{f_1'}{f_1}\right) + \frac{2y}{b^2}f_2\left(v + \frac{y}{2}\frac{f_2'}{f_2}\right) + \frac{2z}{c^2}f_3\left(w + \frac{z}{2}\frac{f_3'}{f_3}\right) &amp;= 0,
+\end{aligned}$$
+which is identically satisfied if we take
+\[
+    u = -\frac{x f_1'}{2f_1}, \qquad v = -\frac{y f_2'}{2f_2}, \qquad w = -\frac{z f_3'}{2f_3}.
+\]
+Now $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$ gives
+$$\begin{aligned}
+    -\frac{1}{2}\left[\frac{f_1'}{f_1} + \frac{f_2'}{f_2} + \frac{f_3'}{f_3}\right] &amp;= 0 \implies \frac{df_1}{f_1} + \frac{df_2}{f_2} + \frac{df_3}{f_3} = 0.
+\end{aligned}$$
+Integrating, $\log f_1 + \log f_2 + \log f_3 = \log C \implies f_1 f_2 f_3 = C$, where $C$ is an arbitrary constant.</div>
+<div class="thm-box"><strong>Example.</strong> Show that $\dfrac{x^2}{a^2}\tan^2 t + \dfrac{y^2}{b^2}\cot^2 t = 1$ is a possible form of the boundary surface of a liquid, and find the expression for the normal velocity.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $F(x, y, z, t) = \frac{x^2}{a^2}\tan^2 t + \frac{y^2}{b^2}\cot^2 t - 1 = 0$. Now,
+\[
+    \frac{\partial F}{\partial t} = \frac{x^2}{a^2}\,2\tan t\sec^2 t + \frac{y^2}{b^2}(-2\cot t\csc^2 t), \qquad
+    \frac{\partial F}{\partial x} = \frac{2x}{a^2}\tan^2 t, \qquad
+    \frac{\partial F}{\partial y} = \frac{2y}{b^2}\cot^2 t.
+\]
+Then $\frac{DF}{Dt} = 0$ gives
+$$\begin{aligned}
+    \frac{x^2}{a^2}\,2\tan t\sec^2 t - \frac{y^2}{b^2}\,2\cot t\csc^2 t + \frac{2x}{a^2}\tan^2 t\,u + \frac{2y}{b^2}\cot^2 t\,v &amp;= 0 \\
+    \implies \frac{2x}{a^2}\tan^2 t\left(u + \frac{x\sec^2 t}{\tan t}\right) + \frac{2y}{b^2}\cot^2 t\left(v - \frac{y\csc^2 t}{\cot t}\right) &amp;= 0,
+\end{aligned}$$
+which is identically satisfied if
+$$\begin{aligned}
+    u &amp;= -\frac{x\sec^2 t}{\tan t} = -x\frac{\cos t}{\sin t}\cdot\frac{1}{\cos^2 t} = -\frac{x}{\sin t\cos t}, \\
+    v &amp;= \frac{y\csc^2 t}{\cot t} = \frac{y}{\sin t\cos t}.
+\end{aligned}$$
+Checking continuity:
+\[
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = -\frac{1}{\sin t\cos t} + \frac{1}{\sin t\cos t} = 0.
+\]
+Thus it is a possible bounding surface with velocity components $u, v$.
+
+<strong class="para-h">Normal velocity:</strong>
+$$\begin{aligned}
+    \vec{q}\cdot\hat{n} &amp;= \vec{q}\cdot\frac{\vec{\nabla} F}{|\vec{\nabla} F|} = -\frac{1}{|\vec{\nabla} F|}\frac{\partial F}{\partial t} = -\frac{1}{\sqrt{\left(\frac{\partial F}{\partial x}\right)^2 + \left(\frac{\partial F}{\partial y}\right)^2}}\frac{\partial F}{\partial t} \\
+    &amp;= -\frac{1}{\sqrt{\frac{4x^2}{a^4}\tan^4 t + \frac{4y^2}{b^4}\cot^4 t}}\left(2\frac{x^2}{a^2}\tan t\sec^2 t - 2\frac{y^2}{b^2}\cot t\csc^2 t\right) \\
+    &amp;= \frac{a^2 y^2 \cot t\csc^2 t - b^2 x^2 \tan t\sec^2 t}{\sqrt{x^2 b^4 \tan^4 t + y^2 a^4 \cot^4 t}}.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Example (H.W.).</strong> Show that the ellipsoid
+\[
+    \frac{x^2}{a^2 e^{-t}\cos\left(t + \frac{\pi}{4}\right)} + \frac{y^2}{b^2 e^t\sin\left(t + \frac{\pi}{4}\right)} + \frac{z^2}{c^2\sec 2t} = 1
+\]
+is a possible form of boundary surface of a liquid for any time $t$, and determine the velocity $\vec{q}$ of any particle on this boundary.</div>
+<div class="proof-box"><strong>Solution.</strong> Rewrite the surface as
+\[
+    F(x, y, z, t) = \frac{x^2}{a^2}e^t\sec\left(t + \frac{\pi}{4}\right) + \frac{y^2}{b^2}e^{-t}\csc\left(t + \frac{\pi}{4}\right) + \frac{z^2}{c^2}\cos 2t - 1 = 0.
+\]
+Computing partial derivatives:
+$$\begin{aligned}
+    \frac{\partial F}{\partial t} &amp;= \frac{x^2}{a^2}e^t\sec\left(t+\frac{\pi}{4}\right)\left[1 + \tan\left(t+\frac{\pi}{4}\right)\right] \\
+    &amp;\quad + \frac{y^2}{b^2}e^{-t}\csc\left(t+\frac{\pi}{4}\right)\left[-1 - \cot\left(t+\frac{\pi}{4}\right)\right] - \frac{2z^2}{c^2}\sin 2t, \\
+    \frac{\partial F}{\partial x} &amp;= \frac{2x}{a^2}e^t\sec\left(t+\frac{\pi}{4}\right), \qquad
+    \frac{\partial F}{\partial y} = \frac{2y}{b^2}e^{-t}\csc\left(t+\frac{\pi}{4}\right), \qquad
+    \frac{\partial F}{\partial z} = \frac{2z}{c^2}\cos 2t.
+\end{aligned}$$
+From $\frac{DF}{Dt} = 0$:
+$$\begin{aligned}
+    &amp;\frac{2x}{a^2}e^t\sec\left(t+\frac{\pi}{4}\right)\left[u + \frac{x}{2}\left(1 + \tan\left(t+\frac{\pi}{4}\right)\right)\right] \\
+    &amp;+ \frac{2y}{b^2}e^{-t}\csc\left(t+\frac{\pi}{4}\right)\left[v - \frac{y}{2}\left(1 + \cot\left(t+\frac{\pi}{4}\right)\right)\right] \\
+    &amp;+ \frac{2z}{c^2}\cos 2t\bigl[w - z\tan 2t\bigr] = 0,
+\end{aligned}$$
+which is identically satisfied if
+\[
+    u = -\frac{x}{2}\left\{1 + \tan\left(t + \frac{\pi}{4}\right)\right\}, \qquad
+    v = \frac{y}{2}\left\{1 + \cot\left(t + \frac{\pi}{4}\right)\right\}, \qquad
+    w = z\tan 2t.
+\]
+Checking the equation of continuity:
+$$\begin{aligned}
+    \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z}
+    &amp;= -\frac{1}{2}\left\{1 + \tan\left(t+\frac{\pi}{4}\right)\right\} + \frac{1}{2}\left\{1 + \cot\left(t+\frac{\pi}{4}\right)\right\} + \tan 2t \\
+    &amp;= -\frac{1}{2}\tan\left(t+\frac{\pi}{4}\right) + \frac{1}{2\tan\left(t+\frac{\pi}{4}\right)} + \tan 2t \\
+    &amp;= \frac{1 - \tan^2\left(t+\frac{\pi}{4}\right)}{2\tan\left(t+\frac{\pi}{4}\right)} + \tan 2t \\
+    &amp;= \cot\left(2t + \frac{\pi}{2}\right) + \tan 2t = -\tan 2t + \tan 2t = 0.
+\end{aligned}$$
+Thus $u, v, w$ satisfy the equation of continuity, so the ellipsoid is a possible boundary surface.</div>
+        </section><section id="streamlines-pathlines-velocity-potential-and-vorticity" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Streamlines, Pathlines, Velocity Potential, and Vorticity</span><a class="sec-link" href="#streamlines-pathlines-velocity-potential-and-vorticity" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Streamline or Line of Flow).</strong> A <strong>streamline</strong> is a curve drawn in the fluid so that its tangent at each point is in the direction of motion (i.e., fluid velocity) at that point.</div>
+<div class="thm-box"><strong>Definition (Pathline or Path of a Particle).</strong> A <strong>pathline</strong> is the curve or trajectory along which a particular fluid particle travels during its motion.</div>
+        </section><section id="differential-equations-of-streamlines-and-pathlines" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Differential Equations of Streamlines and Pathlines</span><a class="sec-link" href="#differential-equations-of-streamlines-and-pathlines" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">Streamlines in Cartesian Coordinates:</strong>
+If $\vec{r}$ is the position vector of a point $P$ on a streamline and $\vec{q}$ is the fluid velocity at $P$, then $\vec{q}$ is parallel to $d\vec{r}$ at $P$ on the streamline:
+\[
+    \boxed{\vec{q}\times d\vec{r} = \vec{0}}
+\]
+Expanding $(u\hat{i} + v\hat{j} + w\hat{k})\times(dx\,\hat{i} + dy\,\hat{j} + dz\,\hat{k}) = \vec{0}$:
+\[
+    \begin{vmatrix}
+        \hat{i} &amp; \hat{j} &amp; \hat{k} \\
+        u &amp; v &amp; w \\
+        dx &amp; dy &amp; dz
+    \end{vmatrix} = \vec{0}
+    \implies \hat{i}(v\,dz - w\,dy) + \hat{j}(w\,dx - u\,dz) + \hat{k}(u\,dy - v\,dx) = \vec{0}.
+\]
+Thus $v\,dz - w\,dy = 0$, $w\,dx - u\,dz = 0$, $u\,dy - v\,dx = 0$, giving the differential equation of streamlines:
+\[
+    \boxed{\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}.}
+\]
+Solving this we get two families of surfaces; through any point there passes one and only one streamline at a given instant.</p>
+<p><strong class="para-h">Cylindrical Polar Coordinates:</strong>
+With $\vec{q} = q_r\hat{r} + q_\theta\hat{\theta} + q_z\hat{k}$ and $d\vec{r} = dr\,\hat{r} + r\,d\theta\,\hat{\theta} + dz\,\hat{k}$:
+\[
+    \boxed{\frac{dr}{q_r} = \frac{r\,d\theta}{q_\theta} = \frac{dz}{q_z}.}
+\]</p>
+<p><strong class="para-h">Spherical Polar Coordinates:</strong>
+With $\vec{q} = q_r\hat{r} + q_\theta\hat{\theta} + q_\phi\hat{\phi}$ and $d\vec{r} = dr\,\hat{r} + r\,d\theta\,\hat{\theta} + r\sin\theta\,d\phi\,\hat{\phi}$:
+\[
+    \boxed{\frac{dr}{q_r} = \frac{r\,d\theta}{q_\theta} = \frac{r\sin\theta\,d\phi}{q_\phi}.}
+\]</p>
+<p><strong class="para-h">Differential Equation of Pathlines:</strong>
+\[
+    \boxed{\frac{d\vec{r}}{dt} = \vec{q}} \qquad \Longleftrightarrow \qquad \frac{dx}{dt} = u, \quad \frac{dy}{dt} = v, \quad \frac{dz}{dt} = w.
+\]</p>
+        </section><section id="worked-examples-on-streamlines-and-pathlines" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Worked Examples on Streamlines and Pathlines</span><a class="sec-link" href="#worked-examples-on-streamlines-and-pathlines" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Obtain the streamlines of a flow $u = x$, $v = -y$ ($w = 0$).</div>
+<div class="proof-box"><strong>Solution.</strong> Here $\vec{q} = x\hat{i} - y\hat{j}$, and $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 1 - 1 = 0$, so the equation of continuity is satisfied. From $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$, we get
+\[
+    \frac{dx}{x} = \frac{dy}{-y} = \frac{dz}{0}.
+\]
+Thus $z = C_1$, and $\log x = -\log y + \log C_2 \implies xy = C_2$. The required streamlines are given by the intersection of $xy = C_2$ and $z = C_1$, where $C_1, C_2$ are arbitrary constants.</div>
+<div class="thm-box"><strong>Example.</strong> The velocity components in a 3-dimensional flow field for an incompressible fluid are $(2x, -y, -z)$. Is it a possible field? Determine the equations of the streamline passing through the point $(1, 1, 1)$.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $u = 2x$, $v = -y$, $w = -z$. Since $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 2 - 1 - 1 = 0$, the velocity components satisfy the equation of continuity, so the flow is possible. Now,
+\[
+    \frac{dx}{2x} = \frac{dy}{-y} = \frac{dz}{-z}.
+\]
+From $\frac{dx}{2x} = \frac{dy}{-y}$ we get $xy^2 = C_1$, and from $\frac{dx}{2x} = \frac{dz}{-z}$ we get $xz^2 = C_2$, where $C_1, C_2$ are arbitrary constants. At $(1, 1, 1)$, $C_1 = 1$ and $C_2 = 1$. Thus the desired streamline is given by the intersection of $xy^2 = 1$ and $xz^2 = 1$.</div>
+<div class="thm-box"><strong>Example.</strong> Find the streamlines and pathlines of the particles when $u = \dfrac{2x}{1+t}$, $v = \dfrac{-y}{1+t}$, $w = \dfrac{-z}{1+t}$.</div>
+<div class="proof-box"><strong>Solution.</strong> First, $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = \frac{2 - 1 - 1}{1+t} = 0$, so $u, v, w$ satisfy the equation of continuity.
+
+<strong class="para-h">Streamlines:</strong>
+\[
+    \frac{dx}{2x} = \frac{dy}{-y} = \frac{dz}{-z}.
+\]
+From $\frac{dx}{2x} = \frac{dy}{-y}$ we obtain $xy^2 = C_1$, and from $\frac{dy}{-y} = \frac{dz}{-z}$ we obtain $\frac{y}{z} = C_2$ (note: handwritten notes write $\frac{dx}{2x}=\frac{dy}{-y}=\frac{dz}{z}$ giving $xy^2=C_1$ and $yz=C_2$; with $w = \frac{-z}{1+t}$ the exact second integral is $y/z = C_2$).
+
+<strong class="para-h">Pathlines:</strong>
+$$\begin{aligned}
+    \frac{dx}{dt} = \frac{2x}{1+t} &amp;\implies \log x = \log(1+t)^2 + \log a_1 \implies \frac{x}{(1+t)^2} = a_1, \\
+    \frac{dy}{dt} = \frac{-y}{1+t} &amp;\implies y(1+t) = a_2, \\
+    \frac{dz}{dt} = \frac{-z}{1+t} &amp;\implies \log z = -\log(1+t) + \log a_3 \implies z(1+t) = a_3.
+\end{aligned}$$
+These three equations give the desired paths of the particles, where $a_1, a_2, a_3$ are arbitrary constants.</div>
+<div class="thm-box"><strong>Example.</strong> Prove that if the velocity is everywhere the same (constant), the streamlines are straight lines.</div>
+<div class="proof-box"><strong>Solution.</strong> The differential equation of streamlines is $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$. Since the velocity is constant, $u, v, w$ are constants. Thus
+\[
+    \frac{dx}{u} = \frac{dy}{v} \implies v\,dx = u\,dy \implies vx - uy = C_1,
+\]
+and
+\[
+    \frac{dy}{v} = \frac{dz}{w} \implies w\,dy = v\,dz \implies wy - vz = C_2.
+\]
+These are two planes ($C_1, C_2$ arbitrary constants). The required streamlines are given by the straight lines of intersection of these two planes.</div>
+<div class="thm-box"><strong>Example.</strong> Consider the velocity field given by $\vec{q} = (1 + At)\hat{i} + x\hat{j}$. Find the equation of streamlines at $t = t_0$ passing through the point $(x_0, y_0)$. Also obtain the equation of the pathline of a fluid element which comes to $(x_0, y_0)$ at $t = t_0$. Show that if $A = 0$, then the streamline and pathline coincide.</div>
+<div class="proof-box"><strong>Solution.</strong> Clearly $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$, so the equation of continuity is satisfied.
+
+<strong class="para-h">Streamline at $t = t_0$:</strong>
+From $\frac{dx}{1 + At_0} = \frac{dy}{x} = \frac{dz}{0}$, we have $z = C_1$ and
+\[
+    x\,dx = (1 + At_0)\,dy \implies \frac{x^2}{2} = (1 + At_0)y + C_2.
+\]
+At $(x_0, y_0)$, $C_2 = \frac{x_0^2}{2} - (1 + At_0)y_0$. Thus
+\[
+    \frac{x^2}{2} = (1 + At_0)y + \frac{x_0^2}{2} - (1 + At_0)y_0 \implies (x^2 - x_0^2) = 2(y - y_0)(At_0 + 1), \quad z = C_1.
+\]
+
+<strong class="para-h">Pathline:</strong>
+From $\frac{dx}{dt} = 1 + At$ we integrate to get
+\[
+    x = t + \frac{At^2}{2} + C_1.
+\]
+Then $\frac{dy}{dt} = x = t + \frac{At^2}{2} + C_1$, which integrates to
+\[
+    y = \frac{t^2}{2} + \frac{A}{6}t^3 + C_1 t + C_2.
+\]
+Using $x = x_0, y = y_0$ at $t = t_0$:
+\[
+    C_1 = x_0 - t_0 - \frac{At_0^2}{2}, \qquad
+    C_2 = y_0 - \frac{t_0^2}{2} - \frac{A}{6}t_0^3 - x_0 t_0 + t_0^2 + \frac{At_0^3}{2}.
+\]
+Substituting $C_1$ and $C_2$ back gives the parametric equations of the pathline:
+$$\begin{aligned}
+    x - x_0 &amp;= (t - t_0) + \frac{A}{2}(t^2 - t_0^2), \\
+    y - y_0 &amp;= \frac{1}{2}(t^2 - t_0^2) + \frac{A}{6}(t^3 - t_0^3) + x_0(t - t_0) - t_0(t - t_0) + \frac{A}{2}t_0^2(t_0 - t) \\
+            &amp;= (t - t_0)\left[x_0 + \frac{1}{2}(t - t_0)\right] + \frac{A}{6}(t^3 - t_0^3) - \frac{A}{2}t_0^2(t - t_0).
+\end{aligned}$$
+When $A = 0$, the streamline equation becomes $x^2 - x_0^2 = 2(y - y_0)$, while the pathline equations give $x - x_0 = t - t_0$ and
+\[
+    y - y_0 = (x - x_0)\left[x_0 + \frac{1}{2}(x - x_0)\right] = \frac{(x - x_0)(x + x_0)}{2} \implies 2(y - y_0) = x^2 - x_0^2.
+\]
+Thus if $A = 0$, the streamline and pathline coincide.</div>
+<div class="thm-box"><strong>Example.</strong> Find the equation of the streamline of the flow $\vec{q} = -3y^2\hat{i} - 6x\hat{j}$ at the point $(1, 1)$.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$. The streamline equation is
+\[
+    \frac{dx}{-3y^2} = \frac{dy}{-6x} = \frac{dz}{0} \implies z = C_2 \text{ and } 2x\,dx = y^2\,dy \implies x^2 = \frac{y^3}{3} + C_1.
+\]
+At $(1, 1)$, $C_1 = 1 - \frac{1}{3} = \frac{2}{3}$. Thus the required streamline is $3x^2 - y^3 = 2$.</div>
+<div class="thm-box"><strong>Example.</strong> The velocity components in a 2-dimensional flow field for an incompressible fluid are given by $u = e^x\cosh y$, $v = -e^x\sinh y$. Determine the equation of streamlines for this flow.</div>
+<div class="proof-box"><strong>Solution.</strong> First, $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = e^x\cosh y - e^x\cosh y = 0$. Now,
+\[
+    \frac{dx}{e^x\cosh y} = \frac{dy}{-e^x\sinh y} = \frac{dz}{0} \implies z = C_2, \quad dx = -\frac{\cosh y}{\sinh y}\,dy.
+\]
+Integrating gives $x = -\log(\sinh y) + C_1 \implies \sinh y = C e^{-x}$, where $C, C_1, C_2$ are arbitrary constants.</div>
+<div class="thm-box"><strong>Remark.</strong> The differential equation of the family of surfaces to which the streamlines $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$ are orthogonal (normal) is
+\[
+    u\,dx + v\,dy + w\,dz = 0.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> For an incompressible homogeneous fluid at the point $(x, y, z)$, the velocity distribution is given by $u = -\dfrac{c^2 y}{r^2}$, $v = \dfrac{c^2 x}{r^2}$, $w = 0$, where $r = \sqrt{x^2 + y^2}$ denotes the distance from the $z$-axis. Show that it is a possible motion and determine the surface which is orthogonal to the streamlines.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $u = -\frac{c^2 y}{x^2 + y^2}$, $v = \frac{c^2 x}{x^2 + y^2}$, $w = 0$. Computing derivatives:
+\[
+    \frac{\partial u}{\partial x} = c^2 y(x^2 + y^2)^{-2}\cdot 2x, \qquad
+    \frac{\partial v}{\partial y} = -c^2 x(x^2 + y^2)^{-2}\cdot 2y, \qquad
+    \frac{\partial w}{\partial z} = 0.
+\]
+Thus $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$, so the equation of continuity is satisfied and it is a possible motion.
+
+The surfaces orthogonal to the streamlines are given by $u\,dx + v\,dy + w\,dz = 0$:
+\[
+    -\frac{c^2 y}{x^2 + y^2}\,dx + \frac{c^2 x}{x^2 + y^2}\,dy = 0 \implies x\,dy - y\,dx = 0 \implies \frac{x\,dy - y\,dx}{y^2} = 0 \implies d\left(\frac{x}{y}\right) = 0 \implies \frac{x}{y} = k,
+\]
+where $k$ is an arbitrary constant (planes passing through the $z$-axis).</div>
+<div class="thm-box"><strong>Example.</strong> In the steady motion of a homogeneous liquid, if the surfaces $f_1(x, y, z) = a_1$ and $f_2(x, y, z) = a_2$ define the streamlines, prove that the most general values of the velocity components $u, v, w$ are
+\[
+    F(f_1, f_2)\frac{\partial(f_1, f_2)}{\partial(y, z)}, \qquad
+    F(f_1, f_2)\frac{\partial(f_1, f_2)}{\partial(z, x)}, \qquad
+    F(f_1, f_2)\frac{\partial(f_1, f_2)}{\partial(x, y)}.
+\]</div>
+<div class="proof-box"><strong>Solution.</strong> Since the motion is steady, the streamlines are independent of time, so $f_1, f_2$ are functions of $x, y, z$ only. Along a streamline, $f_1 = a_1 \implies df_1 = 0$ and $f_2 = a_2 \implies df_2 = 0$:
+$$\begin{aligned}
+    \frac{\partial f_1}{\partial x}\,dx + \frac{\partial f_1}{\partial y}\,dy + \frac{\partial f_1}{\partial z}\,dz &amp;= 0, \\
+    \frac{\partial f_2}{\partial x}\,dx + \frac{\partial f_2}{\partial y}\,dy + \frac{\partial f_2}{\partial z}\,dz &amp;= 0.
+\end{aligned}$$
+By cross-multiplication,
+\[
+    \frac{dx}{\frac{\partial f_1}{\partial y}\frac{\partial f_2}{\partial z} - \frac{\partial f_1}{\partial z}\frac{\partial f_2}{\partial y}}
+    = \frac{dy}{\frac{\partial f_1}{\partial z}\frac{\partial f_2}{\partial x} - \frac{\partial f_1}{\partial x}\frac{\partial f_2}{\partial z}}
+    = \frac{dz}{\frac{\partial f_1}{\partial x}\frac{\partial f_2}{\partial y} - \frac{\partial f_1}{\partial y}\frac{\partial f_2}{\partial x}},
+\]
+that is,
+\[
+    \frac{dx}{J_1} = \frac{dy}{J_2} = \frac{dz}{J_3},
+\]
+where $J_1 = \frac{\partial(f_1, f_2)}{\partial(y, z)}$, $J_2 = \frac{\partial(f_1, f_2)}{\partial(z, x)}$, $J_3 = \frac{\partial(f_1, f_2)}{\partial(x, y)}$. Comparing with the streamline equations $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$, we get $u = F J_1$, $v = F J_2$, $w = F J_3$, where $F$ is an arbitrary function of $(x, y, z)$.
+
+For the liquid motion to be possible, the equation of continuity $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$ must hold:
+\[
+    \frac{\partial F}{\partial x} J_1 + \frac{\partial F}{\partial y} J_2 + \frac{\partial F}{\partial z} J_3 + F\underbrace{\left(\frac{\partial J_1}{\partial x} + \frac{\partial J_2}{\partial y} + \frac{\partial J_3}{\partial z}\right)}_{=\,0} = 0.
+\]
+Hence
+\[
+    \frac{\partial F}{\partial x} J_1 + \frac{\partial F}{\partial y} J_2 + \frac{\partial F}{\partial z} J_3 = 0 \implies
+    \begin{vmatrix}
+        \frac{\partial F}{\partial x} &amp; \frac{\partial F}{\partial y} &amp; \frac{\partial F}{\partial z} \\[4pt]
+        \frac{\partial f_1}{\partial x} &amp; \frac{\partial f_1}{\partial y} &amp; \frac{\partial f_1}{\partial z} \\[4pt]
+        \frac{\partial f_2}{\partial x} &amp; \frac{\partial f_2}{\partial y} &amp; \frac{\partial f_2}{\partial z}
+    \end{vmatrix} = 0
+    \implies \frac{\partial(F, f_1, f_2)}{\partial(x, y, z)} = 0.
+\]
+Thus $F, f_1, f_2$ are functionally dependent, so $F = F(f_1, f_2)$. Therefore $u, v, w$ have the stated general forms.</div>
+        </section><section id="velocity-potential-and-equipotential-surfaces" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Velocity Potential and Equipotential Surfaces</span><a class="sec-link" href="#velocity-potential-and-equipotential-surfaces" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Velocity Potential).</strong> Suppose the fluid velocity at time $t$ is $\vec{q} = (u, v, w)$. If there exists a scalar function $\phi(x, y, z, t)$, uniform throughout the entire flow, such that
+\[
+    u\,dx + v\,dy + w\,dz = -d\phi = -\left(\frac{\partial\phi}{\partial x}\,dx + \frac{\partial\phi}{\partial y}\,dy + \frac{\partial\phi}{\partial z}\,dz\right),
+\]
+then $u = -\frac{\partial\phi}{\partial x}$, $v = -\frac{\partial\phi}{\partial y}$, $w = -\frac{\partial\phi}{\partial z}$, i.e.,
+\[
+    \boxed{\vec{q} = -\vec{\nabla}\phi.}
+\]
+Here $\phi$ is called the <strong>velocity potential</strong> (the minus sign indicates that fluid flows from high to low potential).</div>
+<p>The necessary and sufficient condition for $\vec{q} = -\vec{\nabla}\phi$ to hold is
+\[
+    \boxed{\vec{\nabla}\times\vec{q} = \vec{0}}, \qquad \text{i.e., } \operatorname{curl}\vec{q} = \vec{0} \quad (\text{irrotational flow}).
+\]</p>
+<div class="thm-box"><strong>Definition (Equipotential Surfaces).</strong> The surfaces $\phi(x, y, z, t) = \text{constant}$ are called <strong>equipotentials</strong>.</div>
+<p>The streamlines $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$ are cut at right angles by the surfaces given by the differential equation
+\[
+    u\,dx + v\,dy + w\,dz = 0.
+\]
+The analytical condition for the existence of such orthogonal surfaces of the form $\phi(x, y, z, t) = c$ at time $t$ is
+\[
+    u\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right) + v\left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right) + w\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right) = 0.
+\]
+When a velocity potential $\phi$ exists ($u = -\frac{\partial\phi}{\partial x}, v = -\frac{\partial\phi}{\partial y}, w = -\frac{\partial\phi}{\partial z}$), we have $\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z} = -\frac{\partial^2\phi}{\partial y\partial z} + \frac{\partial^2\phi}{\partial z\partial y} = 0$, and similarly for the other two terms; hence the integrability condition holds and orthogonal surfaces exist.</p>
+<p>Moreover, for an incompressible fluid moving irrotationally, substituting $\vec{q} = -\vec{\nabla}\phi$ into the equation of continuity $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$ yields
+\[
+    \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} + \frac{\partial^2\phi}{\partial z^2} = 0 \qquad (\nabla^2\phi = 0).
+\]
+Thus $\phi$ is a harmonic function satisfying Laplace's equation.</p>
+        </section><section id="vorticity-vector-vortex-lines-tubes-and-filaments" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Vorticity Vector, Vortex Lines, Tubes, and Filaments</span><a class="sec-link" href="#vorticity-vector-vortex-lines-tubes-and-filaments" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Vorticity Vector).</strong> Let $\vec{q} = u\hat{i} + v\hat{j} + w\hat{k}$ be the fluid velocity such that $\operatorname{curl}\vec{q} \ne \vec{0}$. Then the vector $\vec{\zeta} = \vec{\nabla}\times\vec{q}$ is called the <strong>vorticity vector</strong>. Writing $\vec{\zeta} = \zeta_x\hat{i} + \zeta_y\hat{j} + \zeta_z\hat{k}$:
+\[
+    \vec{\nabla}\times\vec{q} =
+    \begin{vmatrix}
+        \hat{i} &amp; \hat{j} &amp; \hat{k} \\
+        \frac{\partial}{\partial x} &amp; \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial z} \\
+        u &amp; v &amp; w
+    \end{vmatrix}
+    = \hat{i}\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right) + \hat{j}\left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right) + \hat{k}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right),
+\]
+so $\zeta_x = \frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}$, $\zeta_y = \frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}$, $\zeta_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}$.</div>
+<div class="thm-box"><strong>Definition (Vortex Line).</strong> A <strong>vortex line</strong> is a curve drawn in the fluid such that the tangent to it at every point is in the direction of the vorticity vector $\vec{\zeta}$. Its differential equation is $\vec{\zeta}\times d\vec{r} = \vec{0}$, i.e.,
+\[
+    \frac{dx}{\zeta_x} = \frac{dy}{\zeta_y} = \frac{dz}{\zeta_z}.
+\]</div>
+<div class="thm-box"><strong>Definition (Vortex Tube and Vortex Filament).</strong> If we draw the vortex lines from each point of a closed curve in the fluid, we obtain a tube called a <strong>vortex tube</strong>. A vortex tube of infinitesimal cross-section is known as a <strong>vortex filament</strong> (or simply a vortex).</div>
+<div class="thm-box"><strong>Example.</strong> Test whether the motion specified by $\vec{q} = \dfrac{k^2(x\hat{j} - y\hat{i})}{x^2 + y^2}$ ($k$ constant) is a possible motion for an incompressible fluid. If so, determine the equation of the streamlines. Also test if the motion is of the potential kind and, if so, determine the velocity potential.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $u = -\frac{k^2 y}{x^2 + y^2}$, $v = \frac{k^2 x}{x^2 + y^2}$, $w = 0$.
+\[
+    \frac{\partial u}{\partial x} = \frac{2k^2 xy}{(x^2 + y^2)^2}, \qquad
+    \frac{\partial v}{\partial y} = -\frac{2k^2 xy}{(x^2 + y^2)^2}, \qquad
+    \frac{\partial w}{\partial z} = 0.
+\]
+Hence $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$, so the equation of continuity is satisfied and the motion is possible.
+
+
+<strong class="para-h">Streamlines (continued from previous example):</strong>
+Using $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$:
+\[
+    \frac{dx}{-k^2 y/(x^2+y^2)} = \frac{dy}{k^2 x/(x^2+y^2)} = \frac{dz}{0}.
+\]
+Hence $dz = 0 \implies z = C_1$, and $\frac{dx}{-y} = \frac{dy}{x} \implies x\,dx + y\,dy = 0 \implies x^2 + y^2 = C_2$ ($C_1, C_2$ constants). Together, $z = C_1$ and $x^2 + y^2 = C_2$ define the streamlines.
+
+<strong class="para-h">Irrotationality check:</strong>
+$$\begin{aligned}
+    \vec{\nabla}\times\vec{q} &amp;=
+    \begin{vmatrix}
+        \hat{i} &amp; \hat{j} &amp; \hat{k} \\[3pt]
+        \frac{\partial}{\partial x} &amp; \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial z} \\[3pt]
+        -\frac{k^2 y}{x^2+y^2} &amp; \frac{k^2 x}{x^2+y^2} &amp; 0
+    \end{vmatrix} \\
+    &amp;= \hat{k}\left[\frac{k^2}{x^2+y^2} - \frac{2k^2 x^2}{(x^2+y^2)^2} + \frac{k^2}{x^2+y^2} - \frac{2k^2 y^2}{(x^2+y^2)^2}\right] = \vec{0}.
+\end{aligned}$$
+Hence the motion admits a velocity potential $\phi$. Setting $\vec{q} = -\vec{\nabla}\phi$:
+\[
+    \frac{\partial\phi}{\partial x} = \frac{k^2 y}{x^2 + y^2}, \qquad
+    \frac{\partial\phi}{\partial y} = -\frac{k^2 x}{x^2 + y^2}, \qquad
+    \frac{\partial\phi}{\partial z} = 0.
+\]
+Integrating with respect to $x$ gives $\phi = k^2\tan^{-1}(x/y) + f(y)$. Differentiating in $y$:
+\[
+    \frac{\partial\phi}{\partial y} = -\frac{k^2 x}{x^2 + y^2} + f'(y) = -\frac{k^2 x}{x^2 + y^2} \implies f'(y) = 0 \implies f(y) = C.
+\]
+Dropping the additive constant yields $\phi = k^2\tan^{-1}(x/y)$.</div>
+<div class="thm-box"><strong>Example.</strong> Find the vorticity components for $\vec{q} = Ax^2 yt\,\hat{i} + By^2 zt\,\hat{j} + Czt^2\,\hat{k}$ ($A, B, C$ constants).</div>
+<div class="proof-box"><strong>Solution.</strong> Computing $\vec{\zeta} = \vec{\nabla}\times\vec{q}$:
+\[
+    \vec{\nabla}\times\vec{q} =
+    \begin{vmatrix}
+        \hat{i} &amp; \hat{j} &amp; \hat{k} \\
+        \frac{\partial}{\partial x} &amp; \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial z} \\
+        Ax^2 yt &amp; By^2 zt &amp; Czt^2
+    \end{vmatrix}
+    = -By^2 t\,\hat{i} - Ax^2 t\,\hat{k}.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> In spherical polar coordinates $(r, \theta, \phi)$, an incompressible flow has velocity components $(2Mr^{-3}\cos\theta,\, Mr^{-3}\sin\theta,\, 0)$ ($M$ constant). Verify potential flow, and determine the velocity potential and streamlines.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $\vec{q} = 2Mr^{-3}\cos\theta\,\hat{r} + Mr^{-3}\sin\theta\,\hat{\theta}$. Its curl is:
+$$\begin{aligned}
+    \vec{\nabla}\times\vec{q} &amp;= \frac{1}{r^2\sin\theta}
+    \begin{vmatrix}
+        \hat{r} &amp; r\hat{\theta} &amp; r\sin\theta\,\hat{\phi} \\
+        \frac{\partial}{\partial r} &amp; \frac{\partial}{\partial\theta} &amp; \frac{\partial}{\partial\phi} \\
+        2Mr^{-3}\cos\theta &amp; Mr^{-2}\sin\theta &amp; 0
+    \end{vmatrix} \\
+    &amp;= \frac{\hat{\phi}}{r}\bigl(-2Mr^{-3}\sin\theta + 2Mr^{-3}\sin\theta\bigr) = \vec{0}.
+\end{aligned}$$
+So a velocity potential $F(r, \theta, \phi)$ exists with $\vec{q} = -\vec{\nabla} F$:
+\[
+    \frac{\partial F}{\partial r} = -2Mr^{-3}\cos\theta, \qquad
+    \frac{\partial F}{\partial\theta} = -Mr^{-2}\sin\theta, \qquad
+    \frac{\partial F}{\partial\phi} = 0.
+\]
+Integrating gives $F(r, \theta) = Mr^{-2}\cos\theta$ (up to an additive constant), since $dF = -2Mr^{-3}\cos\theta\,dr - Mr^{-2}\sin\theta\,d\theta = d(Mr^{-2}\cos\theta)$.
+
+For streamlines, $\frac{dr}{2Mr^{-3}\cos\theta} = \frac{r\,d\theta}{Mr^{-3}\sin\theta} = \frac{r\sin\theta\,d\phi}{0}$ yields $d\phi = 0 \implies \phi = K_1$ and
+\[
+    \frac{dr}{2\cos\theta} = \frac{r\,d\theta}{\sin\theta} \implies \frac{dr}{r} = 2\cot\theta\,d\theta \implies r = K_2\sin^2\theta.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> Verify that $u = -\dfrac{2xyz}{(x^2+y^2)^2}$, $v = \dfrac{(x^2-y^2)z}{(x^2+y^2)^2}$, $w = \dfrac{y}{x^2+y^2}$ represent a possible incompressible motion, and check whether it is irrotational.</div>
+<div class="proof-box"><strong>Solution.</strong> Computing partial derivatives:
+$$\begin{aligned}
+    \frac{\partial u}{\partial x} &amp;= -\frac{(x^2+y^2)^2(2yz) - 8x^2 yz(x^2+y^2)}{(x^2+y^2)^4} = -\frac{-6x^2 yz + 2y^3 z}{(x^2+y^2)^3}, \\
+    \frac{\partial v}{\partial y} &amp;= \frac{(x^2+y^2)^2(-2yz) - 4y(x^2-y^2)z(x^2+y^2)}{(x^2+y^2)^4} = \frac{-6x^2 yz + 2y^3 z}{(x^2+y^2)^3}, \\
+    \frac{\partial w}{\partial z} &amp;= 0.
+\end{aligned}$$
+Thus $\vec{\nabla}\cdot\vec{q} = 0$, so the flow is possible. Evaluating $\vec{\nabla}\times\vec{q}$:
+$$\begin{aligned}
+    \operatorname{curl}\vec{q} &amp;= \hat{i}\left[\frac{x^2+y^2 - 2y^2}{(x^2+y^2)^2} - \frac{x^2-y^2}{(x^2+y^2)^2}\right]
+    - \hat{j}\left[\frac{-2xy}{(x^2+y^2)^2} + \frac{2xy}{(x^2+y^2)^2}\right] \\
+    &amp;\quad + \hat{k}\frac{2x^3 z + 2xy^2 z - 4x^3 z + 4xy^2 z + 2x^3 z + 2xy^2 z - 8xy^2 z}{(x^2+y^2)^3} = \vec{0}.
+\end{aligned}$$
+Hence the motion is irrotational.</div>
+        </section><section id="relation-between-angular-velocity-and-vorticity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title">Relation Between Angular Velocity and Vorticity</span><a class="sec-link" href="#relation-between-angular-velocity-and-vorticity" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem.</strong> The vorticity vector equals twice the angular velocity vector of a fluid element: $\vec{\omega} = \frac{1}{2}\operatorname{curl}\vec{q}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Take a small 2D rectangular fluid element $ABCD$ with side lengths $AB = \delta x$ and $AD = \delta y$. During a short time $\delta t$, it rotates and deforms around $A$ into $AB'C'D'$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig6.svg" alt="Angular deformation of an infinitesimal rectangular fluid element ABCD in time  t." width="267" height="181" loading="lazy" decoding="async"><figcaption>Angular deformation of an infinitesimal rectangular fluid element $ABCD$ in time $\delta t$.</figcaption></figure>
+
+
+
+
+Let $(u, v)$ be the velocity at $A$. Relative to $A$, $B$ moves vertically at rate $\frac{\partial v}{\partial x}\delta x$, while $D$ moves horizontally at rate $\frac{\partial u}{\partial y}\delta y$. Measuring anticlockwise angles as positive:
+\[
+    BB' = \frac{\partial v}{\partial x}\delta x\,\delta t, \qquad DD' = -\frac{\partial u}{\partial y}\delta y\,\delta t.
+\]
+Therefore the angular velocities of edges $AB$ and $AD$ about the $z$-axis are:
+\[
+    \frac{d\alpha}{dt} = \lim_{\delta t\to 0}\frac{\tan\delta\alpha}{\delta t} = \lim_{\delta t\to 0}\frac{BB'}{\delta x\,\delta t} = \frac{\partial v}{\partial x}, \qquad
+    \frac{d\beta}{dt} = \lim_{\delta t\to 0}\frac{\tan\delta\beta}{\delta t} = \lim_{\delta t\to 0}\frac{DD'}{\delta y\,\delta t} = -\frac{\partial u}{\partial y}.
+\]
+Averaging gives $\omega_z = \frac{1}{2}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)$. Analogously, $\omega_x = \frac{1}{2}\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)$ and $\omega_y = \frac{1}{2}\left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)$, so
+\[
+    \vec{\omega} = \frac{1}{2}\operatorname{curl}\vec{q}.
+\] <span class="qed">□</span></div>
+        </section><section id="additional-worked-examples-on-potentials-and-streamlines" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.6</span> <span class="sec-title">Additional Worked Examples on Potentials and Streamlines</span><a class="sec-link" href="#additional-worked-examples-on-potentials-and-streamlines" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Show that $\phi = (x - t)(y - t)$ is a valid velocity potential for 2D incompressible flow, that the streamlines at time $t$ are $(x - t)^2 - (y - t)^2 = \text{const.}$, and that the pathlines satisfy
+\[
+    \log(x - y) = \frac{1}{2}\left\{(x + y) - a(x - y)^{-1}\right\} + b.
+\]</div>
+<div class="proof-box"><strong>Solution.</strong> We have $u = -\frac{\partial\phi}{\partial x} = -(y - t)$, $v = -\frac{\partial\phi}{\partial y} = -(x - t)$, $w = 0$. Clearly $\nabla^2\phi = 0$, confirming incompressible 2D flow.
+
+For streamlines (holding $t$ fixed):
+\[
+    \frac{dx}{-(y - t)} = \frac{dy}{-(x - t)} \implies (x - t)\,dx = (y - t)\,dy \implies (x - t)^2 - (y - t)^2 = \text{const.}
+\]
+For pathlines ($t$ varies): $\frac{dx}{dt} = -(y - t)$ and $\frac{dy}{dt} = -(x - t)$. Adding gives
+\[
+    \frac{d(x + y)}{dt} + (x + y) = 2t.
+\]
+With integrating factor $e^t$, $(x + y)e^t = \int 2t e^t\,dt + C_1 = 2(t - 1)e^t + C_1$, so $x + y = 2(t - 1) + C_1 e^{-t}$. Subtracting gives
+\[
+    \frac{d(x - y)}{dt} = x - y \implies x - y = C_2 e^t \implies t = \log\frac{x - y}{C_2}.
+\]
+Substituting $t$ into the $x + y$ equation:
+$$\begin{aligned}
+    x + y &amp;= 2\left(\log\frac{x - y}{C_2} - 1\right) + \frac{C_1 C_2}{x - y} \\
+    \implies \log(x - y) &amp;= \frac{1}{2}\left[(x + y) - \frac{a}{x - y}\right] + b,
+\end{aligned}$$
+where $a = C_1 C_2$ and $b = 1 + \log C_2$.</div>
+<div class="thm-box"><strong>Example.</strong> For the velocity field $\left(\dfrac{3xz}{r^5},\, \dfrac{3yz}{r^5},\, \dfrac{3z^2 - r^2}{r^5}\right)$, verify continuity, show the velocity potential is $\dfrac{\cos\theta}{r^2}$, and find the streamlines.</div>
+<div class="proof-box"><strong>Solution.</strong> Using $r^2 = x^2 + y^2 + z^2$ ($\frac{\partial r}{\partial x} = \frac{x}{r}$, etc.):
+\[
+    \frac{\partial u}{\partial x} = \frac{3z}{r^5} - \frac{15x^2 z}{r^7}, \qquad
+    \frac{\partial v}{\partial y} = \frac{3z}{r^5} - \frac{15y^2 z}{r^7}, \qquad
+    \frac{\partial w}{\partial z} = \frac{9z}{r^5} - \frac{15z^3}{r^7}.
+\]
+Their sum is $\frac{15z}{r^5} - \frac{15z(x^2 + y^2 + z^2)}{r^7} = 0$, so continuity holds.
+
+For the velocity potential:
+\[
+    d\phi = -\frac{3z(x\,dx + y\,dy + z\,dz) - r^2\,dz}{r^5} = \frac{r^3\,dz - 3r^2 z\,dr}{r^6} = d\left(\frac{z}{r^3}\right) \implies \phi = \frac{z}{r^3} = \frac{\cos\theta}{r^2}.
+\]
+For the streamlines:
+\[
+    \frac{dx}{3xz} = \frac{dy}{3yz} = \frac{dz}{3z^2 - r^2} = \frac{x\,dx + y\,dy + z\,dz}{2z r^2} = \frac{d(r^2)}{4z r^2}.
+\]
+Integrating $\frac{dx}{3x} = \frac{d(r^2)}{4r^2}$ gives $x^{2/3} = C_1 r$, and $\frac{dx}{x} = \frac{dy}{y}$ gives $\frac{x}{y} = C_2$.</div>
+<div class="thm-box"><strong>Example (H.W.).</strong> If $\phi = A r^{-3} z \tan^{-1}(y/x)$, show that the streamlines lie on $x^2 + y^2 + z^2 = C^{2/3}(x^2 + y^2)^{2/3}$.</div>
+<div class="proof-box"><strong>Solution.</strong> From $\vec{q} = -\vec{\nabla}\phi$:
+$$\begin{aligned}
+    u &amp;= 3Axz r^{-5}\tan^{-1}\left(\frac{y}{x}\right) + \frac{Azy r^{-3}}{x^2 + y^2}, \\
+    v &amp;= 3Ayz r^{-5}\tan^{-1}\left(\frac{y}{x}\right) - \frac{Azx r^{-3}}{x^2 + y^2}, \\
+    w &amp;= 3Az^2 r^{-5}\tan^{-1}\left(\frac{y}{x}\right) - A r^{-3}\tan^{-1}\left(\frac{y}{x}\right).
+\end{aligned}$$
+Forming ratios from $\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}$:
+\[
+    \frac{x\,dx + y\,dy + z\,dz}{2Az r^{-3}\tan^{-1}(y/x)} = \frac{x\,dx + y\,dy}{3Az r^{-5}(x^2 + y^2)\tan^{-1}(y/x)}
+    \implies \frac{x\,dx + y\,dy + z\,dz}{2r^2} = \frac{x\,dx + y\,dy}{3(x^2 + y^2)}.
+\]
+Integrating yields $\frac{1}{2}\log(x^2 + y^2 + z^2) = \frac{1}{3}\log(x^2 + y^2) + \log C'$, i.e., $x^2 + y^2 + z^2 = C^{2/3}(x^2 + y^2)^{2/3}$.</div>
+<div class="thm-box"><strong>Example (H.W.).</strong> Find $k$ so that $\vec{q} = \left(\dfrac{3xz}{r^5},\, \dfrac{3yz}{r^5},\, \dfrac{kz^2 - r^2}{r^5}\right)$ is a possible incompressible flow, and find $\phi$.</div>
+<div class="proof-box"><strong>Solution.</strong> Setting $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 0$:
+\[
+    \frac{(2k + 9)z}{r^5} - \frac{15z(x^2 + y^2) + 5kz^3}{r^7} = 0
+    \implies (k - 3)(2r^2 - 5z^2) = 0 \implies k = 3.
+\]
+With $k = 3$, $d\phi = -(u\,dx + v\,dy + w\,dz) = d(z/r^3)$, giving $\phi = z/r^3$.</div>
+<div class="thm-box"><strong>Example (H.W.).</strong> Verify that $u = \dfrac{3x^2 - r^2}{r^5}$, $v = \dfrac{3xy}{r^5}$, $w = \dfrac{3xz}{r^5}$ is a possible irrotational flow, and show that the streamlines are the intersections of $(x^2 + y^2 + z^2)^3 = C(y^2 + z^2)^2$ with planes through $OX$.</div>
+<div class="proof-box"><strong>Solution.</strong> Summing derivatives gives $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = \frac{15x}{r^5} - \frac{15x r^2}{r^7} = 0$. For the streamlines:
+\[
+    \frac{dx}{3x^2 - r^2} = \frac{dy}{3xy} = \frac{dz}{3xz} = \frac{x\,dx + y\,dy + z\,dz}{2x r^2} = \frac{y\,dy + z\,dz}{3x(y^2 + z^2)}.
+\]
+Thus $y/z = \text{const.}$ (planes through $OX$) and $\frac{1}{2}\log(x^2 + y^2 + z^2) = \frac{1}{3}\log(y^2 + z^2) + \log C_1$, i.e., $(x^2 + y^2 + z^2)^3 = C(y^2 + z^2)^2$. Direct calculation confirms $\frac{\partial w}{\partial y} = \frac{\partial v}{\partial z}$, $\frac{\partial w}{\partial x} = \frac{\partial u}{\partial z}$, and $\frac{\partial v}{\partial x} = \frac{\partial u}{\partial y}$, so $\operatorname{curl}\vec{q} = \vec{0}$ (irrotational).</div>
+<div class="thm-box"><strong>Example.</strong> Verify that $\phi = \frac{A}{2}(x^2 + y^2 - 2z^2)$ satisfies Laplace's equation and find the streamlines.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $u = -Ax$, $v = -Ay$, $w = 2Az$, and $\nabla^2\phi = A + A - 2A = 0$. Streamlines: $\frac{dx}{-Ax} = \frac{dy}{-Ay} = \frac{dz}{2Az} \implies x = C_1 y$ and $x^2 z = C_2$.</div>
+<div class="thm-box"><strong>Example.</strong> If $\phi = x f(r)$ is a velocity potential of an incompressible flow with $q \to 0$ as $r \to \infty$, show that the surfaces of constant speed are $(r^2 + 3x^2)r^{-8} = \text{const.}$</div>
+<div class="proof-box"><strong>Solution.</strong> Computing $\vec{\nabla}\phi = f(r)\hat{i} + \frac{x}{r}f'(r)\vec{r}$ and taking its divergence (using $\vec{\nabla}\cdot\vec{r} = 3$):
+\[
+    \nabla^2\phi = \frac{4x}{r}f'(r) + x f''(r) = 0 \implies f'' + \frac{4}{r}f' = 0 \implies f'(r) = C_1 r^{-4} \implies f(r) = -\frac{C_1}{3}r^{-3} + C_2.
+\]
+Since $q \to 0$ as $r \to \infty$, we get $C_2 = 0$. Then $\vec{q} = -\vec{\nabla}\phi = \frac{C_1}{3r^3}\hat{i} - \frac{C_1 x}{r^5}\vec{r}$, so
+\[
+    q^2 = \frac{C_1^2}{9r^6} - \frac{2C_1^2 x^2}{3r^8} + \frac{C_1^2 x^2}{r^8} = \frac{C_1^2}{9}(r^2 + 3x^2)r^{-8}.
+\]
+Setting $q^2 = \text{const.}$ yields $(r^2 + 3x^2)r^{-8} = \text{const.}$</div>
+<div class="thm-box"><strong>Example.</strong> Verify that $\phi_1 = x^2 - y^2$, $\phi_2 = r^{1/2}\cos(\theta/2)$, and $\phi_3 = \phi_1 + \phi_2$ satisfy $\nabla^2\phi = 0$.</div>
+<div class="proof-box"><strong>Solution.</strong> Clearly $\nabla^2\phi_1 = 2 - 2 = 0$. In polar coordinates,
+\[
+    \nabla^2\phi_2 = \frac{1}{r}\left[\frac{\partial}{\partial r}\left(\frac{1}{2}r^{1/2}\cos\frac{\theta}{2}\right) + \frac{\partial}{\partial\theta}\left(-\frac{1}{2}r^{-1/2}\sin\frac{\theta}{2}\right)\right] = \frac{1}{r}\left[\frac{1}{4}r^{-1/2}\cos\frac{\theta}{2} - \frac{1}{4}r^{-1/2}\cos\frac{\theta}{2}\right] = 0.
+\]
+By linearity, $\nabla^2\phi_3 = \nabla^2\phi_1 + \nabla^2\phi_2 = 0$.</div>
+        </section><section id="euler-s-equations-of-motion-and-bernoulli-s-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Euler's Equations of Motion and Bernoulli's Equation</span><a class="sec-link" href="#euler-s-equations-of-motion-and-bernoulli-s-equation" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="euler-s-dynamical-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Euler's Dynamical Equations</span><a class="sec-link" href="#euler-s-dynamical-equations" aria-label="Link to this section">#</a></h3>
+          <p>Let $p$ be the pressure and $\rho$ the density at $P(x, y, z)$ in an inviscid fluid. Consider an elementary rectangular box of dimensions $\delta x, \delta y, \delta z$ centred at $P$.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig7.svg" alt="Elementary fluid parallelepiped of dimensions  x   y   z centred at P(x,y,z)." width="270" height="197" loading="lazy" decoding="async"><figcaption>Elementary fluid parallelepiped of dimensions $\delta x \times \delta y \times \delta z$ centred at $P(x,y,z)$.</figcaption></figure>
+<p>The net pressure force in the $x$-direction across the two faces at $x \mp \frac{\delta x}{2}$ is
+\[
+    \left[p\left(x - \frac{\delta x}{2}, y, z\right) - p\left(x + \frac{\delta x}{2}, y, z\right)\right]\delta y\,\delta z = -\frac{\partial p}{\partial x}\,\delta x\,\delta y\,\delta z
+\]
+to leading order. With body force per unit mass $\vec{F} = (X, Y, Z)$, Newton's second law along each axis gives <strong>Euler's equations of motion</strong>:
+\[
+    \frac{Du}{Dt} = -\frac{1}{\rho}\frac{\partial p}{\partial x} + X, \qquad
+    \frac{Dv}{Dt} = -\frac{1}{\rho}\frac{\partial p}{\partial y} + Y, \qquad
+    \frac{Dw}{Dt} = -\frac{1}{\rho}\frac{\partial p}{\partial z} + Z.
+\]
+In vector notation:
+\[
+    \boxed{\frac{D\vec{q}}{Dt} = -\frac{1}{\rho}\vec{\nabla} p + \vec{F}.}
+\]
+Using $(\vec{q}\cdot\vec{\nabla})\vec{q} = \vec{\nabla}\left(\frac{1}{2}q^2\right) - \vec{q}\times(\vec{\nabla}\times\vec{q})$, this becomes
+\[
+    \frac{\partial\vec{q}}{\partial t} + \vec{\nabla}\left(\frac{1}{2}q^2\right) - \vec{q}\times(\vec{\nabla}\times\vec{q}) = -\frac{1}{\rho}\vec{\nabla} p + \vec{F}.
+\]</p>
+<div class="thm-box"><strong>Theorem.</strong> In steady barotropic flow ($\rho = \rho(p)$) of an ideal fluid under conservative body forces ($\vec{F} = -\vec{\nabla} V$), there exists a family of surfaces containing both streamlines and vortex lines.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Setting $\frac{\partial\vec{q}}{\partial t} = \vec{0}$, $\vec{F} = -\vec{\nabla} V$, and $\vec{\nabla} P = \frac{1}{\rho}\vec{\nabla} p$ (where $P = \int\frac{dp}{\rho}$), Lamb's form gives
+\[
+    \boxed{\vec{q}\times\vec{\Omega} = \vec{\nabla}\left(P + V + \frac{1}{2}q^2\right),}
+\]
+where $\vec{\Omega} = \vec{\nabla}\times\vec{q}$. Taking dot products with $\vec{q}$ and $\vec{\Omega}$ shows that $\vec{\nabla}\left(P + V + \frac{1}{2}q^2\right)$ is orthogonal to both vectors. Therefore both $\vec{q}$ and $\vec{\Omega}$ are tangent to the surfaces $P + V + \frac{1}{2}q^2 = C$, so these surfaces contain both streamlines and vortex lines. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> For steady inviscid incompressible flow $u = fx$, $v = -fy$, $w = 0$ under $\vec{F} = -gz\hat{k}$ with $p(0,0,0) = p_0$, find $p(x, y, z)$.</div>
+<div class="proof-box"><strong>Solution.</strong> Euler's equations yield $\frac{\partial p}{\partial x} = -\rho f^2 x$, $\frac{\partial p}{\partial y} = -\rho f^2 y$, $\frac{\partial p}{\partial z} = -\rho gz$. Integrating $dp = -\rho(f^2 x\,dx + f^2 y\,dy + gz\,dz)$ with $p(0,0,0) = p_0$ gives
+\[
+    p(x, y, z) = p_0 - \frac{\rho}{2}f^2\left(x^2 + y^2 + \frac{g}{f^2}z^2\right).
+\]</div>
+<div class="thm-box"><strong>Example.</strong> Find the pressure field for the 2D steady inviscid incompressible flow $u_r = -U\left(1 - \frac{a^2}{r^2}\right)\cos\theta$, $u_\theta = U\left(1 + \frac{a^2}{r^2}\right)\sin\theta$ ($\vec{F} = \vec{0}$).</div>
+<div class="proof-box"><strong>Solution.</strong> Substituting into the polar Euler equations gives:
+$$\begin{aligned}
+    \frac{\partial p}{\partial r} &amp;= 2a^2 U^2\rho\left[\left(\frac{1}{r^3} + \frac{a^2}{r^5}\right)\sin^2\theta - \left(\frac{1}{r^3} - \frac{a^2}{r^5}\right)\cos^2\theta\right] = M, \\
+    \frac{\partial p}{\partial\theta} &amp;= -\frac{4a^2 U^2\rho}{r^2}\sin\theta\cos\theta = N.
+\end{aligned}$$
+Since $\frac{\partial M}{\partial\theta} = \frac{8a^2 U^2\rho}{r^3}\sin\theta\cos\theta = \frac{\partial N}{\partial r}$, $dp = M\,dr + N\,d\theta$ is exact. Integrating yields
+\[
+    p = 2\rho a^2 U^2\left(\frac{\cos 2\theta}{2r^2} - \frac{a^2}{4r^4}\right) + C.
+\]</div>
+        </section><section id="bernoulli-s-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Bernoulli's Equation</span><a class="sec-link" href="#bernoulli-s-equation" aria-label="Link to this section">#</a></h3>
+          <p>For irrotational flow ($\vec{q} = -\vec{\nabla}\phi$, $\vec{\nabla}\times\vec{q} = \vec{0}$) with $\rho = \rho(p)$ and $\vec{F} = -\vec{\nabla} V$, Lamb's form reduces to
+\[
+    -\vec{\nabla}\left(\frac{\partial\phi}{\partial t}\right) + \vec{\nabla}\left(\frac{1}{2}q^2\right) + \frac{1}{\rho}\vec{\nabla} p + \vec{\nabla} V = \vec{0}.
+\]
+Dotting with $d\vec{r}$ and integrating in space gives <strong>Bernoulli's equation</strong>:
+\[
+    \boxed{-\frac{\partial\phi}{\partial t} + \frac{1}{2}q^2 + \int\frac{dp}{\rho} + V = f(t).}
+\]
+For steady incompressible irrotational flow without body forces, this simplifies to $\boxed{\frac{1}{2}q^2 + \frac{p}{\rho} = C}$.</p>
+        </section><section id="two-dimensional-flow" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Two-Dimensional Flow</span><a class="sec-link" href="#two-dimensional-flow" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="stream-function-and-physical-meaning" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Stream Function and Physical Meaning</span><a class="sec-link" href="#stream-function-and-physical-meaning" aria-label="Link to this section">#</a></h3>
+          <p>In 2D incompressible flow ($w = 0$), the continuity equation $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$ ensures that $v\,dx - u\,dy$ is an exact differential $d\psi$. Comparing with $d\psi = \frac{\partial\psi}{\partial x}\,dx + \frac{\partial\psi}{\partial y}\,dy$ gives
+\[
+    \boxed{v = \frac{\partial\psi}{\partial x}, \qquad u = -\frac{\partial\psi}{\partial y},}
+\]
+and $\psi(x, y) = C$ along each streamline.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig8.svg" alt="Volume flux across an arbitrary 2D curve LM equals _2 - _1." width="200" height="176" loading="lazy" decoding="async"><figcaption>Volume flux across an arbitrary 2D curve $LM$ equals $\psi_2 - \psi_1$.</figcaption></figure>
+<p>Along any curve $LM$ parameterized by arc length $s$ with tangent angle $\theta$ ($\cos\theta = \frac{dx}{ds}$, $\sin\theta = \frac{dy}{ds}$), the normal velocity from right to left is $v\cos\theta - u\sin\theta$, so the total flux across $LM$ is
+\[
+    \int_{LM} (v\cos\theta - u\sin\theta)\,ds = \int_{LM}\left(\frac{\partial\psi}{\partial x}\,dx + \frac{\partial\psi}{\partial y}\,dy\right) = \int_{\psi_1}^{\psi_2} d\psi = \psi_2 - \psi_1.
+\]</p>
+        </section><section id="orthogonality-and-complex-potential" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Orthogonality and Complex Potential</span><a class="sec-link" href="#orthogonality-and-complex-potential" aria-label="Link to this section">#</a></h3>
+          <p>Since $\vec{q} = -\vec{\nabla}\phi$ gives $u = -\frac{\partial\phi}{\partial x}$, $v = -\frac{\partial\phi}{\partial y}$, while the stream function gives $u = -\frac{\partial\psi}{\partial y}$, $v = \frac{\partial\psi}{\partial x}$, we obtain the <strong>Cauchy–Riemann equations</strong>:
+\[
+    \frac{\partial\phi}{\partial x} = \frac{\partial\psi}{\partial y}, \qquad \frac{\partial\phi}{\partial y} = -\frac{\partial\psi}{\partial x}.
+\]
+Consequently,
+\[
+    \vec{\nabla}\phi\cdot\vec{\nabla}\psi = \frac{\partial\phi}{\partial x}\frac{\partial\psi}{\partial x} + \frac{\partial\phi}{\partial y}\frac{\partial\psi}{\partial y} = 0,
+\]
+so the normals to $\phi = C_1$ and $\psi = C_2$ are orthogonal, meaning equipotential curves and streamlines intersect at right angles.</p>
+<p>Defining the <strong>complex potential</strong>
+\[
+    \boxed{w(z) = \phi(x, y) + i\psi(x, y), \qquad z = x + iy,}
+\]
+the Cauchy–Riemann equations show that $w(z)$ is an analytic function of $z$, with $\phi$ and $\psi$ being harmonic conjugates ($\nabla^2\phi = 0$, $\nabla^2\psi = 0$). Differentiating with respect to $z$:
+\[
+    \frac{dw}{dz} = \frac{\partial\phi}{\partial x} + i\frac{\partial\psi}{\partial x} = -u + iv \implies \left|\frac{dw}{dz}\right| = \sqrt{u^2 + v^2} = q.
+\]</p>
+<p><strong class="para-h">Cauchy–Riemann Equations in Polar Form:</strong>
+Writing $w(r e^{i\theta}) = \phi + i\psi$, chain-rule differentiation gives
+\[
+    \frac{\partial\phi}{\partial r} + i\frac{\partial\psi}{\partial r} = \frac{dw}{dz}e^{i\theta}, \qquad
+    \frac{\partial\phi}{\partial\theta} + i\frac{\partial\psi}{\partial\theta} = \frac{dw}{dz}(ir e^{i\theta}) = ir\left(\frac{\partial\phi}{\partial r} + i\frac{\partial\psi}{\partial r}\right) = -r\frac{\partial\psi}{\partial r} + ir\frac{\partial\phi}{\partial r}.
+\]
+Equating real and imaginary parts yields the polar Cauchy–Riemann equations:
+\[
+    \boxed{\frac{\partial\phi}{\partial r} = \frac{1}{r}\frac{\partial\psi}{\partial\theta}, \qquad \frac{1}{r}\frac{\partial\phi}{\partial\theta} = -\frac{\partial\psi}{\partial r}.}
+\]
+Using these relations in the polar Laplacian:
+$$\begin{aligned}
+    \nabla^2\phi &amp;= \frac{1}{r}\left[\frac{\partial}{\partial r}\left(r\frac{\partial\phi}{\partial r}\right) + \frac{1}{r}\frac{\partial^2\phi}{\partial\theta^2}\right] = \frac{1}{r}\left[\frac{\partial^2\psi}{\partial r\partial\theta} - \frac{\partial^2\psi}{\partial\theta\partial r}\right] = 0, \\
+    \nabla^2\psi &amp;= \frac{1}{r}\left[\frac{\partial}{\partial r}\left(r\frac{\partial\psi}{\partial r}\right) + \frac{1}{r}\frac{\partial^2\psi}{\partial\theta^2}\right] = \frac{1}{r}\left[-\frac{\partial^2\phi}{\partial r\partial\theta} + \frac{\partial^2\phi}{\partial\theta\partial r}\right] = 0.
+\end{aligned}$$</p>
+        </section><section id="worked-examples-on-2d-flows-stream-functions-and-complex-potentials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Worked Examples on 2D Flows, Stream Functions, and Complex Potentials</span><a class="sec-link" href="#worked-examples-on-2d-flows-stream-functions-and-complex-potentials" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> If $\phi = a(x^2 - y^2)$ represents a possible flow, determine the stream function $\psi$.</div>
+<div class="proof-box"><strong>Solution.</strong> From Cauchy–Riemann, $\frac{\partial\psi}{\partial y} = \frac{\partial\phi}{\partial x} = 2ax$ and $\frac{\partial\psi}{\partial x} = -\frac{\partial\phi}{\partial y} = 2ay$. Hence $d\psi = 2a(y\,dx + x\,dy) \implies \psi = 2axy$ (up to an additive constant).</div>
+<div class="thm-box"><strong>Example.</strong> Find the stream function $\psi(x, y, t)$ for the velocity field $u = Ut$, $v = x$ ($U$ constant).</div>
+<div class="proof-box"><strong>Solution.</strong> Clearly $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$, so continuity holds. We have $\frac{\partial\psi}{\partial x} = v = x$ and $\frac{\partial\psi}{\partial y} = -u = -Ut$. Integrating $\frac{\partial\psi}{\partial x} = x$ gives $\psi = \frac{x^2}{2} + f(y, t)$. Then $\frac{\partial f}{\partial y} = -Ut \implies f(y, t) = -Uty + F(t)$, so
+\[
+    \psi(x, y, t) = \frac{x^2}{2} - Uty + F(t).
+\]</div>
+<div class="thm-box"><strong>Example.</strong> For the 2D flow with velocity potential $\phi = 2xy - x$, find the velocity and stream function value at $(4, 5)$.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $u = -\frac{\partial\phi}{\partial x} = -2y + 1$ and $v = -\frac{\partial\phi}{\partial y} = -2x$. At $(4, 5)$, $\vec{q} = -9\hat{i} - 8\hat{j}$ with speed $|\vec{q}| = \sqrt{81 + 64} = \sqrt{145}$ (note: handwritten notes wrote $\sqrt{155}$). Also $d\psi = v\,dx - u\,dy = -2x\,dx + (2y - 1)\,dy \implies \psi = -x^2 + y^2 - y$. At $(4, 5)$, $\psi = -16 + 25 - 5 = 4$.</div>
+<div class="thm-box"><strong>Example.</strong> For the 2D flow with $\phi = x^2 - y^2$: (i) find $u, v$; (ii) verify continuity and irrotationality; (iii) find $\psi$ and the flow rate between the streamlines through $(2, 0)$ and $(2, 2)$; (iv) show streamlines and equipotentials intersect orthogonally at $(2, 2)$.</div>
+<div class="proof-box"><strong>Solution.</strong> <ol class="note-list"><li>$u = -\frac{\partial\phi}{\partial x} = -2x$, $v = -\frac{\partial\phi}{\partial y} = 2y$.</li><li>$\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = -2 + 2 = 0$, and $\operatorname{curl}\vec{q} = \vec{0}$.</li><li>Using $u = \frac{\partial\psi}{\partial y}$, $v = -\frac{\partial\psi}{\partial x}$ (sign convention chosen in notes): $d\psi = -2y\,dx - 2x\,dy \implies \psi = -2xy$. Flow rate between $(2, 0)$ and $(2, 2)$ is $\psi(2, 0) - \psi(2, 2) = 0 - (-8) = 8\text{ m}^3/\text{s}$.</li><li>Slopes of $\phi = C_1$ and $\psi = C_2$ are $m_1 = -\frac{\phi_x}{\phi_y} = \frac{x}{y}$ and $m_2 = -\frac{\psi_x}{\psi_y} = -\frac{y}{x}$. At $(2, 2)$, $m_1 m_2 = 1\cdot(-1) = -1$, confirming orthogonality.</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> Find the radius of curvature $R$ at any point of a 2D streamline $\psi(x, y) = \text{const.}$</div>
+<div class="proof-box"><strong>Solution.</strong> Along $\psi = C$, $d\psi = 0 \implies \frac{dy}{dx} = -\frac{\psi_x}{\psi_y} = \frac{v}{u}$. Differentiating again with respect to $x$:
+$$\begin{aligned}
+    \frac{d^2 y}{dx^2} &amp;= \frac{u(v_x + v_y\frac{v}{u}) - v(u_x + u_y\frac{v}{u})}{u^2}
+    = \frac{u^2 v_x + uv v_y - uv u_x - v^2 u_y}{u^3}.
+\end{aligned}$$
+Using continuity $u_x + v_y = 0$ ($v_y = -u_x$), this becomes $\frac{d^2 y}{dx^2} = \frac{u^2 v_x - 2uv u_x - v^2 u_y}{u^3}$. Therefore
+\[
+    R = \frac{\left[1 + \left(\frac{dy}{dx}\right)^2\right]^{3/2}}{\left|\frac{d^2 y}{dx^2}\right|}
+    = \frac{(u^2 + v^2)^{3/2}}{|u^2 v_x - 2uv u_x - v^2 u_y|}.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> Show that $u = -ky$, $v = kx$, $w = 0$ is a possible inviscid motion. Find $\psi$, sketch the streamlines, and explain the basic difference from the flow $\phi = a\log r$ ($r = \sqrt{x^2 + y^2}$).</div>
+<div class="proof-box"><strong>Solution.</strong> Here $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$, so the flow is possible. From $d\psi = v\,dx - u\,dy = kx\,dx + ky\,dy$, we get $\psi = \frac{k}{2}(x^2 + y^2)$, whose streamlines are concentric circles $x^2 + y^2 = c^2$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig9.svg" alt="Concentric circular streamlines x^2 + y^2 = c^2." width="145" height="131" loading="lazy" decoding="async"><figcaption>Concentric circular streamlines $x^2 + y^2 = c^2$.</figcaption></figure>
+
+
+
+
+However, $\operatorname{curl}\vec{q} = 2k\hat{k} \ne \vec{0}$, so this flow is rotational and no velocity potential $\phi$ exists. By contrast, $\phi = a\log\sqrt{x^2 + y^2}$ satisfies $\nabla^2\phi = \frac{2a}{r^2} - \frac{2a(x^2+y^2)}{r^4} = 0$, representing an irrotational (potential) flow.</div>
+<div class="thm-box"><strong>Example.</strong> In a 2D irrotational incompressible motion, prove that $\left(\dfrac{\partial q}{\partial x}\right)^2 + \left(\dfrac{\partial q}{\partial y}\right)^2 = q\,\nabla^2 q$.</div>
+<div class="proof-box"><strong>Solution.</strong> Since $q^2 = \phi_x^2 + \phi_y^2$, differentiating with respect to $x$ and $y$ gives:
+$$
+    q\,q_x = \phi_x \phi_{xx} + \phi_y \phi_{xy}, \qquad q\,q_y = \phi_x \phi_{xy} + \phi_y \phi_{yy}.
+$$
+Differentiating the first equation in $x$ and the second in $y$, then adding and using $\nabla^2\phi = \phi_{xx} + \phi_{yy} = 0$ (so $\phi_{yy} = -\phi_{xx}$ and $\phi_{xx}^2 = \phi_{yy}^2$):
+\[
+    q_x^2 + q_y^2 + q(q_{xx} + q_{yy}) = \phi_{xx}^2 + \phi_{yy}^2 + 2\phi_{xy}^2 + \phi_x\frac{\partial}{\partial x}(\nabla^2\phi) + \phi_y\frac{\partial}{\partial y}(\nabla^2\phi) = 2(\phi_{xx}^2 + \phi_{xy}^2).
+\]
+Meanwhile, squaring and adding the two equations in (8) and using $\phi_{xx} + \phi_{yy} = 0$ eliminates the cross term:
+\[
+    q^2(q_x^2 + q_y^2) = (\phi_x^2 + \phi_y^2)(\phi_{xx}^2 + \phi_{xy}^2) = q^2(\phi_{xx}^2 + \phi_{xy}^2) \implies q_x^2 + q_y^2 = \phi_{xx}^2 + \phi_{xy}^2.
+\]
+Substituting back yields $q_x^2 + q_y^2 + q\nabla^2 q = 2(q_x^2 + q_y^2) \implies q\nabla^2 q = q_x^2 + q_y^2$.</div>
+<div class="thm-box"><strong>Example.</strong> Find the stream function and streamlines at $t = 2$ for $\vec{q} = -x\hat{i} + (y + t)\hat{j}$.</div>
+<div class="proof-box"><strong>Solution.</strong> Continuity holds since $-1 + 1 = 0$. From $d\psi = (y + t)\,dx + x\,dy = t\,dx + d(xy)$, we obtain $\psi = xy + tx + f(t)$. At $t = 2$, the streamlines are rectangular hyperbolas $x(y + 2) = C$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig10.svg" alt="Rectangular hyperbolic streamlines shifted to y = -2 at t = 2." width="284" height="133" loading="lazy" decoding="async"><figcaption>Rectangular hyperbolic streamlines shifted to $y = -2$ at $t = 2$.</figcaption></figure></div>
+<div class="thm-box"><strong>Example.</strong> Show that $\phi = \dfrac{1}{2}\log\dfrac{(x+a)^2 + y^2}{(x-a)^2 + y^2}$ gives a possible motion. Determine the streamlines and show that the curves of constant speed are the ovals of Cassini $r r' = \text{const.}$, where $r, r'$ are distances from $(a, 0)$ and $(-a, 0)$.</div>
+<div class="proof-box"><strong>Solution.</strong> Computing second derivatives shows
+\[
+    \frac{\partial^2\phi}{\partial x^2} = \frac{y^2 - (x+a)^2}{[(x+a)^2+y^2]^2} - \frac{y^2 - (x-a)^2}{[(x-a)^2+y^2]^2} = -\frac{\partial^2\phi}{\partial y^2},
+\]
+so $\nabla^2\phi = 0$ and the flow is possible. Using Cauchy–Riemann:
+\[
+    \frac{\partial\psi}{\partial y} = \frac{x+a}{(x+a)^2 + y^2} - \frac{x-a}{(x-a)^2 + y^2}
+    \implies \psi = \tan^{-1}\left(\frac{y}{x+a}\right) - \tan^{-1}\left(\frac{y}{x-a}\right) = \tan^{-1}\left(\frac{-2ay}{x^2 + y^2 - a^2}\right).
+\]
+Setting $\psi = \text{const.}$ gives $x^2 + y^2 + Cy = a^2$, i.e., $x^2 + (y + C/2)^2 = a^2 + C^2/4$ (circles passing through $(\pm a, 0)$; as $C \to \infty$ this gives the $x$-axis $y = 0$, and as $C \to 0$ the circle $x^2 + y^2 = a^2$).
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig11.svg" alt="Circular streamlines x^2 + (y + C/2)^2 = a^2 + C^2/4." width="155" height="135" loading="lazy" decoding="async"><figcaption>Circular streamlines $x^2 + (y + C/2)^2 = a^2 + C^2/4$.</figcaption></figure>
+
+
+
+
+Combining into the complex potential:
+\[
+    w(z) = \phi + i\psi = \log(z + a) - \log(z - a).
+\]
+Hence the speed is
+\[
+    q = |w'(z)| = \left|\frac{1}{z+a} - \frac{1}{z-a}\right| = \frac{|-2a|}{|z+a|\,|z-a|} = \frac{2a}{r r'}.
+\]
+Thus curves of constant speed $q = \text{const.}$ are the ovals of Cassini $r r' = \text{const.}$ (Recall also $\log(-1) = i\pi + 2n\pi i$.)</div>
+        </section><section id="sources-sinks-doublets-and-method-of-images" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Sources, Sinks, Doublets, and Method of Images</span><a class="sec-link" href="#sources-sinks-doublets-and-method-of-images" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="2d-source-sink-and-doublet" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">2D Source, Sink, and Doublet</span><a class="sec-link" href="#2d-source-sink-and-doublet" aria-label="Link to this section">#</a></h3>
+          <p>A 2D <strong>source</strong> of strength $m$ emits fluid radially outward at total volume rate $2\pi m$ (a point from which fluid emerges); a <strong>sink</strong> of strength $m$ absorbs fluid radially inward (at a singularity, streamlines meet).</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig12.svg" alt="Radial streamlines of a 2D source and sink." width="351" height="100" loading="lazy" decoding="async"><figcaption>Radial streamlines of a 2D source and sink.</figcaption></figure>
+<p>For a source at the origin with radial flux $2\pi r q_r = 2\pi m$ ($q_\theta = 0$), we have $q_r = \frac{m}{r} = -\frac{\partial\phi}{\partial r} \implies \phi = -m\log r$. From polar C–R, $\frac{\partial\psi}{\partial\theta} = -m$ and $\frac{\partial\psi}{\partial r} = 0$, so $\psi = -m\theta$. Thus:
+\[
+    \boxed{w(z) = -m(\log r + i\theta) = -m\log z \quad (\text{source}), \qquad w(z) = +m\log z \quad (\text{sink}).}
+\]
+By superposition, sources $m_1, m_2$ at $z_1, z_2$ and sinks $m_3, m_4$ at $z_3, z_4$ yield
+\[
+    w(z) = -m_1\log(z - z_1) - m_2\log(z - z_2) + m_3\log(z - z_3) + m_4\log(z - z_4).
+\]</p>
+<p><strong class="para-h">Doublet:</strong>
+A <strong>doublet</strong> of strength $\mu$ is the limiting configuration of a sink $-m$ and source $+m$ separated by distance $\delta s \to 0$ such that $\lim_{\delta s\to 0} m\,\delta s = \mu$.</p>
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig13.svg" alt="Geometry for deriving the complex potential of a 2D doublet." width="224" height="126" loading="lazy" decoding="async"><figcaption>Geometry for deriving the complex potential of a 2D doublet.</figcaption></figure>
+<p>The combined potential at $P(r, \theta)$ is (with $\delta r = -\delta s\cos\theta$ as $\delta s \to 0$):
+\[
+    \phi = m\log r - m\log(r + \delta r) = -m\log\left(1 + \frac{\delta r}{r}\right) \approx -m\frac{\delta r}{r} = \frac{m\,\delta s\cos\theta}{r} = \frac{\mu\cos\theta}{r}.
+\]
+From polar Cauchy–Riemann, $\frac{\partial\psi}{\partial\theta} = -\frac{\mu\cos\theta}{r}$ and $\frac{\partial\psi}{\partial r} = \frac{\mu\sin\theta}{r^2}$, so $d\psi = -\mu\,d\left(\frac{\sin\theta}{r}\right) \implies \psi = -\frac{\mu\sin\theta}{r}$. Hence
+\[
+    \boxed{w(z) = \phi + i\psi = \frac{\mu}{r}(\cos\theta - i\sin\theta) = \frac{\mu}{r e^{i\theta}} = \frac{\mu}{z}.}
+\]
+If the doublet axis is rotated by an angle $\alpha$, then $w(z) = \dfrac{\mu}{r e^{i(\theta-\alpha)}} = \dfrac{\mu e^{i\alpha}}{z}$.</p>
+<p><strong class="para-h">Equipotential curves of a doublet:</strong>
+Setting $\phi = \frac{\mu\cos\theta}{r} = C$ gives $\mu x = C(x^2 + y^2)$, i.e., circles
+\[
+    \left(x - \frac{\mu}{2C}\right)^2 + y^2 = \frac{\mu^2}{4C^2}.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> What arrangement of sources and sinks gives $w = \log\left(z - \dfrac{a^2}{z}\right)$? Sketch the streamlines and show that one streamline splits into the circle $r = a$ and the $y$-axis.</div>
+<div class="proof-box"><strong>Solution.</strong> Rewriting $w(z) = \log\frac{z^2 - a^2}{z} = \log(z + a) + \log(z - a) - \log z$ shows unit sinks at $(a, 0)$ and $(-a, 0)$ and a unit source at $(0, 0)$. Taking the imaginary part:
+$$\begin{aligned}
+    \psi &amp;= \tan^{-1}\frac{y}{x - a} + \tan^{-1}\frac{y}{x + a} - \tan^{-1}\frac{y}{x}
+          = \tan^{-1}\frac{2xy}{x^2 - y^2 - a^2} - \tan^{-1}\frac{y}{x} \\
+         &amp;= \tan^{-1}\frac{y(x^2 + y^2 + a^2)}{x(x^2 + y^2 - a^2)}.
+\end{aligned}$$
+Setting $\psi = \pm\frac{\pi}{2}$ (denominator zero) gives $x(x^2 + y^2 - a^2) = 0$, i.e., the $y$-axis ($x = 0$) and the circle $r = a$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig14.svg" alt="Streamlines for w(z) = (z - a^2/z) with source at (0,0) and sinks at ( a, 0)." width="231" height="169" loading="lazy" decoding="async"><figcaption>Streamlines for $w(z) = \log(z - a^2/z)$ with source at $(0,0)$ and sinks at $(\pm a, 0)$.</figcaption></figure></div>
+<div class="thm-box"><strong>Example.</strong> Two sources of strength $m$ are placed at $(\pm a, 0)$ and a sink of strength $2m$ at the origin. Show that the streamlines are $(x^2 + y^2)^2 = a^2(x^2 - y^2 + \lambda xy)$ and the fluid speed is $\dfrac{2ma^2}{r_1 r_2 r_3}$.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $w = -m\log(z + a) - m\log(z - a) + 2m\log z$. Its imaginary part is
+$$\begin{aligned}
+    \psi &amp;= -m\left(\tan^{-1}\frac{y}{x+a} + \tan^{-1}\frac{y}{x-a}\right) + 2m\tan^{-1}\frac{y}{x} \\
+         &amp;= -m\tan^{-1}\frac{2xy}{x^2 - y^2 - a^2} + m\tan^{-1}\frac{2xy}{x^2 - y^2} \\
+         &amp;= -m\tan^{-1}\frac{2xya^2}{(x^2+y^2)^2 - a^2(x^2-y^2)}.
+\end{aligned}$$
+Setting $\psi = \text{const.}$ gives $(x^2 + y^2)^2 = a^2(x^2 - y^2 + \lambda xy)$. For the speed:
+\[
+    q = \left|\frac{dw}{dz}\right| = \left|-\frac{m}{z+a} - \frac{m}{z-a} + \frac{2m}{z}\right| = \left|\frac{m(-2z^2 + 2z^2 - 2a^2)}{z(z-a)(z+a)}\right| = \frac{2ma^2}{r_1 r_2 r_3}.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> For a source of strength $m$ at $(a, 0)$ and a sink of strength $m$ at $(-a, 0)$, find $w, \phi, \psi, q$.</div>
+<div class="proof-box"><strong>Solution.</strong> We have $w = -m\log(z - a) + m\log(z + a)$, so
+\[
+    \phi = -m\log\sqrt{(x-a)^2 + y^2} + m\log\sqrt{(x+a)^2 + y^2}, \qquad
+    \psi = -m\tan^{-1}\frac{y}{x-a} + m\tan^{-1}\frac{y}{x+a},
+\]
+and $q = \left|-\frac{m}{z-a} + \frac{m}{z+a}\right| = \frac{2am}{|z^2 - a^2|}$.</div>
+<div class="thm-box"><strong>Example.</strong> Sources of strength $m$ are at $(\pm a, 0)$ and sinks of strength $m$ at $(0, \pm a)$. Show that the circle through these four points is a streamline.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $w = -m\log(z - a) - m\log(z + a) + m\log(z - ai) + m\log(z + ai)$, so
+$$\begin{aligned}
+    \psi &amp;= -m\tan^{-1}\frac{2xy}{x^2 - y^2 - a^2} + m\tan^{-1}\frac{2xy}{x^2 - y^2 + a^2} \\
+         &amp;= -m\tan^{-1}\frac{4a^2 xy}{(x^2 + y^2)^2 - a^4}.
+\end{aligned}$$
+Setting $\psi = \pm\frac{m\pi}{2}$ (denominator zero) gives $(x^2 + y^2)^2 - a^4 = 0 \implies x^2 + y^2 = a^2$, which is the circle through all four points.</div>
+        </section><section id="method-of-images" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Method of Images</span><a class="sec-link" href="#method-of-images" aria-label="Link to this section">#</a></h3>
+          <p>To determine the flow outside a rigid boundary due to sources, sinks, or doublets, we place hypothetical image singularities inside the boundary so that the rigid boundary itself becomes a streamline (zero normal velocity across it).</p>
+<ul class="note-list"><li><strong>Straight barrier:</strong> The image of a source $+m$ at distance $d$ from a straight rigid wall is an identical source $+m$ placed symmetrically on the opposite side of the wall (normal velocities $\frac{m}{r}\cos\theta$ cancel on the wall).</li></ul>
+<div class="thm-box"><strong>Example (Image of a Source with respect to a Circle).</strong> Find the image of a source of strength $m$ at $A(f, 0)$ with respect to the circle $|z| = a$ ($f &gt; a$).</div>
+<div class="proof-box"><strong>Solution.</strong> Let $B(a^2/f, 0)$ be the inverse point of $A$ with respect to the circle ($OA\cdot OB = a^2$).
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig15.svg" alt="Source +m at A outside the circle |z| = a and its inverse point B inside." width="197" height="99" loading="lazy" decoding="async"><figcaption>Source $+m$ at $A$ outside the circle $|z| = a$ and its inverse point $B$ inside.</figcaption></figure>
+
+
+
+
+First placing a source $+m$ at $B$:
+\[
+    w = -m\log(z - f) - m\log\left(z - \frac{a^2}{f}\right) \implies
+    \phi = -\frac{m}{2}\log(r^2 + f^2 - 2rf\cos\theta) - \frac{m}{2}\log\left(r^2 + \frac{a^4}{f^2} - \frac{2ra^2}{f}\cos\theta\right).
+\]
+Differentiating with respect to $r$ and evaluating on the circle $r = a$:
+\[
+    \left.\frac{\partial\phi}{\partial r}\right|_{r=a} = -m\frac{a - f\cos\theta}{a^2 + f^2 - 2af\cos\theta} - m\frac{a - \frac{a^2}{f}\cos\theta}{a^2 + \frac{a^4}{f^2} - \frac{2a^3}{f}\cos\theta}
+    = -m\frac{a - f\cos\theta + \frac{f^2}{a} - f\cos\theta}{a^2 + f^2 - 2af\cos\theta} = -\frac{m}{a}.
+\]
+Thus the radial velocity on $r = a$ is $-\left.\frac{\partial\phi}{\partial r}\right|_{r=a} = +\frac{m}{a}$. To cancel this uniform outward radial velocity so that the circle is a streamline, we add a <strong>sink of strength $m$ at the centre $O$</strong>. Hence the image of a source $+m$ at $A$ with respect to the circle $|z| = a$ consists of a source $+m$ at the inverse point $B$ together with a sink $-m$ at the centre $O$.</div>
+        </section><section id="milne-thomson-circle-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Milne–Thomson Circle Theorem</span><a class="sec-link" href="#milne-thomson-circle-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Milne–Thomson Circle Theorem).</strong> Let $f(z)$ be the complex potential for an unbounded flow having no singularities inside or on the circle $|z| = a$. Upon introducing the solid circular cylinder $|z| = a$ into the flow, the new complex potential for $|z| &gt; a$ is
+\[
+    \boxed{w(z) = f(z) + \bar{f}\left(\frac{a^2}{z}\right).}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Recall that if $f(z) = u(z) + iv(z)$, then $\bar{f}(z) = u(z) - iv(z)$ and $\bar{f}(\bar{z}) = \overline{f(z)}$ (obtained by replacing $i$ with $-i$). On the circle $C: |z| = a$, we have $z\bar{z} = a^2 \implies \bar{z} = \frac{a^2}{z}$, so
+\[
+    w(z) = f(z) + \bar{f}(\bar{z}) = f(z) + \overline{f(z)} \in \mathbb{R}.
+\]
+Hence $\psi = \operatorname{Im} w = 0$ on $|z| = a$, so the circle $C$ is a streamline. Moreover, because all singularities of $f(z)$ lie outside $C$, all singularities of $\bar{f}(a^2/z)$ lie inside $C$ (no new singularities are introduced in $|z| &gt; a$). Thus $w(z)$ is the complex potential of the disturbed flow. <span class="qed">□</span></div>
+<p><strong class="para-h">Application (Source at $z = f &gt; a$):</strong>
+With $f(z) = -m\log(z - f) = \bar{f}(z)$:
+\[
+    w(z) = -m\log(z - f) - m\log\left(\frac{a^2}{z} - f\right) = -m\log(z - f) - m\log\left(z - \frac{a^2}{f}\right) + m\log z - m\log(-f),
+\]
+immediately recovering the image system: a source $+m$ at $a^2/f$ and a sink $-m$ at $0$ (up to an additive constant).</p>
+        </section><section id="the-theorem-of-blasius" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">The Theorem of Blasius</span><a class="sec-link" href="#the-theorem-of-blasius" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Blasius Theorem).</strong> In a steady two-dimensional irrotational motion of an incompressible fluid under no external forces with complex potential $w = f(z)$, if the pressure thrust on a fixed cylinder of contour $C$ is represented by a force $(X, Y)$ and a couple of moment $M$ about the origin, then
+\[
+    \boxed{X - iY = \frac{1}{2}i\rho\oint_C \left(\frac{dw}{dz}\right)^2 dz, \qquad M = \operatorname{Re}\left[-\frac{1}{2}\rho\oint_C z\left(\frac{dw}{dz}\right)^2 dz\right].}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $p$ be the fluid pressure on an arc element $\delta s$ of the cylinder boundary $C$ at $P(x, y)$, where the tangent makes angle $\theta$ with the $x$-axis ($\cos\theta = \frac{dx}{ds}$, $\sin\theta = \frac{dy}{ds}$).
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/fluid-mechanics-mmc33-msc-sem-iii_fig16.svg" alt="Pressure thrust components on an arc element  s of the fixed cylinder contour C." width="257" height="163" loading="lazy" decoding="async"><figcaption>Pressure thrust components on an arc element $\delta s$ of the fixed cylinder contour $C$.</figcaption></figure>
+
+
+
+
+Resolving the inward pressure force on $\delta s$:
+$$\begin{aligned}
+    X &amp;= \oint_C p\cos\left(\frac{\pi}{2} + \theta\right)ds = -\oint_C p\sin\theta\,ds = -\oint_C p\,dy, \\
+    Y &amp;= \oint_C p\sin\left(\frac{\pi}{2} + \theta\right)ds = \oint_C p\cos\theta\,ds = \oint_C p\,dx, \\
+    M &amp;= \oint_C \left[-y\,p\cos\left(\frac{\pi}{2}+\theta\right) + x\,p\sin\left(\frac{\pi}{2}+\theta\right)\right]ds = \oint_C p(x\,dx + y\,dy).
+\end{aligned}$$
+By Bernoulli's equation for steady incompressible flow with no body forces, $p = A - \frac{1}{2}\rho q^2$ ($A$ constant). Since $\oint_C A\,(dy + i\,dx) = 0$ and $\oint_C A\,(x\,dx + y\,dy) = 0$:
+$$\begin{aligned}
+    X - iY &amp;= -\oint_C p\,(dy + i\,dx) = \frac{1}{2}\rho\oint_C q^2(dy + i\,dx) = \frac{1}{2}i\rho\oint_C (u^2 + v^2)(dx - i\,dy).
+\end{aligned}$$
+Since $C$ is a streamline, $\frac{dx}{u} = \frac{dy}{v} = \frac{dx + i\,dy}{u + iv} = \frac{dx - i\,dy}{u - iv}$, which gives
+\[
+    (dx - i\,dy)(u^2 + v^2) = (u - iv)^2(dx + i\,dy) = \left(\frac{dw}{dz}\right)^2 dz,
+\]
+using $\frac{dw}{dz} = -(u - iv)$ so $\left(\frac{dw}{dz}\right)^2 = (u - iv)^2$. Therefore
+\[
+    X - iY = \frac{1}{2}i\rho\oint_C \left(\frac{dw}{dz}\right)^2 dz.
+\]
+Similarly, for the moment $M$:
+$$\begin{aligned}
+    M &amp;= \oint_C \left(A - \frac{1}{2}\rho q^2\right)(x\,dx + y\,dy) = -\frac{1}{2}\rho\oint_C q^2(x\,dx + y\,dy) \\
+      &amp;= \operatorname{Re}\left[-\frac{1}{2}\rho\oint_C (x + iy)(dx - i\,dy)q^2\right]
+       = \operatorname{Re}\left[-\frac{1}{2}\rho\oint_C (x + iy)(u - iv)^2(dx + i\,dy)\right] \\
+      &amp;= \operatorname{Re}\left[-\frac{1}{2}\rho\oint_C z\left(\frac{dw}{dz}\right)^2 dz\right].
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section>

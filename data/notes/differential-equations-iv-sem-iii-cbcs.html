@@ -1,0 +1,538 @@
+<section id="wronskian" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Wronskian</span><a class="sec-link" href="#wronskian" aria-label="Link to this section">#</a></h2>
+          <p> Differential Equations (IV)<br>
+     Visva-Bharati University $\cdot$ B.Sc. Semester–III (CBCS)<br>
+    <em>Faithful LaTeX Transcription of Handwritten Lecture Notes (18 Source Pages)</em><br>
+    </p>
+<p>Let $f_1, f_2, \dots, f_n$ be $n$ real functions, each of which has an $(n-1)$th derivative on a real interval $a \le x \le b$. The determinant
+\[
+W(f_1, f_2, \dots, f_n) =
+\begin{vmatrix}
+f_1 &amp; f_2 &amp; \cdots &amp; f_n \\
+f_1' &amp; f_2' &amp; \cdots &amp; f_n' \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+f_1^{n-1} &amp; f_2^{n-1} &amp; \cdots &amp; f_n^{n-1}
+\end{vmatrix}
+\]
+in which primes denote the derivatives, is called the <strong>Wronskian</strong> of these functions.
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the handwritten notes, the $(n-1)$th derivative is written $f_k^{n-1}$ without parentheses around $n-1$. This notation is preserved faithfully here.</span></p>
+<div class="thm-box"><strong>Example.</strong> Evaluate the following Wronskians:
+
+
+<ol class="note-list"><li>\[
+    W(e^x, e^{-x})
+    = \begin{vmatrix} e^x &amp; e^{-x} \\ e^x &amp; -e^{-x} \end{vmatrix}
+    = -1 - 1 = -2.
+    \]</li><li>$$\begin{aligned}
+    W(e^x, e^{2x}, e^{3x})
+    &amp;= \begin{vmatrix}
+        e^x &amp; e^{2x} &amp; e^{3x} \\
+        e^x &amp; 2e^{2x} &amp; 3e^{3x} \\
+        e^x &amp; 4e^{2x} &amp; 9e^{3x}
+       \end{vmatrix} \\
+    &amp;= e^{6x}
+       \begin{vmatrix}
+        1 &amp; 1 &amp; 1 \\
+        1 &amp; 2 &amp; 3 \\
+        1 &amp; 4 &amp; 9
+       \end{vmatrix} \\
+    &amp;= e^{6x}
+       \begin{vmatrix}
+        1 &amp; 1 &amp; 1 \\
+        0 &amp; 1 &amp; 2 \\
+        0 &amp; 3 &amp; 8
+       \end{vmatrix} \\
+    &amp;= e^{6x}(8 - 6) = 2e^{6x}.
+    \end{aligned}$$</li><li>\[
+    W(x, 5x)
+    = \begin{vmatrix} x &amp; 5x \\ 1 &amp; 5 \end{vmatrix}
+    = 5x - 5x = 0.
+    \]</li></ol></div>
+        </section><section id="linear-dependence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Linear Dependence</span><a class="sec-link" href="#linear-dependence" aria-label="Link to this section">#</a></h3>
+          <p>The functions $f_1, f_2, \dots, f_n$ are said to be <strong>linearly dependent</strong> on an interval $I$ if $\exists$ constants $c_1, c_2, \dots, c_n$, not all zero, such that
+\[
+c_1 f_1 + c_2 f_2 + \cdots + c_n f_n = 0 \qquad \forall\, x \in I.
+\]</p>
+<p>Differentiating successively up to $(n-1)$ times:
+\begin{align*}
+c_1 f_1 + c_2 f_2 + \cdots + c_n f_n &amp;= 0 \tag{1}\\
+c_1 f_1' + c_2 f_2' + \cdots + c_n f_n' &amp;= 0 \tag{2}\\
+&amp;\;\;\vdots \\
+c_1 f_1^{n-1} + c_2 f_2^{n-1} + \cdots + c_n f_n^{n-1} &amp;= 0 \tag{n}
+\end{align*}
+Now, these equations can be written as
+\[
+\begin{bmatrix}
+f_1 &amp; f_2 &amp; \cdots &amp; f_n \\
+f_1' &amp; f_2' &amp; \cdots &amp; f_n' \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+f_1^{n-1} &amp; f_2^{n-1} &amp; \cdots &amp; f_n^{n-1}
+\end{bmatrix}
+\begin{bmatrix}
+c_1 \\ c_2 \\ \vdots \\ c_n
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 \\ 0 \\ \vdots \\ 0
+\end{bmatrix}.
+\]
+From this matrix equation:</p>
+<ul class="note-list"><li>If $W(f_1, f_2, \dots, f_n) \neq 0$, then $c_1 = c_2 = \cdots = c_n = 0$, i.e., these functions are <strong>linearly independent</strong>.</li><li>If $W(f_1, f_2, \dots, f_n) = 0$, then these functions are <strong>linearly dependent</strong>.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> Consider the homogeneous linear differential equation
+$$
+a_0(x)\frac{d^n y}{dx^n} + a_1(x)\frac{d^{n-1} y}{dx^{n-1}} + \cdots + a_{n-1}(x)\frac{dy}{dx} + a_n(x)y = 0. \tag{1}
+$$
+The $n$ solutions $f_1, f_2, \dots, f_n$ of the $n$-th order homogeneous differential equation (1) are linearly independent if and only if $W(f_1, f_2, \dots, f_n)$ is different from zero for some $x$ on $a \le x \le b$.</div>
+<div class="thm-box thm-result"><strong>Result.</strong> 
+The Wronskian of $n$ solutions $f_1, f_2, \dots, f_n$ of (1) is either identically zero on $a \le x \le b$ or else is never zero on $a \le x \le b$.
+</div>
+<div class="proof-box"><span class="proof-lbl">Proof (for second order).</span> Consider the second order homogeneous linear differential equation
+\[
+\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Qy = 0. \tag{2}
+\]
+Let $u$ and $v$ be two solutions of (2). Now,
+\[
+W(u, v) =
+\begin{vmatrix}
+u &amp; v \\
+\dfrac{du}{dx} &amp; \dfrac{dv}{dx}
+\end{vmatrix}
+= u\frac{dv}{dx} - v\frac{du}{dx}.
+\]
+Differentiating with respect to $x$,
+$$\begin{aligned}
+\frac{dW}{dx}
+&amp;= u\frac{d^2 v}{dx^2} + \frac{du}{dx}\frac{dv}{dx} - v\frac{d^2 u}{dx^2} - \frac{dv}{dx}\frac{du}{dx} \\
+&amp;= u\frac{d^2 v}{dx^2} - v\frac{d^2 u}{dx^2}.
+\end{aligned}$$
+Since $u$ and $v$ are solutions of (2),
+\begin{align*}
+\frac{d^2 u}{dx^2} + P\frac{du}{dx} + Qu &amp;= 0, \tag{3}\\
+\frac{d^2 v}{dx^2} + P\frac{dv}{dx} + Qv &amp;= 0. \tag{4}
+\end{align*}
+Eliminating $Q$ from (3) and (4), we get
+\[
+v\frac{d^2 u}{dx^2} + Pv\frac{du}{dx} - u\frac{d^2 v}{dx^2} - Pu\frac{dv}{dx} = 0.
+\]
+Hence,
+\[
+-\frac{dW}{dx} - PW = 0 \implies \frac{dW}{dx} + PW = 0. \tag{5}
+\]
+The solution of (5) is
+\[
+W = A e^{-\int P\,dx}.
+\]
+For all $x \in [a, b]$, $e^{-\int P\,dx} \neq 0$. Then, $W = 0$ if and only if $A = 0$. Therefore, $W$ is either identically zero on $a \le x \le b$ or never zero on $a \le x \le b$. <span class="qed">□</span></div>
+        </section><section id="variation-of-parameters" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Variation of Parameters</span><a class="sec-link" href="#variation-of-parameters" aria-label="Link to this section">#</a></h2>
+          <p>Let
+\[
+\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Qy = R \tag{1}
+\]
+be a second order linear equation, where $P, Q, R$ are functions of $x$.</p>
+<p>Let $u$ and $v$ be two linearly independent solutions of the corresponding homogeneous equation
+\[
+\frac{d^2 y}{dx^2} + P\frac{dy}{dx} + Qy = 0. \tag{2}
+\]
+Then the complementary function is given by
+\[
+y_c = c_1 u + c_2 v,
+\]
+where $c_1, c_2$ are arbitrary constants.</p>
+<p>Let us assume that
+\[
+y_p = \phi u + \psi v \tag{3}
+\]
+is the complete primitive (particular integral) of (1), where $\phi$ and $\psi$ are not constants; they are functions of $x$.</p>
+<p>Differentiating both sides of (3) w.r.t. $x$, we get
+\[
+y_p' = \phi\frac{du}{dx} + \frac{d\phi}{dx}u + \psi\frac{dv}{dx} + \frac{d\psi}{dx}v. \tag{4}
+\]
+Now we choose $\phi$ and $\psi$ in such a way that
+\[
+\frac{d\phi}{dx}u + \frac{d\psi}{dx}v = 0. \tag{5}
+\]
+From (4), we get
+\[
+y_p' = \phi\frac{du}{dx} + \psi\frac{dv}{dx}. \tag{6}
+\]</p>
+<p>Again, differentiating (6) w.r.t. $x$, we get
+\[
+y_p'' = \phi\frac{d^2 u}{dx^2} + \frac{d\phi}{dx}\frac{du}{dx} + \psi\frac{d^2 v}{dx^2} + \frac{d\psi}{dx}\frac{dv}{dx}.
+\]
+Substituting $y_p, y_p', y_p''$ in (1), we get
+\[
+\phi\frac{d^2 u}{dx^2} + \frac{d\phi}{dx}\cdot\frac{du}{dx} + \psi\frac{d^2 v}{dx^2} + \frac{d\psi}{dx}\frac{dv}{dx}
++ P\left[\phi\frac{du}{dx} + \psi\frac{dv}{dx}\right]
++ Q\left[\phi u + \psi v\right] = R
+\]
+\[
+\implies
+\phi\left[\frac{d^2 u}{dx^2} + P\frac{du}{dx} + Qu\right]
++ \psi\left[\frac{d^2 v}{dx^2} + P\frac{dv}{dx} + Qv\right]
++ \frac{d\phi}{dx}\cdot\frac{du}{dx} + \frac{d\psi}{dx}\frac{dv}{dx} = R
+\]
+\[
+\implies
+\frac{d\phi}{dx}\cdot\frac{du}{dx} + \frac{d\psi}{dx}\frac{dv}{dx} = R \tag{7}
+\]
+[since $u$ and $v$ are solutions of (2)].</p>
+<p>By solving (5) and (7), we get
+\[
+\frac{d\phi}{dx} = -\frac{vR}{u\dfrac{dv}{dx} - v\dfrac{du}{dx}}
+\qquad \&amp; \qquad
+\frac{d\psi}{dx} = \frac{uR}{u\dfrac{dv}{dx} - v\dfrac{du}{dx}}.
+\]
+Since $u$ and $v$ are two linearly independent solutions of (2),<span class="ednote"><span class="ednote-lbl">Note:</span> Written as `(1)` in the handwritten notes, referring to the homogeneous equation.</span>
+\[
+W(u, v) =
+\begin{vmatrix}
+u &amp; v \\
+\dfrac{du}{dx} &amp; \dfrac{dv}{dx}
+\end{vmatrix}
+= u\frac{dv}{dx} - v\frac{du}{dx} \neq 0.
+\]
+\[
+\therefore\quad \frac{d\phi}{dx} = -\frac{vR}{W}
+\qquad \&amp; \qquad
+\frac{d\psi}{dx} = \frac{uR}{W}.
+\]</p>
+<p>Integrating, we get
+\[
+\phi = \int -\frac{vR}{W}\,dx
+\qquad \&amp; \qquad
+\psi = \int \frac{uR}{W}\,dx.
+\]
+From (3),
+\[
+y_p = u\int -\frac{vR}{W}\,dx + v\int \frac{uR}{W}\,dx.
+\]
+The complete solution of (1) is
+\[
+y = c_1 u + c_2 v + u\int -\frac{vR}{W}\,dx + v\int \frac{uR}{W}\,dx.
+\]</p>
+        </section><section id="steps-to-solve-linear-de-by-variation-of-parameters-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Steps to Solve Linear DE by Variation of Parameters Method</span><a class="sec-link" href="#steps-to-solve-linear-de-by-variation-of-parameters-method" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>Given linear differential equation.</li><li>Make it in standard form $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = R$.</li><li>Find the linearly independent solutions of the corresponding homogeneous equation $\dfrac{d^2 y}{dx^2} + P\dfrac{dy}{dx} + Qy = 0$.</li><li>If $u$ and $v$ are linearly independent solutions, then find $W(u, v)$.</li><li>Evaluate $\phi = \displaystyle\int -\frac{vR}{W}\,dx$ and $\psi = \displaystyle\int \frac{uR}{W}\,dx$.</li><li>Write the solution $y = c_1 u + c_2 v + \phi u + \psi v$, where $c_1, c_2$ are arbitrary constants.</li></ol>
+        </section><section id="worked-examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Worked Examples</span><a class="sec-link" href="#worked-examples" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Example 1).</strong> Solve the differential equation:
+\[
+\frac{d^2 y}{dx^2} + 2\frac{dy}{dx} + y = \frac{e^{-x}}{x^2}.
+\]
+
+<strong>Solution.</strong>
+Given equation:
+\[
+\frac{d^2 y}{dx^2} + 2\frac{dy}{dx} + y = \frac{e^{-x}}{x^2}. \tag{1}
+\]
+Corresponding homogeneous equation:
+\[
+\frac{d^2 y}{dx^2} + 2\frac{dy}{dx} + y = 0. \tag{2}
+\]
+<em>Auxiliary equation:</em>
+\[
+m^2 + 2m + 1 = 0 \implies (m + 1)^2 = 0 \implies m = -1, -1.
+\]
+<em>Complementary function:</em> $y_c = (c_1 + c_2 x)e^{-x}$.
+
+Then $u = e^{-x}$, $v = xe^{-x}$ are linearly independent solutions of (2). Now,
+$$\begin{aligned}
+W(e^{-x}, xe^{-x})
+&amp;= \begin{vmatrix}
+    e^{-x} &amp; xe^{-x} \\
+    -e^{-x} &amp; -xe^{-x} + e^{-x}
+   \end{vmatrix} \\
+&amp;= -xe^{-2x} + e^{-2x} + xe^{-2x} \\
+&amp;= e^{-2x}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\phi
+&amp;= \int -\frac{\dfrac{e^{-x}}{x^2}\cdot xe^{-x}}{e^{-2x}}\,dx
+ = \int -\frac{\dfrac{1}{x}e^{-2x}}{e^{-2x}}\,dx
+ = \int -\frac{1}{x}\,dx
+ = -\log|x|.
+\end{aligned}$$
+
+
+
+\[
+\psi
+= \int \frac{e^{-x}}{x^2}\cdot \frac{e^{-x}}{e^{-2x}}\,dx
+= \int \frac{1}{x^2}\,dx
+= -\frac{1}{x}.
+\]
+<strong>General solution of (1):</strong>
+$$\begin{aligned}
+y &amp;= (c_1 + xc_2)e^{-x} - e^{-x}(\log x) - e^{-x} \\
+  &amp;= (c_1 + xc_2)e^{-x} - e^{-x}\bigl[\log x + 1\bigr],
+\end{aligned}$$
+where $c_1, c_2$ are arbitrary constants.</div>
+<div class="thm-box"><strong>Example (Example 2).</strong> Solve the differential equation
+\[
+x^2 \frac{d^2 y}{dx^2} - x(x + 2)\frac{dy}{dx} + (x + 2)y = x^3,
+\]
+given that $x$ and $xe^x$ are two linearly independent solutions of the corresponding homogeneous equation.
+
+<strong>Solution.</strong>
+Given differential equation:
+\[
+x^2 \frac{d^2 y}{dx^2} - x(x + 2)\frac{dy}{dx} + (x + 2)y = x^3. \tag{1}
+\]
+Dividing by $x^2$,
+\[
+\frac{d^2 y}{dx^2} - \frac{x + 2}{x}\frac{dy}{dx} + \frac{x + 2}{x^2}y = x. \tag{2}
+\]
+$u = x$, $v = xe^x$ are linearly independent solutions of the corresponding homogeneous equation. Now,
+$$\begin{aligned}
+W(x, xe^x)
+&amp;= \begin{vmatrix}
+    x &amp; xe^x \\
+    1 &amp; xe^x + e^x
+   \end{vmatrix} \\
+&amp;= x^2 e^x + xe^x - xe^x \\
+&amp;= x^2 e^x.
+\end{aligned}$$
+
+
+
+Therefore,
+\[
+\phi = \int -\frac{xe^x \cdot x}{x^2 e^x}\,dx = -\int dx = -x,
+\]
+\[
+\psi = \int \frac{x \cdot x}{x^2 e^x}\,dx = \int e^{-x}\,dx = -e^{-x}.
+\]
+<strong>General solution of (1):</strong>
+\[
+y = c_1 x + c_2 xe^x - x^2 - x,
+\]
+where $c_1, c_2$ are arbitrary constants.</div>
+<div class="thm-box"><strong>Example (Example 3).</strong> Solve the differential equation
+\[
+x^2 \frac{d^2 y}{dx^2} - x\frac{dy}{dx} - 3y = x^2 \log x,
+\]
+given that $y = x^3$, $y = \dfrac{1}{x}$ are two linearly independent solutions of the corresponding homogeneous equation.
+
+<strong>Solution.</strong>
+Given differential equation:
+\[
+x^2 \frac{d^2 y}{dx^2} - x\frac{dy}{dx} - 3y = x^2 \log x. \tag{1}
+\]
+Dividing by $x^2$,
+\[
+\frac{d^2 y}{dx^2} - \frac{1}{x}\frac{dy}{dx} - \frac{3y}{x^2} = \log x. \tag{2}
+\]
+$u = x^3$, $v = \dfrac{1}{x}$ are linearly independent solutions of the corresponding homogeneous equation. Now,
+\[
+W\!\left(x^3, \frac{1}{x}\right)
+= \begin{vmatrix}
+    x^3 &amp; \dfrac{1}{x} \\[0.6em]
+    3x^2 &amp; -\dfrac{1}{x^2}
+  \end{vmatrix}
+= -x - 3x = -4x.
+\]
+
+
+
+Therefore,
+$$\begin{aligned}
+\phi
+&amp;= \int -\frac{\dfrac{1}{x}\log x}{-4x}\,dx \\
+&amp;= \frac{1}{4}\int \frac{\log x}{x^2}\,dx \\
+&amp;= \frac{1}{4}\left[\log x \int \frac{dx}{x^2} - \int \left(\frac{d}{dx}(\log x)\int \frac{1}{x^2}\,dx\right)dx\right] \\
+&amp;= \frac{1}{4}\left[-\frac{1}{x}\log x + \int \frac{1}{x^2}\,dx\right] \\
+&amp;= -\frac{1}{4x}\bigl[\log x + 1\bigr].
+\end{aligned}$$
+And,
+$$\begin{aligned}
+\psi
+&amp;= \int \frac{x^3 \log x}{-4x}\,dx \\
+&amp;= -\frac{1}{4}\int x^2 \log x\,dx \\
+&amp;= -\frac{1}{4}\left[\log x \int x^2\,dx - \int \left(\frac{1}{x}\int x^2\,dx\right)dx\right] \\
+&amp;= -\frac{1}{4}\left[\frac{x^3}{3}\log x - \int \frac{x^2}{3}\,dx\right] \\
+&amp;= -\frac{1}{4}\left[\frac{x^3}{3}\log x - \frac{x^3}{9}\right].
+\end{aligned}$$
+<strong>General solution of (1):</strong><span class="ednote"><span class="ednote-lbl">Note:</span> A crossed-out intermediate line in $\psi$ is omitted. In the second term of $y$, the handwritten notes briefly write $-\frac{1}{4}x^2(\frac{\log x}{3} - 1)$ before correcting it to $-\frac{1}{4}x^2(1 - \frac{1}{9})$ at the top of the next page.</span>
+$$\begin{aligned}
+y &amp;= c_1 x^3 + \frac{c_2}{x} - \frac{1}{4}x^2(\log x + 1) - \frac{1}{4}x^2\left(\frac{\log x}{3} - \frac{1}{9}\right) \\
+  &amp;= c_1 x^3 + c_2 x^{-1} - \frac{1}{4}x^2\left[\log x + \frac{1}{3}\log x\right] - \frac{1}{4}x^2\left(1 - \frac{1}{9}\right) \\
+
+
+
+  &amp;= c_1 x^3 + c_2 x^{-1} - \frac{1}{3}x^2\log x - \frac{2}{9}x^2 \\
+  &amp;= c_1 x^3 + c_2 x^{-1} - \frac{1}{3}x^2\left(\log x + \frac{2}{3}\right).
+\end{aligned}$$</div>
+        </section><section id="method-of-undetermined-coefficients" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Method of Undetermined Coefficients</span><a class="sec-link" href="#method-of-undetermined-coefficients" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> We shall call a function a <strong>UC function</strong> if it is either:
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> a function defined by one of the following:
+    
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $x^n$, where $n$ is a positive integer or zero,</li><li><strong>(ii)</strong> $e^{ax}$, where $a$ is a constant $\neq 0$,</li><li><strong>(iii)</strong> $\sin(bx + c)$, where $b, c$ are constants, $b \neq 0$,</li><li><strong>(iv)</strong> $\cos(bx + c)$, where $b, c$ are constants, $b \neq 0$;</li></ol></li><li><strong>(2)</strong> or a function defined as a finite product of two or more functions of these four types.</li></ol></div>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>No.</strong></th><th><strong>UC function</strong></th><th><strong>UC set</strong></th></tr><tr><td>1.</td><td>$x^n$</td><td>$\{x^n, x^{n-1}, x^{n-2}, \dots, x, 1\}$</td></tr><tr><td>2.</td><td>$e^{ax}$</td><td>$\{e^{ax}\}$</td></tr><tr><td>3.</td><td>$\sin(bx + c)$</td><td>$\{\sin(bx + c), \cos(bx + c)\}$</td></tr><tr><td>4.</td><td>$\cos(bx + c)$</td><td>$\{\cos(bx + c), \sin(bx + c)\}$</td></tr><tr><td>5.</td><td>$x^n e^{ax}$</td><td>$\{x^n e^{ax}, x^{n-1} e^{ax}, x^{n-2} e^{ax}, \dots, x e^{ax}, e^{ax}\}$</td></tr><tr><td>6.</td><td>$x^n \sin(bx + c)$</td><td>$\begin{aligned}[t]{</td><td>x^n\sin(bx + c),  x^n\cos(bx + c),  x^{n-1}\sin(bx + c),  x^{n-1}\cos(bx + c),</td></tr><tr><td></td><td>\dots,  x\sin(bx + c),  x\cos(bx + c),  \sin(bx + c),  \cos(bx + c)}\end{aligned}$</td></tr></table></div>
+<div class="thm-box"><strong>Example.</strong> Solve the differential equation
+\[
+y'' + 3y' + 2y = 5e^x + \sin x.
+\]
+
+<strong>Solution.</strong>
+Given equation:
+\[
+y'' + 3y' + 2y = 5e^x + \sin x. \tag{1}
+\]
+Corresponding homogeneous equation:
+\[
+y'' + 3y' + 2y = 0. \tag{2}
+\]
+<em>Auxiliary equation:</em>
+\[
+m^2 + 3m + 2 = 0 \implies (m + 1)(m + 2) = 0 \quad \therefore\; m = -1, -2.
+\]
+<em>Complementary function:</em> $y_c = c_1 e^{-x} + c_2 e^{-2x}$.
+
+The non-homogeneous term $5e^x + \sin x$ is a linear combination of the UC functions $e^x, \sin x$.
+
+Corresponding UC sets of these UC functions are:
+\[
+S_1 = \{e^x\}, \qquad S_2 = \{\sin x, \cos x\}.
+\]
+
+
+
+
+Let
+\[
+y_p = Ae^x + B\sin x + C\cos x
+\]
+be the particular integral of (1). Now,
+$$\begin{aligned}
+y_p'  &amp;= Ae^x + B\cos x - C\sin x, \\
+y_p'' &amp;= Ae^x - B\sin x - C\cos x.
+\end{aligned}$$
+Substituting $y_p, y_p', y_p''$ in (1), we get
+$$\begin{aligned}
+&amp;Ae^x - B\sin x - C\cos x \\
+&amp;\quad + 3Ae^x - 3C\sin x + 3B\cos x \\
+&amp;\quad + 2Ae^x + 2B\sin x + 2C\cos x = 5e^x + \sin x
+\end{aligned}$$
+\[
+\implies 6Ae^x + (B - 3C)\sin x + (3B + C)\cos x = 5e^x + \sin x.
+\]
+Equating the coefficients of like terms, we get
+\[
+\begin{array}{c|c|c}
+6A = 5 &amp; B - 3C = 1 \quad \text{(3)} &amp; 3B + C = 0 \quad \text{(4)} \\
+A = \dfrac{5}{6} &amp; &amp;
+\end{array}
+\]
+From (3) and (4), $B = \dfrac{1}{10}$, $C = -\dfrac{3}{10}$.
+\[
+\therefore\quad y_p = \frac{5}{6}e^x + \frac{1}{10}\sin x - \frac{3}{10}\cos x.
+\]
+<strong>General solution of (1):</strong>
+\[
+y = c_1 e^{-x} + c_2 e^{-2x} + \frac{5}{6}e^x + \frac{1}{10}\sin x - \frac{3}{10}\cos x,
+\]
+where $c_1, c_2$ are arbitrary constants.</div>
+        </section><section id="singular-solution" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Singular Solution</span><a class="sec-link" href="#singular-solution" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> A solution of a differential equation without involving any arbitrary constant and which is, in general, not a particular case of the general solution is called a <strong>singular solution</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> Solve the differential equation $y = px + \dfrac{1}{p}$.
+
+<strong>Solution.</strong>
+\[
+y = px + \frac{1}{p} \tag{1}
+\]
+Differentiating with respect to $x$,
+$$\begin{aligned}
+\frac{dy}{dx} &amp;= p + x\frac{dp}{dx} - \frac{1}{p^2}\frac{dp}{dx} \\
+\implies \left[x - \frac{1}{p^2}\right]\frac{dp}{dx} &amp;= 0.
+\end{aligned}$$
+Thus either
+\[
+\begin{array}{c|c}
+\dfrac{dp}{dx} = 0 &amp; x - \dfrac{1}{p^2} = 0 \\[0.8em]
+\implies p = c \quad \text{(2)} &amp; \implies p^2 = \dfrac{1}{x} \\[0.8em]
+&amp; \implies p = \dfrac{1}{\sqrt{x}} \quad \text{(3)}
+\end{array}
+\]
+<strong>General solution:</strong>
+\[
+y = cx + \frac{1}{c}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes contain a slip writing $y = pc + \frac{1}{c}$; substituting $p = c$ into (1) gives $y = cx + \frac{1}{c}$.</span>
+
+Eliminating $p$ between (1) and (3),
+\[
+y = 2\sqrt{x} \implies y^2 = 4x. \tag{4}
+\]
+Equation (4) does not involve any arbitrary constant, yet it is a solution of (1). This solution is a <strong>singular solution</strong> of (1).</div>
+        </section><section id="envelope" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Envelope</span><a class="sec-link" href="#envelope" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> An <strong>envelope</strong> of a family of curves in the plane is a curve which is tangent to each member of the family at some point.</div>
+<ul class="note-list"><li>An envelope is the locus of the point of intersection of two consecutive curves of a family of curves.</li><li>A point on the envelope can be thought of as the intersection of two adjacent curves.</li></ul>
+        </section><section id="equation-of-envelope" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Equation of Envelope</span><a class="sec-link" href="#equation-of-envelope" aria-label="Link to this section">#</a></h3>
+          <p>Let $f(x, y, \alpha) = 0$ and $f(x, y, \alpha + h) = 0$ be two consecutive curves. At the point of intersection,
+$$\begin{aligned}
+f(x, y, \alpha) &amp;= f(x, y, \alpha + h) \\
+\implies f(x, y, \alpha) - f(x, y, \alpha + h) &amp;= 0 \\
+\implies \frac{f(x, y, \alpha) - f(x, y, \alpha + h)}{h} &amp;= 0 \\
+\implies \lim_{h \to 0} \frac{f(x, y, \alpha) - f(x, y, \alpha + h)}{h} &amp;= 0 \\
+\implies \frac{\partial f}{\partial \alpha} &amp;= 0.
+\end{aligned}$$
+So we can obtain the equation of the envelope of the given family $f(x, y, \alpha) = 0$ by eliminating $\alpha$ from $\dfrac{\partial f}{\partial \alpha} = 0$ and $f(x, y, \alpha) = 0$.</p>
+<div class="thm-box"><strong>Example.</strong> Find the equation of the envelope of $x\cos\alpha + y\sin\alpha = p$, where $\alpha$ is a parameter.
+
+<strong>Solution.</strong>
+\begin{align*}
+f(x, y, \alpha) &amp;= x\cos\alpha + y\sin\alpha - p = 0, \tag{1}\\
+\frac{\partial f}{\partial \alpha} &amp;= -x\sin\alpha + y\cos\alpha = 0. \tag{2}
+\end{align*}
+By $\sin\alpha \times (1) + \cos\alpha \times (2)$, we get
+\[
+y = p\sin\alpha. \tag{3}
+\]
+Similarly (by $\cos\alpha \times (1) - \sin\alpha \times (2)$),
+\[
+x = p\cos\alpha. \tag{4}
+\]
+From (3) and (4),
+\[
+\frac{x^2}{p^2} + \frac{y^2}{p^2} = 1 \implies x^2 + y^2 = p^2.
+\]
+
+
+
+Therefore, the equation of the envelope is $x^2 + y^2 = p^2$.</div>
+        </section><section id="loci-occurring-in-the-discriminant-relation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Loci Occurring in the Discriminant Relation</span><a class="sec-link" href="#loci-occurring-in-the-discriminant-relation" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="a-texorpdfstring-c" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">(A) $c$</span><a class="sec-link" href="#a-texorpdfstring-c" aria-label="Link to this section">#</a></h3>
+          <p>c-Discriminant</p>
+<p>If two or more branches of a curve pass through a point, this point is a <strong>node</strong> or <strong>cusp</strong> according as the tangents at this point for the branches of the curve are distinct or coincident.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-equations-iv-sem-iii-cbcs_fig1.svg" alt="Figure 1 in Differential Equations IV" width="231" height="111" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/differential-equations-iv-sem-iii-cbcs_fig2.svg" alt="Figure 2 in Differential Equations IV" width="230" height="92" loading="lazy" decoding="async"></figure><p>The locus of nodes is a <strong>nodal locus</strong> (or <strong>node-locus</strong>), and the locus of cusps is a <strong>cusp-locus</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-equations-iv-sem-iii-cbcs_fig3.svg" alt="Figure 3 in Differential Equations IV" width="225" height="137" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/differential-equations-iv-sem-iii-cbcs_fig4.svg" alt="Figure 4 in Differential Equations IV" width="448" height="62" loading="lazy" decoding="async"></figure><p>The $c$-discriminant relation may contain:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> the envelope,</li><li><strong>(ii)</strong> the node-locus squared,</li><li><strong>(iii)</strong> the cusp-locus cubed.</li></ol>
+        </section><section id="b-texorpdfstring-p" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">(B) $p$</span><a class="sec-link" href="#b-texorpdfstring-p" aria-label="Link to this section">#</a></h3>
+          <p>p-Discriminant</p>
+<p>Let $f(x, y, p) = 0$ be the given differential equation. We get the $p$-discriminant relation by eliminating $p$ from $f(x, y, p) = 0$ and $\dfrac{\partial f}{\partial p} = 0$.</p>
+<h4 class="note-h4">Tac-locus</h4>
+<p>Consider a system of circles, all of equal radius, whose centres lie on a straight line. The line of centres is the locus of the point of contact of pairs of circles, which is called a <strong>tac-locus</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-equations-iv-sem-iii-cbcs_fig5.svg" alt="Figure 5 in Differential Equations IV" width="348" height="98" loading="lazy" decoding="async"></figure><p>The $p$-discriminant relation may contain:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> the envelope,</li><li><strong>(ii)</strong> the tac-locus squared,</li><li><strong>(iii)</strong> the cusp-locus.</li></ol>
+<p>Use the symbols $E, N, T$, and $C$ for envelope, node-locus, tac-locus, and cusp-locus, respectively. Then:
+$$\begin{aligned}
+c\text{-discriminant relation:} &amp;\quad EN^2 C^3 = 0, \\
+p\text{-discriminant relation:} &amp;\quad ET^2 C = 0.
+\end{aligned}$$</p>
+<p>The singular solution, i.e., the envelope, is obtained as the common factor from the $c$- and $p$-discriminant relations. It must also satisfy the differential equation.</p>
+        </section>

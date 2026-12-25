@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Continuity Part II · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Continuity Part II: typed notes for Visva-Bharati B.Sc. CBCS · Semester III, with maths and figures. Covers Uniform Continuity, Extension &amp; Continuous Extension, Lipschitz Function.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/continuity-part-ii-sem-iii-cbcs/">
+<meta property="og:title" content="Continuity Part II · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Continuity Part II: typed notes for Visva-Bharati B.Sc. CBCS · Semester III, with maths and figures. Covers Uniform Continuity, Extension &amp; Continuous Extension, Lipschitz Function.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/continuity-part-ii-sem-iii-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Continuity Part II · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Continuity Part II", "url": "https://vbmath.pages.dev/notes/continuity-part-ii-sem-iii-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Real analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="continuity-part-ii-sem-iii-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=3">B.Sc. CBCS · Semester III</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(3)</span></summary><ol><li class="toc-l2"><a href="#uniform-continuity"><span class="toc-num">1</span><span>Uniform Continuity</span></a></li><li class="toc-l2"><a href="#extension-continuous-extension"><span class="toc-num">2</span><span>Extension &amp; Continuous Extension</span></a></li><li class="toc-l2"><a href="#lipschitz-function"><span class="toc-num">3</span><span>Lipschitz Function</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester III · Real analysis</div>
+<h1>Continuity Part II</h1>
+<p class="note-meta">3 sections · about 22 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1aYiNC6909xQJMmdNySitVayR40QNPgTn/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=3#nep.mjma05.u1">MJMA05 (Unit I) · Analysis III (Continuity, Series, Riemann Integral, BV, Improper Integrals)</a></div></div>
+</header>
+<div class="note-body">
+<section id="uniform-continuity" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Uniform Continuity</span><a class="sec-link" href="#uniform-continuity" aria-label="Link to this section">#</a></h2>
+          <p> Continuity (Part II)<br>
+     Visva-Bharati University — B.Sc. Semester III (CBCS) Analysis</p>
+
+<div class="thm-box"><strong>Theorem.</strong> Let $f : [a,b] \to \mathbb{R}$ be injective on $[a,b]$ and continuous on $[a,b]$, then $f$ is strictly monotone on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ is injective on $[a,b]$, then $f(a) \neq f(b)$.
+
+ 
+ <u><strong>Case-I:</strong></u> $f(a) &lt; f(b)$. Take $x_1 \in [a,b]$ then we prove that $f(a) &lt; f(x_1) &lt; f(b)$. If not, then either $f(a) &lt; f(b) &lt; f(x_1)$ or $f(x_1) &lt; f(a) &lt; f(b)$.
+
+Now if $f(a) &lt; f(b) &lt; f(x_1)$, consider the closed interval $[a, x_1]$, then $f$ is continuous on $[a, x_1]$. By IVT, $\exists\, x' \in (a, x_1)$ such that $f(x') = f(a)$,<span class="ednote"><span class="ednote-lbl">Note:</span> Note: in the handwritten manuscript this reads $f(x') = f(a)$; strictly, since $f(a) &lt; f(b) &lt; f(x_1)$, IVT yields $x' \in (a, x_1)$ such that $f(x') = f(b)$.</span> a contradiction to the fact that $f$ is injective.
+
+Again if $f(x_1) &lt; f(a) &lt; f(b)$, consider the interval $[x_1, b]$, then $f$ is continuous on $[x_1, b]$. By IVT, $\exists\, x'' \in (x_1, b)$ such that $f(x'') = f(a)$, a contradiction to the fact that $f$ is injective on $[a,b]$.
+
+
+So, $f(a) &lt; f(x_1) &lt; f(b)$.
+
+Now take $x_2 \in [a,b]$ such that $a &lt; x_1 &lt; x_2 &lt; b$. Now for $a &lt; x_1 &lt; x_2$, we have $f(a) &lt; f(x_1) &lt; f(x_2)$ and for $x_1 &lt; x_2 &lt; b$, we have $f(x_1) &lt; f(x_2) &lt; f(b)$. So, we get $f(a) &lt; f(x_1) &lt; f(x_2) &lt; f(b)$. Then $f$ is strictly increasing on $[a,b]$.
+
+ 
+ <u><strong>Case-II:</strong></u> $f(a) &gt; f(b)$. Take $y_1 \in [a,b]$ then we prove that $f(a) &gt; f(y_1) &gt; f(b)$. If not, then either $f(a) &gt; f(b) &gt; f(y_1)$ or $f(y_1) &gt; f(a) &gt; f(b)$.
+
+Now suppose, $f(a) &gt; f(b) &gt; f(y_1)$. Consider the closed interval $[y_1, a]$,<span class="ednote"><span class="ednote-lbl">Note:</span> Note: in the handwritten manuscript the interval is written $[y_1, a]$; since $y_1 \in (a,b)$, the ordered closed interval is $[a, y_1]$.</span> then $f$ is continuous on $[y_1, a]$. By IVT, $\exists\, y' \in (y_1, a)$ such that $f(b) = f(y')$, a contradiction to the fact that $f$ is injective.
+
+Again if $f(y_1) &gt; f(a) &gt; f(b)$. Consider the closed interval $[y_1, b]$. Then by IVT, $\exists\, y'' \in (y_1, b)$ such that $f(a) = f(y'')$, a contradiction to the fact that $f$ is injective. So, $f(a) &gt; f(y_1) &gt; f(b)$ for any $y_1 \in [a,b]$.
+
+Now take $y_2 \in [a,b]$ such that $a &lt; y_1 &lt; y_2 &lt; b$. Now for $a &lt; y_1 &lt; y_2$, we have $f(a) &gt; f(y_1) &gt; f(y_2)$ &amp; for $y_1 &lt; y_2 &lt; b$, we have $f(y_1) &gt; f(y_2) &gt; f(b)$. So, we get $f(a) &gt; f(y_1) &gt; f(y_2) &gt; f(b)$. Then, $f$ is strictly monotone decreasing on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $I$ be any interval and $f : I \to \mathbb{R}$ be continuous and injective on $I$, then $f$ is strictly monotone on $I$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $r, s \in I$ with $r &lt; s$. Then $f(r) \neq f(s)$ since $f$ is injective.
+
+ 
+ <u><strong>Case-I:</strong></u> $f(r) &lt; f(s)$. Take $c, d \in I$ be arbitrary with $c &lt; d$. Let $a = \min\{r, c\}$ and $b = \max\{d, s\}$.<span class="ednote"><span class="ednote-lbl">Note:</span> Note: to guarantee $r, s, c, d \in [a,b]$ in all orderings, one takes $a = \min\{r, c\}$ and $b = \max\{s, d\}$, which equals $\max\{d, s\}$.</span>
+
+Then consider the closed interval $[a,b] \subset I$. Now $r, s, c, d \in [a,b]$. By the previous theorem, $f$ is strictly monotone on $[a,b]$. Again for $r &lt; s$, $f(r) &lt; f(s)$ and $r, s \in [a,b]$, then obviously $f$ is strictly increasing on $[a,b]$. Since $c, d \in [a,b]$, then $f(c) &lt; f(d)$. Then $f$ is strictly increasing on $I$.
+
+ 
+ <u><strong>Case-II:</strong></u> $f(r) &gt; f(s)$. Similarly we can find the closed interval $[a,b] \subset I$. Then $f$ is strictly monotone on $[a,b]$. For $r &lt; s$, $f(s) &lt; f(r)$, then obviously $f$ is strictly decreasing on $[a,b]$. Since $c, d \in [a,b]$, then $f(c) &gt; f(d)$. Then $f$ is strictly decreasing on $I$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : I = [a,b] \to \mathbb{R}$ be continuous on the closed bounded interval $[a,b]$ and strictly monotone on $I = [a,b]$. Then $\exists$ an inverse function $g : J \to \mathbb{R}$ where $J = f(I)$ such that
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $g$ is strictly monotone on $J$,</li><li><strong>(ii)</strong> $g$ is continuous on $J$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <u><strong>Case-I:</strong></u> $f$ is strictly increasing.
+
+Since $f$ is continuous on $I = [a,b]$, then $f$ is bounded on $[a,b]$ and $f$ attains its bounds. Since $f$ is strictly monotone increasing then
+\[
+f(b) = \sup_{x \in I} f(x) \quad \&amp; \quad f(a) = \inf_{x \in I} f(x).
+\]
+So $J = f(I) = [f(a), f(b)]$. Since $f$ is strictly increasing on $I$, then for $a \le x_1 &lt; x_2 \le b$, we have $f(x_1) &lt; f(x_2)$, so $x_1 \neq x_2 \implies f(x_1) \neq f(x_2)$, i.e., $f$ is injective on $I$. Also since $J = f(I)$, $f$ is surjective. Therefore $f$ is bijective and hence there exists an inverse function $g : J \to I$ such that for $x \in I$ and $f(x) = y$, $g(y) = x$ where $y \in J$.
+
+Let $y_1, y_2 \in J$. Then there are $x_1, x_2 \in I$ such that $f(x_1) = y_1$ &amp; $f(x_2) = y_2$.
+
+Suppose $y_1 &lt; y_2$:
+$$\begin{aligned}
+y_1 &lt; y_2 &amp;\implies f(x_1) &lt; f(x_2) \\
+&amp;\implies x_1 &lt; x_2 \qquad [\because f \text{ is strictly increasing}] \\
+&amp;\implies g(y_1) &lt; g(y_2).
+\end{aligned}$$
+Then, $g$ is strictly increasing on $J$.
+
+
+Let $d \in J$ be arbitrary. Let $\{y_n\}$ be a sequence converging to $d$, where $d = f(c)$ for some $c \in I$, and $f(x_n) = y_n$ $\forall\, n$. Then we have a sequence $\{x_n\}$ in $I$. Since $x_n \in I$ $\forall\, n$, then $\{x_n\}$ is bounded. By Bolzano–Weierstrass theorem $\{x_n\}$ has a convergent subsequence $\{x_{n_k}\}$ which converges to $l$ (say). Since $f$ is continuous at $l$ then $\{f(x_{n_k})\}$ converges to $f(l)$.
+
+Now,
+$$\begin{aligned}
+f(l) = \lim_{k \to \infty} f(x_{n_k}) = \lim_{k \to \infty} y_{n_k} = d = f(c)
+&amp;\implies f(l) = f(c) \\
+&amp;\implies l = c \qquad [\because f \text{ is injective}].
+\end{aligned}$$
+That is, every [convergent] subsequence of $\{x_n\}$ converges to $c$.
+
+Then,
+\[
+\varlimsup_{n \to \infty} x_n = \varliminf_{n \to \infty} x_n = c.
+\]
+i.e.,
+\[
+\lim_{n \to \infty} x_n = c \implies \lim_{n \to \infty} g(y_n) = g(d).
+\]
+Hence, $g$ is continuous at $d \in J$. Since $d$ is arbitrary, then $g$ is continuous on $J$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If an injection $f : [a,b] \to \mathbb{R}$ satisfies IVP on $[a,b]$, then $f$ is strictly monotone on $[a,b]$.</div>
+<div class="thm-box"><strong>Theorem.</strong> If $f : [a,b] \to \mathbb{R}$ be injective and satisfies IVP on $[a,b]$, then $f$ is continuous on $[a,b]$.</div><div class="thm-box"><strong>Definition.</strong> Let $I$ be any interval. Then $f : I \to \mathbb{R}$ is said to be <em>uniformly continuous</em> on $I$ if for any $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+|f(x) - f(y)| &lt; \varepsilon \quad \text{for all } x, y \in I \text{ satisfying } |x - y| &lt; \delta.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> $f : [1, \infty) \to \mathbb{R}$, by $f(x) = \dfrac{1}{x}$ is uniformly continuous on $[1, \infty)$.</div>
+<p> <strong>Solution:</strong> For $x, y \in [1, \infty)$,
+\[
+|f(x) - f(y)| = \left|\frac{1}{x} - \frac{1}{y}\right| = \frac{|x - y|}{|xy|} \le |x - y| &lt; \varepsilon \quad \text{if } |x - y| &lt; \varepsilon = \delta.
+\]
+Then for any $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that $|f(x) - f(y)| &lt; \varepsilon$ $\forall\, x, y \in [1, \infty)$ satisfying $|x - y| &lt; \delta$.</p>
+<p>Hence, $f$ is uniformly continuous on $[1, \infty)$.</p>
+<div class="thm-box"><strong>Example.</strong> $f(x) = \sin x$, $x \in \mathbb{R}$.</div>
+<p> <strong>Solution:</strong> For $x, y \in \mathbb{R}$,</p>
+<p>$$\begin{aligned}
+|f(x) - f(y)| &amp;= |\sin x - \sin y| \\
+&amp;= \left|2 \sin\frac{x-y}{2} \cos\frac{x+y}{2}\right| \\
+&amp;\le 2 \left|\sin\frac{x-y}{2}\right| \qquad [\because |\cos\theta| \le 1] \\
+&amp;\le 2 \left|\frac{x-y}{2}\right| \qquad [\because |\sin\theta| \le |\theta|\;\forall\,\theta \in \mathbb{R}] \\
+&amp;= |x - y| &lt; \varepsilon \quad \text{if } |x - y| &lt; \varepsilon = \delta.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Note: in the handwritten manuscript the justification is written $\sin\theta \le \theta\;\forall\,\theta\in\mathbb{R}$; strictly, $|\sin\theta| \le |\theta|\;\forall\,\theta\in\mathbb{R}$.</span>
+Then, $f(x) = \sin x$ is uniformly continuous on $\mathbb{R}$.</p>
+<div class="thm-box"><strong>Example.</strong> $f(x) = x^2$, $x \in \mathbb{R}$. Show that $f$ is uniformly continuous on any closed interval $[a,b]$; but $f$ is not so on $[a, \infty)$ where $a &gt; 0$.</div>
+<p> <strong>Solution:</strong> For $\varepsilon &gt; 0$, and for $x, y \in [a,b]$,
+\[
+|f(x) - f(y)| = |x^2 - y^2| = |x - y||x + y| \le 2b |x - y| &lt; \varepsilon \quad \text{if } |x - y| &lt; \frac{\varepsilon}{2|b|} = \delta.
+\]
+(Note: strictly, $|x + y| \le 2\max\{|a|, |b|\}$, so one may take $\delta = \frac{\varepsilon}{2\max\{|a|,|b|\}}$ when $a$ may be negative.)</p>
+<p>Then, $f$ is uniformly continuous on $[a,b]$.</p>
+<p>But if $x, y \in [a, \infty)$ then it is not possible to find a single $\delta$. It follows that $f$ is not uniformly continuous on $[a, \infty)$, $a &gt; 0$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $I$ be an interval and a function $f : I \to \mathbb{R}$ be uniformly continuous on $I$. Then $f$ is continuous on $I$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ is uniformly continuous on $I$, then for any $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+|f(x) - f(y)| &lt; \varepsilon \quad \forall\, x, y \in I \text{ satisfying } |x - y| &lt; \delta.
+\]
+Take $y = c \in I$, then
+\[
+|f(x) - f(c)| &lt; \varepsilon \quad \forall\, x \in I \text{ satisfying } |x - c| &lt; \delta.
+\]
+This proves that $f$ is continuous at $c$. Since $c$ is arbitrary, $f$ is continuous on $I$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $I = [a,b]$ be a closed and bounded interval and $f : I \to \mathbb{R}$ be continuous on $I$. Then $f$ is uniformly continuous on $I$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If possible, suppose $f$ is not uniformly continuous on $I$. Then $\exists\, \varepsilon_0 &gt; 0$ such that for any $\delta &gt; 0$ there are $x, y \in I$ such that $|x - y| &lt; \delta$ but $|f(x) - f(y)| \ge \varepsilon_0$.
+
+Take $\delta = 1$, then there are $x_1, y_1 \in I$ such that $|x_1 - y_1| &lt; 1$ but $|f(x_1) - f(y_1)| \ge \varepsilon_0$.
+
+Take $\delta = \frac{1}{2}$, then there are $x_2, y_2 \in I$ such that $|x_2 - y_2| &lt; \frac{1}{2}$ but $|f(x_2) - f(y_2)| \ge \varepsilon_0$.
+
+$\vdots$
+
+
+Take $\delta = \frac{1}{n}$, then there are $x_n, y_n \in I$ such that
+\[
+|x_n - y_n| &lt; \frac{1}{n} \quad \text{but} \quad |f(x_n) - f(y_n)| \ge \varepsilon_0.
+\]
+Then we get two sequences $\{x_n\}$ and $\{y_n\}$ in $I$. Since $x_n \in I$ $\forall\, n \in \mathbb{N}$, then $\{x_n\}$ is bounded. By Bolzano–Weierstrass theorem, $\exists$ a convergent subsequence $\{x_{n_k}\}$ of $\{x_n\}$ which converges to $l$ (say) $\in [a,b]$.
+
+Let $\{y_{n_k}\}$ be the [corresponding] subsequence of $\{y_n\}$.
+
+Now, $|x_{n_k} - y_{n_k}| &lt; \frac{1}{n_k}$ $\forall\, k \in \mathbb{N}$, but $|f(x_{n_k}) - f(y_{n_k})| \ge \varepsilon_0$.
+
+As $\frac{1}{n_k} \to 0$ as $k \to \infty$, then $y_{n_k} \to l$ as $k \to \infty$.
+
+Since $f$ is continuous at $l \in [a,b]$ then $\{f(x_{n_k})\}$ converges to $f(l)$ and $\{f(y_{n_k})\}$ also converges to $f(l)$.
+
+Then,
+\[
+\lim_{k \to \infty} [f(x_{n_k}) - f(y_{n_k})] = 0,
+\]
+a contradiction to the condition $|f(x_{n_k}) - f(y_{n_k})| \ge \varepsilon_0$.
+
+So, $f$ is uniformly continuous on $I$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $D \subset \mathbb{R}$ and $f : D \to \mathbb{R}$ be uniformly continuous on $D$. If $\{x_n\}$ be a Cauchy sequence in $D$, then $\{f(x_n)\}$ is a Cauchy sequence in $\mathbb{R}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f : D \to \mathbb{R}$ is uniformly continuous, then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+|f(x) - f(y)| &lt; \varepsilon \quad \forall\, x, y \in D \text{ satisfying } |x - y| &lt; \delta.
+\]
+Since $\{x_n\}$ is a Cauchy sequence, then for $\delta &gt; 0$, $\exists\, K \in \mathbb{N}$ such that
+\[
+|x_m - x_n| &lt; \delta \quad \forall\, m, n &gt; K.
+\]
+Now for all $m, n &gt; K$ we have $|f(x_m) - f(x_n)| &lt; \varepsilon$.
+
+This implies $\{f(x_n)\}$ is a Cauchy sequence. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $I$ be any bounded interval and $f : I \to \mathbb{R}$ be uniformly continuous on $I$. Then $f$ is bounded on $I$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If possible, suppose $f$ is not bounded on $I$. Then for any $n \in \mathbb{N}$, $\exists\, x_n \in I$ such that $|f(x_n)| &gt; n$. Thus we get a sequence $\{x_n\}$ in $I$. Since $I$ is a bounded interval then $\{x_n\}$ is bounded. By Bolzano–Weierstrass theorem $\exists$ a convergent subsequence $\{x_{n_k}\}$ of $\{x_n\}$. Since $\{x_{n_k}\}$ is convergent then it is a Cauchy sequence. Again since $f$ is uniformly continuous on $I$, then $\{f(x_{n_k})\}$ is a Cauchy sequence in $\mathbb{R}$.
+
+But $|f(x_{n_k})| &gt; n_k &gt; k$ and this shows that $\{f(x_{n_k})\}$ cannot be a Cauchy sequence, a contradiction. So, $f$ is bounded on $I$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> <ol class="note-list custom-list"><li><strong>(i)</strong> If $I$ be a bounded interval and $f : I \to \mathbb{R}$ be continuous on $I$, then $f$ may not be bounded on $I$. For example, let $f(x) = \frac{1}{x}$, $x \in (0,1)$. Then $f$ is continuous on $(0,1)$ but $f$ is not bounded on $(0,1)$.</li><li><strong>(ii)</strong> If $I$ be a bounded interval and $f$ is bounded and continuous on $I$, then $f$ may not be uniformly continuous on $I$. For example, let $f(x) = \sin\frac{1}{x}$, $x \in (0,1)$. Then $f$ is continuous and bounded on $(0,1)$, but $f$ is not uniformly continuous on $(0,1)$.</li></ol></div>
+<p> <strong>$\ast$ Show that $f(x) = \sin\dfrac{1}{x}$, $x \in (0,1)$ is not uniformly continuous on $I$.</strong></p>
+<p> <strong>Solution:</strong> Take a sequence $\{x_n\}$ in $(0,1)$ by $x_n = \dfrac{2}{n\pi}$, then $x_n \to 0$ as $n \to \infty$, i.e., $\{x_n\}$ is a Cauchy sequence in $(0,1)$. Now, $f(x_n) = \sin\dfrac{n\pi}{2}$. The sequence $\{f(x_n)\} = \{1, 0, -1, 0, \dots\}$. Then $\{f(x_n)\}$ is not a Cauchy sequence. Therefore,</p>
+<p>$f$ is not uniformly continuous on $(0,1)$.</p>
+<div class="thm-box"><strong>Note.</strong> Show that a function continuous on an open interval may not be uniformly continuous on that interval.</div>
+<p> <strong>Solution:</strong> Take $f(x) = \dfrac{1}{x}$, $x \in (0,1)$. Then $f$ is continuous on $(0,1)$.</p>
+<p>Take a sequence $\{x_n\}$ in $(0,1)$ by $x_n = \dfrac{1}{n+1}$. Then $\{x_n\}$ is a Cauchy sequence in $(0,1)$. Now, $f(x_n) = (n+1)$. Then $\{f(x_n)\}$ is not a Cauchy sequence. Hence, $f$ is not uniformly continuous on $(0,1)$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $f$ be continuous on an open bounded interval $(a,b)$. Then $f$ is uniformly continuous on $(a,b)$ if and only if $\lim_{x \to a+} f(x)$ and $\lim_{x \to b-} f(x)$ exist finitely.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First suppose that $f$ is continuous on $(a,b)$ &amp; $\lim_{x \to a+} f(x)$ and $\lim_{x \to b-} f(x)$ exist finitely. Define a function $g : [a,b] \to \mathbb{R}$ by
+\[
+g(x) = \begin{cases}
+l &amp; \text{if } x = a, \\
+f(x) &amp; \text{if } x \in (a,b), \\
+m &amp; \text{if } x = b,
+\end{cases}
+\]
+where $l = \lim_{x \to a+} f(x)$ &amp; $m = \lim_{x \to b-} f(x)$.
+
+Now,
+\[
+\lim_{x \to a+} g(x) = \lim_{x \to a+} f(x) = l = g(a)
+\]
+and
+\[
+\lim_{x \to b-} g(x) = \lim_{x \to b-} f(x) = m = g(b).
+\]
+Then $g$ is right continuous at $a$ and left continuous at $b$.
+
+Since $f(x) = g(x)$ $\forall\, x \in (a,b)$ and $f$ is continuous on $(a,b)$, then $g$ is continuous on $[a,b]$ and so $g$ is uniformly continuous on $[a,b]$. Again, $(a,b) \subset [a,b]$, then $g$ is uniformly continuous on $(a,b)$. Since $f(x) = g(x)$ $\forall\, x \in (a,b)$, so $f$ is uniformly continuous on $(a,b)$.
+
+ 
+Conversely suppose $f$ is uniformly continuous on $(a,b)$.
+
+Let $\{x_n\}$ be a sequence in $(a,b)$ converging to $a$. Then $\{x_n\}$ is a Cauchy sequence in $(a,b)$. Since $f$ is uniformly continuous on $(a,b)$, then $\{f(x_n)\}$ is a Cauchy sequence. Let $\lim_{n \to \infty} f(x_n) = l$.
+
+Let $\{y_n\}$ be another sequence in $(a,b)$ converging to $a$. Then $\{f(y_n)\}$ is also a Cauchy sequence.
+
+Since $f$ is uniformly continuous on $(a,b)$, then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that $|f(x) - f(y)| &lt; \frac{\varepsilon}{2}$ (written $\varepsilon$ in the first line of the manuscript, then $\frac{\varepsilon}{2}$ below) for $x, y \in (a,b)$ with $|x - y| &lt; \delta$. Again $\lim_{n \to \infty} f(x_n) = l$, then for $\varepsilon &gt; 0$, $\exists\, m_1 \in \mathbb{N}$ such that $|f(x_n) - l| &lt; \frac{\varepsilon}{2}$ $\forall\, n \ge m_1$. Again $\{x_n - y_n\} \to 0$ as $n \to \infty$. Then for $\delta &gt; 0$, $\exists\, m_2 \in \mathbb{N}$
+
+such that $|x_n - y_n| &lt; \delta$ $\forall\, n \ge m_2$.
+
+Take $m = \max\{m_1, m_2\}$.
+$$\begin{aligned}
+|f(y_n) - l| &amp;= |f(y_n) - f(x_n) + f(x_n) - l| \\
+&amp;\le |f(x_n) - f(y_n)| + |f(x_n) - l| \\
+&amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad \forall\, n \ge m.
+\end{aligned}$$
+\[
+\implies \lim_{n \to \infty} f(y_n) = l.
+\]
+So for every sequence $\{x_n\}$ converging to $a$, $\{f(x_n)\}$ converges to $l$. Then,
+\[
+\lim_{x \to a+} f(x) = l.
+\]
+
+Again suppose $\{\alpha_n\}$ be a sequence in $(a,b)$ converging to $b$. Then $\{f(\alpha_n)\}$ is a Cauchy sequence. Let $\lim_{n \to \infty} f(\alpha_n) = m$. Then for $\varepsilon &gt; 0$, $\exists\, n_1 \in \mathbb{N}$ such that $|f(\alpha_n) - m| &lt; \frac{\varepsilon}{2}$ $\forall\, n \ge n_1$. Let $\{\beta_n\}$ be another sequence in $(a,b)$ converging to $b$. Then $\{f(\beta_n)\}$ is a Cauchy sequence. Now $\lim_{n \to \infty} |\alpha_n - \beta_n| = 0$. Then for $\delta &gt; 0$, $\exists\, n_2 \in \mathbb{N}$ such that $|\alpha_n - \beta_n| &lt; \delta$ $\forall\, n \ge n_2$. Take $n_0 = \max\{n_1, n_2\}$. Again $f$ is uniformly continuous on $(a,b)$. Then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that $|f(x_1) - f(x_2)| &lt; \frac{\varepsilon}{2}$ $\forall\, x_1, x_2 \in (a,b)$
+
+with $|x_1 - x_2| &lt; \delta$. Then for $\alpha_n, \beta_n \in (a,b)$ with $|\alpha_n - \beta_n| &lt; \delta$, $|f(\alpha_n) - f(\beta_n)| &lt; \frac{\varepsilon}{2}$.
+
+Now,
+$$\begin{aligned}
+|f(\beta_n) - m| &amp;= |f(\beta_n) - f(\alpha_n) + f(\alpha_n) - m| \\
+&amp;\le |f(\alpha_n) - f(\beta_n)| + |f(\alpha_n) - m| \\
+&amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad \forall\, n \ge n_0.
+\end{aligned}$$
+\[
+\implies \lim_{n \to \infty} f(\beta_n) = m.
+\]
+Then for every sequence $\{\alpha_n\}$ in $(a,b)$ converging to $b$, $\{f(\alpha_n)\}$ converges to $m$. Then
+\[
+\lim_{x \to b-} f(x) = m.
+\]
+Thus, $\lim_{x \to a+} f(x)$ &amp; $\lim_{x \to b-} f(x)$ exist finitely. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $f : [0, \infty) \to \mathbb{R}$ be continuous and $\lim_{x \to \infty} f(x) = 0$, then $f$ is uniformly continuous on $[0, \infty)$.</div>
+<p> <strong>Solution:</strong> $\lim_{x \to \infty} f(x) = 0$. Then for any $\varepsilon &gt; 0$, $\exists\, p &gt; 0$ such that
+$$
+|f(x)| &lt; \frac{\varepsilon}{2} \quad \forall\, x \ge p.
+$$</p>
+<p>$p \in [0, \infty)$, then $f$ is continuous at $p$. Then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+$$
+|f(x) - f(p)| &lt; \frac{\varepsilon}{2} \quad \forall\, x \in [0, \infty) \text{ satisfying } |x - p| &lt; \delta.
+$$
+Consider the closed interval $[0, p]$. Then $f$ is uniformly continuous on $[0, p]$. Then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ (taking the minimum of the $\delta$'s from <span class="eqref">(ex lim0 2)</span> and <span class="eqref">(ex lim0 3)</span>) such that
+$$
+|f(x_1) - f(x_2)| &lt; \varepsilon \quad \forall\, x_1, x_2 \in [0, p] \text{ satisfying } |x_1 - x_2| &lt; \delta.
+$$
+Let $a, b \in [0, \infty)$ with $|a - b| &lt; \delta$.</p>
+<p> 
+ <u><strong>Case-I:</strong></u> $a, b \in [0, p]$ and $|a - b| &lt; \delta$. This implies $|f(a) - f(b)| &lt; \varepsilon$ (from <span class="eqref">(ex lim0 3)</span>).</p>
+<p> 
+ <u><strong>Case-II:</strong></u> Let $a \in [0, p]$ &amp; $b \in [p, \infty)$. Now, $|a - b| &lt; \delta$, then $|a - p| &lt; \delta$ &amp; $|b - p| &lt; \delta$.</p>
+<p>Now,
+$$\begin{aligned}
+|f(a) - f(b)| &amp;= |f(a) - f(p) + f(p) - f(b)| \\
+&amp;\le |f(a) - f(p)| + |f(p) - f(b)| \\
+&amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \qquad [\text{from \text{(ex lim0 2)}}] \\
+&amp;= \varepsilon.
+\end{aligned}$$</p>
+<p> 
+ <u><strong>Case-III:</strong></u> Let $a, b \in [p, \infty)$. Then $a, b \ge p$. Then from <span class="eqref">(ex lim0 1)</span>, $|f(a)| &lt; \frac{\varepsilon}{2}$ &amp; $|f(b)| &lt; \frac{\varepsilon}{2}$.<span class="ednote"><span class="ednote-lbl">Note:</span> Note: in the handwritten manuscript this line has the inequality sign reversed as $|f(a)| &gt; \frac{\varepsilon}{2}$ &amp; $|f(b)| &gt; \frac{\varepsilon}{2}$, a slip from equation <span class="eqref">(ex lim0 1)</span>.</span></p>
+<p>Now,
+\[
+|f(a) - f(b)| \le |f(a)| + |f(b)| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+So, for $a, b \in [0, \infty)$ with $|a - b| &lt; \delta$, we have</p>
+<p>$|f(a) - f(b)| &lt; \varepsilon$. Then $f$ is uniformly continuous on $[0, \infty)$.</p>
+<div class="thm-box"><strong>Example.</strong> Let $f : \mathbb{R} \to \mathbb{R}$ be continuous &amp; $f(x + y) = f(x) + f(y)$. Then $f$ is uniformly continuous on $\mathbb{R}$.</div>
+<p> <strong>Solution:</strong> Let $c \in \mathbb{R}$. Then $f$ is continuous at $c$. Then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\begin{align*}
+|f(c + h) - f(c)| &lt; \varepsilon &amp;\quad \text{whenever } |c + h - c| &lt; \delta,\; \text{i.e., } |h| &lt; \delta \\
+\text{i.e., } |f(c) + f(h) - f(c)| &lt; \varepsilon &amp;\quad \text{whenever } |h| &lt; \delta \\
+\text{i.e., } |f(h)| &lt; \varepsilon &amp;\quad \forall\, |h| &lt; \delta. \tag{1}
+\end{align*}
+Now,
+$$\begin{aligned}
+f(0 + 0) = f(0) &amp;\implies f(0) + f(0) = f(0) \\
+&amp;\implies 2f(0) - f(0) = 0 \implies f(0) = 0.
+\end{aligned}$$
+For $x \in \mathbb{R}$,
+$$\begin{aligned}
+f(0) = f(x + (-x)) &amp;\implies f(x) + f(-x) = 0 \\
+&amp;\implies f(-x) = -f(x).
+\end{aligned}$$
+Take $x_1, x_2 \in \mathbb{R}$ with $|x_1 - x_2| &lt; \delta$, then from (1),
+$$\begin{aligned}
+|f(x_1 - x_2)| &lt; \varepsilon &amp;\implies |f(x_1 + (-x_2))| &lt; \varepsilon \\
+&amp;\implies |f(x_1) - f(x_2)| &lt; \varepsilon.
+\end{aligned}$$</p>
+<p>Then $f$ is uniformly continuous on $\mathbb{R}$.</p>
+        </section><section id="extension-continuous-extension" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Extension &amp; Continuous Extension</span><a class="sec-link" href="#extension-continuous-extension" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Let $I$ be any interval, then $f : I \to \mathbb{R}$ is said to have an <em>extension</em> to $\mathbb{R}$ if $\exists$ a function $g : \mathbb{R} \to \mathbb{R}$ such that $f(x) = g(x)$ $\forall\, x \in I$.</div>
+<div class="thm-box"><strong>Definition.</strong> Let $I$ be any interval, then $f : I \to \mathbb{R}$ is said to have a <em>continuous extension</em> to $\mathbb{R}$ if $\exists$ a continuous function $g : \mathbb{R} \to \mathbb{R}$ such that $g\big|_I = f$, i.e., $f(x) = g(x)$ $\forall\, x \in I$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : (a,b) \to \mathbb{R}$ be continuous on an open &amp; bounded interval $(a,b)$. Then $f$ admits of a continuous extension to $\mathbb{R}$ if &amp; only if $f$ is uniformly continuous on $(a,b)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First suppose $f$ is uniformly continuous on $(a,b)$. Then $\lim_{x \to a+} f(x)$ &amp; $\lim_{x \to b-} f(x)$ exist finitely. Let $\lim_{x \to a+} f(x) = l$ &amp; $\lim_{x \to b-} f(x) = m$. Let us define a function $g : \mathbb{R} \to \mathbb{R}$ by
+\[
+g(x) = \begin{cases}
+l &amp; \text{if } x \le a, \\
+f(x) &amp; \text{if } x \in (a,b), \\
+m &amp; \text{if } x \ge b.
+\end{cases}
+\]
+Now,
+\[
+\lim_{x \to a+} g(x) = \lim_{x \to a+} f(x) = l = g(a)
+\quad \&amp; \quad
+\lim_{x \to b-} g(x) = \lim_{x \to b-} f(x) = m = g(b).
+\]
+Then $g$ is continuous at $a$ &amp; continuous at $b$. Hence $g$ is continuous on $[a,b]$ and so $g$ is
+
+continuous on $\mathbb{R}$ since $g$ is continuous on $(-\infty, a)$ &amp; $(b, \infty)$.
+
+Then $\exists$ a continuous function $g : \mathbb{R} \to \mathbb{R}$ such that $f(x) = g(x)$ $\forall\, x \in (a,b)$. Then $f$ admits of a continuous extension to $\mathbb{R}$.
+
+ 
+Conversely suppose $f$ admits of a continuous extension to $\mathbb{R}$ and $g$ be a continuous extension of $f$ to $\mathbb{R}$. Then $g$ is continuous on $\mathbb{R}$ &amp; $f(x) = g(x)$ $\forall\, x \in (a,b)$. Then $g$ is continuous at $a$ &amp; $b$.
+
+Therefore $\lim_{x \to a+} g(x) = g(a)$ and $\lim_{x \to b-} g(x) = g(b)$.
+
+Since $f(x) = g(x)$ $\forall\, x \in (a,b)$, then
+\[
+g(a) = \lim_{x \to a+} g(x) = \lim_{x \to a+} f(x)
+\quad \text{and} \quad
+g(b) = \lim_{x \to b-} g(x) = \lim_{x \to b-} f(x).
+\]
+This shows that $\lim_{x \to a+} f(x)$ &amp; $\lim_{x \to b-} f(x)$ exist finitely and hence $f$ is uniformly continuous on $(a,b)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $f : \mathbb{R} \to \mathbb{R}$ be continuous &amp; periodic on $\mathbb{R}$. Prove that $f$ is uniformly continuous on $\mathbb{R}$.</div>
+<p> <strong>Solution:</strong> Let $f$ be periodic function on $\mathbb{R}$ with period $p$. Then $f(x + np) = f(x)$ $\forall\, n \in \mathbb{Z}$ and $\forall\, x \in \mathbb{R}$.</p>
+<p>Since $f$ is continuous on $\mathbb{R}$, it is continuous on $[-p, 2p]$ and therefore it is uniformly continuous on $[-p, 2p]$. Then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+$$
+|f(x) - f(y)| &lt; \varepsilon \quad \forall\, x, y \in [-p, 2p] \text{ with } |x - y| &lt; \delta, \text{ where } \delta &lt; p.
+$$
+Take $x_1, x_2 \in \mathbb{R}$ with $|x_1 - x_2| &lt; \delta$.</p>
+<p>Since $\frac{x_1}{p} \in \mathbb{R}$, then $\exists\, m \in \mathbb{Z}$ such that
+$$\begin{aligned}
+m \le \frac{x_1}{p} &lt; m + 1 &amp;\implies \text{i.e., } 0 \le x_1 - pm &lt; p. 
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+|x_1 - x_2| &lt; \delta &amp;\implies x_1 - \delta &lt; x_2 &lt; x_1 + \delta \\
+&amp;\implies x_1 - mp - \delta &lt; x_2 - mp &lt; x_1 - mp + \delta \\
+&amp;\implies -\delta &lt; x_2 - mp &lt; p + \delta \qquad [\text{by \text{(periodic 2)}}] \\
+&amp;\implies -p &lt; x_2 - mp &lt; 2p.
+\end{aligned}$$
+Then $x_2 - mp \in [-p, 2p]$. Similarly $x_1 - mp \in [-p, 2p]$.</p>
+<p>$|x_1 - x_2| &lt; \delta \implies |(x_1 - mp) - (x_2 - mp)| &lt; \delta$, where $x_1 - mp, x_2 - mp \in [-p, 2p]$, then
+\[
+|f(x_1 - mp) - f(x_2 - mp)| &lt; \varepsilon \implies |f(x_1) - f(x_2)| &lt; \varepsilon \qquad [\because f \text{ is periodic}].
+\]
+Thus for all $x_1, x_2 \in \mathbb{R}$ satisfying $|x_1 - x_2| &lt; \delta$, $|f(x_1) - f(x_2)| &lt; \varepsilon$. Then $f$ is uniformly continuous on $\mathbb{R}$.</p>
+        </section><section id="lipschitz-function" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Lipschitz Function</span><a class="sec-link" href="#lipschitz-function" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Let $I$ be any interval. A function $f : I \to \mathbb{R}$ is said to satisfy <em>Lipschitz Condition</em> on $I$, if $\exists$ a positive real number $\alpha$ such that
+\[
+|f(x_1) - f(x_2)| \le \alpha |x_1 - x_2| \quad \text{for any } x_1, x_2 \in I.
+\]
+In this case, $f$ is said to be a <em>Lipschitz function</em> on $I$ and $\alpha$ is known as <em>Lipschitz constant</em>.</div>
+<div class="thm-box"><strong>Example.</strong> Let $f(x) = x^2$, $x \in [0, 2]$. Then for any $x_1, x_2 \in [0, 2]$,
+\[
+|f(x_1) - f(x_2)| = |x_1^2 - x_2^2| \le 4|x_1 - x_2|.
+\]
+Therefore, $f$ satisfies Lipschitz Condition on $[0, 2]$ with Lipschitz constant $4$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $I \subset \mathbb{R}$ be any interval. Let $f : I \to \mathbb{R}$ be a Lipschitz function, then $f$ is uniformly continuous on $I$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f$ satisfies Lipschitz Condition. Then $\exists$ a positive real number $\alpha$ such that
+\[
+|f(x_1) - f(x_2)| \le \alpha |x_1 - x_2| \quad \forall\, x_1, x_2 \in I.
+\]
+Now, $|f(x_1) - f(x_2)| &lt; \varepsilon$ $\forall\, x_1, x_2 \in I$ satisfying $|x_1 - x_2| &lt; \dfrac{\varepsilon}{\alpha}$.
+
+This proves that $f$ is uniformly continuous on $I$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Darboux).</strong> Let $f : [a,b] \to \mathbb{R}$ be a differentiable function &amp; $f'(a) \neq f'(b)$. If $K$ is a real number between $f'(a)$ and $f'(b)$, then $\exists\, c \in (a,b)$ such that $f'(c) = K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality, assume
+\[
+f'(a) &lt; K &lt; f'(b).
+\]
+Define a function $g : [a,b] \to \mathbb{R}$ by
+\[
+g(x) = f(x) - Kx \quad \forall\, x \in [a,b].
+\]
+Now, $g'(x) = f'(x) - K$.
+
+Again $g$ is continuous on $[a,b]$, then $g$ attains the minimum value at a point $c \in [a,b]$.
+
+Now, $g'(a) = f'(a) - K &lt; 0$. This implies $g$ is decreasing at $a$. Then $\exists\, \delta &gt; 0$ such that $g(x) &lt; g(a)$ $\forall\, x \in [a,b]$ satisfying $a &lt; x &lt; a + \delta$. This shows that $g(a)$ is not the minimum value of $g$ on $[a,b]$.
+
+Again, $g'(b) = f'(b) - K &gt; 0$. This implies $g$ is increasing at $b$. Then $\exists\, \delta &gt; 0$ such that $g(x) &lt; g(b)$ $\forall\, x \in (b - \delta, b) \cap [a,b]$. This shows that $g(b)$ is not the minimum value of $g$ on $[a,b]$.
+
+Then, $c \neq a$ and $c \neq b$, i.e., $c \in (a,b)$.
+
+Now, we prove that $g'(c) = 0$.
+
+Suppose $g'(c) &gt; 0$, then $g$ is increasing at $c$.
+
+Then $\exists\, \delta &gt; 0$ such that $g(c) &gt; g(x)$ $\forall\, x \in (c - \delta, c) \cap [a,b]$. This shows that $g(c)$ is not the minimum value of $g$ on $[a,b]$.
+
+Then, $g'(c) \not&gt; 0$.
+
+Again if $g'(c) &lt; 0$, then $g$ is decreasing at $c$. Then $\exists\, \delta &gt; 0$ such that $g(x) &lt; g(c)$ $\forall\, x \in (c, c + \delta) \cap [a,b]$. This shows that $g(c)$ is not [the] minimum value of $g$ on $[a,b]$.
+
+Then $g'(c) \not&lt; 0$.
+
+So, $g'(c) = 0$, i.e., $f'(c) = K$ where $c \in (a,b)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> Darboux Theorem is the intermediate value property of a derived function $f'$ on $[a,b]$. Although a derived function $f'$ may not be [a] continuous function on $[a,b]$, the intermediate value property holds for a derived function.</div>
+<div class="thm-box"><strong>Example.</strong> Show that
+\[
+g(x) = \begin{cases}
+2x \sin\dfrac{1}{x^2} - \dfrac{2}{x} \cos\left(\dfrac{1}{x^2}\right) &amp; \text{if } x \neq 0, \\[0.8em]
+0 &amp; \text{if } x = 0
+\end{cases}
+\]
+satisfies IVP on $\mathbb{R}$.</div>
+<p> <strong>Solution:</strong> Let us consider the function
+\[
+f(x) = \begin{cases}
+x^2 \sin\dfrac{1}{x^2}, &amp; x \neq 0, \\[0.6em]
+0, &amp; x = 0.
+\end{cases}
+\]</p>
+<p>Now,
+\[
+f'(x) = \begin{cases}
+2x \sin\dfrac{1}{x^2} - \dfrac{2}{x} \cos\dfrac{1}{x^2}, &amp; x \neq 0, \\[0.8em]
+0 &amp; \text{if } x = 0
+\end{cases}
+\equiv g(x).
+\]
+Then $g$ is the derived function $f'$. Then by Darboux theorem, $g$ satisfies IVP, but $g$ is not continuous at $x = 0$.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

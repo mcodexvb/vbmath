@@ -63,7 +63,7 @@
     if (HASH) return "#" + r;
     if (r === "home") return "/";
     if (r.startsWith("preview-")) return "/preview/?paper=" + encodeURIComponent(r.slice(8));
-    const m = r.match(/^(paper|semester|preview|maker|papers|exams|people)-(.+)$/);
+    const m = r.match(/^(paper|semester|preview|maker|papers|exams|people|notes)-(.+)$/);
     return m ? `/${m[1]}/${m[2]}/` : `/${r}/`;
   }
   const routeParams = () => new URLSearchParams(HASH ? (location.hash.split("?")[1] || "") : location.search);
@@ -333,8 +333,8 @@
     topics: "Which topics come up most in Visva-Bharati mathematics exams? See every area, year by year.",
     scans: "Original scans of Visva-Bharati mathematics question papers from 2004 onwards, sorted by semester.",
     exams: "Previous papers of IIT JAM, CSIR-UGC NET, GATE, NBHM and TIFR, typed and searchable alongside the Visva-Bharati papers.",
-    notes: "Class notes from former students of the Department of Mathematics, Visva-Bharati, free to read.",
-    syllabus: "Visva-Bharati B.Sc. and M.Sc. Mathematics syllabi: NEP 2025, CBCS 2020 and 2017; NET and JAM syllabi.",
+    notes: "Typed class notes for Visva-Bharati B.Sc. and M.Sc. Mathematics, searchable by topic and linked to the syllabus.",
+    syllabus: "The Visva-Bharati B.Sc. (NEP 2025) and M.Sc. Mathematics syllabus unit by unit, linked to typed notes and past questions; official syllabus PDFs.",
     books: "Recommended mathematics textbooks by subject.", learn: "Video courses and useful websites for mathematics students.",
     people: "Faculty of the Department of Mathematics, Visva-Bharati.", guides: "Scholarships, admission, reaching Santiniketan, LaTeX and Ph.D. thesis submission at Visva-Bharati.",
     contribute: "Help VBMath grow: send a question paper, type questions, fix topic tags or share a solution.", about: "VBMath is a student-run archive of Visva-Bharati mathematics question papers, free for everyone.",
@@ -3732,103 +3732,319 @@
       "Find previous papers and syllabi for mathematics entrance tests and fellowships.",
       `<div class="resource-grid exam-grid">${cards.join("")}</div>`);
   }
-  function viewNotes() {
-    const symbols = {
-      "Numerical Analysis": I('<path d="M3 4v16h17M6 16l5-6 4 2 5-7"/><circle cx="11" cy="10" r="1"/><circle cx="15" cy="12" r="1"/>'),
-      "Continuum Mechanics": I('<path d="m3 8 15-4 3 13-15 4zM4.5 14.5l15-4M10.5 6l3 13"/>'),
-      "Mathematical Ecology": I('<path d="M20 4c-7 0-14 3-14 10a5 5 0 0 0 5 5c7 0 9-8 9-15ZM4 21l11-11"/>'),
-      "Mathematical Biology": I('<path d="M6 3c0 9 12 9 12 18M18 3c0 9-12 9-12 18M7 6h10M7 18h10M10 9h4M10 15h4"/>'),
-      "Dynamical Systems": I('<path d="M21 11c0-5-4-8-9-8S3 7 3 12s4 9 9 9 8-3 8-7-3-6-7-6-5 2-5 5 2 4 4 4 3-1 3-3M18 11h3v-3"/>'),
-      "Complex Analysis": I('<path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="7"/><path d="m12 12 5-5"/>'),
-      "Abstract Algebra": I('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>'),
-      "NET/GATE Notes": IC.stack,
-    };
-    const folder = I('<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>');
-    const notes = D.C.notes.items.map(([title, credit, url]) => `<article class="note-card">
-      <span class="note-symbol">${symbols[title] || IC.file}</span>
-      <h2>${esc(title)}</h2><p>${esc(credit)}</p>
-      <a class="note-open" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open notes for ${esc(title)} (new tab)">Open notes ${IC.ext}</a>
-    </article>`).join("");
-    const folders = Object.entries(D.C.notes.folders).map(([label, urls], group) => {
-      const semesters = urls.map((url, i) => ({
-        id: `class-notes-${group}-${i + 1}`,
-        name: "Semester " + (ROMAN[i + 1] || i + 1),
-        url,
-        items: D.C.notes.folderContents?.[url] || [],
-      }));
-      return `<section class="class-note-card">
-        <h3>${esc(label)}</h3>
-        <div class="class-note-tiles">
-          ${semesters.map(({id, name, items}) => `<button type="button" class="class-note-tile" id="${id}-tile" aria-expanded="false" aria-controls="${id}">
-            <span class="class-note-folder"><span class="class-note-sheet" aria-hidden="true"></span>
-              <span class="class-note-folder-face"><strong>${name}</strong><small>${items.length ? items.length + (items.length === 1 ? " folder" : " folders") : "Browse notes"}</small></span>
-            </span>
-          </button>`).join("")}
-        </div>
-        ${semesters.map(({id, name, url, items}) => `<section class="class-note-preview" id="${id}" aria-labelledby="${id}-heading" tabindex="-1" hidden>
-          <div class="class-note-preview-head"><h4 id="${id}-heading">${name}</h4>
-            <a href="${esc(url)}" target="_blank" rel="noopener">Open in Drive ${IC.ext}</a>
-            <button type="button" class="iconbtn class-note-close" aria-label="Close ${name}">${IC.x}</button>
-          </div>
-          ${items.length ? `<ul>${items.map(([title, link]) => `<li><a href="${esc(link)}" target="_blank" rel="noopener">${folder}<span>${esc(title)}</span>${IC.ext}</a></li>`).join("")}</ul>` :
-            '<p class="muted">Browse this semester’s notes in Drive.</p>'}
-        </section>`).join("")}
-      </section>`;
-    }).join("");
-    return page("Notes", "Notes", "Lecture notes shared by Visva-Bharati mathematics students and alumni.",
-      `<div class="note-grid">${notes}</div>
-      <section class="section"><div class="shead"><h2>Class-note folders</h2>${ext(D.C.forms.notes, "Upload your notes", "btn btn-ghost btn-sm")}</div>
-      <div class="class-note-grid">${folders}</div></section>`);
+  /* ---------- typed notes and the interactive syllabus ---------- */
+  let notesData, syllabusData;
+  const loadNotes = () => notesData ??= loadJSON("notes").then((d) => {
+    d.bySlug = new Map(d.notes.map((n) => [n.s, n]));
+    return d;
+  }).catch((e) => { notesData = null; throw e; });
+  const loadSyllabus = () => syllabusData ??= Promise.all([loadJSON("syllabus"), loadNotes()]).then(([d, nd]) => {
+    d.byId = new Map(d.units.map((u) => [u.id, u]));
+    d.notes = nd;
+    return d;
+  }).catch((e) => { syllabusData = null; throw e; });
+  const normCode = (code) => String(code || "").replace(/\((?:Unit|Units)[^)]*\)/g, "").split("/")[0].replace(/[^A-Za-z0-9]/g, "").toUpperCase().replace(/(?<=[A-Z])0+(?=\d)/g, "");
+  const noteWhere = (n) => `${PSHORT[n.p]}${n.p === "BSc" ? " " + n.sc : ""}${n.m ? " · Semester " + ROMAN[n.m] : ""}`;
+  const fold = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const noteHref = (slug, sec) => L("notes-" + slug) + (sec ? "#" + sec : "");
+  const NOTE_ICON = I('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/>');
+  const BOOK_ICON = I('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>');
+  function pastPapers(unit) {
+    const key = unit.k, list = D.papers.filter((p) => p.prog === unit.p && p.code && normCode(p.code) === key);
+    return list.sort((a, b) => b.year - a.year);
   }
-  function bindNotes() {
-    $$(".class-note-card").forEach((card) => {
-      const tiles = $$(".class-note-tile", card);
-      const panelFor = (tile) => document.getElementById(tile.getAttribute("aria-controls"));
-      const hide = (tile) => {
-        tile.setAttribute("aria-expanded", "false");
-        panelFor(tile).hidden = true;
-      };
-      tiles.forEach((tile) => tile.addEventListener("click", () => {
-        const wasOpen = tile.getAttribute("aria-expanded") === "true";
-        const previous = tiles.find((candidate) => candidate.getAttribute("aria-expanded") === "true");
-        if (previous) hide(previous);
-        if (wasOpen) return;
-        tile.setAttribute("aria-expanded", "true");
-        const panel = panelFor(tile);
-        panel.hidden = false;
-        panel.focus();
-      }));
-      card.addEventListener("click", (event) => {
-        if (!event.target.closest(".class-note-close")) return;
-        const open = tiles.find((tile) => tile.getAttribute("aria-expanded") === "true");
-        if (open) { hide(open); open.focus(); }
-      });
-      card.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") return;
-        const open = tiles.find((tile) => tile.getAttribute("aria-expanded") === "true");
-        if (open) { event.preventDefault(); hide(open); open.focus(); }
-      });
+
+  /* one note page: prerendered by build_notes.py, fetched when reached from another page */
+  function viewNote(slug) {
+    const app = $("#app");
+    if (app.querySelector(`[data-note="${CSS.escape(slug)}"]`)) return null;
+    return `<div class="wrap"><div class="loading" role="status">Opening the note…</div></div>`;
+  }
+  async function bindNote(slug) {
+    const version = routeVersion, app = $("#app");
+    if (!app.querySelector(`[data-note="${CSS.escape(slug)}"]`)) {
+      try {
+        const res = await fetch("/notes/" + encodeURIComponent(slug) + "/");
+        if (!res.ok) throw Error(res.status);
+        const text = await res.text();
+        if (version !== routeVersion) return;
+        const body = text.match(/<!--APP-->([\s\S]*?)<!--\/APP-->/);
+        const title = text.match(/<title>([\s\S]*?)<\/title>/);
+        const desc = text.match(/<meta name="description" content="([^"]*)"/);
+        if (!body) throw Error("bad page");
+        app.innerHTML = body[1];
+        const tmp = document.createElement("textarea");
+        tmp.innerHTML = title ? title[1] : "Notes · VBMath"; const t = tmp.value;
+        tmp.innerHTML = desc ? desc[1] : ""; setMeta(t, tmp.value);
+      } catch (e) {
+        if (version === routeVersion) app.innerHTML = `<div class="wrap"><div class="empty">This note could not be opened. <a href="${L("notes")}">All notes</a></div></div>`;
+        return;
+      }
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({block: "start"});
+    }
+    const doc = $(".note-doc", app); if (!doc) return;
+    // maths: typeset each section shortly before it scrolls into view
+    const sections = $$(".note-body > section", doc);
+    const done = new WeakSet();
+    const render = (el) => { if (!done.has(el)) { done.add(el); typeset(el); } };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { render(e.target); io.unobserve(e.target); } }), {rootMargin: "1200px 0px"});
+      sections.forEach((s) => io.observe(s));
+      homeObserver = io;
+    } else sections.forEach(render);
+    $$(".note-head, .note-toc", app).forEach(render);
+    // contents: mark the section being read
+    const links = new Map($$(".note-toc a", app).map((a) => [decodeURIComponent(a.getAttribute("href").slice(1)), a]));
+    if ("IntersectionObserver" in window && links.size) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => a.removeAttribute("aria-current"));
+          const a = links.get(e.target.id);
+          if (a) { a.setAttribute("aria-current", "true"); }
+        });
+      }, {rootMargin: "-20% 0px -70% 0px"});
+      sections.forEach((s) => spy.observe(s));
+      noteSpy = spy;
+    }
+    const toc = $(".note-toc details", app);
+    if (toc && window.matchMedia("(max-width:1040px)").matches) toc.open = false;
+    $(".note-toc", app)?.addEventListener("click", (e) => {
+      const a = e.target.closest("a"); if (!a) return;
+      e.preventDefault();
+      const id = decodeURIComponent(a.getAttribute("href").slice(1)), el = document.getElementById(id);
+      if (el) { el.scrollIntoView({block: "start"}); history.replaceState(history.state, "", "#" + id); }
+      if (toc && window.matchMedia("(max-width:1040px)").matches) toc.open = false;
+    });
+    $("[data-note-print]", app)?.addEventListener("click", async (e) => {
+      const b = e.currentTarget, label = b.textContent;
+      b.textContent = "Preparing…"; b.disabled = true;
+      sections.forEach(render);
+      await mjQueue;
+      b.textContent = label; b.disabled = false;
+      window.print();
     });
   }
+
+  /* the notes library */
+  function viewNotes() {
+    return page("Notes", "Notes", "Typed class notes for Visva-Bharati B.Sc. and M.Sc. Mathematics. Search a topic, or pick a programme and semester.",
+      `<div id="notes-lib"><p class="loading" role="status">Loading the notes…</p></div>`);
+  }
+  function notesFolders() {
+    const folder = I('<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>');
+    const cards = D.C.notes.items.map(([title, credit, url]) => `<a class="nl-drive" href="${esc(url)}" target="_blank" rel="noopener"><strong>${esc(title)}</strong><small>${esc(credit)}</small>${IC.ext}</a>`).join("");
+    const folders = Object.entries(D.C.notes.folders).map(([label, urls]) => `<div class="nl-folders"><span class="flabel">${esc(label)}</span><div class="row">${urls.map((url, i) =>
+      `<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">${folder} Semester ${ROMAN[i + 1] || i + 1}</a>`).join("")}</div></div>`).join("");
+    return `<section class="section nl-more"><div class="shead"><h2>More notes in Google Drive</h2>${ext(D.C.forms.notes, "Upload your notes", "btn btn-ghost btn-sm")}</div>
+      <div class="nl-drive-grid">${cards}</div>${folders}</section>`;
+  }
+  async function bindNotes() {
+    const root = $("#notes-lib"), version = routeVersion;
+    let nd;
+    try { nd = await loadNotes(); } catch (e) { if (root?.isConnected) root.innerHTML = `<div class="empty">The notes could not be loaded. Please reload the page.</div>`; return; }
+    if (version !== routeVersion || !root?.isConnected) return;
+    const params = routeParams();
+    const S = { q: params.get("q") || "", prog: /^(BSc|MSc)$/.test(params.get("prog")) ? params.get("prog") : "", sem: /^[1-8]$/.test(params.get("sem")) ? +params.get("sem") : 0, sub: params.get("subject") || "", kind: params.get("kind") || "" };
+    const subjects = [...new Set(nd.notes.map((n) => n.sub))].sort();
+    for (const n of nd.notes) if (!n._f) { n._f = fold(n.t + " " + n.sub); n._x = n.x.map(([id, num, t]) => [id, num, t, fold(t)]); }
+    root.innerHTML = `<div class="nl-bar">
+        <label class="nl-search"><span class="sr">Search notes</span>${IC.search}<input id="nl-q" type="search" placeholder="Search notes and sections, e.g. Sylow, Laplace transform, Runge–Kutta" value="${esc(S.q)}" autocomplete="off"></label>
+        <div class="progtabs nl-prog" role="group" aria-label="Programme">${[["", "All"], ["BSc", "B.Sc."], ["MSc", "M.Sc."]].map(([v, l]) => `<button type="button" data-prog="${v}" class="${S.prog === v ? "on" : ""}" aria-pressed="${S.prog === v}">${l}</button>`).join("")}</div>
+        <label class="nl-select"><span class="sr">Semester</span><select id="nl-sem"></select></label>
+        <label class="nl-select"><span class="sr">Subject</span><select id="nl-sub"><option value="">All subjects</option>${subjects.map((s) => `<option${S.sub === s ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+        <label class="nl-select"><span class="sr">Kind</span><select id="nl-kind"><option value="">Notes and problems</option>${["Notes", "Problems", "Lab"].map((k) => `<option value="${k}"${S.kind === k ? " selected" : ""}>${k === "Lab" ? "Lab and programs" : k}</option>`).join("")}</select></label>
+      </div>
+      <p class="muted nl-count" id="nl-count" aria-live="polite"></p>
+      <div id="nl-list"></div>${notesFolders()}`;
+    const semSel = $("#nl-sem");
+    const fillSems = () => {
+      const max = S.prog ? NSEM[S.prog] : 8;
+      if (S.sem > max) S.sem = 0;
+      semSel.innerHTML = `<option value="0">All semesters</option>` + Array.from({length: max}, (_, i) => `<option value="${i + 1}"${S.sem === i + 1 ? " selected" : ""}>Semester ${ROMAN[i + 1]}</option>`).join("");
+    };
+    fillSems();
+    const card = (n, hits) => {
+      const units = n.u.slice(0, 3).map((id) => id.split(".")[1]?.toUpperCase().replace(/^([A-Z]+)0*(\d+).*$/, "$1-$2")).filter(Boolean);
+      return `<article class="nl-card">
+        <a class="nl-title" href="${noteHref(n.s)}">${NOTE_ICON}<span>${esc(n.t)}</span></a>
+        <p class="nl-meta">${esc(noteWhere(n))} · ${n.x.length} section${n.x.length === 1 ? "" : "s"}${n.f ? ` · ${n.f} figure${n.f === 1 ? "" : "s"}` : ""}</p>
+        <div class="nl-tags"><span class="nl-tag">${esc(n.sub)}</span>${n.k !== "Notes" ? `<span class="nl-tag nl-kind">${esc(n.k === "Lab" ? "Lab and programs" : n.k)}</span>` : ""}${[...new Set(units)].map((u) => `<span class="nl-tag nl-code">${esc(u)}</span>`).join("")}</div>
+        ${hits.length ? `<ul class="nl-hits">${hits.slice(0, 4).map(([id, num, t]) => `<li><a href="${noteHref(n.s, id)}"><span class="toc-num">${esc(num)}</span><span>${esc(t)}</span></a></li>`).join("")}${hits.length > 4 ? `<li class="muted">and ${hits.length - 4} more sections</li>` : ""}</ul>` : ""}
+      </article>`;
+    };
+    const render = () => {
+      const words = fold(S.q).split(" ").filter(Boolean);
+      const rows = [];
+      for (const n of nd.notes) {
+        if (S.prog && n.p !== S.prog) continue;
+        if (S.sem && n.m !== S.sem) continue;
+        if (S.sub && n.sub !== S.sub) continue;
+        if (S.kind && n.k !== S.kind) continue;
+        let score = 0, hits = [];
+        if (words.length) {
+          const inTitle = words.every((w) => n._f.includes(w));
+          hits = n._x.filter((x) => words.every((w) => x[3].includes(w)));
+          if (!inTitle && !hits.length) continue;
+          score = (inTitle ? 10 : 0) + hits.length;
+        }
+        rows.push([n, hits, score]);
+      }
+      if (words.length) rows.sort((a, b) => b[2] - a[2] || a[0].t.localeCompare(b[0].t));
+      $("#nl-count").textContent = `${rows.length} ${rows.length === 1 ? "note" : "notes"}${words.length ? ` matching “${S.q.trim()}”` : ""}`;
+      let html = "";
+      if (words.length) html = `<div class="nl-grid">${rows.map(([n, h]) => card(n, h)).join("")}</div>`;
+      else {
+        const groups = new Map();
+        for (const r of rows) { const k = r[0].p + "-" + (r[0].m || 0); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+        const keys = [...groups.keys()].sort((a, b) => { const [pa, ma] = a.split("-"), [pb, mb] = b.split("-"); return pa.localeCompare(pb) || ((+ma || 99) - (+mb || 99)); });
+        html = keys.map((k) => {
+          const [p, m] = k.split("-");
+          const list = groups.get(k).sort((a, b) => a[0].sub.localeCompare(b[0].sub) || a[0].t.localeCompare(b[0].t, undefined, {numeric: true}));
+          return `<section class="nl-group"><h2>${+m ? PSHORT[p] + " Semester " + ROMAN[+m] : "More " + PSHORT[p] + " notes"} <span class="muted">${list.length}</span></h2><div class="nl-grid">${list.map(([n, h]) => card(n, h)).join("")}</div></section>`;
+        }).join("");
+      }
+      const list = $("#nl-list");
+      list.innerHTML = html || `<div class="empty">No notes match. Try fewer words, or <a href="${L("search")}${HASH ? "" : "?q=" + encodeURIComponent(S.q)}">search past questions</a> instead.</div>`;
+      const p = new URLSearchParams();
+      if (S.q.trim()) p.set("q", S.q.trim()); if (S.prog) p.set("prog", S.prog); if (S.sem) p.set("sem", S.sem); if (S.sub) p.set("subject", S.sub); if (S.kind) p.set("kind", S.kind);
+      if (!HASH) history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p : ""));
+      if (words.length) typeset(list);
+    };
+    let timer;
+    $("#nl-q").addEventListener("input", (e) => { S.q = e.target.value; clearTimeout(timer); timer = setTimeout(render, 120); });
+    $$(".nl-prog button").forEach((b) => b.addEventListener("click", () => {
+      S.prog = b.dataset.prog;
+      $$(".nl-prog button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+      fillSems(); render();
+    }));
+    semSel.addEventListener("change", () => { S.sem = +semSel.value; render(); });
+    $("#nl-sub").addEventListener("change", (e) => { S.sub = e.target.value; render(); });
+    $("#nl-kind").addEventListener("change", (e) => { S.kind = e.target.value; render(); });
+    render();
+  }
+
+  /* the syllabus, unit by unit, linked to notes and past questions */
   function viewSyllabus() {
+    return page("Syllabus", "Syllabus", "Every unit of the B.Sc. (NEP 2025) and M.Sc. Mathematics syllabus, with the notes for each topic and the past questions of each paper.",
+      `<div id="syl-root"><p class="loading" role="status">Loading the syllabus…</p></div>`);
+  }
+  function officialSyllabi() {
     const groups = new Map([["B.Sc. Mathematics", []], ["M.Sc. Mathematics", []], ["Competitive & admission exams", []]]);
     const syllabus = D.C.syllabus.map((item) => item[0] === "IIT JAM Mathematics" ? EXAM_GUIDANCE.JAM : item);
     syllabus.push(EXAM_GUIDANCE.GATE, EXAM_GUIDANCE.NBHM, EXAM_GUIDANCE.TIFR);
     for (const item of syllabus) {
       const title = item[0];
-      const group = title.startsWith("B.Sc. —") ? "B.Sc. Mathematics" :
-        title.startsWith("M.Sc. —") ? "M.Sc. Mathematics" : "Competitive & admission exams";
-      groups.get(group).push(item);
+      groups.get(title.startsWith("B.Sc. —") ? "B.Sc. Mathematics" : title.startsWith("M.Sc. —") ? "M.Sc. Mathematics" : "Competitive & admission exams").push(item);
     }
-    return page("Syllabus", "Syllabus", "Find the syllabus for your programme or exam.",
-      `<div class="resource-grid syllabus-grid">${Array.from(groups, ([group, items]) => `
+    return `<div class="resource-grid syllabus-grid">${Array.from(groups, ([group, items]) => `
         <section class="resource-card syllabus-group"><div class="resource-card-head">
           <span class="resource-icon">${IC.file}</span><h2>${esc(group)}</h2></div>
           <div class="syllabus-rows">${items.map(([title, desc, url]) => `
             <a class="resource-row" href="${esc(url)}" target="_blank" rel="noopener">
               <span class="resource-row-text"><strong>${esc(title.replace(/^[BM]\.Sc\. — /, ""))}</strong>${desc ? `<small>${esc(desc)}</small>` : ""}</span>
-              <span class="resource-arrow">${IC.ext}</span></a>`).join("")}</div></section>`).join("")}</div>`);
+              <span class="resource-arrow">${IC.ext}</span></a>`).join("")}</div></section>`).join("")}</div>`;
   }
+  async function bindSyllabus() {
+    const root = $("#syl-root"), version = routeVersion;
+    let sd;
+    try { sd = await loadSyllabus(); } catch (e) { if (root?.isConnected) root.innerHTML = `<div class="empty">The syllabus could not be loaded. The official PDFs are below.</div>${officialSyllabi()}`; return; }
+    if (version !== routeVersion || !root?.isConnected) return;
+    const params = routeParams(), hashId = decodeURIComponent(location.hash.slice(1));
+    const fromHash = sd.byId.get(hashId) || [...sd.byId.values()].find((u) => u.tp.some((t) => t[0] === hashId));
+    const S = {
+      prog: fromHash?.p || (/^(BSc|MSc|pdf)$/.test(params.get("prog")) ? params.get("prog") : store.get("sylProg", "BSc")),
+      sem: fromHash?.m || (/^[1-8]$/.test(params.get("sem")) ? +params.get("sem") : 0), q: params.get("q") || "",
+    };
+    const notes = sd.notes.bySlug;
+    const tabs = [["BSc", "B.Sc. (NEP)"], ["MSc", "M.Sc."], ["pdf", "Official PDFs"]];
+    root.innerHTML = `<div class="syl-top">
+        <div class="progtabs syl-prog" role="group" aria-label="Programme">${tabs.map(([v, l]) => `<button type="button" data-prog="${v}" class="${S.prog === v ? "on" : ""}" aria-pressed="${S.prog === v}">${l}</button>`).join("")}</div>
+      </div>
+      <div id="syl-body"></div>`;
+    const status = (t) => t[5] === 2 ? ["ok", "In the notes"] : t[5] === 1 ? ["near", "Related section"] : ["none", "Not in the notes yet"];
+    const unitCard = (u, open) => {
+      const linked = u.tp.filter((t) => t[5] === 2).length, near = u.tp.filter((t) => t[5] === 1).length, total = u.tp.length;
+      const pp = pastPapers(u), qn = pp.reduce((s, p) => s + (p.n || 0), 0);
+      const topics = u.tp.map((t, i) => {
+        const [cls, label] = status(t), n = t[2] && notes.get(t[2]);
+        const link = n ? `<a class="syl-link" href="${noteHref(t[2], t[3])}"><span class="syl-note">${esc(n.t)}</span><span class="syl-sec">${esc(t[4])}</span></a>` : "";
+        return `<li class="syl-topic st-${cls}" id="${esc(t[0])}"><span class="syl-dot" role="img" aria-label="${label}" title="${label}"></span>
+          <div><p>${esc(t[1])}</p>${link}</div></li>`;
+      }).join("");
+      const noteChips = u.n.map((s) => notes.get(s)).filter(Boolean).map((n) => `<a class="chip" href="${noteHref(n.s)}">${NOTE_ICON} ${esc(n.t)}</a>`).join("");
+      const vols = u.v.map(([t, pages, url]) => `<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">${IC.file} Complete notes${pages ? ` · ${pages} pages` : ""} ${IC.ext}</a>`).join("");
+      const books = u.b.length ? `<details class="syl-books"><summary>${BOOK_ICON} Suggested books <span class="muted">(${u.b.length})</span></summary><ul>${u.b.map(([t, a, role, free]) =>
+        `<li><a href="https://www.amazon.in/s?${new URLSearchParams({k: t + " " + a, i: "stripbooks"})}" target="_blank" rel="noopener">${esc(t)}</a> <span class="muted">· ${esc(a)}${role ? " · " + esc(role) : ""}</span>${free ? ` · <a href="${esc(free)}" target="_blank" rel="noopener">free copy</a>` : ""}</li>`).join("")}</ul></details>` : "";
+      const meta = [u.cat, u.cr ? u.cr + " credits" : "", u.mk ? u.mk + " marks" : ""].filter(Boolean).join(" · ");
+      return `<details class="syl-unit" id="${esc(u.id)}"${open ? " open" : ""}>
+        <summary><span class="syl-code">${esc(u.c)}</span><span class="syl-title">${esc(u.t)}</span>
+          <span class="syl-cov" title="${linked} of ${total} topics have a matching note section">${total ? `<span class="syl-bar"><i style="width:${Math.round(100 * linked / total)}%"></i><i class="near" style="width:${Math.round(100 * near / total)}%"></i></span><span class="syl-frac">${linked}/${total}</span>` : ""}</span>${IC.down}</summary>
+        <div class="syl-inner">
+          <p class="syl-meta">${esc(meta)}</p>
+          ${total ? `<ol class="syl-topics">${topics}</ol>` : `<p class="muted">The topics of this unit are in the official syllabus PDF.</p>`}
+          <div class="syl-foot">
+            ${noteChips || vols ? `<div><span class="flabel">Notes for this unit</span><div class="row">${noteChips}${vols}</div></div>` : `<p class="muted">No typed notes for this unit yet. <a href="${esc(D.C.forms.notes)}" target="_blank" rel="noopener">Share yours</a>.</p>`}
+            ${pp.length ? `<div><span class="flabel">Past questions</span><div class="row"><button class="btn btn-primary btn-sm" type="button" data-pyq="${esc(u.id)}">${IC.search} ${qn} questions from ${pp.length} paper${pp.length === 1 ? "" : "s"}</button>${pp.slice(0, 5).map((p) => `<a class="chip" href="${L("paper-" + p.key)}">${p.year}${p.kind[0] === "i" ? " internal" : ""}</a>`).join("")}</div></div>` : ""}
+            ${books}
+          </div>
+        </div></details>`;
+    };
+    const legend = `<p class="syl-legend"><span class="st-ok"><span class="syl-dot"></span> In the notes</span><span class="st-near"><span class="syl-dot"></span> Related section</span><span class="st-none"><span class="syl-dot"></span> Not in the notes yet</span><span class="muted">Topic links open the matching section of a note.</span></p>`;
+    const render = (openId) => {
+      $$(".syl-prog button").forEach((b) => { b.classList.toggle("on", b.dataset.prog === S.prog); b.setAttribute("aria-pressed", String(b.dataset.prog === S.prog)); });
+      const body = $("#syl-body");
+      if (S.prog === "pdf") { body.innerHTML = officialSyllabi(); return; }
+      const all = sd.units.filter((u) => u.p === S.prog);
+      const sems = [...new Set(all.map((u) => u.m))].sort((a, b) => a - b);
+      if (S.sem && !sems.includes(S.sem)) S.sem = 0;
+      const words = fold(S.q).split(" ").filter(Boolean);
+      const match = (u) => !words.length || words.every((w) => fold(u.c + " " + u.t + " " + u.tp.map((t) => t[1]).join(" ")).includes(w));
+      const shown = all.filter((u) => (!S.sem || u.m === S.sem) && match(u));
+      const covT = all.reduce((s, u) => s + u.tp.length, 0), covL = all.reduce((s, u) => s + u.tp.filter((t) => t[5] === 2).length, 0);
+      const bySem = new Map(); shown.forEach((u) => { if (!bySem.has(u.m)) bySem.set(u.m, []); bySem.get(u.m).push(u); });
+      body.innerHTML = `<div class="syl-filters">
+          <div class="row syl-sems" role="group" aria-label="Semester"><button type="button" class="chip${S.sem ? "" : " on"}" data-sem="0">All semesters</button>${sems.map((s) => `<button type="button" class="chip${S.sem === s ? " on" : ""}" data-sem="${s}">Semester ${ROMAN[s]}</button>`).join("")}</div>
+          <label class="nl-search syl-search"><span class="sr">Search the syllabus</span>${IC.search}<input id="syl-q" type="search" placeholder="Find a topic, e.g. Cauchy sequence, Sylow, Simpson's rule" value="${esc(S.q)}" autocomplete="off"></label>
+        </div>
+        <p class="muted syl-summary">${S.prog === "BSc" ? "Four-year B.Sc. Mathematics (NEP), from 2025–26." : "Two-year M.Sc. Mathematics (CBCS)."} ${covL} of ${covT} topics have a matching note section. <span class="syl-tools"><button type="button" class="linkbtn" data-open="1">Open all</button> · <button type="button" class="linkbtn" data-open="0">Close all</button></span></p>
+        ${legend}
+        ${[...bySem].map(([s, us]) => `<section class="syl-sem"><h2>Semester ${ROMAN[s] || "—"}</h2>${us.map((u) => unitCard(u, u.id === openId || (words.length > 0 && shown.length <= 6))).join("")}</section>`).join("") || `<div class="empty">No unit matches “${esc(S.q)}”. <a href="${L("notes")}${HASH ? "" : "?q=" + encodeURIComponent(S.q)}">Search the notes</a> instead.</div>`}`;
+      if (words.length) $$(".syl-topic p", body).forEach((p) => { if (words.every((w) => fold(p.textContent).includes(w))) p.closest(".syl-topic").classList.add("hit"); });
+      const p = new URLSearchParams(); p.set("prog", S.prog); if (S.sem) p.set("sem", S.sem); if (S.q.trim()) p.set("q", S.q.trim());
+      if (!HASH) history.replaceState(history.state, "", location.pathname + "?" + p + location.hash);
+      store.set("sylProg", S.prog);
+    };
+    root.addEventListener("click", (e) => {
+      const prog = e.target.closest("[data-prog]"); if (prog) { S.prog = prog.dataset.prog; S.sem = 0; render(); return; }
+      const sem = e.target.closest("[data-sem]"); if (sem) { S.sem = +sem.dataset.sem; render(); return; }
+      const open = e.target.closest("[data-open]"); if (open) { $$(".syl-unit", root).forEach((d) => { d.open = open.dataset.open === "1"; }); return; }
+      const pyq = e.target.closest("[data-pyq]");
+      if (pyq) {
+        const u = sd.byId.get(pyq.dataset.pyq), list = pastPapers(u);
+        F = defaultFilters(); F.prog = u.p; F.code = list[0]?.code || ""; F.sort = "new"; go("search");
+      }
+    });
+    root.addEventListener("input", (e) => {
+      if (e.target.id !== "syl-q") return;
+      S.q = e.target.value; clearTimeout(root._t);
+      root._t = setTimeout(() => { const pos = e.target.selectionStart; render(); const q = $("#syl-q"); q.focus(); q.setSelectionRange(pos, pos); }, 160);
+    });
+    root.addEventListener("toggle", (e) => {
+      const d = e.target; if (!d.classList?.contains("syl-unit") || !d.open) return;
+      if (!d.dataset.tex) { d.dataset.tex = "1"; typeset(d); }
+      if (HASH) return;
+      history.replaceState(history.state, "", location.pathname + location.search + "#" + d.id);
+    }, true);
+    render(fromHash?.id);
+    $$(".syl-unit[open]", root).forEach((d) => { d.dataset.tex = "1"; typeset(d); });
+    if (fromHash) {
+      const el = document.getElementById(hashId);
+      if (el) { el.classList.add("flash"); el.scrollIntoView({block: "center"}); }
+    }
+  }
+
   function viewBooks() {
     const subjects = Object.entries(D.C.books).map(([subject, books]) => `<section class="book-subject">
       <h2>${esc(subject)}</h2>
@@ -4059,21 +4275,24 @@
     lectures: [() => viewLearn("lectures"), bindLearn, "Lectures & Notes · VBMath"],
     websites: [() => viewLearn("websites"), null, "Useful Websites · VBMath"],
     ...Object.fromEntries(Object.entries(PEOPLE_LABELS).map(([key, label]) => ["people-" + key, [() => viewPeople(key), key === "alumni" ? bindAlumni : null, label + " · VBMath"]])),
-    exams: [viewExams, null, "JAM, NET, GATE, NBHM, TIFR papers · VBMath"], notes: [viewNotes, bindNotes, "Notes · VBMath"], syllabus: [viewSyllabus, null, "Syllabus · VBMath"],
+    exams: [viewExams, null, "JAM, NET, GATE, NBHM, TIFR papers · VBMath"], notes: [viewNotes, bindNotes, "Notes · VBMath"], syllabus: [viewSyllabus, bindSyllabus, "Syllabus · VBMath"],
     books: [viewBooks, null, "Books · VBMath"], learn: [viewLearn, bindLearn, "Videos and websites · VBMath"], tools: [viewTools, null, "Tools · VBMath"], people: [viewPeople, null, "People · VBMath"],
     guides: [viewGuides, bindGuides, "Guides · VBMath"], contribute: [viewContribute, null, "Contribute · VBMath"], about: [viewAbout, null, "About · VBMath"],
   };
-  let lastRoute = null, routeVersion = 0;
+  let lastRoute = null, routeVersion = 0, noteSpy = null;
   function needsQuestions(route) {
     return /^(?:search|topics|paper-.+|(?:preview|maker)(?:-.+)?)$/.test(route);
   }
   async function route(keepScroll) {
+    if (current() === lastRoute && /^notes-./.test(lastRoute) && $("#app [data-note]")) return; // a jump within the same note
     const r = current(), version = ++routeVersion;
     const dataset = Object.hasOwn(PEOPLE_DATA, r) ? PEOPLE_DATA[r] : null;
     const home = /^(?:home|basket|collection)$/.test(r);
     const needsBank = needsQuestions(r);
     homeObserver?.disconnect();
     homeObserver = null;
+    noteSpy?.disconnect();
+    noteSpy = null;
     stopLabGallery?.();
     stopLabGallery = null;
     stopHomeFigure?.();
@@ -4101,13 +4320,14 @@
       if (EXAM[exam] || Object.hasOwn(PROG, exam) || q !== null || sem !== null) F = { ...defaultFilters(), kind: EXAM[exam] ? exam : "", prog: Object.hasOwn(PROG, exam) ? exam : "", q: q || "", sem: /^[1-8]$/.test(sem) ? sem : "" };
     }
     let name = r, arg = null;
-    const m = r.match(/^(paper|semester|preview|maker)-(.+)$/);
+    const m = r.match(/^(paper|semester|preview|maker|notes)-(.+)$/);
     if (m) { name = m[1]; arg = m[2]; }
     if (r === "basket" || r === "collection") { name = "home"; setTimeout(openDrawer, 50); }
     const app = $("#app");
     studioEvents?.abort();
     studioEvents = undefined;
-    if (name === "paper") { app.innerHTML = viewPaper(arg); bindPaper(arg); }
+    if (name === "notes" && arg) { const v = viewNote(arg); if (v !== null) app.innerHTML = v; bindNote(arg); }
+    else if (name === "paper") { app.innerHTML = viewPaper(arg); bindPaper(arg); }
     else if (name === "semester") { app.innerHTML = viewSemester(arg); bindSemester(arg); }
     else if (name === "preview" || name === "maker") { app.innerHTML = viewPreview(arg); bindPreview(arg); setMeta(arg ? "Paper preview · VBMath" : "Question Paper Studio · VBMath"); }
     else if (!ROUTES[name] && name !== "basket" && name !== "collection") { app.innerHTML = `<div class="wrap" style="max-width:720px;padding-block:40px"><div class="eyebrow">Error 404</div><h1>This page isn’t here</h1><p class="lede">The link may be old or mistyped. Search the archive or open a semester instead.</p><p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-primary" href="${L("search")}">Search questions</a><a class="btn btn-ghost" href="${L("papers")}">Papers by semester</a></p></div>`; setMeta("Page not found · VBMath"); }
@@ -4122,7 +4342,10 @@
       const active = group.querySelector('[aria-current="page"]') || group.dataset.routes.split(" ").includes(navName);
       group.querySelector(".navbtn").classList.toggle("nav-current", !!active);
     });
-    if (!keepScroll && lastRoute !== r) window.scrollTo(0, 0);
+    if (!keepScroll && lastRoute !== r) {
+      const target = !HASH && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target && app.contains(target)) target.scrollIntoView({block: "start"}); else window.scrollTo(0, 0);
+    }
     const section = routeParams().get("section");
     const target = section && document.getElementById(section);
     if (target && app.contains(target)) {

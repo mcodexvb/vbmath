@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Group Automorphism · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Group Automorphism: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers 1. Automorphisms and Inner Automorphisms, 2. Characteristic Subgroups and Normality of $Inn, 3. Automorphism Groups of $Z, 4. Commutator Subgroup, 5. Center of a Quotient Group When $G&#x27; N = e\.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/group-automorphism-sem-vi-cbcs/">
+<meta property="og:title" content="Group Automorphism · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Group Automorphism: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers 1. Automorphisms and Inner Automorphisms, 2. Characteristic Subgroups and Normality of $Inn, 3. Automorphism Groups of $Z, 4. Commutator Subgroup, 5. Center of a Quotient Group When $G&#x27; N = e\.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/group-automorphism-sem-vi-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Group Automorphism · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Group Automorphism", "url": "https://vbmath.pages.dev/notes/group-automorphism-sem-vi-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Algebra", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="group-automorphism-sem-vi-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=6">B.Sc. CBCS · Semester VI</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(5)</span></summary><ol><li class="toc-l2"><a href="#1-automorphisms-and-inner-automorphisms"><span class="toc-num">1</span><span>1. Automorphisms and Inner Automorphisms</span></a></li><li class="toc-l2"><a href="#2-characteristic-subgroups-and-normality-of-mathrm-inn"><span class="toc-num">2</span><span>2. Characteristic Subgroups and Normality of $\mathrm{Inn</span></a></li><li class="toc-l2"><a href="#3-automorphism-groups-of-mathbb-z"><span class="toc-num">3</span><span>3. Automorphism Groups of $\mathbb{Z</span></a></li><li class="toc-l2"><a href="#4-commutator-subgroup"><span class="toc-num">4</span><span>4. Commutator Subgroup</span></a></li><li class="toc-l2"><a href="#5-center-of-a-quotient-group-when-g-cap-n-e"><span class="toc-num">5</span><span>5. Center of a Quotient Group When $G' \cap N = {e\</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester VI · Algebra</div>
+<h1>Group Automorphism</h1>
+<p class="note-meta">5 sections · about 12 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1ZtrxDdh5ysxLh4rdK2cQJZVJMHthWv4e/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=4#nep.mjma07">MJMA07 · Quotients and Homomorphisms (Groups &amp; Rings)</a></div></div>
+</header>
+<div class="note-body">
+<section id="1-automorphisms-and-inner-automorphisms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">1. Automorphisms and Inner Automorphisms</span><a class="sec-link" href="#1-automorphisms-and-inner-automorphisms" aria-label="Link to this section">#</a></h2>
+          <p> Group Automorphism<br>
+   B.Sc. Sem-VI (CBCS) — Abstract Algebra / Group Theory<br>
+  <em>Faithful transcription of handwritten class notes (17 pages)</em></p>
+<div class="thm-box"><strong>Definition.</strong> Let $G$ be a group. A group isomorphism $\phi : G \to G$ is said to be an “automorphism” of $G$.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(1)</strong> $\phi : G \to G$ defined by
+\[
+  \phi(x) = x \quad \forall\, x \in G.
+\]
+Then $\phi$ is an automorphism of $G$ for any group $G$.
+
+ 
+ <strong>(2)</strong> If $G$ is Abelian, then $\phi : G \to G$ defined by
+\[
+  \phi(x) = x^{-1} \quad \forall\, x \in G
+\]
+is an automorphism of $G$.
+
+ 
+ <strong>(3)</strong> Let $G$ be a group &amp; $g \in G$. Define $\phi_g : G \to G$ by setting
+\[
+  \phi_g(x) = gxg^{-1} \quad \forall\, x \in G.
+\]
+Now,
+$$\begin{aligned}
+  \phi_g(xy) &amp;= gxyg^{-1} \\
+             &amp;= (gxg^{-1})(gyg^{-1}) \\
+             &amp;= \phi_g(x)\,\phi_g(y)
+\end{aligned}$$
+$\therefore\ \phi_g$ is a group homomorphism.
+
+$$\begin{aligned}
+  \ker \phi 
+    &amp;= \{ x \in G \mid \phi_g(x) = e \} \\
+    &amp;= \{ x \in G \mid gxg^{-1} = e \} \\
+    &amp;= \{ x \in G \mid gx = g \} \\
+
+
+
+    &amp;= \{ x \in G \mid x = e \} \\
+    &amp;= \{ e \}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Subscript $g$ omitted in $\ker \phi_g$.]</span>
+$\therefore\ \phi_g$ is injective.
+
+To prove the surjectivity of $\phi_g$, let $y$ be an element of $G$. Then
+$$\begin{aligned}
+  \phi_g(g^{-1}yg) &amp;= g(g^{-1}yg)g^{-1} \\
+                   &amp;= y
+\end{aligned}$$
+and therefore $g^{-1}yg$ is a pre-image of $y$ under $\phi_g$.
+
+Hence $\phi_g$ is an automorphism of $G$.</div>
+<div class="thm-box"><strong>Definition.</strong> The set $\{ \phi_g \mid g \in G \}$ is called the “group of inner automorphisms of $G$” and denoted by $\mathrm{Inn}(G)$.</div>
+<div class="thm-box"><strong>Definition.</strong> The set of all automorphisms of $G$ is called $\mathrm{Aut}(G)$.</div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Aut}(G)$ is a group under the binary operation of composition of mappings.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Phi, \Psi \in \mathrm{Aut}(G)$.
+
+Then $\Phi \circ \Psi$ is a homomorphism from $G \to G$ and is bijective because both $\Phi$ &amp; $\Psi$ are bijective. Thus $\Phi \circ \Psi \in \mathrm{Aut}(G)$.
+
+
+
+
+Since composition of mappings is associative, hence associativity holds in $\mathrm{Aut}(G)$.
+
+The identity map $I$ on $G$ is an automorphism and for any $\Phi \in \mathrm{Aut}(G)$,
+\[
+  \Phi \circ I = I \circ \Phi = \Phi.
+\]
+For any $\Phi \in \mathrm{Aut}(G)$, $\Phi^{-1}$ is also an isomorphism from $G$ to $G$ and consequently $\Phi^{-1} \in \mathrm{Aut}(G)$.
+
+Hence $\mathrm{Aut}(G)$ is a group. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Inn}(G)$ is a subgroup of $\mathrm{Aut}(G)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have $\mathrm{Inn}(G) = \{ \phi_g \mid g \in G \}$.
+
+For $g = e$, $\phi_e(x) = exe^{-1} = x \ \forall\, x \in G$.
+
+That is, $\phi_e = I$.
+
+Hence $I \in \mathrm{Inn}(G)$.
+
+Let $\phi_x$ &amp; $\phi_y \in \mathrm{Inn}(G)$.
+
+Now,
+$$\begin{aligned}
+  (\phi_x \circ \phi_y)(g) &amp;= \phi_x(\phi_y(g)) \\
+                           &amp;= \phi_x(ygy^{-1}) \\
+                           &amp;= x(ygy^{-1})x^{-1} \\
+                           &amp;= (xy)g(xy)^{-1} \\
+                           &amp;= \phi_{xy}(g) \quad \forall\, g \in G.
+\end{aligned}$$
+$\therefore\ \phi_x \circ \phi_y = \phi_{xy} \in \mathrm{Inn}(G)$.
+
+
+
+
+Let $\phi_x \in \mathrm{Inn}(G)$.
+
+We claim that $\phi_x^{-1}(g) = \phi_{x^{-1}}(g) \ \forall\, g \in G$.
+
+Now,
+$$\begin{aligned}
+  (\phi_x \circ \phi_{x^{-1}})(g) &amp;= \phi_x\!\left(x^{-1}g(x^{-1})^{-1}\right) \\
+                                  &amp;= \phi_x(x^{-1}gx) \\
+                                  &amp;= x(x^{-1}gx)x^{-1} \\
+                                  &amp;= g \quad \forall\, g \in G.
+\end{aligned}$$
+$\therefore\ \phi_x \circ \phi_{x^{-1}} = I$.
+
+Similarly, $\phi_{x^{-1}} \circ \phi_x = I$.
+
+Hence $\phi_x \in \mathrm{Inn}(G) \implies \phi_x^{-1} \in \mathrm{Inn}(G)$.
+
+Therefore, $\mathrm{Inn}(G)$ is a subgroup of $\mathrm{Aut}(G)$. <span class="qed">□</span></div>
+<div class="thm-box thm-result"><strong>Result.</strong> 
+For any group $G$, $G / Z(G) \cong \mathrm{Inn}(G)$.
+</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any group $G$, $\exists$ a surjective group homomorphism $F : G \to \mathrm{Inn}(G)$ defined by
+\[
+  F(g) = \phi_g \quad \forall\, g \in G.
+\]
+\[
+  F(g_1 g_2) = \phi_{g_1 g_2} = \phi_{g_1} \circ \phi_{g_2} = F(g_1) \circ F(g_2) \quad \forall\, g_1, g_2 \in G.
+\]
+$\therefore\ F$ is a homomorphism.
+
+For any $\phi_g \in \mathrm{Inn}(G)$, $\exists\, g \in G$ such that $F(g) = \phi_g$.
+
+
+
+
+Hence $F$ is surjective.
+$$\begin{aligned}
+  \ker(F) &amp;= \{ g \in G \mid F(g) = I \} \\
+          &amp;= \{ g \in G \mid \phi_g = I \} \\
+          &amp;= \{ g \in G \mid \phi_g(x) = I(x) \ \forall\, x \in G \} \\
+          &amp;= \{ g \in G \mid gxg^{-1} = x \ \forall\, x \in G \} \\
+          &amp;= \{ g \in G \mid gx = xg \ \forall\, x \in G \} \\
+          &amp;= Z(G).
+\end{aligned}$$
+Now by 1st isomorphism theorem, we have
+\[
+  G / Z(G) \cong \mathrm{Inn}(G). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> For $G = S_n$ ($n \ge 3$), we have $Z(S_n) = \{I\}$ and hence
+\[
+  \mathrm{Inn}(S_n) \cong S_n / \{I\} \cong S_n.
+\]</div>
+<p> <strong># Show that, for $n \ge 3$, $Z(S_n) = \{I\}$.</strong></p>
+<p> 
+ $\Rightarrow$ Let $\sigma\, (\neq I) \in S_n$.</p>
+<p>Then $\sigma(i) = j$ where $i \neq j$.</p>
+<p>Take $k$ such that $k \neq i$ &amp; $k \neq j$ &amp; consider $\tau = (jk)$.</p>
+<p>Now,
+$$\begin{aligned}
+  (\sigma\tau)(i) &amp;= \sigma(\tau(i)) \\
+                  &amp;= \sigma(i) = j
+\end{aligned}$$
+&amp;
+\[
+  (\tau\sigma)(i) = \tau(\sigma(i)) = \tau(j) = k.
+\]</p>
+<p>$\therefore\ \sigma\tau \neq \tau\sigma$.</p>
+<p>For any $\sigma\, (\neq I) \in S_n$, $\sigma \notin Z(S_n)$.</p>
+<p>$\therefore\ Z(S_n) = \{I\}$.</p>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find $\mathrm{Inn}(Q_8)$?
+</div>
+<p> $\Rightarrow\ Q_8 = \{ 1, -1, i, -i, j, -j, k, -k \}$.</p>
+<p>$(-1)g = g \quad \forall\, g \in Q_8$ <span class="ednote">[Ed.: Slip in original: intended $(-1)g = g(-1)$ for all $g \in Q_8$ (i.e., $-1$ commutes with every element of $Q_8$).]</span></p>
+<p>\[
+\begin{array}{l|l|l}
+  i \cdot j = k &amp; j \cdot i = -k &amp; i^2 = j^2 = k^2 = -1 \\
+  j \cdot k = i &amp; k \cdot j = -i &amp; i^4 = j^4 = k^4 = 1. \\
+  k \cdot i = j &amp; i \cdot k = -j &amp;
+\end{array}
+\]</p>
+<p>$\therefore\ Z(Q_8) = \{ \pm 1 \}$.
+\[
+  \left| Q_8 / Z(Q_8) \right| = \frac{|Q_8|}{|Z(Q_8)|} = \frac{8}{2} = 4.
+\]
+Then either $Q_8 / Z(Q_8) \cong \mathbb{Z}/4\mathbb{Z}$ or $Q_8 / Z(Q_8) \cong K_4$.</p>
+<p>Now if $Q_8 / Z(Q_8)$ is cyclic, then $Q_8$ is Abelian, a contradiction.</p>
+<p>So,
+\[
+  Q_8 / Z(Q_8) \cong \mathrm{Inn}(Q_8) \cong K_4.
+\]</p>
+        </section><section id="2-characteristic-subgroups-and-normality-of-mathrm-inn" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">2. Characteristic Subgroups and Normality of $\mathrm{Inn</span><a class="sec-link" href="#2-characteristic-subgroups-and-normality-of-mathrm-inn" aria-label="Link to this section">#</a></h2>
+          <p>(G)$</p>
+<div class="thm-box"><strong>Definition.</strong> A subgroup $H$ of $G$ is said to be a “characteristic subgroup” if $\phi(H) = H \ \forall\, \phi \in \mathrm{Aut}(G)$.</div>
+<div class="thm-box"><strong>Proposition.</strong> If $H \ \mathrm{char}\ G$, then $H \triangleleft G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $g \in G$ &amp; $h \in H$.
+
+Since $H \ \mathrm{char}\ G$, we have
+\[
+  \phi_g(H) = H\,; \quad \text{where } \phi_g \in \mathrm{Inn}(G).
+\]
+Then $\phi_g(h) \in H \implies ghg^{-1} \in H \ \forall\, g \in G$ &amp; $h \in H$.
+
+Hence $H \triangleleft G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma.</strong> Let $H \le G$ be a subgroup of $G$ &amp; $g \in G$. Then
+\[
+  H \cong gHg^{-1} = \{ ghg^{-1} \mid h \in H \}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : H \to gHg^{-1}$ by setting
+\[
+  \phi(h) = ghg^{-1} \quad \forall\, h \in H.
+\]
+$$\begin{aligned}
+  \phi(h_1 h_2) &amp;= g(h_1 h_2)g^{-1} \\
+                &amp;= (gh_1 g^{-1})(gh_2 g^{-1}) \\
+                &amp;= \phi(h_1)\,\phi(h_2).
+\end{aligned}$$
+$\therefore\ \phi$ is homomorphism.
+
+$$\begin{aligned}
+  \ker \phi &amp;= \{ h \in H \mid \phi(h) = e \} \\
+            &amp;= \{ h \in H \mid ghg^{-1} = e \} \\
+
+
+
+            &amp;= \{ h \in H \mid h = g^{-1}g = e \} \\
+            &amp;= \{ e \}.
+\end{aligned}$$
+$\therefore\ \phi$ is injective.
+
+Let $gxg^{-1} \in gHg^{-1}$ where $x \in H$. Then
+\[
+  \phi(x) = gxg^{-1}.
+\]
+Hence $\phi$ is surjective.
+
+$\therefore\ H \cong gHg^{-1}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $G$ be a finite group and let $H$ be a subgroup of $G$ such that $H$ is the unique subgroup of order $|H|$. Then $H \ \mathrm{char}\ G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi \in \mathrm{Aut}(G)$. Let $H$ be a subgroup of $G$ such that $H$ is the unique subgroup of order $|H|$. Then $\phi(H)$ is also a subgroup of $G$.
+
+Consider $\phi|_H : H \to \phi(H) \subseteq G$.
+
+Then $\phi|_H$ is bijective &amp; is a homomorphism.
+
+Hence $H \cong \phi(H) \implies |H| = |\phi(H)|$.
+
+Since $H$ is the unique subgroup of $G$ with order $|H|$, we conclude that $\phi(H) = H \ \forall\, \phi \in \mathrm{Aut}(G)$.
+
+$\therefore\ H \ \mathrm{char}\ G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $K$ &amp; $H$ be subgroups of $G$ such that $K \ \mathrm{char}\ H$ &amp; $H \triangleleft G$. Then $K \triangleleft G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $h \in H$ &amp; $g \in G$.
+
+Then $\phi_g|_H : H \to H$ since $H \triangleleft G$.
+
+Clearly $\phi_g|_H$ is an isomorphism.
+
+$\therefore\ \phi_g|_H \in \mathrm{Aut}(H)$.
+
+Since $K \ \mathrm{char}\ H$, then $\phi_g|_H(K) = K$.
+
+Let $x \in K$. Then $\phi_g|_H(x) \in \phi_g|_H(K) = K$
+\[
+  \implies gxg^{-1} \in K \quad \forall\, g \in G.
+\]
+Hence $K \triangleleft G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> For any group $G$, $\mathrm{Inn}(G) \triangleleft \mathrm{Aut}(G)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\Phi \in \mathrm{Aut}(G)$ &amp; $\phi_g \in \mathrm{Inn}(G)$ be arbitrary.
+
+We claim that $\Phi \phi_g \Phi^{-1} = \phi_{\Phi(g)}$.
+
+For any $x \in G$,
+$$\begin{aligned}
+  (\Phi \phi_g \Phi^{-1})(x) &amp;= \Phi\!\left(\phi_g(\Phi^{-1}(x))\right) \\
+                             &amp;= \Phi\!\left(g\,\Phi^{-1}(x)\,g^{-1}\right) \\
+                             &amp;= \Phi(g)\,\Phi(\Phi^{-1}(x))\,\Phi(g^{-1}) &amp;&amp; [\Phi \text{ is an isomorphism}] \\
+                             &amp;= \Phi(g)\,x\,\Phi(g)^{-1} &amp;&amp; [\Phi \text{ is an isomorphism, so } \Phi(x)^{-1} = \Phi(x^{-1})] \\
+                             &amp;= \phi_{\Phi(g)}(x).
+\end{aligned}$$
+
+
+
+$\implies \Phi \phi_g \Phi^{-1} = \phi_{\Phi(g)} \in \mathrm{Inn}(G)$.
+
+$\therefore\ \mathrm{Inn}(G) \triangleleft \mathrm{Aut}(G)$. <span class="qed">□</span></div>
+        </section><section id="3-automorphism-groups-of-mathbb-z" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">3. Automorphism Groups of $\mathbb{Z</span><a class="sec-link" href="#3-automorphism-groups-of-mathbb-z" aria-label="Link to this section">#</a></h2>
+          <p>$ and $\mathbb{Z}/n\mathbb{Z}$</p>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Aut}(\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi : \mathbb{Z} \to \mathbb{Z}$ be an isomorphism.
+
+$\mathbb{Z}$ is cyclic with generator $1$. Then $\phi(1)$ is generator of $\mathbb{Z}$.
+
+Now if $\phi(1) = 1$, then
+\[
+  \phi(x) = \phi(\underbrace{1 + \cdots + 1}_{x\text{ times}}) = x\phi(1) = x \quad \forall\, x \in \mathbb{Z}.
+\]
+<span class="ednote">[Ed.: Shown directly for $x &gt; 0$; extends to $x \le 0$ since $\phi$ is a group homomorphism.]</span>
+
+If $\phi(1) = -1$, then
+\[
+  \phi(x) = \phi(\underbrace{1 + 1 + \cdots + 1}_{x\text{ times}}) = x\phi(1) = -x \quad \forall\, x \in \mathbb{Z}.
+\]
+Hence, there are two group isomorphisms from $\mathbb{Z}$ to $\mathbb{Z}$.
+\[
+  \implies |\mathrm{Aut}(\mathbb{Z})| = 2.
+\]
+$\therefore\ \mathrm{Aut}(\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> $\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \cong U_n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $\mathbb{Z}/n\mathbb{Z}$ is a cyclic group with generator $\overline{k}$ for some $k$ such that $\gcd(k,n) = 1$.
+
+
+
+
+For any $k$ where $\gcd(k,n) = 1$, let $\phi_k : \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ be an isomorphism.
+
+Then $\phi_k(\overline{1}) = \overline{k}$.
+\[
+  \therefore\ \mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) = \{ \phi_k \mid 0 \le k \le n \ \&amp; \ \gcd(k,n) = 1 \}.
+\]
+<span class="ednote">[Ed.: For $n &gt; 1$, $\gcd(0,n) = \gcd(n,n) = n \neq 1$, so the condition effectively restricts to $1 \le k &lt; n$.]</span>
+
+Now define a map $\psi : \mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \to U_n$ by
+\[
+  \psi(\phi_k) = \overline{k}.
+\]
+ 
+
+
+Now,
+$$\begin{aligned}
+  \psi(\phi_{k_1}\phi_{k_2}) &amp;= \overline{k_1 k_2} \\
+                             &amp;= \overline{k_1}\,\overline{k_2} \\
+                             &amp;= \psi(\phi_{k_1})\,\psi(\phi_{k_2}).
+\end{aligned}$$
+$\therefore\ \psi$ is a group homomorphism.
+
+
+
+  
+
+
+
+$$\begin{aligned}
+  \phi_{k_1}(\overline{1}) &amp;= \overline{k_1} \\
+  \phi_{k_2}(\overline{1}) &amp;= \overline{k_2} \\
+  (\phi_{k_1}\phi_{k_2})(\overline{1}) &amp;= \phi_{k_1}(\overline{k_2}) \\
+                                       &amp;= \phi_{k_1}(\underbrace{\overline{1} + \cdots + \overline{1}}_{k_2\text{-times}}) \\
+                                       &amp;= k_2 \overline{k_1} = \overline{k_1 k_2}
+\end{aligned}$$
+
+
+
+
+ 
+For any $\overline{k} \in U_n$, we have $\psi(\phi_k) = \overline{k}$, and therefore $\phi_k$ is pre-image of $\overline{k}$ under $\psi$.
+
+This implies that $\psi$ is surjective.
+
+Since $\psi$ is surjective &amp; $|\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z})| = |U_n|$, hence $\psi$ is injective.
+
+Thus $\psi$ <span class="ednote">[Ed.: Original omits “$\psi$” after “Thus”.]</span> is a group isomorphism.
+
+Hence, $\mathrm{Aut}(\mathbb{Z}/n\mathbb{Z}) \cong U_n$. <span class="qed">□</span></div>
+        </section><section id="4-commutator-subgroup" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">4. Commutator Subgroup</span><a class="sec-link" href="#4-commutator-subgroup" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Let $G$ be a group &amp; $x, y \in G$. Then the “commutator of $x$ &amp; $y$” is the element $xyx^{-1}y^{-1}$ and is denoted by $[x,y]$.</div>
+<div class="thm-box"><strong>Definition.</strong> Let $G$ be a group and $G'$ be a subgroup of $G$ generated by the elements of the form $xyx^{-1}y^{-1}$ where $x, y \in G$. This subgroup $G'$ is called “the commutator subgroup” of $G$ &amp; denoted by $[G,G]$.</div>
+<div class="thm-box"><strong>Remark.</strong> <span class="boxed">
+Let $G$ be a group &amp; $A$ be a subset of $G$. Then the subgroup generated by the set $A$ is the smallest subgroup of $G$ containing $A$:
+\[
+  \langle A \rangle = \left\{ a_1^{e_1} a_2^{e_2} \cdots a_n^{e_n} \;\middle|\; a_i \in A;\; e_i = \pm 1;\; i = 1,2,\dots,n;\; n = 1,2,\dots \right\}.
+\]
+</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $G' \triangleleft G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x, y \in G$ &amp; consider $xyx^{-1}y^{-1} \in G'$.
+
+Let $g \in G$.
+
+Now,
+$$\begin{aligned}
+  g(xyx^{-1}y^{-1})g^{-1} &amp;= (gxg^{-1})(gyg^{-1})(gx^{-1}g^{-1})(gy^{-1}g^{-1}) \\
+                          &amp;= (gxg^{-1})(gyg^{-1})(gxg^{-1})^{-1}(gyg^{-1})^{-1} \\
+                          &amp;= [gxg^{-1}, gyg^{-1}] \in G'.
+\end{aligned}$$
+Let $z \in G'$. Then
+\[
+  z = a_1^{e_1} a_2^{e_2} \cdots a_n^{e_n} \quad \text{for some } a_i \text{ of the form } xyx^{-1}y^{-1}.
+\]
+
+
+
+Now,
+$$\begin{aligned}
+  gzg^{-1} &amp;= g(a_1^{e_1} a_2^{e_2} \cdots a_n^{e_n})g^{-1} \\
+           &amp;= (ga_1^{e_1}g^{-1})(ga_2^{e_2}g^{-1}) \cdots (ga_n^{e_n}g^{-1}) \\
+           &amp;\in G'.
+\end{aligned}$$
+$\therefore\ G'' \triangleleft G$. <span class="ednote">[Ed.: Slip in original: wrote $G''$ instead of $G'$.]</span> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $G / G'$ is Abelian.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $xG'$ &amp; $yG' \in G/G'$.
+
+Since $x^{-1}y^{-1}xy \in G'$, <span class="ednote">[Ed.: Here $x^{-1}y^{-1}xy = [x^{-1}, y^{-1}] \in G'$.]</span> we have
+$$\begin{aligned}
+  (yx)^{-1}(xy) &amp;\in G' \\
+  \implies xyG' &amp;= yxG' \\
+  \implies (xG')(yG') &amp;= (yG')(xG') \quad \forall\, xG', yG' \in G/G'.
+\end{aligned}$$
+$\therefore\ G/G'$ is Abelian. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> $G' = \{e\}$ if &amp; only if $G$ is Abelian.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Assume that $G' = \{e\}$.
+
+For any $x, y \in G$, we have
+$$\begin{aligned}
+  xyx^{-1}y^{-1} &amp;\in G' = \{e\} \\
+  \implies xyx^{-1}y^{-1} &amp;= e \\
+  \implies xy &amp;= yx \quad \forall\, x, y \in G.
+\end{aligned}$$
+$\therefore\ G$ is Abelian.
+
+
+
+
+Conversely suppose $G$ is Abelian. Then
+$$\begin{aligned}
+  xy &amp;= yx \quad \forall\, x, y \in G \\
+  \implies xyx^{-1}y^{-1} &amp;= e \quad \forall\, x, y \in G \\
+  \implies G' &amp;\text{ is trivial because } G' \text{ is generated by all the elements of the form } xyx^{-1}y^{-1}.
+\end{aligned}$$
+$\therefore\ G' = \{e\}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> $G'$ is a characteristic subgroup of $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\phi \in \mathrm{Aut}(G)$.
+
+For any $x, y \in G$, the element $[x,y] = xyx^{-1}y^{-1} \in G'$.
+
+Then
+$$\begin{aligned}
+  \phi([x,y]) &amp;= \phi(xyx^{-1}y^{-1}) \\
+              &amp;= \phi(x)\phi(y)\phi(x^{-1})\phi(y^{-1}) &amp;&amp; [\phi \text{ is homomorphism}] \\
+              &amp;= \phi(x)\phi(y)\phi(x)^{-1}\phi(y)^{-1} &amp;&amp; [\because \phi \text{ is homomorphism}] \\
+              &amp;= [\phi(x), \phi(y)] \in G'.
+\end{aligned}$$
+Since $G'$ is generated by the elements $[x,y]$ &amp; $\phi([x,y]) \in G' \ \forall\, x, y \in G$, we conclude that $\phi(G') = G'$. <span class="ednote">[Ed.: This directly yields $\phi(G') \subseteq G'$; applying the same argument to $\phi^{-1} \in \mathrm{Aut}(G)$ gives $G' \subseteq \phi(G')$, hence $\phi(G') = G'$.]</span>
+
+Hence $G' \ \mathrm{char}\ G$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> Since characteristic subgroups are normal, we conclude that $G' \triangleleft G$.</div>
+<div class="thm-box"><strong>Theorem.</strong> $G' \subseteq N$ if &amp; only if $N \triangleleft G$ and $G/N$ is Abelian, where $N$ is a subgroup of $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Assume that $G' \subseteq N$.
+
+Take $g \in G$ &amp; $n \in N$.
+
+Now,
+$$\begin{aligned}
+  gng^{-1}n^{-1} &amp;\in G' \subseteq N \\
+  \implies gng^{-1}n^{-1} &amp;\in N \\
+  \implies (gng^{-1}n^{-1})n &amp;\in N \\
+  \implies gng^{-1} &amp;\in N \\
+  \implies N &amp;\triangleleft G.
+\end{aligned}$$
+Let $xN, yN \in G/N$.
+
+Now,
+$$\begin{aligned}
+  x^{-1}y^{-1}xy &amp;\in G' \subseteq N \\
+  \implies x^{-1}y^{-1}xy &amp;\in N \\
+  \implies (yx)^{-1}xy &amp;\in N \\
+  \implies xyN &amp;= yxN \\
+  \implies xNyN &amp;= yNxN \quad \forall\, xN, yN \in G/N.
+\end{aligned}$$
+$\therefore\ G/N$ is Abelian.
+
+Conversely suppose, $N \triangleleft G$ &amp; $G/N$ is Abelian.
+
+Let $x, y \in G$. Then $xN, yN \in G/N$.
+
+Since $G/N$ is Abelian,
+$$\begin{aligned}
+  xNyN &amp;= yNxN \\
+
+
+
+  \implies xyN &amp;= yxN \\
+  \implies (yx)^{-1}xy &amp;\in N \\
+  \implies x^{-1}y^{-1}xy &amp;\in N \quad \forall\, x, y \in G.
+\end{aligned}$$
+Since $G'$ is generated by the commutator of pair of elements of $G$, so $G' \subseteq N$. <span class="ednote">[Ed.: Replacing $x, y$ by $x^{-1}, y^{-1}$ gives $[x,y] = xyx^{-1}y^{-1} \in N$ for all $x, y \in G$, whence $G' \subseteq N$.]</span> <span class="qed">□</span></div>
+        </section><section id="5-center-of-a-quotient-group-when-g-cap-n-e" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">5. Center of a Quotient Group When $G' \cap N = {e\</span><a class="sec-link" href="#5-center-of-a-quotient-group-when-g-cap-n-e" aria-label="Link to this section">#</a></h2>
+          <p>$</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $N \triangleleft G$ be such that $G' \cap N = \{e\}$. Then $N \subseteq Z(G)$ and $Z(G)/N = Z(G/N)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Take $n \in N$ and $x \in G$.
+
+We have to show that $nx = xn$.
+
+Since $N \triangleleft G$,
+$$\begin{aligned}
+  xnx^{-1} &amp;\in N \\
+  \implies xnx^{-1}n^{-1} &amp;\in N.
+\end{aligned}$$
+Again, $xnx^{-1}n^{-1} = [x,n] \in G'$.
+$$\begin{aligned}
+  \therefore\ xnx^{-1}n^{-1} &amp;\in N \cap G' = \{e\} \\
+  \implies xnx^{-1}n^{-1} &amp;= e \\
+  \implies xn &amp;= nx \quad \forall\, x \in G.
+\end{aligned}$$
+$\therefore\ n \in Z(G)$.
+
+So, $N \subseteq Z(G)$.
+
+Now, we prove that $Z(G)/N = Z(G/N)$.
+
+Take $xN \in Z(G)/N$ where $x \in Z(G)$.
+
+To prove $Z(G)/N \subseteq Z(G/N)$, we have to prove for $yN \in G/N$, $xN$ commutes with $yN$.
+
+
+
+
+Since $x \in Z(G)$, then $xy = yx$.
+
+Hence
+$$\begin{aligned}
+  xyN &amp;= yxN \\
+  \implies xNyN &amp;= yNxN \\
+  \implies xN &amp;\text{ commutes with } yN.
+\end{aligned}$$
+Since $yN$ is arbitrary, we have
+\[
+  xN \in Z(G/N).
+\]
+Hence
+\[
+  Z(G)/N \subseteq Z(G/N) \qquad \text{(I)}
+\]
+Now, it remains to prove that $Z(G/N) \subseteq Z(G)/N$.
+
+Let $xN \in Z(G/N)$. Then for any $yN \in G/N$, we have
+$$\begin{aligned}
+  xNyN &amp;= yNxN \\
+  \implies xyN &amp;= yxN \\
+  \implies (yx)^{-1}xy &amp;\in N \\
+  \implies x^{-1}y^{-1}xy &amp;\in N.
+\end{aligned}$$
+But $x^{-1}y^{-1}xy \in G'$.
+$$\begin{aligned}
+  \therefore\ x^{-1}y^{-1}xy &amp;\in N \cap G' = \{e\} \\
+  \implies x^{-1}y^{-1}xy &amp;= e \\
+  \implies xy &amp;= yx.
+\end{aligned}$$
+Since $y \in G$ is arbitrary, we have $x \in Z(G)$
+\[
+  \implies xN \in Z(G)/N.
+\]
+\[
+  \therefore\ Z(G/N) \subseteq Z(G)/N \qquad \text{(II)}
+\]
+From (I) &amp; (II) $\implies$
+\[
+  Z(G)/N = Z(G/N). 
+\] <span class="qed">□</span></div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

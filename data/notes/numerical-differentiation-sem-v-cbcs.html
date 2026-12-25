@@ -1,0 +1,132 @@
+<section id="underline-principle-of-numerical-differentiation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1</span> <span class="sec-title"><u>Principle of Numerical Differentiation:</u></span><a class="sec-link" href="#underline-principle-of-numerical-differentiation" aria-label="Link to this section">#</a></h3>
+          <p><u>Numerical Differentiation</u></p>
+<ol class="note-list"><li>Why we need to study numerical differentiation?</li><li>What is numerical differentiation?</li><li>What is the main application of numerical differentiation?</li></ol>
+<p> <strong>(2)</strong> The process of finding approximate numerical value of the derivative of a function at some value of $x$ when $f(x)$ is not known explicitly but is known only for a set of arguments or nodes.<span class="ednote">[Ed.: Preceded by a crossed-out phrase resembling “Numerical differentiation”.]</span></p>
+<p> <strong>(3)</strong> It plays an important role in the numerical solution of ordinary differential equation.</p>
+<p>$$\begin{aligned}
+    f(x) &amp;= \phi_n(x) + R_{n+1}(x) \\
+    f'(x) &amp;= \phi_n'(x) + R_{n+1}'(x) \\
+          &amp;\;\;\vdots \\
+    f^{(p)}(x) &amp;= \phi_n^{(p)}(x) + R_{n+1}^{(p)}(x).
+\end{aligned}$$
+<span class="ednote">[Ed.: Page 1 uses derivative order $(p)$; Page 2 switches to $(r)$.]</span></p>
+<p> 
+  Fit a suitable interpolating polynomial to the given set of values of the function and then differentiate as many times as we desire.<span class="ednote">[Ed.: The word “interpolating” is inserted above “polynomial” with a caret in the original.]</span></p>
+<p> 
+  Let $f(x)$ be known for the arguments $x_i\;(i = 0, 1, 2, \dots, n)$. Now our aim is to find $f'$, $f''$, $f'''$, $\dots$ for an arbitrary values of $x$ in terms of known value of $f(x)$ at $x = x_i\;;\; i = 0, 1, \dots, n$.</p>
+<p> 
+  Let $\phi_n(x)$ approximates $f(x)$ at $x = x_i\;(i = 0, 1, \dots, n)$. Then
+$$\begin{aligned}
+    f(x) &amp;= \phi_n(x) + R_{n+1}(x) \\
+    f'(x) &amp;= \phi_n'(x) + R_{n+1}'(x) \\
+          &amp;\;\;\vdots
+\end{aligned}$$
+In general,
+\[
+    f^{(r)}(x) = \phi_n^{(r)}(x) + R_{n+1}^{(r)}(x)
+\]
+$$\begin{aligned}
+    f(x) &amp;\simeq \phi_n(x) \\
+         &amp;\;\;\vdots \\
+    f^{(r)}(x) &amp;\simeq \phi_n^{(r)}(x).
+\end{aligned}$$</p>
+        </section><section id="errors-in-computing-derivatives" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Errors in computing derivatives:</span><a class="sec-link" href="#errors-in-computing-derivatives" aria-label="Link to this section">#</a></h3>
+          <p>\[
+    R_{n+1}(x) = \frac{\Omega(x)\, f^{(n+1)}(\xi)}{(n+1)!}\,; \qquad \min\{x, x_0, \dots, x_n\} &lt; \xi &lt; \max\{x, x_0, \dots, x_n\}.
+\]
+<span class="ednote">[Ed.: A circled and crossed-out margin note on Page 2 reads: $\Delta^{n+1} f(x) = h^n f^{(n+1)}(x) + O(h^n)$ (the exact standard relation is $\Delta^{n+1} f(x) = h^{n+1} f^{(n+1)}(x) + O(h^{n+2})$).]</span></p>
+<p>\[
+    R_{n+1}(x) = \Omega'(x)\frac{f^{(n+1)}(\xi)}{(n+1)!} + \Omega(x)\frac{f^{(n+2)}(\xi)}{(n+1)!}\,\xi'(x).
+\]
+<span class="ednote">[Ed.: Original omits the prime on the left-hand side; it should read $R_{n+1}'(x)$.]</span></p>
+<p> <span class="ednote">[Ed.: A circled and crossed-out passage beneath the equation repeats the sentence given cleanly below: “$\xi$ is an arbitrary function of $x$, then bound for derivative is not known to us. So we find the error in interpolating nodes.”]</span></p>
+<p>\[
+    R_{n+1}'(x_i) = \Omega'(x_i)\frac{f^{(n+1)}(\xi_i)}{(n+1)!}
+\]
+where $\min\{x_0, \dots, x_n\} &lt; \xi_i &lt; \max\{x_0, \dots, x_n\}$.</p>
+<p> 
+  $\xi(x)$ is an arbitrary function of $x$ &amp; bound for its derivative is not known to us. So we find the error in interpolating nodes.</p>
+        </section><section id="underline-numerical-differentiation-based-on-newton-s-forward-interpolation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3</span> <span class="sec-title"><u>Numerical differentiation based on Newton's forward interpolation:</u></span><a class="sec-link" href="#underline-numerical-differentiation-based-on-newton-s-forward-interpolation" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    y = f(x) \simeq \phi_n(x) = y_0 + u\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \dots + \frac{u(u-1)\cdots(u-\overline{n-1})}{n!}\Delta^n y_0
+\]
+where $u = \dfrac{x - x_0}{h}$, $x_i = x_0 + ih$ $(i = 1, 2, \dots, n)$.<span class="ednote">[Ed.: The index starts at $i=1$ in the original; $i=0$ corresponds to $x_0$.]</span></p>
+<p>$$\begin{aligned}
+    \frac{dy}{dx} = f'(x) \simeq \phi_n(x) &amp;= u'\Delta y_0 + \frac{(u-1)u'}{2!}\Delta^2 y_0 + \frac{u\cdot u'}{2!}\Delta^2 y_0 \\
+    &amp;\quad + \dots + \Big[(u-1)\cdots(u-n+1) + u(u-2)\cdots(u-n+1) \\
+    &amp;\qquad\qquad + \dots + u(u-1)\cdots(u-\overline{n-2})\Big]\frac{\Delta^n y_0}{n!}\,u'.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $\phi_n(x)$ instead of $\phi_n'(x)$ on the left-hand side. A small crossed-out margin scratch on the left reads $x = a\cos\theta = -a\sin\theta\,\frac{d\theta}{dx}$.]</span></p>
+<p>$$\begin{aligned}
+    &amp;= \frac{1}{h}\left[\Delta y_0 + \frac{2u-1}{2!}\Delta^2 y_0 + \frac{3u^2 - 6u + 2}{3!}\Delta^3 y_0 + \dots\right].
+\end{aligned}$$</p>
+<p>\[
+    \frac{d^2 y}{dx^2} = \frac{1}{h^2}\left[\Delta^2 y_0 + (u-1)\Delta^3 y_0 + \frac{6u^2 - 18u + 11}{12}\Delta^4 y_0 + \dots\right]
+\]</p>
+<p>\[
+    \left.\frac{dy}{dx}\right|_{x=x_0} = \left.\frac{dy}{dx}\right|_{u=0}
+\]
+\[
+    \left.\frac{d^2 y}{dx^2}\right|_{x=x_0} = \left.\frac{dy}{dx}\right|_{u=0}.
+\] <span class="ednote ednote-block">[Ed.: Original writes $\left.\frac{dy}{dx}\right|_{u=0}$ on the RHS; it should be $\left.\frac{d^2 y}{dx^2}\right|_{u=0}$.]</span></p>
+        </section><section id="underline-error-estimate" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4</span> <span class="sec-title"><u>Error estimate:</u></span><a class="sec-link" href="#underline-error-estimate" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    R_{n+1}(x) = \frac{u(u-1)\cdots(u-n)}{(n+1)!}\,h^{n+1}\,f^{(n+1)}(\xi)
+\]
+\[
+    \min\{x, x_0, \dots, x_n\} &lt; \xi &lt; \max\{x, x_0, \dots, x_n\}
+\]</p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x) &amp;= \frac{h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)\,\frac{d}{du}\bigl[u(u-1)\cdots(u-n)\bigr]\cdot\frac{1}{h} \\
+    &amp;\quad + \frac{h^{n+1}}{(n+1)}\,u(u-1)\cdots(u-n)\,h^{n+1}\,f^{(n+2)}(\xi)\,\xi'(x).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits the factorial in $(n+1)!$ and writes $h^{n+1}$ twice in the second term.]</span></p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x_0) &amp;= \frac{h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)\left[\frac{d}{du}\bigl(u(u-1)\cdots(u-n)\bigr)\right]_{u=0} \times \frac{1}{h} \\
+    &amp;= \frac{(-1)^n\,h^n \times f^{(n+1)}(\xi)}{(n+1)} \\
+    &amp;= \frac{(-1)^n\,\Delta^{n+1} f(\xi)}{(n+1)h} \\
+    &amp;= \frac{(-1)^n\,\Delta^{n+1} y_0}{(n+1)h}.
+\end{aligned}$$</p>
+        </section><section id="underline-numerical-differentiation-based-on-newton-s-backward-interpolation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5</span> <span class="sec-title"><u>Numerical Differentiation based on Newton's Backward interpolation:</u></span><a class="sec-link" href="#underline-numerical-differentiation-based-on-newton-s-backward-interpolation" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    y = f(x) \simeq \phi_n(x) = y_n + u\nabla y_n + \frac{u(u+1)}{2!}\nabla^2 y_n + \frac{u(u+1)(u+2)}{3!} + \dots + \frac{u(u+1)\cdots(u+\overline{n-1})}{n!}\nabla^n y_n
+\]
+<span class="ednote">[Ed.: Original omits the factor $\nabla^3 y_n$ after $\frac{u(u+1)(u+2)}{3!}$ and writes $i=1,2,\dots,n$ below instead of $i=0,1,\dots,n$.]</span>
+where $u = \dfrac{x - x_n}{h}$, $x_i = x_0 + ih$ $(i = 1, 2, \dots, n)$.</p>
+<p>\[
+    \frac{dy}{dx} = f'(x) \simeq \phi_n'(x) = \frac{1}{h}\left[\nabla y_n + \frac{2u+1}{2!}\nabla^2 y_n + \frac{3u^2 + 6u + 2}{3!}\nabla^3 y_n + \dots\right]
+\]</p>
+<p>\[
+    \frac{d^2 y}{dx^2} = f''(x) \simeq \phi_n''(x) = \frac{1}{h^2}\left[\nabla^2 y_n + (u+1)\nabla^3 y_n + \dots\right]
+\]</p>
+<p>\[
+    \left.\frac{dy}{dx}\right|_{x=x_n} = \left.\frac{dy}{dx}\right|_{u=0}
+\]
+\[
+    \left.\frac{d^2 y}{dx^2}\right|_{x=x_n} = \left.\frac{dy}{dx}\right|_{u=0}.
+\] <span class="ednote ednote-block">[Ed.: Original writes $\left.\frac{dy}{dx}\right|_{u=0}$ on the RHS; it should be $\left.\frac{d^2 y}{dx^2}\right|_{u=0}$.]</span></p>
+        </section><section id="underline-error-estimate-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6</span> <span class="sec-title"><u>Error estimate:</u></span><a class="sec-link" href="#underline-error-estimate-2" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    R_{n+1}(x) = \frac{u(u+1)\cdots(u+n)\,h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)
+\]
+where $\min\{x, x_0, \dots, x_n\} &lt; \xi &lt; \max\{x, x_0, \dots, x_n\}$.</p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x) &amp;= \frac{h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)\,\frac{d}{du}\bigl[u(u+1)\cdots(u+n)\bigr]\cdot\frac{1}{h} \\
+    &amp;\quad + \frac{f^{(n+2)}(\xi)}{(n+1)!}\,\xi'(x)\,u(u+1)\cdots(u+n)\cdot h^{n+1}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x_n) &amp;= \frac{h^{n+1}}{h\cdot(n+1)!}\,f^{(n+1)}(\xi)\left.\frac{d}{du}\bigl[u(u+1)\cdots(u+n)\bigr]\right|_{u=0} \\
+    &amp;= \frac{h^n}{(n+1)!}\,f^{(n+1)}(\xi)\cdot n! \\
+    &amp;= \frac{h^n}{(n+1)}\cdot\frac{\nabla^n f(\xi)}{h^{n+1}} \\
+    &amp;= \frac{\nabla^n y_n}{(n+1)h}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $\nabla^n f(\xi)$ and $\nabla^n y_n$ in the last two lines; mathematically these should be $\nabla^{n+1} f(\xi)$ and $\nabla^{n+1} y_n$.]</span></p>
+        </section>

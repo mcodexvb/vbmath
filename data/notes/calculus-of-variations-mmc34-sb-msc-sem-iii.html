@@ -1,0 +1,1326 @@
+<section id="functionals-continuity-fundamental-lemmas" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Functionals, Continuity &amp; Fundamental Lemmas</span><a class="sec-link" href="#functionals-continuity-fundamental-lemmas" aria-label="Link to this section">#</a></h2>
+          
+<p> Lecture Notes by SB Sir<br>
+ Faithfully transcribed from the 77-page handwritten manuscript<br><code>MMC-34 SB Sem-3-1.pdf</code><br></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Section</strong></th><th><strong>Topic (Manuscript Pages)</strong></th></tr><tr><td>1</td><td>Functionals, Continuity \</td><td>Fundamental Lemmas (pp. 1–10)</td></tr><tr><td>2</td><td>Euler's Equation, Special Cases \</td><td>Coordinate Invariance (pp. 11–23)</td></tr><tr><td>3</td><td>Several Variables, Higher Derivatives \</td><td>Parametric Form (pp. 24–35)</td></tr><tr><td>4</td><td>Geodesics on Surfaces (pp. 35–42)</td></tr><tr><td>5</td><td>Moving Boundaries \</td><td>Transversality Conditions (pp. 43–56, 64–68)</td></tr><tr><td>6</td><td>Subsidiary Conditions / Isoperimetric Problems (pp. 57–63, 69–70)</td></tr><tr><td>7</td><td>Sufficient Conditions: Fields, Jacobi, Weierstrass \</td><td>Legendre (pp. 71–77)</td></tr></table></div>
+<p>
+ Typeset in LaTeX (LuaLaTeX) with native TikZ diagrams.
+</p><p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+        </section><section id="introduction-functions-vs-functionals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Introduction: Functions vs. Functionals</span><a class="sec-link" href="#introduction-functions-vs-functionals" aria-label="Link to this section">#</a></h3>
+          <p>A real-valued function maps a subset of $\mathbb{R}$ or $\mathbb{R}^2$ to $\mathbb{R}$:
+\[
+f:[a,b]\longrightarrow\mathbb{R} \quad\text{(subset of $\mathbb{R}$)},
+\qquad
+f:D\longrightarrow\mathbb{R},\quad D\subseteq\mathbb{R}^2 \quad\text{(subset of $\mathbb{R}^2$)}.
+\]
+By contrast, a <em>functional</em> maps a set (space) of functions $\mathcal{F}$ to $\mathbb{R}$:
+\[
+I:\mathcal{F}\longrightarrow\mathbb{R}, \qquad f(x),\,g(x)\in\mathcal{F}, \qquad I[f(x)]\in\mathbb{R}.
+\]</p>
+        </section><section id="the-brachistochrone-problem-1696-john-bernoulli" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">The Brachistochrone Problem (1696, John Bernoulli)</span><a class="sec-link" href="#the-brachistochrone-problem-1696-john-bernoulli" aria-label="Link to this section">#</a></h3>
+          <p>The problem posed by John Bernoulli in 1696 is to find the shape (slope) of a wire along which a bead initially at rest slides under gravity from one end to another in <em>minimal time</em>. The endpoints of the wire are specified, and the motion of the bead is assumed frictionless. The curve corresponding to the shape of the wire is called the <em>Brachistochrone</em>, or the curve of fastest descent (from Greek <em>brakhistos</em> = “shortest” and <em>khronos</em> = “time”).</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig1.svg" alt="Figure 1 in Calculus of Variations" width="414" height="181" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span>
+Using the principle of conservation of energy,
+\[
+(\mathrm{K.E.})_P - (\mathrm{K.E.})_A = \text{Work done in moving the bead from $A$ to $P$}.
+\]
+Thus
+\[
+\frac{1}{2}mv^2 - 0 = mgy \implies v^2 = 2gy \implies \left(\frac{ds}{dt}\right)^2 = 2gy \implies \frac{ds}{dt} = \sqrt{2gy} \implies dt = \frac{ds}{\sqrt{2gy}}.
+\]
+Since the arc-length element satisfies $ds^2 = dx^2 + dy^2$, we have
+\[
+ds = \sqrt{dx^2+dy^2} = dx\sqrt{1+\left(\frac{dy}{dx}\right)^2} = \sqrt{1+y'^2}\,dx.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig2.svg" alt="Figure 2 in Calculus of Variations" width="244" height="86" loading="lazy" decoding="async"></figure><p>Hence the total time spent in moving from $A$ to $B$ is given by the functional
+\[
+t[y(x)] = \int_A^B \frac{ds}{\sqrt{2gy}} = \int_0^{x_1} \frac{\sqrt{1+y'^2}}{\sqrt{2gy}}\,dx.
+\]</p>
+        </section><section id="definition-and-examples-of-functionals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Definition and Examples of Functionals</span><a class="sec-link" href="#definition-and-examples-of-functionals" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Functional).</strong> A <em>functional</em> is a mapping from a set (space) of functions $\mathcal{F}$ to the real numbers:
+\[
+I:\mathcal{F}\longrightarrow\mathbb{R},
+\]
+where $\mathcal{F}$ is called the <em>functional space</em>.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>The arc length $l$ between two points $(x_0,y_0)$ and $(x_1,y_1)$ on a curve $y(x)$:
+\[
+l[y(x)] = \int_{x_0}^{x_1} \sqrt{1+y'^2}\,dx.
+\]
+<em>(Remark: The manuscript writes $(x_0+y_0)$ and $(x_1+y_1)$, a clerical typo for $(x_0,y_0)$ and $(x_1,y_1)$.)</em></li><li>When a curve $y(x)$ is rotated about the $x$-axis through an angle $2\pi$, the resulting surface of revolution bounded by the planes $x=a$ and $x=b$ has surface area
+\[
+S[y(x)] = 2\pi \int_a^b y\sqrt{1+y'^2}\,dx.
+\]</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span></p>
+        </section><section id="general-problem-of-the-calculus-of-variations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">General Problem of the Calculus of Variations</span><a class="sec-link" href="#general-problem-of-the-calculus-of-variations" aria-label="Link to this section">#</a></h3>
+          <p>To find the curve $y=y(x)$ satisfying $y(x_0)=y_0$ and $y(x_1)=y_1$ such that, for a given function $F(x,y,y')$, the integral
+$$
+I[y(x)] = \int_{x_0}^{x_1} F(x,y,y')\,dx, \qquad y(x_0)=y_0,\quad y(x_1)=y_1,
+$$
+attains a maximum or minimum (extremum / stationary value). The integral in <span class="eqref">(general functional)</span> is called a <em>functional</em>.</p>
+<div class="thm-box"><strong>Definition (Extremal).</strong> A function (curve) which extremizes a functional is called an <em>extremal</em> (or <em>extremizing function</em>).</div>
+<div class="thm-box"><strong>Definition (Admissible Functions).</strong> While formulating the basic problem of maximizing or minimizing the integral <span class="eqref">(general functional)</span>, we assume that $F$ has continuous partial derivatives of second order with respect to $x,y,y'$. We seek an unknown function $y(x)$ that has continuous second-order derivatives and satisfies the given boundary conditions $y(x_0)=y_0$ and $y(x_1)=y_1$. Functions of this type are called <em>admissible functions</em>.</div>
+        </section><section id="closeness-of-functions-proximity-of-curves" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Closeness of Functions (Proximity of Curves)</span><a class="sec-link" href="#closeness-of-functions-proximity-of-curves" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>On $C[a,b]$, define the zeroth-order norm:
+\[
+\|y\|_0 = \max_{x\in[a,b]} |y(x)|.
+\]
+The curves $y(x)$ and $y_1(x)$ are said to be <em>close in the sense of zeroth-order proximity</em> if $\|y-y_1\|_0 &lt; \varepsilon$, i.e.,
+\[
+|y(x)-y_1(x)| &lt; \varepsilon \qquad \forall\, x\in[a,b].
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 4</span></li><li>On $C^1[a,b]$, define the first-order norm:
+\[
+\|y\|_1 = \max_{x\in[a,b]} |y(x)| + \max_{x\in[a,b]} |y'(x)|.
+\]
+The curves $y(x)$ and $y_1(x)$ are <em>close in the sense of first-order proximity</em> if $\|y-y_1\|_1 &lt; \varepsilon$, which implies
+\[
+|y(x)-y_1(x)| &lt; \varepsilon \quad\text{and}\quad |y'(x)-y_1'(x)| &lt; \varepsilon \qquad \forall\, x\in[a,b].
+\]</li><li>On $C^n[a,b]$, define the $n$-th-order norm:
+\[
+\|y\|_n = \max_{x\in[a,b]} |y(x)| + \dots + \max_{x\in[a,b]} |y^{(n)}(x)|.
+\]
+Two curves $y,y_1\in C^n[a,b]$ are <em>close in the sense of $n$-th-order proximity</em> if $\|y-y_1\|_n &lt; \varepsilon$, which implies
+\[
+|y(x)-y_1(x)| &lt; \varepsilon, \ \dots,\ |y^{(n)}(x)-y_1^{(n)}(x)| &lt; \varepsilon \qquad \forall\, x\in[a,b].
+\]</li></ul>
+        </section><section id="continuity-and-semicontinuity-of-a-functional" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Continuity and Semicontinuity of a Functional</span><a class="sec-link" href="#continuity-and-semicontinuity-of-a-functional" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Continuity, Lower and Upper Semicontinuity).</strong> Let $I:\mathcal{F}\longrightarrow\mathbb{R}$ be a functional on a space of admissible functions $\mathcal{F}$ equipped with a norm $\|\cdot\|$ (such as $\|\cdot\|_0$, $\|\cdot\|_1$, or $\|\cdot\|_n$).
+
+
+<ol class="note-list"><li>$I[y]$ is said to be <em>continuous</em> at $y_1\in\mathcal{F}$ if for any $\varepsilon&gt;0$ there exists $\delta&gt;0$ such that
+\[
+|I[y]-I[y_1]| &lt; \varepsilon \quad\text{whenever}\quad \|y-y_1\| &lt; \delta.
+\]
+This inequality is equivalent to the pair of inequalities
+\[
+I[y]-I[y_1] &gt; -\varepsilon \qquad\text{and}\qquad I[y]-I[y_1] &lt; \varepsilon.
+\]</li><li>$I[y]$ is <em>lower semicontinuous</em> at $y_1$ if for any $\varepsilon&gt;0$ there exists $\delta&gt;0$ such that $I[y]-I[y_1] &gt; -\varepsilon$ provided $\|y-y_1\| &lt; \delta$.</li><li>$I[y]$ is <em>upper semicontinuous</em> at $y_1$ if for any $\varepsilon&gt;0$ there exists $\delta&gt;0$ such that $I[y]-I[y_1] &lt; \varepsilon$ provided $\|y-y_1\| &lt; \delta$.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span></p>
+        </section><section id="linear-and-continuous-linear-functionals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Linear and Continuous Linear Functionals</span><a class="sec-link" href="#linear-and-continuous-linear-functionals" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Linear Functional).</strong> Let $\mathcal{F}$ be a normed linear space. A functional $\Phi:\mathcal{F}\longrightarrow\mathbb{R}$ is said to be <em>linear</em> if for all $h,h_1,h_2\in\mathcal{F}$ and $\alpha\in\mathbb{R}$:
+
+
+<ol class="note-list"><li>$\Phi[h_1+h_2] = \Phi[h_1] + \Phi[h_2]$,</li><li>$\Phi[\alpha h] = \alpha\,\Phi[h]$.</li></ol></div>
+<p><em>(Remark: The manuscript writes “normal linear space”, a clerical typo for “normed linear space”.)</em></p>
+<div class="thm-box"><strong>Definition (Continuous Linear Functional).</strong> A functional $\Phi:\mathcal{F}\longrightarrow\mathbb{R}$ on a normed linear space $\mathcal{F}$ is a <em>continuous linear functional</em> if:
+
+
+<ol class="note-list"><li>$\Phi$ is linear, and</li><li>$\Phi$ is continuous: for any $\varepsilon&gt;0$ there exists $\delta&gt;0$ such that for all $y,y_1\in\mathcal{F}$, $|\Phi[y]-\Phi[y_1]|&lt;\varepsilon$ whenever $\|y-y_1\|&lt;\delta$.</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$\Phi[h] = \displaystyle\int_a^b h(x)\,dx$.</li><li>$\Phi[h] = \displaystyle\int_a^b \alpha(x)h(x)\,dx$, where $\alpha(x)\in C[a,b]$ is fixed.</li><li>$\Phi[h] = \displaystyle\int_a^b \bigl[\alpha_0(x)h(x) + \alpha_1(x)h'(x) + \dots + \alpha_n(x)h^{(n)}(x)\bigr]\,dx$, where $\alpha_i(x)\in C[a,b]$ are fixed. This is a continuous linear functional on $C^n[a,b]$.</li></ol></div>
+<p><strong>Question:</strong> If $\Phi[h]=0$ for all $h\in\mathcal{F}$, then what can be said about $\alpha_i$? This motivates the following fundamental lemmas.</p>
+        </section><section id="fundamental-lemmas-of-the-calculus-of-variations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Fundamental Lemmas of the Calculus of Variations</span><a class="sec-link" href="#fundamental-lemmas-of-the-calculus-of-variations" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span></p>
+<div class="thm-box"><strong>Lemma (Fundamental Lemma 1).</strong> If $\alpha(x)$ is continuous on $[a,b]$ and if
+\[
+\int_a^b \alpha(x)h(x)\,dx = 0
+\]
+for every $h(x)\in C[a,b]$ such that $h(a)=h(b)=0$, then $\alpha(x)=0$ for all $x\in[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose to the contrary that $\alpha(x)\not\equiv 0$. Without loss of generality (WLOG), assume $\alpha(x)&gt;0$ at some point in $[a,b]$. By continuity, $\alpha(x)$ is also positive on some subinterval $[x_1,x_2]\subset[a,b]$. Set
+\[
+h(x) = \begin{cases}
+(x-x_1)(x_2-x), &amp; x\in(x_1,x_2),\\
+0, &amp; \text{otherwise}.
+\end{cases}
+\]
+Then $h(x)$ satisfies all the conditions of the lemma. However,
+\[
+\int_a^b \alpha(x)h(x)\,dx = \int_{x_1}^{x_2} \alpha(x)(x-x_1)(x_2-x)\,dx &gt; 0,
+\]
+contradicting the hypothesis $\int_a^b \alpha(x)h(x)\,dx = 0$. Therefore our assumption is wrong, and $\alpha(x)=0$ for all $x\in[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (Fundamental Lemma 2).</strong> If $\alpha(x)\in C[a,b]$ and if
+\[
+\int_a^b \alpha(x)h'(x)\,dx = 0
+\]
+for every $h(x)\in C^1[a,b]$ such that $h(a)=h(b)=0$, then $\alpha(x)=C$ (a constant) for all $x\in[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $C$ be the constant defined by
+\[
+\int_a^b [\alpha(x)-C]\,dx = 0,
+\]
+and set
+\[
+h(x) = \int_a^x [\alpha(\xi)-C]\,d\xi.
+\]
+Then $h(x)\in C^1[a,b]$ and satisfies $h(a)=h(b)=0$.
+<span class="src-page" title="Page in the handwritten or printed original">p. 7</span>
+Now,
+\[
+\int_a^b [\alpha(x)-C]h'(x)\,dx
+= \int_a^b \alpha(x)h'(x)\,dx - C\int_a^b h'(x)\,dx
+= 0 - C[h(b)-h(a)] = 0.
+\]
+On the other hand, since $h'(x) = \alpha(x)-C$,
+\[
+\int_a^b [\alpha(x)-C]h'(x)\,dx = \int_a^b [\alpha(x)-C]^2\,dx.
+\]
+Comparing the two equations gives $\int_a^b [\alpha(x)-C]^2\,dx = 0$ (whereas if $\alpha(x)-C\not\equiv 0$, this integral is strictly $&gt;0$). Hence $\alpha(x)-C = 0$, i.e., $\alpha(x)=C$ for all $x\in[a,b]$. <em>(Remark: The manuscript writes $\forall x\in[x_1,x_2]$ at the end, a clerical typo for $\forall x\in[a,b]$.)</em> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (Fundamental Lemma 3).</strong> If $\alpha(x)\in C[a,b]$ and if
+\[
+\int_a^b \alpha(x)h''(x)\,dx = 0
+\]
+for every $h(x)\in C^2[a,b]$ such that $h(a)=h(b)=0$ and $h'(a)=h'(b)=0$, then $\alpha(x)=C_0+C_1x$ for all $x\in[a,b]$, where $C_0,C_1$ are constants.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $C_0$ and $C_1$ be constants defined by the conditions
+\[
+\int_a^b [\alpha(x)-C_0-C_1x]\,dx = 0, \qquad
+\int_a^b dx \int_a^x [\alpha(\xi)-C_0-C_1\xi]\,d\xi = 0,
+\]
+and let
+\[
+h(x) = \int_a^x d\xi \int_a^\xi [\alpha(t)-C_0-C_1t]\,dt.
+\]
+Then $h(x)$ automatically belongs to $C^2[a,b]$ and satisfies $h(a)=h(b)=0$ and $h'(a)=h'(b)=0$, with $h''(x)=\alpha(x)-C_0-C_1x$. Now,
+$$\begin{aligned}
+\int_a^b [\alpha(x)-C_0-C_1x]h''(x)\,dx
+&amp;= \int_a^b \alpha(x)h''(x)\,dx - C_0[h'(b)-h'(a)] - C_1\int_a^b x h''(x)\,dx \\
+&amp;= 0 - 0 - C_1[bh'(b)-ah'(a)] + C_1[h(b)-h(a)] = 0.
+\end{aligned}$$
+On the other hand,
+\[
+\int_a^b [\alpha(x)-C_0-C_1x]h''(x)\,dx = \int_a^b [\alpha(x)-C_0-C_1x]^2\,dx = 0.
+\]
+Hence $\alpha(x)-C_0-C_1x = 0$, i.e., $\alpha(x)=C_0+C_1x$ for all $x\in[a,b]$. <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span></p>
+<div class="thm-box"><strong>Lemma (Fundamental Lemma 4 (Du Bois-Reymond)).</strong> If $\alpha(x)\in C[a,b]$ and $\beta(x)\in C^1[a,b]$, and if
+\[
+\int_a^b [\alpha(x)h(x)+\beta(x)h'(x)]\,dx = 0
+\]
+for every $h(x)\in C^1[a,b]$ such that $h(a)=h(b)=0$, then $\beta'(x)=\alpha(x)$ for all $x\in[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Set $A(x) = \int_a^x \alpha(\xi)\,d\xi$. Integrating by parts and using $h(a)=h(b)=0$, we find
+\[
+\int_a^b \alpha(x)h(x)\,dx = \int_a^b A'(x)h(x)\,dx = \bigl[A(x)h(x)\bigr]_a^b - \int_a^b A(x)h'(x)\,dx = -\int_a^b A(x)h'(x)\,dx.
+\]
+Therefore the given condition becomes
+\[
+\int_a^b [-A(x)+\beta(x)]h'(x)\,dx = 0.
+\]
+By Lemma 2, $-A(x)+\beta(x) = \text{constant}$. Differentiating with respect to $x$ and applying the Leibniz rule gives
+\[
+\beta'(x) - A'(x) = 0 \implies \beta'(x) = A'(x) = \alpha(x) \qquad \forall\, x\in[a,b]. 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span></p>
+        </section><section id="variation-of-a-functional" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Variation of a Functional</span><a class="sec-link" href="#variation-of-a-functional" aria-label="Link to this section">#</a></h3>
+          <p>Let $I:\mathcal{F}\longrightarrow\mathbb{R}$ be a functional on a normed linear space $\mathcal{F}$. The increment of $I$ corresponding to an increment $\delta y(x)$ of $y(x)$ is
+\[
+\Delta I = I[y(x)+\delta y(x)] - I[y(x)] = L[y(x),\delta y] + \beta(y(x),\delta y)\,\max|\delta y|,
+\]
+where $L[y(x),\delta y]$ is a functional linear in $\delta y$ and $\beta\to 0$ as $\|\delta y\| = \max|\delta y| \to 0$. The part of the increment that is linear in $\delta y$, namely $L[y(x),\delta y]$, is called the <em>variation of the functional $I$</em> and is denoted by $\delta I$.</p>
+<h4 class="note-h4">Equivalent / Alternate Definition of Variation</h4><p>
+Consider the functional $I[y(x)+\alpha\,\delta y]$ for fixed $y$ and $\delta y$ and varying real parameter $\alpha$:
+\[
+\Delta I = I[y(x)+\alpha\,\delta y] - I[y(x)] = L[y(x),\alpha\,\delta y] + \beta(y,\alpha\,\delta y)\,|\alpha|\max|\delta y|.
+\]
+The derivative of $I[y+\alpha\,\delta y]$ with respect to $\alpha$ at $\alpha=0$ is
+\[
+\lim_{\alpha\to 0} \frac{\Delta I}{\alpha}
+= \lim_{\alpha\to 0} \frac{L[y(x),\alpha\,\delta y]}{\alpha} + \lim_{\alpha\to 0} \frac{\beta(y,\alpha\,\delta y)\,|\alpha|\max|\delta y|}{\alpha}
+= L[y(x),\delta y] = \delta I.
+\]
+Hence
+\[
+\boxed{\delta I = \left.\frac{\partial}{\partial\alpha} I[y+\alpha\,\delta y]\right|_{\alpha=0}.}
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
+        </section><section id="extrema-and-necessary-condition-for-an-extremal" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Extrema and Necessary Condition for an Extremal</span><a class="sec-link" href="#extrema-and-necessary-condition-for-an-extremal" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Maximum / Strict Maximum).</strong> A functional $I[y(x)]$ attains a <em>maximum</em> on a curve $y=y_0(x)$ if the values of $I$ on any curve close to $y=y_0(x)$ do not exceed $I[y_0(x)]$, i.e.,
+\[
+\Delta I = I[y(x)] - I[y_0(x)] \le 0.
+\]
+If in addition $\Delta I = 0$ only on $y=y_0(x)$, we say that a <em>strict maximum</em> is attained on $y=y_0(x)$.</div>
+<div class="thm-box"><strong>Definition (Minimum / Strict Minimum).</strong> A functional $I[y(x)]$ attains a <em>minimum</em> on a curve $y=y_0(x)$ if the values of $I$ on any curve close to $y=y_0(x)$ are not less than $I[y_0(x)]$, i.e.,
+\[
+\Delta I = I[y(x)] - I[y_0(x)] \ge 0.
+\]
+If in addition $\Delta I = 0$ only on $y=y_0(x)$, a <em>strict minimum</em> is attained on $y=y_0(x)$.</div>
+<div class="thm-box"><strong>Theorem (Necessary Condition for an Extremal).</strong> If a functional $I[y(x)]$ attains a maximum or minimum on $y=y_0(x)$ within a given class of admissible functions, then at $y=y_0(x)$,
+\[
+\delta I = 0
+\]
+for all admissible variations $\delta y$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For fixed $y_0(x)$ and admissible $\delta y$, $\psi(\alpha) = I[y_0(x)+\alpha\,\delta y]$ is a function of the single real variable $\alpha$ which attains a maximum or minimum at $\alpha=0$. Assuming differentiability at $\alpha=0$, we must have $\psi'(0)=0$, which yields
+\[
+\left.\frac{\partial}{\partial\alpha} I[y_0(x)+\alpha\,\delta y]\right|_{\alpha=0} = 0, \qquad\text{i.e.,}\qquad \delta I = 0. 
+\] <span class="qed">□</span></div>
+        </section><section id="euler-s-equation-special-cases-coordinate-invariance" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Euler's Equation, Special Cases &amp; Coordinate Invariance</span><a class="sec-link" href="#euler-s-equation-special-cases-coordinate-invariance" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span></p>
+        </section><section id="the-simplest-variational-problem-and-euler-s-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">The Simplest Variational Problem and Euler's Equation</span><a class="sec-link" href="#the-simplest-variational-problem-and-euler-s-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the functional
+\[
+I[y] = \int_a^b F(x,y,y')\,dx, \qquad y(a)=A,\quad y(b)=B.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig3.svg" alt="Figure 3 in Calculus of Variations" width="202" height="149" loading="lazy" decoding="async"></figure><p>Suppose we give an increment $h(x)$ to $y(x)$, where the varied curve $y(x)+h(x)$ satisfies the same boundary conditions, so that
+\[
+h(a) = h(b) = 0.
+\]
+Then the increment of the functional is
+$$\begin{aligned}
+\Delta I &amp;= I[y+h] - I[y] = \int_a^b \bigl[F(x,y+h,y'+h') - F(x,y,y')\bigr]\,dx \\
+&amp;= \int_a^b \bigl[h F_y(x,y,y') + h' F_{y'}(x,y,y')\bigr]\,dx + \text{higher-order terms in } h, h'.
+\end{aligned}$$
+Identifying the linear part as the variation $\delta I$, the necessary condition $\delta I = 0$ for an extremum gives
+\[
+\int_a^b (h F_y + h' F_{y'})\,dx = 0.
+\]
+Integrating the second term by parts and using $h(a)=h(b)=0$,
+\[
+\int_a^b h' F_{y'}\,dx = \bigl[h(x)F_{y'}\bigr]_a^b - \int_a^b h(x)\frac{d}{dx}F_{y'}\,dx = -\int_a^b h(x)\frac{d}{dx}F_{y'}\,dx.
+\]
+Hence
+\[
+\int_a^b \left(F_y - \frac{d}{dx}F_{y'}\right) h(x)\,dx = 0.
+\]
+By Fundamental Lemma 1 (or directly by Lemma 4), we obtain <em>Euler's equation</em>:
+$$
+\boxed{F_y - \frac{d}{dx}F_{y'} = 0.}
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span></p>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $I = \displaystyle\int_1^e (xy'^2 + yy')\,dx$, with $y(1)=0$, $y(e)=1$.
+
+<strong>Solution.</strong> Here $F = xy'^2 + yy'$, so $F_y = y'$ and $F_{y'} = 2xy' + y$. By Euler's equation:
+\[
+y' - \frac{d}{dx}(2xy' + y) = 0 \implies y' - (2y' + 2xy'' + y') = 0 \implies -2y' - 2xy'' = 0 \implies x^2 y'' + xy' = 0.
+\]
+Putting $x = e^z$ (so $z = \log_e x$) and writing $D = \frac{d}{dz}$, the Cauchy–Euler equation transforms to
+\[
+D(D-1)y + Dy = 0 \implies D^2 y = 0 \implies Dy = C_1 \implies y = C_1 + C_2 z = C_1 + C_2 \log x.
+\]
+Using $y(1)=0 \implies C_1=0$, and $y(e)=1 \implies C_1+C_2=1 \implies C_2=1$. Therefore,
+\[
+\boxed{y = \log x.}
+\]</div>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $I = \displaystyle\int_0^{\pi/2} (y'^2 - y^2 + 2xy)\,dx$, with $y(0)=0$, $y(\pi/2)=0$.
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+<strong>Solution.</strong> Here $F(x,y,y') = y'^2 - y^2 + 2xy$. Euler's equation yields
+\[
+(-2y+2x) - \frac{d}{dx}(2y') = 0 \implies x - y - y'' = 0 \implies y'' + y = x.
+\]
+The auxiliary equation $m^2+1=0$ gives $m=\pm i$, so $\mathrm{CF} = C_1\cos x + C_2\sin x$. The particular integral is
+\[
+\mathrm{PI} = \frac{1}{D^2+1}(x) = (1+D^2)^{-1}(x) = x.
+\]
+Thus $y(x) = C_1\cos x + C_2\sin x + x$. From $y(0)=0$ we get $C_1=0$, and from $y(\pi/2)=0$ we get $C_2 + \frac{\pi}{2}=0 \implies C_2 = -\frac{\pi}{2}$. Therefore,
+\[
+\boxed{y(x) = x - \frac{\pi}{2}\sin x.}
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span></p>
+        </section><section id="alternative-forms-of-euler-s-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Alternative Forms of Euler's Equation</span><a class="sec-link" href="#alternative-forms-of-euler-s-equation" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">2nd Form of Euler's Equation</h4><p>
+Since $F = F(x,y,y')$, its total derivative with respect to $x$ is
+$$
+\frac{dF}{dx} = \frac{\partial F}{\partial x} + y'\frac{\partial F}{\partial y} + y''\frac{\partial F}{\partial y'}.
+$$
+On the other hand,
+$$
+\frac{d}{dx}\left(y'\frac{\partial F}{\partial y'}\right) = y'\frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) + y''\frac{\partial F}{\partial y'}.
+$$
+Subtracting <span class="eqref">(dyFyprime)</span> from <span class="eqref">(dFdx)</span> gives
+\[
+\frac{dF}{dx} - \frac{d}{dx}\left(y'\frac{\partial F}{\partial y'}\right)
+= \frac{\partial F}{\partial x} + y'\underbrace{\left(\frac{\partial F}{\partial y} - \frac{d}{dx}\frac{\partial F}{\partial y'}\right)}_{=\,0\text{ by \text{(euler 1)}}}
+= \frac{\partial F}{\partial x}.
+\]
+Therefore, the <em>2nd form of Euler's equation</em> is
+$$
+\boxed{\frac{d}{dx}\left(F - y'\frac{\partial F}{\partial y'}\right) - \frac{\partial F}{\partial x} = 0.}
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span>
+</p><h4 class="note-h4">3rd Form of Euler's Equation</h4><p>
+Since $\frac{\partial F}{\partial y'}$ is also a function of $(x,y,y')$, expanding its total derivative with respect to $x$ yields
+\[
+\frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right)
+= \frac{\partial}{\partial x}\left(\frac{\partial F}{\partial y'}\right)
++ y'\frac{\partial}{\partial y}\left(\frac{\partial F}{\partial y'}\right)
++ y''\frac{\partial}{\partial y'}\left(\frac{\partial F}{\partial y'}\right)
+= F_{xy'} + y'F_{yy'} + y''F_{y'y'}.
+\]
+Substituting this into Euler's equation $F_y - \frac{d}{dx}F_{y'} = 0$ gives the <em>3rd form of Euler's equation</em>:
+$$
+\boxed{F_y = F_{xy'} + y'F_{yy'} + y''F_{y'y'}.}
+$$</p>
+        </section><section id="special-cases-of-euler-s-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Special Cases of Euler's Equation</span><a class="sec-link" href="#special-cases-of-euler-s-equation" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">Case I: $F = F(x,y)$ (independent of $y'$)</h4><p>
+Euler's equation reduces to the finite equation $F_y(x,y) = 0$.</p>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$I[y(x)] = \displaystyle\int_0^1 (x\sin y + \cos y)\,dx$, with $y(0)=0$, $y(1)=\frac{\pi}{4}$.
+
+Here $F_y = x\cos y - \sin y = 0 \implies \tan y = x \implies y = \tan^{-1}x$. Since $\tan^{-1}(0)=0$ and $\tan^{-1}(1)=\frac{\pi}{4}$, the curve satisfies both boundary conditions, so $y=\tan^{-1}x$ is the required extremal.</li><li>$I[y(x)] = \displaystyle\int_1^e (xe^y - ye^x)\,dx$, with $y(1)=1$, $y(e)=e$.
+
+Here $F_y = xe^y - e^x = 0 \implies e^y = \frac{e^x}{x} \implies y = x - \log x$. Checking boundary values: $y(1) = 1 - 0 = 1$, but $y(e) = e - \log e = e - 1 \neq e$. Thus $y$ does not satisfy the boundary conditions, so <em>no extremal exists</em>.</li></ol></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span>
+</p><h4 class="note-h4">Case II: $F(x,y,y') = M(x,y) + N(x,y)y'$ (linear in $y'$)</h4><p>
+Here $\frac{\partial F}{\partial y} = \frac{\partial M}{\partial y} + \frac{\partial N}{\partial y}y'$ and $\frac{\partial F}{\partial y'} = N(x,y)$, so $\frac{d}{dx}F_{y'} = \frac{\partial N}{\partial x} + y'\frac{\partial N}{\partial y}$. Euler's equation becomes
+\[
+\left(\frac{\partial M}{\partial y} + \frac{\partial N}{\partial y}y'\right) - \left(\frac{\partial N}{\partial x} + \frac{\partial N}{\partial y}y'\right) = 0
+\implies \boxed{\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.}
+\]
+This is a finite equation; when it holds identically, the integral $\int (M\,dx + N\,dy)$ is <em>path independent</em>.</p>
+<div class="thm-box"><strong>Example.</strong> $I[y] = \displaystyle\int_0^1 (y^2 + y'x^2)\,dx$, with $y(0)=0$, $y(1)=\frac{1}{2}$.
+
+Here $M(x,y)=y^2$, $N(x,y)=x^2$, so $\frac{\partial M}{\partial y} = 2y$ and $\frac{\partial N}{\partial x} = 2x$. Setting $2y = 2x$ gives $y = x$. However, $y(1)=1 \neq \frac{1}{2}$ (and $\frac{\partial M}{\partial y} \neq \frac{\partial N}{\partial x}$ identically). Hence there is <em>no extremal</em>. <em>(Remark: On the right side note the manuscript wrote $y(1)=1$ while checking the BC from the problem statement $y(1)=1/2$.)</em></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span>
+</p><h4 class="note-h4">Case III: $F = F(y')$ (independent of $x$ and $y$)</h4><p>
+From the 3rd form of Euler's equation <span class="eqref">(euler 3)</span>, we obtain
+\[
+y''\frac{\partial^2 F}{\partial y'^2} = 0.
+\]
+Hence either $y'' = 0 \implies y = C_1x + C_2$ (a two-parameter family of straight lines), or if $\frac{\partial^2 F}{\partial y'^2}=0$ has one or more real roots $y' = K_n$, then $y = K_n x + C$ (a one-parameter family of straight lines).</p>
+<div class="thm-box"><strong>Example (Shortest distance between two points in a plane).</strong> Consider $I[y(x)] = \displaystyle\int_a^b ds = \int_a^b \sqrt{1+y'^2}\,dx$, where $F(y') = \sqrt{1+y'^2}$.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig4.svg" alt="Figure 4 in Calculus of Variations" width="231" height="73" loading="lazy" decoding="async"></figure>Here $\frac{\partial F}{\partial y'} = \frac{y'}{\sqrt{1+y'^2}}$ and
+\[
+\frac{\partial^2 F}{\partial y'^2} = \frac{1}{\sqrt{1+y'^2}} - \frac{y'^2}{(1+y'^2)^{3/2}} = \frac{1}{(1+y'^2)^{3/2}}.
+\]
+Euler's equation gives $y''\frac{\partial^2 F}{\partial y'^2} = 0$. Since $\frac{1}{(1+y'^2)^{3/2}} = 0$ is impossible ($1+y'^2-y'^2 = 1 \neq 0$), we must have $y''=0 \implies y = C_1x + C_2$, a straight line.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span>
+</p><h4 class="note-h4">Case IV: $F = F(x,y')$ (independent of $y$)</h4><p>
+Since $\frac{\partial F}{\partial y} = 0$, Euler's equation reduces to
+\[
+\frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) = 0 \implies \boxed{\frac{\partial F}{\partial y'} = C \quad (\text{constant}).}
+\]
+This is a first-order ODE free of $y$, of the form $y' = f(x,C)$, whose integration yields a two-parameter family determined by the boundary conditions.</p>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $\displaystyle\int_0^2 \left(\frac{y'^2}{x}\right)dx$ with $y(0)=0$, $y(2)=1$.
+
+Here $F(x,y') = \frac{y'^2}{x}$, so $\frac{\partial F}{\partial y'} = \frac{2y'}{x}$. From Euler's equation:
+\[
+\frac{d}{dx}\left(\frac{2y'}{x}\right) = 0 \implies \frac{2y'}{x} = C_1 \implies y' = \frac{C_1 x}{2} \implies y = \frac{C_1}{4}x^2 + C_2.
+\]
+Using $y(0)=0 \implies C_2=0$, and $y(2)=1 \implies C_1=1$. Hence
+\[
+\boxed{y = \frac{x^2}{4}.}
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+</p><h4 class="note-h4">Case V: $F = F(y,y')$ (independent of $x$) — Beltrami Identity</h4><p>
+<em>(Note on manuscript ordering: In the original handwritten notes, the worked example below appears on p. 19, immediately before the derivation of the Case V Beltrami identity on p. 20.)</em></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span>
+Using the 2nd form of Euler's equation <span class="eqref">(euler 2)</span> with $\frac{\partial F}{\partial x} = 0$, we have
+\[
+\frac{d}{dx}\left(F - y'\frac{\partial F}{\partial y'}\right) = 0 \implies \boxed{F - y'\frac{\partial F}{\partial y'} = C,}
+\]
+where $C$ is an arbitrary constant (the <em>Beltrami identity</em>). Since this first-order equation does not contain $x$ explicitly, it may be integrated by solving for $y'$ and separating the variables (or introducing a parameter). <em>(Remark: p. 20 writes “repeating the variables or by introducing a permutation”—a transcription slip for “separating the variables or by introducing a parameter”.)</em></p>
+<div class="thm-box"><strong>Example (Manuscript p. 19).</strong> Find the extremal of $I[y(x)] = \displaystyle\int_0^1 \frac{1+y^2}{y'}\,dx$ through the origin $(0,0)$ and $(1,1)$.
+
+Here $F(y,y') = \frac{1+y^2}{y'}$, so $\frac{\partial F}{\partial y'} = -\frac{1+y^2}{y'^2}$. By the Beltrami identity:
+\[
+F - y'\frac{\partial F}{\partial y'} = C_1 \implies \frac{1+y^2}{y'} + y'\frac{1+y^2}{y'^2} = C_1 \implies 2\frac{1+y^2}{y'} = C_1.
+\]
+Setting $C = C_1/2$, we get
+\[
+\frac{y'}{1+y^2} = \frac{1}{C} \implies \frac{dy}{1+y^2} = \frac{dx}{C} \implies \tan^{-1} y = \frac{x}{C} + C_2.
+\]
+At $(0,0)$: $C_2 = 0$. At $(1,1)$: $\tan^{-1}(1) = \frac{1}{C} \implies \frac{1}{C} = \frac{\pi}{4}$. Therefore,
+\[
+\boxed{\tan^{-1} y = \frac{\pi}{4}x.}
+\]</div>
+<h4 class="note-h4">Case VI: $F(x,y,y') = f(x,y)\sqrt{1+y'^2}$</h4><p>
+This represents the integral of $f(x,y)$ with respect to arc length $ds = \sqrt{1+y'^2}\,dx$:
+\[
+I[y] = \int_a^b f(x,y)\sqrt{1+y'^2}\,dx.
+\]
+Applying Euler's equation $F_y - \frac{d}{dx}F_{y'} = 0$,
+\[
+\sqrt{1+y'^2}\,f_y - \frac{d}{dx}\left(\frac{f y'}{\sqrt{1+y'^2}}\right) = 0.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 21</span>
+Expanding the derivative,
+$$\begin{aligned}
+\sqrt{1+y'^2}\,f_y - \left[(f_x + f_y y')\frac{y'}{\sqrt{1+y'^2}} + f\frac{\sqrt{1+y'^2}\,y'' - \frac{y'^2 y''}{\sqrt{1+y'^2}}}{1+y'^2}\right] &amp;= 0 \\
+\implies \sqrt{1+y'^2}\,f_y - \frac{f_x y' + f_y y'^2}{\sqrt{1+y'^2}} - \frac{f y''}{(1+y'^2)^{3/2}} &amp;= 0.
+\end{aligned}$$
+Multiplying through by $\sqrt{1+y'^2}$ yields
+\[
+(1+y'^2)f_y - f_x y' - f_y y'^2 - \frac{f y''}{1+y'^2} = 0
+\implies \boxed{f_y - f_x y' - \frac{f y''}{1+y'^2} = 0.}
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span></p>
+        </section><section id="invariance-of-euler-s-equation-under-coordinate-transformation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Invariance of Euler's Equation under Coordinate Transformation</span><a class="sec-link" href="#invariance-of-euler-s-equation-under-coordinate-transformation" aria-label="Link to this section">#</a></h3>
+          <p>Consider $I[y(x)] = \displaystyle\int_a^b F(x,y,y')\,dx$ and a smooth invertible transformation $x = x(u,v)$, $y = y(u,v)$ with nonzero Jacobian:
+\[
+\frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} x_u &amp; x_v \\ y_u &amp; y_v \end{vmatrix} \neq 0.
+\]
+<em>(Remark: The heading on p. 22 writes $(x,y)\mapsto(\xi,\eta)$, while the derivation immediately uses $(x,y)\mapsto(u,v)$.)</em></p>
+<p>Writing $v' = \frac{dv}{du}$, we have
+\[
+dx = (x_u + x_v v')\,du, \qquad dy = (y_u + y_v v')\,du, \qquad y' = \frac{dy}{dx} = \frac{y_u + y_v v'}{x_u + x_v v'}.
+\]
+Therefore,
+\[
+\int_a^b F(x,y,y')\,dx = \int_{u_1}^{u_2} F\!\left(x(u,v),\, y(u,v),\, \frac{y_u+y_v v'}{x_u+x_v v'}\right)(x_u+x_v v')\,du = \int_{u_1}^{u_2} G(u,v,v')\,du,
+\]
+where $u=u_1$ when $x=a$ and $u=u_2$ when $x=b$. Consequently, the form of Euler's equation remains unchanged under coordinate transformation:
+\[
+F_y - \frac{d}{dx}F_{y'} = 0 \quad\Longleftrightarrow\quad G_v - \frac{d}{du}G_{v'} = 0.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span></p>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $I[y(x)] = \displaystyle\int_0^{\ln 2} (e^{-x}y'^2 - e^x y^2)\,dx$.
+
+<strong>Solution.</strong> Set $x = \log_e u$ and $y = v$. The Jacobian is
+\[
+\begin{vmatrix} x_u &amp; x_v \\ y_u &amp; y_v \end{vmatrix} = \begin{vmatrix} 1/u &amp; 0 \\ 0 &amp; 1 \end{vmatrix} = \frac{1}{u} \neq 0.
+\]
+When $x=0$, $u=1$; when $x=\ln 2$, $u=2$. Also $dx = \frac{1}{u}\,du$, $dy = dv$, and $y' = \frac{dy}{dx} = u\frac{dv}{du} = uv'$. Substituting:
+\[
+I[v(u)] = \int_1^2 \bigl(e^{-\log_e u}(uv')^2 - e^{\log_e u}v^2\bigr)\frac{1}{u}\,du
+= \int_1^2 (uv'^2 - uv^2)\frac{du}{u}
+= \int_1^2 (v'^2 - v^2)\,du.
+\]
+Here $G(u,v,v') = v'^2 - v^2$. By Euler's equation:
+\[
+G_v - \frac{d}{du}G_{v'} = 0 \implies -2v - \frac{d}{du}(2v') = 0 \implies v'' + v = 0.
+\]
+Thus $v = C_1\cos u + C_2\sin u$. Transforming back via $u = e^x$ and $v = y$ (valid since the Jacobian is nonzero):
+\[
+\boxed{y = C_1\cos(e^x) + C_2\sin(e^x).}
+\]</div>
+        </section><section id="several-dependent-variables-higher-order-derivatives-several-independent-variables-parametric-form" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Several Dependent Variables, Higher-Order Derivatives, Several Independent Variables &amp; Parametric Form</span><a class="sec-link" href="#several-dependent-variables-higher-order-derivatives-several-independent-variables-parametric-form" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 24</span></p>
+        </section><section id="functionals-of-several-dependent-variables" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Functionals of Several Dependent Variables</span><a class="sec-link" href="#functionals-of-several-dependent-variables" aria-label="Link to this section">#</a></h3>
+          <p>Consider the functional
+\[
+I[y_1,y_2,\dots,y_n] = \int_a^b F(x, y_1,y_2,\dots,y_n, y_1',y_2',\dots,y_n')\,dx,
+\]
+with boundary conditions $y_i(a)=A_i$, $y_i(b)=B_i$ ($i=1,2,\dots,n$). Giving admissible variations $y_i(x)\mapsto y_i(x)+h_i(x)$ with $h_i(a)=h_i(b)=0$, we expand:
+\[
+\Delta I = \int_a^b \sum_{i=1}^n (F_{y_i}h_i + F_{y_i'}h_i')\,dx + \text{higher-order terms} = \delta I + \text{higher-order terms}.
+\]
+The necessary condition $\delta I = 0$ gives $\displaystyle\int_a^b \sum_{i=1}^n (F_{y_i}h_i + F_{y_i'}h_i')\,dx = 0$. Since $h_1,\dots,h_n$ are independent, integrating by parts and applying $h_i(a)=h_i(b)=0$ yields
+\[
+\int_a^b \left[F_{y_i} - \frac{d}{dx}(F_{y_i'})\right] h_i\,dx = 0, \qquad i=1,2,\dots,n.
+\]
+By Fundamental Lemma 1, we obtain the system of Euler equations:
+$$
+\boxed{F_{y_i} - \frac{d}{dx}(F_{y_i'}) = 0, \qquad i=1,2,\dots,n.}
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span></p>
+<div class="thm-box"><strong>Example.</strong> Find the extremals of
+\[
+I[y(x),z(x)] = \int_0^{\pi/2} (y'^2 + z'^2 + 2yz)\,dx,
+\]
+satisfying $y(0)=z(0)=0$, $y(\pi/2)=1$, $z(\pi/2)=-1$.
+
+<strong>Solution.</strong> Here $F = y'^2 + z'^2 + 2yz$. The two Euler equations are:
+\[
+F_y - \frac{d}{dx}(F_{y'}) = 0 \implies 2z - \frac{d}{dx}(2y') = 0 \implies y'' = z,
+\]
+\[
+F_z - \frac{d}{dx}(F_{z'}) = 0 \implies 2y - \frac{d}{dx}(2z') = 0 \implies z'' = y.
+\]
+Differentiating $y''=z$ twice gives $y^{(4)} = z'' = y$, i.e., $y^{(4)} - y = 0$. The auxiliary equation is $m^4-1 = (m^2+1)(m^2-1) = 0$, giving $m=\pm 1,\pm i$. Hence
+\[
+y(x) = C_1 e^x + C_2 e^{-x} + C_3\cos x + C_4\sin x,
+\]
+and therefore
+\[
+z(x) = y''(x) = C_1 e^x + C_2 e^{-x} - C_3\cos x - C_4\sin x.
+\]
+<em>(Remark: On p. 25 the manuscript briefly writes $-C_3\sin x - C_4\sin x$ for $y''$ instead of $-C_3\cos x - C_4\sin x$, though the boundary equations immediately use the correct value.)</em>
+
+Applying the boundary conditions:
+$$\begin{aligned}
+y(0)=0 &amp;\implies C_1 + C_2 + C_3 = 0, \\
+z(0)=0 &amp;\implies C_1 + C_2 - C_3 = 0, \\
+y(\pi/2)=1 &amp;\implies C_1 e^{\pi/2} + C_2 e^{-\pi/2} + C_4 = 1, \\
+z(\pi/2)=-1 &amp;\implies C_1 e^{\pi/2} + C_2 e^{-\pi/2} - C_4 = -1.
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 26</span>
+Adding and subtracting the first pair gives $C_1+C_2=0$ ($C_1=-C_2$) and $C_3=0$. Adding and subtracting the second pair gives $C_1 e^{\pi/2}+C_2 e^{-\pi/2}=0$ and $2C_4=2 \implies C_4=1$. Substituting $C_1=-C_2$ yields $C_2(e^{-\pi/2}-e^{\pi/2})=0 \implies C_2=0$, hence $C_1=0$. Therefore,
+\[
+\boxed{y(x) = \sin x, \qquad z(x) = -\sin x.}
+\]</div>
+        </section><section id="functionals-dependent-on-higher-order-derivatives-euler-poisson-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Functionals Dependent on Higher-Order Derivatives (Euler–Poisson Equation)</span><a class="sec-link" href="#functionals-dependent-on-higher-order-derivatives-euler-poisson-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider
+\[
+I[y] = \int_a^b F(x, y, y', y'', \dots, y^{(n)})\,dx,
+\]
+subject to boundary conditions $y^{(k)}(a)=A_k$ and $y^{(k)}(b)=B_k$ for $k=0,1,\dots,n-1$. Giving an admissible variation $y(x)\mapsto y(x)+h(x)$ with $y,h\in C^n[a,b]$, we must have
+\[
+h(a)=h'(a)=\dots=h^{(n-1)}(a)=0, \qquad h(b)=h'(b)=\dots=h^{(n-1)}(b)=0.
+\]
+Expanding $\Delta I$ by Taylor's theorem gives
+\[
+\delta I = \int_a^b \bigl[h F_y + h' F_{y'} + h'' F_{y''} + \dots + h^{(n)} F_{y^{(n)}}\bigr]\,dx = 0.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 27</span>
+Integrating each term by parts repeatedly and using the vanishing boundary conditions for $h$, $h'$, …, $h^{(n-1)}$, we obtain
+$$\begin{aligned}
+\int_a^b h' F_{y'}\,dx &amp;= -\int_a^b \frac{d}{dx}(F_{y'})\,h(x)\,dx, \\
+\int_a^b h'' F_{y''}\,dx &amp;= +\int_a^b \frac{d^2}{dx^2}(F_{y''})\,h(x)\,dx, \\
+&amp;\ \vdots \\
+\int_a^b h^{(n)} F_{y^{(n)}}\,dx &amp;= (-1)^n \int_a^b \frac{d^n}{dx^n}(F_{y^{(n)}})\,h(x)\,dx.
+\end{aligned}$$
+<em>(Remark: In the manuscript's three individual lines on p. 27, the alternating $(-1)^k$ signs are omitted, though they are properly restored in the combined integral below.)</em></p>
+<p>Hence
+\[
+\int_a^b \left[F_y - \frac{d}{dx}(F_{y'}) + \frac{d^2}{dx^2}(F_{y''}) - \dots + (-1)^n \frac{d^n}{dx^n}(F_{y^{(n)}})\right] h(x)\,dx = 0.
+\]
+By Fundamental Lemma 1, we obtain the <em>Euler–Poisson equation</em>:
+$$
+\boxed{F_y - \frac{d}{dx}(F_{y'}) + \frac{d^2}{dx^2}(F_{y''}) - \dots + (-1)^n \frac{d^n}{dx^n}(F_{y^{(n)}}) = 0.}
+$$</p>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $I[y(x)] = \displaystyle\int_a^b (y''^2 - 2y'^2 + y^2 - 2y\sin x)\,dx$.
+
+<strong>Solution.</strong> Here $F = y''^2 - 2y'^2 + y^2 - 2y\sin x$. By the Euler–Poisson equation:
+\[
+F_y - \frac{d}{dx}(F_{y'}) + \frac{d^2}{dx^2}(F_{y''}) = 0
+\implies (2y - 2\sin x) - \frac{d}{dx}(-4y') + \frac{d^2}{dx^2}(2y'') = 0.
+\]
+Simplifying and dividing by $2$:
+\[
+y^{(4)} + 2y'' + y = \sin x, \qquad\text{i.e.,}\qquad (D^4+2D^2+1)y = \sin x.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 28</span>
+The auxiliary equation is $m^4+2m^2+1 = (m^2+1)^2 = 0$, giving repeated roots $m = \pm i, \pm i$. Thus
+\[
+y_{\mathrm{CF}} = (C_1 + C_2 x)\cos x + (C_3 + C_4 x)\sin x.
+\]
+For the particular integral, we take the imaginary part of $\frac{1}{D^4+2D^2+1}(e^{ix})$:
+$$\begin{aligned}
+\frac{1}{D^4+2D^2+1}(e^{ix})
+&amp;= e^{ix}\frac{1}{(D+i)^4 + 2(D+i)^2 + 1}(1) \\
+&amp;= e^{ix}\frac{1}{D^4 + 4iD^3 - 4D^2}(1) \\
+&amp;= e^{ix}\frac{1}{-4D^2\left(1 - \frac{D^4+4iD^3}{4D^2}\right)}(1)
+= \frac{e^{ix}}{-4}\frac{1}{D^2}(1) = -\frac{x^2}{8}e^{ix}.
+\end{aligned}$$
+Taking the imaginary part gives $y_{\mathrm{PI}} = -\frac{x^2}{8}\sin x$. Therefore the general solution is
+\[
+\boxed{y(x) = (C_1 + C_2 x)\cos x + (C_3 + C_4 x)\sin x - \frac{x^2}{8}\sin x.}
+\]</div>
+<h4 class="note-h4">Generalization to Two Dependent Functions with Higher-Order Derivatives</h4><p>
+For $I[y,z] = \displaystyle\int_a^b F(x, y, y',\dots,y^{(n)}, z, z',\dots,z^{(n)})\,dx$, the necessary conditions are
+$$\begin{aligned}
+F_y - \frac{d}{dx}(F_{y'}) + \frac{d^2}{dx^2}(F_{y''}) - \dots + (-1)^n \frac{d^n}{dx^n}(F_{y^{(n)}}) &amp;= 0, \\
+F_z - \frac{d}{dx}(F_{z'}) + \frac{d^2}{dx^2}(F_{z''}) - \dots + (-1)^n \frac{d^n}{dx^n}(F_{z^{(n)}}) &amp;= 0.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 29</span></p>
+        </section><section id="functionals-dependent-on-several-independent-variables-euler-ostrogradsky-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Functionals Dependent on Several Independent Variables (Euler–Ostrogradsky Equation)</span><a class="sec-link" href="#functionals-dependent-on-several-independent-variables-euler-ostrogradsky-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider
+\[
+I[z(x,y)] = \iint_R F(x,y,z,z_x,z_y)\,dx\,dy,
+\]
+where $R$ is a closed region with boundary $\partial R$, and we denote $p=z_x$, $q=z_y$. We seek $z(x,y)\in C^2(R)$ taking prescribed values on $\partial R$ that extremizes $I$.</p>
+<div class="thm-box"><strong>Lemma.</strong> If $\alpha(x,y)$ is continuous in $R$ and $\displaystyle\iint_R \alpha(x,y)h(x,y)\,dx\,dy = 0$ for every $h(x,y)\in C^2(R)$ vanishing on $\partial R$, then $\alpha(x,y)=0$ everywhere in $R$.</div>
+<p>Giving a variation $z(x,y)\mapsto z(x,y)+h(x,y)$ with $h(x,y)=0$ on $\partial R$, Taylor expansion yields
+\[
+\Delta I = \iint_R (h F_z + h_x F_{z_x} + h_y F_{z_y})\,dx\,dy + \text{higher-order terms}.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 30</span>
+The necessary condition $\delta I = 0$ gives
+$$
+\iint_R (h F_z + h_x F_{z_x} + h_y F_{z_y})\,dx\,dy = 0.
+$$
+Using the product rule, we rewrite the last two terms:
+\[
+\iint_R (h_x F_{z_x} + h_y F_{z_y})\,dx\,dy
+= \iint_R \left[\frac{\partial}{\partial x}(F_{z_x}h) + \frac{\partial}{\partial y}(F_{z_y}h)\right]dx\,dy
+- \iint_R \left(\frac{\partial}{\partial x}F_{z_x} + \frac{\partial}{\partial y}F_{z_y}\right)h\,dx\,dy.
+\]
+By Green's theorem in the plane, $\displaystyle\iint_R \left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)dx\,dy = \oint_{\partial R} (M\,dx+N\,dy)$ <em>(corrected from the manuscript's $\iint_R$ typo on the RHS)</em>. Setting $N = F_{z_x}h$ and $M = -F_{z_y}h$, the first integral becomes
+\[
+\oint_{\partial R} (F_{z_x}h\,dy - F_{z_y}h\,dx) = 0,
+\]
+since $h(x,y)=0$ on $\partial R$. Substituting back into <span class="eqref">(EO step1)</span> yields
+\[
+\iint_R \left(F_z - \frac{\partial}{\partial x}F_{z_x} - \frac{\partial}{\partial y}F_{z_y}\right)h\,dx\,dy = 0.
+\]
+By the lemma above, we obtain the <em>Euler–Ostrogradsky equation</em>:
+$$
+\boxed{F_z - \frac{\partial}{\partial x}F_{z_x} - \frac{\partial}{\partial y}F_{z_y} = 0.}
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 31</span>
+</p><h4 class="note-h4">Generalizations</h4>
+<ol class="note-list"><li>For $I[z(x_1,\dots,x_n)] = \displaystyle\idotsint_D F(x_1,\dots,x_n,z,p_1,\dots,p_n)\,dx_1\cdots dx_n$, where $p_i = z_{x_i}$:
+\[
+\boxed{F_z - \sum_{i=1}^n \frac{\partial}{\partial x_i}F_{p_i} = 0.}
+\]</li><li>For $I[z(x,y)] = \displaystyle\iint_R F(x,y,z,z_x,z_y,z_{xx},z_{xy},z_{yy})\,dx\,dy$:
+\[
+\boxed{F_z - \frac{\partial}{\partial x}F_{z_x} - \frac{\partial}{\partial y}F_{z_y} + \frac{\partial^2}{\partial x^2}F_{z_{xx}} + \frac{\partial^2}{\partial x\partial y}F_{z_{xy}} + \frac{\partial^2}{\partial y^2}F_{z_{yy}} = 0.}
+\]</li></ol>
+<div class="thm-box"><strong>Example (Laplace's Equation).</strong> Find the extremal of $I[u(x,y)] = \displaystyle\iint_D (u_x^2 + u_y^2)\,dx\,dy$, with $u$ prescribed on $\partial D$.
+
+Here $F = u_x^2 + u_y^2$. The Euler–Ostrogradsky equation gives
+\[
+F_u - \frac{\partial}{\partial x}F_{u_x} - \frac{\partial}{\partial y}F_{u_y} = 0
+\implies 0 - \frac{\partial}{\partial x}(2u_x) - \frac{\partial}{\partial y}(2u_y) = 0
+\implies \boxed{u_{xx} + u_{yy} = 0.}
+\]
+Thus the required extremal satisfies Laplace's equation.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 32</span></p>
+<div class="thm-box"><strong>Example (Biharmonic Equation).</strong> Find the extremal of $I[z(x,y)] = \displaystyle\iint_D \bigl(z_{xx}^2 + z_{yy}^2 + 2z_{xy}^2 - 2zf(x,y)\bigr)\,dx\,dy$, where $z$ is prescribed on $\partial D$.
+
+Here $F = z_{xx}^2 + z_{yy}^2 + 2z_{xy}^2 - 2zf(x,y)$. Applying the second-order Euler–Ostrogradsky equation <em>(note: the manuscript writes minus signs before the last three terms on p. 32 as a slip, then immediately computes with the correct plus signs matching p. 31)</em>:
+\[
+-2f(x,y) + \frac{\partial^2}{\partial x^2}(2z_{xx}) + \frac{\partial^2}{\partial x\partial y}(4z_{xy}) + \frac{\partial^2}{\partial y^2}(2z_{yy}) = 0.
+\]
+Dividing by $2$ gives
+\[
+z_{xxxx} + 2z_{xxyy} + z_{yyyy} = f(x,y) \implies \boxed{\nabla^4 z = f(x,y).}
+\]</div>
+        </section><section id="variational-problems-in-parametric-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Variational Problems in Parametric Form</span><a class="sec-link" href="#variational-problems-in-parametric-form" aria-label="Link to this section">#</a></h3>
+          <p>If a curve is represented parametrically by $x=x(t)$, $y=y(t)$ for $t_1\le t\le t_2$, then $y' = \dot{y}/\dot{x}$ and $dx = \dot{x}\,dt$, so
+\[
+I[y(x)] = \int_{x_1}^{x_2} F(x,y,y')\,dx = \int_{t_1}^{t_2} F\!\left(x(t), y(t), \frac{\dot{y}(t)}{\dot{x}(t)}\right)\dot{x}(t)\,dt = \int_{t_1}^{t_2} \Phi(t, x, y, \dot{x}, \dot{y})\,dt.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 33</span></p>
+<div class="thm-box"><strong>Theorem (Parameter-Invariance / Homogeneity Theorem).</strong> If the integrand of the functional
+\[
+I[x(t),y(t)] = \int_{t_1}^{t_2} \Phi(x(t), y(t), \dot{x}(t), \dot{y}(t))\,dt
+\]
+does not contain $t$ explicitly and is positively homogeneous of degree $1$ in $\dot{x}$ and $\dot{y}$ (i.e., $\Phi(x,y,k\dot{x},k\dot{y}) = k\,\Phi(x,y,\dot{x},\dot{y})$ for all $k&gt;0$), then $I[x(t),y(t)]$ depends only on the shape (type) of the curve and not on its parametric representation.</div>
+<div class="proof-box"><span class="proof-lbl"><strong>Proof (Editorial Completion — left blank in manuscript p. 33)</strong>.</span> Let $t = t(\tau)$ be any smooth, strictly increasing reparametrization ($\frac{dt}{d\tau} &gt; 0$) mapping $[\tau_1,\tau_2]$ onto $[t_1,t_2]$. By the chain rule,
+\[
+\frac{dx}{d\tau} = \dot{x}\frac{dt}{d\tau}, \qquad \frac{dy}{d\tau} = \dot{y}\frac{dt}{d\tau}.
+\]
+Using positive homogeneity of degree $1$ with $k = \frac{dt}{d\tau} &gt; 0$,
+\[
+\int_{\tau_1}^{\tau_2} \Phi\!\left(x, y, \frac{dx}{d\tau}, \frac{dy}{d\tau}\right)d\tau
+= \int_{\tau_1}^{\tau_2} \Phi\!\left(x, y, \dot{x}\frac{dt}{d\tau}, \dot{y}\frac{dt}{d\tau}\right)d\tau
+= \int_{\tau_1}^{\tau_2} \Phi(x, y, \dot{x}, \dot{y})\frac{dt}{d\tau}\,d\tau
+= \int_{t_1}^{t_2} \Phi(x, y, \dot{x}, \dot{y})\,dt.
+\]
+Hence the functional is invariant under orientation-preserving reparametrizations. <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 34</span></p>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $I[x(t),y(t)] = \displaystyle\int_0^{\pi/4} (\dot{x}\dot{y} + 2x^2 + 2y^2)\,dt$ such that $x(0)=y(0)=0$ and $x(\pi/4)=y(\pi/4)=1$.
+
+<strong>Solution.</strong> Here $F = \dot{x}\dot{y} + 2x^2 + 2y^2$. The two Euler equations are:
+\[
+F_x - \frac{d}{dt}F_{\dot{x}} = 0 \implies 4x - \frac{d}{dt}(\dot{y}) = 0 \implies \ddot{y} = 4x,
+\]
+\[
+F_y - \frac{d}{dt}F_{\dot{y}} = 0 \implies 4y - \frac{d}{dt}(\dot{x}) = 0 \implies \ddot{x} = 4y.
+\]
+Differentiating $\ddot{y}=4x$ twice gives $y^{(4)} = 4\ddot{x} = 16y$, i.e., $(D^4-16)y=0$. The auxiliary equation $m^4-16=(m^2-4)(m^2+4)=0$ gives $m=\pm 2, \pm 2i$. Hence
+\[
+y(t) = C_1 e^{2t} + C_2 e^{-2t} + C_3\cos 2t + C_4\sin 2t,
+\]
+\[
+x(t) = \frac{1}{4}\ddot{y}(t) = C_1 e^{2t} + C_2 e^{-2t} - C_3\cos 2t - C_4\sin 2t.
+\]
+Applying the boundary conditions:
+$$\begin{aligned}
+x(0)=0 &amp;\implies C_1 + C_2 - C_3 = 0, &amp; y(0)=0 &amp;\implies C_1 + C_2 + C_3 = 0, \\
+x(\pi/4)=1 &amp;\implies C_1 e^{\pi/2} + C_2 e^{-\pi/2} - C_4 = 1, &amp; y(\pi/4)=1 &amp;\implies C_1 e^{\pi/2} + C_2 e^{-\pi/2} + C_4 = 1.
+\end{aligned}$$
+From the first pair, $C_1+C_2=0$ ($C_2=-C_1$) and $C_3=0$. From the second pair, $C_1 e^{\pi/2}+C_2 e^{-\pi/2}=1$ and $C_4=0$.
+<span class="src-page" title="Page in the handwritten or printed original">p. 35</span>
+Substituting $C_2=-C_1$ gives $C_1(e^{\pi/2}-e^{-\pi/2})=1$, so
+\[
+C_1 = \frac{1}{e^{\pi/2}-e^{-\pi/2}}, \qquad C_2 = -\frac{1}{e^{\pi/2}-e^{-\pi/2}}.
+\]
+Therefore <em>(correcting the minor $+$ sign typo before $C_2$ in the manuscript's first line on p. 35)</em>,
+\[
+y(t) = \frac{e^{2t}-e^{-2t}}{e^{\pi/2}-e^{-\pi/2}} = \frac{\sinh(2t)}{\sinh(\pi/2)}, \qquad x(t) = y(t) = \frac{\sinh(2t)}{\sinh(\pi/2)}.
+\]</div>
+        </section><section id="geodesics-on-surfaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Geodesics on Surfaces</span><a class="sec-link" href="#geodesics-on-surfaces" aria-label="Link to this section">#</a></h2>
+          <p>A <em>geodesic</em> on a surface is a curve along which the distance between two points on the surface is minimum (stationary). Finding geodesics on a surface is a variational problem of the form
+\[
+I = \int_{P_1}^{P_2} F(u,v,v')\,du.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig5.svg" alt="Figure 5 in Calculus of Variations" width="181" height="89" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 36</span></p>
+<div class="thm-box"><strong>Example (Geodesics on a Right-Circular Cylinder).</strong> Find the geodesics on a right-circular cylinder of radius $a$.
+
+<strong>Solution.</strong> In cylindrical coordinates $(r,\theta,z)$ with $r=a$: $x=a\cos\theta$, $y=a\sin\theta$, $z=z$. Since $dr=0$, the line element is
+\[
+ds^2 = dr^2 + (r\,d\theta)^2 + dz^2 = a^2\,d\theta^2 + dz^2 \implies ds = \sqrt{a^2 + z'^2}\,d\theta,
+\]
+where $z' = dz/d\theta$. Thus $L = \displaystyle\int_{P_1}^{P_2} \sqrt{a^2+z'^2}\,d\theta$, with $F(\theta,z,z') = \sqrt{a^2+z'^2}$. Euler's equation gives
+\[
+F_z - \frac{d}{d\theta}F_{z'} = 0 \implies -\frac{d}{d\theta}\left(\frac{z'}{\sqrt{a^2+z'^2}}\right) = 0 \implies \frac{z'}{\sqrt{a^2+z'^2}} = C.
+\]
+Squaring and solving for $z'$:
+\[
+z'^2 = C^2(a^2+z'^2) \implies z'^2(1-C^2) = a^2C^2 \implies z' = \pm\frac{aC}{\sqrt{1-C^2}} = A.
+\]
+Integrating yields
+\[
+\boxed{z = A\theta + B,}
+\]
+where $A = \pm\frac{aC}{\sqrt{1-C^2}}$ and $B$ are constants (circular helices on the cylinder).</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 37</span></p>
+<div class="thm-box"><strong>Example (Geodesics on a Right-Circular Cone).</strong> Find the geodesics on a right-circular cone of semi-vertical angle $\alpha$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig6.svg" alt="Figure 6 in Calculus of Variations" width="374" height="174" loading="lazy" decoding="async"></figure><strong>Solution.</strong> Using spherical coordinates with constant polar angle $\alpha$:
+\[
+x = r\cos\theta\sin\alpha, \qquad y = r\sin\theta\sin\alpha, \qquad z = r\cos\alpha.
+\]
+Differentiating:
+$$\begin{aligned}
+dx &amp;= -r\sin\theta\sin\alpha\,d\theta + \sin\alpha\cos\theta\,dr, \\
+dy &amp;= r\cos\theta\sin\alpha\,d\theta + \sin\alpha\sin\theta\,dr, \\
+dz &amp;= \cos\alpha\,dr.
+\end{aligned}$$
+Hence the arc-length element is
+\[
+ds^2 = dx^2+dy^2+dz^2 = r^2\sin^2\alpha\,d\theta^2 + dr^2 \implies ds = \sqrt{r^2\sin^2\alpha + r'^2}\,d\theta,
+\]
+where $r' = dr/d\theta$. Since $F(r,r') = \sqrt{r^2\sin^2\alpha + r'^2}$ is independent of $\theta$, the Beltrami identity gives
+\[
+F - r'\frac{\partial F}{\partial r'} = C \implies \sqrt{r^2\sin^2\alpha + r'^2} - \frac{r'^2}{\sqrt{r^2\sin^2\alpha + r'^2}} = C.
+\]
+Simplifying:
+\[
+r^2\sin^2\alpha = C\sqrt{r^2\sin^2\alpha + r'^2} \implies r^4\sin^4\alpha = C^2(r^2\sin^2\alpha + r'^2) \implies r'^2 = \frac{1}{C^2}(r^4\sin^4\alpha - C^2r^2\sin^2\alpha).
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 38</span>
+Taking the square root and separating variables (with $K = 1/C$):
+\[
+\frac{dr}{d\theta} = \frac{1}{C}r\sin\alpha\sqrt{r^2\sin^2\alpha - C^2} \implies \frac{dr}{r\sin\alpha\sqrt{r^2\sin^2\alpha - C^2}} = K\,d\theta.
+\]
+Let $t = r\sin\alpha$, so $dt = \sin\alpha\,dr$. Then
+\[
+\frac{dt}{t\sqrt{t^2 - C^2}} = K\sin\alpha\,d\theta.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 39</span>
+Integrating both sides yields
+\[
+\sec^{-1}\!\left(\frac{t}{C}\right) = K\sin\alpha\cdot\theta + C_1 \implies \frac{r\sin\alpha}{C} = \sec(K\sin\alpha\cdot\theta + C_1).
+\]
+Setting $C_2 = \frac{C}{\sin\alpha}$, we obtain the geodesic equation on the cone:
+\[
+\boxed{r = C_2 \sec(K\sin\alpha\cdot\theta + C_1).}
+\]</div>
+<div class="thm-box"><strong>Example (Geodesics on the Surface of a Sphere).</strong> Find the geodesics on a sphere of radius $a$.
+
+<strong>Solution.</strong> In spherical polar coordinates $(a,\theta,\phi)$:
+\[
+x = a\sin\theta\cos\phi, \qquad y = a\sin\theta\sin\phi, \qquad z = a\cos\theta.
+\]
+Differentiating:
+$$\begin{aligned}
+dx &amp;= a\cos\theta\cos\phi\,d\theta - a\sin\theta\sin\phi\,d\phi, \\
+dy &amp;= a\cos\theta\sin\phi\,d\theta + a\sin\theta\cos\phi\,d\phi, \\
+dz &amp;= -a\sin\theta\,d\theta.
+\end{aligned}$$
+Squaring and adding gives
+\[
+ds^2 = a^2(d\theta)^2 + a^2\sin^2\theta\,(d\phi)^2 \implies ds = a\sqrt{1+\sin^2\theta\,\phi'^2}\,d\theta,
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 40</span>
+where $\phi' = d\phi/d\theta$. Thus $L = a\displaystyle\int_{P_1}^{P_2} \sqrt{1+\sin^2\theta\,\phi'^2}\,d\theta$. With $F = \sqrt{1+\sin^2\theta\,\phi'^2}$, Euler's equation $F_\phi - \frac{d}{d\theta}F_{\phi'} = 0$ yields
+\[
+\frac{\sin^2\theta\,\phi'}{\sqrt{1+\sin^2\theta\,\phi'^2}} = C_1 \implies \sin^4\theta\,\phi'^2 = C_1^2(1+\sin^2\theta\,\phi'^2) \implies \phi'^2 = \frac{C_1^2}{\sin^2\theta(\sin^2\theta - C_1^2)}.
+\]
+Taking the square root:
+\[
+\frac{d\phi}{d\theta} = \frac{C_1}{\sin\theta\sqrt{\sin^2\theta - C_1^2}} = \frac{C_1\csc^2\theta}{\sqrt{1 - C_1^2\csc^2\theta}} = \frac{C_1\csc^2\theta}{\sqrt{1 - C_1^2 - C_1^2\cot^2\theta}}.
+\]
+<em>(Remark: On p. 40 the intermediate expression briefly omits the square on $\csc\theta$ inside the radical; it is restored immediately in the next line.)</em>
+
+Put $t = C_1\cot\theta$, so $dt = -C_1\csc^2\theta\,d\theta$. Then
+<span class="src-page" title="Page in the handwritten or printed original">p. 41</span>
+\[
+d\phi = \frac{-dt}{\sqrt{(1-C_1^2) - t^2}} \implies \phi = \sin^{-1}\!\left(\frac{t}{\sqrt{1-C_1^2}}\right) + C_2.
+\]
+<em>(Note: The manuscript keeps the minus sign absorbed or written positively as $\sin^{-1}\frac{t}{\sqrt{1-C_1^2}}+C_2$.)</em> Substituting back $t = C_1\cot\theta$:
+\[
+\boxed{\phi = \sin^{-1}\!\left(\frac{C_1\cot\theta}{\sqrt{1-C_1^2}}\right) + C_2,}
+\]
+which represents great circles on the sphere.</div>
+        </section><section id="alternative-derivation-of-the-euler-system-for-ixtyt" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Alternative Derivation of the Euler System for $I[x(t),y(t)]$</span><a class="sec-link" href="#alternative-derivation-of-the-euler-system-for-ixtyt" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Proposition.</strong> Show that the necessary conditions for the existence of extremals of
+\[
+I[x(t),y(t)] = \int_{t_1}^{t_2} F(t, x, y, \dot{x}, \dot{y})\,dt
+\]
+subject to fixed boundary conditions at $t_1$ and $t_2$ are
+\[
+F_x - \frac{d}{dt}(F_{\dot{x}}) = 0 \qquad\text{and}\qquad F_y - \frac{d}{dt}(F_{\dot{y}}) = 0.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider varied paths $x(\alpha,t) = x(t) + \alpha h_1(t)$ and $y(\alpha,t) = y(t) + \alpha h_2(t)$, where $\alpha$ is a small parameter and $h_1,h_2$ are arbitrary smooth functions vanishing at the boundaries: $h_1(t_1)=h_1(t_2)=0$ and $h_2(t_1)=h_2(t_2)=0$. Then
+\[
+I(\alpha) = \int_{t_1}^{t_2} F(t, x+\alpha h_1, y+\alpha h_2, \dot{x}+\alpha\dot{h}_1, \dot{y}+\alpha\dot{h}_2)\,dt.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 42</span>
+For an extremal, $\left.\frac{dI}{d\alpha}\right|_{\alpha=0} = 0$. Differentiating under the integral sign using the chain rule and setting $\alpha=0$:
+\[
+\int_{t_1}^{t_2} (F_x h_1 + F_y h_2 + F_{\dot{x}}\dot{h}_1 + F_{\dot{y}}\dot{h}_2)\,dt = 0.
+\]
+Integrating by parts and using $h_1(t_1)=h_1(t_2)=h_2(t_1)=h_2(t_2)=0$:
+\[
+\int_{t_1}^{t_2} F_{\dot{x}}\dot{h}_1\,dt = -\int_{t_1}^{t_2} \frac{d}{dt}(F_{\dot{x}})h_1\,dt, \qquad
+\int_{t_1}^{t_2} F_{\dot{y}}\dot{h}_2\,dt = -\int_{t_1}^{t_2} \frac{d}{dt}(F_{\dot{y}})h_2\,dt.
+\]
+Thus
+\[
+\int_{t_1}^{t_2} \left\{\left[F_x - \frac{d}{dt}(F_{\dot{x}})\right]h_1 + \left[F_y - \frac{d}{dt}(F_{\dot{y}})\right]h_2\right\}dt = 0.
+\]
+Since $h_1(t)$ and $h_2(t)$ are arbitrary and independent, setting $h_2\equiv 0$ and then $h_1\equiv 0$ and applying the Fundamental Lemma yields
+\[
+F_x - \frac{d}{dt}(F_{\dot{x}}) = 0 \qquad\text{and}\qquad F_y - \frac{d}{dt}(F_{\dot{y}}) = 0. 
+\] <span class="qed">□</span></div>
+        </section><section id="moving-boundaries-transversality-conditions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Moving Boundaries &amp; Transversality Conditions</span><a class="sec-link" href="#moving-boundaries-transversality-conditions" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 43</span></p>
+        </section><section id="derivation-of-the-transversality-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Derivation of the Transversality Conditions</span><a class="sec-link" href="#derivation-of-the-transversality-conditions" aria-label="Link to this section">#</a></h3>
+          <p>Consider the functional
+$$
+I[y(x)] = \int_{x_1}^{x_2} F(x,y,y')\,dx.
+$$
+For simplicity, assume that $A(x_1,y_1)$ is fixed and $B(x_2,y_2)$ moves from $(x_2,y_2)$ to $C(x_2+\delta x_2,\, y_2+\delta y_2)$ along a curve $y=\psi(x)$.</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig7.svg" alt="Figure 7 in Calculus of Variations" width="322" height="190" loading="lazy" decoding="async"></figure><p>Let $\delta y(x)$ be the variation in $y$. Then
+$$\begin{aligned}
+\Delta I &amp;= I[y+\delta y] - I[y] = \int_{x_1}^{x_2+\delta x_2} F(x, y+\delta y, y'+\delta y')\,dx - \int_{x_1}^{x_2} F(x,y,y')\,dx \\
+&amp;= \int_{x_1}^{x_2} \bigl[F(x,y+\delta y,y'+\delta y') - F(x,y,y')\bigr]\,dx + \int_{x_2}^{x_2+\delta x_2} F(x,y+\delta y,y'+\delta y')\,dx.
+\end{aligned}$$
+By the Mean Value Theorem of integral calculus, there exists $\theta\in(0,1)$ such that
+\[
+\int_{x_2}^{x_2+\delta x_2} F(x,y+\delta y,y'+\delta y')\,dx = [F]_{x=x_2+\theta\delta x_2}\,\delta x_2 = \bigl([F]_{x=x_2}+\varepsilon\bigr)\delta x_2,
+\]
+where $\varepsilon\to 0$ as $\delta x_2,\delta y_2\to 0$ by continuity of $F$.
+<span class="src-page" title="Page in the handwritten or printed original">p. 44</span>
+Retaining only the linear part $\delta I$ and integrating by parts:
+$$\begin{aligned}
+\delta I &amp;= \int_{x_1}^{x_2} (F_y\,\delta y + F_{y'}\,\delta y')\,dx + [F]_{x=x_2}\,\delta x_2 \\
+&amp;= \int_{x_1}^{x_2} \left(F_y - \frac{d}{dx}F_{y'}\right)\delta y\,dx + [F_{y'}\,\delta y]_{x_1}^{x_2} + [F]_{x=x_2}\,\delta x_2.
+\end{aligned}$$
+Since the curve must satisfy Euler's equation $F_y - \frac{d}{dx}F_{y'} = 0$ and $A(x_1,y_1)$ is fixed ($\delta y(x_1)=0$), this reduces to
+\[
+\delta I = [F_{y'}\,\delta y]_{x=x_2} + [F]_{x=x_2}\,\delta x_2.
+\]
+From the figure above, $BD = [\delta y]_{x=x_2}$, $FC = \delta y_2$, and $EC = y'(x_2)\,DE = y'(x_2)\,\delta x_2$, so
+\[
+[\delta y]_{x=x_2} = BD = FC - EC = \delta y_2 - y'(x_2)\,\delta x_2.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 45</span>
+Substituting this into $\delta I$:
+\[
+\delta I = [F_{y'}]_{x=x_2}\,\delta y_2 + [F - y'F_{y'}]_{x=x_2}\,\delta x_2.
+\]
+For an extremum, $\delta I = 0$:</p>
+<ul class="note-list"><li><strong>Natural boundary conditions (if $\delta x_2, \delta y_2$ are independent):</strong>
+\[
+[F - y'F_{y'}]_{x=x_2} = 0 \qquad\text{and}\qquad [F_{y'}]_{x=x_2} = 0.
+\]</li><li><strong>Transversality condition (if $(x_2,y_2)$ moves along $y=\psi(x)$):</strong> Then $y_2=\psi(x_2) \implies \delta y_2 = \psi'(x_2)\,\delta x_2$, giving
+\[
+\bigl[F + (\psi'-y')F_{y'}\bigr]_{x=x_2}\,\delta x_2 = 0 \implies \boxed{\bigl[F + (\psi'-y')F_{y'}\bigr]_{x=x_2} = 0.}
+\]
+Similarly, if the left endpoint $(x_1,y_1)$ moves along a curve $y=\phi(x)$:
+\[
+\boxed{\bigl[F + (\phi'-y')F_{y'}\bigr]_{x=x_1} = 0.}
+\]</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 46</span></p>
+<div class="thm-box"><strong>Example (Shortest distance between $x^2+y^2=1$ and $x+y=4$).</strong> Find the shortest distance between the circle $x^2+y^2=1$ and the line $x+y=4$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig8.svg" alt="Figure 8 in Calculus of Variations" width="215" height="217" loading="lazy" decoding="async"></figure><strong>Solution.</strong> Here $(x_1,y_1)$ moves along $y = \sqrt{1-x^2} = \phi(x)$ ($\phi' = \frac{-x}{\sqrt{1-x^2}}$) and $(x_2,y_2)$ moves along $y = 4-x = \psi(x)$ ($\psi' = -1$). We minimize $I = \int_{x_1}^{x_2}\sqrt{1+y'^2}\,dx$, for which $F = \sqrt{1+y'^2}$ and $F_{y'} = \frac{y'}{\sqrt{1+y'^2}}$. Euler's equation gives the straight line $y = C_1x + C_2$ (so $y'=C_1$).
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 47</span>
+From the transversality condition at $x=x_1$:
+\[
+\left[\sqrt{1+y'^2} + \left(\frac{-x}{\sqrt{1-x^2}} - y'\right)\frac{y'}{\sqrt{1+y'^2}}\right]_{x=x_1} = 0
+\implies \left[1 - \frac{x}{\sqrt{1-x^2}}y'\right]_{x=x_1} = 0 \implies C_1 = \frac{\sqrt{1-x_1^2}}{x_1}.
+\]
+From the transversality condition at $x=x_2$:
+\[
+\left[\sqrt{1+y'^2} + (-1-y')\frac{y'}{\sqrt{1+y'^2}}\right]_{x=x_2} = 0 \implies [1 - y']_{x=x_2} = 0 \implies C_1 = 1.
+\]
+Hence $x_1 = \sqrt{1-x_1^2} \implies 2x_1^2 = 1 \implies x_1 = \frac{1}{\sqrt{2}}$ (first quadrant). Since $(x_1,y_1)$ lies on $y=C_1x+C_2$:
+\[
+\sqrt{1-\tfrac{1}{2}} = 1\cdot\frac{1}{\sqrt{2}} + C_2 \implies C_2 = 0.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 48</span>
+Since $(x_2,y_2)$ lies on $y=x$ and $y=4-x$:
+\[
+4 - x_2 = x_2 \implies x_2 = 2.
+\]
+Therefore the shortest distance is
+\[
+I = \int_{1/\sqrt{2}}^2 \sqrt{1+1}\,dx = \sqrt{2}\left(2 - \frac{1}{\sqrt{2}}\right) = \boxed{2\sqrt{2} - 1\text{ unit.}}
+\]</div>
+        </section><section id="orthogonality-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Orthogonality Conditions</span><a class="sec-link" href="#orthogonality-conditions" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Remark.</strong> If $F(x,y,y') = A(x,y)\sqrt{1+y'^2}$ with $A(x,y)\neq 0$ on the moving boundaries $y=\phi(x)$ and $y=\psi(x)$, then $F_{y'} = A\frac{y'}{\sqrt{1+y'^2}}$. Substituting into the transversality condition at $x=x_1$:
+\[
+\left[A\sqrt{1+y'^2} + (\phi'-y')A\frac{y'}{\sqrt{1+y'^2}}\right]_{x=x_1} = 0
+\implies \bigl[1+y'^2+\phi'y'-y'^2\bigr]_{x=x_1} = 0
+\implies \boxed{[\phi'y']_{x=x_1} = -1.}
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 49</span>
+Similarly, at $x=x_2$:
+\[
+\boxed{[\psi'y']_{x=x_2} = -1.}
+\]
+Thus the extremals intersect both boundary curves orthogonally (at $90^\circ$). These are called the <em>orthogonality conditions</em>.</div>
+        </section><section id="transversality-conditions-in-implicit-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Transversality Conditions in Implicit Form</span><a class="sec-link" href="#transversality-conditions-in-implicit-form" aria-label="Link to this section">#</a></h3>
+          <p>If the moving boundaries are given implicitly as $\phi(x,y)=0$ and $\psi(x,y)=0$, the transversality conditions take the form
+$$
+\boxed{\bigl[F_{y'}(\phi_x + y'\phi_y) - F\phi_y\bigr]_{x_1,y_1} = 0,}
+\qquad
+\boxed{\bigl[F_{y'}(\psi_x + y'\psi_y) - F\psi_y\bigr]_{x_2,y_2} = 0.}
+$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 50</span></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Along $\phi(x,y)=0$, taking the total variation gives $\phi_x\,\delta x + \phi_y\,\delta y = 0 \implies \delta y = -\frac{\phi_x}{\phi_y}\,\delta x$. Substituting this into $\delta I = [(F-y'F_{y'})\,\delta x + F_{y'}\,\delta y]_{x=x_1} = 0$:
+\[
+\left[\left(F - y'F_{y'} - \frac{\phi_x}{\phi_y}F_{y'}\right)\delta x\right]_{x=x_1} = 0
+\implies \bigl[\{F_{y'}(\phi_x + y'\phi_y) - F\phi_y\}\,\delta x\bigr]_{x=x_1} = 0.
+\]
+Since $\delta x$ is arbitrary, $\bigl[F_{y'}(\phi_x+y'\phi_y) - F\phi_y\bigr]_{x_1,y_1} = 0$. The second condition at $(x_2,y_2)$ follows identically from $\psi(x,y)=0$. <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 51</span></p>
+        </section><section id="moving-boundaries-for-a-functional-dependent-on-two-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Moving Boundaries for a Functional Dependent on Two Functions</span><a class="sec-link" href="#moving-boundaries-for-a-functional-dependent-on-two-functions" aria-label="Link to this section">#</a></h3>
+          <p>Consider $I[y(x),z(x)] = \displaystyle\int_{x_1}^{x_2} F(x,y,z,y',z')\,dx$, with $(x_1,y_1,z_1)$ fixed and $(x_2,y_2,z_2)$ moving along a given curve or surface.
+<span class="src-page" title="Page in the handwritten or printed original">p. 52</span>
+By the same argument as in the single-function case, retaining linear terms in $\delta I$ and integrating by parts gives
+\[
+\delta I = \int_{x_1}^{x_2} \left(F_y - \frac{d}{dx}F_{y'}\right)\delta y\,dx
++ \int_{x_1}^{x_2} \left(F_z - \frac{d}{dx}F_{z'}\right)\delta z\,dx
++ [F_{y'}\,\delta y]_{x_1}^{x_2} + [F_{z'}\,\delta z]_{x_1}^{x_2} + [F]_{x=x_2}\,\delta x_2.
+\]
+Along an extremal, both Euler equations vanish.
+<span class="src-page" title="Page in the handwritten or printed original">p. 53</span>
+Since $[\delta y]_{x=x_1} = [\delta z]_{x=x_1} = 0$, and at $x=x_2$ we have $[\delta y]_{x=x_2} = \delta y_2 - y'(x_2)\,\delta x_2$ and $[\delta z]_{x=x_2} = \delta z_2 - z'(x_2)\,\delta x_2$, the condition $\delta I = 0$ becomes
+$$
+[F - y'F_{y'} - z'F_{z'}]_{x=x_2}\,\delta x_2 + [F_{y'}]_{x=x_2}\,\delta y_2 + [F_{z'}]_{x=x_2}\,\delta z_2 = 0.
+$$
+We distinguish three cases:</p>
+<ol class="note-list"><li><strong>Free boundary ($\delta x_2, \delta y_2, \delta z_2$ independent):</strong>
+\[
+[F - y'F_{y'} - z'F_{z'}]_{x=x_2} = 0, \qquad [F_{y'}]_{x=x_2} = 0, \qquad [F_{z'}]_{x=x_2} = 0.
+\]</li><li><strong>Boundary moves along a curve $y=\phi(x)$, $z=\psi(x)$:</strong>
+Then $\delta y_2 = \phi'(x_2)\,\delta x_2$ and $\delta z_2 = \psi'(x_2)\,\delta x_2$. Substituting into <span class="eqref">(twofunc transv)</span>:
+<span class="src-page" title="Page in the handwritten or printed original">p. 54</span>
+\[
+\boxed{\bigl[F + (\phi'-y')F_{y'} + (\psi'-z')F_{z'}\bigr]_{x=x_2} = 0.}
+\]</li><li><strong>Boundary moves along a surface $z = \phi(x,y)$:</strong>
+Then $\delta z_2 = \phi_{x_2}\,\delta x_2 + \phi_{y_2}\,\delta y_2$, with $\delta x_2, \delta y_2$ independent. Substituting into <span class="eqref">(twofunc transv)</span>:
+\[
+\bigl[F - y'F_{y'} + (\phi_x - z')F_{z'}\bigr]_{x=x_2} = 0, \qquad \bigl[F_{y'} + \phi_y F_{z'}\bigr]_{x=x_2} = 0.
+\]</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 55</span></p>
+<div class="thm-box"><strong>Example (Shortest distance from $(0,2,4)$ to a line in $\mathbb{R}^3$).</strong> Find the shortest distance between the point $(0,2,4)$ and the line $\frac{x-1}{1} = \frac{y}{3} = \frac{z}{4}$.
+
+<strong>Solution.</strong> From the line equations, $y = 3x-3 = \phi(x)$ and $z = 4x-4 = \psi(x)$, so $\phi'=3$ and $\psi'=4$. We minimize $I = \int_0^{x_2} \sqrt{1+y'^2+z'^2}\,dx$. Euler's equations yield straight lines:
+\[
+y = C_1x + C_2, \qquad z = C_3x + C_4.
+\]
+From $(0,2,4)$: $C_2=2$ and $C_4=4$. From the endpoint $(x_2,y_2,z_2)$ on the line:
+\[
+3x_2 - 3 = C_1 x_2 + 2 \implies C_1 = \frac{3x_2-5}{x_2}, \qquad
+4x_2 - 4 = C_3 x_2 + 4 \implies C_3 = \frac{4x_2-8}{x_2}.
+\]
+The Case II transversality condition gives
+\[
+\left[\sqrt{1+y'^2+z'^2} + (3-y')\frac{y'}{\sqrt{1+y'^2+z'^2}} + (4-z')\frac{z'}{\sqrt{1+y'^2+z'^2}}\right]_{x=x_2} = 0
+\implies 1 + 3C_1 + 4C_3 = 0.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 56</span>
+Substituting $C_1$ and $C_3$:
+\[
+1 + \frac{9x_2-15}{x_2} + \frac{16x_2-32}{x_2} = 0 \implies 26x_2 - 47 = 0 \implies x_2 = \frac{47}{26}.
+\]
+Then
+\[
+C_1 = \frac{141-130}{47} = \frac{11}{47}, \qquad C_3 = \frac{188-208}{47} = -\frac{20}{47}.
+\]
+Hence the shortest distance is
+\[
+I = \int_0^{47/26} \sqrt{1 + \left(\frac{11}{47}\right)^2 + \left(-\frac{20}{47}\right)^2}\,dx
+= \frac{\sqrt{47^2+11^2+20^2}}{47}\cdot\frac{47}{26}
+= \boxed{\frac{\sqrt{2730}}{26}\text{ unit.}}
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 64</span></p>
+        </section><section id="additional-moving-boundary-examples-manuscript-pp-64-68" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">Additional Moving-Boundary Examples (Manuscript pp. 64–68)</span><a class="sec-link" href="#additional-moving-boundary-examples-manuscript-pp-64-68" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Shortest distance between $(1,1)$ and $x^2+y^2+xy=1$).</strong> Find the shortest distance between the point $(1,1)$ and the ellipse $x^2+y^2+xy=1$.
+
+<strong>Solution.</strong> Here $(x_1,y_1)=(1,1)$ is fixed and $(x_2,y_2)$ moves along $\phi(x,y)=x^2+y^2+xy-1=0$. Minimizing $I=\int_1^{x_2}\sqrt{1+y'^2}\,dx$, Euler's equation gives $y=C_1x+C_2$, with $y(1)=1 \implies C_1+C_2=1$. From the implicit transversality condition <span class="eqref">(transv implicit)</span> at $(x_2,y_2)$:
+$$\begin{aligned}
+\left[\frac{y'}{\sqrt{1+y'^2}}\bigl\{2x+y+(2y+x)y'\bigr\} - \sqrt{1+y'^2}(2y+x)\right]_{x=x_2} &amp;= 0 \\
+\implies C_1(2x_2+y_2) = 2y_2+x_2 \implies C_1 &amp;= \frac{x_2+2y_2}{2x_2+y_2}.
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 65</span>
+Hence $C_2 = 1-C_1 = \frac{x_2-y_2}{2x_2+y_2}$. Since $(x_2,y_2)$ satisfies $y_2 = C_1x_2+C_2$:
+\[
+2x_2y_2 + y_2^2 = x_2^2 + 2x_2y_2 + x_2 - y_2 \implies (x_2-y_2)(x_2+y_2+1) = 0.
+\]
+So either $x_2=y_2$ or $x_2+y_2+1=0$.
+
+
+<ul class="note-list"><li>If $x_2=y_2$: substituting into $x_2^2+y_2^2+x_2y_2=1$ gives $3x_2^2=1 \implies x_2=\pm\frac{1}{\sqrt{3}}$, and $C_1=1$. Evaluating the integral:
+\[
+I = \int_1^{1/\sqrt{3}} \sqrt{2}\,dx = \sqrt{2}\left(\frac{1}{\sqrt{3}}-1\right) = \sqrt{\frac{2}{3}}(1-\sqrt{3}).
+\]
+<em>(Remark on sign: Since $x_2=\frac{1}{\sqrt{3}} &lt; 1$, integrating from $1$ to $x_2$ yields a negative signed value; the actual positive shortest distance is $|I| = \sqrt{2}\left(1-\frac{1}{\sqrt{3}}\right) = \sqrt{\frac{2}{3}}(\sqrt{3}-1)$ unit. Notice the manuscript retains the reversed-limit expression $\sqrt{2}(\frac{1}{\sqrt{3}}-1)$ as its final line on p. 66.)</em>
+<span class="src-page" title="Page in the handwritten or printed original">p. 66</span></li><li>If $x_2+y_2+1=0$: then $y_2=-(1+x_2)$, so $x_2^2+(1+x_2)^2-x_2(1+x_2)-1=0 \implies x_2(x_2+1)=0 \implies x_2=0$ ($y_2=-1$, $C_1=2$, $I=-\sqrt{5}$) or $x_2=-1$ ($y_2=0$, $C_1=\frac{1}{2}$, $I=-\sqrt{5}$). (Both points are farther from $(1,1)$ than $(\frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}})$.)</li></ul></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 67</span></p>
+<div class="thm-box"><strong>Example ($45^\circ$ Intersection Angle).</strong> Show that for $J[y] = \displaystyle\int_a^b f(x,y)\sqrt{1+y'^2}\,e^{\pm\tan^{-1}y'}\,dx$, the transversality conditions reduce to the requirement that $y=y(x)$ intersects $y=\phi(x)$ and $y=\psi(x)$ at an angle of $45^\circ$.
+
+<strong>Solution.</strong> Here $F = f(x,y)\sqrt{1+y'^2}\,e^{\pm\tan^{-1}y'}$, so
+\[
+F_{y'} = f(x,y)e^{\pm\tan^{-1}y'}\left[\frac{y'}{\sqrt{1+y'^2}} \pm \frac{\sqrt{1+y'^2}}{1+y'^2}\right].
+\]
+Substituting into $[F + (\phi'-y')F_{y'}] = 0$ and dividing by $f(x,y)e^{\pm\tan^{-1}y'}/\sqrt{1+y'^2}$:
+\[
+(1+y'^2) + (\phi'-y')(y'\pm 1) = 0 \implies 1 + \phi'y' \pm \phi' \mp y' = 0.
+\]
+
+
+<ul class="note-list"><li>For the $+$ sign: $1+\phi'y'+\phi'-y'=0 \implies \dfrac{y'-\phi'}{1+\phi'y'} = 1 = \tan 45^\circ$.</li><li>For the $-$ sign: $1+\phi'y'-\phi'+y'=0 \implies \dfrac{\phi'-y'}{1+\phi'y'} = 1 = \tan 45^\circ$.</li></ul>
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 68</span>
+Hence in both cases the curve $y=y(x)$ intersects $y=\phi(x)$ at an angle of $45^\circ$. The identical calculation holds for $y=\psi(x)$.</div>
+<div class="thm-box"><strong>Example (Shortest distance between $y=x^2$ and $y=x-5$).</strong> Find the shortest distance between the parabola $y=x^2$ and the straight line $y=x-5$.
+
+<strong>Solution.</strong> Let $\phi(x)=x^2$ ($\phi'=2x$) and $\psi(x)=x-5$ ($\psi'=1$). For $F=\sqrt{1+y'^2}$, Euler's equation gives $y=C_1x+C_2$. The transversality conditions yield:
+$$\begin{aligned}
+[1 + \psi'y']_{x=x_2} = 0 &amp;\implies 1 + C_1 = 0 \implies C_1 = -1, \\
+[1 + \phi'y']_{x=x_1} = 0 &amp;\implies 1 + 2x_1 C_1 = 0 \implies x_1 = \frac{-1}{2(-1)} = \frac{1}{2}.
+\end{aligned}$$
+Using $y_1 = x_1^2 = \frac{1}{4}$ in $y=C_1x+C_2$: $\frac{1}{4} = -\frac{1}{2}+C_2 \implies C_2 = \frac{3}{4}$. At $x_2$: $x_2-5 = -x_2+\frac{3}{4} \implies 2x_2 = \frac{23}{4} \implies x_2 = \frac{23}{8}$.
+<span class="src-page" title="Page in the handwritten or printed original">p. 69</span>
+Therefore the shortest distance is
+\[
+I = \int_{1/2}^{23/8} \sqrt{1+1}\,dx = \sqrt{2}\left(\frac{23}{8}-\frac{1}{2}\right) = \boxed{\frac{19\sqrt{2}}{8}\text{ unit.}}
+\]</div>
+        </section><section id="subsidiary-conditions-isoperimetric-problems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Subsidiary Conditions (Isoperimetric Problems)</span><a class="sec-link" href="#subsidiary-conditions-isoperimetric-problems" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 57</span></p>
+        </section><section id="lagrange-multiplier-formulation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Lagrange Multiplier Formulation</span><a class="sec-link" href="#lagrange-multiplier-formulation" aria-label="Link to this section">#</a></h3>
+          <p>To extremize $I[y] = \displaystyle\int_{x_1}^{x_2} F(x,y,y')\,dx$ with $y(x_1)=y_1$, $y(x_2)=y_2$, subject to the integral constraint
+\[
+J[y] = \int_{x_1}^{x_2} G(x,y,y')\,dx = C \quad (\text{constant}),
+\]
+we form the augmented integrand $\bar{F} = F + \lambda G$, where $\lambda$ is a constant (Lagrange's multiplier), and solve Euler's equation for $\bar{F}$:
+$$
+\boxed{\frac{\partial\bar{F}}{\partial y} - \frac{d}{dx}\left(\frac{\partial\bar{F}}{\partial y'}\right) = 0,
+\qquad\text{i.e.,}\qquad
+F_y - \frac{d}{dx}F_{y'} + \lambda\left(G_y - \frac{d}{dx}G_{y'}\right) = 0.}
+$$</p>
+<div class="thm-box"><strong>Example.</strong> Find the extremal of $I[y] = \displaystyle\int_0^\pi (y'^2-y^2)\,dx$ with $y(0)=0$, $y(\pi)=1$, subject to $\displaystyle\int_0^\pi y\,dx = 1$.
+
+<strong>Solution.</strong> Form $\bar{F} = y'^2 - y^2 + \lambda y$. Euler's equation yields
+\[
+(-2y+\lambda) - \frac{d}{dx}(2y') = 0 \implies y'' + y = \frac{\lambda}{2}.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 58</span>
+The general solution is $y = C_1\cos x + C_2\sin x + \frac{\lambda}{2}$. Applying the boundary conditions:
+\[
+y(0)=0 \implies C_1 + \frac{\lambda}{2} = 0 \implies C_1 = -\frac{\lambda}{2}, \qquad
+y(\pi)=1 \implies -C_1 + \frac{\lambda}{2} = 1 \implies \lambda = 1,\ C_1 = -\frac{1}{2}.
+\]
+From the subsidiary condition:
+\[
+\int_0^\pi \left(C_1\cos x + C_2\sin x + \frac{\lambda}{2}\right)dx = \left[C_1\sin x - C_2\cos x + \frac{\lambda}{2}x\right]_0^\pi = 2C_2 + \frac{\lambda\pi}{2} = 1.
+\]
+With $\lambda=1$, $C_2 = \frac{1}{2}-\frac{\pi}{4} = \frac{1}{4}(2-\pi)$. Hence
+\[
+\boxed{y = \frac{1}{2}(1-\cos x) + \frac{1}{4}(2-\pi)\sin x.}
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 59</span></p>
+<div class="thm-box"><strong>Example (Classical Isoperimetric Problem).</strong> Find the shape of the curve of given perimeter enclosing maximum area.
+
+<strong>Solution.</strong> Maximize $I[y] = \displaystyle\int_{x_1}^{x_2} y\,dx$ subject to $J[y] = \displaystyle\int_{x_1}^{x_2}\sqrt{1+y'^2}\,dx = K$. Form $F = y + \lambda\sqrt{1+y'^2}$. Euler's equation gives
+\[
+1 - \frac{d}{dx}\left(\frac{\lambda y'}{\sqrt{1+y'^2}}\right) = 0 \implies \frac{\lambda y'}{\sqrt{1+y'^2}} = x - a,
+\]
+where $a$ is a constant of integration. Squaring and solving for $y'$:
+\[
+\lambda^2 y'^2 = (x-a)^2(1+y'^2) \implies y' = \frac{x-a}{\sqrt{\lambda^2-(x-a)^2}}.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 60</span>
+Integrating gives $y = -\sqrt{\lambda^2-(x-a)^2} + b$, i.e.,
+\[
+\boxed{(x-a)^2 + (y-b)^2 = \lambda^2,}
+\]
+which is a <em>circle</em>.</div>
+<div class="thm-box"><strong>Example (Solid of Maximum Volume for Given Surface Area).</strong> Find the solid of maximum volume formed by the revolution of a curve passing through $(0,0)$ about the $x$-axis for a given surface area.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig9.svg" alt="Figure 9 in Calculus of Variations" width="152" height="111" loading="lazy" decoding="async"></figure><strong>Solution.</strong> Maximize $I = \displaystyle\int_a^b \pi y^2\,dx$ subject to $J = 2\pi\displaystyle\int_a^b y\sqrt{1+y'^2}\,dx = C$. Form $F(y,y') = \pi y^2 + 2\pi\lambda y\sqrt{1+y'^2}$. Since $F$ is free of $x$, the Beltrami identity yields
+\[
+F - y'\frac{\partial F}{\partial y'} = K \implies \pi y^2 + \frac{2\pi\lambda y}{\sqrt{1+y'^2}} = K.
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 61</span>
+Since the curve passes through $(0,0)$, $K=0$. Thus
+\[
+\pi y^2 = -\frac{2\pi\lambda y}{\sqrt{1+y'^2}} \implies y^2 = \frac{4\lambda^2}{1+y'^2} \implies y' = \frac{\sqrt{4\lambda^2-y^2}}{y}.
+\]
+Separating variables and integrating:
+\[
+\frac{y\,dy}{\sqrt{4\lambda^2-y^2}} = dx \implies -\sqrt{4\lambda^2-y^2} = x + C_2.
+\]
+At $(0,0)$: $C_2 = -\sqrt{4\lambda^2} = -2\lambda$. Hence
+\[
+\boxed{(x-2\lambda)^2 + y^2 = 4\lambda^2,}
+\]
+a circle centered on the $x$-axis, whose solid of revolution is a <em>sphere</em>.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 62</span></p>
+<div class="thm-box"><strong>Example (Minimum Surface Area of Revolution — Catenary).</strong> Show that the curve $C$ of given length $L$ which minimizes the surface area of the solid generated by revolving $C$ about the $x$-axis is a catenary.
+
+<strong>Solution.</strong> Minimize $I[y] = 2\pi\displaystyle\int_{x_1}^{x_2} y\sqrt{1+y'^2}\,dx$ subject to $J[y] = \displaystyle\int_{x_1}^{x_2}\sqrt{1+y'^2}\,dx = L$. Form $F(y,y') = (2\pi y + \lambda)\sqrt{1+y'^2}$. Since $F$ does not contain $x$ explicitly, the Beltrami identity gives
+\[
+\frac{2\pi y + \lambda}{\sqrt{1+y'^2}} = K \implies y' = \frac{\sqrt{(2\pi y+\lambda)^2 - K^2}}{K}.
+\]
+Separating variables and substituting $u = 2\pi y + \lambda$ ($dy = \frac{du}{2\pi}$):
+<span class="src-page" title="Page in the handwritten or printed original">p. 63</span>
+\[
+dx = \frac{K}{2\pi}\frac{du}{\sqrt{u^2-K^2}} \implies x + a = \frac{K}{2\pi}\cosh^{-1}\!\left(\frac{u}{K}\right) \implies 2\pi y + \lambda = K\cosh\!\left\{\frac{2\pi}{K}(x+a)\right\}.
+\]
+Solving for $y$:
+\[
+y = \frac{K}{2\pi}\cosh\!\left\{\frac{2\pi}{K}(x+a)\right\} - \frac{\lambda}{2\pi}
+= \boxed{A\cosh(Bx + D) + E,}
+\]
+where $A=\frac{K}{2\pi}$, $B=\frac{2\pi}{K}$, $D=\frac{2\pi a}{K}$, $E=-\frac{\lambda}{2\pi}$ — which is a <em>catenary</em>.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 69</span></p>
+<div class="thm-box"><strong>Example (Manuscript pp. 69–70).</strong> Find the extremal of $I[y(x)] = \displaystyle\int_0^1 (x^2-y'^2)\,dx$ with $y(0)=0$, $y(1)=0$, subject to $\displaystyle\int_0^1 y^2\,dx = 2$.
+
+<strong>Solution.</strong> Form $F = x^2 - y'^2 + \lambda y^2$. Euler's equation gives
+\[
+2\lambda y + \frac{d}{dx}(2y') = 0 \implies y'' + \lambda y = 0.
+\]
+With auxiliary equation $m^2+\lambda=0 \implies m=\pm i\sqrt{\lambda}$, the general solution is $y(x)=C_1\cos(\sqrt{\lambda}x)+C_2\sin(\sqrt{\lambda}x)$. From $y(0)=0$, $C_1=0$. From $y(1)=0$, $C_2\sin\sqrt{\lambda}=0$. Since $C_2=0$ violates $\int_0^1 y^2\,dx=2$, we must have $\sqrt{\lambda} = n\pi$ ($n=1,2,3,\dots$).
+<span class="src-page" title="Page in the handwritten or printed original">p. 70</span>
+Substituting into the constraint:
+\[
+\int_0^1 C_2^2\sin^2(n\pi x)\,dx = \frac{C_2^2}{2}\int_0^1 (1-\cos 2n\pi x)\,dx = \frac{C_2^2}{2}\left[x - \frac{\sin(2n\pi x)}{2n\pi}\right]_0^1 = \frac{C_2^2}{2} = 2.
+\]
+Thus $C_2^2 = 4 \implies C_2 = \pm 2$. Therefore,
+\[
+\boxed{y(x) = \pm 2\sin(n\pi x), \qquad n=1,2,3,\dots}
+\]</div>
+        </section><section id="subsidiary-conditions-for-two-dependent-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Subsidiary Conditions for Two Dependent Functions</span><a class="sec-link" href="#subsidiary-conditions-for-two-dependent-functions" aria-label="Link to this section">#</a></h3>
+          <p>For the functional
+\[
+I[y(x),z(x)] = \int_{x_1}^{x_2} f(x,y,z,y',z')\,dx
+\]
+with fixed endpoints, subject to
+\[
+J[y(x),z(x)] = \int_{x_1}^{x_2} g(x,y,z,y',z')\,dx = \text{constant},
+\]
+form $F = f + \lambda g$ ($\lambda$ a Lagrange multiplier) and solve
+\[
+\boxed{F_y - \frac{d}{dx}F_{y'} = 0} \qquad\text{and}\qquad \boxed{F_z - \frac{d}{dx}F_{z'} = 0.}
+\]</p>
+        </section><section id="sufficient-conditions-fields-of-extremals-jacobi-weierstrass-legendre-conditions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Sufficient Conditions: Fields of Extremals, Jacobi, Weierstrass &amp; Legendre Conditions</span><a class="sec-link" href="#sufficient-conditions-fields-of-extremals-jacobi-weierstrass-legendre-conditions" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 71</span></p>
+        </section><section id="strong-and-weak-extrema" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Strong and Weak Extrema</span><a class="sec-link" href="#strong-and-weak-extrema" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Strong Extremum and Weak Extremum).</strong> <ol class="note-list"><li>If a functional $I[y(x)]$ attains a maximum or minimum on a curve $y=y_0(x)$ with respect to all admissible curves for which $|y(x)-y_0(x)|$ is small (i.e., close to $y=y_0(x)$ in the sense of <em>zeroth-order proximity</em>), then the extremum is called a <em>strong extremum</em>.</li><li>If $I[y(x)]$ attains a maximum or minimum on $y=y_0(x)$ with respect to all admissible curves for which both $|y(x)-y_0(x)|$ and $|y'(x)-y_0'(x)|$ are small (i.e., close to $y=y_0(x)$ in the sense of <em>first-order proximity</em>), then the extremum is called a <em>weak extremum</em>.</li></ol></div>
+        </section><section id="fields-of-extremals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Fields of Extremals</span><a class="sec-link" href="#fields-of-extremals" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Proper Field).</strong> A one-parameter family of curves $y=y(x,c)$ is said to form a <em>proper field</em> in a given region $D$ of the $xy$-plane if one and only one curve of the family passes through every point of $D$.
+
+<em>Example:</em> Inside the unit disk $D=\{(x,y):x^2+y^2&lt;1\}$, the family of parallel lines $y=x+c$ forms a proper field.</div>
+<div class="thm-box"><strong>Definition (Central Field).</strong> If all curves of the family $y=y(x,c)$ pass through a single point $(x_0,y_0)$, then the family is said to form a <em>central field</em> over $D$ if the curves cover $D$ without self-intersection and the point $(x_0,y_0)$ lies outside $D$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 72</span>
+<strong>Note:</strong> If the family $y=y(x,c)$ passes through a single point $(x_0,y_0)\notin D$, then $(x_0,y_0)$ is called the <em>centre</em> of the pencil of curves. For example, on $D=\{(x,y):x&gt;0\}$, the family $y=cx$ with $(0,0)\notin D$ forms a central field.</p>
+<div class="thm-box"><strong>Definition (Extremal Field).</strong> If a proper field or a central field is formed by a family of <em>extremals</em> of a given variational problem, then it is called an <em>extremal field</em> (or <em>field of extremals</em>).</div>
+<h4 class="note-h4">Embedding in a Field of Extremals</h4><p>
+Let $y=y(x)$ be an extremal of $I[y(x)] = \int_{x_1}^{x_2} F(x,y,y')\,dx$ with boundary points $A(x_1,y_1)$ and $B(x_2,y_2)$. If it is possible to find a family of extremals $y=y(x,c)$ forming a field such that $y=y(x)$ is a member of this family for some value of $c$ and does not lie on the boundary of the field domain, then $y=y(x)$ is said to be <em>embedded in an extremal field</em>.</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig10.svg" alt="Figure 10 in Calculus of Variations" width="470" height="162" loading="lazy" decoding="async"></figure><h4 class="note-h4">Embedding in a Central Field</h4><p>
+If a pencil of curves (extremals) originating from $A(x_1,y_1)$ forms a central field which includes the extremal $y=y(x)$, then $y=y(x)$ is said to be <em>embedded in a central field</em>.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 73</span></p>
+        </section><section id="jacobi-condition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Jacobi Condition</span><a class="sec-link" href="#jacobi-condition" aria-label="Link to this section">#</a></h3>
+          <p>Consider a one-parameter family of plane curves $\phi(x,y,c)=0$, where $c$ is a parameter. The <em>$c$-discriminant</em> is the locus of points satisfying
+\[
+\phi(x,y,c) = 0 \qquad\text{and}\qquad \frac{\partial\phi}{\partial c} = 0,
+\]
+which includes the envelope $\Gamma$ of the family, as well as the loci of cusps and nodal points.</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig11.svg" alt="Figure 11 in Calculus of Variations" width="259" height="183" loading="lazy" decoding="async"></figure><p>Suppose a pencil of extremals passes through $A(x_1,y_1)$ with envelope $\Gamma$. Every extremal of the family touches $\Gamma$. The point $A_1$ where the extremal $y=y(x)$ touches the envelope $\Gamma$ is called the <em>conjugate point</em> of $A$.</p>
+<ul class="note-list"><li>If $B(x_2,y_2)$ lies strictly between $A$ and $A_1$, then extremals of the pencil close to $AB$ do not intersect, so $AB$ can be embedded in a central field.</li><li>If the conjugate point lies between $A$ and $B$, the curves of the pencil close to the arc intersect, so the extremal cannot be embedded in a central field.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 74</span>
+Hence, to embed an arc $AB$ of an extremal in a central field of extremals, it is sufficient that the conjugate point of $A$ does not lie on the arc $AB$. This is known as the <em>Jacobi condition</em>.</p>
+<h4 class="note-h4">Mathematical Formulation (Jacobi Accessory Differential Equation)</h4><p>
+Let $y = y(x,c)$ be the equation of a pencil of extremals centered at $A(x_1,y_1)$, where $c$ is the slope $y'$ at $A$. The $c$-discriminant is given by $y(x,c)=0$ and $\frac{\partial y}{\partial c}=0$. Set
+\[
+u(x) = \frac{\partial y(x,c)}{\partial c}, \qquad u'(x) = \frac{du}{dx} = \frac{\partial^2 y(x,c)}{\partial c\,\partial x}.
+\]
+Since $y=y(x,c)$ satisfies Euler's equation
+$$
+F_y\bigl[x, y(x,c), y_x'(x,c)\bigr] - \frac{d}{dx}F_{y'}\bigl[x, y(x,c), y_x'(x,c)\bigr] = 0,
+$$
+differentiating <span class="eqref">(jacobi euler)</span> with respect to $c$ and substituting $u = \partial y/\partial c$ gives
+\[
+F_{yy}\,u - \frac{d}{dx}\bigl(F_{yy'}\,u + F_{y'y'}\,u'\bigr) = 0,
+\]
+<span class="src-page" title="Page in the handwritten or printed original">p. 75</span>
+which simplifies to the <em>Jacobi accessory differential equation</em>:
+$$
+\boxed{\left(F_{yy} - \frac{d}{dx}F_{yy'}\right)u - \frac{d}{dx}\bigl(F_{y'y'}\,u'\bigr) = 0.}
+$$
+Let $y(x)$ correspond to $c=c_0$ for the extremal $AB$. If there exists a nontrivial solution $u(x)$ of <span class="eqref">(jacobi ode)</span> that vanishes at $x=x_1$ and does not vanish at any other point in $x_1 &lt; x \le x_2$, then there are no points conjugate to $A$ on the arc $AB$. Thus the Jacobi condition is satisfied and $AB$ can be embedded in a central field of extremals centered at $A$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 76</span></p>
+        </section><section id="construction-of-the-weierstrass-excess-function-and-legendre-condition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Construction of the Weierstrass Excess Function and Legendre Condition</span><a class="sec-link" href="#construction-of-the-weierstrass-excess-function-and-legendre-condition" aria-label="Link to this section">#</a></h3>
+          <p>Consider $I[y(x)] = \displaystyle\int_{x_1}^{x_2} F(x,y,y')\,dx$ with fixed endpoints $A(x_1,y_1)$ and $B(x_2,y_2)$. Let $C$ be an extremal embedded in a central field and $\bar{C}$ a neighboring curve joining $A$ and $B$. Define
+\[
+I_1 = \int_C F(x,y,y')\,dx, \qquad I_2 = \int_{\bar{C}} F(x,y,y')\,dx.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/calculus-of-variations-mmc34-sb-msc-sem-iii_fig12.svg" alt="Figure 12 in Calculus of Variations" width="255" height="91" loading="lazy" decoding="async"></figure><p>Let $p = p(x,y)$ be the slope function ($p = dy/dx$) of the field of extremals. Consider the auxiliary <em>Hilbert invariant integral</em>:
+\[
+\int_{\bar{C}} \bigl[F(x,y,p) + (y'-p)F_p(x,y,p)\bigr]\,dx
+= \int_{\bar{C}} \bigl[\{F(x,y,p) - pF_p(x,y,p)\}\,dx + F_p(x,y,p)\,dy\bigr].
+\]
+Because the integrand is an exact differential, the integral is independent of path, and on $C$ (where $y'=p$) it equals $I_1$:
+\[
+\int_{\bar{C}} \bigl[F(x,y,p) + (y'-p)F_p(x,y,p)\bigr]\,dx = \int_C F(x,y,y')\,dx.
+\]
+Hence the increment $\Delta I = I_2 - I_1$ when passing from $C$ to $\bar{C}$ is
+$$\begin{aligned}
+\Delta I &amp;= \int_{\bar{C}} F(x,y,y')\,dx - \int_{\bar{C}} \bigl[F(x,y,p) + (y'-p)F_p(x,y,p)\bigr]\,dx \\
+&amp;= \int_{\bar{C}} \bigl[F(x,y,y') - F(x,y,p) - (y'-p)F_p(x,y,p)\bigr]\,dx
+= \int_{\bar{C}} E(x,y,y',p)\,dx,
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 77</span>
+where the <em>Weierstrass excess function</em> $E$ is defined by
+$$
+\boxed{E(x,y,y',p) = F(x,y,y') - F(x,y,p) - (y'-p)F_p(x,y,p).}
+$$
+Therefore:</p>
+<ul class="note-list"><li>If $E \le 0 \implies \Delta I \le 0 \implies$ <strong>maximum</strong>.</li><li>If $E \ge 0 \implies \Delta I \ge 0 \implies$ <strong>minimum</strong>.</li></ul>
+        </section><section id="deriving-the-legendre-condition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.5</span> <span class="sec-title">Deriving the Legendre Condition</span><a class="sec-link" href="#deriving-the-legendre-condition" aria-label="Link to this section">#</a></h3>
+          <p>Assume $F(x,y,y')$ is twice differentiable with respect to $y'$. By Taylor's formula with Lagrange remainder about $p$,
+\[
+F(x,y,y') = F(x,y,p) + (y'-p)F_p(x,y,p) + \frac{1}{2!}(y'-p)^2 F_{y'y'}(x,y,q),
+\]
+where $q$ lies strictly between $y'$ and $p$. Substituting this into <span class="eqref">(weierstrass E)</span> gives
+$$
+\boxed{E(x,y,y',p) = \frac{1}{2!}(y'-p)^2 F_{y'y'}(x,y,q).}
+$$
+Since $(y'-p)^2 \ge 0$, the sign of $E$ is governed by $F_{y'y'}$:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Condition on $F_{y'y'}$</strong></th><th><strong>Conclusion</strong></th></tr><tr><td>$F_{y'y'} &gt; 0$ on $C$</td><td>Weak minimum</td></tr><tr><td>$F_{y'y'} &lt; 0$ on $C$</td><td>Weak maximum</td></tr><tr><td>$F_{y'y'} \ge 0$ at points close to $C$ for arbitrary $y'$</td><td>Strong minimum</td></tr><tr><td>$F_{y'y'} \le 0$ at points close to $C$ for arbitrary $y'$</td><td>Strong maximum</td></tr></table></div>
+        </section>

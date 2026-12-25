@@ -1,0 +1,191 @@
+<section id="page-1" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Page 1</span><a class="sec-link" href="#page-1" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Problem Sheet – 3: Numerical Integration</strong><br>
+     Handwritten Class Notes Transcription (9 pages)</p>
+<p> <strong>Problem sheet – 3</strong></p>
+<p> 
+ <strong>(4)</strong> Newton forward interpolation formula is given by</p>
+<p>Let $x_0, x_1$ be the points and $f(x_0) = y_0$; $f(x_1) = y_1$.
+\[
+f(x) \simeq y_0 + \left(\frac{x - x_0}{h}\right) \Delta y_0
+\]</p>
+<p> <u>Now integrating,</u>
+\[
+\int_{x_0}^{x_1} f(x)\,dx \simeq \int_{x_0}^{x_1} \left[ y_0 + \left(\frac{x - x_0}{h}\right) \Delta y_0 \right] dx.
+\]
+Put $\dfrac{x - x_0}{h} = u$.
+$$\begin{aligned}
+&amp;= \int_{0}^{1} (y_0 + u\,\Delta y_0)\, h\,du \\
+&amp;= h \left[ y_0(1 - 0) + \Delta y_0 \left(\frac{1}{2} - 0\right) \right] \\
+&amp;= h y_0 + (y_1 - y_0)\cdot \frac{1}{2}
+ \\
+&amp;= h \left[ \frac{1}{2} y_1 + \frac{y_0}{2} \right] \\
+&amp;\simeq \frac{h}{2}(y_0 + y_1).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Missing factor of $h$ on the second term; it should read $h(y_1 - y_0)\cdot\frac{1}{2}$. The factor of $h$ is correctly restored in the next line.]</span>
+which is the Trapezoidal rule.</p>
+
+        </section><section id="page-2" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Page 2</span><a class="sec-link" href="#page-2" aria-label="Link to this section">#</a></h2>
+          <p> <strong>(5)</strong> Let
+\[
+\phi_2(x) = f(x) \simeq a_0(x - x_1) + a_1(x - x_0)
+
+\] <span class="ednote ednote-block">[Ed.: The linear interpolating polynomial is denoted $\phi_2(x)$ in the original note (two nodes $x_0, x_1$; degree $1$).]</span>
+Put <u>$x = x_0$</u>
+$$\begin{aligned}
+f(x_0) = \phi_2(x_0) &amp;= a_0(x_0 - x_1) \\
+\implies \quad y_0 &amp;= a_0(x_0 - x_1)
+\end{aligned}$$
+and put <u>$x = x_1$</u>
+\[
+y_1 = a_1(x_1 - x_0).
+\]
+<span class="ednote">[Ed.: A crossed-out line appears here in the original: “Given $y_0 = y_1 \implies a_1 = -a_0$.”]</span>
+\[
+\therefore \quad f(x) \simeq \frac{x - x_1}{x_0 - x_1}\, y_0 + \frac{x - x_0}{x_1 - x_0}\, y_1.
+\]
+\[
+\int_{x_0}^{x_1} f(x)\,dx \simeq \frac{y_0}{(x_0 - x_1)} \left[ \frac{(x - x_1)^2}{2} \right]_{x_0}^{x_1} + \frac{y_1}{x_1 - x_0} \left[ \frac{(x - x_0)^2}{2} \right]_{x_0}^{x_1}.
+\]</p>
+
+        </section><section id="page-3" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Page 3</span><a class="sec-link" href="#page-3" aria-label="Link to this section">#</a></h2>
+          <p>$$\begin{aligned}
+&amp;\simeq -\frac{y_0}{x_0 - x_1} \cdot \frac{(x_0 - x_1)^2}{2} + \frac{y_1}{x_1 - x_0} \left[ \frac{(x_1 - x_0)^2}{2} \right] \\
+&amp;\simeq \frac{y_0}{2} \times (x_1 - x_0) + \frac{y_1}{2}(x_1 - x_0) \\
+&amp;\simeq \frac{h}{2}(y_0 + y_1) \simeq \frac{h}{2}\bigl[f(x_0) + f(x_1)\bigr] \qquad (\because\, h = x_1 - x_0).
+\end{aligned}$$
+<span class="ednote">[Ed.: The symbol $\simeq$ is used throughout these lines where exact algebraic equality ($=$) holds.]</span></p>
+<p>which is the trapezoidal rule for integration of $f(x)$ in $[x_0, x_1]$.</p>
+
+        </section><section id="page-4" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Page 4</span><a class="sec-link" href="#page-4" aria-label="Link to this section">#</a></h2>
+          <p> <strong>(7)</strong> Error in Trapezoidal rule
+\[
+\Rightarrow \quad -\frac{h^3}{12}\, f''(\xi).
+\]
+$$\begin{aligned}
+f(x) &amp;= e^x \implies f''(x) = e^x. \\
+e^{1.8} &amp;\le |f''(x)| \le e^{3.4}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\left| \frac{h^3}{12}\, f''(\xi) \right| &amp;\le \frac{h^3}{12} \times e^{3.4} \le 0.5 \times 10^{-5} \\
+\implies \quad \frac{h^3}{12} &amp;\not\ge \frac{0.5 \times 10^{-5}}{e^{3.4}}
+ \\
+\implies \quad h &amp;\le 0.01 \quad \text{(approximately)}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Written as a negated/corrected inequality in the original; it should read $\frac{h^3}{12} \le \frac{0.5 \times 10^{-5}}{e^{3.4}}$, giving $h \le \bigl(\frac{12 \times 0.5 \times 10^{-5}}{e^{3.4}}\bigr)^{1/3} \approx 0.0126$.]</span></p>
+<p> 
+ <strong>(8)</strong> Error in Composite Simpson's $\dfrac{1}{3}$rd rule $\Rightarrow$
+\[
+-\frac{(b - a) h^4}{180}\, f^{(iv)}(\xi).
+\]
+$$\begin{aligned}
+f(x) = \frac{1}{x} &amp;\implies f^{(iv)}(x) = \frac{24}{x^5}. \\
+\therefore \quad \frac{24}{7^5} &amp;\le |f^{(iv)}(x)| \le \frac{24}{2^5}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\left| \frac{(7 - 2) h^4}{180} \times \frac{24}{2^5} \right| &amp;\le 5 \times 10^{-6} \\
+\implies \quad h &amp;&lt; 0.1 \quad \text{(approximately)}.
+
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: More precisely, $h^4 \le 48 \times 5 \times 10^{-6} = 2.4 \times 10^{-4} \implies h \le 0.124$, so taking $h = 0.1$ ensures the error bound holds.]</span></p>
+
+        </section><section id="page-5" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Page 5</span><a class="sec-link" href="#page-5" aria-label="Link to this section">#</a></h2>
+          <p>  Number of subintervals
+$$\begin{aligned}
+&amp;\Rightarrow \quad \frac{b - a}{h} \\
+&amp;= \frac{7 - 2}{0.1} \\
+&amp;= 50.
+\end{aligned}$$</p>
+<p> 
+ <strong>(9)</strong> Making the method exact for polynomials of degree upto $2$, we obtain</p>
+<p>For $f(x) = 1$;
+$$\begin{aligned}
+\int_0^h dx &amp;= h \left\{ a f(0) + b f\!\left(\frac{h}{3}\right) + c f(h) \right\} \\
+\implies \quad h &amp;= h(a + b + c) \\
+\implies \quad a + b + c &amp;= 1.
+\end{aligned}$$</p>
+<p>For $f(x) = x$;
+$$\begin{aligned}
+\int_0^h x\,dx &amp;= h \left\{ a f(0) + b f\!\left(\frac{h}{3}\right) + c f(h) \right\} \\
+\implies \quad \frac{h^2}{2} &amp;= h \left( \frac{bh}{3} + ch \right) \\
+\implies \quad \frac{1}{3} b + c &amp;= \frac{1}{2}.
+\end{aligned}$$</p>
+<p>For $f(x) = x^2$;
+$$\begin{aligned}
+\int_0^h x^2\,dx &amp;= h \left( b \frac{h^2}{9} + c h^2 \right) \\
+\implies \quad \frac{1}{9} b + c &amp;= \frac{1}{3}.
+
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Intermediate step $\frac{h^3}{3} = h^3\left(\frac{b}{9} + c\right)$ is omitted.]</span></p>
+
+        </section><section id="page-6" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Page 6</span><a class="sec-link" href="#page-6" aria-label="Link to this section">#</a></h2>
+          <p>  Solving these equations $\Rightarrow$
+$$\begin{aligned}
+\frac{b}{3} - \frac{b}{9} &amp;= \frac{1}{2} - \frac{1}{3} \\
+\implies \quad \frac{2b}{9} &amp;= \frac{1}{6} \\
+\implies \quad b &amp;= \frac{9}{12} = \frac{3}{4}.
+\end{aligned}$$
+and
+\[
+c = \frac{1}{4}, \qquad a = 0.
+\]</p>
+<p> 
+ <strong>3) (i)</strong> <u>We know</u>
+$$\begin{aligned}
+E &amp;\equiv e^{hD} \\
+\implies \quad (1 + \Delta) &amp;\equiv e^{hD} \\
+\implies \quad D &amp;\equiv \frac{1}{h} \log(1 + \Delta) \\
+\implies \quad Dy &amp;= \frac{1}{h} \{\log(1 + \Delta)\} y \\
+\implies \quad Dy &amp;= \frac{1}{h} \left( \Delta - \frac{\Delta^2}{2} + \frac{\Delta^3}{3} - \frac{\Delta^4}{4} + \cdots \right) y \\
+\therefore \quad y' &amp;= \frac{1}{h} \left[ \Delta y - \frac{\Delta^2 y}{2} + \frac{\Delta^3 y}{3} - \frac{1}{4} \Delta^4 y + \cdots \right].
+\end{aligned}$$</p>
+
+        </section><section id="page-7" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Page 7</span><a class="sec-link" href="#page-7" aria-label="Link to this section">#</a></h2>
+          <p> <strong>(ii)</strong> We know that
+$$\begin{aligned}
+e^{-hD} &amp;\equiv 1 - \nabla \\
+\implies \quad D &amp;\equiv -\frac{1}{h} \log(1 - \nabla) \\
+\implies \quad D^2 &amp;\equiv \frac{1}{h^2} \{\log(1 - \nabla)\}^2 \\
+\implies \quad D^2 y &amp;= \frac{1}{h^2} \left\{ \nabla + \frac{\nabla^2}{2} + \frac{\nabla^3}{3} + \frac{\nabla^4}{4} + \cdots \right\}^2 y
+ \\
+\implies \quad D^2 y &amp;= \frac{1}{h^2} \left\{ \nabla^2 + \nabla^3 + \frac{11}{12} \nabla^4 + \cdots \right\} y \\
+\therefore \quad y'' &amp;= \frac{1}{h^2} \left( \nabla^2 y + \nabla^3 y + \frac{11}{12} \nabla^4 y + \cdots \right).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Strictly, $\log(1 - \nabla) = -\bigl(\nabla + \frac{\nabla^2}{2} + \frac{\nabla^3}{3} + \cdots\bigr)$; the minus sign disappears upon squaring.]</span></p>
+
+        </section><section id="page-8" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Page 8</span><a class="sec-link" href="#page-8" aria-label="Link to this section">#</a></h2>
+          <p> <strong>(10)</strong>
+$$\begin{aligned}
+f(x) &amp;\simeq \frac{(x - 0)(x - 1)}{(-1 - 0)(-1 - 1)} f(-1) + \frac{(x + 1)(x - 1)}{(0 + 1)(0 - 1)} f(0) + \frac{(x + 1)(x - 0)}{(1 + 1)(1 - 0)} f(1) \\
+&amp;= \frac{x^2 - x}{2} f(-1) - (x^2 - 1) f(0) + \frac{x^2 + x}{2} f(1)
+ \\
+&amp;= x^2 \left[ \frac{f(-1)}{2} - f(0) + \frac{1}{2} f(1) \right] + x \left[ \frac{1}{2} f(1) - \frac{1}{2} f(-1) \right] + f(0).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: In the original note, the denominator $(0+1)(0-1) = -1$ is absorbed into the minus sign before $(x^2 - 1)f(0)$, leaving a faint struck-out bar beneath $x^2 - 1$.]</span>
+$$\begin{aligned}
+\therefore \quad \int_{-1}^{1} f(x)\,dx &amp;= \left[ \frac{f(-1)}{2} - f(0) + \frac{1}{2} f(1) \right] \int_{-1}^{1} x^2\,dx \\
+&amp;\quad + \left[ \frac{1}{2} f(1) - \frac{1}{2} f(-1) \right] \int_{-1}^{1} x\,dx \\
+&amp;\quad + f(0) \int_{-1}^{1} dx \\
+&amp;= \left( \frac{1}{2} f(-1) - f(0) + \frac{1}{2} f(1) \right) \times \frac{2}{3} + f(0) \times 2 \\
+&amp;= \frac{1}{3} \bigl[ f(-1) - 2 f(0) + f(1) + 6 f(0) \bigr] \\
+&amp;= \frac{1}{3} \bigl[ f(-1) + 4 f(0) + f(1) \bigr].
+\end{aligned}$$</p>
+
+        </section><section id="page-9" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Page 9</span><a class="sec-link" href="#page-9" aria-label="Link to this section">#</a></h2>
+          <p> <em>[Margin scratchwork on left: $(x^2 + x)$ and $(x^2 - 3x + 2)$, used to expand $(x+1)(x-0)(x-1)(x-2)$.]</em></p>
+<p>$$\begin{aligned}
+E_4 &amp;= \int_{-1}^{1} \frac{(x + 1)(x - 0)(x - 1)(x - 2)\, f^{(iv)}(\xi)}{4!}\,dx \\
+&amp;= \frac{f^{(iv)}(\xi)}{4!} \int_{-1}^{1} (x^4 - 2x^3 - x^2 + 2x)\,dx \\
+&amp;= \frac{f^{(iv)}(\xi)}{4!} \times \left[ \frac{2}{5} - \frac{2}{3} \right] \\
+&amp;= -f^{(iv)}(\xi) \times \frac{4}{24 \times 15} \\
+&amp;= -f^{(iv)}(\xi) \times \frac{1}{90}.
+\end{aligned}$$
+<span class="ednote">[Ed.: The product $(x+1)x(x-1)(x-2)$ changes sign at $x=0$ in $[-1,1]$, so strictly applying the weighted mean value theorem for integrals to pull $f^{(iv)}(\xi)$ outside requires a more refined Peano-kernel or Taylor-expansion argument, though the resulting constant $K = -\frac{1}{90}$ is exact for Simpson's rule on $[-1,1]$ with $h=1$.]</span>
+\[
+\therefore \quad K = -\frac{1}{90}.
+\]</p>
+        </section>

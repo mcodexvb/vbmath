@@ -1,0 +1,287 @@
+<section id="question-1-convex-combinations-and-convex-sets" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Question 1: Convex Combinations and Convex Sets</span><a class="sec-link" href="#question-1-convex-combinations-and-convex-sets" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+What do you mean by convex combination of vectors in $\mathbb{R}^n$? State the difference between linear combination and convex combination of two vectors. Hence, define a convex set. Give one example of an unbounded convex set. Show that the set $X = \{(x_1, x_2) \mid x_1 x_2 \le 4\}$ is not a convex set. Prove that the set of all feasible solutions of a linear programming problem is a convex set.
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Convex Combination:</strong> Let $x_1, x_2, \dots, x_n$ be $n$ vectors in $\mathbb{R}^n$. Then a <strong>convex combination</strong> of these vectors is given by
+\[
+  \lambda_1 x_1 + \lambda_2 x_2 + \cdots + \lambda_n x_n,
+  \qquad \text{where } \lambda_i \ge 0 \;\; (i = 1, \dots, n) \text{ and } \sum_{i=1}^{n} \lambda_i = 1.
+\]</p>
+<p><strong>Difference between Linear and Convex Combination:</strong> Let $x_1, x_2, \dots, x_n$ be $n$ vectors in $\mathbb{R}^n$. A <em>linear combination</em> of these vectors is $c_1 x_1 + c_2 x_2 + \cdots + c_n x_n$, where the scalars $c_i$ ($i = 1, \dots, n$) can be any real numbers. For a <em>convex combination</em>, the weights $\lambda_1, \lambda_2, \dots, \lambda_n$ must satisfy the additional restrictions $\lambda_i \ge 0$ for all $i = 1, 2, \dots, n$ and $\sum_{i=1}^{n}\lambda_i = 1$.</p>
+<p><strong>Convex Set:</strong> A set $X$ is said to be a <strong>convex set</strong> if for any two points $x_1, x_2 \in X$, every convex combination of $x_1$ and $x_2$ also lies in $X$; that is, the line segment joining any two points in $X$ lies entirely in $X$.
+<em>Example:</em> $X = \{(x, y) \in \mathbb{R}^2 \mid x^2 + y^2 \le 4\}$.</p>
+<div class="thm-box"><strong>Example of an Unbounded Convex Set:</strong> The first quadrant of the two-dimensional plane:
+\[
+  X = \{(x_1, x_2) \mid x_1 \ge 0,\; x_2 \ge 0\}.
+\]</div>
+<p><strong>Proof that $X = \{(x_1, x_2) \mid x_1 x_2 \le 4\}$ is not convex:</strong>
+Take $x = (10, -4) \in X$ (since $10(-4) = -40 \le 4$) and $y = (-4, 12) \in X$ (since $(-4)(12) = -48 \le 4$). Consider their convex combination with $\lambda_1 = \lambda_2 = \frac{1}{2}$:
+\[
+  \frac{1}{2}x + \frac{1}{2}y = \frac{1}{2}(10, -4) + \frac{1}{2}(-4, 12) = (5, -2) + (-2, 6) = (3, 4) \notin X,
+\]
+since $3 \cdot 4 = 12 \not\le 4$. Thus a convex combination of $x, y \in X$ does not belong to $X$, so $X$ is not a convex set.</p>
+<p><strong>Proof that the Set of All Feasible Solutions of an LPP is Convex:</strong>
+Consider an LPP in standard form:
+\[
+  \text{Maximize } Z = cx \quad \text{subject to } Ax = b,\; x \ge 0,
+\]
+where $c = (c_1, c_2, \dots, c_n)$, $x = (x_1, x_2, \dots, x_n)^T$, $b = (b_1, \dots, b_m)^T$, and $A = (a_{ij})_{m\times n}$. Let $X$ be the set of all feasible solutions of the LPP. Suppose $x, y \in X$. Then $Ax = b$, $Ay = b$, $x \ge 0$, and $y \ge 0$. For any $\lambda \in [0, 1]$:
+\[
+  A[\lambda x + (1 - \lambda)y] = A(\lambda x) + A((1 - \lambda)y) = \lambda(Ax) + (1 - \lambda)(Ay) = \lambda b + (1 - \lambda)b = b.
+\]
+Also $\lambda x + (1 - \lambda)y \ge 0$ since $x, y \ge 0$ and $\lambda, 1 - \lambda \ge 0$. Hence $\lambda x + (1 - \lambda)y \in X$, so $X$ is a convex set.</p>
+        </section><section id="question-2-extreme-points-and-optimal-value-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Question 2: Extreme Points and Optimal Value Theorem</span><a class="sec-link" href="#question-2-extreme-points-and-optimal-value-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Define the extreme point of a convex set. Prove that the objective function of an LPP assumes its optimal value at an extreme point of the convex set of feasible solutions.
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Extreme Point:</strong> Let $X$ be a convex set. A point $x \in X$ is said to be an <strong>extreme point</strong> of $X$ if $x$ cannot be expressed as a convex combination of two distinct points in $X$ other than $x$.
+<em>Example:</em> For the convex set $[0, 1]$, the points $0$ and $1$ are extreme points.</p>
+<p><strong>Proof of the Optimal Value Theorem:</strong>
+Consider an LPP in standard form: $\max Z = cx$ subject to $Ax = b$, $x \ge 0$. Let $Z_m$ be the optimal value of the objective function and let $x_m$ be an optimal solution, so
+\[
+  Z_m = cx_m.
+\]
+Let $x_1, x_2, \dots, x_k$ be the extreme points of the (bounded) convex set $X$ of all feasible solutions of the LPP. If $x_m$ is one of $x_1, x_2, \dots, x_k$, then we are done. Otherwise, $x_m$ can be expressed as a convex combination of the extreme points:
+\[
+  x_m = \lambda_1 x_1 + \lambda_2 x_2 + \cdots + \lambda_k x_k,
+  \qquad \lambda_i \ge 0 \;\; (i = 1, \dots, k),\quad \sum_{i=1}^{k}\lambda_i = 1.
+\]
+Let $cx_p = \max_{1 \le i \le k} \{cx_i\}$ and set $Z_p = cx_p$. Then
+\[
+  Z_m = cx_m = c\left(\sum_{i=1}^{k}\lambda_i x_i\right) = \sum_{i=1}^{k}\lambda_i(cx_i) \le \sum_{i=1}^{k}\lambda_i(cx_p) = cx_p\sum_{i=1}^{k}\lambda_i = cx_p = Z_p.
+\]
+Thus $Z_m \le Z_p$. Since $Z_m$ is the optimal (maximum) value, we must have $Z_m = Z_p = cx_p$, where $x_p$ is an extreme point of $X$. Therefore, the objective function assumes its optimal value at an extreme point of the convex set of feasible solutions.</p>
+        </section><section id="question-3-diet-problem-formulation-and-graphical-solution" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Question 3: Diet Problem (Formulation and Graphical Solution)</span><a class="sec-link" href="#question-3-diet-problem-formulation-and-graphical-solution" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Given the information: Food $X$ contains $6$ units of vitamin $A$ and $7$ units of vitamin $B$ per gram and costs $12$ paisa/gm. Food $Y$ contains $8$ units of vitamin $A$ and $12$ units of vitamin $B$ per gram, respectively, and costs $20$ paisa/gm. The daily requirements of vitamins $A$ and $B$ are at least $100$ units and $120$ units, respectively. Formulate the above as an LPP to minimize the cost. Use a graphical method to obtain the optimum cost.
+</div>
+<p><strong>Solution.</strong>
+Let the quantities of Food $X$ and Food $Y$ be $x_1$ grams and $x_2$ grams, respectively.</p>
+<ul class="note-list"><li>Total cost: $Z = 12x_1 + 20x_2$ (paisa), to be minimized.</li><li>Vitamin $A$: $x_1$ gm of Food $X$ provides $6x_1$ units; $x_2$ gm of Food $Y$ provides $8x_2$ units $\implies 6x_1 + 8x_2 \ge 100$.</li><li>Vitamin $B$: $x_1$ gm of Food $X$ provides $7x_1$ units; $x_2$ gm of Food $Y$ provides $12x_2$ units $\implies 7x_1 + 12x_2 \ge 120$.</li></ul>
+<p>Thus the LPP is:
+\[
+  \text{Minimize } Z = 12x_1 + 20x_2
+  \qquad \text{subject to} \qquad
+  \begin{cases}
+    6x_1 + 8x_2 \ge 100, \\
+    7x_1 + 12x_2 \ge 120, \\
+    x_1, x_2 \ge 0.
+  \end{cases}
+\]</p>
+<p><strong>Graphical Solution:</strong>
+Writing the constraints as equations:</p>
+<ul class="note-list"><li>$6x_1 + 8x_2 = 100 \iff 3x_1 + 4x_2 = 50$: intercepts $\left(\frac{50}{3}, 0\right)$ and $\left(0, \frac{50}{4}\right) = (0, 12.5)$.</li><li>$7x_1 + 12x_2 = 120$: intercepts $\left(\frac{120}{7}, 0\right)$ and $(0, 10)$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/assignment-lpp-sem-v-cbcs_fig1.svg" alt="Figure 1 in Assignment Linear Programsming" width="404" height="262" loading="lazy" decoding="async"></figure><p>Finding the intersection point $B$ of $3x_1 + 4x_2 = 50$ and $7x_1 + 12x_2 = 120$ by cross-multiplication:
+\[
+  \frac{x_1}{-480 + 600} = \frac{x_2}{-350 + 360} = \frac{1}{36 - 28}
+  \implies x_1 = \frac{120}{8} = 15, \qquad x_2 = \frac{10}{8} = \frac{5}{4}.
+\]
+Evaluating $Z = 12x_1 + 20x_2$ at the extreme points of the feasible region:</p>
+<ul class="note-list"><li>At $A = \left(0, \frac{50}{4}\right)$: $Z = 20 \times \frac{50}{4} = 250$.</li><li>At $B = \left(15, \frac{5}{4}\right)$: $Z = 15 \times 12 + 20 \times \frac{5}{4} = 180 + 25 = 205$.</li><li>At $C = \left(\frac{120}{7}, 0\right)$: $Z = 12 \times \frac{120}{7} = \frac{1440}{7} \approx 205.71$.</li></ul>
+<p>Therefore, the optimal solution is $x_1 = 15$, $x_2 = \dfrac{5}{4}$, and the minimum cost is $Z_{\min} = 205$ paisa.</p>
+        </section><section id="question-4-graphical-solutions-of-lpps" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Question 4: Graphical Solutions of LPPs</span><a class="sec-link" href="#question-4-graphical-solutions-of-lpps" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Graphically solve the following LPPs:
+<ol class="note-list"><li>Maximize $Z = 2x_1 + x_2$ subject to $2x_1 + x_2 \le 3$, $3x_1 + x_2 \le 1$, $x_1, x_2 \ge 0$.</li><li>Minimize $Z = 3x_1 + 5x_2$ subject to $13x_1 + 13x_2 \ge 117$, $5x_1 + 5x_2 \le 25$, $x_1, x_2 \ge 0$.</li></ol>
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>(i)</strong> Rewriting constraints as equations:</p>
+<ul class="note-list"><li>$2x_1 + x_2 = 3$: intercepts $(\frac{3}{2}, 0)$ and $(0, 3)$.</li><li>$3x_1 + x_2 = 1$: intercepts $(\frac{1}{3}, 0)$ and $(0, 1)$.</li></ul>
+<p>The feasible region is the triangle with vertices $O(0,0)$, $B(\frac{1}{3}, 0)$, and $A(0, 1)$.</p>
+<figure class="note-fig"><img src="/notes/svg/assignment-lpp-sem-v-cbcs_fig2.svg" alt="Figure 2 in Assignment Linear Programsming" width="530" height="262" loading="lazy" decoding="async"></figure><p>Evaluating $Z = 2x_1 + x_2$ at the vertices:</p>
+<ul class="note-list"><li>At $O = (0, 0)$: $Z = 0$.</li><li>At $B = \left(\frac{1}{3}, 0\right)$: $Z = \frac{2}{3}$.</li><li>At $A = (0, 1)$: $Z = 1$.</li></ul>
+<p>So the optimal solution is $x_1 = 0$, $x_2 = 1$, with optimal value $Z_{\max} = 1$.</p>
+<p><strong>(ii)</strong> Rewriting constraints as equations:</p>
+<ul class="note-list"><li>$13x_1 + 13x_2 = 117 \iff x_1 + x_2 = 9$: intercepts $(9, 0)$ and $(0, 9)$ (region $x_1 + x_2 \ge 9$).</li><li>$5x_1 + 5x_2 = 25 \iff x_1 + x_2 = 5$: intercepts $(5, 0)$ and $(0, 5)$ (region $x_1 + x_2 \le 5$).</li></ul>
+<p>From the graph, the two half-planes have no common points; hence there is no feasible region, and the given LPP has <strong>no feasible solution</strong>.</p>
+        </section><section id="question-5-feasible-and-basic-feasible-solutions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Question 5: Feasible and Basic Feasible Solutions</span><a class="sec-link" href="#question-5-feasible-and-basic-feasible-solutions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Define feasible and basic feasible solutions for a system of equations. Show that $(2, 1, 1)$ is a feasible solution but not a basic solution for the system of equations
+\[
+  x_1 + 4x_2 - x_3 = 5, \qquad 2x_1 + 3x_2 + x_3 = 8.
+\]
+Obtain a basic feasible solution to the system of equations using the feasible solution mentioned above.
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Feasible Solution:</strong> For a system $Ax = b$ where $A = (a_{ij})_{m\times n}$, $x = (x_1, \dots, x_n)^T$, and $b = (b_1, \dots, b_m)^T$, a solution $y = (y_1, \dots, y_n)^T$ is called a <strong>feasible solution</strong> if $y_i \ge 0$ for all $i = 1, \dots, n$.</p>
+<p><strong>Basic Feasible Solution (BFS):</strong> A solution $y = (y_1, \dots, y_n)^T$ of $Ax = b$ is called a <strong>basic feasible solution</strong> if $y_i \ge 0$ for all $i = 1, \dots, n$ and the column vectors of $A$ corresponding to the nonzero components of $y$ are linearly independent.</p>
+<p><strong>Verification for $y = (2, 1, 1)$:</strong>
+Check the equations: $2 + 4(1) - 1 = 5$ and $2(2) + 3(1) + 1 = 8$. Since $y_1 = 2 \ge 0$, $y_2 = 1 \ge 0$, $y_3 = 1 \ge 0$, $y = (2, 1, 1)$ is a feasible solution.</p>
+<p>Write $A = (a_1, a_2, a_3)$ where $a_1 = \binom{1}{2}$, $a_2 = \binom{4}{3}$, $a_3 = \binom{-1}{1}$, and $b = \binom{5}{8}$. Since $y$ is a solution,
+$$
+  2a_1 + a_2 + a_3 = b. 
+$$
+To test linear independence of $a_1, a_2, a_3$, let
+$$
+  \lambda_1 a_1 + \lambda_2 a_2 + \lambda_3 a_3 = 0, 
+$$
+which gives $\lambda_1 + 4\lambda_2 - \lambda_3 = 0$ and $2\lambda_1 + 3\lambda_2 + \lambda_3 = 0$. By cross-multiplication:
+\[
+  \frac{\lambda_1}{4 + 3} = \frac{\lambda_2}{-2 - 1} = \frac{\lambda_3}{3 - 8} = k
+  \implies \frac{\lambda_1}{7} = \frac{\lambda_2}{-3} = \frac{\lambda_3}{-5} = k.
+\]
+Taking $k = 1$ gives $\lambda_1 = 7, \lambda_2 = -3, \lambda_3 = -5$, so
+$$
+  7a_1 - 3a_2 - 5a_3 = 0. 
+$$
+Thus $a_1, a_2, a_3$ are not linearly independent, so $y = (2, 1, 1)$ is <strong>not</strong> a basic feasible solution.</p>
+<p><strong>Obtaining a Basic Feasible Solution:</strong>
+Consider $\min_{1 \le i \le 3}\left\{\dfrac{y_i}{\lambda_i} \;\middle|\; \lambda_i &gt; 0\right\} = \dfrac{y_1}{\lambda_1} = \dfrac{2}{7}$. Hence we eliminate $a_1$ from <span class="eqref">(q5 1)</span> using <span class="eqref">(q5 3)</span>:
+\[
+  a_1 = \frac{1}{7}(3a_2 + 5a_3)
+  \implies \frac{2}{7}(3a_2 + 5a_3) + a_2 + a_3 = b
+  \implies \frac{13}{7}a_2 + \frac{17}{7}a_3 = b.
+\]
+Thus $\bar{y} = \left(0, \dfrac{13}{7}, \dfrac{17}{7}\right)$ is a solution with $\bar{y}_i \ge 0$, and the columns $a_2 = \binom{4}{3}, a_3 = \binom{-1}{1}$ corresponding to the nonzero components are linearly independent ($\det\begin{pmatrix}4 &amp; -1\\ 3 &amp; 1\end{pmatrix} = 7 \neq 0$). Therefore, $\left(0, \dfrac{13}{7}, \dfrac{17}{7}\right)$ is a <strong>basic feasible solution</strong>.</p>
+        </section><section id="question-6-convex-hull-separating-and-supporting-hyperplanes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Question 6: Convex Hull, Separating and Supporting Hyperplanes</span><a class="sec-link" href="#question-6-convex-hull-separating-and-supporting-hyperplanes" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Define convex hull, separating and supporting hyperplanes of a set. Prove that the optimal solution of an LPP lies on a supporting hyperplane of the convex set of feasible solutions to the LPP.
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Convex Hull:</strong> Let $X$ be a set of points. The set of all convex combinations of points of $X$ is called the <strong>convex hull</strong> of $X$, denoted by $C(X)$. It is the smallest convex set containing $X$.
+<em>Example:</em> If $X = \{(x_1, x_2) \in \mathbb{R}^2 \mid R_1^2 \le x_1^2 + x_2^2 \le R_2^2\}$, then $C(X) = \{(x_1, x_2) \in \mathbb{R}^2 \mid x_1^2 + x_2^2 \le R_2^2\}$.</p>
+<p><strong>Separating Hyperplane:</strong> Let $X$ be a convex set. A hyperplane $H = \{x \mid cx = z\}$ is called a <strong>separating hyperplane</strong> of $X$ if $cy \neq z$ for all $y \in X$ (i.e., $cy &lt; z$ for all $y \in X$, or $cy &gt; z$ for all $y \in X$).</p>
+<p><strong>Supporting Hyperplane:</strong> Let $X$ be a convex set and $\bar{x}$ be a boundary point of $X$. A hyperplane $H = \{x \mid cx = z\}$ is called a <strong>supporting hyperplane</strong> of $X$ at $\bar{x}$ if $c\bar{x} = z$ and $cx \le z$ for all $x \in X$ (or $cx \ge z$ for all $x \in X$).</p>
+<p><em>Example:</em> For the unit disk $X = \{(x_1, x_2) \mid x_1^2 + x_2^2 \le 1\}$, the hyperplane $H_1 = \{(x_1, x_2) \mid x_1 = 1\}$ is a supporting hyperplane at the boundary point $(1, 0)$, and $H_2 = \{(x_1, x_2) \mid x_1 + x_2 = 2\}$ is a separating hyperplane of $X$.</p>
+<figure class="note-fig"><img src="/notes/svg/assignment-lpp-sem-v-cbcs_fig3.svg" alt="Figure 3 in Assignment Linear Programsming" width="219" height="197" loading="lazy" decoding="async"></figure><p><strong>Proof that the Optimal Solution Lies on a Supporting Hyperplane:</strong>
+Consider an LPP in standard form: $\max Z = cx$ subject to $Ax = b$, $x \ge 0$. Let $x_m$ be an optimal solution and $Z_m = cx_m$ be the optimal value. Let $x_1, x_2, \dots, x_k$ be the extreme points of the convex set $X$ of feasible solutions. As proved in Question 2, if $x_m$ is not already an extreme point, we write $x_m = \sum_{i=1}^{k}\lambda_i x_i$ ($\lambda_i \ge 0, \sum \lambda_i = 1$) and let $cx_p = \max_{1\le i\le k}\{cx_i\} = Z_p$, giving
+\[
+  Z_m = cx_m = \sum_{i=1}^{k}\lambda_i(cx_i) \le cx_p = Z_p \implies Z_m = Z_p = cx_p.
+\]
+Hence $x_p$ is an optimal extreme point of $X$. Every extreme point of a convex set is a boundary point, and through every boundary point of a convex set there exists a supporting hyperplane of $X$. Therefore, the optimal solution $x_p$ lies on a supporting hyperplane of the convex set $X$ of feasible solutions.</p>
+        </section><section id="question-7-evaluation-net-evaluation-and-simplex-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Question 7: Evaluation, Net Evaluation, and Simplex Method</span><a class="sec-link" href="#question-7-evaluation-net-evaluation-and-simplex-method" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Whenever $X_B$ is a basic feasible solution of an LPP and $C_B$ is the corresponding cost vector, write the expressions for evaluation and net evaluation for the LPP. State the optimality condition for a basic feasible solution to be an optimal solution to the given LPP. Use the simplex method to solve:
+\[
+  \text{Maximize } Z = 10x_1 + x_2 + 2x_3 \quad \text{subject to} \quad
+  x_1 + x_2 - 2x_3 \le 10,\;\; 4x_1 + x_2 + x_3 \le 20,\;\; x_1, x_2, x_3 \ge 0.
+\]
+</div>
+<p><strong>Solution.</strong>
+Let $B = (\beta_1, \beta_2, \dots, \beta_m)$ be the basis matrix, $X_B = (x_{B1}, x_{B2}, \dots, x_{Bm})^T$ be a BFS, and $C_B = (c_{B1}, c_{B2}, \dots, c_{Bm})$ be the corresponding cost vector. For each column $a_j$ of $A$, let $y_j = B^{-1}a_j = (y_{1j}, \dots, y_{mj})^T$.</p>
+<ul class="note-list"><li><strong>Evaluation:</strong>
+  \[
+    z_j = \sum_{i=1}^{m} c_{Bi} y_{ij} = c_{B1}y_{1j} + c_{B2}y_{2j} + \cdots + c_{Bm}y_{mj}.
+  \]</li><li><strong>Net Evaluation:</strong>
+  \[
+    z_j - c_j = \sum_{i=1}^{m} c_{Bi} y_{ij} - c_j,
+  \]
+  where $c_j$ is the cost coefficient corresponding to $a_j$.</li></ul>
+<p><strong>Optimality Condition:</strong></p>
+<ul class="note-list"><li>For a <em>maximization</em> LPP, if $z_j - c_j \ge 0$ for every column $a_j$ of $A$, then $X_B$ is an optimal solution.</li><li>For a <em>minimization</em> LPP, if $z_j - c_j \le 0$ for every column $a_j$ of $A$, then $X_B$ is an optimal solution.</li></ul>
+<p><strong>Simplex Method Solution:</strong>
+Introducing slack variables $x_4, x_5 \ge 0$, the standard form is:
+\[
+  \text{Maximize } Z = 10x_1 + x_2 + 2x_3 + 0\cdot x_4 + 0\cdot x_5
+\]
+subject to $x_1 + x_2 - 2x_3 + x_4 = 10$, $4x_1 + x_2 + x_3 + x_5 = 20$, $x_1, x_2, x_3, x_4, x_5 \ge 0$.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th>$c_j$</th><th></th><th>$10$</th><th>$1$</th><th>$2$</th><th>$0$</th><th>$0$</th></tr><tr><td>$C_B$</td><td>$B$</td><td>$X_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$10$</td><td>$1$</td><td>$1$</td><td>$-2$</td><td>$1$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$x_5$</td><td>$20$</td><td>$\boxed{4}$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-10\;(\uparrow)$</td><td>$-1$</td><td>$-2$</td><td>$0$</td><td>$0\;(\downarrow)$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$5$</td><td>$0$</td><td>$\frac{3}{4}$</td><td>$-\frac{9}{4}$</td><td>$1$</td><td>$-\frac{1}{4}$</td></tr><tr><td>$10$</td><td>$a_1$</td><td>$x_1$</td><td>$5$</td><td>$1$</td><td>$\frac{1}{4}$</td><td>$\frac{1}{4}$</td><td>$0$</td><td>$\frac{1}{4}$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$\frac{3}{2}$</td><td>$\frac{1}{2}$</td><td>$0$</td><td>$\frac{5}{2}$</td></tr></table></div>
+<p>Since $z_j - c_j \ge 0$ for all $j = 1, 2, 3, 4, 5$, the optimality condition is satisfied. The optimal solution is
+\[
+  x_1 = 5, \qquad x_2 = 0, \qquad x_3 = 0, \qquad Z_{\max} = 50.
+\]</p>
+        </section><section id="question-8-multiple-optimal-solutions-and-degeneracy" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Question 8: Multiple Optimal Solutions and Degeneracy</span><a class="sec-link" href="#question-8-multiple-optimal-solutions-and-degeneracy" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Prove that if the objective function of an LPP assumes its optimal value at more than one extreme point, then every convex combination of these extreme points also gives the optimal value. Define degenerate solution. Use the simplex method to show that the LPP
+\[
+  \text{Maximize } Z = 4x_1 + 10x_2 \quad \text{subject to} \quad
+  2x_1 + x_2 \le 50,\;\; 2x_1 + 5x_2 \le 100,\;\; 2x_1 + 3x_2 \le 90,\;\; x_1, x_2 \ge 0
+\]
+has an infinite number of optimal basic feasible solutions. Verify it graphically.
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Proof:</strong> Let $Z^*$ be the optimal value of $\max Z = cx$ subject to $Ax = b, x \ge 0$, attained at extreme points $x_1, x_2, \dots, x_p$, so $Z^* = cx_1 = cx_2 = \cdots = cx_p$. Consider any convex combination
+\[
+  x^* = \lambda_1 x_1 + \lambda_2 x_2 + \cdots + \lambda_p x_p,
+  \qquad \lambda_i \ge 0,\quad \sum_{i=1}^{p}\lambda_i = 1.
+\]
+Since the feasible set is convex, $x^*$ is feasible, and
+\[
+  cx^* = c\left(\sum_{i=1}^{p}\lambda_i x_i\right) = \sum_{i=1}^{p}\lambda_i(cx_i) = Z^*\sum_{i=1}^{p}\lambda_i = Z^*.
+\]
+Thus $x^*$ also gives the optimal value of the objective function.</p>
+<p><strong>Degenerate Solution:</strong> Consider $Ax = b$ where $A = (a_{ij})_{m\times n}$ with $\operatorname{rank}(A) = m$. Let $x = (x_1, x_2, \dots, x_p, 0, 0, \dots, 0)^T$ be a basic feasible solution (with $p$ nonzero components whose corresponding columns $a_1, \dots, a_p$ are linearly independent). If $p &lt; m$, then this solution is called a <strong>degenerate solution</strong>.</p>
+<p><strong>Simplex Solution:</strong>
+Introducing slack variables $x_3, x_4, x_5 \ge 0$:
+\[
+  \text{Maximize } Z = 4x_1 + 10x_2 + 0x_3 + 0x_4 + 0x_5
+\]
+subject to $2x_1 + x_2 + x_3 = 50$, $2x_1 + 5x_2 + x_4 = 100$, $2x_1 + 3x_2 + x_5 = 90$, $x_i \ge 0$.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th>$c_j$</th><th></th><th>$4$</th><th>$10$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr><tr><td>$C_B$</td><td>$B$</td><td>$X_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$50$</td><td>$2$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$100$</td><td>$2$</td><td>$\boxed{5}$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$x_5$</td><td>$90$</td><td>$2$</td><td>$3$</td><td>$0$</td><td>$0$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-4$</td><td>$-10\;(\uparrow)$</td><td>$0$</td><td>$0\;(\downarrow)$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$30$</td><td>$\boxed{\frac{8}{5}}$</td><td>$0$</td><td>$1$</td><td>$-\frac{1}{5}$</td><td>$0$</td></tr><tr><td>$10$</td><td>$a_2$</td><td>$x_2$</td><td>$20$</td><td>$\frac{2}{5}$</td><td>$1$</td><td>$0$</td><td>$\frac{1}{5}$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$x_5$</td><td>$30$</td><td>$\frac{4}{5}$</td><td>$0$</td><td>$0$</td><td>$-\frac{3}{5}$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$2$</td><td>$0$</td></tr></table></div>
+<p>Since $z_j - c_j \ge 0$ for all $j$, we obtain an optimal solution $x_1 = 0, x_2 = 20$ with $Z_{\max} = 200$. However, for the non-basic vector $a_1$, $z_1 - c_1 = 0$ and $y_{i1} &gt; 0$, indicating an alternative optimal basic feasible solution. Introducing $a_1$ and dropping $a_3$ (minimum ratio $\frac{30}{8/5} = \frac{75}{4}$):</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th>$c_j$</th><th></th><th>$4$</th><th>$10$</th><th>$0$</th><th>$0$</th><th>$0$</th></tr><tr><td>$C_B$</td><td>$B$</td><td>$X_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td></tr><tr><td>$4$</td><td>$a_1$</td><td>$x_1$</td><td>$\frac{75}{4}$</td><td>$1$</td><td>$0$</td><td>$\frac{5}{8}$</td><td>$-\frac{1}{8}$</td><td>$0$</td></tr><tr><td>$10$</td><td>$a_2$</td><td>$x_2$</td><td>$\frac{25}{2}$</td><td>$0$</td><td>$1$</td><td>$-\frac{1}{4}$</td><td>$\frac{1}{4}$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$x_5$</td><td>$15$</td><td>$0$</td><td>$0$</td><td>$-\frac{1}{2}$</td><td>$-\frac{1}{2}$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$2$</td><td>$0$</td></tr></table></div>
+<p>The second optimal basic solution is $x_1 = \dfrac{75}{4}, x_2 = \dfrac{25}{2}$ with $Z_{\max} = 75 + 125 = 200$. Any convex combination $(\bar{x}_1, \bar{x}_2)$ of these two solutions is also optimal:
+\[
+  \bar{x}_1 = (1 - \lambda)\frac{75}{4}, \qquad
+  \bar{x}_2 = 20\lambda + (1 - \lambda)\frac{25}{2} = \frac{25}{2} + \frac{15}{2}\lambda \qquad (0 \le \lambda \le 1),
+\]
+giving infinitely many optimal solutions.</p>
+<p><strong>Graphical Verification:</strong>
+Constraint lines:</p>
+<ul class="note-list"><li>$2x_1 + x_2 = 50$: intercepts $(25, 0)$ and $(0, 50)$.</li><li>$2x_1 + 5x_2 = 100$: intercepts $(50, 0)$ and $(0, 20)$.</li><li>$2x_1 + 3x_2 = 90$: intercepts $(45, 0)$ and $(0, 30)$.</li></ul>
+<p>Intersection $A$ of $2x_1 + x_2 = 50$ and $2x_1 + 5x_2 = 100$: subtracting gives $-4x_2 = -50 \implies x_2 = \frac{25}{2}$, $x_1 = \frac{75}{4}$.</p>
+<figure class="note-fig"><img src="/notes/svg/assignment-lpp-sem-v-cbcs_fig4.svg" alt="Figure 4 in Assignment Linear Programsming" width="355" height="300" loading="lazy" decoding="async"></figure><p>Evaluating $Z = 4x_1 + 10x_2$: at $(0, 20)$, $Z = 200$; at $A(\frac{75}{4}, \frac{25}{2})$, $Z = 200$; at $(25, 0)$, $Z = 100$; at $(0, 0)$, $Z = 0$. For $Z = 200$, the objective line $4x_1 + 10x_2 = 200$ coincides with the boundary segment $2x_1 + 5x_2 = 100$ joining $(0, 20)$ and $(\frac{75}{4}, \frac{25}{2})$, confirming infinitely many optimal solutions.</p>
+        </section><section id="question-9-charnes-s-big-m-method-pseudo-optimal-solution" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Question 9: Charnes's Big-M Method (Pseudo-Optimal Solution)</span><a class="sec-link" href="#question-9-charnes-s-big-m-method-pseudo-optimal-solution" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Rewrite the following LPP in standard form by introducing slack, surplus, and artificial variables:
+\[
+  \text{Maximize } Z = 3x_1 + 2x_2 \quad \text{subject to} \quad
+  2x_1 + x_2 \le 2,\;\; 3x_1 + 4x_2 \ge 12,\;\; x_1, x_2 \ge 0.
+\]
+Indicate the slack, surplus, and artificial variables precisely. Use Charnes's Big-M method to show that the LPP possesses a pseudo-optimal solution.
+</div>
+<p><strong>Solution.</strong>
+Introducing slack variable $x_3$, surplus variable $x_4$, and artificial variable $x_5$:
+\[
+  \text{Maximize } Z = 3x_1 + 2x_2 + 0x_3 + 0x_4 - M x_5
+\]
+subject to
+$$\begin{aligned}
+  2x_1 + x_2 + x_3 &amp;= 2, \\
+  3x_1 + 4x_2 - x_4 + x_5 &amp;= 12,
+\end{aligned}$$
+with $x_1, x_2, x_3, x_4, x_5 \ge 0$, where $x_3$ is the <strong>slack variable</strong>, $x_4$ is the <strong>surplus variable</strong>, and $x_5$ is the <strong>artificial variable</strong>.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th>$c_j$</th><th></th><th>$3$</th><th>$2$</th><th>$0$</th><th>$0$</th><th>$-M$</th></tr><tr><td>$C_B$</td><td>$B$</td><td>$X_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$2$</td><td>$2$</td><td>$\boxed{1}$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr><tr><td>$-M$</td><td>$a_5$</td><td>$x_5$</td><td>$12$</td><td>$3$</td><td>$4$</td><td>$0$</td><td>$-1$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-3M - 3$</td><td>$-4M - 2\;(\uparrow)$</td><td>$0\;(\downarrow)$</td><td>$M$</td><td>$0$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2$</td><td>$2$</td><td>$2$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr><tr><td>$-M$</td><td>$a_5$</td><td>$x_5$</td><td>$4$</td><td>$-5$</td><td>$0$</td><td>$-4$</td><td>$-1$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$5M + 1$</td><td>$0$</td><td>$4M + 2$</td><td>$M$</td><td>$0$</td></tr></table></div>
+<p>In the final table, $z_j - c_j \ge 0$ for all $j$, but the artificial variable $x_5$ remains in the basis at a positive level ($x_5 = 4 &gt; 0$). Hence the LPP has no feasible (and therefore no optimal) solution; i.e., it possesses a <strong>pseudo-optimal solution</strong>.</p>
+        </section><section id="question-10-two-phase-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Question 10: Two-Phase Method</span><a class="sec-link" href="#question-10-two-phase-method" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-question"><strong>Question.</strong> 
+Describe all possible cases on the solution for a given LPP by the two-phase method. Use the two-phase method to show that the LPP
+\[
+  \text{Minimize } Z = x_1 - 2x_2 - 3x_3 \quad \text{subject to} \quad
+  -2x_1 + x_2 + 3x_3 = 2,\;\; 2x_1 + 3x_2 + 4x_3 = 1,\;\; x_i \ge 0 \;\; (i = 1, 2, 3)
+\]
+has no feasible solution.
+</div>
+<p><strong>Solution.</strong></p>
+<p><strong>All Possible Cases of the Two-Phase Method (at the End of Phase I):</strong></p>
+<ol class="note-list"><li>If <strong>no artificial variable</strong> occurs in the basis of the optimal tableau of Phase I, then a basic feasible solution exists for the original LPP, and we proceed to Phase II.</li><li>If <strong>at least one artificial variable</strong> occurs in the basis of the optimal tableau of Phase I, two subcases arise:
+  
+
+<ol class="note-list"><li>If the artificial variable(s) occur at <strong>zero level</strong>, then an optimal solution exists for the auxiliary LPP (with $Z^{**} = 0$), which may not be optimal for the original LPP; we proceed to Phase II.</li><li>If any artificial variable occurs at a <strong>positive level</strong>, then <strong>no feasible solution</strong> (and hence no optimal solution) exists for the original LPP.</li></ol></li></ol>
+<p><strong>Solution of the Given LPP:</strong>
+Converting to a maximization problem: $\max Z^* = -x_1 + 2x_2 + 3x_3$ subject to $-2x_1 + x_2 + 3x_3 = 2$, $2x_1 + 3x_2 + 4x_3 = 1$, $x_1, x_2, x_3 \ge 0$.</p>
+<p>Introducing artificial variables $x_4, x_5 \ge 0$:
+$$\begin{aligned}
+  -2x_1 + x_2 + 3x_3 + x_4 &amp;= 2, \\
+  2x_1 + 3x_2 + 4x_3 + x_5 &amp;= 1, \qquad x_i \ge 0 \;\; (i = 1, 2, 3, 4, 5).
+\end{aligned}$$
+The Phase I auxiliary objective function to be maximized is:
+\[
+  Z^{**} = 0\cdot x_1 + 0\cdot x_2 + 0\cdot x_3 - x_4 - x_5.
+\]</p>
+<p><strong>Phase I Simplex Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th>$c_j$</th><th></th><th>$0$</th><th>$0$</th><th>$0$</th><th>$-1$</th><th>$-1$</th></tr><tr><td>$C_B$</td><td>$B$</td><td>$X_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td></tr><tr><td>$-1$</td><td>$a_4$</td><td>$x_4$</td><td>$2$</td><td>$-2$</td><td>$1$</td><td>$3$</td><td>$1$</td><td>$0$</td></tr><tr><td>$-1$</td><td>$a_5$</td><td>$x_5$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$\boxed{4}$</td><td>$0$</td><td>$1$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$-4$</td><td>$-7\;(\uparrow)$</td><td>$0$</td><td>$0\;(\downarrow)$</td></tr><tr><td>$-1$</td><td>$a_4$</td><td>$x_4$</td><td>$\frac{5}{4}$</td><td>$-\frac{7}{2}$</td><td>$-\frac{5}{4}$</td><td>$0$</td><td>$1$</td><td>$-\frac{3}{4}$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$\frac{1}{4}$</td><td>$\frac{1}{2}$</td><td>$\frac{3}{4}$</td><td>$1$</td><td>$0$</td><td>$\frac{1}{4}$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$\frac{7}{2}$</td><td>$\frac{5}{4}$</td><td>$0$</td><td>$0$</td><td>$\frac{7}{4}$</td></tr></table></div>
+<p>In the final tableau of Phase I, $z_j - c_j \ge 0$ for all $j$, but the artificial variable $x_4$ remains in the basis at a positive level ($x_4 = \frac{5}{4} &gt; 0$). Hence, the original LPP does <strong>not</strong> possess any feasible solution.</p>
+        </section>

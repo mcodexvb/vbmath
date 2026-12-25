@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Dynamical Systems Part I · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Dynamical Systems Part I: typed notes for Visva-Bharati M.Sc. · Semester II, with maths and figures. Covers Introduction to Dynamical Systems (pp. 1–2), Continuous Autonomous and Non-Autonomous Systems, Linearization and Jacobian Matrix, Non-Hyperbolic Systems, Polar Form, and Limit Cycles (pp. 3–7)">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/dynamical-systems-pc-part-i-msc-sem-ii/">
+<meta property="og:title" content="Dynamical Systems Part I · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Dynamical Systems Part I: typed notes for Visva-Bharati M.Sc. · Semester II, with maths and figures. Covers Introduction to Dynamical Systems (pp. 1–2), Continuous Autonomous and Non-Autonomous Systems, Linearization and Jacobian Matrix, Non-Hyperbolic Systems, Polar Form, and Limit Cycles (pp. 3–7)">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/dynamical-systems-pc-part-i-msc-sem-ii/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dynamical Systems Part I · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Dynamical Systems Part I", "url": "https://vbmath.pages.dev/notes/dynamical-systems-pc-part-i-msc-sem-ii/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Differential equations", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="dynamical-systems-pc-part-i-msc-sem-ii">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=2">M.Sc. · Semester II</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(20)</span></summary><ol><li class="toc-l2"><a href="#introduction-to-dynamical-systems-pp-1-2"><span class="toc-num">1</span><span>Introduction to Dynamical Systems (pp. 1–2)</span></a></li><li class="toc-l3"><a href="#continuous-autonomous-and-non-autonomous-systems"><span class="toc-num">1.1</span><span>Continuous Autonomous and Non-Autonomous Systems</span></a></li><li class="toc-l3"><a href="#linearization-and-jacobian-matrix"><span class="toc-num">1.2</span><span>Linearization and Jacobian Matrix</span></a></li><li class="toc-l2"><a href="#non-hyperbolic-systems-polar-form-and-limit-cycles-pp-3-7"><span class="toc-num">2</span><span>Non-Hyperbolic Systems, Polar Form, and Limit Cycles (pp. 3–7)</span></a></li><li class="toc-l2"><a href="#oscillatory-solutions-and-sturm-theory-pp-8-10"><span class="toc-num">3</span><span>Oscillatory Solutions and Sturm Theory (pp. 8–10)</span></a></li><li class="toc-l3"><a href="#conditions-for-oscillatory-solutions"><span class="toc-num">3.1</span><span>Conditions for Oscillatory Solutions</span></a></li><li class="toc-l3"><a href="#reduction-to-normal-form"><span class="toc-num">3.2</span><span>Reduction to Normal Form</span></a></li><li class="toc-l3"><a href="#sturm-separation-theorem-and-distance-between-zeros"><span class="toc-num">3.3</span><span>Sturm Separation Theorem and Distance Between Zeros</span></a></li><li class="toc-l2"><a href="#periodic-solutions-and-planar-theorems-pp-11-16"><span class="toc-num">4</span><span>Periodic Solutions and Planar Theorems (pp. 11–16)</span></a></li><li class="toc-l3"><a href="#periodic-solution-p-11"><span class="toc-num">4.1</span><span>Periodic Solution (p. 11)</span></a></li><li class="toc-l3"><a href="#gradient-systems-pp-11-12"><span class="toc-num">4.2</span><span>Gradient Systems (pp. 11–12)</span></a></li><li class="toc-l3"><a href="#poincar-s-theorem-pp-12-13"><span class="toc-num">4.3</span><span>Poincaré's Theorem (pp. 12–13)</span></a></li><li class="toc-l3"><a href="#bendixson-s-negative-criterion-pp-13-14"><span class="toc-num">4.4</span><span>Bendixson's Negative Criterion (pp. 13–14)</span></a></li><li class="toc-l3"><a href="#dulac-s-criterion-p-15"><span class="toc-num">4.5</span><span>Dulac's Criterion (p. 15)</span></a></li><li class="toc-l3"><a href="#poincar-bendixson-theorem-pp-15-16"><span class="toc-num">4.6</span><span>Poincaré–Bendixson Theorem (pp. 15–16)</span></a></li><li class="toc-l2"><a href="#discrete-dynamical-systems-pp-17-24"><span class="toc-num">5</span><span>Discrete Dynamical Systems (pp. 17–24)</span></a></li><li class="toc-l3"><a href="#maps-orbits-and-fixed-points-p-17"><span class="toc-num">5.1</span><span>Maps, Orbits, and Fixed Points (p. 17)</span></a></li><li class="toc-l3"><a href="#stability-basins-of-attraction-and-derivative-test-pp-18-19"><span class="toc-num">5.2</span><span>Stability, Basins of Attraction, and Derivative Test (pp. 18–19)</span></a></li><li class="toc-l3"><a href="#periodic-points-cycles-and-their-stability-pp-19-23"><span class="toc-num">5.3</span><span>Periodic Points, Cycles, and Their Stability (pp. 19–23)</span></a></li><li class="toc-l3"><a href="#logistic-map-2-cycle-condition-p-24"><span class="toc-num">5.4</span><span>Logistic Map 2-Cycle Condition (p. 24)</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester II · Differential equations</div>
+<h1>Dynamical Systems Part I</h1>
+<p class="note-meta">20 sections · 8 figures · about 28 min read · Source: PC</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1jEiSk-Wy-yeIgnRdoiyqFK79FGq1d2Tk/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=5#nep.mjma13.u2">MJMA13 (Unit II) · Dynamical Systems</a><a class="chip" href="/syllabus/?prog=MSc&amp;sem=2#msc.mmc25.u2">MMC25 (Unit II) · Dynamical Systems</a></div></div>
+</header>
+<div class="note-body">
+<section id="introduction-to-dynamical-systems-pp-1-2" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Introduction to Dynamical Systems (pp. 1–2)</span><a class="sec-link" href="#introduction-to-dynamical-systems-pp-1-2" aria-label="Link to this section">#</a></h2>
+          <p> 
+<strong>Transcription Note.</strong> This document faithfully transcribes every page (pp. 1–24) of the handwritten lecture notes <code>PC - I.pdf</code>. Margin notes in Bengali have been translated cleanly into English, phase portraits and schematic sketches are rendered in native TikZ, and minor clerical slips or incomplete steps from the manuscript are noted inline via brief remarks.</p>
+<div class="thm-box"><strong>Definition (Types of Dynamical Systems).</strong> Dynamical systems are broadly classified into two types:
+
+
+<ol class="note-list"><li><strong>Continuous dynamical systems:</strong> Evolution occurs with respect to continuous time $t$, and differential equations are involved.
+  <em>(Translated from Bengali margin note: “evolution occurs with respect to time; differential equations are involved.”)</em>
+  For example:
+  
+
+<ol class="note-list"><li>$\dfrac{dx}{dt} = x$, $x(0) = x_0$.</li><li>$\dfrac{d^2 x}{dt^2} + \omega^2 x = 0 \implies \dfrac{dx}{dt} = y,\; \dfrac{dy}{dt} = -\omega^2 x$.</li></ol></li><li><strong>Discrete dynamical systems:</strong> Evolution proceeds in discrete steps by repeated application of a map $f$. Starting from $x = x_0$, for instance $x_0 \mapsto \sin x_0 \mapsto \sin(\sin x_0) \mapsto \sin(\sin(\sin x_0))$, we have:
+  \[
+    x_1 = f(x_0), \qquad x_2 = f(x_1) = f^2(x_0), \qquad \boxed{x_{n+1} = f_n(x_n)}
+  \]</li></ol></div>
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig1.svg" alt="Figure 1 in Dynamical Systems Part I" width="287" height="25" loading="lazy" decoding="async"></figure></section><section id="continuous-autonomous-and-non-autonomous-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Continuous Autonomous and Non-Autonomous Systems</span><a class="sec-link" href="#continuous-autonomous-and-non-autonomous-systems" aria-label="Link to this section">#</a></h3>
+          <p>Consider a planar continuous dynamical system:
+\[
+  \frac{dx}{dt} = f(x,y), \qquad \frac{dy}{dt} = g(x,y).
+\]</p>
+<ul class="note-list"><li><strong>Autonomous system:</strong> $f$ and $g$ are functions of $x, y$ only (no explicit $t$).</li><li><strong>Non-autonomous system:</strong> $f$ and $g$ depend explicitly on $x, y,$ and $t$:
+  \[
+    \frac{dx}{dt} = P(x,y,t), \qquad \frac{dy}{dt} = Q(x,y,t).
+  \]
+  Setting $t = \tau$ converts a non-autonomous system into a higher-dimensional autonomous system:
+  \[
+    \frac{dx}{dt} = P(x,y,\tau), \qquad \frac{dy}{dt} = Q(x,y,\tau), \qquad \frac{d\tau}{dt} = 1.
+  \]
+  <div class="thm-box thm-remark"><strong>Remark.</strong> 
+  The manuscript briefly writes $P(x,y,\tau)$ in both equations of the non-autonomous system; the second should read $Q(x,y,\tau)$.
+  </div></li><li><strong>Fixed point (equilibrium point):</strong> A point $(x_0, y_0)$ is called a <em>fixed point</em> if
+  \[
+    f(x_0, y_0) = g(x_0, y_0) = 0.
+  \]
+  For a second-order mechanical equation $\frac{d^2 x}{dt^2} = F(x,y)$, setting $\frac{dx}{dt} = y$, $\frac{dy}{dt} = F$ identifies fixed points with equilibrium points.</li></ul>
+        </section><section id="linearization-and-jacobian-matrix" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Linearization and Jacobian Matrix</span><a class="sec-link" href="#linearization-and-jacobian-matrix" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $(x_0, y_0)$ is a fixed point, so $f(x_0, y_0) = 0 = g(x_0, y_0)$. Expanding $f$ in a Taylor series about $(x_0, y_0)$ (using shifted coordinates $(x,y)$ for the perturbation):
+\[
+  f(x,y) = f(x_0,y_0) + \left(x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}\right)f\Big|_{(x_0,y_0)} + \frac{1}{2!}\left(x\frac{\partial}{\partial x} + y\frac{\partial}{\partial y}\right)^2 f\Big|_{(x_0,y_0)} + \cdots
+\]
+\[
+  \implies f(x,y) = 0 + ax + by + \cdots, \qquad a = \frac{\partial f}{\partial x}\Big|_{(x_0,y_0)},\; b = \frac{\partial f}{\partial y}\Big|_{(x_0,y_0)}.
+\]
+Similarly, $g(x,y) = cx + dy + \cdots$, where $c = \frac{\partial g}{\partial x}\big|_{(x_0,y_0)}$ and $d = \frac{\partial g}{\partial y}\big|_{(x_0,y_0)}$.
+Neglecting higher-order terms yields the <em>linearized system</em>:
+\[
+  \frac{dx}{dt} = ax + by, \qquad \frac{dy}{dt} = cx + dy,
+\]
+or in matrix form,
+\[
+  \frac{dX}{dt} = AX, \qquad A = \begin{bmatrix} \dfrac{\partial f}{\partial x} &amp; \dfrac{\partial f}{\partial y} \\[8pt] \dfrac{\partial g}{\partial x} &amp; \dfrac{\partial g}{\partial y} \end{bmatrix}_{(x_0,y_0)} = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix},
+\]
+where $A$ is the <strong>Jacobian matrix</strong> evaluated at $(x_0, y_0)$.</p>
+<p>At each fixed point we obtain a Jacobian matrix $A$. Substituting a trial solution $X = \vec{\alpha}\, e^{\lambda t}$ into $\frac{dX}{dt} = AX$ leads to the eigenvalue problem $\det(A - \lambda I) = 0$.</p>
+<ul class="note-list"><li>If $\operatorname{Re}(\lambda) \neq 0$ for all eigenvalues, the fixed point is <strong>hyperbolic</strong>. By the Hartman–Grobman theorem, the local qualitative behaviour of the nonlinear system agrees with that of the linearized system.</li><li>If $\operatorname{Re}(\lambda) = 0$ for some eigenvalue, the fixed point is <strong>non-hyperbolic</strong> (referred to as <em>elliptic</em> in the notes for purely imaginary eigenvalues $\lambda = \pm i\omega$). The nonlinear and linear systems need <em>not</em> share the same qualitative behaviour.</li><li>Note that at a fixed point $(x_0, y_0)$, $\frac{dy}{dx} = \frac{Q(x_0,y_0)}{P(x_0,y_0)} = \frac{0}{0}$ is indeterminate.</li><li>For real eigenvalues (1D / eigen-direction summary): $\lambda &gt; 0 \implies$ unstable; $\lambda &lt; 0 \implies$ asymptotically stable; $\lambda = 0 \implies$ neutral (linearly stable).</li></ul>
+<div class="thm-box"><strong>Remark.</strong> On p. 2, the manuscript writes $\frac{dy}{dt} = \frac{Q(x_0,y_0)}{P(x_0,y_0)} = \frac{0}{0}$ instead of $\frac{dy}{dx}$. Also, for the 1D remark $\lambda = 0 \to$ “stable”, strictly speaking $\lambda = 0$ is linearly indeterminate for a nonlinear system.</div>
+<div class="thm-box"><strong>Example (Hyperbolic Fixed Point — Saddle (pp. 2–3)).</strong> Consider the nonlinear system
+\[
+  \dot{x} = e^{-x-3y} - 1, \qquad \dot{y} = -x(1 - y^2).
+\]
+At $(0,0)$, $f(0,0) = 0$ and $g(0,0) = 0$, so $(0,0)$ is a fixed point. Linearizing near $(0,0)$ using $e^{-x-3y} \approx 1 - x - 3y$:
+\[
+  \dot{x} = -x - 3y, \qquad \dot{y} = -x \implies A = \begin{bmatrix} -1 &amp; -3 \\ -1 &amp; 0 \end{bmatrix}.
+\]
+The characteristic equation is
+\[
+  \begin{vmatrix} -1-\lambda &amp; -3 \\ -1 &amp; -\lambda \end{vmatrix} = 0 \implies \lambda^2 + \lambda - 3 = 0 \implies \lambda = \frac{-1 \pm \sqrt{1+12}}{2} = \frac{-1 \pm \sqrt{13}}{2}.
+\]
+Since the two eigenvalues are real and of opposite sign ($\operatorname{Re}(\lambda) \neq 0$), the fixed point $(0,0)$ is a <strong>saddle point</strong>. Because it is hyperbolic, the nonlinear system has the same local saddle behaviour as the linearized system.</div>
+        </section><section id="non-hyperbolic-systems-polar-form-and-limit-cycles-pp-3-7" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Non-Hyperbolic Systems, Polar Form, and Limit Cycles (pp. 3–7)</span><a class="sec-link" href="#non-hyperbolic-systems-polar-form-and-limit-cycles-pp-3-7" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Example (Hopf-Type Normal Form (pp. 3–4)).</strong> Consider the system
+\[
+  \dot{x} = -y + \mu x(x^2 + y^2), \qquad \dot{y} = x + \mu y(x^2 + y^2).
+\]
+The corresponding linear system near the fixed point $(0,0)$ is $\dot{x} = -y$, $\dot{y} = x$, with Jacobian
+\[
+  A = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}, \qquad \begin{vmatrix} -\lambda &amp; -1 \\ 1 &amp; -\lambda \end{vmatrix} = \lambda^2 + 1 = 0 \implies \lambda = \pm i.
+\]
+Here the linear system predicts a <strong>center</strong>. Since $\operatorname{Re}(\lambda) = 0$, the nonlinear system need not behave like the linear system. Convert to polar coordinates $x^2 + y^2 = r^2$, $\theta = \tan^{-1}(y/x)$:
+\[
+  r\dot{r} = x\dot{x} + y\dot{y} = x\bigl(-y + \mu x r^2\bigr) + y\bigl(x + \mu y r^2\bigr) = \mu r^2(x^2 + y^2) = \mu r^4.
+\]
+Thus $\dot{r} = \mu r^3$. Separating variables:
+\[
+  \frac{dr}{r^3} = \mu\, dt \implies \frac{r^{-2}}{-2} = \mu t + C.
+\]
+At $t = 0$, $r = r_0$, so $C = -\frac{r_0^{-2}}{2}$, which gives:
+\[
+  2\mu t = r_0^{-2} - r^{-2} \implies \frac{1}{2r^2} = -\mu t + \frac{1}{2r_0^2}.
+\]
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+The manuscript (p. 3) wrote $2\mu t = r_0^{-2} + r^{-2}$ and $\frac{1}{2r^2} = -\mu t + \frac{1}{r_0^2}$; the sign and the factor of $2$ in the last term are corrected above.
+</div><p>
+
+For the angular equation, differentiating $\tan\theta = y/x$:
+\[
+  \sec^2\theta\,\dot{\theta} = \frac{x\dot{y} - y\dot{x}}{x^2} \implies \frac{x^2 + y^2}{x^2}\,\dot{\theta} = \frac{x\dot{y} - y\dot{x}}{x^2} \implies \dot{\theta} = \frac{x\dot{y} - y\dot{x}}{x^2 + y^2}.
+\]
+Substituting $\dot{x}$ and $\dot{y}$:
+\[
+  \dot{\theta} = \frac{x\bigl(x + \mu y(x^2+y^2)\bigr) - y\bigl(-y + \mu x(x^2+y^2)\bigr)}{x^2 + y^2} = 1 &gt; 0.
+\]
+Hence the flow rotates <strong>anticlockwise</strong> ($\dot{\theta} &gt; 0$). Depending on the sign of $\mu$: for $\mu &lt; 0$, $r(t) \to 0$ as $t \to \infty$ (stable spiral); for $\mu &gt; 0$, $r(t) \to \infty$ in finite time (unstable spiral).
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig2.svg" alt="Figure 2 in Dynamical Systems Part I" width="454" height="183" loading="lazy" decoding="async"></figure></p></div>
+<div class="thm-box"><strong>Example (Stable Limit Cycle — pp. 4–5).</strong> Consider
+\[
+  \dot{x} = y + \frac{x}{\sqrt{x^2+y^2}}\bigl[1 - (x^2+y^2)\bigr], \qquad
+  \dot{y} = -x + \frac{y}{\sqrt{x^2+y^2}}\bigl[1 - (x^2+y^2)\bigr].
+\]
+In polar coordinates ($x^2+y^2 = r^2$):
+\[
+  r\dot{r} = x\dot{x} + y\dot{y} = \frac{x^2+y^2}{\sqrt{x^2+y^2}}\bigl[1-(x^2+y^2)\bigr] = r(1-r^2) \implies \dot{r} = 1 - r^2.
+\]
+For the angular velocity:
+\[
+  \sec^2\theta\,\dot{\theta} = \frac{x\dot{y} - y\dot{x}}{x^2} \implies \frac{x^2+y^2}{x^2}\,\dot{\theta} = \frac{-(x^2+y^2)}{x^2} \implies \dot{\theta} = -1.
+\]
+Thus $\theta = -t + C_1$. With $\theta(0) = \theta_0$, we get $\theta = -t + \theta_0$ (clockwise rotation).
+
+Separating variables in the radial equation:
+\[
+  \frac{dr}{1 - r^2} = dt \implies \frac{1}{2}\left[\frac{1}{1-r} + \frac{1}{1+r}\right]dr = dt \implies \log\frac{1+r}{1-r} = 2t + c' \implies \frac{1+r}{1-r} = C e^{2t}.
+\]
+(Alternatively, substituting $r = \sin\phi$ gives $\int \sec\phi\,d\phi = t + c_2' \implies \frac{1+\sin\phi}{\cos\phi} = c_2'' e^t \implies \frac{1+r}{\sqrt{1-r^2}} = c_2'' e^t$, yielding the same relation $\frac{1+r}{1-r} = C e^{2t}$.)
+Solving for $r$ by componendo–dividendo:
+\[
+  r = \frac{A e^{2t} - 1}{A e^{2t} + 1} = \frac{A - e^{-2t}}{A + e^{-2t}}.
+\]
+As $t \to \infty$, $r \to 1$. Hence $r = 1$ is a <strong>limit cycle</strong>. Since trajectories both inside ($r_0 &lt; 1$) and outside ($r_0 &gt; 1$) converge to $r = 1$, it is a <strong>stable limit cycle</strong>.</div>
+<div class="thm-box"><strong>Example (Unstable Limit Cycle — p. 5).</strong> Consider
+\[
+  \dot{x} = (x^2 + y^2 - 1)x - y\sqrt{x^2+y^2}, \qquad
+  \dot{y} = (x^2 + y^2 - 1)y + x\sqrt{x^2+y^2}.
+\]
+In polar coordinates:
+\[
+  r\dot{r} = x\dot{x} + y\dot{y} = (x^2+y^2-1)(x^2+y^2) = (r^2-1)r^2 \implies \dot{r} = r(r^2-1).
+\]
+Using partial fractions $\frac{1}{r(r^2-1)} = \frac{r}{r^2-1} - \frac{1}{r}$:
+\[
+  -\left[\frac{1}{r} - \frac{r}{r^2-1}\right]dr = dt \implies -\log r + \frac{1}{2}\log(r^2-1) = t + C_1' \implies \frac{r^2-1}{r^2} = C_1 e^{2t}.
+\]
+(Note: the manuscript has a minor sign slip in the intermediate line $\log r - \frac{1}{2}\log(r^2-1) = -t + C_1'$, which is equivalent after negating both sides!)
+Solving for $r$:
+\[
+  r = \frac{1}{\sqrt{1 - C_1 e^{2t}}}.
+\]
+With $r(0) = r_0 \neq 0$, $C_1 = \frac{r_0^2 - 1}{r_0^2}$, so
+\[
+  r(t) = \frac{1}{\sqrt{1 - \frac{r_0^2-1}{r_0^2}\,e^{2t}}}.
+\]
+For the angle, $\dot{\theta} = r = \frac{1}{\sqrt{1 - C_1 e^{2t}}}$.
+
+
+<ul class="note-list"><li>If $r_0 = 1$, then $C_1 = 0$ and $r(t) = 1$ for all $t$ (the limit cycle).</li><li>If $0 &lt; r_0 &lt; 1$, then $C_1 &lt; 0$, so $1 - C_1 e^{2t} \to \infty$ as $t \to \infty$, hence $r(t) \to 0$.</li><li>If $r_0 &gt; 1$, then $C_1 &gt; 0$, so $r(t) \to \infty$ in finite time.</li></ul>
+
+
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+The manuscript (p. 5) mistakenly states that trajectories inside $r = 1$ converge to the circle and labels it “unstable (semistable)”. In fact, since $\dot{r} = r(r^2-1) &lt; 0$ for $0 &lt; r &lt; 1$ and $\dot{r} &gt; 0$ for $r &gt; 1$, trajectories inside converge to the <em>origin</em> $r = 0$ and trajectories outside diverge to $\infty$. Thus $r = 1$ is strictly <strong>unstable</strong> (repelling from both sides).
+</div>
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig3.svg" alt="Figure 3 in Dynamical Systems Part I" width="447" height="180" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Example (Standard Cubic Limit Cycle — pp. 6–7).</strong> Convert the system to polar form and classify the limit cycle:
+\[
+  \dot{x} = -y + x(1 - x^2 - y^2), \qquad \dot{y} = x + y(1 - x^2 - y^2).
+\]
+Put $x = r\cos\theta$, $y = r\sin\theta$, so $r^2 = x^2 + y^2$:
+\[
+  r\dot{r} = x\dot{x} + y\dot{y} = -xy + x^2(1-r^2) + xy + y^2(1-r^2) = r^2(1-r^2) \implies \dot{r} = r(1-r^2).
+\]
+Separating variables:
+\[
+  \frac{dr}{r(1-r^2)} = dt \implies \left[\frac{1}{r} + \frac{r}{1-r^2}\right]dr = dt \implies \log r - \frac{1}{2}\log(1-r^2) = t + \log C.
+\]
+Hence:
+\[
+  \frac{r}{\sqrt{1-r^2}} = C e^t \implies \frac{1-r^2}{r^2} = C_1 e^{-2t} \implies \boxed{r = \frac{1}{\sqrt{1 + C_1 e^{-2t}}}}.
+\]
+At $t = 0$, $r = r_0 \neq 0$, giving $C_1 = r_0^{-2} - 1$.
+For the angle:
+\[
+  \sec^2\theta\,\dot{\theta} = \frac{x\dot{y} - y\dot{x}}{x^2} \implies \frac{x^2+y^2}{x^2}\,\dot{\theta} = \frac{x^2+y^2}{x^2} \implies \boxed{\dot{\theta} = 1}.
+\]
+Thus $\theta = t + \theta_0$, and the general solution is:
+\[
+  x(t) = \frac{1}{\sqrt{1 + C_1 e^{-2t}}}\cos(t+\theta_0), \qquad y(t) = \frac{1}{\sqrt{1 + C_1 e^{-2t}}}\sin(t+\theta_0).
+\]
+Analysis (all curves move anticlockwise):
+
+
+<ul class="note-list"><li>If $C_1 = 0$ ($r_0 = 1$): $r(t) \equiv 1$, the circle $x^2 + y^2 = 1$.</li><li>If $C_1 &lt; 0$ ($r_0 &gt; 1$): $r(t) \to 1$ as $t \to \infty$ (outer trajectories converge to $r=1$).</li><li>If $C_1 &gt; 0$ ($0 &lt; r_0 &lt; 1$): $r(t) \to 1$ as $t \to \infty$ (inner trajectories converge to $r=1$).</li></ul>
+
+
+Therefore $r = 1$ ($x^2 + y^2 = 1$) is a <strong>stable limit cycle</strong>.</div>
+<div class="thm-box"><strong>Example (Two Concentric Limit Cycles — p. 7).</strong> Consider
+\[
+  \dot{x} = -y + x\bigl(\sqrt{x^2+y^2} - 1\bigr)\bigl(2 - \sqrt{x^2+y^2}\bigr), \qquad
+  \dot{y} = x + y\bigl(\sqrt{x^2+y^2} - 1\bigr)\bigl(2 - \sqrt{x^2+y^2}\bigr).
+\]
+In polar coordinates:
+\[
+  r\dot{r} = x\dot{x} + y\dot{y} = r^2(r-1)(2-r) \implies \dot{r} = r(r-1)(2-r), \qquad \dot{\theta} = 1.
+\]
+Setting $\dot{r} = 0$ yields $r = 0, 1, 2$. Here $r = 0$ is the fixed point, and $r = 1$ and $r = 2$ are limit cycles.
+<em>(Follow-up prompt in notes: check the stability of each limit cycle. Since $\dot{r} &lt; 0$ for $0 &lt; r &lt; 1$, $\dot{r} &gt; 0$ for $1 &lt; r &lt; 2$, and $\dot{r} &lt; 0$ for $r &gt; 2$: $r = 0$ is stable, $r = 1$ is unstable, and $r = 2$ is stable.)</em></div>
+        </section><section id="oscillatory-solutions-and-sturm-theory-pp-8-10" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Oscillatory Solutions and Sturm Theory (pp. 8–10)</span><a class="sec-link" href="#oscillatory-solutions-and-sturm-theory-pp-8-10" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="conditions-for-oscillatory-solutions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Conditions for Oscillatory Solutions</span><a class="sec-link" href="#conditions-for-oscillatory-solutions" aria-label="Link to this section">#</a></h3>
+          <p>Consider the constant-coefficient ODE $x'' + a x' + b x = 0$ ($t \ge 0$; $a, b$ constants):</p>
+<ul class="note-list"><li>If a solution is $x(t) = e^{mt}$ with $m &gt; 0$, then as $t \to \infty$, $x(t) \to \infty$ (unbounded).</li><li>If $x(t) = e^{-mt}$, then $x(t) \to 0$ as $t \to \infty$.</li><li>If $x(t) = e^{mt}(A\cos\omega t + B\sin\omega t)$ ($m &gt; 0$), it oscillates but is unbounded.</li><li>If $\boxed{a = 0}$ and $\boxed{b &gt; 0}$, the equation reduces to $x'' + bx = 0$, whose characteristic equation $m^2 + b = 0$ yields $m = \pm i\sqrt{b}$, giving the bounded oscillatory solution
+  \[
+    x(t) = A\cos(\sqrt{b}\,t) + B\sin(\sqrt{b}\,t).
+  \]</li></ul>
+<p>Similarly, for $a\frac{d^2x}{dt^2} + b\frac{dx}{dt} + cx = 0$ ($a, b, c$ constants, $a \neq 0$), substituting $x = e^{mt}$ yields $m = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. For purely oscillatory (undamped) solutions, $b = 0$ and $ac &gt; 0$, giving $m = \pm\frac{\sqrt{-4ac}}{2a}$.</p>
+        </section><section id="reduction-to-normal-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Reduction to Normal Form</span><a class="sec-link" href="#reduction-to-normal-form" aria-label="Link to this section">#</a></h3>
+          <p>A general second-order linear ODE
+\[
+  x'' + a(t)x' + b(t)x = 0
+\]
+can be transformed into normal form $z'' + p(t)z = 0$ via the substitution
+\[
+  x(t) = z(t)\,e^{-\frac{1}{2}\int a(\tau)\,d\tau},
+\]
+where $p(t) = b(t) - \frac{1}{4}a(t)^2 - \frac{1}{2}a'(t)$.</p>
+<div class="thm-box"><strong>Remark.</strong> The manuscript (p. 8) contains a clerical typo writing $z(t) = x(t) e^{-\frac{1}{12}\int a(\tau)\,d\tau}$ and leaving the variable as $x$ in $\frac{d^2x}{dt^2} + p(t)x = 0$. The correct factor is $-\frac{1}{2}$ in $x(t) = z(t)e^{-\frac{1}{2}\int a(\tau)\,d\tau}$.</div>
+<div class="thm-box"><strong>Note.</strong> $\frac{d^2x}{dt^2} + px = 0$ ($p &gt; 0$ constant) always has oscillatory solutions. For $\frac{d^2x}{dt^2} + p(t)x = 0$, oscillatory behaviour occurs in regions where $p(t) &gt; 0$.</div>
+        </section><section id="sturm-separation-theorem-and-distance-between-zeros" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Sturm Separation Theorem and Distance Between Zeros</span><a class="sec-link" href="#sturm-separation-theorem-and-distance-between-zeros" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Sturm Separation Theorem (p. 9)).</strong> If $x_1(t)$ and $x_2(t)$ are two linearly independent solutions of $x'' + p(t)x = 0$, then between any two successive zeros of $x_1$ there is exactly one zero of $x_2$.
+<em>Example:</em> For $\ddot{x} + x = 0$, $x_1 = \sin t$ and $x_2 = \cos t$; there is exactly one zero of $\cos t$ between any two successive zeros of $\sin t$.</div>
+<div class="thm-box"><strong>Remark.</strong> The manuscript spells “Sturm” as “Strum” and writes $\dot{x} + x = 0$ instead of $\ddot{x} + x = 0$.</div>
+<div class="thm-box"><strong>Theorem (Estimate of Distance Between Successive Zeros).</strong> If $0 &lt; m^2 \le p(t) \le M^2$ on an interval $I$, then the distance $d$ between any two successive zeros of any non-trivial solution of $\ddot{x} + p(t)x = 0$ satisfies
+\[
+  \frac{\pi}{M} \le d \le \frac{\pi}{m}.
+\]</div>
+<div class="thm-box"><strong>Example (Distance Between Zeros on $[1,2).</strong> $ — p. 9, V.V.I.]
+Estimate the distance between two successive zeros of
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Put $x(t) = z(t)e^{-t^3/3}$. Differentiating:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Substituting into the ODE and cancelling $e^{-t^3/3}$ gives the normal form:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Here $p(t) = t^4 + t$ is strictly increasing on $[1,2]$, so:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Hence the distance $d$ between two successive zeros satisfies:
+\[
+  \frac{\pi}{\sqrt{18}} \le d \le \frac{\pi}{\sqrt{2}} \qquad \left(\text{i.e., } \frac{\pi}{3\sqrt{2}} \le d \le \frac{\pi}{\sqrt{2}}\right).
+\]</div>
+<div class="thm-box"><strong>Example (Bessel's Equation — p. 10).</strong> Consider Bessel's equation of order $n$:
+\[
+  t^2\ddot{y} + t\dot{y} + (t^2 - n^2)y = 0, \qquad t &gt; 0.
+\]
+Apply the transformation $y(t) = z(t)t^{-1/2}$ to obtain the normal form (renaming $z$ to $x$):
+\[
+  \ddot{x} + \underbrace{\left(1 - \frac{n^2 - 1/4}{t^2}\right)}_{p(t)} x = 0.
+\]
+For $0 \le n \le \frac{1}{2}$:
+\[
+  p(t)\Big|_{n=0} = 1 + \frac{1}{4t^2} = M^2, \qquad p(t)\Big|_{n=1/2} = 1 = m^2.
+\]
+Thus $\dfrac{\pi}{M} \le d \le \dfrac{\pi}{m}$, which gives the upper bound $\boxed{d \le \pi}$.</div>
+<div class="thm-box"><strong>Theorem (Lower Bound on Zero Spacing — p. 10).</strong> For $a(t)\ddot{x} + b(t)\dot{x} + c(t)x = 0$ (normalized with leading coefficient $1$, i.e., $\ddot{x} + a(t)\dot{x} + b(t)x = 0$) where $|a(t)| \le M_1$ and $|b(t)| \le M_2$ for $t \in I$, the distance $d$ between any two successive zeros satisfies
+\[
+  d \ge \frac{\sqrt{4M_1^2 + 8M_2} - 2M_1}{M_2}.
+\]</div>
+<div class="thm-box"><strong>Remark.</strong> In the illustrative calculation on p. 10 for $\ddot{x} + 2t^2\dot{x} + t(2t^3+3)x = 0$ on $[1,2]$, the manuscript writes $|a(t)| \le 1$, $|b(t)| \le 8$ and substitutes $M_1 = 1$, $M_2 = 8$ into the formula to get
+\[
+  d \ge \frac{\sqrt{4 + 8\times 8} - 2}{8} = \frac{\sqrt{68} - 2}{8} \approx 0.78 \quad (\text{and notes } d \ge \frac{\pi}{3\sqrt{2}} \approx 0.74 \text{ from Sturm comparison}).
+\]
+The actual bounds on $[1,2]$ are $|2t^2| \le 8$ and $|t(2t^3+3)| \le 38$, so the manuscript appears to have copied $M_1=1, M_2=8$ from a different example (also noting $d \ge 0.2$ on the left). With $M_1=8, M_2=38$, the formula gives $\frac{\sqrt{256+304}-16}{38} = \frac{\sqrt{560}-16}{38} \approx 0.202$, which explains the handwritten $d \gtrsim 0.2$!</div>
+        </section><section id="periodic-solutions-and-planar-theorems-pp-11-16" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Periodic Solutions and Planar Theorems (pp. 11–16)</span><a class="sec-link" href="#periodic-solutions-and-planar-theorems-pp-11-16" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="periodic-solution-p-11" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Periodic Solution (p. 11)</span><a class="sec-link" href="#periodic-solution-p-11" aria-label="Link to this section">#</a></h3>
+          <p>Let $\frac{dx}{dt} = f(x,y)$, $\frac{dy}{dt} = g(x,y)$ be an autonomous planar dynamical system. A solution $(x(t), y(t))$ is said to be <strong>periodic</strong> if there exists $T &gt; 0$ such that
+\[
+  x(t + T) = x(t) \qquad \text{and} \qquad y(t + T) = y(t)
+\]
+for all $t$. (Analogous to $\sin(x+2\pi)=\sin x$ and $\cos(x+2\pi)=\cos x$.)</p>
+        </section><section id="gradient-systems-pp-11-12" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Gradient Systems (pp. 11–12)</span><a class="sec-link" href="#gradient-systems-pp-11-12" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Gradient System).</strong> An autonomous system $\dot{X} = F(X)$ is called a <strong>gradient system</strong> if there exists a scalar <em>potential function</em> $V = V(X)$ such that
+\[
+  \dot{X} = -\nabla V.
+\]
+In two dimensions ($X = (x,y)^T$):
+\[
+  \dot{x} = f(x,y) = -\frac{\partial V}{\partial x}, \qquad \dot{y} = g(x,y) = -\frac{\partial V}{\partial y}.
+\]
+By equality of mixed partial derivatives $\frac{\partial^2 V}{\partial y\,\partial x} = \frac{\partial^2 V}{\partial x\,\partial y}$, a necessary condition (also sufficient on a simply connected domain) is
+\[
+  \frac{\partial f}{\partial y} = \frac{\partial g}{\partial x}.
+\]</div>
+<div class="thm-box"><strong>Example (Checking a Gradient System — p. 11).</strong> Check if $\dot{x} = 2xy + y^3$, $\dot{y} = x^2 + 3xy^2 - 2y$ is a gradient system and find $V$.
+Here $f = 2xy + y^3$ and $g = x^2 + 3xy^2 - 2y$. Then:
+\[
+  \frac{\partial f}{\partial y} = 2x + 3y^2 = \frac{\partial g}{\partial x},
+\]
+so it is a gradient system. Integrating $\frac{\partial V}{\partial x} = -f = -2xy - y^3$ gives
+\[
+  V(x,y) = -(x^2y + xy^3) + C(y).
+\]
+Differentiating with respect to $y$ and equating to $-g = -x^2 - 3xy^2 + 2y$:
+\[
+  -x^2 - 3xy^2 + C'(y) = -x^2 - 3xy^2 + 2y \implies C'(y) = 2y \implies C(y) = y^2.
+\]
+Hence (up to an additive constant):
+\[
+  V(x,y) = -(x^2y + xy^3) + y^2.
+\]</div>
+<div class="thm-box"><strong>Example (Lyapunov Property of Gradient Potential — p. 12).</strong> Let $V:\mathbb{R}^n \to \mathbb{R}$ be the potential of a gradient system $\dot{X} = -\nabla V$, $X = (x_1,\ldots,x_n)^T$. Show that $\dot{V}(X) \le 0$ for all $X$, and $\dot{V}(X) = 0$ if and only if $X$ is an equilibrium point.
+
+<em>Proof.</em> By the chain rule:
+\[
+  \dot{V}(X) = \frac{dV}{dt} = \sum_{i=1}^n \frac{\partial V}{\partial x_i}\,\dot{x}_i = \nabla V \cdot \dot{X} = \nabla V \cdot (-\nabla V) = -\|\nabla V\|^2 \le 0.
+\]
+Equality $\dot{V}(X) = 0$ holds iff $\|\nabla V\|^2 = 0$, i.e., $\nabla V = 0$, i.e., $\dot{X} = 0$, which means $X$ is an equilibrium point.  $\square$</div>
+        </section><section id="poincar-s-theorem-pp-12-13" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Poincaré's Theorem (pp. 12–13)</span><a class="sec-link" href="#poincar-s-theorem-pp-12-13" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Poincaré's Theorem).</strong> A closed path (orbit) $C$ of a planar autonomous system $\dot{x} = f(x,y)$, $\dot{y} = g(x,y)$ necessarily surrounds at least one equilibrium (fixed) point.</div>
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig4.svg" alt="Figure 4 in Dynamical Systems Part I" width="402" height="119" loading="lazy" decoding="async"></figure><div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose for contradiction that there exists a closed orbit $C$ enclosing a region $A$ that contains no equilibrium point. Let $\theta$ be the angle between the tangent vector $(f,g)$ to $C$ and the $x$-axis. Then over one anticlockwise traversal of $C$,
+\[
+  \oint_C d\theta = 2\pi.
+\]
+Since there is no fixed point inside $A$, we have $f^2 + g^2 \neq 0$ throughout $A$. Now $\tan\theta = \frac{dy}{dx} = \frac{g}{f}$, so differentiating gives
+\[
+  \sec^2\theta\,d\theta = \frac{f\,dg - g\,df}{f^2}.
+\]
+Using $\sec^2\theta = 1 + \tan^2\theta = 1 + \frac{g^2}{f^2} = \frac{f^2+g^2}{f^2}$, we obtain
+\[
+  d\theta = \frac{f\,dg - g\,df}{f^2 + g^2}.
+\]
+Applying Green's theorem in the $(f,g)$-plane:
+\[
+  2\pi = \oint_C \frac{f\,dg - g\,df}{f^2 + g^2} = \iint_A \left\{\frac{\partial}{\partial f}\!\left(\frac{f}{f^2+g^2}\right) + \frac{\partial}{\partial g}\!\left(\frac{g}{f^2+g^2}\right)\right\} df\,dg.
+\]
+Computing the partial derivatives:
+\[
+  \frac{\partial}{\partial f}\!\left(\frac{f}{f^2+g^2}\right) = \frac{g^2 - f^2}{(f^2+g^2)^2}, \qquad
+  \frac{\partial}{\partial g}\!\left(\frac{g}{f^2+g^2}\right) = \frac{f^2 - g^2}{(f^2+g^2)^2}.
+\]
+Their sum is identically zero, yielding $0 = 2\pi$, a contradiction. Therefore $C$ must surround at least one fixed point. <span class="qed">□</span></div>
+        </section><section id="bendixson-s-negative-criterion-pp-13-14" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Bendixson's Negative Criterion (pp. 13–14)</span><a class="sec-link" href="#bendixson-s-negative-criterion-pp-13-14" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Bendixson's Negative Criterion).</strong> For the planar autonomous system $\dot{x} = f(x,y)$, $\dot{y} = g(x,y)$, there are no closed orbits lying entirely inside a simply connected region $D$ of the phase plane on which $\frac{\partial f}{\partial x} + \frac{\partial g}{\partial y}$ is not identically zero and does not change sign (i.e., is everywhere $\ge 0$ or everywhere $\le 0$, not vanishing identically on any subregion).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose for contradiction that there exists a closed orbit $C$ enclosing a region $A \subseteq D$ where $\frac{\partial f}{\partial x} + \frac{\partial g}{\partial y}$ is of one sign. By Green's / divergence theorem:
+\[
+  \iint_A \left(\frac{\partial f}{\partial x} + \frac{\partial g}{\partial y}\right) dx\,dy = \oint_C (f,g)\cdot\hat{n}\,dl.
+\]
+Since $(f,g)$ is tangent to the orbit $C$, it is perpendicular to the unit outward normal $\hat{n}$, so $(f,g)\cdot\hat{n} = 0$. Hence the RHS is $0$, whereas the LHS is nonzero (since the integrand has constant sign and is not identically zero), a contradiction. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Applying Bendixson's Criterion — pp. 13–14).</strong> Consider $\dot{x} = -y + x(x^2+y^2-1) = f$ and $\dot{y} = x + y(x^2+y^2-1) = g$.
+Compute the divergence:
+\[
+  \frac{\partial f}{\partial x} + \frac{\partial g}{\partial y} = \bigl[(x^2+y^2-1)+2x^2\bigr] + \bigl[(x^2+y^2-1)+2y^2\bigr] = 4x^2 + 4y^2 - 2 = 4\!\left(x^2 + y^2 - \frac{1}{2}\right).
+\]
+Consider the disk bounded by the circle $x^2 + y^2 = \frac{1}{2}$ (centre $(0,0)$, radius $\frac{1}{\sqrt{2}}$), which is simply connected. Inside this circle, $\frac{\partial f}{\partial x} + \frac{\partial g}{\partial y} &lt; 0$. By Bendixson's negative criterion, there is <strong>no closed orbit inside the circle $x^2 + y^2 = \frac{1}{2}$</strong>.
+<em>Note:</em> We cannot apply this theorem to regions crossing outside the circle because the divergence changes sign across $r = 1/\sqrt{2}$.</div>
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig5.svg" alt="Figure 5 in Dynamical Systems Part I" width="206" height="174" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Example (Liénard / Damped Oscillator — p. 14).</strong> Show that $\ddot{x} + f(x)\dot{x} + g(x) = 0$ cannot have a periodic solution whose phase path lies in a region $D$ where $f(x)$ is of one sign.
+
+Setting $\dot{x} = y = f_1$ and $\dot{y} = -f(x)y - g(x) = f_2$, we compute:
+\[
+  \frac{\partial f_1}{\partial x} + \frac{\partial f_2}{\partial y} = 0 + \bigl(-f(x)\bigr) = -f(x).
+\]
+Since $f$ is of one sign in $D$, by Bendixson's negative criterion there is no closed path (i.e., no periodic solution) in $D$.</div>
+<div class="thm-box"><strong>Example (Condition on Exponent $n$ — p. 15).</strong> For $\dot{x} = p(y) + x^n$, $\dot{y} = q(x)$, find the condition on the integer $n \ge 1$ so that the system has no periodic solution.
+\[
+  \frac{\partial f}{\partial x} + \frac{\partial g}{\partial y} = n x^{n-1} + 0 = n x^{n-1} =
+  \begin{cases}
+    \text{changes sign across } x=0, &amp; n \text{ even}, \\
+    \text{does not change sign } (\ge 0), &amp; n \text{ odd}.
+  \end{cases}
+\]
+Thus $n$ must be <strong>odd</strong> for Bendixson's criterion to rule out periodic solutions.</div>
+        </section><section id="dulac-s-criterion-p-15" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title">Dulac's Criterion (p. 15)</span><a class="sec-link" href="#dulac-s-criterion-p-15" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Dulac's Criterion).</strong> Let $\dot{x} = f(x,y)$, $\dot{y} = g(x,y)$ where $f, g \in C^1(D)$ on a simply connected domain $D$. If there exists a $C^1$ real-valued function $\rho(x,y)$ on $D$ such that
+\[
+  \frac{\partial(\rho f)}{\partial x} + \frac{\partial(\rho g)}{\partial y}
+\]
+is of one sign (and not identically zero) on $D$, then the system has no closed orbit in $D$.</div>
+<div class="thm-box"><strong>Example (Lotka–Volterra Competition System — p. 15).</strong> Consider $\dot{x} = x(\alpha - ax - by)$, $\dot{y} = y(\beta - cx - dy)$ with $a, d &gt; 0$ on the first quadrant $D = \{(x,y): x&gt;0, y&gt;0\}$. Take $\rho(x,y) = \frac{1}{xy}$:
+\[
+  \frac{\partial(\rho f)}{\partial x} + \frac{\partial(\rho g)}{\partial y}
+  = \frac{\partial}{\partial x}\!\left(\frac{\alpha}{y} - \frac{ax}{y} - b\right) + \frac{\partial}{\partial y}\!\left(\frac{\beta}{x} - \frac{cx}{x} - \frac{dy}{x}\right)
+  = -\frac{a}{y} - \frac{d}{x} &lt; 0.
+\]
+Since $D$ is simply connected and the Dulac divergence is strictly negative everywhere in $D$, there is no closed orbit in the first quadrant.</div>
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig6.svg" alt="Figure 6 in Dynamical Systems Part I" width="109" height="105" loading="lazy" decoding="async"></figure></section><section id="poincar-bendixson-theorem-pp-15-16" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.6</span> <span class="sec-title">Poincaré–Bendixson Theorem (pp. 15–16)</span><a class="sec-link" href="#poincar-bendixson-theorem-pp-15-16" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Poincaré–Bendixson Theorem).</strong> Suppose:
+
+
+<ol class="note-list"><li>$R$ is a closed, bounded subset of the phase plane;</li><li>$\dot{X} = \vec{f}$ is a $C^1$ vector field on an open set containing $R$;</li><li>$R$ does not contain any fixed point.</li></ol>
+
+
+If there exists a trajectory $C$ of the system that lies in $R$ for some time $t_0$ and remains in $R$ for all future time $t \ge t_0$, then $C$ is either itself a closed orbit or it spirals towards a closed orbit as $t \to \infty$. In both cases, the system has a closed orbit in $R$.</div>
+<div class="thm-box"><strong>Example (Annular Trapping Region — p. 16).</strong> Consider
+\[
+  \dot{x} = x - y - x(x^2 + 2y^2), \qquad \dot{y} = x + y - y(x^2 + 2y^2).
+\]
+Clearly $(0,0)$ is a fixed point. In polar coordinates ($x = r\cos\theta$, $y = r\sin\theta$):
+$$\begin{aligned}
+  r\dot{r} = x\dot{x} + y\dot{y}
+  &amp;= x^2 - xy - x^2(x^2+2y^2) + xy + y^2 - y^2(x^2+2y^2) \\
+  &amp;= (x^2+y^2) - (x^2+y^2)(x^2+2y^2) = r^2 - r^2(r^2 + r^2\sin^2\theta).
+\end{aligned}$$
+Hence:
+\[
+  \dot{r} = r - r\bigl(r^2 + r^2\sin^2\theta\bigr), \qquad \dot{\theta} = 1.
+\]
+Bounding $\sin^2\theta \in [0, 1]$:
+
+
+<ul class="note-list"><li>$\dot{r} &gt; 0$ is guaranteed when $r - r(r^2 + r^2 \cdot 1) &gt; 0 \implies 1 - 2r^2 &gt; 0 \implies r &lt; \dfrac{1}{\sqrt{2}}$.</li><li>$\dot{r} &lt; 0$ is guaranteed when $r - r(r^2 + r^2 \cdot 0) &lt; 0 \implies 1 - r^2 &lt; 0 \implies r &gt; 1$.</li></ul>
+
+
+Therefore the closed annular region
+\[
+  R = \left\{(r,\theta) : \frac{1}{\sqrt{2}} \le r \le 1\right\}
+\]
+is positively invariant (flow enters on both boundaries) and contains no fixed point (since the only fixed point is at $(0,0)$). By the Poincaré–Bendixson theorem, there exists <strong>at least one closed orbit in $R$</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig7.svg" alt="Figure 7 in Dynamical Systems Part I" width="251" height="198" loading="lazy" decoding="async"></figure></div>
+        </section><section id="discrete-dynamical-systems-pp-17-24" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Discrete Dynamical Systems (pp. 17–24)</span><a class="sec-link" href="#discrete-dynamical-systems-pp-17-24" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="maps-orbits-and-fixed-points-p-17" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Maps, Orbits, and Fixed Points (p. 17)</span><a class="sec-link" href="#maps-orbits-and-fixed-points-p-17" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Discrete Dynamical System).</strong> Let $f: E \to E$ be a map on a state space $E$. The evolution relation $x_{n+1} = f(x_n)$ defines a <strong>discrete dynamical system</strong>. Given an initial state $x_0 \in E$, the sequence of states is $x_0, x_1, x_2, \ldots, x_n, \ldots \in E$, generated by the family of iterates $\{f^n\}_{n=1}^\infty$ (where $f^n$ denotes the $n$-fold composition of $f$, <em>not</em> the $n$-th derivative).</div>
+<div class="thm-box"><strong>Example (Composition of Maps — p. 17).</strong> If $f(x) = -x^3$ ($x \in \mathbb{R}$), then
+\[
+  f^2(x) = f(-x^3) = -(-x^3)^3 = x^9 = (-1)^2 x^{3^2}, \qquad f^n(x) = (-1)^n x^{3^n}.
+\]</div>
+<div class="thm-box"><strong>Definition (Fixed Point).</strong> A point $x^*$ is called a <strong>fixed point</strong> (or invariant point) of a discrete dynamical system if
+\[
+  f(x^*) = x^*.
+\]
+Equivalently, fixed points are the roots of $\boxed{f(x) - x = 0}$.</div>
+<p><em>Example:</em> For the logistic map $f(x) = 4x(1-x)$, setting $4x(1-x) - x = 0 \implies 4x^2 - 3x = 0 \implies x^* = 0,\; \frac{3}{4}$.</p>
+        </section><section id="stability-basins-of-attraction-and-derivative-test-pp-18-19" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Stability, Basins of Attraction, and Derivative Test (pp. 18–19)</span><a class="sec-link" href="#stability-basins-of-attraction-and-derivative-test-pp-18-19" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Stable and Unstable Fixed Points).</strong> Let $p$ be a fixed point of $f:\mathbb{R}\to\mathbb{R}$.
+
+
+<ul class="note-list"><li>$p$ is <strong>stable (attracting)</strong> if there exists $\varepsilon &gt; 0$ such that for all $x \in N_\varepsilon(p)$, $\lim_{n\to\infty} f^n(x) = p$.</li><li>$p$ is <strong>unstable</strong> if there exists $\varepsilon &gt; 0$ such that there is at least one $x \in N_\varepsilon(p)$ with $\lim_{n\to\infty} f^n(x) \neq p$.</li></ul></div>
+<div class="thm-box"><strong>Definition (Basin of Attraction and Basin Boundary).</strong> The <strong>basin of attraction</strong> of a fixed point $p$ is
+\[
+  W^s(p) = \left\{x : \lim_{n\to\infty} f^n(x) = p\right\}.
+\]
+The boundary separating basins of attraction (between stable and unstable behaviour) is called the <strong>basin boundary</strong>.</div>
+<div class="thm-box"><strong>Theorem (Stability Theorem for Fixed Points — p. 18).</strong> Let $f:\mathbb{R}\to\mathbb{R}$ be a $C^1$ discrete dynamical system and let $p$ be a fixed point.
+
+
+<ol class="note-list"><li>If $|f'(p)| &lt; 1$, then $p$ is <strong>attracting / stable / sink</strong>.</li><li>If $|f'(p)| &gt; 1$, then $p$ is <strong>repelling / unstable / source</strong>.</li><li>If $|f'(p)| = 1$, the first-derivative test is inconclusive; another method is needed.</li></ol></div>
+<div class="thm-box"><strong>Example (Quadratic Map — pp. 18–19).</strong> For $f(x) = 1 - \lambda x^2$, $-1 \le x \le 1$, $0 \le \lambda \le 2$, find the fixed points and determine their stability.
+
+Solving $f(x) - x = 0 \implies \lambda x^2 + x - 1 = 0$:
+\[
+  x_1^* = \frac{-1 + \sqrt{1+4\lambda}}{2\lambda}, \qquad x_2^* = \frac{-1 - \sqrt{1+4\lambda}}{2\lambda}.
+\]
+Since $f'(x) = -2\lambda x$:
+
+
+<ul class="note-list"><li>$f'(x_1^*) = 1 - \sqrt{1+4\lambda}$. Requiring $|f'(x_1^*)| &lt; 1$:
+  \[
+    -1 &lt; 1 - \sqrt{1+4\lambda} &lt; 1 \iff 0 &lt; \sqrt{1+4\lambda} &lt; 2 \iff 0 &lt; \lambda &lt; \frac{3}{4}.
+  \]
+  Thus $x_1^*$ is <strong>stable</strong> for $\lambda \in (0, \frac{3}{4})$ and <strong>unstable</strong> for $\lambda \in (\frac{3}{4}, 2]$.</li><li>$f'(x_2^*) = 1 + \sqrt{1+4\lambda} \implies |f'(x_2^*)| &gt; 1$ for all $\lambda &gt; 0$. Thus $x_2^*$ is <strong>unstable</strong>.</li></ul>
+
+
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+At the endpoint $\lambda = \frac{3}{4}$ (written as included in $(0, \frac{3}{4}]$ in the notes), $|f'(x_1^*)| = 1$ (period-doubling bifurcation).
+</div></div>
+<div class="thm-box"><strong>Example (Non-Hyperbolic Fixed Points — p. 19).</strong> Consider $f(x) = x + \sin x$. Solving $f(x) - x = 0$ gives $\sin x = 0 \implies x = n\pi$ ($n \in \mathbb{Z}$).
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+The manuscript (p. 19) writes $f'(x) = \cos x$ and concludes $|\cos(n\pi)| = 1$ (“this method will not work”). The true derivative is $f'(x) = 1 + \cos x$, which gives $f'(2k\pi) = 2 &gt; 1$ (unstable) and $f'((2k+1)\pi) = 0 &lt; 1$ (super-attracting / stable)!
+</div></div>
+        </section><section id="periodic-points-cycles-and-their-stability-pp-19-23" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Periodic Points, Cycles, and Their Stability (pp. 19–23)</span><a class="sec-link" href="#periodic-points-cycles-and-their-stability-pp-19-23" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Periodic Point and Periodic Orbit ($k$-Cycle)).</strong> A point $p$ is a <strong>periodic point of period $k$</strong> if $f^k(p) = p$ (where $f^k$ denotes $k$-fold composition) and $k$ is the smallest positive integer with this property.
+A set $\{x_1, x_2, \ldots, x_k\}$ of $k$ distinct points is a <strong>periodic orbit ($k$-cycle)</strong> if
+\[
+  f(x_1) = x_2, \quad f(x_2) = x_3, \quad \ldots, \quad f(x_{k-1}) = x_k, \quad f(x_k) = x_1.
+\]
+All points of a $k$-cycle are fixed points of $f^k$. A <strong>2-cycle</strong> satisfies $f(p) = q$ and $f(q) = p$ ($p \neq q$).</div>
+<div class="thm-box"><strong>Theorem (Stability of a $k$-Cycle — pp. 20–21).</strong> A $k$-cycle $\{x_1, \ldots, x_k\}$ is <strong>stable (periodic sink)</strong> if it is a stable fixed point of $f^k$, and <strong>unstable (periodic source)</strong> if it is an unstable fixed point of $f^k$. By the chain rule:
+\[
+  (f^n)'(x_1) = (f^{n-1})'(f(x_1))\,f'(x_1) = f'(x_1)\,f'(x_2)\cdots f'(x_n).
+\]
+Thus a $k$-cycle is <strong>attracting/stable</strong> if $\bigl|f'(x_1)f'(x_2)\cdots f'(x_k)\bigr| &lt; 1$, and <strong>repelling/unstable</strong> if $\bigl|f'(x_1)f'(x_2)\cdots f'(x_k)\bigr| &gt; 1$.</div>
+<div class="thm-box"><strong>Example (2-Cycle of $f(x) = 1 - x^2$ — p. 20).</strong> For $f(x) = 1 - x^2$ ($x \in [-1,1]$), find the fixed points and periodic 2-cycle.
+
+
+<ul class="note-list"><li><em>Fixed points:</em> $f(x) - x = 0 \implies x^2 + x - 1 = 0 \implies x = \frac{-1 \pm \sqrt{5}}{2}$. In $[-1,1]$, the fixed point is $x = \frac{-1 + \sqrt{5}}{2}$.</li><li><em>Period 2-cycle:</em> Compute $f^2(x) = 1 - (1-x^2)^2 = -x^4 + 2x^2$. Setting $f^2(x) - x = 0$:
+  \[
+    x^4 - 2x^2 + x = 0 \implies x(x^3 - 2x + 1) = 0 \implies x(x-1)(x^2 + x - 1) = 0.
+  \]
+  The roots are $x = 0$, $x = 1$, and $x = \frac{-1 \pm \sqrt{5}}{2}$.
+  <em>(Translated from Bengali margin note: “Excluding these [the fixed points $\frac{-1\pm\sqrt{5}}{2}$], the remaining elements form the 2-cycle.”)</em>
+  Thus $\{0, 1\}$ is the <strong>2-cycle</strong> of $f$.</li></ul></div>
+<div class="thm-box"><strong>Example (Period and Stability for Logistic Map $f(x)=4x(1-x)$ — p. 21).</strong> Find the period and stability of $x_0 = \frac{1}{8}(5+\sqrt{5})$ for $f(x) = 4x(1-x)$, $x \in [0,1]$.
+$$\begin{aligned}
+  x_1 = f(x_0) &amp;= 4\left(\frac{5+\sqrt{5}}{8}\right)\left(1 - \frac{5+\sqrt{5}}{8}\right) = \frac{(5+\sqrt{5})(3-\sqrt{5})}{16} = \frac{10 - 2\sqrt{5}}{16} = \frac{5-\sqrt{5}}{8}, \\
+  x_2 = f(x_1) &amp;= 4\left(\frac{5-\sqrt{5}}{8}\right)\left(\frac{3+\sqrt{5}}{8}\right) = \frac{10 + 2\sqrt{5}}{16} = \frac{5+\sqrt{5}}{8} = x_0.
+\end{aligned}$$
+Thus $x_0$ is a periodic point of <strong>period 2</strong>. Computing the multiplier:
+Since $f'(x) = 4(1-2x)$:
+\[
+  f'(x_0) = -1 - \sqrt{5}, \qquad f'(x_1) = -1 + \sqrt{5} \implies \bigl|(f^2)'(x_0)\bigr| = \bigl|(-1-\sqrt{5})(-1+\sqrt{5})\bigr| = |-4| = 4 &gt; 1.
+\]
+Hence the 2-cycle is <strong>unstable</strong>.</div>
+<div class="thm-box"><strong>Example (Attracting 2-Cycle of $f(x) = x^2 - 1$ — p. 22).</strong> Show that (1) $\{0, -1\}$ is an attracting 2-cycle of $f(x) = x^2 - 1$ ($x \in \mathbb{R}$), and (2) all fixed points are unstable.
+
+
+<ul class="note-list"><li><em>Fixed points:</em> $f(x) - x = 0 \implies x^2 - x - 1 = 0 \implies x = \frac{1 \pm \sqrt{5}}{2}$.</li><li><em>2-cycle:</em> $f^2(x) = (x^2-1)^2 - 1 = x^4 - 2x^2$. Solving $f^2(x) - x = 0$:
+  \[
+    x(x^3 - 2x - 1) = 0 \implies x(x+1)(x^2 - x - 1) = 0.
+  \]
+  (Note: the manuscript has a minor slip writing $-2x(x+1)$ instead of $-x(x+1)$ in the intermediate grouping.)
+  Excluding the fixed points $\frac{1\pm\sqrt{5}}{2}$, the 2-cycle is $\{0, -1\}$.</li><li><em>Stability:</em> Since $f'(x) = 2x$:
+  \[
+    |f'(0)\,f'(-1)| = |2(0)\cdot 2(-1)| = 0 &lt; 1 \implies \{0, -1\} \text{ is an attracting (super-stable) 2-cycle.}
+  \]
+  For the fixed points, $|f'(\frac{1+\sqrt{5}}{2})| = 1 + \sqrt{5} &gt; 1$ and $|f'(\frac{1-\sqrt{5}}{2})| = |1 - \sqrt{5}| \approx 1.236 &gt; 1$, so both fixed points are <strong>unstable</strong>.</li></ul></div>
+<div class="thm-box"><strong>Example (Additional Cycle-Stability Exercises — p. 23).</strong> <ol class="note-list"><li><strong>$f(x) = -x^{1/3}$:</strong> Show $\{-1,1\}$ is an attracting 2-cycle.
+  We have $f^2(x) = -(-x^{1/3})^{1/3} = x^{1/9}$, and $f(x) = x \implies x(x^2+1) = 0 \implies x = 0$ (only real fixed point). Since $f'(x) = -\frac{1}{3}x^{-2/3}$:
+  \[
+    |f'(-1)\,f'(1)| = \left|\left(-\tfrac{1}{3}\right)\left(-\tfrac{1}{3}\right)\right| = \frac{1}{9} &lt; 1 \implies \text{attracting 2-cycle.}
+  \]</li><li><strong>$f(x) = -x^3$:</strong> The only real fixed point is $x = 0$, with $|f'(0)| = 0 &lt; 1$ (attracting). For the 2-cycle $\{-1, 1\}$ ($f^2(x) = x^9$), $f'(x) = -3x^2$, so $|f'(1)f'(-1)| = |(-3)(-3)| = 9 &gt; 1$ (<strong>unstable / repelling</strong>).</li><li><strong>$f(x) = -\frac{3}{2}x^2 + \frac{5}{2}x + 1$:</strong> Verify $\{0, 1, 2\}$ is an unstable 3-cycle.
+  Check: $f(0) = 1$, $f(1) = 2$, $f(2) = 0$. Since $f'(x) = -3x + \frac{5}{2}$:
+  \[
+    |f'(0)\,f'(1)\,f'(2)| = \left|\frac{5}{2}\left(-\frac{1}{2}\right)\left(-\frac{7}{2}\right)\right| = \frac{35}{8} &gt; 1 \implies \textbf{unstable 3-cycle.}
+  \]</li></ol></div>
+        </section><section id="logistic-map-2-cycle-condition-p-24" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Logistic Map 2-Cycle Condition (p. 24)</span><a class="sec-link" href="#logistic-map-2-cycle-condition-p-24" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Restriction on $r$ for a Stable 2-Cycle).</strong> For the logistic map $f(x) = rx(1-x)$, $x \in [0,1]$, $r \in [0,4]$, find the restriction on $r$ such that the map admits a stable 2-cycle.
+
+<em>Fixed points:</em> $f(x) = x \implies rx(1-x) - x = 0 \implies x = 0$ or $x = \dfrac{r-1}{r}$.
+
+<em>2-cycle:</em> Setting $f^2(x) = x$ gives
+\[
+  r^2 x(1-x)\bigl[1 - rx + rx^2\bigr] - x = 0 \implies x\bigl[r^3 x^3 - 2r^3 x^2 + (r^3 + r^2)x + (1 - r^2)\bigr] = 0.
+\]
+Factoring out the nonzero fixed point $\left(x - \frac{r-1}{r}\right)$ yields the quadratic equation for the 2-cycle points $p, q$:
+\[
+  r^2 x^2 - r(r+1)x + (r+1) = 0 \implies p, q = \frac{(r+1) \pm \sqrt{(r+1)(r-3)}}{2r}.
+\]
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+The manuscript (p. 24) stops partway through factoring the cubic and writes $\sqrt{(r+1)(r-1)}$ instead of $\sqrt{(r+1)(r-3)}$. The exact roots above require $r &gt; 3$ for a real distinct 2-cycle to exist.
+</div><p>
+
+<em>Stability condition:</em> Since $f'(x) = r(1-2x)$, using $p + q = \frac{r+1}{r}$ and $pq = \frac{r+1}{r^2}$:
+\[
+  (f^2)'(p) = f'(p)f'(q) = r^2\bigl[1 - 2(p+q) + 4pq\bigr] = r^2 - 2r(r+1) + 4(r+1) = 4 + 2r - r^2.
+\]
+For stability we require $|4 + 2r - r^2| &lt; 1$:
+
+
+</p><ul class="note-list"><li>$4 + 2r - r^2 &lt; 1 \implies r^2 - 2r - 3 &gt; 0 \implies (r-3)(r+1) &gt; 0 \implies r &gt; 3$.</li><li>$4 + 2r - r^2 &gt; -1 \implies r^2 - 2r - 5 &lt; 0 \implies r &lt; 1 + \sqrt{6} \approx 3.4495$.</li></ul>
+
+
+Hence the logistic map admits a <strong>stable 2-cycle</strong> for $\boxed{3 &lt; r &lt; 1 + \sqrt{6}}$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/dynamical-systems-pc-part-i-msc-sem-ii_fig8.svg" alt="Figure 8 in Dynamical Systems Part I" width="372" height="171" loading="lazy" decoding="async"></figure></div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

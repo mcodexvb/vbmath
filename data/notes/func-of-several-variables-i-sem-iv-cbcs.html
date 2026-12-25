@@ -1,0 +1,1299 @@
+<section id="limit" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Limit</span><a class="sec-link" href="#limit" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Functions of Several Variables (I)</strong><br>
+     B.Sc. Semester IV (CBCS) — Real Analysis<br>
+    Visva-Bharati University<br>
+    <em>Faithful transcription of handwritten lecture notes (63 scanned pages)</em></p>
+
+        </section><section id="limit-of-a-function-of-two-variables" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Limit of a function of two variables:</span><a class="sec-link" href="#limit-of-a-function-of-two-variables" aria-label="Link to this section">#</a></h3>
+          <p>Let $f(x,y)$ be defined in a domain $D$ and $(a,b)$ be a limit or accumulation point of $D$. We then say that $f$ is said to tend to a limit $l$ as the point $(a,b)$ <span class="ednote">[Ed.: typo in original: should be $(x,y)$]</span> tends to $(a,b)$ if for any $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that $|f(x,y) - l| &lt; \varepsilon$ whenever $0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta$ and $(x,y) \in D$. In this case we write
+\[
+\lim_{(x,y)\to(a,b)} f(x,y) = l \quad \text{or} \quad f(x,y) \longrightarrow l \text{ as } (x,y) \to (a,b).
+\]
+The number $l$ is called the double limit or simultaneous limit of the function $f(x,y)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> It may so happen that $\lim_{x\to a} f(x,y)$ exists for each $y$ in some neighbourhood of the point <span class="ednote">[Ed.: original omits “$b$”]</span> and then $\lim_{y\to b}\left[\lim_{x\to a} f(x,y)\right]$ exists. This is then called a repeated limit or iterated limit of $f(x,y)$ at the point $(a,b)$. The repeated limit $\lim_{x\to a}\left(\lim_{y\to b} f(x,y)\right)$ is defined similarly.</li></ul>
+<p><strong><u>Theorem:</u></strong> Limit of a function $f(x,y)$ if exists, is unique.</p>
+<p><strong>Proof:</strong> If possible suppose $f$ has two different limits $l$ and $m$ at the point $(a,b)$.</p>
+<p>Without loss of generality suppose, $l &lt; m$. Choose $\varepsilon = \frac{1}{2}(m-l) &gt; 0$. Then the open intervals $(l-\varepsilon, l+\varepsilon)$ and $(m-\varepsilon, m+\varepsilon)$ are disjoint.</p>
+<p>Since $\lim_{(x,y)\to(a,b)} f(x,y) = l$. Then for this $\varepsilon &gt; 0$, $\exists\,\delta_1 &gt; 0$ such that $|f(x,y) - l| &lt; \varepsilon$ whenever $0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta_1$, i.e., $f(x,y) \in (l-\varepsilon, l+\varepsilon)$ whenever $0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta_1$.</p>
+<p>Again $\lim_{(x,y)\to(a,b)} f(x,y) = m$. Then for this $\varepsilon &gt; 0$, $\exists\,\delta_2 &gt; 0$ such that $f(x,y) \in (m-\varepsilon, m+\varepsilon)$ whenever
+\[
+0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta_2.
+\]</p>
+<p><span class="ednote">[Ed.: PDF pages 2 and 3 are swapped in the scan; transcribed in logical reading order: p. 1 $\to$ p. 3 $\to$ p. 2.]</span></p>
+<p>Choose, $\delta = \min\{\delta_1, \delta_2\}$.</p>
+<p>Then $f(x) \in (l-\varepsilon, l+\varepsilon)$ and $f(x) \in (m-\varepsilon, m+\varepsilon)$ <span class="ednote">[Ed.: original writes $f(x)$ instead of $f(x,y)$]</span> whenever $0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta$. This is a contradiction, since the intervals $(l-\varepsilon, l+\varepsilon)$ &amp; $(m-\varepsilon, m+\varepsilon)$ are disjoint.</p>
+<p>Therefore, $l = m$. Thus the limit is unique.</p>
+<p><strong><u>Theorem:</u></strong> If $\lim_{(x,y)\to(a,b)} f(x,y)$ exists finitely then $f(x,y)$ is necessarily bounded in some deleted neighbourhood of $(a,b)$.</p>
+<p><strong>Proof:</strong> $\lim_{(x,y)\to(a,b)} f(x,y)$ exists finitely. Suppose $\lim_{(x,y)\to(a,b)} f(x,y) = l$. Then for any $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that
+$$\begin{aligned}
+    &amp;|f(x,y) - l| &lt; \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b)\\
+    \text{i.e.,}\quad &amp;-\varepsilon &lt; f(x,y) - l &lt; \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b)\\
+    \text{i.e.,}\quad &amp;l - \varepsilon &lt; f(x,y) &lt; l + \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b).
+\end{aligned}$$
+Thus $f(x,y)$ is bounded in the deleted neighbourhood $N_\delta^\circ(a,b)$ of $(a,b)$.</p>
+<p><strong><u>Theorem:</u></strong> Let $\lim_{(x,y)\to(a,b)} l \neq 0$ <span class="ednote">[Ed.: original writes $\lim_{(x,y)\to(a,b)} l \neq 0$ instead of $\lim_{(x,y)\to(a,b)} f(x,y) = l \neq 0$]</span>, then $f(x,y)$ has the sign of $l$ in some deleted neighbourhood of $(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> $\lim_{(x,y)\to(a,b)} l \neq 0$ <span class="ednote">[Ed.: intended: $\lim_{(x,y)\to(a,b)} f(x,y) = l \neq 0$]</span>. Then $|l| &gt; 0$.</p>
+<p>Choose, $\varepsilon = \frac{|l|}{2} &gt; 0$. Then for this $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that
+$$\begin{aligned}
+    &amp;|f(x,y) - l| &lt; \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b)\\
+    \text{i.e.,}\quad &amp;l - \varepsilon &lt; f(x,y) &lt; l + \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b)\\
+    \text{i.e.,}\quad &amp;l - \frac{|l|}{2} &lt; f(x,y) &lt; l + \frac{|l|}{2} \quad \forall\,(x,y) \in N_\delta^\circ(a,b).
+\end{aligned}$$
+If $l &gt; 0$, then $|l| = l$, so
+\[
+f(x,y) &gt; l - \frac{l}{2} = \frac{l}{2} &gt; 0 \quad \forall\,(x,y) \in N_\delta^\circ(a,b).
+\]</p>
+<p>If $l &lt; 0$, then $|l| = -l$, so
+\[
+f(x,y) &lt; l - \frac{l}{2} = \frac{l}{2} &lt; 0 \quad \forall\,(x,y) \in N_\delta^\circ(a,b).
+\]
+So, $f(x,y)$ has the sign of $l$ in some deleted neighbourhood of the point $(a,b)$.</p>
+<p><strong><u>Theorem:</u></strong> If $f, g$ be two functions defined on a domain $D$. Let $\lim_{(x,y)\to(a,b)} f(x,y) = l$ and $\lim_{(x,y)\to(a,b)} g(x,y) = m$ then</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\lim_{(x,y)\to(a,b)} [f(x,y) \pm g(x,y)] = l \pm m$</li><li><strong>(ii)</strong> $\lim_{(x,y)\to(a,b)} f(x,y)\cdot g(x,y) = lm$</li><li><strong>(iii)</strong> $\lim_{(x,y)\to(a,b)} \dfrac{f(x,y)}{g(x,y)} = \dfrac{l}{m}$, provided $m \neq 0$.</li></ol>
+<p><strong><u>Proof:</u></strong> (i) $\lim_{(x,y)\to(a,b)} f(x,y) = l$ &amp; $\lim_{(x,y)\to(a,b)} g(x,y) = m$.</p>
+<p>Then for $\varepsilon &gt; 0$, $\exists\,\delta_1, \delta_2 &gt; 0$ such that
+$$\begin{aligned}
+    &amp;|f(x,y) - l| &lt; \frac{\varepsilon}{2} \quad \text{whenever } (x,y) \in N_{\delta_1}^\circ(a,b) \cap D\\
+    \text{and}\quad &amp;|g(x,y) - m| &lt; \frac{\varepsilon}{2} \quad \text{whenever } (x,y) \in N_{\delta_2}^\circ(a,b) \cap D.
+\end{aligned}$$
+Take, $\delta = \min\{\delta_1, \delta_2\}$. Then
+\[
+|f(x,y) - l| &lt; \frac{\varepsilon}{2} \quad \&amp; \quad |g(x,y) - m| &lt; \frac{\varepsilon}{2} \qquad \forall\,(x,y) \in N_\delta^\circ(a,b) \cap D.
+\]
+Now,
+$$\begin{aligned}
+    \bigl|[f(x,y) \pm g(x,y)] - (l \pm m)\bigr| &amp;= \bigl|(f(x,y) - l) \pm (g(x,y) - m)\bigr|\\
+    &amp;\le |f(x,y) - l| + |g(x,y) - m|\\
+    &amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b) \cap D.
+\end{aligned}$$</p>
+<p>This implies that $\lim_{(x,y)\to(a,b)} [f(x,y) \pm g(x,y)] = l \pm m$.</p>
+<p>(ii)
+\begin{align*}
+    |f(x,y)\cdot g(x,y) - lm| &amp;= |f(x,y)g(x,y) - lg(x,y) + lg(x,y) - lm| \\
+    &amp;= |g(x,y)(f(x,y) - l) + l(g(x,y) - m)| \\
+    &amp;\le |g(x,y)|\,|f(x,y) - l| + |l|\,|g(x,y) - m|. \tag{1}
+\end{align*}
+Now since $\lim_{(x,y)\to(a,b)} g(x,y) = m$. Then $\exists\,\delta_1 &gt; 0$ such that
+\[
+|g(x,y)| \le K \quad \text{where } K &gt; 0, \quad \forall\,(x,y) \in N_{\delta_1}^\circ(a,b) \cap D.
+\]
+Again, $\lim_{(x,y)\to(a,b)} f(x,y) = l$ &amp; $\lim_{(x,y)\to(a,b)} g(x,y) = m$, then for any $\varepsilon &gt; 0$, $\exists\,\delta_2, \delta_3 &gt; 0$ such that
+$$\begin{aligned}
+    |f(x,y) - l| &amp;&lt; \frac{\varepsilon}{2K} \quad \forall\,(x,y) \in N_{\delta_2}^\circ(a,b) \cap D\\
+    \text{\&amp;}\quad |g(x,y) - m| &amp;&lt; \frac{\varepsilon}{2(1 + |l|)} \quad \forall\,(x,y) \in N_{\delta_3}^\circ(a,b) \cap D.
+\end{aligned}$$
+Take $\delta = \min\{\delta_1, \delta_2, \delta_3\}$.</p>
+<p>Now from (1),
+$$\begin{aligned}
+    |f(x,y)g(x,y) - lm| &amp;&lt; K \cdot \frac{\varepsilon}{2K} + |l| \cdot \frac{\varepsilon}{2(1 + |l|)} \quad \forall\,(x,y) \in N_\delta^\circ(a,b) \cap D\\
+    \text{i.e.,}\quad |f(x,y)g(x,y) - lm| &amp;&lt; \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b) \cap D.
+\end{aligned}$$
+This implies that $\lim_{(x,y)\to(a,b)} f(x,y)g(x,y) = lm$.</p>
+<p>(iii)
+\begin{align*}
+    \left|\frac{f(x,y)}{g(x,y)} - \frac{l}{m}\right| &amp;= \left|\frac{mf(x,y) - lg(x,y)}{mg(x,y)}\right| \\
+    &amp;= \left|\frac{mf(x,y) - lm + lm - lg(x,y)}{mg(x,y)}\right| \\
+    &amp;= \left|\frac{m(f(x,y) - l) + l(m - g(x,y))}{mg(x,y)}\right| \\
+    &amp;\le \frac{|m|\,|f(x,y) - l| + |l|\,|g(x,y) - m|}{|m|\,|g(x,y)|}. \tag{1}
+\end{align*}
+Now choose $\varepsilon = \frac{|m|}{2} &gt; 0$. Then for this $\varepsilon &gt; 0$, $\exists\,\delta_1 &gt; 0$ such that
+\[
+|g(x,y) - m| &lt; \varepsilon \quad \forall\,(x,y) \in N_{\delta_1}^\circ(a,b) \cap D.
+\]
+Now,
+$$\begin{aligned}
+    \bigl||g(x,y)| - |m|\bigr| &amp;\le |g(x,y) - m| &lt; \varepsilon \quad \forall\,(x,y) \in N_{\delta_1}^\circ(a,b) \cap D\\
+    \implies |m| - \varepsilon &amp;&lt; |g(x,y)| &lt; |m| + \varepsilon \quad \forall\,(x,y) \in N_{\delta_1}^\circ(a,b) \cap D\\
+    \text{i.e.,}\quad |g(x,y)| &amp;&gt; |m| - \frac{|m|}{2} = \frac{|m|}{2} \quad \forall\,(x,y) \in N_{\delta_1}^\circ(a,b) \cap D\\
+    \text{i.e.,}\quad \frac{1}{|g(x,y)|} &amp;&lt; \frac{2}{|m|} \quad \forall\,(x,y) \in N_{\delta_1}^\circ(a,b) \cap D.
+\end{aligned}$$
+Again since $\lim_{(x,y)\to(a,b)} f(x,y) = l$ &amp; $\lim_{(x,y)\to(a,b)} g(x,y) = m$. Then for $\varepsilon &gt; 0$, $\exists\,\delta_2, \delta_3 &gt; 0$ such that
+$$\begin{aligned}
+    |f(x,y) - l| &amp;&lt; \frac{\varepsilon|m|}{4} \quad \forall\,(x,y) \in N_{\delta_2}^\circ(a,b) \cap D\\
+    \text{\&amp;}\quad |g(x,y) - m| &amp;&lt; \frac{\varepsilon|m|^2}{4(1 + |l|)} \quad \forall\,(x,y) \in N_{\delta_3}^\circ(a,b) \cap D.
+\end{aligned}$$</p>
+<p>Take, $\delta = \min\{\delta_1, \delta_2, \delta_3\}$.</p>
+<p>Now from (1),
+$$\begin{aligned}
+    \left|\frac{f(x,y)}{g(x,y)} - \frac{l}{m}\right| &amp;\le \frac{|m|\,|f(x,y) - l|}{|m|\,|g(x,y)|} + \frac{|l|}{|m|}\cdot\frac{|g(x,y) - m|}{|g(x,y)|}\\
+    &amp;&lt; \frac{|m|\cdot\varepsilon|m|\cdot 2}{|m|^2\cdot 4} + \frac{|l|}{|m|}\cdot\frac{2}{|m|}\cdot\frac{\varepsilon|m|^2}{4(1+|l|)} \quad \forall\,(x,y) \in N_\delta^\circ(a,b) \cap D\\
+    &amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad \forall\,(x,y) \in N_\delta^\circ(a,b) \cap D.
+\end{aligned}$$
+<span class="ednote">[Ed.: note: in the first fraction above, the denominator $|m|^2$ comes from $|m|\cdot|m|$ after substituting $\frac{1}{|g(x,y)|}&lt;\frac{2}{|m|}$.]</span></p>
+<p>This implies that $\lim_{(x,y)\to(a,b)} \dfrac{f(x,y)}{g(x,y)} = \dfrac{l}{m}$, provided $m \neq 0$.</p>
+<p><strong><u>Theorem:</u></strong> Let $\lim_{(x,y)\to(a,b)} f(x,y) = l$, then $\lim_{(x,y)\to(a,b)} |f(x,y)|$ exists and $\lim_{(x,y)\to(a,b)} |f(x,y)| = |l|$.</p>
+<p><strong><u>Proof:</u></strong> $\lim_{(x,y)\to(a,b)} f(x,y) = l$. Then for any $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that $|f(x,y) - l| &lt; \varepsilon$ whenever $0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta$.</p>
+<p>Now,
+$$\begin{aligned}
+    \bigl||f(x,y)| - |l|\bigr| &amp;\le |f(x,y) - l| &lt; \varepsilon \quad \text{whenever } 0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta\\
+    \text{i.e.,}\quad \bigl||f(x,y)| - |l|\bigr| &amp;&lt; \varepsilon \quad \text{whenever } 0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta.
+\end{aligned}$$
+So $\lim_{(x,y)\to(a,b)} |f(x,y)|$ exists &amp; $\lim_{(x,y)\to(a,b)} |f(x,y)| = |l|$.</p>
+<p><strong><u>Note:</u></strong> Converse of this result may not be true, i.e., if $\lim_{(x,y)\to(a,b)} |f(x,y)|$ exists then $\lim_{(x,y)\to(a,b)} f(x,y)$ may not exist.</p>
+<p>For example suppose $f$ is defined in a domain $D$ by
+\[
+f(x,y) = \begin{cases} 1 &amp; \text{if } x &gt; 0 \\ -1 &amp; \text{if } x &lt; 0. \end{cases}
+\]
+Then $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist but $\lim_{(x,y)\to(0,0)} |f(x,y)|$ exist and $\lim_{(x,y)\to(0,0)} |f(x,y)| = 1$.</p>
+<p><strong><u>Theorem:</u></strong> If the double limit $\lim_{(x,y)\to(a,b)} f(x,y) = l$ and the repeated limit $\lim_{x\to a}\left[\lim_{y\to b} f(x,y)\right] = l_1$ both exists, then $l_1 = l$.</p>
+<p><strong><u>Proof:</u></strong> Since $\lim_{(x,y)\to(a,b)} f(x,y) = l$. Then for any given $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that
+\[
+l - \varepsilon &lt; f(x,y) &lt; l + \varepsilon \quad \text{whenever } 0 &lt; \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta.
+\]
+i.e., $l - \varepsilon \le \lim_{y\to b} f(x,y) \le l + \varepsilon$.</p>
+<p>Now taking limit as $x \to a$,
+$$\begin{aligned}
+    l - \varepsilon &amp;\le \lim_{x\to a}\left[\lim_{y\to b} f(x,y)\right] \le l + \varepsilon\\
+    \implies l - \varepsilon &amp;\le l_1 \le l + \varepsilon\\
+    \implies |l_1 - l| &amp;\le \varepsilon.
+\end{aligned}$$</p>
+<p><span class="ednote">[Ed.: PDF pages 8 and 9 are swapped in the scan; transcribed in logical reading order: p. 7 $\to$ p. 9 $\to$ p. 8.]</span></p>
+<p>Since $\varepsilon &gt; 0$ is arbitrary, it follows that
+\[
+|l_1 - l| = 0, \quad \text{i.e., } l_1 = l.
+\]</p>
+<p><span class="boxed">$*$ If $\lim_{y\to b}\left[\lim_{x\to a} f(x,y)\right] = l_2$ &amp; $\lim_{(x,y)\to(a,b)} f(x,y) = l$, both exists then $l_2 = l$.</span></p>
+<p><strong><u>Examples:</u></strong> Show that</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\lim_{(x,y)\to(0,0)} \dfrac{xy}{\sqrt{x^2+y^2}} = 0$</li><li><strong>(ii)</strong> $\lim_{(x,y)\to(0,0)} f(x,y) = 0$ where
+    \[
+    f(x,y) = \begin{cases} x\sin\dfrac{1}{y} + y\sin\dfrac{1}{x}, &amp; xy \neq 0 \\ 0, &amp; xy = 0 \end{cases}
+    \]</li><li><strong>(iii)</strong> $\lim_{(x,y)\to(0,0)} \dfrac{xy}{|x| + |y|} = 0$.</li></ol>
+<p><strong>Solution:</strong> (i) Let $\varepsilon &gt; 0$ be given. Now for $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    |f(x,y) - 0| &amp;= \left|\frac{xy}{\sqrt{x^2+y^2}}\right|\\
+    &amp;= \frac{|x|\,|y|}{\sqrt{x^2+y^2}}\\
+    &amp;\le \frac{\sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}} \qquad \left[\because |x| \le \sqrt{x^2+y^2} \text{ \&amp; } |y| \le \sqrt{x^2+y^2}\right]\\
+    &amp;= \sqrt{x^2+y^2} &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \varepsilon$.</p>
+<p>Hence, $\lim_{(x,y)\to(0,0)} \dfrac{xy}{\sqrt{x^2+y^2}} = 0$.</p>
+<p>(ii) Let $\varepsilon &gt; 0$ be given. For $xy \neq 0$,
+$$\begin{aligned}
+    |f(x,y) - 0| &amp;= \left|x\sin\frac{1}{y} + y\sin\frac{1}{x}\right|\\
+    &amp;\le |x|\left|\sin\frac{1}{y}\right| + |y|\left|\sin\frac{1}{x}\right|\\
+    &amp;\le |x| + |y| \qquad \left[\because |\sin\theta| \le 1 \text{ \&amp; } |\cos\theta| \le 1\right]\\
+    &amp;\le \sqrt{x^2+y^2} + \sqrt{x^2+y^2} \qquad \left[\because |x| \le \sqrt{x^2+y^2} \text{ \&amp; } |y| \le \sqrt{x^2+y^2}\right]\\
+    &amp;= 2\sqrt{x^2+y^2} &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \frac{\varepsilon}{2} = \delta$.</p>
+<p>Hence, $\lim_{(x,y)\to(0,0)} f(x,y) = 0$.</p>
+<p>(iii) Let $\varepsilon &gt; 0$ be given. For $(x,y) \neq (0,0)$, we have
+$$\begin{aligned}
+    \left|\frac{xy}{|x|+|y|} - 0\right| &amp;= \frac{|x|\,|y|}{|x|+|y|}\\
+    &amp;\le \frac{|x|\,|y|}{2\sqrt{|x|\,|y|}} \qquad \left[\begin{array}{l}\because \text{A.M.} \ge \text{G.M.} \\ \text{i.e., } \frac{|x|+|y|}{2} \ge \sqrt{|x|\,|y|} \\ \text{i.e., } \frac{1}{|x|+|y|} \le \frac{1}{2\sqrt{|x|\,|y|}}\end{array}\right]\\
+    &amp;= \frac{1}{2}\sqrt{|x|\,|y|}\\
+    &amp;\le \frac{1}{2}\sqrt{\sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2}} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;= \frac{1}{2}\sqrt{x^2+y^2} &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = 2\varepsilon$.</p>
+<p>Hence, $\lim_{(x,y)\to(0,0)} \dfrac{xy}{|x|+|y|} = 0$.</p>
+<p><strong><u>Example:</u></strong> Justify: $\lim_{(x,y)\to(0,0)} xy\dfrac{x^2 - y^2}{x^2 + y^2} = 0$.</p>
+<p><strong>Solution:</strong> Let $\varepsilon &gt; 0$ be given. For $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    \left|xy\frac{x^2-y^2}{x^2+y^2} - 0\right| &amp;= \left|xy\frac{x^2-y^2}{x^2+y^2}\right|\\
+    &amp;\le |xy| \qquad \left[\because \left|\frac{x^2-y^2}{x^2+y^2}\right| \le \frac{|x^2|+|y^2|}{x^2+y^2} = 1\right]\\
+    &amp;= |x|\,|y|\\
+    &amp;\le \sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;= x^2 + y^2 &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \sqrt{\varepsilon}$.</p>
+<p>Hence, $\lim_{(x,y)\to(0,0)} xy\dfrac{x^2-y^2}{x^2+y^2} = 0$.</p>
+<p><strong><u>Example:</u></strong> Show that</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\lim_{(x,y)\to(0,0)} \dfrac{x^2y^2}{x^2+y^2} = 0$</li><li><strong>(ii)</strong> $\lim_{(x,y)\to(0,0)} \dfrac{x^3-y^3}{x^2+y^2} = 0$.</li></ol>
+<p><strong>Solution:</strong> (i) Let $\varepsilon &gt; 0$ be given. For $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    \left|\frac{x^2y^2}{x^2+y^2} - 0\right| &amp;= \left|\frac{x^2y^2}{x^2+y^2}\right| \le \frac{(x^2+y^2)(x^2+y^2)}{(x^2+y^2)} \qquad \left[\begin{array}{l}\because x^2 \le x^2+y^2 \\ \text{\&amp; } y^2 \le x^2+y^2\end{array}\right]\\
+    &amp;= (x^2 + y^2) &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \sqrt{\varepsilon}$.</p>
+<p><span class="ednote">[Ed.: PDF pages 11 and 12 are swapped in the scan; transcribed in logical reading order: p. 10 $\to$ p. 12 $\to$ p. 11 $\to$ p. 13.]</span></p>
+<p>Hence, $\lim_{(x,y)\to(0,0)} \dfrac{x^2y^2}{x^2+y^2} = 0$.</p>
+<p>(ii) Let $\varepsilon &gt; 0$ be given. For $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    \left|\frac{x^3-y^3}{x^2+y^2} - 0\right| &amp;= \left|\frac{x^3-y^3}{x^2+y^2}\right| \le \frac{|x^3| + |y^3|}{x^2+y^2}\\
+    &amp;= \frac{|x|^3 + |y|^3}{x^2+y^2}\\
+    &amp;\le \frac{(x^2+y^2)^{3/2} + (x^2+y^2)^{3/2}}{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \implies |x|^3 \le (x^2+y^2)^{3/2}\end{array}\right]\\
+    &amp;= 2(x^2+y^2)^{1/2}\\
+    &amp;= 2\sqrt{x^2+y^2} &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \frac{\varepsilon}{2}$.</p>
+<p>$\therefore \lim_{(x,y)\to(0,0)} \dfrac{x^3-y^3}{x^2+y^2} = 0$.</p>
+        </section><section id="underline-not-existence-of-limit" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title"><u>Not existence of limit:</u></span><a class="sec-link" href="#underline-not-existence-of-limit" aria-label="Link to this section">#</a></h3>
+          
+<p>If we can find two functions $\phi_1(x)$ &amp; $\phi_2(x)$ such that the limits of $f(x, \phi_1(x))$ &amp; $f(x, \phi_2(x))$ are different then the double <span class="ednote">[Ed.: original omits “limit”]</span> in question does not exist.</p>
+<p><strong><u>Example:</u></strong> Show that limit as $(x,y) \to (0,0)$ does not exist in the following cases:—</p>
+<p>\[
+\text{(i) } \frac{xy^3}{x^2+y^6}, \qquad \text{(ii) } \frac{x}{x^2+y^2}, \qquad \text{(iii) } \frac{x^2y}{x^4+y^2}, \qquad \text{(iv) } \frac{x^2-y^2}{x^2+y^2}.
+\]</p>
+<p><strong>Solution:</strong> (i) Let us consider the path $x = my^3$ passing through the origin.</p>
+<p>Along the path,
+\[
+\frac{xy^3}{x^2+y^6} = \frac{my^6}{m^2y^6 + y^6} = \frac{m}{m^2+1} \longrightarrow \frac{m}{m^2+1} \quad \text{as } (x,y) \to (0,0).
+\]
+Since the limit $\dfrac{m}{m^2+1}$ has different values for different values of $m$, it follows that the double limit $\lim_{(x,y)\to(0,0)} \dfrac{xy^3}{x^2+y^6}$ does not exist.</p>
+<p>(ii) Let us consider the path $x = my^2$ passing through the origin.</p>
+<p>Along the path,
+\[
+\frac{x}{x^2+y^2} = \frac{my^2}{m^2y^4 + y^2} = \frac{m}{m^2y^2 + 1} \longrightarrow m \quad \text{as } (x,y) \to (0,0).
+\]
+Since the limit $m$ has different values for different values of $m$, it follows that $\lim_{(x,y)\to(0,0)} \dfrac{x}{x^2+y^2}$ does not exist.</p>
+<p>(iii) Consider the path $y = mx^2$ passing through the origin.</p>
+<p>Along the path,
+\[
+\frac{x^2y}{x^4+y^2} = \frac{mx^4}{x^4 + m^2x^4} = \frac{m}{1+m^2} \longrightarrow \frac{m}{1+m^2} \quad \text{as } (x,y) \to (0,0).
+\]
+Since the limit $\dfrac{m}{m^2+1}$ has different values for different $m$, it follows that $\lim_{(x,y)\to(0,0)} \dfrac{x^2y}{x^4+y^2}$ does not exist.</p>
+<p>(iv) Consider the path $y = mx$ passing through the origin.</p>
+<p>Along the path,
+\[
+\frac{x^2-y^2}{x^2+y^2} = \frac{x^2 - m^2x^2}{x^2 + m^2x^2} = \frac{1-m^2}{1+m^2} \longrightarrow \frac{1-m^2}{1+m^2} \quad \text{as } (x,y) \to (0,0).
+\]
+Since the limit has different values for different $m$, it follows that $\lim_{(x,y)\to(0,0)} \dfrac{x^2-y^2}{x^2+y^2}$ does not exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that for the function $f(x,y) = \dfrac{x^2y^2}{x^2y^2 + (x-y)^2}$ the repeated limits $\lim_{x\to 0}\lim_{y\to 0} f(x,y)$ &amp; $\lim_{y\to 0}\lim_{x\to 0} f(x,y)$ exist, but the double limit does not exist.</li></ul>
+<p><strong>Solution:</strong> For $x \neq 0$ <span class="ednote">[Ed.: original writes $x \neq 0$; mathematically $y \neq 0$ for fixed $y$ as $x \to 0$]</span>,
+\[
+\lim_{x\to 0} f(x,y) = \lim_{x\to 0} \frac{x^2y^2}{x^2y^2 + (x-y)^2} = 0.
+\]
+So, $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = 0$.</p>
+<p>Again for $y \neq 0$ <span class="ednote">[Ed.: original writes $y \neq 0$; mathematically $x \neq 0$]</span>,
+\[
+\lim_{y\to 0} f(x,y) = \lim_{y\to 0} \frac{x^2y^2}{x^2y^2 + (x-y)^2} = 0.
+\]
+So, $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = 0$.</p>
+<p>Now consider the path $y = x$, along this path
+\[
+f(x,y) = \frac{x^4}{x^4} = 1 \longrightarrow 1 \quad \text{as } (x,y) \to (0,0).
+\]
+Again consider the path $y = 2x$, along this path
+\[
+f(x,y) = \frac{4x^2}{4x^2 + 1} \longrightarrow 0 \quad \text{as } (x,y) \to (0,0).
+\]
+Then for different paths we have different limits. Hence $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that for the function $f(x,y) = \dfrac{xy}{x^2+y^2}$ the repeated limits $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = \lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = 0$ but the double limit does not exist.</li></ul>
+<p><strong>Solution:</strong> For $x \neq 0$ <span class="ednote">[Ed.: mathematically $y \neq 0$]</span>,
+\[
+\lim_{x\to 0} f(x,y) = \lim_{x\to 0} \frac{xy}{x^2+y^2} = 0.
+\]
+So, $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = 0$.</p>
+<p>For $y \neq 0$ <span class="ednote">[Ed.: mathematically $x \neq 0$]</span>,
+\[
+\lim_{y\to 0} f(x,y) = \lim_{y\to 0} \frac{xy}{x^2+y^2} = 0.
+\]
+So, $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = 0$.</p>
+<p>Consider the path $y = mx$, then along this path
+\[
+f(x,y) = \frac{mx^2}{x^2 + m^2x^2} = \frac{m}{1+m^2} \longrightarrow \frac{m}{1+m^2} \quad \text{as } (x,y) \to (0,0).
+\]
+Then the limits has different values for different $m$, it follows that $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that for the function $f(x,y) = \dfrac{y-x}{y+x}\cdot\dfrac{1+x}{1+y}$, the two repeated limits exist but are unequal, consequently the double limit cannot exist.</li></ul>
+<p><strong>Solution:</strong> For $x \neq 0$ <span class="ednote">[Ed.: mathematically $y \neq 0$]</span>,
+\[
+\lim_{x\to 0} f(x,y) = \lim_{x\to 0} \frac{y-x}{y+x}\cdot\frac{1+x}{1+y} = +\frac{1}{1+y}.
+\]
+So, $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = \lim_{y\to 0} \frac{1}{1+y} = 1$.</p>
+<p>For $y \neq 0$ <span class="ednote">[Ed.: mathematically $x \neq 0$]</span>,
+\[
+\lim_{y\to 0} f(x,y) = \lim_{y\to 0} \frac{y-x}{y+x}\cdot\frac{1+x}{1+y} = -(1+x).
+\]
+So, $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = -1$.</p>
+<p>So, repeated limits exist but are unequal. Therefore the double limit cannot exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that for the double limit exists at the origin but the repeated limits do not for the following function:
+    \[
+    f(x,y) = \begin{cases} x\sin\left(\dfrac{1}{y}\right) + y\sin\left(\dfrac{1}{x}\right), &amp; xy \neq 0 \\ 0, &amp; xy = 0. \end{cases}
+    \]</li></ul>
+<p><strong>Solution:</strong> Let $\varepsilon &gt; 0$ be given. For $xy \neq 0$,
+$$\begin{aligned}
+    |f(x,y) - 0| &amp;= \left|x\sin\left(\frac{1}{y}\right) + y\sin\left(\frac{1}{x}\right)\right|\\
+    &amp;\le |x|\cdot 1 + |y|\cdot 1 \qquad \left[\begin{array}{l}\because x \neq 0, y \neq 0 \\ \text{then } |\sin\frac{1}{y}| \le 1 \text{ \&amp; } |\sin\frac{1}{x}| \le 1\end{array}\right]\\
+    &amp;\le \sqrt{x^2+y^2} + \sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;= 2\sqrt{x^2+y^2} &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \frac{\varepsilon}{2}$.</p>
+<p>$\therefore \lim_{(x,y)\to(0,0)} f(x,y) = 0$.</p>
+<p>Since $\lim_{x\to 0} f(x,y)$ &amp; $\lim_{y\to 0} f(x,y)$ does not exist <span class="ednote">[Ed.: for $y \neq 0$ and $x \neq 0$, respectively]</span> then $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right]$ &amp; $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right]$ does not exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the double limit &amp; the repeated limits exist when $(x,y) \to (0,0)$ for the function $f(x,y)$ where
+    \[
+    f(x,y) = \begin{cases} xy\dfrac{x^2-y^2}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0). \end{cases}
+    \]</li></ul>
+<p><strong>Solution:</strong> Let $\varepsilon &gt; 0$ be given. Then for $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    \left|xy\frac{x^2-y^2}{x^2+y^2} - 0\right| &amp;= |xy|\left|\frac{x^2-y^2}{x^2+y^2}\right|\\
+    &amp;\le |x|\,|y| \qquad \left[\because \left|\frac{x^2-y^2}{x^2+y^2}\right| \le 1\right]\\
+    &amp;\le \sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;= x^2 + y^2 &lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \sqrt{\varepsilon}$.</p>
+<p>$\therefore \lim_{(x,y)\to(0,0)} xy\dfrac{x^2-y^2}{x^2+y^2} = 0$.</p>
+<p>Now for $x \neq 0$ <span class="ednote">[Ed.: mathematically $y \neq 0$]</span>, $\lim_{x\to 0} xy\dfrac{x^2-y^2}{x^2+y^2} = 0$.</p>
+<p>So, $\lim_{y\to 0}\left[\lim_{x\to 0} xy\dfrac{x^2-y^2}{x^2+y^2}\right] = 0$.</p>
+<p>For $y \neq 0$ <span class="ednote">[Ed.: mathematically $x \neq 0$]</span>, $\lim_{y\to 0} xy\dfrac{x^2-y^2}{x^2+y^2} = 0$.</p>
+<p>So, $\lim_{x\to 0}\left[\lim_{y\to 0} xy\dfrac{x^2-y^2}{x^2+y^2}\right] = 0$.</p>
+<p>So, double limit &amp; repeated limits exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that $\lim_{(x,y)\to(0,0)} f(x,y)$ &amp; $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right]$ exist but $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right]$ does not where
+    \[
+    f(x,y) = \begin{cases} y + x\sin\dfrac{1}{y}, &amp; y \neq 0 \\ 0, &amp; y = 0. \end{cases}
+    \]</li></ul>
+<p><strong>Solution:</strong> Let $\varepsilon &gt; 0$ be given. For $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    |f(x,y) - 0| &amp;= \left|y + x\sin\frac{1}{y}\right|\\
+    &amp;\le |y| + |x| \qquad \left[\because \left|\sin\frac{1}{y}\right| \le 1,\ y \neq 0\right]\\
+    &amp;\le 2\sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;&lt; \varepsilon
+\end{aligned}$$
+if $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \frac{\varepsilon}{2}$.</p>
+<p>$\therefore \lim_{(x,y)\to(0,0)} f(x,y) = 0$.</p>
+<p>Now, $\lim_{x\to 0} f(x,y) = \begin{cases} y, &amp; y \neq 0 \\ 0, &amp; y = 0 \end{cases}$ and so
+\[
+\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = \lim_{y\to 0} y = 0.
+\]
+But $\lim_{y\to 0} f(x,y)$ does not exist <span class="ednote">[Ed.: marginal note in red: “since $\lim_{y\to 0} x\sin\frac{1}{y}$ does not exist” (for $x \neq 0$)]</span> then $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right]$ does not exist.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the repeated limits exist at the origin and are equal but the double limit does not exist for the following function
+    \[
+    f(x,y) = \begin{cases} 1 &amp; \text{if } xy \neq 0 \\ 0 &amp; \text{if } xy = 0. \end{cases}
+    \]</li></ul>
+<p><strong>Solution:</strong> For $x \neq 0$, $\lim_{x\to 0} f(x,y) = \begin{cases} 1 &amp; \text{if } y \neq 0 \\ 0 &amp; \text{if } y = 0. \end{cases}$</p>
+<p>Then, $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = 1$.</p>
+<p>Similarly, for $y \neq 0$, $\lim_{y\to 0} f(x,y) = \begin{cases} 1 &amp; \text{if } x \neq 0 \\ 0 &amp; \text{if } x = 0. \end{cases}$</p>
+<p>Then, $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = 1$.</p>
+<p>So, repeated limits exist at the origin and are equal.</p>
+<p>Again, since there are points arbitrarily near $(0,0)$ at which $f$ is equal to $0$ and points arbitrarily near $(0,0)$ at which $f$ is equal to $1$, therefore double limit does not exist at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the repeated limits exist but the double limit does not when $(x,y) \to (0,0)$ for the functions $f(x,y) = \dfrac{x-y}{x+y}$ &amp; $f(x,y) = \dfrac{x^2y^2}{x^4+y^4-x^2y^2}$.</li></ul>
+<p><strong>Solution:</strong> (i) $f(x,y) = \dfrac{x-y}{x+y}$.</p>
+<p>For $x \neq 0$ <span class="ednote">[Ed.: red double-underline in original; mathematically $y \neq 0$]</span>, $\lim_{x\to 0} f(x,y) = \dfrac{-y}{y} = -1$. So, $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = -1$.</p>
+<p>For $y \neq 0$ <span class="ednote">[Ed.: red double-underline in original; mathematically $x \neq 0$]</span>, $\lim_{y\to 0} f(x,y) = \dfrac{x}{x} = 1$. So, $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = 1$.</p>
+<p>Therefore the repeated limits exist but they are unequal. Therefore the double limit cannot exist.</p>
+<p>(ii) $f(x,y) = \dfrac{x^2y^2}{x^4+y^4-x^2y^2}$.</p>
+<p>For $x \neq 0$, $\lim_{x\to 0} f(x,y) = 0$. So, $\lim_{y\to 0}\left[\lim_{x\to 0} f(x,y)\right] = 0$.</p>
+<p>For $y \neq 0$, $\lim_{y\to 0} f(x,y) = 0$. So, $\lim_{x\to 0}\left[\lim_{y\to 0} f(x,y)\right] = 0$.</p>
+<p>Then the repeated limits exist.</p>
+<p>Now consider the path $y = mx$. Along this path (for $x \neq 0$ <span class="ednote">[Ed.: added in red in original]</span>),
+\[
+f(x,y) = \frac{x^2 m^2 x^2}{x^4 + m^4 x^4 - m^2 x^4} = \frac{m^2}{1 + m^4 - m^2} \longrightarrow \frac{m^2}{1 + m^4 - m^2} \quad \text{as } (x,y) \to (0,0).
+\]</p>
+<p>Then the limit has different values for different $m$. Therefore $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist.</p>
+        </section><section id="continuity" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Continuity</span><a class="sec-link" href="#continuity" aria-label="Link to this section">#</a></h2>
+          <p>A function $f$ is said to be continuous at a point $(a,b)$ of its domain if for every $\varepsilon &gt; 0$, there exists a neighbourhood $N$ of $(a,b)$ such that
+\[
+|f(x,y) - f(a,b)| &lt; \varepsilon \quad \text{whenever } (x,y) \in N.
+\]
+In other words, $f$ is said to be continuous at a point $(a,b)$ if $\lim_{(x,y)\to(a,b)} f(x,y) = f(a,b)$.</p>
+<p><strong><u>Theorem:</u></strong> If $f(x,y)$ is continuous at a point $(a,b)$, then it is bounded in some neighbourhood of the point $(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> $f$ is continuous at $(a,b)$. Then for any $\varepsilon &gt; 0$, there exists a neighbourhood $N$ of $(a,b)$ such that
+\[
+|f(x,y) - f(a,b)| &lt; \varepsilon \quad \forall\,(x,y) \in N.
+\]
+Now,
+$$\begin{aligned}
+    |f(x,y)| &amp;= |f(x,y) - f(a,b) + f(a,b)|\\
+    &amp;\le |f(x,y) - f(a,b)| + f(a,b) \\
+    &amp;&lt; \varepsilon + f(a,b) \quad \forall\,(x,y) \in N
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: original omits absolute value bars on $|f(a,b)|$]</span></p>
+<p>i.e., $|f(x,y)| &lt; M$ where $M &gt; 0$, $\forall\,(x,y) \in N$. <span class="ednote">[Ed.: taking $M = \varepsilon + |f(a,b)|$]</span></p>
+<p>Then $f$ is bounded in some neighbourhood of $(a,b)$.</p>
+<p><strong><u>Theorem:</u></strong> If $f$ is continuous at a point $(a,b)$ and $f(a,b) \neq 0$ then $f(x,y)$ has the sign of $f(a,b)$ in some neighbourhood of the point $(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> Choose $\varepsilon = \dfrac{|f(a,b)|}{2} &gt; 0$. Then since $f$ is continuous at $(a,b)$ then $\exists$ a neighbourhood $N$ of $(a,b)$ such that
+$$\begin{aligned}
+    &amp;|f(x,y) - f(a,b)| &lt; \varepsilon \quad \forall\,(x,y) \in N\\
+    \implies &amp;f(a,b) - \varepsilon &lt; f(x,y) &lt; f(a,b) + \varepsilon \quad \forall\,(x,y) \in N\\
+    \implies &amp;f(a,b) - \frac{1}{2}|f(a,b)| &lt; f(x,y) &lt; f(a,b) + \frac{1}{2}|f(a,b)| \quad \forall\,(x,y) \in N.
+\end{aligned}$$
+If $f(a,b) &gt; 0$ then $|f(a,b)| = f(a,b)$. So,
+\[
+f(x,y) &gt; f(a,b) - \frac{1}{2}f(a,b) = \frac{1}{2}f(a,b) &gt; 0 \quad \forall\,(x,y) \in N.
+\]
+If $f(a,b) &lt; 0$, then $|f(a,b)| = -f(a,b)$. So,
+\[
+f(x,y) &lt; f(a,b) - \frac{1}{2}f(a,b) = \frac{f(a,b)}{2} &lt; 0 \quad \forall\,(x,y) \in N.
+\]
+Then, $f(x,y)$ has the sign of $(a,b)$ <span class="ednote">[Ed.: original omits “$f$”; intended: $f(a,b)$]</span> in some neighbourhood of $(a,b)$.</p>
+<p><strong><u>Theorem:</u></strong> If $f$ is continuous at a point $(a,b)$ then the function $f(x,b)$ of the single variable $x$ is continuous at the point $x = a$. Also the function $f(a,y)$ of the single variable $y$ is continuous at the point $y = b$.</p>
+<p><strong><u>Proof:</u></strong> $f$ is continuous at $(a,b)$. Then for any $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that
+$$
+    |f(x,y) - f(a,b)| &lt; \varepsilon \quad \text{whenever } \sqrt{(x-a)^2 + (y-b)^2} &lt; \delta. \tag{1}
+$$
+So, in particular for $y = b$,
+\[
+|f(x,b) - f(a,b)| &lt; \varepsilon \quad \text{whenever } \sqrt{(x-a)^2} &lt; \delta.
+\]
+Suppose, $f(x,b) = \phi(x)$ then,
+\[
+|\phi(x) - \phi(a)| &lt; \varepsilon \quad \text{whenever } |x-a| &lt; \delta.
+\]
+It follows that, $\phi$ is continuous at $x = a$, i.e., the function $f(x,b)$ of the single variable $x$ is continuous at $x = a$.</p>
+<p>Again, for $x = a$ from (1), we have
+\[
+|f(a,y) - f(a,b)| &lt; \varepsilon \quad \text{whenever } \sqrt{(y-b)^2} &lt; \delta.
+\]
+Suppose, $f(a,y) = \psi(y)$, then</p>
+<p>\[
+|\psi(y) - \psi(b)| &lt; \varepsilon \quad \text{whenever } |y-b| &lt; \delta.
+\]
+It follows that $\psi$ is continuous at $y = b$, i.e., the function $f(a,y)$ of the single variable $y$ is continuous at $y = b$.</p>
+<p><strong><u>Remark:</u></strong> The following example shows that the converse of this result need not be true.</p>
+<p>Consider the function
+\[
+f(x,y) = \begin{cases} \dfrac{xy}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0). \end{cases}
+\]
+Then, the function $f(x,0) = 0$ of the single variable $x$ is continuous at $x = 0$ and the function $f(0,y) = 0$ of the single variable $y$ is continuous at $y = 0$. But $f$ is not continuous at $(0,0)$ since $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist.</p>
+<p><strong><u>Theorem:</u></strong> If $f(x,y)$ is continuous at a point $(a,b)$, so is $|f(x,y)|$.</p>
+<p><strong><u>Proof:</u></strong> $f(x,y)$ is continuous at $(a,b)$. Then for any $\varepsilon &gt; 0$, $\exists\,\delta &gt; 0$ such that
+\[
+|f(x,y) - f(a,b)| &lt; \varepsilon \quad \forall\,(x,y) \in N_\delta(a,b).
+\]
+Now, for all $(x,y) \in N_\delta(a,b)$,
+\[
+\bigl||f(x,y)| - |f(a,b)|\bigr| \le |f(x,y) - f(a,b)| &lt; \varepsilon.
+\]
+This implies, $|f(x,y)|$ is continuous at $(a,b)$.</p>
+<p><strong><u>Remark:</u></strong> The converse of this result is not always true which is shown by the following example:
+\[
+f(x,y) = \begin{cases} -1 &amp; \text{if } xy \neq 0 \\ 1, &amp; xy = 0. \end{cases}
+\]
+Then $f(x,y)$ is not continuous at $(0,0)$, but $|f(x,y)|$ is continuous at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Let $f(x,y) = \begin{cases} xy\dfrac{x^2-y^2}{x^2+y^2} &amp; \text{if } (x,y) \neq (0,0) \\ 0 &amp; \text{if } (x,y) = (0,0). \end{cases}$ Prove that $f(x,y)$ is continuous at $(0,0)$.</li></ul>
+<p><strong>Solution:</strong> For any given $\varepsilon &gt; 0$,
+$$\begin{aligned}
+    |f(x,y) - f(0,0)| &amp;= \left|xy\frac{x^2-y^2}{x^2+y^2} - 0\right|\\
+    &amp;= |xy|\left|\frac{x^2-y^2}{x^2+y^2}\right|\\
+    &amp;\le |xy| \qquad \left[\because \left|\frac{x^2-y^2}{x^2+y^2}\right| \le \frac{|x^2|+|y^2|}{x^2+y^2} = 1\right]\\
+    &amp;= |x|\,|y|\\
+    &amp;\le \sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;= (x^2+y^2) &lt; \varepsilon
+\end{aligned}$$
+if $\sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \sqrt{\varepsilon}$.</p>
+<p>This implies, $f(x,y)$ is continuous at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the following functions are continuous at the origin:
+    
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f(x,y) = \begin{cases} \dfrac{x^2y^2}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0 &amp; \text{if } (x,y) = (0,0) \end{cases}$</li></ol></li></ul>
+<ol class="note-list custom-list"><li><strong>(ii)</strong> $f(x,y) = \begin{cases} \dfrac{x^3y^3}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0). \end{cases}$</li></ol>
+<p><strong>Solution:</strong> (i) Let $\varepsilon &gt; 0$ be given. Now,
+$$\begin{aligned}
+    |f(x,y) - f(0,0)| &amp;= \left|\frac{x^2y^2}{x^2+y^2} - 0\right|\\
+    &amp;= \left|\frac{x^2y^2}{x^2+y^2}\right| = \frac{|x^2|\,|y^2|}{x^2+y^2}\\
+    &amp;\le \frac{(x^2+y^2)(x^2+y^2)}{x^2+y^2} \qquad \left[\begin{array}{l}\because x^2 \le x^2+y^2 \\ \text{\&amp; } y^2 \le x^2+y^2\end{array}\right]\\
+    &amp;= x^2+y^2 &lt; \varepsilon
+\end{aligned}$$
+if $\sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \sqrt{\varepsilon}$.</p>
+<p>This implies, $f(x,y)$ is continuous at $(0,0)$.</p>
+<p>(ii) Let $\varepsilon &gt; 0$ be given. Now,
+$$\begin{aligned}
+    |f(x,y) - f(0,0)| &amp;= \left|\frac{x^3y^3}{x^2+y^2} - 0\right|\\
+    &amp;= \frac{|x^3|\,|y^3|}{x^2+y^2}\\
+    &amp;= \frac{|x|^3\,|y|^3}{x^2+y^2}\\
+    &amp;\le \frac{(x^2+y^2)^{3/2}(x^2+y^2)^{3/2}}{x^2+y^2} \qquad \left[\begin{array}{l}|x|^3 \le (x^2+y^2)^{3/2} \\ \text{\&amp; } |y|^3 \le (x^2+y^2)^{3/2}\end{array}\right]\\
+    &amp;= (x^2+y^2)^2 &lt; \varepsilon
+\end{aligned}$$
+if $\sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \varepsilon^{1/4}$.</p>
+<p>This implies, $f(x,y)$ is continuous at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the following functions are not continuous at the origin:
+    
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f(x,y) = \begin{cases} \dfrac{x^4-y^4}{x^4+y^4}, &amp; (x,y) \neq (0,0) \\ 0 &amp; \text{if } (x,y) = (0,0) \end{cases}$</li><li><strong>(ii)</strong> $f(x,y) = \begin{cases} \dfrac{x^2y}{x^3+y^3}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0). \end{cases}$</li></ol></li></ul>
+<p><strong>Solution:</strong> (i) $f(x,y) = \dfrac{x^4-y^4}{x^4+y^4}$.</p>
+<p>Consider the path, $y = mx$. Along the path,
+\[
+f(x,y) = \frac{x^4 - m^4x^4}{x^4 + m^4x^4} = \frac{1-m^4}{1+m^4} \longrightarrow \frac{1-m^4}{1+m^4} \quad \text{as } (x,y) \to (0,0).
+\]
+Then the limit has different values for different values of $m$, it follows that $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist. Therefore $f$ is not continuous at $(0,0)$.</p>
+<p>(ii) $f(x,y) = \dfrac{x^2y}{x^3+y^3}$.</p>
+<p>Consider the path, $y = mx$ $(m \neq -1)$. Now along this path,
+\[
+f(x,y) = \frac{x^2\cdot mx}{x^3 + m^3x^3} = \frac{m}{1+m^3} \longrightarrow \frac{m}{1+m^3} \quad \text{as } (x,y) \to (0,0).
+\]
+Then the limit has different values for different values of $m$, it follows that $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist. Therefore $f$ is not continuous at $(0,0)$.</p>
+        </section><section id="partial-derivative" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Partial derivative:</span><a class="sec-link" href="#partial-derivative" aria-label="Link to this section">#</a></h2>
+          <p>Let $f(x,y)$ be a function of two independent variables $x$ and $y$ defined in some neighbourhood of a point $(a,b)$. If
+\[
+\lim_{x\to a} \frac{f(x,b) - f(a,b)}{x-a}
+\]
+exists, then this limit is called the partial derivative of $f(x,y)$ with respect to $x$ at the point $(a,b)$ and it is denoted by $\left(\dfrac{\partial f}{\partial x}\right)_{(a,b)}$, $\dfrac{\partial f}{\partial x}(a,b)$ or $f_x(a,b)$.</p>
+<p>If
+\[
+\lim_{y\to b} \frac{f(a,y) - f(a,b)}{y-b}
+\]
+exists, then this limit is called the partial derivative of $f(x,y)$ with respect to $y$ at the point $(a,b)$ and it is denoted by $\left(\dfrac{\partial f}{\partial y}\right)_{(a,b)}$, $\dfrac{\partial f}{\partial y}(a,b)$ or $f_y(a,b)$.</p>
+<p>$$\begin{aligned}
+    \frac{\partial f}{\partial x}(a,b) &amp;= \lim_{x\to a} \frac{f(x,b) - f(a,b)}{x-a}\\
+    \text{or,}\quad &amp;= \lim_{h\to 0} \frac{f(a+h,b) - f(a,b)}{h}.
+\end{aligned}$$
+Similarly,
+$$\begin{aligned}
+    \frac{\partial f}{\partial y}(a,b) &amp;= \lim_{y\to b} \frac{f(a,y) - f(a,b)}{y-b}\\
+    \text{or,}\quad &amp;= \lim_{k\to 0} \frac{f(a,b+k) - f(a,b)}{k}.
+\end{aligned}$$
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(x,y) &amp;= \lim_{h\to 0} \frac{f(x+h,y) - f(x,y)}{h}\\
+    \frac{\partial f}{\partial y}(x,y) &amp;= \lim_{k\to 0} \frac{f(x,y+k) - f(x,y)}{k}.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+    \frac{\partial^2 f}{\partial x\,\partial y}(x,y) &amp;= \lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(x+h,y) - \frac{\partial f}{\partial y}(x,y)}{h}\\
+    \frac{\partial^2 f}{\partial y\,\partial x}(x,y) &amp;= \lim_{k\to 0} \frac{\frac{\partial f}{\partial x}(x,y+k) - \frac{\partial f}{\partial x}(x,y)}{k}.
+\end{aligned}$$</p>
+<p><strong><u>Ex:</u></strong> Show that for the function
+\[
+f(x,y) = \begin{cases} xy, &amp; |x| \ge |y| \\ -xy, &amp; |x| &lt; |y|, \end{cases}
+\]
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(0,0) \neq \frac{\partial^2 f}{\partial y\,\partial x}(0,0).
+\]</p>
+<p><strong>Solution:</strong>
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(0,0) = \lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(h,0) - \frac{\partial f}{\partial y}(0,0)}{h}.
+\]
+Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial y}(h,0) &amp;= \lim_{k\to 0} \frac{f(h,k) - f(h,0)}{k}\\
+    &amp;= \lim_{k\to 0} \frac{+hk - 0}{k}\\
+    &amp;= \lim_{k\to 0} h = h.
+\end{aligned}$$
+&amp;
+\[
+\frac{\partial f}{\partial y}(0,0) = \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = 0.
+\]
+So,
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial x\,\partial y}(0,0) &amp;= \lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(h,0) - \frac{\partial f}{\partial y}(0,0)}{h}\\
+    &amp;= \lim_{h\to 0} \frac{h-0}{h} = \lim_{h\to 0} 1 = 1.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,k) &amp;= \lim_{h\to 0} \frac{f(h,k) - f(0,k)}{h}\\
+    &amp;= \lim_{h\to 0} \frac{-hk - 0}{h} = \lim_{h\to 0} (-k) = -k.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h}\\
+    &amp;= \lim_{h\to 0} 0 = 0.
+\end{aligned}$$
+So,
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial y\,\partial x}(0,0) &amp;= \lim_{k\to 0} \frac{\frac{\partial f}{\partial x}(0,k) - \frac{\partial f}{\partial y}(0,0)}{k} \\
+    &amp;= \lim_{k\to 0} \frac{-k - 0}{k}\\
+    &amp;= -1.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: typo in original: should be $\frac{\partial f}{\partial x}(0,0)$]</span>
+So, $\dfrac{\partial^2 f}{\partial x\,\partial y}(0,0) \neq \dfrac{\partial^2 f}{\partial y\,\partial x}(0,0)$.</p>
+<p><strong><u>Remark:</u></strong> It may <span class="ednote">[Ed.: original omits “happen”]</span> for a function of two variables that $\dfrac{\partial f}{\partial x}(a,b)$ &amp; $\dfrac{\partial f}{\partial y}(a,b)$ both exist, but $f(x,y)$ is not continuous at $(a,b)$.</p>
+<p>Consider the function,
+\[
+f(x,y) = \begin{cases} \dfrac{2xy}{x^2+y^2}, &amp; x^2+y^2 \neq 0 \\ 0, &amp; x^2+y^2 = 0. \end{cases}
+\]
+Here,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h}\\
+    &amp;= \lim_{h\to 0} \frac{0 - 0}{h} = 0.\\
+    \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k}\\
+    &amp;= \lim_{k\to 0} \frac{0 - 0}{k} = 0.
+\end{aligned}$$
+So, $\dfrac{\partial f}{\partial x}(0,0)$ &amp; $\dfrac{\partial f}{\partial y}(0,0)$ both exist.</p>
+<p>Now consider the path $y = mx$.</p>
+<p>Along this path,
+\[
+f(x,y) = \frac{2x\times mx}{x^2 + m^2x^2} = \frac{2m}{1+m^2} \longrightarrow \frac{2m}{1+m^2} \quad \text{as } (x,y) \to (0,0).
+\]
+Then the limit has different values for different $m$. It follows that $\lim_{(x,y)\to(0,0)} f(x,y)$ does not exist. Therefore $f$ is not continuous at $(0,0)$.</p>
+        </section><section id="underline-mean-value-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title"><u>Mean Value Theorem:</u></span><a class="sec-link" href="#underline-mean-value-theorem" aria-label="Link to this section">#</a></h3>
+          
+<p>If $\dfrac{\partial f}{\partial x}$ exists throughout a neighbourhood of a point $(a,b)$ and $\dfrac{\partial f}{\partial y}(a,b)$ exists then for any point $(a+h, b+k)$ of this neighbourhood
+\[
+f(a+h, b+k) - f(a,b) = h\left[\frac{\partial f}{\partial x}(a+\theta h, b+k)\right] + k\left[\frac{\partial f}{\partial y}(a,b) + \eta\right]
+\]
+where $0 &lt; \theta &lt; 1$ &amp; $\eta$ is a function of $k$ tending to zero with $k$.</p>
+<p><strong><u>Proof:</u></strong> Since $\dfrac{\partial f}{\partial x}$ exists throughout a neighbourhood of $(a,b)$, so for any point $(a+h, b+k)$ in this neighbourhood applying Lagrange's Mean value theorem for the function $f(x, b+k)$ in $[a, a+h]$, we have
+$$
+    f(a+h, b+k) - f(a, b+k) = h\,\frac{\partial f}{\partial x}(a+\theta h, b+k) \quad \text{where } 0 &lt; \theta &lt; 1. \tag{1}
+$$</p>
+<p>Again, $\dfrac{\partial f}{\partial y}(a,b)$ exists.
+\begin{align*}
+    &amp;\frac{\partial f}{\partial y}(a,b) = \lim_{k\to 0} \frac{f(a,b+k) - f(a,b)}{k} \\
+    \implies &amp;\frac{f(a,b+k) - f(a,b)}{k} = \frac{\partial f}{\partial y}(a,b) + \eta \\
+    &amp;\text{where } \eta \text{ is a function of } k \text{ tending to zero with } k. \\
+    \implies &amp;f(a,b+k) - f(a,b) = k\left[\frac{\partial f}{\partial y}(a,b) + \eta\right] \tag{2}\\
+    &amp;\text{where } \eta \text{ is a function of } k \text{ tending to zero with } k. 
+\end{align*}
+Now,
+$$\begin{aligned}
+    f(a+h, b+k) - f(a,b) &amp;= [f(a+h, b+k) - f(a, b+k)] + [f(a, b+k) - f(a,b)]\\
+    &amp;= h\left[\frac{\partial f}{\partial x}(a+\theta h, b+k)\right] + k\left[\frac{\partial f}{\partial y}(a,b) + \eta\right] \qquad [\text{By (1) \&amp; (2)}]
+\end{aligned}$$
+where $0 &lt; \theta &lt; 1$ &amp; $\eta$ is a function of $k$ tending to zero with $k$.</p>
+        </section><section id="underline-sufficient-condition-for-continuity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title"><u>Sufficient condition for continuity:</u></span><a class="sec-link" href="#underline-sufficient-condition-for-continuity" aria-label="Link to this section">#</a></h3>
+          
+<p>A sufficient condition that a function $f$ be continuous at $(a,b)$ is that one of the partial derivative exists and is bounded in a neighbourhood of $(a,b)$ and that the other exists at $(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> Let $\dfrac{\partial f}{\partial x}$ exists and be bounded in a neighbourhood of $(a,b)$ and let $\dfrac{\partial f}{\partial y}(a,b)$ exist, then for any point $(a+h, b+k)$ of this neighbourhood, we have</p>
+<p>\[
+f(a+h, b+k) - f(a,b) = h\left[\frac{\partial f}{\partial x}(a+\theta h, b+k)\right] + k\left[\frac{\partial f}{\partial y}(a,b) + \eta\right]
+\]
+where $0 &lt; \theta &lt; 1$ &amp; $\eta \to 0$ as $k \to 0$.</p>
+<p>Proceeding to limit as $(h,k) \to (0,0)$, since $\dfrac{\partial f}{\partial x}(a+\theta h, b+k)$ is bounded, we have
+\[
+\lim_{(h,k)\to(0,0)} f(a+h, b+k) = f(a,b).
+\]
+This implies, $f$ is continuous at $(a,b)$.</p>
+<p><strong><u>Note:</u></strong> A sufficient condition that a function $f$ be continuous in a closed region is that both the partial derivative exist and are bounded throughout the region.</p>
+        </section><section id="differentiability" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Differentiability:</span><a class="sec-link" href="#differentiability" aria-label="Link to this section">#</a></h2>
+          <p><strong><u>Definition:</u></strong> A function $f(x,y)$ defined in some neighbourhood of a point $(a,b)$ is said to be differentiable at the point $(a,b)$ if for all points $(a+\Delta x, b+\Delta y)$ in some neighbourhood of the point $(a,b)$, the total increment of the value of the function can be expressed as
+$$\begin{aligned}
+    \Delta f &amp;= f(a+\Delta x, b+\Delta y) - f(a,b)\\
+    &amp;= A\Delta x + B\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y
+\end{aligned}$$
+where $A$ &amp; $B$ are constants, independent of $\Delta x, \Delta y$ and $\varepsilon_1$ &amp; $\varepsilon_2$ are functions of $\Delta x, \Delta y$ tending to zero as $(\Delta x, \Delta y) \to (0,0)$.</p>
+<p>The part $A\Delta x + B\Delta y$ of the total increment is called the total differential of the function $f$ at the point $(a,b)$ and it is denoted by $df$. Thus
+\[
+df = A\Delta x + B\Delta y.
+\]</p>
+<p><strong><u>Note:</u></strong> A function $f(x,y)$ is differentiable at a point $(a,b)$ if &amp; only if for every points $(a+\Delta x, b+\Delta y)$ in some neighbourhood of the point $(a,b)$, the total increment of $f$ can be written as
+$$\begin{aligned}
+    \Delta f &amp;= f(a+\Delta x, b+\Delta y) - f(a,b)\\
+    &amp;= A\Delta x + B\Delta y + \varepsilon\sqrt{(\Delta x)^2 + (\Delta y)^2}
+\end{aligned}$$
+where $A$ &amp; $B$ are constants independent of $\Delta x$ &amp; $\Delta y$ and $\varepsilon \to 0$ as $(\Delta x, \Delta y) \to (0,0)$.</p>
+<p><strong><u>Theorem:</u></strong> If $f(x,y)$ is differentiable at a point $(a,b)$ then the partial derivatives $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ both exist finitely at $(a,b)$ and further the total differential is given by
+\[
+df = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy.
+\]</p>
+<p><strong><u>Proof:</u></strong> Since $f$ is differentiable at $(a,b)$. Then for all points $(a+\Delta x, b+\Delta y)$ in some neighbourhood of $(a,b)$, we have
+$$\begin{aligned}
+    \Delta f &amp;= f(a+\Delta x, b+\Delta y) - f(a,b)\\
+    &amp;= A\Delta x + B\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y
+\end{aligned}$$
+where $A$ &amp; $B$ are constants independent of $\Delta x$ &amp; $\Delta y$</p>
+<p>and $\varepsilon_1 \to 0$, $\varepsilon_2 \to 0$ as $(\Delta x, \Delta y) \to (0,0)$.</p>
+<p>Taking in particular $\Delta y = 0$, we have
+$$\begin{aligned}
+    f(a+\Delta x, b) - f(a,b) &amp;= A\Delta x + \varepsilon_1\Delta x\\
+    \implies \frac{f(a+\Delta x, b) - f(a,b)}{\Delta x} &amp;= A + \varepsilon_1.
+\end{aligned}$$
+Taking limit as $\Delta x \to 0$,
+$$\begin{aligned}
+    \lim_{\Delta x\to 0} \frac{f(a+\Delta x, b) - f(a,b)}{\Delta x} &amp;= \lim_{\Delta x\to 0}(A + \varepsilon_1)\\
+    &amp;= A.\\
+    \implies \frac{\partial f}{\partial x}(a,b) &amp;= A.
+\end{aligned}$$
+Hence $\dfrac{\partial f}{\partial x}(a,b)$ exists with the value $A$.</p>
+<p>Now taking $\Delta x = 0$, we have
+$$\begin{aligned}
+    \lim_{\Delta y\to 0} \frac{f(a, b+\Delta y) - f(a,b)}{\Delta y} &amp;= \lim_{\Delta y\to 0} \frac{B\Delta y + \varepsilon_2\Delta y}{\Delta y}\\
+    &amp;= B.\\
+    \implies \frac{\partial f}{\partial y}(a,b) &amp;= B.
+\end{aligned}$$
+Hence $\dfrac{\partial f}{\partial y}(a,b)$ exists with the value $B$.</p>
+<p>Now by definition,
+$$\begin{aligned}
+    df &amp;= A\Delta x + B\Delta y\\
+    &amp;= \frac{\partial f}{\partial x}(a,b)\Delta x + \frac{\partial f}{\partial y}(a,b)\Delta y.
+\end{aligned}$$
+Now consider the particular function $g(x,y) = x$. Then we see that $g$ is differentiable and its total differential $dx = 1\cdot\Delta x + 0\cdot\Delta y = \Delta x$.</p>
+<p>Similarly taking $g(x,y) = y$, we obtain $dy = \Delta y$.</p>
+<p>Hence it follows that
+\[
+df = \frac{\partial f}{\partial x}(a,b)\,dx + \frac{\partial f}{\partial y}(a,b)\,dy.
+\]</p>
+<p><strong><u>Theorem:</u></strong> If $f(x,y)$ is differentiable at a point $(a,b)$, then it is necessarily continuous at that point.</p>
+<p><strong><u>Proof:</u></strong> Since $f$ is differentiable at $(a,b)$. Then for all points $(A+\Delta x, B+\Delta y)$ <span class="ednote">[Ed.: typo in original: should be $(a+\Delta x, b+\Delta y)$]</span> in some neighbourhood of $(a,b)$, we have
+$$\begin{aligned}
+    \Delta f &amp;= f(a+\Delta x, b+\Delta y) - f(a,b)\\
+    &amp;= \frac{\partial f}{\partial x}(a,b)\Delta x + \frac{\partial f}{\partial y}(a,b)\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y
+\end{aligned}$$
+where $\varepsilon_1 \to 0$, $\varepsilon_2 \to 0$ as $(\Delta x, \Delta y) \to (0,0)$.</p>
+<p>Thus, $\lim_{(\Delta x, \Delta y)\to(0,0)} [f(a+\Delta x, b+\Delta y) - f(a,b)] = 0$.
+\[
+\therefore \lim_{(\Delta x, \Delta y)\to(0,0)} f(a+\Delta x, b+\Delta y) = f(a,b).
+\]
+In other words, $f(x,y)$ is continuous at $(a,b)$.</p>
+<p><strong><u>Note:</u></strong> Thus if $f(x,y)$ is differentiable at $(a,b)$, then $\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}$ both exist at $(a,b)$ and also $f$ is continuous at $(a,b)$.</p>
+<p>But the converse is not necessarily true. This is shown by the following examples.</p>
+<p><strong>Q:</strong> Show that the function $f(x,y) = \sqrt{|xy|}$ is continuous at $(0,0)$, partial derivatives $\dfrac{\partial f}{\partial x}(0,0), \dfrac{\partial f}{\partial y}(0,0)$ exist finitely, but the function is not differentiable at $(0,0)$.</p>
+<p><strong>Solution:</strong> Let $\varepsilon &gt; 0$ be given.</p>
+<p>Now,
+$$\begin{aligned}
+    |f(x,y) - f(0,0)| &amp;= \bigl|\sqrt{|xy|} - 0\bigr|\\
+    &amp;= \sqrt{|xy|}\\
+    &amp;= \sqrt{|x|\,|y|}\\
+    &amp;\le \sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;&lt; \varepsilon
+\end{aligned}$$
+whenever $\sqrt{(x-0)^2 + (y-0)^2} &lt; \delta$ <span class="ednote">[Ed.: original omits “$= \varepsilon$”]</span>.</p>
+<p>It follows that $f$ is continuous at $(0,0)$.</p>
+<p>Again,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h} = 0\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = 0.
+\end{aligned}$$
+So, $\dfrac{\partial f}{\partial x}(0,0), \dfrac{\partial f}{\partial y}(0,0)$ both exist finitely.</p>
+<p>If we can show that $\Delta f - df = \varepsilon\sqrt{(\Delta x)^2 + (\Delta y)^2}$ where $\varepsilon \to 0$ as $(\Delta x, \Delta y) \to (0,0)$, then</p>
+<p>$f$ will be differentiable at $(0,0)$.</p>
+<p>Now,
+$$\begin{aligned}
+    \Delta f - df &amp;= (f(\Delta x, \Delta y) - f(0,0)) - \left(\frac{\partial f}{\partial x}(0,0)\Delta x + \frac{\partial f}{\partial y}(0,0)\Delta y\right)\\
+    &amp;= \left(\sqrt{|\Delta x\cdot\Delta y|} - 0\right) - (0\cdot\Delta x + 0\cdot\Delta y)\\
+    &amp;= \sqrt{|\Delta x\cdot\Delta y|}.
+\end{aligned}$$
+So,
+\[
+\varepsilon = \frac{\sqrt{|\Delta x|\,|\Delta y|}}{\sqrt{(\Delta x)^2 + (\Delta y)^2}}.
+\]
+Now consider the path $\Delta y = m\cdot\Delta x$. Then along this path
+\[
+\varepsilon = \frac{\sqrt{m}}{\sqrt{1+m^2}} \longrightarrow \sqrt{\frac{m}{1+m^2}} \quad \text{as } (\Delta x, \Delta y) \to (0,0).
+\]
+<span class="ednote">[Ed.: note: original omits absolute value around $m$; valid for $m \ge 0$, or generally $\sqrt{|m|/(1+m^2)}$.]</span></p>
+<p>Then $\varepsilon$ does not tend to zero as $(\Delta x, \Delta y) \to (0,0)$.</p>
+<p>Hence $f$ is not differentiable at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the function $f(x,y) = \begin{cases} \dfrac{xy}{\sqrt{x^2+y^2}} &amp; \text{if } x^2+y^2 \neq 0 \\ 0 &amp; \text{if } x^2+y^2 = 0 \end{cases}$ is continuous at $(0,0)$, partial derivatives exist at $(0,0)$, but the function is not differentiable at $(0,0)$.</li></ul>
+<p><strong>Solution:</strong> Let $\varepsilon &gt; 0$ be given,
+$$\begin{aligned}
+    |f(x,y) - f(0,0)| &amp;= \left|\frac{xy}{\sqrt{x^2+y^2}} - 0\right|\\
+    &amp;= \frac{|x|\,|y|}{\sqrt{x^2+y^2}} \le \frac{\sqrt{x^2+y^2}\cdot\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}} \qquad \left[\begin{array}{l}|x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;= \sqrt{x^2+y^2} &lt; \varepsilon
+\end{aligned}$$</p>
+<p>if $\sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \varepsilon$.</p>
+<p>$\therefore f$ is continuous at $(0,0)$.</p>
+<p>Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h}\\
+    &amp;= \lim_{h\to 0} \frac{0 - 0}{h} = 0.\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k}\\
+    &amp;= \lim_{k\to 0} \frac{0 - 0}{k} = 0.
+\end{aligned}$$
+So, $\dfrac{\partial f}{\partial x}(0,0)$ &amp; $\dfrac{\partial f}{\partial y}(0,0)$ both exist.</p>
+<p>If we can show that $\Delta f - df = \varepsilon\sqrt{(\Delta x)^2 + (\Delta y)^2}$ where $\varepsilon \to 0$ as $(\Delta x, \Delta y) \to (0,0)$, then $f$ will be differentiable at $(0,0)$.</p>
+<p>Now,
+$$\begin{aligned}
+    \Delta f - df &amp;= [f(\Delta x, \Delta y) - f(0,0)] - \left[\frac{\partial f}{\partial x}(0,0)\Delta x + \frac{\partial f}{\partial y}(0,0)\Delta y\right]\\
+    &amp;= \frac{\Delta x\,\Delta y}{\sqrt{(\Delta x)^2 + (\Delta y)^2}}.
+\end{aligned}$$
+So,
+\[
+\varepsilon = \frac{\Delta x\,\Delta y}{(\Delta x)^2 + (\Delta y)^2}.
+\]
+Now consider the path $\Delta y = m\cdot\Delta x$, then along this path
+\[
+\varepsilon = \frac{m}{1+m^2} \longrightarrow \frac{m}{1+m^2} \quad \text{as } (\Delta x, \Delta y) \to (0,0).
+\]
+Then $\varepsilon$ does not tend to zero as $(\Delta x, \Delta y) \to (0,0)$.</p>
+<p>Hence $f$ is not differentiable at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> If
+    \[
+    f(x,y) = \begin{cases}
+        x\sin\dfrac{1}{x} + y\sin\dfrac{1}{y}, &amp; xy \neq 0 \\
+        x\sin\dfrac{1}{x}, &amp; x \neq 0,\, y = 0 \\
+        y\sin\dfrac{1}{y}, &amp; x = 0,\, y \neq 0 \\
+        0, &amp; x = 0,\, y = 0
+    \end{cases}
+    \]
+    then show that $f$ is continuous at $(0,0)$ but not differentiable at $(0,0)$.</li></ul>
+<p><strong>Solution:</strong> For $xy \neq 0$, let $\varepsilon &gt; 0$ be given.</p>
+<p>Now,
+$$\begin{aligned}
+    |f(x,y) - f(0,0)| &amp;= \left|x\sin\frac{1}{x} + y\sin\frac{1}{y} - 0\right|\\
+    &amp;\le |x|\left|\sin\frac{1}{x}\right| + |y|\left|\sin\frac{1}{y}\right|\\
+    &amp;\le |x| + |y| \qquad \left[\begin{array}{l}\left|\sin\frac{1}{x}\right| \le 1 \\ \text{\&amp; } \left|\sin\frac{1}{y}\right| \le 1,\ x \neq 0, y \neq 0\end{array}\right]\\
+    &amp;\le 2\sqrt{x^2+y^2} \qquad \left[\begin{array}{l}\because |x| \le \sqrt{x^2+y^2} \\ \text{\&amp; } |y| \le \sqrt{x^2+y^2}\end{array}\right]\\
+    &amp;&lt; \varepsilon
+\end{aligned}$$
+if $\sqrt{(x-0)^2 + (y-0)^2} &lt; \frac{\varepsilon}{2} = \delta$.</p>
+<p>So, $f$ is continuous at $(0,0)$.</p>
+<p>Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h}\\
+    &amp;= \lim_{h\to 0} \frac{h\sin\frac{1}{h} - 0}{h} = \lim_{h\to 0} \sin\frac{1}{h}, \quad \text{does not exist.}
+\end{aligned}$$
+Similarly $\dfrac{\partial f}{\partial y}(0,0)$ does not exist.</p>
+<p>Then $\Delta f = f(h,k) - f(0,0)$ cannot <span class="ednote">[Ed.: original omits “be”]</span> expressed as $\dfrac{\partial f}{\partial x}(0,0)\cdot h + \dfrac{\partial f}{\partial y}(0,0)k + \varepsilon_1 h + \varepsilon_2 k$.</p>
+<p>Then $f$ is not differentiable at $(0,0)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show that the function
+    \[
+    f(x,y) = \begin{cases}
+        x^2\sin\dfrac{1}{x} + y^2\sin\dfrac{1}{y}, &amp; xy \neq 0 \\
+        x^2\sin\dfrac{1}{x}, &amp; x \neq 0,\, y = 0 \\
+        y^2\sin\dfrac{1}{y}, &amp; x = 0,\, y \neq 0 \\
+        0, &amp; x = 0,\, y = 0.
+    \end{cases}
+    \]
+    Then show that $f$ is differentiable at $(0,0)$.</li></ul>
+<p><strong>Solution:</strong>
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h} = \lim_{h\to 0} \frac{h^2\sin\frac{1}{h} - 0}{h}\\
+    &amp;= \lim_{h\to 0} h\sin\frac{1}{h} = 0.\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = \lim_{k\to 0} \frac{k^2\sin\frac{1}{k} - 0}{k}\\
+    &amp;= \lim_{k\to 0} k\sin\frac{1}{k} = 0.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    \Delta f &amp;= f(h,k) - f(0,0) = h^2\sin\frac{1}{h} + k^2\sin\frac{1}{k} - 0\\
+    &amp;= \frac{\partial f}{\partial x}(0,0)h + \frac{\partial f}{\partial x}(0,0)k  + \left(h\sin\frac{1}{h}\right)\cdot h + \left(k\sin\frac{1}{k}\right)\cdot k.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: typo in original: should be $\frac{\partial f}{\partial y}(0,0)k$]</span>
+Now, $\left(h\sin\dfrac{1}{h}\right)$ &amp; $\left(k\sin\dfrac{1}{k}\right)$ both tend to zero when $(h,k) \to (0,0)$.</p>
+<p>So, $f$ is differentiable at $(0,0)$.</p>
+        </section><section id="underline-sufficient-condition-for-differentiability" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title"><u>Sufficient condition for differentiability:</u></span><a class="sec-link" href="#underline-sufficient-condition-for-differentiability" aria-label="Link to this section">#</a></h3>
+          
+<p><strong><u>Theorem:</u></strong> Suppose $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ both exist at the point $(a,b)$ and suppose further that one of the partial derivatives $\dfrac{\partial f}{\partial x}$ (say) is continuous at $(a,b)$. Then $f$ is differentiable at $(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> Continuity of $\dfrac{\partial f}{\partial x}$ at $(a,b)$ implies the finite existence of $\dfrac{\partial f}{\partial x}$ at all points in a neighbourhood $N$ of $(a,b)$.</p>
+<p>Let us choose $h, k$ such that the point $(a+h, b+k) \in N$.</p>
+<p>Applying mean value theorem to the function of single variable $x$, $f(x, b+k)$, in the interval $[a, a+h]$, we have
+\begin{align*}
+    f(a+h, b+k) - f(a, b+k) &amp;= h\left[\frac{\partial f}{\partial x}(a+\theta h, b+k)\right] \quad \text{where } 0 &lt; \theta &lt; 1 \\
+    &amp;= h\left[\frac{\partial f}{\partial x}(a,b) + \varepsilon_1\right] \tag{1}
+\end{align*}
+where $\varepsilon_1 = \dfrac{\partial f}{\partial x}(a+\theta h, b+k) - \dfrac{\partial f}{\partial x}(a,b)$.</p>
+<p>Now continuity of $\dfrac{\partial f}{\partial x}$ at $(a,b)$ implies that
+\[
+\varepsilon_1 \to 0 \quad \text{as } (h,k) \to (0,0).
+\]
+Again,
+\[
+\frac{\partial f}{\partial y}(a,b) = \lim_{k\to 0} \frac{f(a, b+k) - f(a,b)}{k}.
+\]
+Now, for $k \neq 0$
+\[
+f(a, b+k) - f(a,b) = k\left[\frac{f(a, b+k) - f(a,b)}{k}\right]
+\]</p>
+<p>$$
+    = k\left[\frac{\partial f}{\partial y}(a,b) + \varepsilon_2\right] \tag{2}
+$$
+where $\varepsilon_2 = \dfrac{f(a, b+k) - f(a,b)}{k} - \dfrac{\partial f}{\partial y}(a,b) \longrightarrow 0$ as $k \to 0$.</p>
+<p>$$\begin{aligned}
+    \therefore \Delta f &amp;= f(a+h, b+k) - f(a,b)\\
+    &amp;= f(a+h, b+k) - f(a, b+k) + f(a, b+k) - f(a,b)\\
+    &amp;= h\left[\frac{\partial f}{\partial x}(a,b) + \varepsilon_1\right] + k\left[\frac{\partial f}{\partial y}(a,b) + \varepsilon_2\right] \qquad [\text{By (1) \&amp; (2)}]\\
+    &amp;= h\frac{\partial f}{\partial x}(a,b) + k\frac{\partial f}{\partial y}(a,b) + h\varepsilon_1 + k\varepsilon_2
+\end{aligned}$$
+where $\varepsilon_1, \varepsilon_2 \to 0$ as $(h,k) \to (0,0)$.</p>
+<p>$\therefore f$ is differentiable at $(a,b)$.</p>
+<p><strong><u>Theorem:</u></strong> Suppose $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ both exist at the point $(a,b)$ and further suppose that $\dfrac{\partial f}{\partial y}$ is continuous at $(a,b)$. Then $f$ is differentiable at $(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> Continuity of $\dfrac{\partial f}{\partial y}$ at $(a,b)$ implies the finite existence of $\dfrac{\partial f}{\partial y}$ at all points in a neighbourhood $N$ of $(a,b)$.</p>
+<p>Let us choose $h, k$ such that $(a+h, b+k) \in N$.</p>
+<p>Applying mean value theorem to the function $f(a+h, y)$ of single variable $y$ in the interval $[b, b+k]$,</p>
+<p>we have,
+\begin{align*}
+    f(a+h, b+k) - f(a+h, b) &amp;= k\left[\frac{\partial f}{\partial y}(a+h, b+\theta k)\right] \quad \text{where } 0 &lt; \theta &lt; 1 \\
+    &amp;= k\left[\frac{\partial f}{\partial y}(a,b) + \varepsilon_1\right] \tag{1}
+\end{align*}
+where $\varepsilon_1 = \dfrac{\partial f}{\partial y}(a+h, b+\theta k) - \dfrac{\partial f}{\partial y}(a,b)$.</p>
+<p>Now continuity of $\dfrac{\partial f}{\partial y}$ at $(a,b)$ implies that $\varepsilon_1 \to 0$ as $(h,k) \to (0,0)$.</p>
+<p>Again, $\dfrac{\partial f}{\partial x}(a,b) = \lim_{h\to 0} \dfrac{f(a+h, b) - f(a,b)}{h}$.</p>
+<p>For $h \neq 0$,
+\begin{align*}
+    f(a+h, b) - f(a,b) &amp;= h\left[\frac{f(a+h, b) - f(a,b)}{h}\right] \\
+    &amp;= h\left[\frac{\partial f}{\partial x}(a,b) + \varepsilon_2\right] \tag{2}
+\end{align*}
+where $\varepsilon_2 = \dfrac{f(a+h, b) - f(a,b)}{h} - \dfrac{\partial f}{\partial x}(a,b) \longrightarrow 0$ as $h \to 0$.</p>
+<p>$$\begin{aligned}
+    \therefore \Delta f &amp;= f(a+h, b+k) - f(a,b)\\
+    &amp;= f(a+h, b+k) - f(a+h, b) + f(a+h, b) - f(a,b)\\
+    &amp;= k\left[\frac{\partial f}{\partial y}(a,b) + \varepsilon_1\right] + h\left[\frac{\partial f}{\partial x}(a,b) + \varepsilon_2\right] \qquad [\text{By (1) \&amp; (2)}]\\
+    &amp;= h\frac{\partial f}{\partial x}(a,b) + k\frac{\partial f}{\partial y}(a,b) + h\varepsilon_2 + k\varepsilon_1
+\end{aligned}$$
+where $\varepsilon_1, \varepsilon_2 \to 0$ as $(h,k) \to (0,0)$.</p>
+<p>$\therefore f$ is differentiable at $(a,b)$.</p>
+<ul class="note-list custom-list"><li><strong>*</strong> Show directly and also using the theorem that $f(x,y) = x^2 + y^2$ is differentiable everywhere.</li></ul>
+<p><strong><u>Method–I</u></strong></p>
+<p>Let $(a,b)$ be any arbitrary point.</p>
+<p>Now for any point $(a+h, b+k)$ in a neighbourhood of $(a,b)$, we have
+$$\begin{aligned}
+    \Delta f &amp;= f(a+h, b+k) - f(a,b)\\
+    &amp;= (a+b)^2 + (b+k)^2 - (a^2 + b^2) \\
+    &amp;= h^2 + 2ha + k^2 + 2bk.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: typo in original: should be $(a+h)^2$]</span>
+Now, $\dfrac{\partial f}{\partial x} = 2x$ &amp; $\dfrac{\partial f}{\partial y} = 2y$.</p>
+<p>So, $\dfrac{\partial f}{\partial x}(a,b) = 2a$ &amp; $\dfrac{\partial f}{\partial y}(a,b) = 2b$.
+\[
+\therefore \Delta f = h\frac{\partial f}{\partial x}(a,b) + k\frac{\partial f}{\partial y}(a,b) + h\cdot h + k\cdot k.
+\]
+Now $h, k \to 0$ as $(h,k) \to (0,0)$.</p>
+<p>So, $f$ is differentiable at $(a,b)$.</p>
+<p>Since $(a,b)$ is arbitrary point, then $f$ is differentiable everywhere.</p>
+<p><strong><u>Method–II</u></strong></p>
+<p>$\dfrac{\partial f}{\partial x} = 2x$ &amp; $\dfrac{\partial f}{\partial y} = 2y$.</p>
+<p>So, $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ exist at $(a,b)$. Again $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$</p>
+<p>both are continuous at $(a,b)$. Then by the previous theorem we can say that $f$ is differentiable at $(a,b)$. Since $(a,b)$ is arbitrary point, so $f$ is differentiable everywhere.</p>
+<p><strong><u>Note:</u></strong> The conditions stated in the above theorem are sufficient but not necessary for differentiability.</p>
+<p>The following example shows that there may be function $f(x,y)$, which is differentiable at a given point, but neither $\dfrac{\partial f}{\partial x}$ nor $\dfrac{\partial f}{\partial y}$ is continuous at that point.</p>
+<p>Consider the function:
+\[
+f(x,y) = \begin{cases}
+    x^2\sin\dfrac{1}{x} + y^2\sin\dfrac{1}{y} &amp; \text{if } xy \neq 0 \\
+    x^2\sin\dfrac{1}{x} &amp; \text{if } x \neq 0,\, y = 0 \\
+    y^2\sin\dfrac{1}{y} &amp; \text{if } x = 0,\, y \neq 0 \\
+    0 &amp; \text{if } x = 0,\, y = 0.
+\end{cases}
+\]
+Now
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h}\\
+    &amp;= \lim_{h\to 0} \frac{h^2\sin\frac{1}{h} - 0}{h} = \lim_{h\to 0} h\sin\frac{1}{h} = 0
+\end{aligned}$$
+&amp;
+$$\begin{aligned}
+    \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k}\\
+    &amp;= \lim_{k\to 0} \frac{k^2\sin\frac{1}{k} - 0}{k} = \lim_{k\to 0} k\sin\frac{1}{k} = 0.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    \Delta f &amp;= f(0+h, 0+k) - f(0,0)\\
+    &amp;= h^2\sin\frac{1}{h} + k^2\sin\frac{1}{k} - 0\\
+    &amp;= h\frac{\partial f}{\partial x}(0,0) + k\frac{\partial f}{\partial y}(0,0) + \left(h\sin\frac{1}{h}\right)\cdot h + \left(k\sin\frac{1}{k}\right)\cdot k.
+\end{aligned}$$</p>
+<p>Now $\left(h\sin\dfrac{1}{h}\right)$ &amp; $\left(k\sin\dfrac{1}{k}\right)$ both tend to zero as $(h,k) \to (0,0)$.</p>
+<p>$\therefore f$ is differentiable at $(0,0)$.</p>
+<p>Now,
+\[
+\frac{\partial f}{\partial x} = \begin{cases} 2x\sin\dfrac{1}{x} - \cos\dfrac{1}{x}, &amp; x \neq 0 \\ 0, &amp; x = 0 \end{cases}
+\]
+&amp;
+\[
+\frac{\partial f}{\partial y} = \begin{cases} 2y\sin\dfrac{1}{y} - \cos\dfrac{1}{y}, &amp; y \neq 0 \\ 0, &amp; y = 0. \end{cases}
+\]
+Since $\lim_{x\to 0} \cos\dfrac{1}{x}$ &amp; $\lim_{y\to 0} \cos\dfrac{1}{y}$ does not exist, then $\lim_{x\to 0} \dfrac{\partial f}{\partial x}$ &amp; $\lim_{y\to 0} \dfrac{\partial f}{\partial y}$ does not exist. Then $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ are not continuous at $(0,0)$.</p>
+<p><strong><u>Ex:</u></strong> Using the previous theorem, show that the function defined below is differentiable at $(0,0)$.
+\[
+f(x,y) = \begin{cases} xy\cdot\dfrac{x^2-y^2}{x^2+y^2}, &amp; x^2+y^2 \neq 0 \\ 0, &amp; x^2+y^2 = 0. \end{cases}
+\]</p>
+<p><strong>Solution:</strong>
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h} = 0\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = 0.
+\end{aligned}$$</p>
+<p>Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x} &amp;= \frac{\partial}{\partial x}\left\{\frac{x^3y - xy^3}{x^2+y^2}\right\}\\
+    &amp;= \frac{(x^2+y^2)(3x^2y - y^3) - (x^3y - xy^3)\times 2x}{(x^2+y^2)^2}\\
+    &amp;= \frac{3x^4y + 3x^2y^3 - x^2y^3 - y^5 - 2x^4y + 2x^2y^3}{(x^2+y^2)^2}\\
+    &amp;= \frac{y(x^4 - y^4 + 4x^2y^2)}{(x^2+y^2)^2}.
+\end{aligned}$$
+\[
+\therefore \frac{\partial f}{\partial x} = \begin{cases} \dfrac{y(x^4 - y^4 + 4x^2y^2)}{(x^2+y^2)^2}, &amp; x^2+y^2 \neq 0 \\ 0, &amp; x^2+y^2 = 0. \end{cases}
+\]
+Now,
+\[
+\left|\frac{\partial f}{\partial x}(x,y) - \frac{\partial f}{\partial x}(0,0)\right| = \frac{|y|\,|x^4 - y^4 + 4x^2y^2|}{(x^2+y^2)^2}.
+\]
+$$\begin{aligned}
+    |-y^4 + x^4 + 4x^2y^2| &amp;= |x^4 + 4x^2y^2 + 4y^4 - 5y^4|\\
+    &amp;= |(x^2+2y^2)^2 - 5y^4|\\
+    &amp;\le (x^2+2y^2)^2 + 5y^4\\
+    &amp;\le (2x^2+2y^2)^2 + 5(y^2)^2\\
+    &amp;\le 4(x^2+y^2)^2 + 5(x^2+y^2)^2\\
+    &amp;= 9(x^2+y^2)^2.
+\end{aligned}$$
+\[
+\therefore \left|\frac{\partial f}{\partial x}(x,y) - \frac{\partial f}{\partial y}(0,0)\right|  \le \frac{|y|\cdot 9(x^2+y^2)^2}{(x^2+y^2)^2}
+\] <span class="ednote ednote-block">[Ed.: typo in original: should be $\frac{\partial f}{\partial x}(0,0)$]</span></p>
+<p>$$\begin{aligned}
+    &amp;= 9|y| \le 9\sqrt{x^2+y^2} \qquad \left[\because |y| \le \sqrt{x^2+y^2}\right]\\
+    &amp;&lt; \varepsilon
+\end{aligned}$$
+whenever $\sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \dfrac{\varepsilon}{9}$.</p>
+<p>So, $\dfrac{\partial f}{\partial x}$ is continuous at $(0,0)$. Therefore by sufficient condition for differentiability, $f$ is differentiable at $(0,0)$.</p>
+<p><strong><u>Ex:</u></strong> If
+\[
+f(x,y) = \begin{cases} xy\dfrac{x^2-y^2}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0), \end{cases}
+\]
+show that $\dfrac{\partial^2 f}{\partial x\,\partial y}(0,0) \neq \dfrac{\partial^2 f}{\partial y\,\partial x}(0,0)$.</p>
+<p><strong>Solution:</strong>
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(0,0) = \lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(h,0) - \frac{\partial f}{\partial y}(0,0)}{h}.
+\]
+Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial y}(h,0) &amp;= \lim_{k\to 0} \frac{f(h,k) - f(h,0)}{k}\\
+    &amp;= \lim_{k\to 0} \frac{hk\frac{h^2-k^2}{h^2+k^2} - 0}{k}\\
+    &amp;= \lim_{k\to 0} h\frac{h^2-k^2}{h^2+k^2} = h.
+\end{aligned}$$
+and
+\[
+\frac{\partial f}{\partial y}(0,0) = \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = 0.
+\]</p>
+<p>\[
+\therefore \frac{\partial^2 f}{\partial x\,\partial y}(0,0) = \lim_{h\to 0} \frac{k-0}{k}  = 1.
+\] <span class="ednote ednote-block">[Ed.: typo in original: should be $\frac{h-0}{h}$]</span>
+Again
+\[
+\frac{\partial^2 f}{\partial y\,\partial x}(0,0) = \lim_{k\to 0} \frac{\frac{\partial f}{\partial x}(0,k) - \frac{\partial f}{\partial x}(0,0)}{k}.
+\]
+Now,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,k) &amp;= \lim_{h\to 0} \frac{f(h,k) - f(0,0)}{h} \\
+    &amp;= \lim_{h\to 0} \frac{hk\frac{h^2-k^2}{h^2+k^2} - 0}{h}\\
+    &amp;= \lim_{h\to 0} k\frac{h^2-k^2}{h^2+k^2} = -k.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: typo in original: should be $f(0,k)$]</span>
+&amp;
+\[
+\frac{\partial f}{\partial x}(0,0) = \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h} = 0.
+\]
+\[
+\therefore \frac{\partial^2 f}{\partial y\,\partial x}(0,0) = \lim_{k\to 0} \frac{-k - 0}{k} = -1.
+\]
+\[
+\therefore \frac{\partial^2 f}{\partial x\,\partial y}(0,0) \neq \frac{\partial^2 f}{\partial y\,\partial x}(0,0).
+\]</p>
+        </section><section id="sufficient-condition-for-equality-of-dfrac-partial-2-f" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Sufficient Condition for equality of $\dfrac{\partial^2 f</span><a class="sec-link" href="#sufficient-condition-for-equality-of-dfrac-partial-2-f" aria-label="Link to this section">#</a></h3>
+          <p>{\partial x \partial y}$ and $\dfrac{\partial^2 f}{\partial y \partial x}$ at a point $(x,y)$.</p>
+        </section><section id="underline-schwarz-s-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title"><u>Schwarz's Theorem:</u></span><a class="sec-link" href="#underline-schwarz-s-theorem" aria-label="Link to this section">#</a></h3>
+          
+<p>Let $\dfrac{\partial f}{\partial x}$ exist finitely in some neighbourhood of a point $(a,b)$ and let $\dfrac{\partial^2 f}{\partial x\,\partial y}$ be continuous at $(a,b)$. Then $\dfrac{\partial^2 f}{\partial y\,\partial x}$ exists at $(a,b)$ and $\dfrac{\partial^2 f}{\partial y\,\partial x}(a,b) = \dfrac{\partial^2 f}{\partial x\,\partial y}(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> From the hypothesis of the theorem there exists a neighbourhood $N$ of $(a,b)$ at each point of which $\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}$ and $\dfrac{\partial^2 f}{\partial x\,\partial y}$ exist finitely. Let $(a+h, b+k)$ be a point of this neighbourhood. We now consider a function
+$$
+    \phi(y) = f(a+h, y) - f(a, y) \tag{1}
+$$
+for all $y$ belonging to closed interval $[b, b+k]$, then $\phi'(y) = \dfrac{\partial f}{\partial y}(a+h, y) - \dfrac{\partial f}{\partial y}(a, y)$ exists for all $y$ belonging to $[b, b+k]$. Then by Mean value theorem,
+\begin{align*}
+    \phi(b+k) - \phi(b) &amp;= k\,\phi'(b+\theta k) \qquad \text{where } 0 &lt; \theta &lt; 1 \\
+    &amp;= k\left[\frac{\partial f}{\partial y}(a+h, b+\theta k) - \frac{\partial f}{\partial y}(a, b+\theta k)\right]. \tag{2}
+\end{align*}
+Again since $\dfrac{\partial}{\partial x}\left[\dfrac{\partial f}{\partial y}(x, b+\theta k)\right]$ exists for all $x$ belonging to the closed <span class="ednote">[Ed.: original omits “interval”]</span> $[a, a+h]$, then by Mean value theorem,
+$$
+    \frac{\partial f}{\partial y}(a+h, b+\theta k) - \frac{\partial f}{\partial y}(a, b+\theta k) = h\,\frac{\partial^2 f}{\partial x\,\partial y}(a+\theta' h, b+\theta k) \qquad \text{where } 0 &lt; \theta' &lt; 1. \tag{3}
+$$
+From (1), (2) &amp; (3), we get
+\[
+[f(a+h, b+k) - f(a, b+k)] - [f(a+h, b) - f(a, b)] = kh\,\frac{\partial^2 f}{\partial x\,\partial y}(a+\theta' h, b+\theta k)
+\]</p>
+<p>$$
+    \implies \frac{1}{k}\left[\frac{f(a+h, b+k) - f(a, b+k)}{h} - \frac{f(a+h, b) - f(a, b)}{h}\right] = \frac{\partial^2 f}{\partial x\,\partial y}(a+\theta' h, b+\theta k). \tag{4}
+$$
+Now, by hypothesis
+$$\begin{aligned}
+    &amp;\lim_{h\to 0} \frac{f(a+h, b+k) - f(a, b+k)}{h} = \frac{\partial f}{\partial x}(a, b+k)\\
+    \text{\&amp;}\quad &amp;\lim_{h\to 0} \frac{f(a+h, b) - f(a, b)}{h} = \frac{\partial f}{\partial x}(a, b)
+\end{aligned}$$
+exist finitely.</p>
+<p>Hence the limit of the right hand side of (4) as $h \to 0$ exists and we have in the limit
+$$
+    \frac{1}{k}\left[\frac{\partial f}{\partial x}(a, b+k) - \frac{\partial f}{\partial x}(a, b)\right] = \lim_{h\to 0} \frac{\partial^2 f}{\partial x\,\partial y}(a+\theta' h, b+\theta k). \tag{5}
+$$
+By hypothesis, $\dfrac{\partial^2 f}{\partial x\,\partial y}$ is continuous at $(a,b)$ then the limit of the right hand side of (5) as $k \to 0$ is $\dfrac{\partial^2 f}{\partial x\,\partial y}(a,b)$, therefore from (5)
+\[
+\lim_{k\to 0} \frac{\frac{\partial f}{\partial x}(a, b+k) - \frac{\partial f}{\partial x}(a, b)}{k} = \frac{\partial^2 f}{\partial x\,\partial y}(a,b).
+\]
+Hence, $\dfrac{\partial^2 f}{\partial y\,\partial x}(a,b)$ exists and
+\[
+\frac{\partial^2 f}{\partial y\,\partial x}(a,b) = \frac{\partial^2 f}{\partial x\,\partial y}(a,b).
+\]</p>
+        </section><section id="underline-another-statement-of-schwarz-s-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title"><u>Another Statement of Schwarz's Theorem</u></span><a class="sec-link" href="#underline-another-statement-of-schwarz-s-theorem" aria-label="Link to this section">#</a></h3>
+          
+<p>Let $\dfrac{\partial f}{\partial y}$ exist in some neighbourhood of $(a,b)$ and let $\dfrac{\partial^2 f}{\partial y\,\partial x}$ be continuous at $(a,b)$. Then $\dfrac{\partial^2 f}{\partial x\,\partial y}$ exists at $(a,b)$ and $\dfrac{\partial^2 f}{\partial x\,\partial y}(a,b) = \dfrac{\partial^2 f}{\partial y\,\partial x}(a,b)$.</p>
+<p><strong><u>Proof:</u></strong> From the hypothesis of the theorem, there exists a neighbourhood $N$ of $(a,b)$ at each point of which $\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}$ &amp; $\dfrac{\partial^2 f}{\partial y\,\partial x}$ exist. Let $(a+h, b+k)$ be a point of this neighbourhood. Let us consider the function
+$$
+    \phi(x) = f(x, b+k) - f(x, b) \tag{1}
+$$
+for all $x$ belonging to the closed interval $[a, a+h]$. Then
+\[
+\phi'(x) = \frac{\partial f}{\partial x}(x, b+k) - \frac{\partial f}{\partial x}(x, b)
+\]
+exists for all $x$ belonging to the closed interval $[a, a+h]$. Then by Mean value theorem,
+\begin{align*}
+    \phi(a+h) - \phi(a) &amp;= h\,\phi'(a+\theta h) \qquad \text{where } 0 &lt; \theta &lt; 1 \\
+    &amp;= h\left[\frac{\partial f}{\partial x}(a+\theta h, b+k) - \frac{\partial f}{\partial x}(a+\theta h, b)\right]. \tag{2}
+\end{align*}
+Again since $\dfrac{\partial}{\partial y}\left[\dfrac{\partial f}{\partial x}(a+\theta h, y)\right]$ exists for all $y$ belonging to the closed interval $[b, b+k]$. Then again by Mean value theorem,
+$$
+    \frac{\partial f}{\partial x}(a+\theta h, b+k) - \frac{\partial f}{\partial x}(a+\theta h, b) = k\,\frac{\partial^2 f}{\partial y\,\partial x}(a+\theta h, b+\theta' k) \qquad \text{where } 0 &lt; \theta' &lt; 1. \tag{3}
+$$</p>
+<p>From (1), (2) &amp; (3), we get
+\[
+[f(a+h, b+k) - f(a+h, b)] - [f(a, b+k) - f(a, b)] = hk\,\frac{\partial^2 f}{\partial y\,\partial x}(a+\theta h, b+\theta' k)
+\]
+$$
+    \implies \frac{1}{h}\left[\frac{f(a+h, b+k) - f(a+h, b)}{k} - \frac{f(a, b+k) - f(a, b)}{k}\right] = \frac{\partial^2 f}{\partial y\,\partial x}(a+\theta h, b+\theta' k). \tag{4}
+$$
+Now, by hypothesis
+$$\begin{aligned}
+    \frac{\partial f}{\partial y}(a+h, b) &amp;= \lim_{k\to 0} \frac{f(a+h, b+k) - f(a+h, b)}{k}\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(a, b) &amp;= \lim_{k\to 0} \frac{f(a, b+k) - f(a, b)}{k}
+\end{aligned}$$
+exist finitely.</p>
+<p>Hence the limit of the right hand side of (4) as $k \to 0$ exists and we have in the limit,
+$$
+    \frac{1}{h}\left[\frac{\partial f}{\partial y}(a+h, b) - \frac{\partial f}{\partial y}(a, b)\right] = \lim_{k\to 0} \frac{\partial^2 f}{\partial y\,\partial x}(a+\theta h, b+\theta' k). \tag{5}
+$$
+By hypothesis, $\dfrac{\partial^2 f}{\partial y\,\partial x}$ is continuous at $(a,b)$, so the right hand side of (5) tends to the limit $\dfrac{\partial^2 f}{\partial y\,\partial x}(a,b)$ as $h \to 0$, therefore from (5)
+\[
+\lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(a+h, b) - \frac{\partial f}{\partial y}(a, b)}{h} = \frac{\partial^2 f}{\partial y\,\partial x}(a,b).
+\]
+Hence, $\dfrac{\partial^2 f}{\partial x\,\partial y}$ exists at $(a,b)$ and
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(a,b) = \frac{\partial^2 f}{\partial y\,\partial x}(a,b).
+\]</p>
+        </section><section id="underline-young-s-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title"><u>Young's Theorem:</u></span><a class="sec-link" href="#underline-young-s-theorem" aria-label="Link to this section">#</a></h3>
+          
+<p>If $\dfrac{\partial f}{\partial x}$ and $\dfrac{\partial f}{\partial y}$ both exist in some neighbourhood of a point $(a,b)$ and $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ are differentiable at $(a,b)$ then
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(a,b) = \frac{\partial^2 f}{\partial y\,\partial x}(a,b).
+\]</p>
+<p><strong><u>Proof:</u></strong> Since $\dfrac{\partial f}{\partial x}$ and $\dfrac{\partial f}{\partial y}$ are differentiable at $(a,b)$, so $\dfrac{\partial^2 f}{\partial x^2}(a,b)$, $\dfrac{\partial^2 f}{\partial x\,\partial y}(a,b)$, $\dfrac{\partial^2 f}{\partial y\,\partial x}(a,b)$ &amp; $\dfrac{\partial^2 f}{\partial y^2}(a,b)$ all exist finitely.</p>
+<p>There is a neighbourhood $N$ of $(a,b)$ at each point of which $\dfrac{\partial f}{\partial x}$ &amp; $\dfrac{\partial f}{\partial y}$ exist finitely. Then for any point $(a+h, b+h) \in N$, consider the function
+\[
+\phi(x) = f(x, b+h) - f(x, b)
+\]
+for all $x$ belongs to the closed interval $[a, a+h]$. Then by Mean value theorem,
+\begin{align*}
+    \phi(a+h) - \phi(a) &amp;= h\,\phi'(a+\theta h) \qquad \text{where } 0 &lt; \theta &lt; 1 \\
+    \implies [f(a+h, b+h) - f(a+h, b)] - [f(a, b+h) - f(a, b)] &amp;= h\left[\frac{\partial f}{\partial x}(a+\theta h, b+h) - \frac{\partial f}{\partial x}(a+\theta h, b)\right]. \tag{1}
+\end{align*}
+Similarly, consider the function
+\[
+\psi(y) = f(a+h, y) - f(a, y)
+\]
+for all $y$ belongs to the closed interval $[b, b+h]$. Then by mean value theorem,
+\[
+\psi(b+h) - \psi(b) = h\,\psi'(b+\theta' h) \qquad \text{where } 0 &lt; \theta' &lt; 1
+\]</p>
+<p>$$
+    \implies [f(a+h, b+h) - f(a, b+h)] - [f(a+h, b) - f(a, b)] = h\left[\frac{\partial f}{\partial y}(a+h, b+\theta' h) - \frac{\partial f}{\partial y}(a, b+\theta' h)\right]. \tag{2}
+$$
+Comparing (1) &amp; (2), we get
+\[
+\frac{\partial f}{\partial x}(a+\theta h, b+h) - \frac{\partial f}{\partial x}(a+\theta h, b) = \frac{\partial f}{\partial y}(a+h, b+\theta' h) - \frac{\partial f}{\partial y}(a, b+\theta' h).
+\]
+Since $\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}$ are differentiable at $(a,b)$ then for all sufficiently small $h$, above can be written as
+$$\begin{aligned}
+    &amp;\left[\frac{\partial f}{\partial x}(a,b) + \theta h\frac{\partial^2 f}{\partial x^2}(a,b) + h\frac{\partial^2 f}{\partial y\,\partial x}(a,b) + \varepsilon_1\theta h + \varepsilon_2 h\right] - \left[\frac{\partial f}{\partial x}(a,b) + \theta h\frac{\partial^2 f}{\partial x^2}(a,b) + \varepsilon_3\theta h\right]\\
+    &amp;\quad = \left[\frac{\partial f}{\partial y}(a,b) + h\frac{\partial^2 f}{\partial x\,\partial y}(a,b) + \theta' h\frac{\partial^2 f}{\partial y^2}(a,b) + \varepsilon_4 h + \varepsilon_5\theta' h\right] - \left[\frac{\partial f}{\partial y}(a,b) + \theta' h\frac{\partial^2 f}{\partial y^2}(a,b) + \varepsilon_6\theta' h\right]
+\end{aligned}$$
+where $\varepsilon_i \to 0$ as $h \to 0$ $\forall\,i = 1, 2, \dots, 6$.
+\[
+\implies \frac{\partial^2 f}{\partial y\,\partial x}(a,b) + \varepsilon_1\theta + \varepsilon_2 - \varepsilon_3\theta = \frac{\partial^2 f}{\partial x\,\partial y}(a,b) + \varepsilon_4 + \varepsilon_5\theta' - \varepsilon_6\theta'.
+\]
+Taking limit as $h \to 0$, we get
+\[
+\frac{\partial^2 f}{\partial y\,\partial x}(a,b) = \frac{\partial^2 f}{\partial x\,\partial y}(a,b).
+\]</p>
+<p><strong><u>Note:</u></strong> If the conditions of Young's or Schwarz's theorem are satisfied $\dfrac{\partial^2 f}{\partial x\,\partial y}$ equals to $\dfrac{\partial^2 f}{\partial y\,\partial x}$ at a point $(a,b)$, but if the conditions are not satisfied we cannot draw any conclusion regarding the equality of $\dfrac{\partial^2 f}{\partial x\,\partial y}$ &amp; $\dfrac{\partial^2 f}{\partial y\,\partial x}$ at $(a,b)$. They may or may not be equal. Thus the conditions are sufficient but not necessary.</p>
+<p><strong><u>Ex:</u></strong> Show that for the function:
+\[
+f(x,y) = \begin{cases} \dfrac{x^2y^2}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0), \end{cases}
+\]
+$\dfrac{\partial^2 f}{\partial x\,\partial y}(0,0) = \dfrac{\partial^2 f}{\partial y\,\partial x}(0,0)$, even though the conditions of Schwarz's theorem &amp; also of Young's theorem are not satisfied.</p>
+<p><strong>Solution:</strong>
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h} = \lim_{h\to 0} \frac{0 - 0}{h} = 0\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = \lim_{k\to 0} \frac{0 - 0}{k} = 0.
+\end{aligned}$$
+For $(x,y) \neq (0,0)$,
+\[
+\frac{\partial f}{\partial x}(x,y) = \frac{(x^2+y^2)\times 2xy^2 - x^2y^2\times 2x}{(x^2+y^2)^2}
+\]</p>
+<p>\[
+= \frac{2xy^4}{(x^2+y^2)^2}.
+\]
+For $(x,y) \neq (0,0)$,
+\[
+\frac{\partial f}{\partial y}(x,y) = \frac{2x^4y}{(x^2+y^2)^2}.
+\]
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial x\,\partial y}(0,0) &amp;= \lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(h,0) - \frac{\partial f}{\partial y}(0,0)}{h} = \lim_{h\to 0} \frac{0 - 0}{h} = 0\\
+    \text{\&amp;}\quad \frac{\partial^2 f}{\partial y\,\partial x}(0,0) &amp;= \lim_{k\to 0} \frac{\frac{\partial f}{\partial x}(0,k) - \frac{\partial f}{\partial x}(0,0)}{k} = \lim_{k\to 0} \frac{0 - 0}{k} = 0.
+\end{aligned}$$
+\[
+\therefore \frac{\partial^2 f}{\partial x\,\partial y}(0,0) = \frac{\partial^2 f}{\partial y\,\partial x}(0,0).
+\]
+Now for $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial y\,\partial x}(x,y) &amp;= \frac{(x^2+y^2)^2\,8xy^3 - 2xy^4\times 2(x^2+y^2)\times 2y}{(x^2+y^2)^4}\\
+    &amp;= \frac{8xy^3(x^2+y^2)(x^2+y^2-y^2)}{(x^2+y^2)^4}\\
+    &amp;= \frac{8x^3y^3}{(x^2+y^2)^3}.
+\end{aligned}$$
+Similarly for $(x,y) \neq (0,0)$,
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(x,y) = \frac{8x^3y^3}{(x^2+y^2)^3}.
+\]</p>
+<p>Now consider the path $y = mx$. Then along this path
+\[
+\frac{\partial^2 f}{\partial y\,\partial x}(x,y) = \frac{8\times x^3\times m^3x^3}{(x^2 + m^2x^2)^3} = \frac{8m^3}{(1+m^2)^3} \longrightarrow \frac{8m^3}{(1+m^2)^3} \quad \text{as } (x,y) \to (0,0).
+\]
+Then the limit has different values for different $m$.</p>
+<p>So, $\lim_{(x,y)\to(0,0)} \dfrac{\partial^2 f}{\partial y\,\partial x}(x,y)$ does not exist. Hence $\dfrac{\partial^2 f}{\partial y\,\partial x}$ is not continuous at $(0,0)$. Similarly $\dfrac{\partial^2 f}{\partial x\,\partial y}(x,y)$ is not continuous at $(0,0)$. Thus the conditions of Schwarz's theorem are not satisfied.</p>
+<p>Now we shall show that the conditions of Young's theorem are not satisfied.</p>
+<p>If possible suppose $\dfrac{\partial f}{\partial x}$ is differentiable at $(0,0)$, then we have
+$$
+    \frac{\partial f}{\partial x}(h,k) - \frac{\partial f}{\partial x}(0,0) = \frac{\partial^2 f}{\partial x^2}(0,0)h + \frac{\partial^2 f}{\partial y\,\partial x}(0,0)k + \varepsilon\sqrt{h^2+k^2} \tag{1}
+$$
+where $\varepsilon \to 0$ as $(h,k) \to (0,0)$.</p>
+<p>Now,
+\[
+\frac{\partial^2 f}{\partial x^2}(0,0) = \lim_{h\to 0} \frac{\frac{\partial f}{\partial x}(h,0) - \frac{\partial f}{\partial x}(0,0)}{h} = \lim_{h\to 0} \frac{0 - 0}{h} = 0.
+\]</p>
+<p>Now from (1), $\dfrac{2hk^4}{(h^2+k^2)^2} = \varepsilon\sqrt{h^2+k^2}$ where $\varepsilon \to 0$ as $(h,k) \to (0,0)$.</p>
+<p>Now,
+\[
+\varepsilon = \frac{2hk^4}{\sqrt{h^2+k^2}\,(h^2+k^2)^2}.
+\]
+Choose the path $k = mh$, then along this path
+\[
+\varepsilon = \frac{2hm^4h^4}{(h^2+m^2h^2)^{5/2}} = \frac{2m^4}{(1+m^2)^{5/2}} \longrightarrow \frac{2m^4}{(1+m^2)^{5/2}} \quad \text{as } (h,k) \to (0,0).
+\]
+So the limit has different values for different $m$.</p>
+<p>Then $\varepsilon \not\to 0$ as $(h,k) \to (0,0)$.</p>
+<p>Thus $\dfrac{\partial f}{\partial x}$ is not differentiable at $(0,0)$. Thus the conditions of Young's theorem are not satisfied. But $\dfrac{\partial^2 f}{\partial x\,\partial y}(0,0) = \dfrac{\partial^2 f}{\partial y\,\partial x}(0,0)$.</p>
+<p><strong><u>Ex:</u></strong> Show that the function
+\[
+f(x,y) = \begin{cases} xy\dfrac{x^2-y^2}{x^2+y^2}, &amp; (x,y) \neq (0,0) \\ 0, &amp; (x,y) = (0,0) \end{cases}
+\]
+does not satisfy the conditions of Schwarz's theorem &amp; $\dfrac{\partial^2 f}{\partial x\,\partial y}(0,0) \neq \dfrac{\partial^2 f}{\partial y\,\partial x}(0,0)$.</p>
+<p><strong>Solution:</strong>
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(0,0) &amp;= \lim_{h\to 0} \frac{f(h,0) - f(0,0)}{h} = \lim_{h\to 0} \frac{0 - 0}{h} = 0\\
+    \text{\&amp;}\quad \frac{\partial f}{\partial y}(0,0) &amp;= \lim_{k\to 0} \frac{f(0,k) - f(0,0)}{k} = \lim_{k\to 0} \frac{0 - 0}{k} = 0.
+\end{aligned}$$
+For $(x,y) \neq (0,0)$,
+$$\begin{aligned}
+    \frac{\partial f}{\partial x}(x,y) &amp;= \frac{\partial}{\partial x}\left\{xy\frac{x^2+y^2-2y^2}{x^2+y^2}\right\}\\
+    &amp;= \frac{\partial}{\partial x}\left(xy - \frac{2xy^3}{x^2+y^2}\right)\\
+    &amp;= y - \frac{(x^2+y^2)\cdot 2y^3 - 2xy^3\cdot 2x}{(x^2+y^2)^2}\\
+    &amp;= y - \frac{2y^5 - 2x^2y^3}{(x^2+y^2)^2}.
+\end{aligned}$$
+&amp;
+$$\begin{aligned}
+    \frac{\partial f}{\partial y}(x,y) &amp;= \frac{\partial}{\partial y}\left(xy - \frac{2xy^3}{x^2+y^2}\right)\\
+    &amp;= x - \frac{(x^2+y^2)\cdot 6xy^2 - 2xy^3\times 2y}{(x^2+y^2)^2}\\
+    &amp;= x - \frac{6x^3y^2 + 2xy^4}{(x^2+y^2)^2}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial x\,\partial y}(0,0) &amp;= \lim_{h\to 0} \frac{\frac{\partial f}{\partial y}(h,0) - \frac{\partial f}{\partial y}(0,0)}{h} = \lim_{h\to 0} \frac{h - 0}{h} = 1\\
+    \text{\&amp;}\quad \frac{\partial^2 f}{\partial y\,\partial x}(0,0) &amp;= \lim_{k\to 0} \frac{\frac{\partial f}{\partial x}(0,k) - \frac{\partial f}{\partial x}(0,0)}{k} = \lim_{k\to 0} \frac{-k - 0}{k} = -1.
+\end{aligned}$$
+For $(x,y) \neq (0,0)$,
+\[
+\frac{\partial^2 f}{\partial x\,\partial y}(x,y) = 1 - \frac{(x^2+y^2)^2(18x^2y^2 + 2y^4) - (6x^3y^2 + 2xy^4)\times 2(x^2+y^2)\times 2x}{(x^2+y^2)^4}
+\]</p>
+<p>$$\begin{aligned}
+    &amp;= 1 - \frac{y^2(x^2+y^2)[(x^2+y^2)(18x^2+2y^2) - 4x(6x^3+2xy^2)]}{(x^2+y^2)^4}\\
+    &amp;= 1 - \frac{y^2[18x^4 + 18x^2y^2 + 2x^2y^2 + 2y^4 - 24x^4 - 8x^2y^2]}{(x^2+y^2)^3}\\
+    &amp;= \frac{(x^2+y^2)^3 - y^2(2y^4 + 12x^2y^2 - 6x^4)}{(x^2+y^2)^3}\\
+    &amp;= \frac{x^6 + y^6 + 3x^4y^2 + 3x^2y^4 - 2y^6 - 12x^2y^4 + 6x^4y^2}{(x^2+y^2)^3}\\
+    &amp;= \frac{x^6 - y^6 + 9x^4y^2 - 9x^2y^4}{(x^2+y^2)^3}.
+\end{aligned}$$
+And,
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial y\,\partial x}(x,y) &amp;= 1 - \frac{(x^2+y^2)^2(10y^4 - 6x^2y^2) - (2y^5 - 2x^2y^3)\times 2(x^2+y^2)\times 2y}{(x^2+y^2)^4}\\
+    &amp;= 1 - \frac{(x^2+y^2)y^2[(x^2+y^2)(10y^2 - 6x^2) - (2y^3 - 2x^2y)4y]}{(x^2+y^2)^4}\\
+    &amp;= 1 - \frac{y^2[10x^2y^2 + 10y^4 - 6x^4 - 6x^2y^2 - 8y^4 + 8x^2y^2]}{(x^2+y^2)^3}\\
+    &amp;= 1 - \frac{y^2(2y^4 - 6x^4 + 12x^2y^2)}{(x^2+y^2)^3}\\
+    &amp;= \frac{x^6 - y^6 + 9x^4y^2 - 9x^2y^4}{(x^2+y^2)^3}.
+\end{aligned}$$</p>
+<p>Consider the path $y = mx$, then along this path
+$$\begin{aligned}
+    \frac{\partial^2 f}{\partial x\,\partial y}(x,y) &amp;= \frac{x^6 - m^6x^6 + 9m^2x^6 - 9m^4x^6}{x^6(1+m^2)^3}\\
+    &amp;= \frac{1 - m^6 + 9m^2 - 9m^4}{(1+m^2)^3} \quad \text{as } (x,y) \to (0,0).
+\end{aligned}$$
+Then the limit has different values for different $m$.</p>
+<p>So, $\lim_{(x,y)\to(0,0)} \dfrac{\partial^2 f}{\partial x\,\partial y}(x,y)$ does not exist.</p>
+<p>Hence, $\dfrac{\partial^2 f}{\partial x\,\partial y}$ is not continuous at $(0,0)$.</p>
+<p>Similarly, $\dfrac{\partial^2 f}{\partial y\,\partial x}$ is not continuous at $(0,0)$.</p>
+<p>So, the conditions of Schwarz's theorem are not satisfied.</p>
+        </section>

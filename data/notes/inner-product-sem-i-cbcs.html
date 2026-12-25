@@ -1,0 +1,521 @@
+<section id="orthogonality-and-least-squares" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Orthogonality and Least Squares</span><a class="sec-link" href="#orthogonality-and-least-squares" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="the-inner-product-or-dot-product" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">The Inner Product (or Dot Product)</span><a class="sec-link" href="#the-inner-product-or-dot-product" aria-label="Link to this section">#</a></h3>
+          <p>If $u$ and $v$ are vectors in $\mathbb{R}^n$, then we regard $u$ and $v$ as $n \times 1$ matrices. The transpose $u^T$ is a $1 \times n$ matrix and the matrix product $u^T v$ is a $1 \times 1$ matrix, which we write as a single real number (a scalar) without brackets. The number $u^T v$ is called the <strong>inner product</strong> of $u$ and $v$, and it is written as $u \cdot v$.</p>
+<p>\[
+u = \begin{bmatrix} u_1 \\ \vdots \\ u_n \end{bmatrix}, \qquad
+v = \begin{bmatrix} v_1 \\ \vdots \\ v_n \end{bmatrix}
+\]
+then the inner product of $u$ and $v$ is,
+\[
+\begin{bmatrix} u_1 &amp; u_2 &amp; \cdots &amp; u_n \end{bmatrix}
+\begin{bmatrix} v_1 \\ \vdots \\ v_n \end{bmatrix}
+= u_1 v_1 + \cdots + u_n v_n.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Compute $u \cdot v$ and $v \cdot u$ for
+\[
+u = \begin{pmatrix} 2 \\ -5 \\ -1 \end{pmatrix}
+\quad \text{and} \quad
+v = \begin{pmatrix} 3 \\ 2 \\ -3 \end{pmatrix}.
+\]
+<strong>Solution:</strong>
+$$\begin{aligned}
+u \cdot v &amp;= u^T v = \begin{pmatrix} 2 &amp; -5 &amp; -1 \end{pmatrix} \begin{pmatrix} 3 \\ 2 \\ -3 \end{pmatrix} = 6 - 10 + 3 = -1, \\
+v \cdot u &amp;= \begin{pmatrix} 3 &amp; 2 &amp; -3 \end{pmatrix} \begin{pmatrix} 2 \\ -5 \\ -1 \end{pmatrix} = 6 - 10 + 3 = -1.
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $u, v, w$ be vectors in $\mathbb{R}^n$, and let $c$ be a scalar. Then
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $u \cdot v = v \cdot u$</li><li><strong>(b)</strong> $(u + v) \cdot w = u \cdot w + v \cdot w$</li><li><strong>(c)</strong> $(cu) \cdot v = c(u \cdot v) = u \cdot (cv)$</li><li><strong>(d)</strong> $u \cdot u \ge 0$, and $u \cdot u = 0$ if and only if $u = 0$.</li></ol></div>
+        </section><section id="the-length-of-a-vector" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">The Length of a Vector</span><a class="sec-link" href="#the-length-of-a-vector" aria-label="Link to this section">#</a></h3>
+          <p>If $v \in \mathbb{R}^n$, with entries $v_1, \dots, v_n$, then the square root of $v \cdot v$ is defined because $v \cdot v$ is non-negative.</p>
+<p>The <strong>length (or norm)</strong> of $v$ is the non-negative scalar $\|v\|$ defined by
+\[
+\|v\| = \sqrt{v \cdot v} = \sqrt{v_1^2 + \cdots + v_n^2}.
+\]</p>
+        </section><section id="distance-between-two-vectors-in-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Distance Between Two Vectors in $\mathbb{R</span><a class="sec-link" href="#distance-between-two-vectors-in-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^n$</p>
+<p>Distance between $u$ and $v$, denoted by $\operatorname{dist}(u, v)$, is defined by
+\[
+\operatorname{dist}(u, v) = \|u - v\| = \sqrt{(u - v) \cdot (u - v)}.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Compute the distance between the vectors $u = (7, 1)$ and $v = (3, 2)$.
+
+<strong>Solution:</strong>
+$$\begin{aligned}
+u - v &amp;= \begin{pmatrix} 7 \\ 1 \end{pmatrix} - \begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} 4 \\ -1 \end{pmatrix}, \\
+\|u - v\| &amp;= \sqrt{4^2 + (-1)^2} = \sqrt{17}.
+\end{aligned}$$</div>
+        </section><section id="orthogonal-vectors" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Orthogonal Vectors</span><a class="sec-link" href="#orthogonal-vectors" aria-label="Link to this section">#</a></h3>
+          <p>If two vectors $u$ and $v$ are perpendicular, then the distance between $u$ and $v$ and the distance between $u$ and $(-v)$ are the same.</p>
+<figure class="note-fig"><img src="/notes/svg/inner-product-sem-i-cbcs_fig1.svg" alt="Figure 1 in Inner Product" width="138" height="177" loading="lazy" decoding="async"></figure><p>i.e.,
+$$\begin{aligned}
+\|u - v\| &amp;= \|u - (-v)\| \\
+\implies \|u - v\|^2 &amp;= \|u + v\|^2 \\
+\implies (u - v) \cdot (u - v) &amp;= (u + v) \cdot (u + v) \\
+\implies u \cdot (u - v) - v \cdot (u - v) &amp;= u \cdot (u + v) + v \cdot (u + v) \\
+\implies \|u\|^2 - 2\, u \cdot v + \|v\|^2 &amp;= \|u\|^2 + 2\, u \cdot v + \|v\|^2 \\
+\implies 4\, u \cdot v &amp;= 0 \\
+\implies u \cdot v &amp;= 0.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Definition.</strong> Two vectors $u$ and $v$ are said to be <strong>orthogonal</strong> to each other if $u \cdot v = 0$.</div>
+<div class="thm-box"><strong>Theorem (Pythagorean Theorem).</strong> Two vectors $u$ and $v$ are orthogonal to each other if and only if
+\[
+\|u + v\|^2 = \|u\|^2 + \|v\|^2.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We know, if two vectors $u$ and $v$ are orthogonal then $u \cdot v = 0$.
+
+Now,
+$$\begin{aligned}
+\|u + v\|^2 &amp;= \|u\|^2 + 2\, u \cdot v + \|v\|^2 \\
+            &amp;= \|u\|^2 + \|v\|^2.
+\end{aligned}$$
+Again, suppose $\|u + v\|^2 = \|u\|^2 + \|v\|^2$. Then
+$$\begin{aligned}
+\|u\|^2 + \|v\|^2 + 2\, u \cdot v &amp;= \|u\|^2 + \|v\|^2 \\
+\implies 2\, u \cdot v &amp;= 0 \\
+\implies u \cdot v &amp;= 0.
+\end{aligned}$$
+Therefore, $u$ and $v$ are orthogonal. <span class="qed">□</span></div>
+        </section><section id="orthogonal-complements" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Orthogonal Complements</span><a class="sec-link" href="#orthogonal-complements" aria-label="Link to this section">#</a></h3>
+          <p>Let $W \subset \mathbb{R}^n$. Then $x \in \mathbb{R}^n$ is said to be orthogonal to $W$ if $x$ is orthogonal to every vector in $W$.</p>
+<p>The set of all vectors $x$ that are orthogonal to every vector in $W$ is called the <strong>orthogonal complement</strong> of $W$, which is denoted by $W^\perp$ (“$W$-perp”).</p>
+<p>i.e.,
+\[
+W^\perp = \{ x \in \mathbb{R}^n : x \cdot v = 0,\; \forall\, v \in W \}.
+\]</p>
+<p>Then:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $x$ is in $W^\perp$ if and only if $x$ is orthogonal to every vector in $W$.</li><li><strong>(ii)</strong> $W^\perp$ is a subspace of $\mathbb{R}^n$.</li></ol>
+<div class="thm-box"><strong>Theorem.</strong> Let $A$ be an $m \times n$ matrix. Then the orthogonal complement of the row space of $A$ is the null space of $A$, and the orthogonal complement of the column space of $A$ is the null space of $A^T$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $A$ be an $m \times n$ matrix. If any vector $x \in \mathbb{R}^n$ is in $\operatorname{Nul}(A)$, then
+$$\begin{aligned}
+Ax &amp;= 0 \\
+\implies \begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
+a_{21} &amp; \cdots &amp; \cdots &amp; a_{2n} \\
+\vdots &amp; &amp; &amp; \vdots \\
+a_{m1} &amp; \cdots &amp; \cdots &amp; a_{mn}
+\end{pmatrix}
+\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}
+&amp;= \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{pmatrix} \\
+\implies \begin{pmatrix}
+a_{11} x_1 + a_{12} x_2 + \cdots + a_{1n} x_n \\
+a_{21} x_1 + a_{22} x_2 + \cdots + a_{2n} x_n \\
+\vdots \\
+a_{m1} x_1 + a_{m2} x_2 + \cdots + a_{mn} x_n
+\end{pmatrix}
+&amp;= \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{pmatrix}.
+\end{aligned}$$
+Then $x$ is orthogonal to each row of $A$.
+
+Again, since the rows of $A$ span the row space of $A$, then $x$ is orthogonal to $\operatorname{Row}(A)$, i.e., $x \in (\operatorname{Row}(A))^\perp$.
+
+Again, if $x \in (\operatorname{Row}(A))^\perp$, then $x$ is orthogonal to each row of $A$. Hence $Ax = 0$, i.e., $x \in \operatorname{Nul}(A)$.
+
+So,
+\[
+\operatorname{Nul}(A) = (\operatorname{Row}(A))^\perp.
+\]
+Again we know that $\operatorname{Row}(A^T) = \operatorname{Col}(A)$. Therefore,
+$$\begin{aligned}
+\operatorname{Nul}(A^T) &amp;= (\operatorname{Row}(A^T))^\perp \\
+\implies \operatorname{Nul}(A^T) &amp;= (\operatorname{Col}(A))^\perp \\
+\implies (\operatorname{Col}(A))^\perp &amp;= \operatorname{Nul}(A^T). 
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="orthogonal-sets" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Orthogonal Sets</span><a class="sec-link" href="#orthogonal-sets" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> A set of vectors $\{u_1, \dots, u_p\}$ of $\mathbb{R}^n$ is said to be <strong>orthogonal</strong> if $u_i \cdot u_j = 0$ for all $1 \le i, j \le p$ and $i \neq j$.</div>
+<div class="thm-box"><strong>Example.</strong> Show that $\{u_1, u_2, u_3\}$ is an orthogonal set, where
+\[
+u_1 = \begin{pmatrix} 3 \\ 1 \\ 1 \end{pmatrix}, \qquad
+u_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}, \qquad
+u_3 = \begin{pmatrix} -\frac{1}{2} \\ -2 \\ \frac{7}{2} \end{pmatrix}.
+\]
+<strong>Solution:</strong>
+$$\begin{aligned}
+u_1 \cdot u_2 &amp;= \begin{bmatrix} 3 &amp; 1 &amp; 1 \end{bmatrix} \begin{bmatrix} -1 \\ 2 \\ 1 \end{bmatrix} = -3 + 2 + 1 = 0, \\
+u_2 \cdot u_3 &amp;= \begin{bmatrix} -1 &amp; 2 &amp; 1 \end{bmatrix} \begin{bmatrix} -\frac{1}{2} \\ -2 \\ \frac{7}{2} \end{bmatrix} = \frac{1}{2} - 4 + \frac{7}{2} = 0, \\
+u_3 \cdot u_1 &amp;= \begin{bmatrix} -\frac{1}{2} &amp; -2 &amp; \frac{7}{2} \end{bmatrix} \begin{bmatrix} 3 \\ 1 \\ 1 \end{bmatrix} = -\frac{3}{2} - 2 + \frac{7}{2} = 0.
+\end{aligned}$$
+Since $u_1 \cdot u_2 = u_2 \cdot u_3 = u_3 \cdot u_1 = 0$, so $\{u_1, u_2, u_3\}$ is an orthogonal set.</div>
+<div class="thm-box"><strong>Theorem.</strong> If $S = \{u_1, u_2, \dots, u_p\}$ in $\mathbb{R}^n$ is an orthogonal set <em>(of nonzero vectors)</em>, then $S$ is linearly independent and hence is a basis for the subspace spanned by $S$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let
+\[
+c_1 u_1 + c_2 u_2 + \cdots + c_p u_p = 0,
+\]
+where $c_1, \dots, c_p \in \mathbb{R}$. We have to show that $c_1 = c_2 = \cdots = c_p = 0$.
+
+Now,
+$$\begin{aligned}
+c_1 u_1 + c_2 u_2 + \cdots + c_p u_p &amp;= 0 \\
+\implies u_1 \cdot (c_1 u_1 + c_2 u_2 + \cdots + c_p u_p) &amp;= 0 \cdot u_1 \\
+\implies c_1 (u_1 \cdot u_1) + c_2 (u_1 \cdot u_2) + \cdots + c_p (u_1 \cdot u_p) &amp;= 0 \\
+\implies c_1 \|u_1\|^2 &amp;= 0 \qquad \text{[since $S$ is an orthogonal set]} \\
+\implies c_1 &amp;= 0 \qquad \text{[since $u_1 \neq 0$]}.
+\end{aligned}$$
+Continuing with the same process, we can obtain
+\[
+c_2 = \cdots = c_p = 0.
+\]
+$\therefore\; S$ is linearly independent.
+
+Now since $S$ is linearly independent, then it is a basis for the subspace spanned by $S$. <span class="qed">□</span></div>
+        </section><section id="orthogonal-basis" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Orthogonal Basis</span><a class="sec-link" href="#orthogonal-basis" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> A set $S$ is said to be an <strong>orthogonal basis</strong> for a subspace $W$ of $\mathbb{R}^n$ if $S$ is a basis for $W$ which is also an orthogonal set.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $S = \{u_1, \dots, u_p\}$ be an orthogonal basis for a subspace $W$ of $\mathbb{R}^n$. Let $y \in W$,
+\[
+y = c_1 u_1 + \cdots + c_p u_p.
+\]
+Then
+\[
+c_j = \frac{y \cdot u_j}{u_j \cdot u_j} \qquad \text{where } j = 1, 2, \dots, p.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+\[
+y = c_1 u_1 + c_2 u_2 + \cdots + c_p u_p.
+\]
+Taking the inner product with $u_j$:
+$$\begin{aligned}
+y \cdot u_j &amp;= u_j \cdot (c_1 u_1 + \cdots + c_p u_p) \\
+            &amp;= c_j (u_j \cdot u_j) \qquad \text{[since $S$ is an orthogonal set]}.
+\end{aligned}$$
+Therefore,
+\[
+c_j = \frac{y \cdot u_j}{u_j \cdot u_j} \qquad \text{for } j = 1, 2, \dots, p. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $S = \{u_1, u_2, u_3\}$ and $y \in \operatorname{span}(S)$, where
+\[
+u_1 = \begin{pmatrix} 3 \\ 1 \\ 1 \end{pmatrix}, \qquad
+u_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}, \qquad
+u_3 = \begin{pmatrix} -\frac{1}{2} \\ -2 \\ \frac{7}{2} \end{pmatrix}, \qquad
+y = \begin{pmatrix} 6 \\ 1 \\ -8 \end{pmatrix}.
+\]
+Express the vector $y$ as a linear combination of the vectors in $S$.
+
+<strong>Solution:</strong>
+Let $y = c_1 u_1 + c_2 u_2 + c_3 u_3$. Since $S$ is an orthogonal basis, then:
+$$\begin{aligned}
+c_1 &amp;= \frac{y \cdot u_1}{u_1 \cdot u_1}
+     = \frac{\begin{bmatrix} 6 &amp; 1 &amp; -8 \end{bmatrix} \begin{bmatrix} 3 \\ 1 \\ 1 \end{bmatrix}}{9 + 1 + 1}
+     = \frac{18 + 1 - 8}{11} = \frac{11}{11} = 1, \\[6pt]
+c_2 &amp;= \frac{y \cdot u_2}{u_2 \cdot u_2}
+     = \frac{\begin{bmatrix} 6 &amp; 1 &amp; -8 \end{bmatrix} \begin{bmatrix} -1 \\ 2 \\ 1 \end{bmatrix}}{1 + 4 + 1}
+     = \frac{-6 + 2 - 8}{6} = -2, \\[6pt]
+c_3 &amp;= \frac{y \cdot u_3}{u_3 \cdot u_3}
+     = \frac{\begin{bmatrix} 6 &amp; 1 &amp; -8 \end{bmatrix} \begin{bmatrix} -\frac{1}{2} \\ -2 \\ \frac{7}{2} \end{bmatrix}}{\frac{1}{4} + 4 + \frac{49}{4}}
+     = \frac{-3 - 2 - 28}{\frac{66}{4}}
+     = \frac{-33 \times 4}{66} = -2.
+\end{aligned}$$
+\[
+\therefore\; y = u_1 - 2u_2 - 2u_3.
+\]</div>
+        </section><section id="orthonormal-set" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Orthonormal Set</span><a class="sec-link" href="#orthonormal-set" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> An orthogonal set of unit vectors in $\mathbb{R}^n$ is called an <strong>orthonormal set</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> Determine whether $\{u_1, u_2, u_3\}$ is an orthonormal set or not, where
+\[
+u_1 = \begin{pmatrix} 3 \\ 1 \\ 1 \end{pmatrix}, \qquad
+u_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}, \qquad
+u_3 = \begin{pmatrix} -\frac{1}{2} \\ -2 \\ \frac{7}{2} \end{pmatrix}.
+\]
+<strong>Solution:</strong>
+\[
+\|u_1\| = \sqrt{9 + 1 + 1} = \sqrt{11}.
+\]
+So, $\{u_1, u_2, u_3\}$ is not an orthonormal set.</div>
+        </section><section id="angles-in-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Angles in $\mathbb{R</span><a class="sec-link" href="#angles-in-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^2$ and $\mathbb{R}^3$</p>
+<p>If $u$ and $v$ are two vectors and $\theta$ is the angle between $u$ and $v$, then
+\[
+u \cdot v = \|u\| \|v\| \cos\theta.
+\]</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span>  
+
+
+<figure class="note-fig"><img src="/notes/svg/inner-product-sem-i-cbcs_fig2.svg" alt="Figure 2 in Inner Product" width="160" height="105" loading="lazy" decoding="async"></figure><span class="boxed">
+<strong>Formula:</strong> If $AB, BC, CA$ are three sides of a triangle and $AB = a$, $BC = b$, $CA = c$, and the angle between $AB$ and $CA$ is $\theta$, then
+\[
+\cos\theta = \frac{a^2 + c^2 - b^2}{2ac}.
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/inner-product-sem-i-cbcs_fig3.svg" alt="Figure 3 in Inner Product" width="119" height="81" loading="lazy" decoding="async"></figure></span>
+
+
+
+
+
+
+
+By the Law of Cosines,
+$$\begin{aligned}
+\cos\theta &amp;= \frac{\|u\|^2 + \|v\|^2 - \|u - v\|^2}{2\|u\|\|v\|} \\
+           &amp;= \frac{\|u\|^2 + \|v\|^2 - (u - v) \cdot (u - v)}{2\|u\|\|v\|} \\
+           &amp;= \frac{\|u\|^2 + \|v\|^2 - \bigl[u \cdot (u - v) - v \cdot (u - v)\bigr]}{2\|u\|\|v\|} \\
+           &amp;= \frac{\|u\|^2 + \|v\|^2 - \|u\|^2 + u \cdot v + v \cdot u - \|v\|^2}{2\|u\|\|v\|} \\
+           &amp;= \frac{2\, u \cdot v}{2\|u\|\|v\|}.
+\end{aligned}$$
+\[
+\implies u \cdot v = \|u\| \|v\| \cos\theta. 
+\] <span class="qed">□</span></div>
+        </section><section id="normalization" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Normalization</span><a class="sec-link" href="#normalization" aria-label="Link to this section">#</a></h3>
+          <p>If $u$ is a (nonzero) vector in $\mathbb{R}^n$, then a vector $v$ is defined as
+\[
+v = \frac{u}{\|u\|}.
+\]
+Then $\|v\| = 1$, and $v$ is called a <strong>unit vector</strong>.</p>
+        </section><section id="orthonormal-basis" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.11</span> <span class="sec-title">Orthonormal Basis</span><a class="sec-link" href="#orthonormal-basis" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> A set of vectors $S$ is said to be an <strong>orthonormal basis</strong> for a subspace $W$ of $\mathbb{R}^n$ if $S$ is a basis for $W$ that is also an orthonormal set.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $A$ be an $m \times n$ matrix. Then $A$ has orthonormal columns if and only if $A^T A = I_n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $A = \begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_n \end{bmatrix}$, where $a_1, \dots, a_n \in \mathbb{R}^m$.
+
+To simplify the proof, let $n = 3$. Then
+\[
+A = \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix}, \qquad
+A^T = \begin{bmatrix} a_1^T \\ a_2^T \\ a_3^T \end{bmatrix}.
+\]
+Now,
+$$\begin{aligned}
+A^T A &amp;= \begin{bmatrix} a_1^T \\ a_2^T \\ a_3^T \end{bmatrix} \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix} \\
+      &amp;= \begin{bmatrix}
+           a_1^T a_1 &amp; a_1^T a_2 &amp; a_1^T a_3 \\
+           a_2^T a_1 &amp; a_2^T a_2 &amp; a_2^T a_3 \\
+           a_3^T a_1 &amp; a_3^T a_2 &amp; a_3^T a_3
+         \end{bmatrix} \\
+      &amp;= \begin{bmatrix}
+           a_1 \cdot a_1 &amp; a_1 \cdot a_2 &amp; a_1 \cdot a_3 \\
+           a_2 \cdot a_1 &amp; a_2 \cdot a_2 &amp; a_2 \cdot a_3 \\
+           a_3 \cdot a_1 &amp; a_3 \cdot a_2 &amp; a_3 \cdot a_3
+         \end{bmatrix} \\
+      &amp;= I_3 \quad \text{if and only if } \{a_1, a_2, a_3\} \text{ is an orthonormal set.} 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $A$ be an $m \times n$ matrix with orthonormal columns and $x, y \in \mathbb{R}^n$. Then
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $\|Ax\| = \|x\|$</li><li><strong>(b)</strong> $(Ax) \cdot (Ay) = x \cdot y$</li><li><strong>(c)</strong> $(Ax) \cdot (Ay) = 0$ iff $x \cdot y = 0$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $A$ is an $m \times n$ matrix with orthonormal columns. So, $A^T A = I_n$.
+
+<strong>(a)</strong>
+$$\begin{aligned}
+\|Ax\| &amp;= \sqrt{(Ax) \cdot (Ax)} \\
+       &amp;= \sqrt{(Ax)^T Ax} \\
+       &amp;= \sqrt{x^T A^T A x} \\
+       &amp;= \sqrt{x^T (A^T A) x} = \sqrt{x^T (I_n x)} = \sqrt{x^T x} = \sqrt{x \cdot x} = \|x\|.
+\end{aligned}$$
+
+<strong>(b)</strong>
+$$\begin{aligned}
+(Ax) \cdot (Ay) &amp;= (Ax)^T Ay \\
+                &amp;= x^T A^T A y \\
+                &amp;= x^T (A^T A) y = x^T (I_n y) = x^T y = x \cdot y.
+\end{aligned}$$
+
+<strong>(c)</strong> If $x \cdot y = 0$, then $(Ax) \cdot (Ay) = x \cdot y = 0$. (Conversely, if $(Ax)\cdot(Ay) = 0$, then by (b), $x\cdot y = 0$.) <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> <strong>Note:</strong>
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $T : \mathbb{R}^n \to \mathbb{R}^m$ (given by $T(x) = Ax$) is a linear transformation which preserves the length of vectors.</li><li><strong>(ii)</strong> $T : \mathbb{R}^n \to \mathbb{R}^m$ is a linear transformation which maps orthogonal vectors to orthogonal vectors, i.e., $T$ preserves the orthogonality of vectors.</li></ol></div>
+<div class="thm-box"><strong>Example.</strong> Check the orthonormality of the columns of the matrix
+\[
+A = \begin{pmatrix}
+\frac{1}{\sqrt{2}} &amp; \frac{2}{3} \\
+\frac{1}{\sqrt{2}} &amp; -\frac{2}{3} \\
+0 &amp; \frac{1}{3}
+\end{pmatrix}.
+\]
+<strong>Solution:</strong>
+\[
+A^T A = \begin{pmatrix}
+\frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\
+\frac{2}{3} &amp; -\frac{2}{3} &amp; \frac{1}{3}
+\end{pmatrix}
+\begin{pmatrix}
+\frac{1}{\sqrt{2}} &amp; \frac{2}{3} \\
+\frac{1}{\sqrt{2}} &amp; -\frac{2}{3} \\
+0 &amp; \frac{1}{3}
+\end{pmatrix}
+= \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = I_2.
+\]
+$\therefore$ The columns of $A$ form an orthonormal set.</div>
+        </section><section id="orthogonal-matrix" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.12</span> <span class="sec-title">Orthogonal Matrix</span><a class="sec-link" href="#orthogonal-matrix" aria-label="Link to this section">#</a></h3>
+          <p>A matrix $A$ is said to be an <strong>orthogonal matrix</strong> if $A$ is a square invertible matrix such that $A^{-1} = A^T$.</p>
+        </section><section id="orthogonal-projection" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.13</span> <span class="sec-title">Orthogonal Projection</span><a class="sec-link" href="#orthogonal-projection" aria-label="Link to this section">#</a></h3>
+          <p>Let $u \in \mathbb{R}^n$ (with $u \neq 0$). Then any vector $y \in \mathbb{R}^n$ can be written as the sum of two vectors, one a scalar multiple of $u$ and the other orthogonal to $u$; i.e.,
+\[
+y = \hat{y} + z,
+\]
+where $\hat{y} = \alpha u$, $\alpha \in \mathbb{R}$, and $z$ is orthogonal to $u$.</p>
+<figure class="note-fig"><img src="/notes/svg/inner-product-sem-i-cbcs_fig4.svg" alt="Figure 4 in Inner Product" width="193" height="118" loading="lazy" decoding="async"></figure><p>Now,
+$$\begin{aligned}
+y = \hat{y} + z &amp;\implies z = y - \hat{y} = y - \alpha u, \\
+z \cdot u &amp;= (y - \alpha u) \cdot u = y \cdot u - \alpha\, u \cdot u.
+\end{aligned}$$
+$z$ is orthogonal to $u$ if and only if $z \cdot u = 0$,
+\[
+\implies y \cdot u - \alpha\, u \cdot u = 0 \implies \alpha = \frac{y \cdot u}{u \cdot u}.
+\]
+So,
+\[
+\hat{y} = \frac{y \cdot u}{u \cdot u}\, u.
+\]
+The vector $\hat{y}$ is called the <strong>orthogonal projection of $y$ onto the line $L$ spanned by $u$</strong>, and $z$ is called the <strong>component of $y$ orthogonal to $L$</strong>. i.e.,
+\[
+\hat{y} = \operatorname{proj}_L y = \frac{y \cdot u}{u \cdot u}\, u.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Let $y = \begin{pmatrix} 7 \\ 6 \end{pmatrix}$ and $u = \begin{pmatrix} 4 \\ 2 \end{pmatrix}$. Find the orthogonal projection of $y$ onto $u$. Then write $y$ as the sum of two vectors, one in $\operatorname{span}\{u\}$ and the other one orthogonal to $u$.
+
+<strong>Solution:</strong>
+The orthogonal projection of $y$ onto $u$ is
+\[
+\hat{y} = \frac{y \cdot u}{u \cdot u}\, u
+        = \frac{\begin{bmatrix} 7 &amp; 6 \end{bmatrix} \begin{bmatrix} 4 \\ 2 \end{bmatrix}}{16 + 4} \begin{bmatrix} 4 \\ 2 \end{bmatrix}
+        = \frac{40}{20} \begin{bmatrix} 4 \\ 2 \end{bmatrix}
+        = \begin{bmatrix} 8 \\ 4 \end{bmatrix}.
+\]
+And
+\[
+z = y - \hat{y} = \begin{bmatrix} 7 \\ 6 \end{bmatrix} - \begin{bmatrix} 8 \\ 4 \end{bmatrix} = \begin{bmatrix} -1 \\ 2 \end{bmatrix}.
+\]
+Therefore,
+\[
+y = \hat{y} + z = \begin{bmatrix} 8 \\ 4 \end{bmatrix} + \begin{bmatrix} -1 \\ 2 \end{bmatrix}.
+\]</div>
+<p> 
+Let $W$ be any subspace of $\mathbb{R}^n$. Then any vector $y \in \mathbb{R}^n$ can be written as $y = z_1 + z_2$, where $z_1 \in W$ and $z_2 \in W^\perp$, i.e., $z_2$ is orthogonal to $W$.</p>
+<figure class="note-fig"><img src="/notes/svg/inner-product-sem-i-cbcs_fig5.svg" alt="Figure 5 in Inner Product" width="165" height="103" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Example.</strong> Let $\{u_1, u_2, \dots, u_5\}$ be an orthogonal basis for the vector space $\mathbb{R}^5$. Let $W = \operatorname{span}\{u_1, u_2, u_3\}$ and $y \in \mathbb{R}^5$. Write $y$ as the sum of two vectors, $z_1$ in $W$ and $z_2$ in $W^\perp$.
+
+<strong>Solution:</strong>
+Since $y \in \mathbb{R}^5$, we can write
+\[
+y = c_1 u_1 + c_2 u_2 + \cdots + c_5 u_5.
+\]
+Let
+\[
+z_1 = c_1 u_1 + c_2 u_2 + c_3 u_3 \quad \text{and} \quad z_2 = c_4 u_4 + c_5 u_5.
+\]
+Then $y = z_1 + z_2$, and $z_1 = c_1 u_1 + c_2 u_2 + c_3 u_3 \in W$.
+
+Now,
+\[
+z_2 \cdot u_1 = (c_4 u_4 + c_5 u_5) \cdot u_1 = c_4 (u_4 \cdot u_1) + c_5 (u_5 \cdot u_1) = 0.
+\]
+Similarly, $z_2 \cdot u_2 = 0$ and $z_2 \cdot u_3 = 0$.
+
+So, $z_2$ is orthogonal to $W$, i.e., $z_2 \in W^\perp$.
+
+$\therefore\; y = z_1 + z_2$, where $z_1 \in W$ and $z_2 \in W^\perp$.</div>
+<div class="thm-box"><strong>Theorem (The Orthogonal Decomposition Theorem).</strong> Let $W$ be a subspace of $\mathbb{R}^n$. Then each vector $y \in \mathbb{R}^n$ can be written uniquely in the form
+$$
+y = \hat{y} + z \tag{1}
+$$
+where $\hat{y}$ is in $W$ and $z$ is in $W^\perp$. In fact, if $\{u_1, u_2, \dots, u_p\}$ is any orthogonal basis for $W$, then
+$$
+\hat{y} = \frac{y \cdot u_1}{u_1 \cdot u_1}\, u_1 + \cdots + \frac{y \cdot u_p}{u_p \cdot u_p}\, u_p \tag{2}
+$$
+and $z = y - \hat{y}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{u_1, \dots, u_p\}$ be an orthogonal basis for $W$, and define $\hat{y}$ by (2). So, $\hat{y}$ is in $W$ since $\hat{y}$ is a linear combination of $u_1, \dots, u_p$. From (1), $z = y - \hat{y}$.
+
+Now,
+$$\begin{aligned}
+z \cdot u_1 &amp;= (y - \hat{y}) \cdot u_1 = y \cdot u_1 - \hat{y} \cdot u_1 \\
+            &amp;= y \cdot u_1 - \left(\frac{y \cdot u_1}{u_1 \cdot u_1}\, u_1 + \cdots + \frac{y \cdot u_p}{u_p \cdot u_p}\, u_p\right) \cdot u_1 \\
+            &amp;= y \cdot u_1 - \frac{y \cdot u_1}{u_1 \cdot u_1}\, (u_1 \cdot u_1) \\
+            &amp;= 0 \qquad \text{[since $\{u_1, \dots, u_p\}$ is an orthogonal basis]}.
+\end{aligned}$$
+Thus $z$ is orthogonal to $u_1$. Similarly, $z$ is orthogonal to every vector in $W$, i.e., $z$ is orthogonal to $W$.
+
+So, $y = \hat{y} + z$ where $\hat{y} \in W$ and $z \in W^\perp$.
+
+To prove that the decomposition is unique, suppose $y$ also can be written in the form
+\[
+y = \hat{y}_1 + z_1 \qquad (\hat{y}_1 \in W,\; z_1 \in W^\perp).
+\]
+Then $y = \hat{y}_1 + z_1 = \hat{y} + z$,
+$$
+\implies \hat{y} - \hat{y}_1 = z_1 - z. \tag{3}
+$$
+This implies $\hat{y} - \hat{y}_1 \in W$ and $\hat{y} - \hat{y}_1 \in W^\perp$.
+
+Hence,
+$$\begin{aligned}
+(\hat{y} - \hat{y}_1) \cdot (\hat{y} - \hat{y}_1) &amp;= 0 \\
+\implies \hat{y} - \hat{y}_1 &amp;= 0 \\
+\implies \hat{y} &amp;= \hat{y}_1.
+\end{aligned}$$
+From (3), $z_1 - z = \hat{y} - \hat{y}_1 = 0 \implies z_1 - z = 0 \implies z_1 = z$.
+
+So, $y \in \mathbb{R}^n$ can be written uniquely in the form $y = \hat{y} + z$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let
+\[
+u_1 = \begin{pmatrix} 2 \\ 5 \\ -1 \end{pmatrix}, \qquad
+u_2 = \begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}, \qquad
+y = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}.
+\]
+$\{u_1, u_2\}$ is an orthogonal basis for $W = \operatorname{span}\{u_1, u_2\}$. Write $y$ as the sum of a vector in $W$ and a vector orthogonal to $W$.
+
+<strong>Solution:</strong>
+The orthogonal projection of $y$ onto the subspace $W$ is
+$$\begin{aligned}
+\hat{y} &amp;= \frac{y \cdot u_1}{u_1 \cdot u_1}\, u_1 + \frac{y \cdot u_2}{u_2 \cdot u_2}\, u_2 \\
+        &amp;= \frac{9}{30} \begin{pmatrix} 2 \\ 5 \\ -1 \end{pmatrix}
+           + \frac{3}{6} \begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix} \\
+        &amp;= \begin{pmatrix} \frac{3}{5} \\ \frac{3}{2} \\ -\frac{3}{10} \end{pmatrix}
+           + \begin{pmatrix} -1 \\ \frac{1}{2} \\ \frac{1}{2} \end{pmatrix} \\
+        &amp;= \begin{pmatrix} -\frac{2}{5} \\ 2 \\ \frac{1}{5} \end{pmatrix}.
+\end{aligned}$$
+Also,
+\[
+z = y - \hat{y}
+  = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}
+    - \begin{pmatrix} -\frac{2}{5} \\ 2 \\ \frac{1}{5} \end{pmatrix}
+  = \begin{pmatrix} \frac{7}{5} \\ 0 \\ \frac{14}{5} \end{pmatrix}.
+\]
+$\therefore\; z$ is in $W^\perp$ since $z$ is orthogonal to $u_1$ and $u_2$. Hence,
+\[
+y = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}
+  = \begin{pmatrix} -\frac{2}{5} \\ 2 \\ \frac{1}{5} \end{pmatrix}
+    + \begin{pmatrix} \frac{7}{5} \\ 0 \\ \frac{14}{5} \end{pmatrix}.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> Let $W = \operatorname{span}\{u_1, u_2\}$, where
+\[
+u_1 = \begin{pmatrix} 3 \\ 6 \\ 0 \end{pmatrix} \quad \text{and} \quad u_2 = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}.
+\]
+Construct an orthogonal basis $\{v_1, v_2\}$ for $W$.
+
+<strong>Solution:</strong>
+Let $v_1 = u_1$ and $W_1 = \operatorname{span}\{u_1\} \subset W$.
+
+Then,
+\[
+\hat{u}_2 = \operatorname{proj}_{W_1} u_2
+          = \frac{u_2 \cdot u_1}{u_1 \cdot u_1}\, u_1
+          = \frac{15}{45} \begin{pmatrix} 3 \\ 6 \\ 0 \end{pmatrix}
+          = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}.
+\]
+Now,
+\[
+v_2 = u_2 - \hat{u}_2
+    = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix} - \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}
+    = \begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}.
+\]
+Now, $v_1$ and $v_2$ are orthogonal to each other. So, $\{v_1, v_2\}$ is an orthogonal set.
+
+Now, $v_2 = u_2 - \hat{u}_2 = u_2 - \alpha u_1$, where $\alpha \in \mathbb{R}$. i.e., $\operatorname{span}\{u_1, u_2\} = \operatorname{span}\{v_1, v_2\} = W$.
+
+So, $\{v_1, v_2\}$ is an orthogonal basis for $W$.</div>
+        </section>

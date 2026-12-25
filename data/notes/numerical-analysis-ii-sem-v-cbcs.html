@@ -1,0 +1,429 @@
+<section id="preliminaries-and-isolation-of-roots" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Preliminaries and Isolation of Roots</span><a class="sec-link" href="#preliminaries-and-isolation-of-roots" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="algebraic-and-transcendental-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Algebraic and Transcendental Equations</span><a class="sec-link" href="#algebraic-and-transcendental-equations" aria-label="Link to this section">#</a></h3>
+          <p>For an equation $f(x) = 0$:</p>
+<ul class="note-list"><li>If $f(x)$ is a polynomial, then $f(x) = 0$ is an <strong>algebraic equation</strong>.</li><li>If $f(x)$ is a transcendental function (involving exponential, logarithmic, or trigonometric functions), then $f(x) = 0$ is a <strong>transcendental equation</strong>.</li></ul>
+<div class="thm-box"><strong>Definition (Root / Zero).</strong> A number $\alpha$ is said to be a <strong>root</strong> or <strong>zero</strong> of $f(x) = 0$ if $f(\alpha) = 0$.</div>
+<div class="thm-box"><strong>Definition (Multiplicity of a Root).</strong> A number $\alpha$ is said to be a <strong>root of multiplicity $m$</strong> of $f(x) = 0$ if
+\[
+  f(x) = (x - \alpha)^m q(x) \qquad \text{where } q(\alpha) \neq 0,
+\]
+or equivalently,
+\[
+  f(\alpha) = f'(\alpha) = \cdots = f^{(m-1)}(\alpha) = 0 \qquad \text{but} \qquad f^{(m)}(\alpha) \neq 0.
+\]</div>
+<p><strong>Standing Assumptions:</strong> Throughout our discussion, the following assumptions are required:</p>
+<ol class="note-list"><li>The function $f(x)$ is continuous and continuously differentiable up to a sufficient number of times.</li><li>$f(x) = 0$ has no multiple root, i.e., if $\alpha$ is a real root of $f(x) = 0$, then $f(\alpha) = 0$ but $f'(\alpha) \neq 0$.</li><li>The equation has only isolated roots.</li></ol>
+        </section><section id="key-steps-to-approximate-a-root-of-fx0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Key Steps to Approximate a Root of $f(x) = 0$</span><a class="sec-link" href="#key-steps-to-approximate-a-root-of-fx0" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Initial Guess (Isolating the Root):</strong> Finding the smallest possible interval $[a, b]$ containing one and only one root of $f(x) = 0$. This gives a rough value of the root, called the <em>location</em> or <em>crude approximation</em> of the root.</li><li><strong>Refinement:</strong> Improving the value of the approximate root to the specified degree of accuracy.</li></ol>
+<div class="thm-box"><strong>Theorem (Fundamental Theorem of Algebra).</strong> Every algebraic equation has at least one root (in $\mathbb{C}$). This does <em>not</em> hold in general for a transcendental equation.</div>
+<p>For example, for transcendental equations:</p>
+<ul class="note-list"><li>$x - e^x = 0 \implies$ no real root.</li><li>$2x - e^{-x} = 0 \implies$ unique real root.</li><li>$\sin x - 3\cos x = 0 \implies$ infinitely many real roots.</li></ul>
+<div class="thm-box"><strong>Theorem.</strong> An algebraic equation of degree $n$ has exactly $n$ roots (counting multiplicities in $\mathbb{C}$).</div>
+<div class="thm-box"><strong>Theorem (Sign-Change Theorems).</strong> Let $f$ be continuous on $[a, b]$:
+
+
+<ol class="note-list"><li>If $f(a)$ and $f(b)$ are of opposite signs, then there is an odd number (at least one) of real roots of $f(x) = 0$ between $a$ and $b$.</li><li>If $f(a)$ and $f(b)$ are of the same sign, then there is either no real root or an even number of real roots between $a$ and $b$.</li></ol></div>
+        </section><section id="methods-for-isolating-roots" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Methods for Isolating Roots</span><a class="sec-link" href="#methods-for-isolating-roots" aria-label="Link to this section">#</a></h3>
+          <p>Two standard methods are used to find the location of roots:</p>
+<ol class="note-list"><li><strong>Graphical Method</strong></li><li><strong>Tabulation Method</strong></li></ol>
+<h4 class="note-h4">Graphical Method</h4>
+<ul class="note-list"><li>Plot $y = f(x)$ and read off its $x$-intercepts. For example, for $f(x) = x^2 + 2x - 1 = 0$, rewriting $y + 2 = (x + 1)^2$ gives a parabola crossing the $x$-axis near $x \approx 0.43$ and $x \approx -2.4$ (exact roots $-1 \pm \sqrt{2} \approx 0.414, -2.414$).</li><li>Alternatively, rewrite $f(x) = 0$ as $f_1(x) = f_2(x)$ and find intersections of $y = f_1(x)$ and $y = f_2(x)$. For example, $e^{-x} - \sin x = 0 \iff e^{-x} = \sin x$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/numerical-analysis-ii-sem-v-cbcs_fig1.svg" alt="Figure 1 in Numerical Analysis II" width="585" height="237" loading="lazy" decoding="async"></figure><h4 class="note-h4">Tabulation Method</h4><p>
+This method is based on <strong>Bolzano's Theorem</strong>, which states that if $f(x)$ is continuous on $[a, b]$ and $f(a)\cdot f(b) &lt; 0$, then there is at least one real root $\alpha$ of $f(x) = 0$ such that $a &lt; \alpha &lt; b$.</p>
+<p>Suppose $\alpha \in [a_0, b_0] \subseteq [a, b]$. Choose step length $h = 1$ and evaluate $f$ at
+\[
+  a_0,\; a_0 + h,\; a_0 + 2h,\; \dots,\; a_0 + rh,\; a_0 + (r+1)h,\; \dots,\; a_0 + nh = b_0.
+\]
+If $f(a_0 + rh)\cdot f(a_0 + (r+1)h) &lt; 0$, then $\alpha \in [a_1, b_1] = [a_0 + rh,\, a_0 + (r+1)h] \subseteq [a_0, b_0]$.
+Next, subdivide $[a_1, b_1]$ with step $h/10$:
+\[
+  a_1,\; a_1 + \frac{h}{10},\; a_1 + \frac{2h}{10},\; \dots,\; a_1 + \frac{sh}{10},\; a_1 + \frac{(s+1)h}{10},\; \dots,\; b_1.
+\]
+If $f\!\left(a_1 + \frac{sh}{10}\right)\cdot f\!\left(a_1 + \frac{(s+1)h}{10}\right) &lt; 0$, then $\alpha \in [a_2, b_2] = \left[a_1 + \frac{sh}{10},\, a_1 + \frac{(s+1)h}{10}\right]$, and so on.</p>
+<div class="thm-box"><strong>Example.</strong> Isolate the root of $2x - \log_{10} x = 7$, i.e., $f(x) = 2x - \log_{10} x - 7 = 0$.</div>
+<p><strong>Solution.</strong></p>
+<p><em>Table 1 (step length $1$):</em></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th></tr><tr><td>$f(x)$</td><td>$-5$</td><td>$-3.30$</td><td>$-1.48$</td><td>$+0.40$</td></tr></table></div>
+<p>Since $f(3)\cdot f(4) &lt; 0$, the root $\alpha$ lies in $(3, 4)$.</p>
+<p><em>Table 2 (starting with $3$, step length $0.1$):</em></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$3.0$</th><th>$3.1$</th><th>$3.2$</th><th>$3.3$</th><th>$3.4$</th><th>$3.5$</th><th>$3.6$</th><th>$3.7$</th><th>$3.8$</th></tr><tr><td>$f(x)$</td><td>$-1.48$</td><td>$-1.29$</td><td>$-1.11$</td><td>$-0.92$</td><td>$-0.73$</td><td>$-0.54$</td><td>$-0.36$</td><td>$-0.17$</td><td>$+0.20$</td></tr></table></div>
+<div class="thm-box"><strong>Remark.</strong> At $x = 3.8$, $2(3.8) - \log_{10}(3.8) - 7 \approx +0.020$ (the handwritten table writes $+0.20$).</div>
+<p>Since $f(3.7)\cdot f(3.8) &lt; 0$, $\alpha$ lies in $(3.7, 3.8)$.</p>
+<p><em>Table 3 (starting with $3.7$, step length $0.01$):</em></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$3.70$</th><th>$3.71$</th><th>$3.72$</th><th>$3.73$</th><th>$3.74$</th><th>$3.75$</th><th>$3.76$</th><th>$3.77$</th><th>$3.78$</th><th>$3.79$</th></tr><tr><td>$f(x)$</td><td>$-0.17$</td><td>$-0.15$</td><td>$-0.13$</td><td>$-0.11$</td><td>$-0.09$</td><td>$-0.07$</td><td>$-0.06$</td><td>$-0.04$</td><td>$-0.02$</td><td>$1.36 \times 10^{-3}$</td></tr></table></div>
+<p>Since $f(3.78)\cdot f(3.79) &lt; 0$, $\alpha$ lies in the interval $(3.78, 3.79)$.</p>
+        </section><section id="iterative-methods-and-order-of-convergence" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Iterative Methods and Order of Convergence</span><a class="sec-link" href="#iterative-methods-and-order-of-convergence" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Iterative Process / Iterative Method).</strong> A mathematical formula is repeatedly applied under similar conditions to generate a sequence of numbers which are successive approximations to the solution of the problem. The successive approximations obtained by a numerical technique are called <strong>iterates</strong>, and methods based on successive approximation are called <strong>iterative methods</strong>.</div>
+<div class="thm-box"><strong>Definition (Rate / Order of Convergence).</strong> An iterative method yielding iterates $x_0, x_1, \dots, x_n, \dots$ with errors $e_n = x_n - \alpha$ is said to have <strong>order (rate) of convergence $p$</strong> if $p \ge 1$ is the largest positive real number such that
+\[
+  \lim_{n\to\infty} \left|\frac{e_{n+1}}{e_n^p}\right| = \lambda &gt; 0,
+\]
+where $\lambda$ is a positive constant called the <strong>asymptotic error constant</strong>.
+
+
+<ul class="note-list"><li>If $p = 1$, the convergence is <strong>linear</strong>.</li><li>If $p = 2$, the convergence is <strong>quadratic</strong>.</li></ul></div>
+        </section><section id="bisection-method-bracketing-bolzano-s-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Bisection Method (Bracketing / Bolzano's Method)</span><a class="sec-link" href="#bisection-method-bracketing-bolzano-s-method" aria-label="Link to this section">#</a></h2>
+          <p>Suppose $f(a) &lt; 0$ and $f(b) &gt; 0$ so that $\alpha \in [a, b]$. Set $a_0 = a, b_0 = b$ and compute the midpoint
+\[
+  c = \frac{1}{2}(a + b).
+\]
+If $f(c) &gt; 0$, then $f(a)f(c) &lt; 0$, so $\alpha \in [a, c] = [a_1, b_1]$ where $a_1 = a, b_1 = c$. Next compute $c_1 = \frac{a_1 + b_1}{2}$ and repeat.</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-analysis-ii-sem-v-cbcs_fig2.svg" alt="Figure 2 in Numerical Analysis II" width="273" height="186" loading="lazy" decoding="async"></figure><p>After $1, 2, \dots, n$ bisections, the interval lengths satisfy:
+\[
+  b_1 - a_1 = \frac{1}{2}(b_0 - a_0), \qquad
+  b_2 - a_2 = \frac{1}{2^2}(b_0 - a_0), \qquad \dots, \qquad
+  b_n - a_n = \frac{1}{2^n}(b_0 - a_0).
+\]</p>
+        </section><section id="convergence-of-the-bisection-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Convergence of the Bisection Method</span><a class="sec-link" href="#convergence-of-the-bisection-method" aria-label="Link to this section">#</a></h3>
+          <p>Let $x_1$ be the first approximation to the root $\alpha$ of $f(x) = 0$. Writing $\alpha = x_1 \pm e_1$, we have $|e_1| &lt; \frac{1}{2}(b - a)$. In the 2nd step, $|e_2| &lt; \frac{1}{2^2}(b - a)$, and in general,
+\[
+  |e_n| &lt; \frac{1}{2^n}(b - a).
+\]
+Hence $\lim_{n\to\infty} e_n = 0 \implies \lim_{n\to\infty} x_n = \alpha$.
+Furthermore, on average (for the error bound),
+\[
+  \left|\frac{e_{n+1}}{e_n}\right| \le \frac{1}{2} \quad (p = 1),
+\]
+so the bisection method <strong>converges linearly</strong> with asymptotic error constant $\lambda \le \frac{1}{2}$.</p>
+        </section><section id="number-of-steps-iterations-required" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Number of Steps / Iterations Required</span><a class="sec-link" href="#number-of-steps-iterations-required" aria-label="Link to this section">#</a></h3>
+          <p>To achieve $|x_n - \alpha| &lt; \varepsilon$, it suffices that
+\[
+  |x_n - \alpha| &lt; \frac{1}{2^n}(b - a) &lt; \varepsilon
+  \implies \frac{b - a}{2^n} &lt; \varepsilon
+  \implies \log(b - a) - n\log 2 &lt; \log \varepsilon
+  \implies n &gt; \frac{\log(b - a) - \log \varepsilon}{\log 2}.
+\]
+Thus the required number of iterations is
+\[
+  n = \left\lfloor \frac{\log(b - a) - \log \varepsilon}{\log 2} \right\rfloor + 1.
+\]</p>
+        </section><section id="worked-example" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Worked Example</span><a class="sec-link" href="#worked-example" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Compute the root of $e^x - 3x = 0$ correct to two decimal places between $1$ and $2$ using the bisection method.</div>
+<p><strong>Solution.</strong> Let $f(x) = e^x - 3x$. Note $f(1) = e - 3 \approx -0.2817 &lt; 0$ and $f(2) = e^2 - 6 \approx +1.3891 &gt; 0$.</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$n$</th><th>$a_n$</th><th>$b_n$</th><th>$x_{n+1} = \dfrac{a_n + b_n}{2}$</th><th>$f(x_{n+1})$</th></tr><tr><td>0</td><td>$1$</td><td>$2$</td><td>$x_1 = 1.5$</td><td>$-0.0183$</td></tr><tr><td>1</td><td>$1.5$</td><td>$2$</td><td>$x_2 = 1.75$</td><td>$+0.5046$</td></tr><tr><td>2</td><td>$1.5$</td><td>$1.75$</td><td>$x_3 = 1.625$</td><td>$+0.2034$</td></tr><tr><td>3</td><td>$1.5$</td><td>$1.625$</td><td>$x_4 = 1.5625$</td><td>$+0.0832$</td></tr><tr><td>4</td><td>$1.5$</td><td>$1.5625$</td><td>$x_5 = 1.53125$</td><td>$+0.0302$</td></tr><tr><td>5</td><td>$1.5$</td><td>$1.53125$</td><td>$x_6 = 1.515625$</td><td>$+5.3966 \times 10^{-3}$</td></tr><tr><td>6</td><td>$1.5$</td><td>$1.515625$</td><td>$x_7 = 1.5078125$</td><td>$-6.5981 \times 10^{-3}$</td></tr><tr><td>7</td><td>$1.5078125$</td><td>$1.515625$</td><td>$x_8 = 1.51171875$</td><td>$-6.3845 \times 10^{-4}$</td></tr></table></div>
+<p>Therefore, the root correct to two decimal places is $\alpha = 1.51$.</p>
+        </section><section id="advantages-and-disadvantages" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Advantages and Disadvantages</span><a class="sec-link" href="#advantages-and-disadvantages" aria-label="Link to this section">#</a></h3>
+          <p><strong>Advantages:</strong></p>
+<ol class="note-list"><li>The process is simple and easy to understand.</li><li>This iterative process converges surely (guaranteed convergence).</li><li>The iterative process is straightforward.</li></ol>
+<p><strong>Disadvantages:</strong></p>
+<ol class="note-list"><li>Since the convergence of the bisection method is linear, this method is slow to converge.</li></ol>
+        </section><section id="regula-falsi-method-method-of-false-position" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Regula-Falsi Method (Method of False Position)</span><a class="sec-link" href="#regula-falsi-method-method-of-false-position" aria-label="Link to this section">#</a></h2>
+          <p>The Regula-Falsi method closely resembles the bisection method: we start with $x_0, x_1$ such that $f(x_0)f(x_1) &lt; 0$.</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-analysis-ii-sem-v-cbcs_fig3.svg" alt="Figure 3 in Numerical Analysis II" width="242" height="218" loading="lazy" decoding="async"></figure><p>The equation of the straight line (chord) joining $(x_0, f(x_0))$ and $(x_1, f(x_1))$ is
+\[
+  \frac{y - f(x_0)}{x - x_0} = \frac{f(x_0) - f(x_1)}{x_0 - x_1}.
+\]
+Since the chord meets the $x$-axis at $y = 0$:
+\[
+  \frac{-f(x_0)}{x - x_0} = \frac{f(x_0) - f(x_1)}{x_0 - x_1}
+  \implies -f(x_0)(x_0 - x_1) = (x - x_0)\bigl[f(x_0) - f(x_1)\bigr]
+  \implies x = x_0 - \frac{f(x_0)(x_1 - x_0)}{f(x_1) - f(x_0)}.
+\]
+Thus, if $f(x_0)f(x_2) &lt; 0$, the successive approximations keeping $x_0$ fixed are:
+$$\begin{aligned}
+  x_2 &amp;= x_0 - \frac{f(x_0)}{f(x_1) - f(x_0)}(x_1 - x_0), \\
+  x_3 &amp;= x_0 - \frac{f(x_0)}{f(x_2) - f(x_0)}(x_2 - x_0), \\
+  &amp;\;\;\vdots \\
+  x_{n+1} &amp;= x_0 - \frac{f(x_0)}{f(x_n) - f(x_0)}(x_n - x_0).
+\end{aligned}$$</p>
+        </section><section id="worked-example-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Worked Example</span><a class="sec-link" href="#worked-example-2" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Find a real root of $f(x) = x^3 - 5x + 1 = 0$ lying in $(0, 1)$. Perform $4$ iterations of the Regula-Falsi method to obtain the root.</div>
+<p><strong>Solution.</strong> Here $x_0 = 0, x_1 = 1$, $f(0) = 1 &gt; 0$, $f(1) = -3 &lt; 0$.
+$$\begin{aligned}
+  x_2 &amp;= 0 - \frac{f(0)}{f(1) - f(0)}(1 - 0) = 0 - \frac{1}{-3 - 1}(1) = \frac{1}{4} = 0.25, \\
+  x_3 &amp;= 0 - \frac{f(0)}{f(0.25) - f(0)}(0.25 - 0) = -\frac{1 \times 0.25}{-1.234375} = 0.202532, \\
+  x_4 &amp;= 0 - \frac{f(0)}{f(0.202532) - f(0)}(0.202532 - 0) = -\frac{1 \times 0.202532}{-1.004352297} = 0.201654, \\
+  x_5 &amp;= 0 - \frac{f(0)}{f(0.201654) - f(0)}(0.201654 - 0) = -\frac{0.201654}{-1.000069874} = 0.20164.
+\end{aligned}$$</p>
+        </section><section id="convergence-of-the-regula-falsi-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Convergence of the Regula-Falsi Method</span><a class="sec-link" href="#convergence-of-the-regula-falsi-method" aria-label="Link to this section">#</a></h3>
+          <p>Consider
+$$
+  x_{n+1} = x_0 - \frac{f(x_0)}{f(x_n) - f(x_0)}(x_n - x_0). 
+$$
+Let $\alpha$ be the root of $f(x) = 0$ ($f(\alpha) = 0$) and let $e_n = x_n - \alpha$, so $x_n = e_n + \alpha$. Substituting into <span class="eqref">(rf)</span> and expanding by Taylor's series around $\alpha$:
+$$\begin{aligned}
+  e_{n+1} + \alpha &amp;= e_0 + \alpha - \frac{(e_n - e_0)f(e_0 + \alpha)}{f(e_n + \alpha) - f(e_0 + \alpha)} \\
+  \implies e_{n+1} &amp;= e_0 - \frac{(e_n - e_0)\bigl[f(\alpha) + e_0 f'(\alpha) + \frac{e_0^2}{2!}f''(\alpha) + \cdots\bigr]}{\bigl[f(\alpha) + e_n f'(\alpha) + \frac{e_n^2}{2!}f''(\alpha) + \cdots\bigr] - \bigl[f(\alpha) + e_0 f'(\alpha) + \frac{e_0^2}{2!}f''(\alpha) + \cdots\bigr]}.
+\end{aligned}$$
+Since $f(\alpha) = 0$:
+$$\begin{aligned}
+  e_{n+1}
+  &amp;= e_0 - \frac{(e_n - e_0)\bigl[e_0 f'(\alpha) + \frac{e_0^2}{2}f''(\alpha) + \cdots\bigr]}{(e_n - e_0)f'(\alpha) + \frac{e_n^2 - e_0^2}{2}f''(\alpha) + \cdots} \\
+  &amp;= e_0 - \left[e_0 + \frac{e_0^2}{2}\frac{f''(\alpha)}{f'(\alpha)} + \cdots\right]\left[1 + \frac{1}{2}(e_n + e_0)\frac{f''(\alpha)}{f'(\alpha)} + \cdots\right]^{-1} \\
+  &amp;= \frac{1}{2}\frac{f''(\alpha)}{f'(\alpha)}e_n e_0 + \text{higher-order terms involving } e_n \text{ and } e_0.
+\end{aligned}$$
+Hence
+\[
+  \lim_{n\to\infty}\left|\frac{e_{n+1}}{e_n}\right| = \left|\frac{1}{2}\frac{f''(\alpha)}{f'(\alpha)}(x_0 - \alpha)\right|.
+\]
+Therefore, the <strong>order of convergence is $1$ (linear)</strong>, with asymptotic error constant $\left|\dfrac{1}{2}\dfrac{f''(\alpha)}{f'(\alpha)}(x_0 - \alpha)\right|$.</p>
+        </section><section id="advantages-and-disadvantages-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Advantages and Disadvantages</span><a class="sec-link" href="#advantages-and-disadvantages-2" aria-label="Link to this section">#</a></h3>
+          <p><strong>Advantages:</strong></p>
+<ol class="note-list"><li>Like the bisection method, this method is simple and easy to understand.</li><li>This iterative method is straightforward.</li></ol>
+<p><strong>Disadvantages:</strong></p>
+<ol class="note-list"><li>Like the bisection method, this method has order of convergence $1$.</li><li>This method is slow to converge.</li></ol>
+        </section><section id="newton-raphson-method-tangent-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Newton–Raphson Method (Tangent Method)</span><a class="sec-link" href="#newton-raphson-method-tangent-method" aria-label="Link to this section">#</a></h2>
+          <p>This is an iterative method to find an isolated real root $\alpha$ of $f(x) = 0$ by successively correcting an initial approximation $x_0$.</p>
+<p>Let $x = x_0$ be the initial approximation and let $x_1 = x_0 + h$ ($h$ small) be the corrected root such that $f(x_1) = 0$. Expanding $f(x_0 + h) = 0$ by Taylor's series:
+\[
+  f(x_0) + h f'(x_0) + \frac{h^2}{2!}f''(x_0) + \cdots = 0.
+\]
+Neglecting higher-order terms in $h$:
+\[
+  f(x_0) + h f'(x_0) = 0 \implies h = -\frac{f(x_0)}{f'(x_0)}.
+\]
+Thus
+\[
+  x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}, \qquad
+  x_2 = x_1 - \frac{f(x_1)}{f'(x_1)}, \qquad \dots, \qquad
+  x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \quad (n = 0, 1, 2, \dots).
+\]</p>
+        </section><section id="geometrical-interpretation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Geometrical Interpretation</span><a class="sec-link" href="#geometrical-interpretation" aria-label="Link to this section">#</a></h3>
+          <p>We draw the graph of $y = f(x)$ with respect to axes $OX, OY$ and choose an initial approximation $x_0$ to the root $\alpha$. The corresponding point on the curve is $P_0(x_0, f(x_0))$. We draw the tangent at $P_0$, which meets the $x$-axis at $A_1(x_1, 0)$. The corresponding point on the curve for $x_1$ is $P_1(x_1, f(x_1))$; the tangent at $P_1$ meets the $x$-axis at $A_2(x_2, 0)$, and so on.</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-analysis-ii-sem-v-cbcs_fig4.svg" alt="Figure 4 in Numerical Analysis II" width="260" height="197" loading="lazy" decoding="async"></figure><p>From right triangle $P_0 A_1 A_0$:
+\[
+  \tan \angle P_0 A_1 A_0 = \frac{P_0 A_0}{A_1 A_0}
+  \implies f'(x_0) = \frac{f(x_0)}{x_0 - x_1}
+  \implies x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}.
+\]
+Thus, the successive approximations $x_1, x_2, \dots, x_{n+1}$ are the $x$-intercepts of the tangents to $y = f(x)$.</p>
+        </section><section id="rate-of-convergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Rate of Convergence</span><a class="sec-link" href="#rate-of-convergence" aria-label="Link to this section">#</a></h3>
+          <p>Assuming $f$ is twice continuously differentiable and expanding $f(x)$ about $x_n$ by Taylor's theorem with remainder:
+\[
+  f(x) = f(x_n) + (x - x_n)f'(x_n) + \frac{1}{2}(x - x_n)^2 f''(\lambda),
+  \qquad \min\{x, x_n\} &lt; \lambda &lt; \max\{x, x_n\}.
+\]
+Substituting $x = \alpha$ (where $f(\alpha) = 0$) and setting $e_n = \alpha - x_n$:
+\[
+  0 = f(x_n) + e_n f'(x_n) + \frac{e_n^2}{2}f''(\lambda)
+  \implies e_n + \frac{f(x_n)}{f'(x_n)} = -\frac{1}{2}e_n^2 \frac{f''(\lambda)}{f'(x_n)}. \tag{I}
+\]
+On the other hand,
+\[
+  e_{n+1} = \alpha - x_{n+1} = \alpha - \left(x_n - \frac{f(x_n)}{f'(x_n)}\right) = e_n + \frac{f(x_n)}{f'(x_n)}. \tag{II}
+\]
+Comparing (I) and (II):
+\[
+  e_{n+1} = -\frac{1}{2}e_n^2 \frac{f''(\lambda)}{f'(x_n)}.
+\]
+Taking the limit as $n \to \infty$ (so $x_n \to \alpha$ and $\lambda \to \alpha$):
+\[
+  \lim_{n\to\infty}\left|\frac{e_{n+1}}{e_n^2}\right| = \frac{1}{2}\left|\frac{f''(\alpha)}{f'(\alpha)}\right|.
+\]
+Therefore, the <strong>order of convergence is $2$ (quadratic)</strong>.</p>
+        </section><section id="advantages-and-disadvantages-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Advantages and Disadvantages</span><a class="sec-link" href="#advantages-and-disadvantages-3" aria-label="Link to this section">#</a></h3>
+          <p><strong>Advantages:</strong></p>
+<ol class="note-list"><li>This iterative method has order of convergence $2$, i.e., the convergence is quadratic.</li><li>If the initial approximation is very close to the root, the convergence is very fast.</li></ol>
+<p><strong>Disadvantages:</strong></p>
+<ol class="note-list"><li>It is not always possible (or convenient) to compute the derivative of all functions.</li><li>The Newton–Raphson method fails when $f'(x) = 0$ or is very small in a neighborhood of the root $\alpha$.</li></ol>
+        </section><section id="secant-method-modified-regula-falsi-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Secant Method (Modified Regula-Falsi Method)</span><a class="sec-link" href="#secant-method-modified-regula-falsi-method" aria-label="Link to this section">#</a></h2>
+          <p>In the Newton–Raphson method, $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$. If $f'(x_n)$ is zero or close to zero, or if $f'(x)$ is difficult to calculate, Newton–Raphson fails or becomes impractical. To overcome these problems, we approximate the derivative by the difference quotient:
+\[
+  f'(x_n) \approx \frac{f(x_n) - f(x_{n-1})}{x_n - x_{n-1}}.
+\]
+Substituting into Newton–Raphson yields the <strong>Secant method</strong>:
+\[
+  x_{n+1} = x_n - \frac{f(x_n)(x_n - x_{n-1})}{f(x_n) - f(x_{n-1})}, \qquad n = 1, 2, \dots
+\]</p>
+        </section><section id="geometrical-interpretation-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Geometrical Interpretation</span><a class="sec-link" href="#geometrical-interpretation-2" aria-label="Link to this section">#</a></h3>
+          <p>We choose two initial approximations $x_0, x_1$ (in general $x_{n-1}, x_n$) to the root. The corresponding points on $y = f(x)$ are $(x_{n-1}, f(x_{n-1}))$ and $(x_n, f(x_n))$. Drawing the chord (secant line) joining these two points, its intersection with the $x$-axis gives the next approximation $x_{n+1}$.</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-analysis-ii-sem-v-cbcs_fig5.svg" alt="Figure 5 in Numerical Analysis II" width="266" height="186" loading="lazy" decoding="async"></figure></section><section id="order-of-convergence-of-the-secant-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Order of Convergence of the Secant Method</span><a class="sec-link" href="#order-of-convergence-of-the-secant-method" aria-label="Link to this section">#</a></h3>
+          <p>Setting $x_n = e_n + \alpha$ and expanding $f(e_n + \alpha)$ and $f(e_{n-1} + \alpha)$ about $\alpha$ (using $f(\alpha) = 0$):
+$$\begin{aligned}
+  e_{n+1}
+  &amp;= e_n - \frac{f(e_n + \alpha)(e_n - e_{n-1})}{f(e_n + \alpha) - f(e_{n-1} + \alpha)} \\
+  &amp;= e_n - \frac{(e_n - e_{n-1})\bigl[e_n f'(\alpha) + \frac{e_n^2}{2}f''(\alpha) + \cdots\bigr]}{(e_n - e_{n-1})f'(\alpha) + \frac{1}{2}(e_n - e_{n-1})(e_n + e_{n-1})f''(\alpha) + \cdots} \\
+  &amp;= e_n - \left[e_n + \frac{e_n^2}{2}\frac{f''(\alpha)}{f'(\alpha)} + \cdots\right]\left[1 + \frac{1}{2}(e_n + e_{n-1})\frac{f''(\alpha)}{f'(\alpha)} + \cdots\right]^{-1} \\
+  &amp;= \frac{1}{2}e_n e_{n-1}\frac{f''(\alpha)}{f'(\alpha)} + \text{higher-order terms}.
+\end{aligned}$$
+We seek $p$ such that $|e_{n+1}| \approx C|e_n|^p$ as $n \to \infty$. Equating the two expressions:
+\[
+  \left|\frac{1}{2}e_n e_{n-1}\frac{f''(\alpha)}{f'(\alpha)}\right| = C|e_n|^p
+  \implies |e_n|^{p-1} = \bar{C}|e_{n-1}|,
+  \qquad \text{where } \bar{C} = \left|\frac{f''(\alpha)}{2C f'(\alpha)}\right|.
+\]
+Replacing $n$ by $n+1$ gives $|e_{n+1}|^{p-1} = \bar{C}|e_n|$. Raising both sides to the power $p$:
+\[
+  |e_{n+1}|^{p(p-1)} = \bar{C}^p |e_n|^p.
+\]
+Comparing with $|e_{n+1}| = C|e_n|^p$, we must have:
+\[
+  p(p - 1) = 1 \implies p^2 - p - 1 = 0 \implies p = \frac{1 + \sqrt{5}}{2} \approx 1.618.
+\]
+Moreover,
+\[
+  C = \bar{C}^p = \left|\frac{f''(\alpha)}{2C f'(\alpha)}\right|^p \implies C = \left|\frac{f''(\alpha)}{2 f'(\alpha)}\right|^{\frac{p}{p+1}}.
+\]</p>
+        </section><section id="advantages-and-disadvantages-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Advantages and Disadvantages</span><a class="sec-link" href="#advantages-and-disadvantages-4" aria-label="Link to this section">#</a></h3>
+          <p><strong>Advantages:</strong></p>
+<ol class="note-list"><li>The secant method is faster than the Regula-Falsi method since its order of convergence is $p \approx 1.618 &gt; 1$.</li><li>The method is simple and easy to understand, and requires no derivative evaluation.</li></ol>
+<p><strong>Disadvantages:</strong></p>
+<ol class="note-list"><li>It is faster than Regula-Falsi, but slower than the Newton–Raphson method.</li><li>If the function values at $x_n$ and $x_{n-1}$ are equal or very close, the method diverges.</li><li>Two initial approximations are required.</li></ol>
+        </section><section id="fixed-point-iteration-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Fixed-Point Iteration Method</span><a class="sec-link" href="#fixed-point-iteration-method" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Fixed Point).</strong> If a function $g$ is defined on $I = [a, b]$ and $g(p) = p$ for some $p \in I$, then $g$ is said to have the <strong>fixed point</strong> $p \in I$.</div>
+<div class="thm-box"><strong>Example.</strong> For $g(x) = x^2$, $x = 1$ is a fixed point in $[\frac{1}{2}, \frac{3}{2}]$, and $x = 0$ is a fixed point in $[-0.5, 0.3]$.</div>
+        </section><section id="sufficient-conditions-for-existence-and-uniqueness" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Sufficient Conditions for Existence and Uniqueness</span><a class="sec-link" href="#sufficient-conditions-for-existence-and-uniqueness" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Fixed-Point Existence and Uniqueness).</strong> <ol class="note-list"><li>If $g \in C[a, b]$ and $g(x) \in [a, b]$ for all $x \in [a, b]$, then $g$ has at least one fixed point in $[a, b]$.</li><li>If in addition $g'(x)$ exists on $(a, b)$ and there exists a positive constant $K &lt; 1$ such that $|g'(x)| \le K$ for all $x \in (a, b)$, then the fixed point in $[a, b]$ is unique.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(a)</strong> If $g(a) = a$ or $g(b) = b$, then $g$ has a fixed point in $[a, b]$. Otherwise, since $g(x) \in [a, b]$ for all $x \in [a, b]$, we must have $g(a) &gt; a$ and $g(b) &lt; b$. Consider the continuous function $h(x) = g(x) - x$ on $[a, b]$. Then
+\[
+  h(a) = g(a) - a &gt; 0 \qquad \text{and} \qquad h(b) = g(b) - b &lt; 0.
+\]
+By Bolzano's theorem, there exists $p \in (a, b)$ such that $h(p) = 0 \implies g(p) - p = 0 \implies g(p) = p$. Thus $p$ is a fixed point of $g$.
+
+<strong>(b)</strong> Suppose $p$ and $q$ are two distinct fixed points in $[a, b]$, so $g(p) = p$ and $g(q) = q$, hence $|g(p) - g(q)| = |p - q|$. Applying the Mean Value Theorem to $g$ on $[p, q]$ (assuming $p &lt; q$), there exists $\xi \in (p, q)$ such that
+\[
+  \left|\frac{g(p) - g(q)}{p - q}\right| = |g'(\xi)|
+  \implies |p - q| = |g(p) - g(q)| = |p - q|\,|g'(\xi)| \le K|p - q| &lt; |p - q|,
+\]
+a contradiction. Hence $g$ has a unique fixed point in $[a, b]$. <span class="qed">□</span></div>
+        </section><section id="development-and-convergence-of-fixed-point-iteration" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Development and Convergence of Fixed-Point Iteration</span><a class="sec-link" href="#development-and-convergence-of-fixed-point-iteration" aria-label="Link to this section">#</a></h3>
+          <p>To solve $f(x) = 0$, we rewrite the equation in the form $x = \phi(x)$, where $\phi$ is called the <strong>iteration function</strong>. A root $\alpha$ of $f(x) = 0$ is a fixed point of $\phi$, i.e., $\alpha = \phi(\alpha)$. Starting from a crude approximation $x_0$ in $[a_0, b_0]$, the successive approximations are generated by
+\[
+  x_1 = \phi(x_0),\quad x_2 = \phi(x_1),\quad \dots,\quad x_{n+1} = \phi(x_n) \qquad (n = 0, 1, 2, \dots).
+\]</p>
+<p><strong>Sufficient Condition for Convergence:</strong> Subtracting $x_1 = \phi(x_0)$ from $\alpha = \phi(\alpha)$ and applying the Mean Value Theorem (assuming $\phi$ is continuously differentiable):
+$$\begin{aligned}
+  \alpha - x_1 &amp;= \phi(\alpha) - \phi(x_0) = (\alpha - x_0)\phi'(\alpha_0), \qquad \alpha_0 \text{ between } x_0 \text{ and } \alpha, \\
+  \alpha - x_2 &amp;= (\alpha - x_1)\phi'(\alpha_1), \qquad \alpha_1 \text{ between } x_1 \text{ and } \alpha, \\
+  &amp;\;\;\vdots \\
+  \alpha - x_{n+1} &amp;= (\alpha - x_n)\phi'(\alpha_n), \qquad \alpha_n \text{ between } x_n \text{ and } \alpha.
+\end{aligned}$$
+If $|\phi'(\alpha_i)| \le K &lt; 1$ for all $i$, then
+\[
+  |\alpha - x_{n+1}| \le K|\alpha - x_n| \le K^2|\alpha - x_{n-1}| \le \cdots \le K^{n+1}|\alpha - x_0|.
+\]
+Since $K &lt; 1$, $K^{n+1} \to 0$ as $n \to \infty$, so $x_{n+1} \to \alpha$.</p>
+        </section><section id="estimation-of-error-in-fixed-point-iteration" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Estimation of Error in Fixed-Point Iteration</span><a class="sec-link" href="#estimation-of-error-in-fixed-point-iteration" aria-label="Link to this section">#</a></h3>
+          <p>Let $e_n = x_n - \alpha$. Then
+\[
+  |e_{n+1}| = |x_{n+1} - \alpha| = |\phi(x_n) - \phi(\alpha)| = |\alpha - x_n|\,|\phi'(\xi_n)|,
+\]
+where $\min\{x_n, \alpha\} &lt; \xi_n &lt; \max\{x_n, \alpha\}$. If $|\phi'(\xi_n)| \le K &lt; 1$, then setting $h_n = x_{n+1} - x_n$:
+\[
+  |e_{n+1}| \le K|\alpha - x_n| = K|\alpha - x_{n+1} + x_{n+1} - x_n| \le K|e_{n+1}| + K|h_n|
+  \implies |e_{n+1}| \le \frac{K}{1 - K}|h_n|.
+\]
+Thus, to ensure $|e_{n+1}| &lt; \varepsilon$, we use the stopping criterion
+\[
+  \frac{K}{1 - K}|h_n| &lt; \varepsilon \iff |x_{n+1} - x_n| &lt; \left(\frac{1 - K}{K}\right)\varepsilon.
+\]</p>
+        </section><section id="order-of-convergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Order of Convergence</span><a class="sec-link" href="#order-of-convergence" aria-label="Link to this section">#</a></h3>
+          <p>From $x_{n+1} = \phi(x_n)$, writing $x_n = e_n + \alpha$ and expanding by Taylor's series:
+\[
+  e_{n+1} + \alpha = \phi(\alpha) + e_n\phi'(\alpha) + \frac{e_n^2}{2}\phi''(\xi) + \cdots
+  \implies e_{n+1} \approx e_n\phi'(\alpha).
+\]
+Alternatively, by the Mean Value Theorem, $e_{n+1} = \phi(x_n) - \phi(\alpha) = \phi'(\xi_n)(x_n - \alpha) = \phi'(\xi_n)e_n$. Taking the limit:
+\[
+  \lim_{n\to\infty}\left|\frac{e_{n+1}}{e_n}\right| = |\phi'(\alpha)|.
+\]
+Hence, if $\phi'(\alpha) \neq 0$, fixed-point iteration has <strong>order of convergence $p = 1$ (linear)</strong> with asymptotic error constant $|\phi'(\alpha)|$.</p>
+<div class="thm-box"><strong>Problem.</strong> Consider $x^3 - x - 0.1 = 0$. Three possible rearrangements are:
+\[
+  \phi_1(x) = x^3 - 0.1, \qquad
+  \phi_2(x) = (x + 0.1)^{1/3}, \qquad
+  \phi_3(x) = \frac{0.1}{x^2 - 1}.
+\]
+Note that $\phi_1'(x) = 3x^2$, so $|\phi_1'(x)| \not&lt; 1$ near the root ($x \approx 1.047$); $|\phi_3'(x)| &lt; 1$ on $(1.2, 2)$ but $&gt; 1$ on $(1, 1.2)$; whereas $\phi_2'(x) = \frac{1}{3}(x + 0.1)^{-2/3} &lt; 1$ near the root, making $\phi_2$ the convergent choice.</div>
+        </section><section id="geometrical-meaning-of-fixed-point-iteration" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.5</span> <span class="sec-title">Geometrical Meaning of Fixed-Point Iteration</span><a class="sec-link" href="#geometrical-meaning-of-fixed-point-iteration" aria-label="Link to this section">#</a></h3>
+          <p>The condition $|\phi'(x)| &lt; 1$ is equivalent to $-1 &lt; \phi'(x) &lt; 1$. There are four geometric cases:</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-analysis-ii-sem-v-cbcs_fig6.svg" alt="Figure 6 in Numerical Analysis II" width="370" height="386" loading="lazy" decoding="async"></figure></section><section id="graeffe-s-root-squaring-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Graeffe's Root-Squaring Method</span><a class="sec-link" href="#graeffe-s-root-squaring-method" aria-label="Link to this section">#</a></h2>
+          <p><strong>Advantages:</strong></p>
+<ol class="note-list"><li>All roots (real or complex) of the given polynomial equation are obtained simultaneously.</li><li>No initial guess for the roots is required.</li></ol>
+<p><strong>Disadvantages:</strong></p>
+<ol class="note-list"><li>The method is applicable to algebraic (polynomial) equations only, not transcendental equations.</li></ol>
+        </section><section id="basic-principle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Basic Principle</span><a class="sec-link" href="#basic-principle" aria-label="Link to this section">#</a></h3>
+          <p>In this method, we form an equation whose roots are the squares of the roots of the given equation. Repeating this process a sufficient number of times $k$, we obtain an equation whose roots are the $m$-th powers ($m = 2^k$) of the original roots. When $m$ is sufficiently large, the roots become widely separated so that they can be directly calculated from the coefficients of the transformed equation.</p>
+        </section><section id="procedure-of-root-squaring" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Procedure of Root-Squaring</span><a class="sec-link" href="#procedure-of-root-squaring" aria-label="Link to this section">#</a></h3>
+          <p>Consider a fourth-degree polynomial equation
+$$
+  x^4 + p_1 x^3 + p_2 x^2 + p_3 x + p_4 = 0, 
+$$
+with roots $\alpha_1, \alpha_2, \alpha_3, \alpha_4$. Then
+$$
+  x^4 + p_1 x^3 + p_2 x^2 + p_3 x + p_4 = (x - \alpha_1)(x - \alpha_2)(x - \alpha_3)(x - \alpha_4). 
+$$
+Replacing $x$ by $-x$ in <span class="eqref">(gr 2)</span>:
+$$
+  x^4 - p_1 x^3 + p_2 x^2 - p_3 x + p_4 = (x + \alpha_1)(x + \alpha_2)(x + \alpha_3)(x + \alpha_4). 
+$$
+Multiplying <span class="eqref">(gr 2)</span> and <span class="eqref">(gr 3)</span>:
+$$\begin{aligned}
+  x^8 - (p_1^2 - 2p_2)x^6 + (p_2^2 - 2p_1 p_3 + 2p_4)x^4 &amp;- (p_3^2 - 2p_2 p_4)x^2 + p_4^2 \\
+  &amp;= (x^2 - \alpha_1^2)(x^2 - \alpha_2^2)(x^2 - \alpha_3^2)(x^2 - \alpha_4^2).
+\end{aligned}$$
+Replacing $x^2$ by $x$, the equation whose roots are $\alpha_1^2, \alpha_2^2, \alpha_3^2, \alpha_4^2$ is:
+\[
+  x^4 - (p_1^2 - 2p_2)x^3 + (p_2^2 - 2p_1 p_3 + 2p_4)x^2 - (p_3^2 - 2p_2 p_4)x + p_4^2 = 0.
+\]</p>
+        </section><section id="case-i-all-roots-are-real-and-numerically-unequal" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.3</span> <span class="sec-title">Case I: All Roots Are Real and Numerically Unequal</span><a class="sec-link" href="#case-i-all-roots-are-real-and-numerically-unequal" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $\alpha_1, \alpha_2, \alpha_3, \alpha_4$ are real roots of <span class="eqref">(gr 1)</span> such that
+\[
+  |\alpha_1| &gt; |\alpha_2| &gt; |\alpha_3| &gt; |\alpha_4|.
+\]
+Let $\alpha_1^m, \alpha_2^m, \alpha_3^m, \alpha_4^m$ ($m = 2^k$, $k = 1, 2, 3, \dots$) be the roots of the equation obtained after $k$ root-squarings:
+$$
+  x^4 - q_1 x^3 + q_2 x^2 - q_3 x + q_4 = 0. 
+$$
+By Vieta's formulas, the equation with roots $\alpha_1^m, \alpha_2^m, \alpha_3^m, \alpha_4^m$ is also:
+$$
+  \begin{aligned}
+    x^4 &amp;- (\alpha_1^m + \alpha_2^m + \alpha_3^m + \alpha_4^m)x^3 \\
+    &amp;+ (\alpha_1^m\alpha_2^m + \alpha_1^m\alpha_3^m + \alpha_1^m\alpha_4^m + \alpha_2^m\alpha_3^m + \alpha_2^m\alpha_4^m + \alpha_3^m\alpha_4^m)x^2 \\
+    &amp;- (\alpha_1^m\alpha_2^m\alpha_3^m + \alpha_1^m\alpha_2^m\alpha_4^m + \alpha_1^m\alpha_3^m\alpha_4^m + \alpha_2^m\alpha_3^m\alpha_4^m)x \\
+    &amp;+ \alpha_1^m\alpha_2^m\alpha_3^m\alpha_4^m = 0.
+  \end{aligned}
+  
+$$
+If $m$ is sufficiently large, $|\alpha_1^m| \gg |\alpha_2^m| \gg |\alpha_3^m| \gg |\alpha_4^m|$, so
+\[
+  \left|\left(\frac{\alpha_2}{\alpha_1}\right)^m\right| \ll 1,\quad
+  \left|\left(\frac{\alpha_3}{\alpha_1}\right)^m\right| \ll 1,\quad
+  \left|\left(\frac{\alpha_4}{\alpha_1}\right)^m\right| \ll 1,\quad
+  \left|\left(\frac{\alpha_3}{\alpha_2}\right)^m\right| \ll 1,\quad
+  \left|\left(\frac{\alpha_4}{\alpha_2}\right)^m\right| \ll 1,\quad
+  \left|\left(\frac{\alpha_4}{\alpha_3}\right)^m\right| \ll 1.
+\]
+Comparing <span class="eqref">(gr 4)</span> and <span class="eqref">(gr 5)</span>:
+$$\begin{aligned}
+  q_1 &amp;= \alpha_1^m + \alpha_2^m + \alpha_3^m + \alpha_4^m
+       = \alpha_1^m\left[1 + \left(\frac{\alpha_2}{\alpha_1}\right)^m + \left(\frac{\alpha_3}{\alpha_1}\right)^m + \left(\frac{\alpha_4}{\alpha_1}\right)^m\right] \approx \alpha_1^m, \\
+  q_2 &amp;= \alpha_1^m\alpha_2^m\left[1 + \left(\frac{\alpha_3}{\alpha_2}\right)^m + \left(\frac{\alpha_4}{\alpha_2}\right)^m + \left(\frac{\alpha_3}{\alpha_1}\right)^m + \left(\frac{\alpha_4}{\alpha_1}\right)^m + \left(\frac{\alpha_3}{\alpha_1}\right)^m\left(\frac{\alpha_4}{\alpha_2}\right)^m\right] \approx \alpha_1^m\alpha_2^m, \\
+  q_3 &amp;\approx \alpha_1^m\alpha_2^m\alpha_3^m, \\
+  q_4 &amp;= \alpha_1^m\alpha_2^m\alpha_3^m\alpha_4^m.
+\end{aligned}$$
+(From these, $|\alpha_1| \approx q_1^{1/m}$, $|\alpha_2| \approx (q_2/q_1)^{1/m}$, $|\alpha_3| \approx (q_3/q_2)^{1/m}$, and $|\alpha_4| \approx (q_4/q_3)^{1/m}$, with signs determined by substituting back into the original equation.)</p>
+        </section>

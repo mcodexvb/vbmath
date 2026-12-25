@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Manifold Theory · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Manifold Theory: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Non-Manifold Example and C^-Compatibility, Example: Cross-Shaped Subset $M R, C^-Compatible Charts, Atlases and Standard Examples, Definition: C^-Atlas, Example 1: C^-Atlas on the Unit Circle S^1.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv/">
+<meta property="og:title" content="Manifold Theory · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Manifold Theory: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Non-Manifold Example and C^-Compatibility, Example: Cross-Shaped Subset $M R, C^-Compatible Charts, Atlases and Standard Examples, Definition: C^-Atlas, Example 1: C^-Atlas on the Unit Circle S^1.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manifold Theory · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Manifold Theory", "url": "https://vbmath.pages.dev/notes/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Geometry, vectors & tensors", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=4">M.Sc. · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(61)</span></summary><ol><li class="toc-l2"><a href="#non-manifold-example-and-cinfty-compatibility"><span class="toc-num">1</span><span>Non-Manifold Example and $C^\infty$-Compatibility</span></a></li><li class="toc-l3"><a href="#example-cross-shaped-subset-m-subset-mathbb-r"><span class="toc-num">1.1</span><span>Example: Cross-Shaped Subset $M \subset \mathbb{R</span></a></li><li class="toc-l3"><a href="#cinfty-compatible-charts"><span class="toc-num">1.2</span><span>$C^\infty$-Compatible Charts</span></a></li><li class="toc-l2"><a href="#atlases-and-standard-examples"><span class="toc-num">2</span><span>Atlases and Standard Examples</span></a></li><li class="toc-l3"><a href="#definition-cinfty-atlas"><span class="toc-num">2.1</span><span>Definition: $C^\infty$-Atlas</span></a></li><li class="toc-l3"><a href="#example-1-cinfty-atlas-on-the-unit-circle-s1"><span class="toc-num">2.2</span><span>Example 1: $C^\infty$-Atlas on the Unit Circle $S^1$</span></a></li><li class="toc-l3"><a href="#note-1-non-transitivity-of-cinfty-compatibility"><span class="toc-num">2.3</span><span>Note 1: Non-Transitivity of $C^\infty$-Compatibility</span></a></li><li class="toc-l2"><a href="#compatibility-with-an-atlas-and-maximal-atlases"><span class="toc-num">3</span><span>Compatibility with an Atlas and Maximal Atlases</span></a></li><li class="toc-l3"><a href="#compatibility-with-an-atlas"><span class="toc-num">3.1</span><span>Compatibility with an Atlas</span></a></li><li class="toc-l3"><a href="#maximal-atlas-and-cinfty-manifold"><span class="toc-num">3.2</span><span>Maximal Atlas and $C^\infty$-Manifold</span></a></li><li class="toc-l3"><a href="#local-coordinates"><span class="toc-num">3.3</span><span>Local Coordinates</span></a></li><li class="toc-l2"><a href="#examples-of-smooth-manifolds"><span class="toc-num">4</span><span>Examples of Smooth Manifolds</span></a></li><li class="toc-l2"><a href="#smooth-functions-and-smooth-maps"><span class="toc-num">5</span><span>Smooth Functions and Smooth Maps</span></a></li><li class="toc-l3"><a href="#smooth-function-f-m-to-mathbb-r"><span class="toc-num">5.1</span><span>Smooth Function $f : M \to \mathbb{R</span></a></li><li class="toc-l3"><a href="#pullback-of-a-function"><span class="toc-num">5.2</span><span>Pullback of a Function</span></a></li><li class="toc-l3"><a href="#smooth-map-between-manifolds-fntom"><span class="toc-num">5.3</span><span>Smooth Map Between Manifolds $F : N \to M$</span></a></li><li class="toc-l2"><a href="#diffeomorphisms-coordinate-maps-and-projections"><span class="toc-num">6</span><span>Diffeomorphisms, Coordinate Maps, and Projections</span></a></li><li class="toc-l3"><a href="#diffeomorphism"><span class="toc-num">6.1</span><span>Diffeomorphism</span></a></li><li class="toc-l3"><a href="#characterizations-of-smooth-maps-to-mathbb-r"><span class="toc-num">6.2</span><span>Characterizations of Smooth Maps to $\mathbb{R</span></a></li><li class="toc-l3"><a href="#example-smoothness-of-projection-maps-pi1pi2"><span class="toc-num">6.3</span><span>Example: Smoothness of Projection Maps $\pi_1, \pi_2$</span></a></li><li class="toc-l2"><a href="#lie-groups"><span class="toc-num">7</span><span>Lie Groups</span></a></li><li class="toc-l2"><a href="#general-linear-group-as-a-lie-group-and-tangent-spaces"><span class="toc-num">8</span><span>General Linear Group as a Lie Group and Tangent Spaces</span></a></li><li class="toc-l3"><a href="#example-5-gl-n-mathbb-r"><span class="toc-num">8.1</span><span>Example 5: $GL(n,\mathbb{R</span></a></li><li class="toc-l3"><a href="#tangent-space-and-tangent-bundle"><span class="toc-num">8.2</span><span>Tangent Space and Tangent Bundle</span></a></li><li class="toc-l2"><a href="#differential-derivative-of-a-smooth-map"><span class="toc-num">9</span><span>Differential (Derivative) of a Smooth Map</span></a></li><li class="toc-l3"><a href="#immersions-submersions-and-local-diffeomorphisms"><span class="toc-num">9.1</span><span>Immersions, Submersions, and Local Diffeomorphisms</span></a></li><li class="toc-l2"><a href="#rank-critical-regular-points-and-values"><span class="toc-num">10</span><span>Rank, Critical/Regular Points and Values</span></a></li><li class="toc-l3"><a href="#rank-of-a-smooth-map"><span class="toc-num">10.1</span><span>Rank of a Smooth Map</span></a></li><li class="toc-l3"><a href="#critical-and-regular-points-and-values"><span class="toc-num">10.2</span><span>Critical and Regular Points and Values</span></a></li><li class="toc-l2"><a href="#regular-submanifolds-and-level-sets"><span class="toc-num">11</span><span>Regular Submanifolds and Level Sets</span></a></li><li class="toc-l3"><a href="#regular-submanifold"><span class="toc-num">11.1</span><span>Regular Submanifold</span></a></li><li class="toc-l3"><a href="#level-set-of-a-function"><span class="toc-num">11.2</span><span>Level Set of a Function</span></a></li><li class="toc-l2"><a href="#constant-rank-immersion-submersion-and-embeddings"><span class="toc-num">12</span><span>Constant Rank, Immersion, Submersion, and Embeddings</span></a></li><li class="toc-l3"><a href="#rank-cases-and-constant-rank"><span class="toc-num">12.1</span><span>Rank Cases and Constant Rank</span></a></li><li class="toc-l3"><a href="#embedding"><span class="toc-num">12.2</span><span>Embedding</span></a></li><li class="toc-l3"><a href="#closing-note-on-tangent-bundle"><span class="toc-num">12.3</span><span>Closing Note on Tangent Bundle</span></a></li><li class="toc-l2"><a href="#connections-koszul-connection-hfill-normalfont-small-21-04-25-22-04-25"><span class="toc-num">13</span><span>Connections (Koszul Connection)   [21/04/25–22/04/25]</span></a></li><li class="toc-l3"><a href="#exercise-coordinate-directional-derivative"><span class="toc-num">13.1</span><span>Exercise: Coordinate Directional Derivative</span></a></li><li class="toc-l2"><a href="#moving-frames-connection-1-forms-and-metric-compatibility-hfill-normalfont-small-24-04-25"><span class="toc-num">14</span><span>Moving Frames, Connection $1$-Forms, and Metric Compatibility   [24/04/25]</span></a></li><li class="toc-l3"><a href="#connection-1-forms"><span class="toc-num">14.1</span><span>Connection $1$-Forms</span></a></li><li class="toc-l3"><a href="#metric-compatibility-and-koszul-formula"><span class="toc-num">14.2</span><span>Metric Compatibility and Koszul Formula</span></a></li><li class="toc-l2"><a href="#curvature-2-form-and-bianchi-identity-hfill-normalfont-small-25-04-25"><span class="toc-num">15</span><span>Curvature $2$-Form and Bianchi Identity   [25/04/25]</span></a></li><li class="toc-l2"><a href="#examples-cartesian-and-spherical-polar-frames"><span class="toc-num">16</span><span>Examples: Cartesian and Spherical Polar Frames</span></a></li><li class="toc-l3"><a href="#cartesian-coordinates-on-mathbb-r"><span class="toc-num">16.1</span><span>Cartesian Coordinates on $\mathbb{R</span></a></li><li class="toc-l3"><a href="#spherical-polar-frame-on-mathbb-r"><span class="toc-num">16.2</span><span>Spherical Polar Frame on $\mathbb{R</span></a></li><li class="toc-l2"><a href="#change-of-cartan-frame-and-curvature-operator-hfill-normalfont-small-28-04-25"><span class="toc-num">17</span><span>Change of Cartan Frame and Curvature Operator   [28/04/25]</span></a></li><li class="toc-l3"><a href="#gauge-transformation-of-the-connection-1-form"><span class="toc-num">17.1</span><span>Gauge Transformation of the Connection $1$-Form</span></a></li><li class="toc-l3"><a href="#curvature-operator"><span class="toc-num">17.2</span><span>Curvature Operator</span></a></li><li class="toc-l2"><a href="#curves-on-surfaces-and-the-frenet-serret-darboux-frames-hfill-normalfont-small-01-05-25"><span class="toc-num">18</span><span>Curves on Surfaces and the Frenet–Serret / Darboux Frames   [01/05/25]</span></a></li><li class="toc-l3"><a href="#frenet-serret-frame-hat-t"><span class="toc-num">18.1</span><span>Frenet–Serret Frame $(\hat{T</span></a></li><li class="toc-l3"><a href="#darboux-frame-hat-t"><span class="toc-num">18.2</span><span>Darboux Frame $(\hat{T</span></a></li><li class="toc-l2"><a href="#first-second-and-third-fundamental-forms-hfill-normalfont-small-02-05-25-05-05-25"><span class="toc-num">19</span><span>First, Second, and Third Fundamental Forms   [02/05/25–05/05/25]</span></a></li><li class="toc-l3"><a href="#the-three-fundamental-forms"><span class="toc-num">19.1</span><span>The Three Fundamental Forms</span></a></li><li class="toc-l3"><a href="#normal-curvature-as-iii"><span class="toc-num">19.2</span><span>Normal Curvature as $II/I$</span></a></li><li class="toc-l2"><a href="#principal-gaussian-and-mean-curvatures-hfill-normalfont-small-08-05-25"><span class="toc-num">20</span><span>Principal, Gaussian, and Mean Curvatures   [08/05/25]</span></a></li><li class="toc-l3"><a href="#classification-of-surface-points"><span class="toc-num">20.1</span><span>Classification of Surface Points</span></a></li><li class="toc-l3"><a href="#example-circular-cylinder-vec-r"><span class="toc-num">20.2</span><span>Example: Circular Cylinder $\vec{r</span></a></li><li class="toc-l2"><a href="#surface-christoffel-symbols-weingarten-gauss-and-codazzi-mainardi-equations"><span class="toc-num">21</span><span>Surface Christoffel Symbols, Weingarten, Gauss, and Codazzi–Mainardi Equations</span></a></li><li class="toc-l3"><a href="#example-gamma-11"><span class="toc-num">21.1</span><span>Example: $\Gamma_{11</span></a></li><li class="toc-l3"><a href="#weingarten-gauss-and-codazzi-mainardi-equations"><span class="toc-num">21.2</span><span>Weingarten, Gauss, and Codazzi–Mainardi Equations</span></a></li><li class="toc-l3"><a href="#closing-exercises"><span class="toc-num">21.3</span><span>Closing Exercises</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester IV · Geometry, vectors &amp; tensors</div>
+<h1>Manifold Theory</h1>
+<p class="note-meta">61 sections · 21 figures · about 49 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/15PRDivzMl5ksNC3QEhQPQMqba9bxPjiW/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mmc41">MMC41 · Differential Geometry and Manifold Theory</a></div></div>
+</header>
+<div class="note-body">
+<section id="non-manifold-example-and-cinfty-compatibility" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Non-Manifold Example and $C^\infty$-Compatibility</span><a class="sec-link" href="#non-manifold-example-and-cinfty-compatibility" aria-label="Link to this section">#</a></h2>
+          <h4 class="note-h3 part-h">BP-2: Smooth Manifolds, Atlases, Smooth Maps, and Lie Groups</h4>
+        </section><section id="example-cross-shaped-subset-m-subset-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Example: Cross-Shaped Subset $M \subset \mathbb{R</span><a class="sec-link" href="#example-cross-shaped-subset-m-subset-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^2$ (Not a Topological Manifold)
+Consider the cross-shaped subset $M \subset \mathbb{R}^2$ consisting of the union of the $x$- and $y$-axes, centered at $p = (0,0)$.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig1.svg" alt="Figure 1 in Manifold Theory" width="163" height="122" loading="lazy" decoding="async"></figure><p>Suppose $M$ is a topological manifold. Then there exists a homeomorphism $\phi : U \to B \subset \mathbb{R}^n$ from an open neighborhood $U$ of $p = (0,0)$ in $M$ onto an open ball $B$ in $\mathbb{R}^n$ such that $\phi(p) = 0 \in B$.</p>
+<p>Then $U \setminus \{p\}$ would be homeomorphic to $B \setminus \{0\}$.</p>
+<ul class="note-list"><li>If $n \ge 2$, then $B \setminus \{0\}$ is connected, whereas $U \setminus \{p\}$ is not connected. <em>(Translated margin note: “$B \setminus \{0\}$ is connected for $n \ge 2$ but $U \setminus \{p\}$ is not connected; therefore it is not possible for $n \ge 2$.”)</em></li><li>If $n = 1$, then $B \setminus \{0\}$ is not connected, but it has two (connected) components (maximal connected subsets).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig2.svg" alt="Figure 2 in Manifold Theory" width="230" height="49" loading="lazy" decoding="async"></figure><p>However, $U \setminus \{p\}$ is disconnected and has <strong>four</strong> components. <em>(Translated margin note: “Now $B \setminus \{0\}$ is disconnected for $n=1$, but it has two components, and $U \setminus \{p\}$ is disconnected, but it has $4$ components; therefore it is not possible for $n=1$ either. Hence $M$ is not a manifold.”)</em></p>
+<p>Thus $M$ is not a topological manifold.</p>
+<p> 
+ <em>Remark:</em> Note in margin states “Internal” below the dividing line.</p>
+        </section><section id="cinfty-compatible-charts" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">$C^\infty$-Compatible Charts</span><a class="sec-link" href="#cinfty-compatible-charts" aria-label="Link to this section">#</a></h3>
+          <p>Let $(U,\phi)$ and $(V,\psi)$ be two charts on a locally Euclidean space $M$ with $\phi : U \to \mathbb{R}^n$ and $\psi : V \to \mathbb{R}^n$.
+If the maps
+\[
+  \phi \circ \psi^{-1} : \psi(U \cap V) \to \phi(U \cap V)
+  \quad \text{and} \quad
+  \psi \circ \phi^{-1} : \phi(U \cap V) \to \psi(U \cap V)
+\]
+are $C^\infty$ functions (these are called <strong>transition functions</strong> or <strong>transition maps</strong>), then $(U,\phi)$ and $(V,\psi)$ are called <strong>$C^\infty$-compatible</strong>. (Here “compatible” is used as shorthand for “$C^\infty$-compatible.”)</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig3.svg" alt="Figure 3 in Manifold Theory" width="416" height="148" loading="lazy" decoding="async"></figure><p> <em>Notation:</em> For charts $(U_\alpha,\phi_\alpha), (U_\beta,\phi_\beta), (U_\gamma,\phi_\gamma)$ with $U_\alpha, U_\beta, U_\gamma \subset M$, we write
+\[
+  U_{\alpha\beta} = U_\alpha \cap U_\beta, \qquad U_{\alpha\beta\gamma} = U_\alpha \cap U_\beta \cap U_\gamma.
+\]</p>
+        </section><section id="atlases-and-standard-examples" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Atlases and Standard Examples</span><a class="sec-link" href="#atlases-and-standard-examples" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="definition-cinfty-atlas" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Definition: $C^\infty$-Atlas</span><a class="sec-link" href="#definition-cinfty-atlas" aria-label="Link to this section">#</a></h3>
+          <p>A collection $\mathcal{U} = \{(U_\alpha,\phi_\alpha)\}_{\alpha \in \Lambda}$ is said to be a <strong>$C^\infty$-atlas</strong> (or simply an <strong>atlas</strong>) on a locally Euclidean space $M$ if:</p>
+<ol class="note-list"><li>the charts $(U_\alpha,\phi_\alpha)$ are pairwise $C^\infty$-compatible (i.e., for any $\alpha, \beta \in \Lambda$ with $\alpha \neq \beta$, $(U_\alpha,\phi_\alpha)$ and $(U_\beta,\phi_\beta)$ are $C^\infty$-compatible), and</li><li>they cover $M$, i.e., $\bigcup_{\alpha \in \Lambda} U_\alpha = M$.</li></ol>
+        </section><section id="example-1-cinfty-atlas-on-the-unit-circle-s1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Example 1: $C^\infty$-Atlas on the Unit Circle $S^1$</span><a class="sec-link" href="#example-1-cinfty-atlas-on-the-unit-circle-s1" aria-label="Link to this section">#</a></h3>
+          <p>The unit circle is
+\[
+  S^1 = \{(x,y) \in \mathbb{R}^2 : x^2 + y^2 = 1\} = \{e^{i\theta} \in \mathbb{C} : 0 \le \theta \le 2\pi\},
+\]
+where $x = \cos\theta$, $y = \sin\theta$, and $z = \cos\theta + i\sin\theta = e^{i\theta}$.</p>
+<p>Consider two open subsets $U_1, U_2 \subset S^1$:
+\[
+  U_1 = \{e^{i\theta} : -\pi &lt; \theta &lt; \pi\} \quad (\text{point at }\theta=\pi\text{ removed}),
+\]
+\[
+  U_2 = \{e^{i\theta} : 0 &lt; \theta &lt; 2\pi\} \quad (\text{point at }\theta=0\text{ removed}).
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig4.svg" alt="Figure 4 in Manifold Theory" width="459" height="129" loading="lazy" decoding="async"></figure><p>Define $\phi_\alpha : U_\alpha \to \mathbb{R}$ ($\alpha = 1, 2$) by:
+\[
+  \phi_1(e^{i\theta}) = \theta, \quad -\pi &lt; \theta &lt; \pi, \qquad
+  \phi_2(e^{i\theta}) = \theta, \quad 0 &lt; \theta &lt; 2\pi.
+\]
+Here $U_1 \cap U_2 = A \sqcup B$ (disjoint union), where
+\[
+  A = \{e^{i\theta} : -\pi &lt; \theta &lt; 0\}, \qquad B = \{e^{i\theta} : 0 &lt; \theta &lt; \pi\}.
+\]</p>
+<p><strong class="para-h">Complex Logarithm Remark (from manuscript p. 3).</strong>
+The complex logarithm $\log z = \log|z| + i\arg(z)$ is a multi-valued function since $\arg(z) = \operatorname{Arg}(z) + 2k\pi$. Let $L = \{(x,y) \in \mathbb{C} : y = 0, -\infty &lt; x \le 0\}$ be the branch cut, and consider $\mathbb{C} \setminus L$.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig5.svg" alt="Figure 5 in Manifold Theory" width="119" height="87" loading="lazy" decoding="async"></figure><p>Then $\log z = \log|z| + i(\operatorname{Arg}(z) + 2k\pi)$ gives single-valued analytic branches for each integer $k$:
+\[
+  k = 0 : \log z = \log|z| + i\theta, \qquad k = 1 : \log z = \log|z| + i\theta + 2\pi i, \quad \dots
+\]
+The point $z = 0$ is a <strong>branch point</strong> (a singular point where a multi-valued function branches into single-valued functions; similarly $z^{1/2} = \sqrt{z}$ has two branches with branch point $z = 0$). All branches of $\log z$ provide homeomorphisms onto their respective images.</p>
+<p>Thus $\phi_1$ and $\phi_2$ are single-valued branches of $\frac{1}{i}\log z$ on $U_1$ and $U_2$ respectively (on $S^1$, $|z|=1$ so $\log|z|=0$).</p>
+<p><strong class="para-h">Verification of $C^\infty$-compatibility.</strong>
+The maps $\phi_1$ and $\phi_2$ are analytic homeomorphisms of $U_1$ onto $\phi_1(U_1)$ and $U_2$ onto $\phi_2(U_2)$ respectively. (At $p = e^{i\pi} = e^{-i\pi}$, the unrestricted angle gives two different values $-\pi$ and $\pi$, so removing $p$ is necessary for $\phi_1$ to be single-valued.)
+$$\begin{aligned}
+  \phi_1(U_1 \cap U_2) &amp;= \phi_1(A \sqcup B) = \phi_1(A) \sqcup \phi_1(B) = (-\pi, 0) \sqcup (0, \pi), \\
+  \phi_2(U_1 \cap U_2) &amp;= \phi_2(A \sqcup B) = \phi_2(A) \sqcup \phi_2(B) = (\pi, 2\pi) \sqcup (0, \pi).
+\end{aligned}$$
+Now compute $\phi_2 \circ \phi_1^{-1} : \phi_1(U_1 \cap U_2) \to \phi_2(U_1 \cap U_2)$: for $\theta \in \phi_1(U_1 \cap U_2)$,
+\[
+  (\phi_2 \circ \phi_1^{-1})(\theta) = \phi_2(\phi_1^{-1}(\theta)) = \phi_2(e^{i\theta}) =
+  \begin{cases}
+    \theta + 2\pi, &amp; \text{if } -\pi &lt; \theta &lt; 0 \quad (\text{since } \pi &lt; \theta + 2\pi &lt; 2\pi), \\
+    \theta, &amp; \text{if } 0 &lt; \theta &lt; \pi.
+  \end{cases}
+\]
+Since $\theta$ and $\theta + 2\pi$ are polynomial functions on open intervals, $\phi_2 \circ \phi_1^{-1}$ is $C^\infty$ on $\phi_1(U_1 \cap U_2)$.</p>
+<p>Similarly, $\phi_1 \circ \phi_2^{-1} : \phi_2(U_1 \cap U_2) \to \phi_1(U_1 \cap U_2)$ is given by
+\[
+  (\phi_1 \circ \phi_2^{-1})(\theta) = \phi_1(\phi_2^{-1}(\theta)) = \phi_1(e^{i\theta}) =
+  \begin{cases}
+    \theta - 2\pi, &amp; \text{if } \pi &lt; \theta &lt; 2\pi, \\
+    \theta, &amp; \text{if } 0 &lt; \theta &lt; \pi,
+  \end{cases}
+\]
+which is $C^\infty$ on $\phi_2(U_1 \cap U_2)$. Hence $\{(U_1,\phi_1), (U_2,\phi_2)\}$ is a $C^\infty$-atlas on $S^1$.</p>
+        </section><section id="note-1-non-transitivity-of-cinfty-compatibility" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Note 1: Non-Transitivity of $C^\infty$-Compatibility</span><a class="sec-link" href="#note-1-non-transitivity-of-cinfty-compatibility" aria-label="Link to this section">#</a></h3>
+          <p>$C^\infty$-compatibility of charts is <strong>reflexive</strong> and <strong>symmetric</strong>, but it may <strong>not be transitive</strong>.</p>
+<p>Suppose $(U_1,\phi_1), (U_2,\phi_2), (U_3,\phi_3)$ are three charts such that $(U_1,\phi_1)$ and $(U_2,\phi_2)$ are $C^\infty$-compatible, and $(U_2,\phi_2)$ and $(U_3,\phi_3)$ are $C^\infty$-compatible. Then the transition map
+\[
+  \phi_3 \circ \phi_1^{-1} : \phi_1(U_1 \cap U_3) \to \phi_3(U_1 \cap U_3)
+\]
+need not be $C^\infty$ on all of $\phi_1(U_{13})$; it is guaranteed to be $C^\infty$ only on $\phi_1(U_{123})$.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig6.svg" alt="Figure 6 in Manifold Theory" width="396" height="148" loading="lazy" decoding="async"></figure><p> <em>Clerical note:</em> On manuscript p. 5, the label under the left image reads $\phi_1(U_{123})$ (also sketched lightly as $U_{23}$).</p>
+        </section><section id="compatibility-with-an-atlas-and-maximal-atlases" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Compatibility with an Atlas and Maximal Atlases</span><a class="sec-link" href="#compatibility-with-an-atlas-and-maximal-atlases" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="compatibility-with-an-atlas" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Compatibility with an Atlas</span><a class="sec-link" href="#compatibility-with-an-atlas" aria-label="Link to this section">#</a></h3>
+          <p>Let $M$ be a topological manifold, $(V,\psi)$ a chart, and $\{(U_\alpha,\phi_\alpha)\}_{\alpha\in\Lambda}$ an atlas on $M$. If $(V,\psi)$ is compatible with every chart $(U_\alpha,\phi_\alpha)$ in the atlas, then $(V,\psi)$ is said to be <strong>compatible with the atlas</strong> $\{(U_\alpha,\phi_\alpha)\}_{\alpha\in\Lambda}$.</p>
+<div class="thm-box"><strong>Lemma.</strong> Let $\{(U_\alpha,\phi_\alpha)\}$ be an atlas on a locally Euclidean space $M$. If two charts $(V,\psi)$ and $(W,\sigma)$ are both compatible with $\{(U_\alpha,\phi_\alpha)\}$, then they are compatible with each other.</div>
+<p> <em>(Translated Bengali margin note: “If $(V,\psi)$ and $(W,\sigma)$ are each compatible with every chart [of the atlas], then they will be compatible with each other (this is not the transitive property).” )</em></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $p \in V \cap W$. We must show that $\sigma \circ \psi^{-1} : \psi(V \cap W) \to \sigma(V \cap W)$ is $C^\infty$ at $\psi(p)$ (since $p$ is arbitrary).
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig7.svg" alt="Figure 7 in Manifold Theory" width="133" height="119" loading="lazy" decoding="async"></figure>Since $\{(U_\alpha,\phi_\alpha)\}$ is an atlas for $M$ and $p \in M = \bigcup_\alpha U_\alpha$, there exists some $\alpha$ such that $p \in U_\alpha$. Thus $p \in V \cap W \cap U_\alpha$.
+
+On $\psi(V \cap W \cap U_\alpha)$, we can write
+\[
+  \sigma \circ \psi^{-1} = (\sigma \circ \phi_\alpha^{-1}) \circ (\phi_\alpha \circ \psi^{-1}).
+\]
+Since $(W,\sigma)$ and $(U_\alpha,\phi_\alpha)$ are compatible, $\sigma \circ \phi_\alpha^{-1}$ is $C^\infty$ on $\phi_\alpha(W \cap U_\alpha)$. Since $(U_\alpha,\phi_\alpha)$ and $(V,\psi)$ are compatible, $\phi_\alpha \circ \psi^{-1}$ is $C^\infty$ on $\psi(U_\alpha \cap V)$. Moreover:
+$$\begin{aligned}
+  (\phi_\alpha \circ \psi^{-1})(\psi(p)) &amp;= \phi_\alpha(p) \in \phi_\alpha(U_\alpha \cap V) \quad (\text{and } \phi_\alpha(p) \in \phi_\alpha(W \cap U_\alpha)), \\
+  (\sigma \circ \phi_\alpha^{-1})(\phi_\alpha(p)) &amp;= \sigma(p) \in \sigma(W \cap U_\alpha).
+\end{aligned}$$
+Hence, as a composition of $C^\infty$ maps, $\sigma \circ \psi^{-1}$ is $C^\infty$ at $\psi(p)$. Since $p \in V \cap W$ was arbitrary, $\sigma \circ \psi^{-1}$ is $C^\infty$ on $\psi(V \cap W)$.
+
+Similarly, $\psi \circ \sigma^{-1} : \sigma(V \cap W) \to \psi(V \cap W)$ is $C^\infty$ at $\sigma(p)$ and hence on $\sigma(V \cap W)$. Therefore $(V,\psi)$ and $(W,\sigma)$ are $C^\infty$-compatible. <span class="qed">□</span></div>
+<p> <em>Clerical note:</em> Manuscript p. 7 writes $\phi_\alpha(U_{\alpha\beta V})$ for $\phi_\alpha(U_\alpha \cap V)$ and $\psi(V \cap W)$ for the domain of $\psi \circ \sigma^{-1}$ on the line “at $\sigma(p)$ and on $\sigma(V \cap W)$”; corrected above.</p>
+        </section><section id="maximal-atlas-and-cinfty-manifold" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Maximal Atlas and $C^\infty$-Manifold</span><a class="sec-link" href="#maximal-atlas-and-cinfty-manifold" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li><strong>Note:</strong> A $C^\infty$-manifold is also called a <strong>smooth manifold</strong> or <strong>differentiable manifold</strong> (spelled “differintial” in manuscript).</li><li><strong>Maximal Atlas:</strong> Let $M$ be a topological manifold and $\mathcal{M}$ an atlas on $M$. Then $\mathcal{M}$ is said to be <strong>maximal</strong> if it is not contained in any strictly larger atlas. Equivalently, if $\mathcal{M}$ is a maximal atlas and $\mathcal{U}$ is an atlas such that $\mathcal{M} \subset \mathcal{U}$, then $\mathcal{M} = \mathcal{U}$.</li><li>A maximal atlas is known as a <strong>differential structure</strong> (or differentiable structure) on $M$.</li><li><strong>$C^\infty$-Manifold:</strong> A topological manifold $M$ equipped with a maximal atlas is called a <strong>$C^\infty$-manifold</strong> (smooth/differentiable manifold).</li><li><strong>Dimension of a $C^\infty$-Manifold:</strong> A $C^\infty$-manifold is said to have dimension $n$ if all of its connected components have dimension $n$. A $C^\infty$-manifold of dimension $n$ is called an <strong>$n$-manifold</strong>. For example: $1$-manifolds are curves ($\phi$ maps to $\mathbb{R}$), and $2$-manifolds are surfaces ($\phi$ maps to $\mathbb{R}^2$). If $M$ has connected components $C_1, C_2, C_3$ that are locally Euclidean of distinct dimensions $k_1 \neq k_2 \neq k_3$, then $\dim M$ does not exist.</li></ul>
+<div class="thm-box"><strong>Proposition.</strong> Any atlas $\mathcal{U} = \{(U_\alpha,\phi_\alpha)\}$ on a locally Euclidean space $M$ is contained in a unique maximal atlas.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\mathcal{M}$ to be the union of $\mathcal{U}$ and all charts $(V_i,\psi_i)$ that are $C^\infty$-compatible with $\mathcal{U}$:
+\[
+  \mathcal{M} = \mathcal{U} \cup \{(V_i,\psi_i) : (V_i,\psi_i) \text{ is } C^\infty\text{-compatible with } \mathcal{U}\}.
+\]
+<em>(Translated Bengali margin note: “We define $\mathcal{M}$ by taking the union of $\mathcal{U}$ and the charts $C^\infty$-compatible with it.”)</em>
+
+By the preceding lemma, any two charts in $\mathcal{M}$ are $C^\infty$-compatible with each other, and $\mathcal{M}$ covers $M$ since $\mathcal{U} \subset \mathcal{M}$. Hence $\mathcal{M}$ is an atlas on $M$.
+
+We claim that $\mathcal{M}$ is maximal. If $(W,\sigma)$ is any chart $C^\infty$-compatible with $\mathcal{M}$, then since $\mathcal{U} \subset \mathcal{M}$, $(W,\sigma)$ is also $C^\infty$-compatible with $\mathcal{U}$. <em>(Translated Bengali margin note: “If $(W,\sigma)$ is $C^\infty$-compatible with all of $\mathcal{M}$, it will be $C^\infty$-compatible with $\mathcal{U}$.”)</em> By construction of $\mathcal{M}$, we have $(W,\sigma) \in \mathcal{M}$. Thus $\mathcal{M}$ is a maximal atlas.
+
+<em>Uniqueness:</em> Suppose $\mathcal{M}'$ is another maximal atlas containing $\mathcal{U}$. Then every chart in $\mathcal{M}'$ is $C^\infty$-compatible with $\mathcal{U}$, hence belongs to $\mathcal{M}$ by construction. Thus $\mathcal{M}' \subset \mathcal{M}$. Since $\mathcal{M}'$ is maximal, $\mathcal{M}' = \mathcal{M}$. <span class="qed">□</span></div>
+        </section><section id="local-coordinates" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Local Coordinates</span><a class="sec-link" href="#local-coordinates" aria-label="Link to this section">#</a></h3>
+          <p>The standard coordinate functions on $\mathbb{R}^n$ are denoted by $r^1, r^2, \dots, r^n$, where for $p = (r^1, r^2, \dots, r^n) \in \mathbb{R}^n$, we have $r^i(p) = r^i$ (the $i$-th component of $p$).</p>
+<p>If $(U, \phi : U \to \mathbb{R}^n)$ is a chart of a manifold $M$, let $x^i = r^i \circ \phi$ be the $i$-th component of $\phi$: for $p \in U$,
+\[
+  (r^i \circ \phi)(p) = r^i(\phi(p)) = x^i(p).
+\]
+<em>(Translated Bengali margin note: “$r^i$ maps on $r$, $x^i$ maps on $\phi$.”)</em> Thus $\phi = (x^1, x^2, \dots, x^n)$, i.e., $\phi(p) = (x^1(p), x^2(p), \dots, x^n(p))$, and $(x^1, x^2, \dots, x^n)$ are called the <strong>local coordinates</strong> of the chart $(U,\phi)$.</p>
+<p>By a <strong>chart $(U,\phi)$ about $p$</strong> in a manifold $M$, we mean a chart in the differential structure (maximal atlas) on $M$ such that $p \in U$.</p>
+        </section><section id="examples-of-smooth-manifolds" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Examples of Smooth Manifolds</span><a class="sec-link" href="#examples-of-smooth-manifolds" aria-label="Link to this section">#</a></h2>
+          <ol class="note-list"><li><strong>Euclidean space $\mathbb{R}^n$:</strong> For any $n$, $\mathbb{R}^n$ is a smooth manifold with the single-chart atlas  $\{(\mathbb{R}^n, r^1, r^2, \dots, r^n)\}$.</li><li><strong>Open subset $V$ of a manifold $M$:</strong> Let $V$ be any open subset of a smooth manifold $M$, and let $\{(U_\alpha,\phi_\alpha)\}_{\alpha\in\Lambda}$ be an atlas on $M$. Then $\bigcup_\alpha U_\alpha = M$. For each $\alpha$, the restriction $\phi_\alpha|_{V \cap U_\alpha} : V \cap U_\alpha \to \phi_\alpha(V \cap U_\alpha) \subset \mathbb{R}^n$ is a homeomorphism, and the charts are pairwise $C^\infty$-compatible. Since
+  \[
+    \bigcup_\alpha (U_\alpha \cap V) = \left(\bigcup_\alpha U_\alpha\right) \cap V = M \cap V = V,
+  \]
+  the collection $\{(U_\alpha \cap V, \phi_\alpha|_{U_\alpha \cap V})\}$ is an atlas on $V$. Thus $V$ is a smooth manifold.</li><li><strong>$0$-dimensional manifold:</strong> $\mathbb{R}^0 = \{p\}$ is a singleton set. If $M$ is a manifold of dimension $0$ (every component has dimension $0$), then every singleton $\{x\} \subset M$ is homeomorphic to $\mathbb{R}^0$ and hence open in $M$. Thus $M$ is a <strong>discrete space</strong> (every singleton, and hence every subset, is open), and by the second-countable axiom $M$ must be countable.</li><li><strong>The $n$-sphere $S^n$ (stereographic projection):</strong>
+  \[
+    S^n = \left\{(x^1, x^2, \dots, x^{n+1}) \in \mathbb{R}^{n+1} : \sum_{i=1}^{n+1} (x^i)^2 = 1\right\}.
+  \]
+  $S^n$ is Hausdorff and second-countable. Define two charts using the north pole $N = (0, \dots, 0, 1)$ and south pole $S = (0, \dots, 0, -1)$:
+  $$\begin{aligned}
+    U_N &amp;= S^n \setminus \{N\}, &amp; \phi_N(x_1, \dots, x_{n+1}) &amp;= \left(\frac{x_1}{1 - x_{n+1}}, \dots, \frac{x_n}{1 - x_{n+1}}\right), \\
+    U_S &amp;= S^n \setminus \{S\}, &amp; \phi_S(x_1, \dots, x_{n+1}) &amp;= \left(\frac{x_1}{1 + x_{n+1}}, \dots, \frac{x_n}{1 + x_{n+1}}\right).
+  \end{aligned}$$
+  Then $\{(U_N,\phi_N), (U_S,\phi_S)\}$ is an atlas, so $S^n$ is a $C^\infty$-manifold.
+  <em>(Clerical note: Manuscript p. 11 initially writes indices $(x^0, x^1, \dots, x^n)$ in the set definition and $(x_1, \dots, x_{n+1})$ in the formulas; standardized to $1, \dots, n+1$.)</em></li><li><strong>Graph of a smooth function:</strong> For a function $f : A \to \mathbb{R}^m$ with $A \subset \mathbb{R}^n$, its <strong>graph</strong> is
+  \[
+    \Gamma(f) = \{(x, f(x)) : x \in A\} \subset A \times \mathbb{R}^m.
+  \]
+  
+
+
+  
+
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig8.svg" alt="Figure 8 in Manifold Theory" width="206" height="120" loading="lazy" decoding="async"></figure>Let $U \subset \mathbb{R}^n$ be open and $f : U \to \mathbb{R}^m$ be $C^\infty$. Define the projection $\phi : \Gamma(f) \to U$ by $\phi(x, f(x)) = x$ and the map $(1, f) : U \to \Gamma(f)$ by $(1, f)(x) = (x, f(x))$ (where $1$ denotes the identity map). Then $\phi$ and $(1, f)$ are continuous bijections that are inverses of each other, hence homeomorphisms. Thus $\{(\Gamma(f), \phi)\}$ is an atlas on $\Gamma(f)$, making $\Gamma(f)$ a smooth manifold.
+  <em>(Clerical note: Manuscript p. 12 states “$\Gamma(f) \subset \mathbb{R}^n \times \mathbb{R}^m$ is open” as a bracketed note; in fact $\Gamma(f)$ is given the subspace topology, not open in $\mathbb{R}^n \times \mathbb{R}^m$ for $m \ge 1$.)</em></li><li><strong>General Linear Groups $GL(n,\mathbb{R})$ and $GL(n,\mathbb{C})$:</strong>
+  Identify $\mathbb{R}^{n \times n} \cong \mathbb{R}^{n^2}$. (For example, a $3\times 3$ matrix $(a_{ij})$ corresponds to an ordered $9$-tuple in $\mathbb{R}^9$.) Then
+  \[
+    GL(n,\mathbb{R}) = \{A \in \mathbb{R}^{n \times n} : \det(A) \neq 0\} = (\det)^{-1}(\mathbb{R} \setminus \{0\}).
+  \]
+  Since $\det : \mathbb{R}^{n^2} \to \mathbb{R}$ is a polynomial (hence continuous) function and $\mathbb{R} \setminus \{0\}$ is open in $\mathbb{R}$, $GL(n,\mathbb{R})$ is open in $\mathbb{R}^{n^2}$ and is therefore a smooth manifold of dimension $n^2$.
+
+  Similarly, identifying $\mathbb{C}^n \cong \mathbb{R}^{2n}$ and $\mathbb{C}^{n \times n} \cong \mathbb{C}^{n^2} \cong \mathbb{R}^{2n^2}$,
+  \[
+    GL(n,\mathbb{C}) = \{A \in \mathbb{C}^{n \times n} : \det(A) \neq 0\}
+  \]
+  is open in $\mathbb{R}^{2n^2}$ and is a smooth manifold of dimension $2n^2$.</li><li><strong>Four-chart atlas on $S^1$:</strong> (Manuscript p. 13) Cover $S^1 = \{(x,y)\in\mathbb{R}^2 : x^2+y^2=1\}$ by four open semicircles:
+  \[
+    U_1 = \{x &lt; 0\},\quad U_2 = \{x &gt; 0\},\quad U_3 = \{y &gt; 0\},\quad U_4 = \{y &lt; 0\},
+  \]
+  with coordinate maps $\phi_1, \phi_2 : U_1, U_2 \to (-1,1)$ given by $\phi_1(x,y) = y$, $\phi_2(x,y) = y$, and $\phi_3, \phi_4 : U_3, U_4 \to (-1,1)$ given by $\phi_3(x,y) = x$, $\phi_4(x,y) = x$.
+  On $U_1 \cap U_3$ (second quadrant: $x &lt; 0, y &gt; 0$), $x^2 + y^2 = 1 \implies x = -\sqrt{1 - y^2}$.
+  For $y \in \phi_1(U_1 \cap U_3) = (0,1)$,
+  \[
+    (\phi_3 \circ \phi_1^{-1})(y) = \phi_3\!\left(-\sqrt{1 - y^2},\, y\right) = -\sqrt{1 - y^2},
+  \]
+  which is $C^\infty$ on $(0,1)$.
+  <em>(Clerical note: Manuscript p. 13 mistakenly writes $(\phi_3 \circ \phi_1^{-1})(-\sqrt{1-x^2}) = \phi_3(-x, -\sqrt{1-x^2}) = -x$ with a handwritten question “why $(-)$?”. The minus sign arises because $x &lt; 0$ on $U_1$ when inverting $\phi_1(x,y) = y \mapsto (-\sqrt{1-y^2}, y)$.)</em></li><li><strong>Product Manifolds $M \times N$:</strong>
+  Let $M$ be an $m$-manifold with atlas $\{(U_\alpha,\phi_\alpha)\}$ and $N$ be an $n$-manifold with atlas $\{(V_i,\psi_i)\}$. With respect to the product topology, $M \times N$ is Hausdorff and second-countable (products of Hausdorff / second-countable spaces retain those properties).
+  Define product maps $\phi_\alpha \times \psi_i : U_\alpha \times V_i \to \mathbb{R}^m \times \mathbb{R}^n \cong \mathbb{R}^{m+n}$ by
+  \[
+    (\phi_\alpha \times \psi_i)(x,y) = (\phi_\alpha(x), \psi_i(y)).
+  \]
+  <em>(Clerical note: Manuscript p. 13 writes $(f \times g)(x,y) = (f(x), g(x))$; typo corrected to $(f(x), g(y))$.)</em>
+  Each $\phi_\alpha \times \psi_i$ is a homeomorphism and transition maps $(\phi_{\alpha_1} \times \psi_{i_1}) \circ (\phi_{\alpha_2} \times \psi_{i_2})^{-1}$ are $C^\infty$. Hence $M \times N$ is a smooth manifold of dimension $m + n$.
+
+  <em>Sub-examples:</em>
+  
+
+<ol class="note-list"><li><strong>Torus $S^1 \times S^1$:</strong> a $2$-manifold (surface).</li><li><strong>Infinite cylinder $S^1 \times \mathbb{R}$:</strong> a $2$-manifold (surface).</li></ol>
+
+
+  
+
+
+  
+
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig9.svg" alt="Figure 9 in Manifold Theory" width="321" height="78" loading="lazy" decoding="async"></figure></li><li><strong>Six-chart atlas on $S^2$:</strong> (Manuscript p. 15)
+  For $S^2 = \{(x,y,z) \in \mathbb{R}^3 : x^2 + y^2 + z^2 = 1\}$, take six open hemispheres projected onto the coordinate planes:
+  
+
+<ul class="note-list"><li>$(U_1,\phi_1), (U_2,\phi_2)$: upper and lower hemispheres ($z &gt; 0, z &lt; 0$), projected onto the $xy$-plane.</li><li>$(U_3,\phi_3), (U_4,\phi_4)$: left and right hemispheres ($y &lt; 0, y &gt; 0$), projected onto the $xz$-plane.</li><li>$(U_5,\phi_5), (U_6,\phi_6)$: front and back hemispheres ($x &gt; 0, x &lt; 0$), projected onto the $yz$-plane.</li></ul>
+
+
+  Thus $S^2$ is a $2$-manifold with atlas $\{(U_i,\phi_i) : i = 1, \dots, 6\}$.</li></ol>
+        </section><section id="smooth-functions-and-smooth-maps" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Smooth Functions and Smooth Maps</span><a class="sec-link" href="#smooth-functions-and-smooth-maps" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="smooth-function-f-m-to-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Smooth Function $f : M \to \mathbb{R</span><a class="sec-link" href="#smooth-function-f-m-to-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>$
+Let $M$ be a smooth manifold of dimension $n$. A function $f : M \to \mathbb{R}$ is said to be <strong>$C^\infty$ (or smooth) at a point $p \in M$</strong> if there is a chart $(U,\phi)$ about $p$ in $M$ such that
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+is $C^\infty$ at $\phi(p)$. If this holds for every point in $U$, then $f$ is smooth on $U$ (written “on $\phi(U)$” in manuscript).</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig10.svg" alt="Figure 10 in Manifold Theory" width="265" height="170" loading="lazy" decoding="async"></figure><p>If $(U,\phi)$ and $(U_1,\phi_1)$ are two $C^\infty$-compatible charts, then $f \circ \phi_1^{-1} = (f \circ \phi^{-1}) \circ (\phi \circ \phi_1^{-1})$ is $C^\infty$ since $\phi \circ \phi_1^{-1}$ is a $C^\infty$ transition map.</p>
+<div class="thm-box"><strong>Proposition.</strong> Let $M$ be a manifold of dimension $n$ and $f : M \to \mathbb{R}$ be a function on $M$. Then the following are equivalent (TFAE):
+
+
+<ol class="note-list"><li>The function $f$ is $C^\infty$.</li><li>The manifold $M$ has <em>an</em> atlas such that for every chart $(U,\phi)$ in the atlas, $f \circ \phi^{-1} : \phi(U) \to \mathbb{R}$ is $C^\infty$.</li><li>For <em>every</em> chart $(V,\psi)$ on $M$, the function $f \circ \psi^{-1} : \psi(V) \to \mathbb{R}$ is $C^\infty$.</li></ol></div>
+<p> <em>(Translated Bengali margin note: “Since $M$ is a manifold, $\exists$ a maximal atlas [proof in book]. $U, V$ will lie in one larger (maximal) atlas, so $U, V$ will be $C^\infty$-compatible.”)</em></p>
+        </section><section id="pullback-of-a-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Pullback of a Function</span><a class="sec-link" href="#pullback-of-a-function" aria-label="Link to this section">#</a></h3>
+          <p>Let $M$ and $N$ be two manifolds, and let $F : N \to M$ be a map. The <strong>pullback</strong> of a function $h : M \to \mathbb{R}$ by $F$, denoted $F^* h$ (written $F_* h$ in manuscript; clerical typo corrected to pullback notation $F^* h$), is defined as the composition
+\[
+  F^* h = h \circ F : N \to \mathbb{R}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig11.svg" alt="Figure 11 in Manifold Theory" width="273" height="92" loading="lazy" decoding="async"></figure><p>In particular, for a smooth function $f : M \to \mathbb{R}$ and a chart $\phi : U \to \phi(U) \subset \mathbb{R}^n$, taking $F = \phi^{-1} : \phi(U) \to U$ and $h = f$, the coordinate representation $f \circ \phi^{-1} = (\phi^{-1})^* f : \phi(U) \to \mathbb{R}$ is the pullback of $f$ by $\phi^{-1}$.</p>
+        </section><section id="smooth-map-between-manifolds-fntom" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Smooth Map Between Manifolds $F : N \to M$</span><a class="sec-link" href="#smooth-map-between-manifolds-fntom" aria-label="Link to this section">#</a></h3>
+          <p>Let $N$ and $M$ be two manifolds of dimensions $n$ and $m$ respectively. A continuous map $F : N \to M$ (continuity ensures $F^{-1}(V)$ is open) is called <strong>$C^\infty$ at a point $p \in N$</strong> if there exist a chart $(V,\psi)$ about $F(p)$ in $M$ and a chart $(U,\phi)$ about $p$ in $N$ such that the composition
+\[
+  \psi \circ F \circ \phi^{-1} : \phi(F^{-1}(V) \cap U) \to \mathbb{R}^m
+\]
+is $C^\infty$ at $\phi(p)$.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig12.svg" alt="Figure 12 in Manifold Theory" width="359" height="224" loading="lazy" decoding="async"></figure><p><strong>Special Case ($M = \mathbb{R}^m$):</strong> With the standard single-chart atlas $\{(\mathbb{R}^m, I_{\mathbb{R}^m})\}$, we only need to check that $F \circ \phi^{-1} : \phi(U \cap F^{-1}(V)) \to \mathbb{R}^m$ is $C^\infty$ at $\phi(p)$.</p>
+<div class="thm-box"><strong>Proposition.</strong> Let $F : N \to M$ be $C^\infty$ at $p \in N$. If $(U,\phi)$ is <em>any</em> chart about $p$ in $N$ and $(V,\psi)$ is <em>any</em> chart about $F(p)$ in $M$ (not necessarily the charts originally guaranteed by $F$), then $\psi \circ F \circ \phi^{-1}$ is $C^\infty$ at $\phi(p)$.</div>
+<div class="thm-box"><strong>Proposition.</strong> Let $N$ and $M$ be two manifolds and $F : N \to M$ be a continuous map. Then TFAE:
+
+
+<ol class="note-list"><li>$F$ is $C^\infty$ (or smooth).</li><li>There are atlases $\mathcal{U}$ for $N$ and $\mathcal{V}$ for $M$ such that for every chart $(U,\phi) \in \mathcal{U}$ and $(V,\psi) \in \mathcal{V}$, the map $\psi \circ F \circ \phi^{-1} : \phi(F^{-1}(V) \cap U) \to \mathbb{R}^m$ is $C^\infty$.</li><li>For every chart $(U,\phi)$ on $N$ and $(V,\psi)$ on $M$, the map $\psi \circ F \circ \phi^{-1} : \phi(F^{-1}(V) \cap U) \to \mathbb{R}^m$ is $C^\infty$.</li></ol></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $N, M, P$ be three manifolds, and let $F : N \to M$ and $G : M \to P$ be two $C^\infty$-maps. Then $G \circ F : N \to P$ is a $C^\infty$-map. <em>(Proof: Self-study.)</em></div>
+        </section><section id="diffeomorphisms-coordinate-maps-and-projections" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Diffeomorphisms, Coordinate Maps, and Projections</span><a class="sec-link" href="#diffeomorphisms-coordinate-maps-and-projections" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="diffeomorphism" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Diffeomorphism</span><a class="sec-link" href="#diffeomorphism" aria-label="Link to this section">#</a></h3>
+          <p>Let $N$ and $M$ be two manifolds. A map $F : N \to M$ is said to be a <strong>diffeomorphism</strong> if $F$ is bijective and both $F$ and $F^{-1}$ are $C^\infty$ (hence continuous, so $F$ is automatically a homeomorphism). In this case $N$ and $M$ are said to be <strong>diffeomorphic</strong>.</p>
+<div class="thm-box"><strong>Proposition.</strong> If $(U,\phi)$ is a chart on a manifold $M$ of dimension $n$, then the coordinate map $\phi : U \to \phi(U) \subset \mathbb{R}^n$ is a diffeomorphism.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\phi$ is a coordinate map, it is a homeomorphism. To show $\phi$ is $C^\infty$, consider the atlas $\{(U,\phi)\}$ on $U$ and the atlas $\{(\phi(U), I_{\phi(U)})\}$ on $\phi(U)$. Then
+\[
+  I_{\phi(U)} \circ \phi \circ \phi^{-1} = I_{\phi(U)} : \phi(U) \to \phi(U),
+\]
+which is $C^\infty$. By the previous proposition, $\phi$ is $C^\infty$. Replacing $\phi$ by $\phi^{-1}$ shows $\phi^{-1}$ is also $C^\infty$. Hence $\phi$ is a diffeomorphism. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $U$ be an open subset of a manifold $M$ of dimension $n$. If $F : U \to F(U) \subset \mathbb{R}^n$ is a diffeomorphism, then $(U,F)$ is a chart in the differential structure on $M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any chart $(U_\alpha, \phi_\alpha)$ in the maximal atlas $\mathcal{A}$ on $M$, $\phi_\alpha$ is a coordinate map and hence a diffeomorphism, so both $\phi_\alpha$ and $\phi_\alpha^{-1}$ are $C^\infty$. Consequently $F \circ \phi_\alpha^{-1}$ and $\phi_\alpha \circ F^{-1}$ are $C^\infty$. <em>(Translated Bengali margin note: “This holds for every $\alpha$: $(U_\alpha,\phi_\alpha) \in \mathcal{A} \implies (U,F), (U_\alpha,\phi_\alpha)$ are $C^\infty$-compatible.”)</em> Hence $(U,F)$ is compatible with the maximal atlas $\mathcal{A}$, and by maximality $(U,F) \in \mathcal{A}$. <span class="qed">□</span></div>
+        </section><section id="characterizations-of-smooth-maps-to-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Characterizations of Smooth Maps to $\mathbb{R</span><a class="sec-link" href="#characterizations-of-smooth-maps-to-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^m$ and from $N$ to $M$</p>
+<div class="thm-box"><strong>Proposition.</strong> Let $F : N \to \mathbb{R}^m$ be a continuous vector-valued function, where $N$ is a manifold of dimension $n$. Then TFAE:
+
+
+<ol class="note-list"><li>$F$ is $C^\infty$.</li><li>$N$ has an atlas $\mathcal{A}$ such that for every chart $(U,\phi) \in \mathcal{A}$, the map $F \circ \phi^{-1} : \phi(U) \to \mathbb{R}^m$ is $C^\infty$.</li><li>For every chart $(U,\phi)$ on $N$, the map $F \circ \phi^{-1} : \phi(U) \to \mathbb{R}^m$ is $C^\infty$.</li></ol>
+
+
+(Writing $F = (F_1, F_2, \dots, F_m)$ with component functions $F_i : N \to \mathbb{R}$, $F$ is $C^\infty$ iff each $F_i$ is $C^\infty$.)</div>
+<div class="thm-box"><strong>Proposition.</strong> Let $F : N \to M$ be a continuous map, where $N$ is an $n$-manifold and $M$ is an $m$-manifold. Then TFAE:
+
+
+<ol class="note-list"><li>$F$ is $C^\infty$.</li><li>$M$ has an atlas $\mathcal{A}$ such that for every chart $(V,\psi) = (V, y^1, y^2, \dots, y^m) \in \mathcal{A}$, the map $\psi \circ F : F^{-1}(V) \to \mathbb{R}^m$ is $C^\infty$.</li><li>For every chart $(V,\psi) = (V, y^1, y^2, \dots, y^m)$ on $M$, the map $\psi \circ F : F^{-1}(V) \to \mathbb{R}^m$ is $C^\infty$.</li></ol></div>
+        </section><section id="example-smoothness-of-projection-maps-pi1pi2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Example: Smoothness of Projection Maps $\pi_1, \pi_2$</span><a class="sec-link" href="#example-smoothness-of-projection-maps-pi1pi2" aria-label="Link to this section">#</a></h3>
+          <p>Let $M$ and $N$ be manifolds of dimensions $m$ and $n$ respectively. The projection maps $\pi_1 : M \times N \to M$ and $\pi_2 : M \times N \to N$ are defined by
+\[
+  \pi_1(p,q) = p, \qquad \pi_2(p,q) = q.
+\]
+<strong>Claim:</strong> $\pi_1$ and $\pi_2$ are smooth ($C^\infty$) maps.</p>
+<p>Take $(p,q) \in M \times N$, a chart $(U,\phi) = (U, x^1, \dots, x^m)$ about $p$ in $M$, and a chart $(V,\psi) = (V, y^1, \dots, y^n)$ about $q$ in $N$. Then $(U \times V, \phi \times \psi)$ is a chart about $(p,q)$ in $M \times N$. Now
+\[
+  \phi \circ \pi_1 \circ (\phi \times \psi)^{-1} : (\phi \times \psi)(U \times V) \to \phi(U) \subset \mathbb{R}^m
+\]
+satisfies
+\[
+  \bigl(\phi \circ \pi_1 \circ (\phi \times \psi)^{-1}\bigr)(a^1, \dots, a^m, b^1, \dots, b^n) = (a^1, \dots, a^m),
+\]
+which is a standard Euclidean projection and hence $C^\infty$. Thus $\pi_1$ is $C^\infty$. Similarly,
+\[
+  \bigl(\psi \circ \pi_2 \circ (\phi \times \psi)^{-1}\bigr)(a^1, \dots, a^m, b^1, \dots, b^n) = (b^1, \dots, b^n),
+\]
+which is $C^\infty$, so $\pi_2$ is $C^\infty$.</p>
+        </section><section id="lie-groups" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Lie Groups</span><a class="sec-link" href="#lie-groups" aria-label="Link to this section">#</a></h2>
+          <p>A <strong>Lie group</strong> is a $C^\infty$-manifold $G$ equipped with a group structure such that:</p>
+<ol class="note-list"><li>the multiplication map $\mu : G \times G \to G$, $\mu(a,b) = a \cdot b$, is $C^\infty$ (and hence continuous), and</li><li>the inversion map $i : G \to G$, $i(a) = a^{-1}$, is $C^\infty$ (and hence continuous).</li></ol>
+<p><strong>Examples:</strong></p>
+<ol class="note-list"><li>$(\mathbb{R}^n, +)$ is a Lie group.</li><li>$(\mathbb{C}^*, \cdot) = \mathbb{C} \setminus \{0\}$ is a Lie group.</li><li>$S^1 = \{(x,y) \in \mathbb{R}^2 : x^2 + y^2 = 1\}$ is a Lie group (under complex multiplication).</li><li>If $G_1$ and $G_2$ are two Lie groups, then their direct product $G_1 \times G_2$ is a Lie group: its multiplication map is $\mu = \mu_1 \times \mu_2$ (more precisely, $(g_1,g_2,h_1,h_2) \mapsto (\mu_1(g_1,h_1), \mu_2(g_2,h_2))$), which is $C^\infty$ since $\mu_1, \mu_2$ are $C^\infty$, and similarly its inversion map $(g_1,g_2) \mapsto (i_1(g_1), i_2(g_2))$ is $C^\infty$.</li></ol>
+<h4 class="note-h3 part-h">BP-3: Differentials, Rank, Regular Level Sets, Submanifolds, and Embeddings</h4>
+<p> <em>Note on scan overlap:</em> Page 1 of <code>BP-3.pdf</code> duplicates the final page of <code>BP-2.pdf</code> (smoothness of $\pi_1, \pi_2$ and the definition and first four examples of Lie groups), already transcribed in Part I.</p>
+        </section><section id="general-linear-group-as-a-lie-group-and-tangent-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">General Linear Group as a Lie Group and Tangent Spaces</span><a class="sec-link" href="#general-linear-group-as-a-lie-group-and-tangent-spaces" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="example-5-gl-n-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Example 5: $GL(n,\mathbb{R</span><a class="sec-link" href="#example-5-gl-n-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>)$ as a Lie Group
+$GL(n,\mathbb{R})$ is both a group (under matrix multiplication) and a smooth manifold (open subset of $\mathbb{R}^{n^2}$). The multiplication map is
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+where the $(i,j)$-entry of $AB$ is $\sum_{k=1}^{n} a_{ik} b_{kj}$. <em>(Clerical note: Manuscript writes $(a_{ij} b_{ij})_{n \times n}$; corrected to the standard matrix product entry $\sum_{k=1}^n a_{ik} b_{kj}$.)</em></p>
+<p>Each entry is a polynomial in the real variables $a_{ik}, b_{kj}$, hence continuous and $C^\infty$. (Likewise, each entry of $A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)$ is a rational function with nonvanishing denominator $\det A \neq 0$, hence $C^\infty$.) Therefore $GL(n,\mathbb{R})$ is a Lie group.</p>
+        </section><section id="tangent-space-and-tangent-bundle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Tangent Space and Tangent Bundle</span><a class="sec-link" href="#tangent-space-and-tangent-bundle" aria-label="Link to this section">#</a></h3>
+          <p>For a smooth manifold $M$ and a point $p \in M$, the <strong>tangent space</strong> at $p$ is denoted $T_p M$. Tangent vectors at $p$ are identified with derivations at $p$:
+\[
+  \text{tangent vector at } p \iff \text{derivation at } p.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig13.svg" alt="Figure 13 in Manifold Theory" width="132" height="86" loading="lazy" decoding="async"></figure><p>For an open subset $U \subset M$, a map $X : U \to \bigsqcup_{p \in U} T_p M$ (with $X(p) \in T_p M$) is a <strong>vector field</strong> on $U$. The disjoint union
+\[
+  TM = \bigsqcup_{p \in M} T_p M
+\]
+is known as the <strong>tangent bundle</strong> of the manifold $M$; tangent vectors at different points are elements of $\bigsqcup_{p \in M} T_p M$.</p>
+        </section><section id="differential-derivative-of-a-smooth-map" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Differential (Derivative) of a Smooth Map</span><a class="sec-link" href="#differential-derivative-of-a-smooth-map" aria-label="Link to this section">#</a></h2>
+          <p>Let $N$ and $M$ be two smooth manifolds and let $F : N \to M$ be a smooth map. At each point $p \in N$, $F$ induces a linear map between tangent spaces, called the <strong>differential</strong> (or <strong>derivative</strong>) of $F$ at $p$:
+\[
+  F_{*,p} : T_p N \to T_{F(p)} M \qquad (\text{also denoted } D_p F \text{ or } DF|_p),
+\]
+defined by $X_p \mapsto F_{*,p}(X_p)$, where for any germ $[f] \in C^\infty_{F(p)}(M)$ (with $f : V \to \mathbb{R}$ defined on a neighborhood $V$ of $F(p)$),
+\[
+  \bigl(F_{*,p}(X_p)\bigr)(f) = X_p(f \circ F).
+\]
+Since $f \circ F$ represents a germ $[f \circ F] \in C^\infty_p(N)$ and $X_p$ is a derivation at $p$, this is well-defined.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig14.svg" alt="Figure 14 in Manifold Theory" width="226" height="84" loading="lazy" decoding="async"></figure></section><section id="immersions-submersions-and-local-diffeomorphisms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Immersions, Submersions, and Local Diffeomorphisms</span><a class="sec-link" href="#immersions-submersions-and-local-diffeomorphisms" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>If $F_{*,p}$ is <strong>injective</strong>, then the $C^\infty$-map $F : N \to M$ is called an <strong>immersion at $p$</strong>. ($F$ is an immersion on $N$ if it is an immersion at every $p \in N$.)</li><li>If $F_{*,p}$ is <strong>surjective</strong>, then the $C^\infty$-map $F : N \to M$ is called a <strong>submersion at $p$</strong>.</li><li>If $F_{*,p}$ is <strong>bijective</strong>, then $F : N \to M$ is called a <strong>local diffeomorphism</strong> (or <strong>locally invertible</strong>) at $p$.</li></ol>
+<p> <strong>Examples:</strong></p>
+<ul class="note-list"><li>Let $n = 3, m = 2$, and consider the projection $\pi : \mathbb{R}^3 \to \mathbb{R}^2$, $\pi(x^1, x^2, x^3) = (x^1, x^2)$. Then $\pi$ is a $C^\infty$-map and is a <strong>submersion</strong>. <em>(Clerical note: Manuscript writes “$\pi$ is an immersion”; corrected to “submersion” since $\pi_{*,p} : \mathbb{R}^3 \to \mathbb{R}^2$ is surjective, not injective.)</em></li><li>Let $M$ be a manifold and $U \subset M$ be an open subset. The <strong>inclusion map</strong> $i : U \hookrightarrow M$ (restriction of $I_M$ to $U$) is both an immersion and a submersion, because $i_{*,p}$ is both injective and surjective (even though $i$ itself need not be onto).</li></ul>
+        </section><section id="rank-critical-regular-points-and-values" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Rank, Critical/Regular Points and Values</span><a class="sec-link" href="#rank-critical-regular-points-and-values" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="rank-of-a-smooth-map" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Rank of a Smooth Map</span><a class="sec-link" href="#rank-of-a-smooth-map" aria-label="Link to this section">#</a></h3>
+          <p>Let $F : N \to M$ be a smooth map between manifolds of dimensions $n$ and $m$ respectively. The <strong>rank of $F$ at $p \in N$</strong>, denoted $\operatorname{rk}(F(p))$ or $\operatorname{rk}_p(F)$, is defined as the rank of the linear map $F_{*,p} : T_p N \to T_{F(p)} M$.</p>
+<p>In local charts $(U, x^1, \dots, x^n)$ about $p$ in $N$ and $(V, y^1, \dots, y^m)$ about $F(p)$ in $M$, writing $F(p) = (F^1(p), \dots, F^m(p))$, the differential is represented by the $m \times n$ Jacobian matrix
+\[
+  J = \left[\frac{\partial F^i}{\partial x^j}\right]_{i,j}, \qquad i = 1, \dots, m,\quad j = 1, \dots, n,
+\]
+and $\operatorname{rk}_p(F) = \operatorname{rk}(J)$.</p>
+        </section><section id="critical-and-regular-points-and-values" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.2</span> <span class="sec-title">Critical and Regular Points and Values</span><a class="sec-link" href="#critical-and-regular-points-and-values" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>A point $p \in N$ is called a <strong>critical point</strong> of $F$ if $F_{*,p}$ fails to be surjective (i.e., $F$ fails to be a submersion at $p$).</li><li>A point $p \in N$ is called a <strong>regular point</strong> of $F$ if $F_{*,p}$ is surjective at $p$.</li><li>A point $a \in M$ is called a <strong>critical value</strong> of $F$ if it is the image of some critical point, i.e., $a = F(p)$ for some critical point $p \in N$.</li><li>A point $a \in M$ is called a <strong>regular value</strong> of $F$ if it is <em>not</em> a critical value. (Points in $M \setminus F(N)$ are vacuously always regular values; points in $F(N)$ may be images of critical points, regular points, or both.)</li></ul>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig15.svg" alt="Figure 15 in Manifold Theory" width="380" height="106" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Proposition.</strong> Let $f : M \to \mathbb{R}$ be a $C^\infty$-function on a manifold $M$ of dimension $n$. A point $p \in M$ is a critical point of $f$ if and only if, relative to some chart $(U, x^1, \dots, x^n)$ about $p$,
+\[
+  \frac{\partial f}{\partial x^j}(p) = 0 \qquad \text{for all } j = 1, \dots, n.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The differential $f_{*,p} : T_p M \to T_{f(p)}\mathbb{R} \cong \mathbb{R}$ is represented by the $1 \times n$ Jacobian matrix
+\[
+  \left[\frac{\partial f}{\partial x^1}\;\;\frac{\partial f}{\partial x^2}\;\;\cdots\;\;\frac{\partial f}{\partial x^n}\right]_{1 \times n}.
+\]
+Surjectivity onto $\mathbb{R}$ is equivalent to having rank $1$. Therefore, $p$ is a critical point $\iff$ $f_{*,p}$ is not surjective $\iff$ this row matrix is the zero matrix $\iff \frac{\partial f}{\partial x^j}(p) = 0$ for all $j = 1, \dots, n$. <span class="qed">□</span></div>
+        </section><section id="regular-submanifolds-and-level-sets" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Regular Submanifolds and Level Sets</span><a class="sec-link" href="#regular-submanifolds-and-level-sets" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="regular-submanifold" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.1</span> <span class="sec-title">Regular Submanifold</span><a class="sec-link" href="#regular-submanifold" aria-label="Link to this section">#</a></h3>
+          <p>A subset $S$ of an $n$-manifold $N$ is said to be a <strong>regular submanifold of dimension $k$</strong> if for every $p \in S$, there is a chart $(U,\phi) = (U, x^1, \dots, x^n)$ about $p$ in the maximal atlas of $N$ such that $U \cap S$ is defined by the vanishing of $(n - k)$ of the coordinate functions (e.g., $x^{k+1} = \dots = x^n = 0$).</p>
+<ul class="note-list"><li>$(n - k)$ is called the <strong>codimension</strong> of $S$ in $N$.</li><li>$(U, \phi)$ is called an <strong>adapted chart</strong> relative to $S$.</li><li>$(U \cap S, x^1, \dots, x^k)$ is a chart in $S$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig16.svg" alt="Figure 16 in Manifold Theory" width="203" height="92" loading="lazy" decoding="async"></figure><p><strong>Examples:</strong></p>
+<ol class="note-list"><li>If $S = N$, then $U \cap S = U$ for every chart $(U,\phi)$ in $N$, so $N$ is a regular submanifold of itself of dimension $n$.</li><li>Let $S = (-1,1) \times \{0\} \subset \mathbb{R}^2$ (written $[-1,1]$ in manuscript; open interval matches $U = (-1,1) \times (-1,1)$). On $U = (-1,1) \times (-1,1) \subset \mathbb{R}^2$, the identity coordinate chart $(x,y)$ exhibits $U \cap S$ as the vanishing of one coordinate ($y = 0$). Hence $S$ is a regular submanifold of dimension $1$, and $(U,\phi)$ is an adapted chart relative to $S$. <em>(Clerical note: Manuscript writes $\phi(x,y) = (x,0)$ to indicate the vanishing coordinate on $U \cap S$.)</em></li></ol>
+<div class="thm-box"><strong>Proposition.</strong> Let $S$ be a regular submanifold of dimension $k$ of an $n$-manifold $N$, and let $\mathcal{U} = \{(U_\alpha, \phi_\alpha)\}$ be a collection of compatible adapted charts of $N$ covering $S$. Then $\{(U_\alpha \cap S, (\phi_\alpha)_S)\}$ is an atlas for $S$. Therefore a regular submanifold is itself a manifold, and since $S$ is locally defined by the vanishing of $(n-k)$ coordinates, its codimension is $(n-k)$.</div>
+        </section><section id="level-set-of-a-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.2</span> <span class="sec-title">Level Set of a Function</span><a class="sec-link" href="#level-set-of-a-function" aria-label="Link to this section">#</a></h3>
+          <p>Let $F : N \to M$ be a map. A <strong>level set</strong> of $F$ for some $c \in M$ (called the <strong>level</strong>) is
+\[
+  F^{-1}(\{c\}) = \{p \in N : F(p) = c\}, \qquad \text{often written } F^{-1}(c).
+\]
+If $c = 0 \in \mathbb{R}^k$, then $F^{-1}(0)$ is called the <strong>zero set</strong> of $F$.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig17.svg" alt="Figure 17 in Manifold Theory" width="308" height="84" loading="lazy" decoding="async"></figure><p>If $c$ is a <strong>regular value</strong> <em>(clerical note: manuscript writes “regular point”)</em>, then for every $p \in F^{-1}(c)$, $F_{*,p}$ is surjective (so $F$ is a submersion at $p$ and $\dim N \ge \dim M$), and $F^{-1}(c)$ is called a <strong>regular level set</strong>.</p>
+<p><strong>Examples:</strong></p>
+<ol class="note-list"><li>$S^2 = \{(x,y,z) \in \mathbb{R}^3 : x^2 + y^2 + z^2 = 1\} = g^{-1}(1)$, where $g : \mathbb{R}^3 \to \mathbb{R}$, $g(x,y,z) = x^2 + y^2 + z^2$. Thus $S^2$ is the level set of $g$ at level $1$.</li><li>Let $f : \mathbb{R}^3 \to \mathbb{R}$, $f(x,y,z) = x^2 + y^2 + z^2 - 1$. Then $f^{-1}(0) = S^2$ (zero set of $f$). Computing partial derivatives:
+  \[
+    \frac{\partial f}{\partial x} = 2x = 0 \implies x = 0, \qquad
+    \frac{\partial f}{\partial y} = 2y = 0 \implies y = 0, \qquad
+    \frac{\partial f}{\partial z} = 2z = 0 \implies z = 0.
+  \]
+  <em>(Clerical note: Manuscript writes $x = 0$ on the third line instead of $z = 0$.)</em>
+  Thus $(0,0,0)$ is the unique critical point. Since $(0,0,0) \notin S^2$, all points of $S^2$ are regular points of $f$, and $0$ is a regular value of $f$. Hence $S^2$ is a regular submanifold of $\mathbb{R}^3$ of dimension $2$.</li></ol>
+<p> <strong>Note:</strong> For a $C^\infty$-function $g : N \to \mathbb{R}$, a regular level set $g^{-1}(c)$ is the regular zero set of $f = g - c$ (i.e., $f(x) = g(x) - c$).</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $g : N \to \mathbb{R}$ be a $C^\infty$-function. Then a non-empty regular level set $S = g^{-1}(c)$ is a regular submanifold of $N$ of codimension $1$.</div>
+        </section><section id="constant-rank-immersion-submersion-and-embeddings" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">12</span> <span class="sec-title">Constant Rank, Immersion, Submersion, and Embeddings</span><a class="sec-link" href="#constant-rank-immersion-submersion-and-embeddings" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="rank-cases-and-constant-rank" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.1</span> <span class="sec-title">Rank Cases and Constant Rank</span><a class="sec-link" href="#rank-cases-and-constant-rank" aria-label="Link to this section">#</a></h3>
+          <p>Let $f : N \to M$ be a $C^\infty$-map with $\dim N = n$ and $\dim M = m$. Then $\operatorname{rk}_p(f) = \operatorname{rk}(f_{*,p}) = \operatorname{rk}(J(f)_{m\times n})$:</p>
+<ol class="note-list"><li>If $n = m$ and $\operatorname{rk}_p(f) = n$, then $f_{*,p}$ is bijective and $f$ is a local diffeomorphism at $p$.</li><li>If $n \le m$, the maximal possible rank of $f$ is $n$, achieved when $f$ is an immersion at $p$.</li><li>If $n \ge m$, the maximal possible rank of $f$ is $m$, achieved when $f$ is a submersion at $p$.</li></ol>
+<p>A $C^\infty$-map $f : N \to M$ is said to have <strong>constant rank</strong> on an open neighborhood $U$ of $p$ if it has the same rank at every point of $U$.</p>
+<div class="thm-box"><strong>Theorem (Constant Rank Theorem).</strong> Let $N, M$ be manifolds of dimensions $n, m$ respectively, and let $f : N \to M$ be a $C^\infty$-map of constant rank $k$ in a neighborhood of $p \in N$. Then there exist charts $(U,\phi)$ at $p$ and $(V,\psi)$ at $f(p)$ such that for $(r^1, r^2, \dots, r^n) \in \phi(U)$,
+\[
+  (\psi \circ f \circ \phi^{-1})(r^1, r^2, \dots, r^n) = (\underbrace{r^1, r^2, \dots, r^k, 0, \dots, 0}_{m\text{-components}}), \qquad k \le n.
+\]</div>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig18.svg" alt="Figure 18 in Manifold Theory" width="294" height="173" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Theorem (Constant Rank Level Set Theorem).</strong> Let $f : N \to M$ be a $C^\infty$-map and $c \in M$. If $f$ has constant rank $k$ in a neighborhood of the level set $f^{-1}(c)$ in $N$, then $f^{-1}(c)$ is a regular submanifold of $N$ of codimension $k$.</div>
+<div class="thm-box"><strong>Theorem (Immersion Theorem).</strong> Let $f : N \to M$ be an immersion at $p \in N$ (so $n \le m$). Then there are charts $(U,\phi)$ at $p$ and $(V,\psi)$ at $f(p)$ such that in a neighborhood of $\phi(p)$,
+\[
+  (\psi \circ f \circ \phi^{-1})(r^1, r^2, \dots, r^n) = (r^1, r^2, \dots, r^n, 0, \dots, 0).
+\]</div>
+<div class="thm-box"><strong>Theorem (Submersion Theorem).</strong> Let $f : N \to M$ be a submersion at $p \in N$ (so $n \ge m$). Then there are charts $(U,\phi)$ at $p$ and $(V,\psi)$ at $f(p)$ such that in a neighborhood of $\phi(p)$,
+\[
+  (\psi \circ f \circ \phi^{-1})(r^1, \dots, r^m, r^{m+1}, \dots, r^n) = (r^1, \dots, r^m).
+\]</div>
+<p> <strong>Corollary:</strong> A submersion $f : N \to M$ is an open map.</p>
+        </section><section id="embedding" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.2</span> <span class="sec-title">Embedding</span><a class="sec-link" href="#embedding" aria-label="Link to this section">#</a></h3>
+          <p>A $C^\infty$-map $f : N \to M$ is called an <strong>embedding</strong> if:</p>
+<ol class="note-list"><li>$f$ is an injective immersion, and</li><li>the image $f(N)$, endowed with the subspace topology from $M$, is homeomorphic to $N$ under $f$.</li></ol>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig19.svg" alt="Figure 19 in Manifold Theory" width="203" height="85" loading="lazy" decoding="async"></figure></section><section id="closing-note-on-tangent-bundle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">12.3</span> <span class="sec-title">Closing Note on Tangent Bundle</span><a class="sec-link" href="#closing-note-on-tangent-bundle" aria-label="Link to this section">#</a></h3>
+          <p>For an $n$-manifold $N$ and an open subset $U \subset N$, a vector field on $U$ is a map $X : U \to \bigsqcup_{p \in U} T_p N$. The tangent bundle is
+\[
+  TN = \bigsqcup_{p \in N} T_p N,
+\]
+which forms a manifold of dimension $2n$ (written “$\ge n$” as an open question in the manuscript, and “$\bigsqcup_{p \in U} T_p N$”).</p>
+<h4 class="note-h3 part-h">DGMT2: Connections, Curvature, Frenet–Serret, and Surface Geometry</h4>
+        </section><section id="connections-koszul-connection-hfill-normalfont-small-21-04-25-22-04-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">13</span> <span class="sec-title">Connections (Koszul Connection)   [21/04/25–22/04/25]</span><a class="sec-link" href="#connections-koszul-connection-hfill-normalfont-small-21-04-25-22-04-25" aria-label="Link to this section">#</a></h2>
+          <p>Let $\mathfrak{X}(M)$ denote the collection of smooth sections of the tangent bundle $TM$ on a manifold $M$, i.e., smooth vector fields, written in local coordinates $(q^1, \dots, q^n)$ as $v^i(\tilde{q})\frac{\partial}{\partial q^i}$ (using Einstein summation convention).</p>
+<p>A <strong>connection</strong> (or <strong>Koszul connection</strong>) on $M$ is a map
+\[
+  \nabla : \mathfrak{X}(M) \times \mathfrak{X}(M) \to \mathfrak{X}(M), \qquad (X, Y) \mapsto \nabla_X Y,
+\]
+satisfying the following four properties for all $X, X_1, X_2, Y, Y_1, Y_2 \in \mathfrak{X}(M)$ and $f \in C^\infty(M)$:</p>
+<ol class="note-list"><li>$\nabla_{fX}(Y) = f\,\nabla_X Y$,</li><li>$\nabla_{X_1 + X_2}(Y) = \nabla_{X_1}(Y) + \nabla_{X_2}(Y)$,</li><li>$\nabla_X(Y_1 + Y_2) = \nabla_X(Y_1) + \nabla_X(Y_2)$,</li><li>$\nabla_X(fY) = X(f)\,Y + f\,\nabla_X Y$   (Leibniz rule).</li></ol>
+        </section><section id="exercise-coordinate-directional-derivative" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">13.1</span> <span class="sec-title">Exercise: Coordinate Directional Derivative</span><a class="sec-link" href="#exercise-coordinate-directional-derivative" aria-label="Link to this section">#</a></h3>
+          <p>For $Y = v^i(\tilde{q})\frac{\partial}{\partial q^i}$, examine whether $\nabla_X(Y) = X\bigl(v^i(\tilde{q})\bigr)\frac{\partial}{\partial q^i}$ satisfies the four conditions above.</p>
+<p><strong>Verification:</strong> Write $X = u^k(\tilde{q})\frac{\partial}{\partial q^k}$ with $u^k(\tilde{q}) \in C^\infty(M)$. <em>(Clerical note: Manuscript reuses the dummy index $i$ in both $u^i \frac{\partial}{\partial q^i}$ and $v^i(\tilde{q})\frac{\partial}{\partial q^i}$; relabeled $X$ with index $k$ to avoid index collision.)</em></p>
+<ul class="note-list"><li>Property (i): $fX = f\,u^k(\tilde{q})\frac{\partial}{\partial q^k}$, so
+  \[
+    \nabla_{fX}(Y) = f\!\left[u^k(\tilde{q})\frac{\partial}{\partial q^k}\bigl(v^i(\tilde{q})\bigr)\right]\frac{\partial}{\partial q^i} = f\,X\bigl(v^i(\tilde{q})\bigr)\frac{\partial}{\partial q^i} = f\,\nabla_X Y.
+  \]</li><li>Property (iv): $fY = f\,v^i(\tilde{q})\frac{\partial}{\partial q^i}$. By the Leibniz rule for the derivation $X$, $X\bigl(f v^i(\tilde{q})\bigr) = X(f)v^i(\tilde{q}) + f X\bigl(v^i(\tilde{q})\bigr)$. Hence
+  \[
+    \nabla_X(fY) = X\bigl(f v^i(\tilde{q})\bigr)\frac{\partial}{\partial q^i} = X(f)v^i(\tilde{q})\frac{\partial}{\partial q^i} + f X\bigl(v^i(\tilde{q})\bigr)\frac{\partial}{\partial q^i} = X(f)Y + f\,\nabla_X(Y).
+  \]</li><li>Properties (ii) and (iii) follow immediately from linearity of $X$ in $X$ and in $v^i(\tilde{q})$.</li></ul>
+<p>This local operator is known as the (flat/trivial) <strong>Koszul connection</strong> in the coordinate chart.</p>
+        </section><section id="moving-frames-connection-1-forms-and-metric-compatibility-hfill-normalfont-small-24-04-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">14</span> <span class="sec-title">Moving Frames, Connection $1$-Forms, and Metric Compatibility   [24/04/25]</span><a class="sec-link" href="#moving-frames-connection-1-forms-and-metric-compatibility-hfill-normalfont-small-24-04-25" aria-label="Link to this section">#</a></h2>
+          <p>Suppose the image of a chart $(U,\phi)$ is an open subset of $\mathbb{R}^n$ with Cartesian coordinates $(x^1, \dots, x^n)$ and hyperspherical coordinates $(r, \theta^1, \dots, \theta^{n-1})$.</p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig20.svg" alt="Figure 20 in Manifold Theory" width="355" height="87" loading="lazy" decoding="async"></figure><p>The coordinate basis of $TU$ in Cartesian coordinates is $\left(\frac{\partial}{\partial x^1}, \dots, \frac{\partial}{\partial x^n}\right)$, and the orthonormal frame in hyperspherical coordinates is $\left(\frac{\partial}{\partial r}, \frac{1}{r}\frac{\partial}{\partial \theta^1}, \frac{1}{r\sin\theta^1}\frac{\partial}{\partial \theta^2}, \dots\right)$.</p>
+<p>In particular, for $n = 3$:</p>
+<ul class="note-list"><li>Cartesian moving frame: $(e_{x^1}, e_{x^2}, e_{x^3}) \equiv \left(\frac{\partial}{\partial x^1}, \frac{\partial}{\partial x^2}, \frac{\partial}{\partial x^3}\right)$.</li><li>Spherical polar moving frame: $(e_r, e_\theta, e_\phi) \equiv \left(\frac{\partial}{\partial r}, \frac{1}{r}\frac{\partial}{\partial \theta}, \frac{1}{r\sin\theta}\frac{\partial}{\partial \phi}\right)$.</li><li>Dual basis of $1$-forms (Cartesian): $(dx^1, dx^2, dx^3)$.</li><li>Dual basis of $1$-forms (spherical polar): $(dr, r\,d\theta, r\sin\theta\,d\phi)$.</li></ul>
+<p> <em>(Translated Bengali margin note: “Do not use superscripts; use subscripts”—referring to the frame vectors $e_{x^1}, e_{x^2}, e_{x^3}, e_r, e_\theta, e_\phi \in \mathfrak{X}(M)$.)</em></p>
+        </section><section id="connection-1-forms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.1</span> <span class="sec-title">Connection $1$-Forms</span><a class="sec-link" href="#connection-1-forms" aria-label="Link to this section">#</a></h3>
+          <p>For a moving frame $\{e_1, e_2, e_3\}$ on $TM$ (e.g., $\{e_r, e_\theta, e_\phi\}$) and a vector field $X \in \mathfrak{X}(M)$, we expand $\nabla_X(e_i)$ in the frame:
+\[
+  \nabla_X(e_i) = \omega_i^j(X)\,e_j \qquad (i, j \in \{1,2,3\}\text{ or }\{r,\theta,\phi\}).
+\]
+Explicitly in spherical polar coordinates:
+\[
+  \nabla_X(e_r) = \omega_r^r(X)e_r + \omega_r^\theta(X)e_\theta + \omega_r^\phi(X)e_\phi,
+\]
+and similarly for $\nabla_X(e_\theta)$ and $\nabla_X(e_\phi)$. <em>(Clerical note: Manuscript writes $\omega_\theta^r, \omega_\phi^r$ with swapped indices; standardized to $\nabla_X(e_i) = \omega_i^j(X)e_j$.)</em></p>
+<p>If $\{\theta^j\}$ is the dual basis of $1$-forms satisfying $\langle \theta^j, e_i \rangle = \delta^j_i$, then for any vector $\vec{v} = v^i e_i$ we have $\langle \theta^j, \vec{v} \rangle = v^j$, and therefore
+\[
+  \omega_i^j(X) = \langle \theta^j, \nabla_X(e_i) \rangle \in C^\infty(M).
+\]
+Thus $\omega_i^j$ is a $1$-form (the <strong>connection $1$-form</strong>), and in matrix notation:
+\[
+  \nabla_X(e_1, e_2, e_3) = (e_1, e_2, e_3)
+  \begin{pmatrix}
+    \omega_1^1(X) &amp; \omega_2^1(X) &amp; \omega_3^1(X) \\
+    \omega_1^2(X) &amp; \omega_2^2(X) &amp; \omega_3^2(X) \\
+    \omega_1^3(X) &amp; \omega_2^3(X) &amp; \omega_3^3(X)
+  \end{pmatrix}.
+\]</p>
+        </section><section id="metric-compatibility-and-koszul-formula" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">14.2</span> <span class="sec-title">Metric Compatibility and Koszul Formula</span><a class="sec-link" href="#metric-compatibility-and-koszul-formula" aria-label="Link to this section">#</a></h3>
+          <p>A <strong>metric tensor</strong> $g$ on $M$ is a smooth symmetric positive-definite bilinear map $g : T_p M \times T_p M \to \mathbb{R}$ (so $g(X,Y) \in C^\infty(M)$ for $X, Y \in \mathfrak{X}(M)$). The <strong>metric compatibility condition</strong> for a connection $\nabla$ is
+\[
+  X\bigl[g(Y,Z)\bigr] = g(\nabla_X Y, Z) + g(Y, \nabla_X Z) \qquad \forall\, X, Y, Z \in \mathfrak{X}(M).
+\]
+<em>(Clerical note: Manuscript writes $X[g(X,Y)]$ on the left-hand side; corrected to $X[g(Y,Z)]$.)</em></p>
+<p>Lowering the upper index of the connection $1$-form gives
+\[
+  \langle e_k, \nabla_X(e_i) \rangle = \omega_i^j(X)\langle e_k, e_j \rangle = \omega_i^j(X)\,g_{kj} = \omega_{ki}(X).
+\]</p>
+<p>Define the <strong>Christoffel symbols</strong> $\Gamma_{ij}^k(\tilde{q})$ for the frame $\{e_1, e_2, e_3\}$ by
+\[
+  \nabla_{e_i}(e_j) = \Gamma_{ij}^k(\tilde{q})\,e_k.
+\]
+For a torsion-free, metric-compatible connection (Levi-Civita connection), the <strong>Koszul formula</strong> gives
+$$\begin{aligned}
+  2g(\nabla_{e_a} e_b, e_c) &amp;= e_a g(e_b, e_c) + e_b g(e_a, e_c) - e_c g(e_a, e_b) \\
+  &amp;\quad + g([e_a, e_b], e_c) - g([e_a, e_c], e_b) - g([e_b, e_c], e_a).
+\end{aligned}$$
+<em>(Clerical note: Manuscript has an overstrike $+/-$ before $e_c g(e_a, e_b)$; the correct sign is minus.)</em></p>
+<p>If the Lie bracket satisfies $[e_a, e_b] = C_{ab}^c e_c$, where $C_{ab}^c$ are the <strong>structure constants</strong> (viewing $\{e_a, e_b, e_c\}$ as elements of a Lie algebra $\mathfrak{g}$), then with $C_{abc} = g_{cd} C_{ab}^d$ we get
+\[
+  2\Gamma_{cab} = e_a g_{bc} + e_b g_{ac} - e_c g_{ab} + C_{abc} - C_{acb} - C_{bca}.
+\]
+<em>(Clerical note: Manuscript writes $C_{cab} - C_{bac} - C_{abc}$ at the end; corrected index ordering to match $g([e_a,e_b],e_c) - g([e_a,e_c],e_b) - g([e_b,e_c],e_a)$.)</em></p>
+<p>For a <strong>coordinate frame</strong> $e_a = \frac{\partial}{\partial q^a}$, $e_b = \frac{\partial}{\partial q^b}$, $e_c = \frac{\partial}{\partial q^c}$, all Lie brackets vanish: $[e_a, e_b] = 0$.</p>
+        </section><section id="curvature-2-form-and-bianchi-identity-hfill-normalfont-small-25-04-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">15</span> <span class="sec-title">Curvature $2$-Form and Bianchi Identity   [25/04/25]</span><a class="sec-link" href="#curvature-2-form-and-bianchi-identity-hfill-normalfont-small-25-04-25" aria-label="Link to this section">#</a></h2>
+          <p>Let $\Lambda^k(M)$ denote the space of $k$-forms on $M$, and $d : \Lambda^k(M) \to \Lambda^{k+1}(M)$ the <strong>exterior derivative</strong>. The <strong>interior product</strong> with respect to a vector field $X \in \mathfrak{X}(M)$ is a map $i_X : \Lambda^k(M) \to \Lambda^{k-1}(M)$ such that:</p>
+<ol class="note-list"><li>$i_X(f) = 0$ for all $f \in C^\infty(M)$,</li><li>$i_X(\omega) = \omega(X) = \langle \omega, X \rangle$ for $\omega \in \Lambda^1(M)$,</li><li>for $\omega \in \Lambda^k(M)$, $\omega(X_1, \dots, X_k) = i_{X_k} \cdots i_{X_1}(\omega)$ (written $i_{X_1}\cdots i_{X_k}(\omega)$ in manuscript).</li></ol>
+<p>Given the connection $1$-form matrix $\omega = (\omega_j^i)$, we define the <strong>curvature $2$-form</strong> matrix $\Omega = (\Omega_j^i)$ by
+\[
+  \Omega = d\omega + \omega \wedge \omega, \qquad \text{i.e.,} \qquad \Omega_j^i = d\omega_j^i + \sum_k \omega_k^i \wedge \omega_j^k.
+\]
+Hence $d\omega = \Omega - \omega \wedge \omega$. Taking the exterior derivative and using $d^2 \omega = 0$ and the graded Leibniz rule for $1$-forms:
+$$\begin{aligned}
+  d\Omega &amp;= d(d\omega + \omega \wedge \omega) = d^2\omega + d(\omega \wedge \omega) \\
+  &amp;= d\omega \wedge \omega - \omega \wedge d\omega \\
+  &amp;= (\Omega - \omega \wedge \omega) \wedge \omega - \omega \wedge (\Omega - \omega \wedge \omega) \\
+  &amp;= \Omega \wedge \omega - (\omega \wedge \omega) \wedge \omega - \omega \wedge \Omega + \omega \wedge (\omega \wedge \omega).
+\end{aligned}$$
+<em>(Clerical note: Manuscript writes $\Omega \times \omega$ on the last line of p. 7; corrected to $\Omega \wedge \omega$.)</em></p>
+<p><strong class="para-h">Exercise:</strong> For $\omega \in \Lambda^1$, prove that $\omega \wedge (\omega \wedge \omega) = (\omega \wedge \omega) \wedge \omega$ (associativity of the wedge product). Substituting this yields the <strong>Bianchi identity</strong>:
+\[
+  \boxed{d\Omega = \Omega \wedge \omega - \omega \wedge \Omega.}
+\]</p>
+        </section><section id="examples-cartesian-and-spherical-polar-frames" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">16</span> <span class="sec-title">Examples: Cartesian and Spherical Polar Frames</span><a class="sec-link" href="#examples-cartesian-and-spherical-polar-frames" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="cartesian-coordinates-on-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">16.1</span> <span class="sec-title">Cartesian Coordinates on $\mathbb{R</span><a class="sec-link" href="#cartesian-coordinates-on-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^3$
+Here $g_{ij} = \operatorname{diag}(1,1,1) = \delta_{ij}$, and the coordinate basis is $\left(\frac{\partial}{\partial x^1}, \frac{\partial}{\partial x^2}, \frac{\partial}{\partial x^3}\right)$.</p>
+<p><em>Recall:</em> For $X = v^j \frac{\partial}{\partial \xi^j}$ and $Y = u^i \frac{\partial}{\partial \xi^i}$, if $[X,Y] = \sum_{i=1}^n w^i \frac{\partial}{\partial \xi^i}$, then $w^i = X[u^i] - Y[v^i]$. For basis vectors $X = \frac{\partial}{\partial x^i}$ and $Y = \frac{\partial}{\partial x^j}$, the components are constant, so $w^k = 0$ for all $k$, i.e., $\left[\frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j}\right] = 0$.</p>
+<p>Therefore (using comma notation $g_{jk,i} = \partial_i g_{jk}$; manuscript writes semicolon `;`):
+\[
+  \Gamma_{ijk} = \frac{1}{2}\bigl(g_{jk,i} + g_{ik,j} - g_{ij,k}\bigr) = 0 \qquad \forall\, i,j,k \in \{1,2,3\}.
+\]</p>
+        </section><section id="spherical-polar-frame-on-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">16.2</span> <span class="sec-title">Spherical Polar Frame on $\mathbb{R</span><a class="sec-link" href="#spherical-polar-frame-on-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^3$  [Final or Internal]
+Consider the orthonormal frame
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+where the coordinate metric is $g_{ij} = \operatorname{diag}(1, r^2, r^2\sin^2\theta)$.</p>
+<p>Using $w^k = X[u^k] - Y[v^k]$ in coordinate components:</p>
+<ul class="note-list"><li>$[e_r, e_r] = 0$, since $w^r_{rr} = \frac{\partial}{\partial r}(1) - \frac{\partial}{\partial r}(1) = 0$ and $w^\theta_{rr} = w^\phi_{rr} = 0$.</li><li>$[e_r, e_\theta] = w^r_{r\theta}\frac{\partial}{\partial r} + w^\theta_{r\theta}\frac{\partial}{\partial \theta} + w^\phi_{r\theta}\frac{\partial}{\partial \phi}$ with $w^r_{r\theta} = 0$, $w^\theta_{r\theta} = \frac{\partial}{\partial r}\!\left(\frac{1}{r}\right) = -\frac{1}{r^2}$, $w^\phi_{r\theta} = 0$. Thus
+  \[
+    [e_r, e_\theta] = -\frac{1}{r^2}\frac{\partial}{\partial \theta} = -\frac{1}{r}e_\theta.
+  \]</li><li>$[e_r, e_\phi]$: $w^r_{r\phi} = 0$, $w^\theta_{r\phi} = 0$, $w^\phi_{r\phi} = \frac{\partial}{\partial r}\!\left(\frac{1}{r\sin\theta}\right) = -\frac{1}{r^2\sin\theta}$. Thus
+  \[
+    [e_r, e_\phi] = -\frac{1}{r^2\sin\theta}\frac{\partial}{\partial \phi} = -\frac{1}{r}e_\phi.
+  \]</li></ul>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$[\,\cdot\,,\,\cdot\,]$</th><th>$e_r$</th><th>$e_\theta$</th><th>$e_\phi$</th></tr><tr><td>$e_r$</td><td>$0$</td><td>$-\dfrac{1}{r}e_\theta$</td><td>$-\dfrac{1}{r}e_\phi$</td></tr><tr><td>$e_\theta$</td><td>$\dfrac{1}{r}e_\theta$</td><td>$0$</td><td>$-\dfrac{\cot\theta}{r}e_\phi$</td></tr><tr><td>$e_\phi$</td><td>$\dfrac{1}{r}e_\phi$</td><td>$\dfrac{\cot\theta}{r}e_\phi$</td><td>$0$</td></tr></table></div>
+<p> <em>Note:</em> Only the first row was filled in on manuscript p. 9 (page 10 is blank); the remaining rows are completed here by skew-symmetry and $[e_\theta, e_\phi] = \frac{1}{r}\frac{\partial}{\partial \theta}\!\left(\frac{1}{r\sin\theta}\right)\frac{\partial}{\partial \phi} = -\frac{\cot\theta}{r}e_\phi$.</p>
+        </section><section id="change-of-cartan-frame-and-curvature-operator-hfill-normalfont-small-28-04-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">17</span> <span class="sec-title">Change of Cartan Frame and Curvature Operator   [28/04/25]</span><a class="sec-link" href="#change-of-cartan-frame-and-curvature-operator-hfill-normalfont-small-28-04-25" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="gauge-transformation-of-the-connection-1-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">17.1</span> <span class="sec-title">Gauge Transformation of the Connection $1$-Form</span><a class="sec-link" href="#gauge-transformation-of-the-connection-1-form" aria-label="Link to this section">#</a></h3>
+          <p>Let $e = (e_1, e_2, e_3)$ and $e' = (e'_1, e'_2, e'_3)$ be two Cartan frames on the same chart $(U,\phi)$ of a $3$-manifold $M$, with $\nabla e = e\omega$ and $\nabla e' = e'\bar{\omega}$. Suppose they are related by a nonsingular matrix $A = (A_j^i(\tilde{q}))$ with $A_j^i \in C^\infty(M)$:
+\[
+  e' = eA, \qquad \text{i.e.,} \qquad (e'_1, e'_2, e'_3) = (e_1, e_2, e_3)
+  \begin{pmatrix}
+    A_1^1 &amp; A_2^1 &amp; A_3^1 \\
+    A_1^2 &amp; A_2^2 &amp; A_3^2 \\
+    A_1^3 &amp; A_2^3 &amp; A_3^3
+  \end{pmatrix}.
+\]
+Using $\nabla_X f = X(f) = v^i\frac{\partial f}{\partial x^i} = df(X)$, we compute:
+\[
+  eA\bar{\omega} = e'\bar{\omega} = \nabla e' = \nabla(eA) = (\nabla e)A + e\,dA = e\omega A + e\,dA.
+\]
+Hence $A\bar{\omega} = \omega A + dA$, which gives the transformation law
+\[
+  \boxed{\bar{\omega} = A^{-1}\omega A + A^{-1} dA.}
+\]</p>
+<p> <strong>Exercise:</strong> Given $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$, let $(e_1, e_2, e_3) = \left(\frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z}\right)$ and $(e'_1, e'_2, e'_3) = \left(\frac{\partial}{\partial r}, \frac{1}{r}\frac{\partial}{\partial \theta}, \frac{1}{r\sin\theta}\frac{\partial}{\partial \phi}\right)$. Find $A$ so that $e' = eA$, and hence find $\bar{\omega}$ satisfying $\nabla e' = e'\bar{\omega}$. <em>(Clerical note: Manuscript writes $\nabla e' = e\bar{\omega}$; corrected to $e'\bar{\omega}$.)</em></p>
+        </section><section id="curvature-operator" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">17.2</span> <span class="sec-title">Curvature Operator</span><a class="sec-link" href="#curvature-operator" aria-label="Link to this section">#</a></h3>
+          <p>For a section $s = e\sigma = e_1\sigma^1 + e_2\sigma^2 + e_3\sigma^3 \in \mathfrak{X}(M)$, define the curvature operator $R(X,Y) : \mathfrak{X}(M) \to \mathfrak{X}(M)$ by $R(X,Y)s = e\,\Omega(X,Y)\sigma$, where $\Omega = d\omega + \omega \wedge \omega$. (Each entry of $\Omega(X,Y)$ is a scalar function in $C^\infty(M)$.)</p>
+<p><strong>Proof that $R(X,Y) = \nabla_X \nabla_Y - \nabla_Y \nabla_X - \nabla_{[X,Y]}$:</strong>
+First, by the Leibniz rule,
+\[
+  \nabla_X s = \nabla_X(e\sigma) = (\nabla_X e)\sigma + e\,X[\sigma] = e\bigl(\omega(X)\sigma + X[\sigma]\bigr),
+\]
+and similarly $\nabla_Y s = e\bigl(\omega(Y)\sigma + Y[\sigma]\bigr)$. Applying $\nabla_X$ to $\nabla_Y s$:
+$$\begin{aligned}
+  \nabla_X(\nabla_Y s) &amp;= \nabla_X\bigl[e(\omega(Y)\sigma + Y\sigma)\bigr] \\
+  &amp;= e\,\omega(X)\bigl(\omega(Y)\sigma + Y\sigma\bigr) + e\,X\bigl(\omega(Y)\sigma + Y\sigma\bigr) \\
+  &amp;= e\bigl[\omega(X)\omega(Y) + \omega(X)Y + X\omega(Y) + \omega(Y)X + XY\bigr]\sigma.
+\end{aligned}$$
+Interchanging $X$ and $Y$:
+\[
+  \nabla_Y(\nabla_X s) = e\bigl[\omega(Y)\omega(X) + \omega(Y)X + Y\omega(X) + \omega(X)Y + YX\bigr]\sigma.
+\]
+Also,
+\[
+  \nabla_{[X,Y]} s = e\,\omega([X,Y])\sigma + e\,[X,Y]\sigma.
+\]
+Subtracting (and using $XY - YX = [X,Y]$):
+$$\begin{aligned}
+  (\nabla_X\nabla_Y - \nabla_Y\nabla_X - \nabla_{[X,Y]})s
+  &amp;= e\bigl\{\omega(X)\omega(Y) - \omega(Y)\omega(X) + X\omega(Y) - Y\omega(X) - \omega([X,Y])\bigr\}\sigma.
+\end{aligned}$$
+Since for any $1$-form $\omega$, $d\omega(X,Y) = X\omega(Y) - Y\omega(X) - \omega([X,Y])$ and $(\omega \wedge \omega)(X,Y) = \omega(X)\omega(Y) - \omega(Y)\omega(X)$, we obtain
+\[
+  \Omega(X,Y) = d\omega(X,Y) + (\omega \wedge \omega)(X,Y) = X\omega(Y) - Y\omega(X) - \omega([X,Y]) + \omega(X)\omega(Y) - \omega(Y)\omega(X),
+\]
+and therefore
+\[
+  \boxed{R(X,Y) = \nabla_X\nabla_Y - \nabla_Y\nabla_X - \nabla_{[X,Y]}.}
+\]</p>
+        </section><section id="curves-on-surfaces-and-the-frenet-serret-darboux-frames-hfill-normalfont-small-01-05-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">18</span> <span class="sec-title">Curves on Surfaces and the Frenet–Serret / Darboux Frames   [01/05/25]</span><a class="sec-link" href="#curves-on-surfaces-and-the-frenet-serret-darboux-frames-hfill-normalfont-small-01-05-25" aria-label="Link to this section">#</a></h2>
+          <p>Consider a parametric surface (e.g., the unit sphere $x^2+y^2+z^2=1$):
+\[
+  x = \sin u \cos v, \qquad y = \sin u \sin v, \qquad z = \cos u, \qquad 0 \le u \le \pi,\;\; 0 \le v \le 2\pi.
+\]
+<em>(Clerical note: Manuscript writes $x = \sin u \cos u$ and $-2\pi \le \theta \le 2\pi$; corrected to $\cos v$ and $v$.)</em></p>
+<figure class="note-fig"><img src="/notes/svg/manifold-theory-dgmt2-bp2-bp3-mmc41-msc-sem-iv_fig21.svg" alt="Figure 21 in Manifold Theory" width="179" height="136" loading="lazy" decoding="async"></figure><p>For a curve $\vec{r}(s) = \vec{r}(u^1(s), u^2(s))$ on the surface, the coordinate tangent vectors $\left.\frac{\partial\vec{r}}{\partial u^1}\right|_{(u^1,u^2)}$ and $\left.\frac{\partial\vec{r}}{\partial u^2}\right|_{(u^1,u^2)}$ lie in $T_p M$, and the <strong>unit surface normal</strong> is
+\[
+  \hat{n}(u^1, u^2) = \frac{\frac{\partial\vec{r}}{\partial u^1} \times \frac{\partial\vec{r}}{\partial u^2}}{\left\|\frac{\partial\vec{r}}{\partial u^1} \times \frac{\partial\vec{r}}{\partial u^2}\right\|}.
+\]</p>
+        </section><section id="frenet-serret-frame-hat-t" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">18.1</span> <span class="sec-title">Frenet–Serret Frame $(\hat{T</span><a class="sec-link" href="#frenet-serret-frame-hat-t" aria-label="Link to this section">#</a></h3>
+          <p>, \hat{N}, \hat{B})$
+Along a unit-speed curve $\Gamma = {\vec{r}(s) = \vec{r}(u^1(s), u^2(s))}$, define:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<em>(Clerical note: Manuscript writes $\hat{N} = \kappa \frac{d\hat{T}}{ds}$ before correctly writing $\frac{d\hat{T}}{ds} = \kappa \hat{N}$, and denotes torsion by $J$ instead of $\tau$.)</em></p>
+<p>The <strong>Frenet–Serret formulas</strong> are:
+\[
+  \frac{d}{ds}(\hat{T}\;\hat{N}\;\hat{B}) = (\hat{T}\;\hat{N}\;\hat{B})
+  \begin{pmatrix}
+    0 &amp; -\kappa &amp; 0 \\
+    \kappa &amp; 0 &amp; -J \\
+    0 &amp; J &amp; 0
+  \end{pmatrix}
+  \iff
+  \begin{cases}
+    \dfrac{d\hat{T}}{ds} = \kappa \hat{N}, \\[6pt]
+    \dfrac{d\hat{B}}{ds} = -J \hat{N}, \\[6pt]
+    \dfrac{d\hat{N}}{ds} = -\kappa \hat{T} + J \hat{B}.
+  \end{cases}
+\]
+In differential form: $d(\hat{T},\hat{N},\hat{B}) = (\hat{T},\hat{N},\hat{B})\begin{pmatrix}0 &amp; -\kappa ds &amp; 0 \\ \kappa ds &amp; 0 &amp; -J ds \\ 0 &amp; J ds &amp; 0\end{pmatrix}$.</p>
+        </section><section id="darboux-frame-hat-t" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">18.2</span> <span class="sec-title">Darboux Frame $(\hat{T</span><a class="sec-link" href="#darboux-frame-hat-t" aria-label="Link to this section">#</a></h3>
+          <p>, \hat{g}, \hat{n})$
+Introduce a second orthonormal triad $f = (\hat{T}, \hat{g}, \hat{n})$, where $\hat{g} = \hat{n} \times \hat{T}$. (For a circle on a sphere, $\hat{n}$ points toward the centre of the sphere, while $\hat{N}$ points toward the centre of the circle.)</p>
+<p>Relating $f$ to $e = (\hat{T}, \hat{N}, \hat{B})$ by a rotation $B$ through angle $\theta$ around $\hat{T}$:
+\[
+  f = eB \implies (\hat{T}\;\hat{g}\;\hat{n}) = (\hat{T}\;\hat{N}\;\hat{B})
+  \begin{pmatrix}
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; \cos\theta &amp; -\sin\theta \\
+    0 &amp; \sin\theta &amp; \cos\theta
+  \end{pmatrix}.
+\]
+Using the gauge transformation $\bar{\omega} = B^{-1}\omega B + B^{-1} dB$ for the connection $\bar{\nabla}$ of $\mathbb{R}^3$:
+\[
+  d(\hat{T}\;\hat{g}\;\hat{n}) = (\hat{T}\;\hat{g}\;\hat{n})
+  \begin{pmatrix}
+    0 &amp; -\kappa\cos\theta\,ds &amp; -\kappa\sin\theta\,ds \\
+    \kappa\cos\theta\,ds &amp; 0 &amp; -J\,ds + d\theta \\
+    \kappa\sin\theta\,ds &amp; J\,ds - d\theta &amp; 0
+  \end{pmatrix}
+  = (\hat{T}\;\hat{g}\;\hat{n})
+  \begin{pmatrix}
+    0 &amp; -\kappa_g\,ds &amp; \kappa_n\,ds \\
+    \kappa_g\,ds &amp; 0 &amp; -J_g\,ds \\
+    -\kappa_n\,ds &amp; J_g\,ds &amp; 0
+  \end{pmatrix}.
+\]
+<em>(Clerical note: Manuscript writes $-\kappa\sin\theta\,d\theta$ in entry $(1,3)$ instead of $-\kappa\sin\theta\,ds$; the sign convention on $\kappa_n$ flips between the two matrices depending on the orientation of $\hat{n}$.)</em></p>
+<p>Here:</p>
+<ul class="note-list"><li>$\kappa_n = \kappa\sin\theta$: <strong>normal curvature</strong> (measures curvature resulting from the constraint that $\vec{r}(s)$ lies on the surface).</li><li>$\kappa_g = \kappa\cos\theta$: <strong>geodesic curvature</strong> (measures the sideward component of curvature in the tangent plane to the surface).</li><li>$J_g = J - \dfrac{d\theta}{ds}$: <strong>geodesic torsion</strong>.</li></ul>
+        </section><section id="first-second-and-third-fundamental-forms-hfill-normalfont-small-02-05-25-05-05-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">19</span> <span class="sec-title">First, Second, and Third Fundamental Forms   [02/05/25–05/05/25]</span><a class="sec-link" href="#first-second-and-third-fundamental-forms-hfill-normalfont-small-02-05-25-05-05-25" aria-label="Link to this section">#</a></h2>
+          <p>Let $\vec{r}(u^1, u^2)$ be a surface and $\vec{r}(s) = \vec{r}(u^1(s), u^2(s))$ a unit-speed curve on it. Then:
+\[
+  \hat{T} = \frac{d\vec{r}}{ds} = \dot{u}^i \frac{\partial\vec{r}}{\partial u^i}, \qquad
+  \hat{T}' = \frac{d^2\vec{r}}{ds^2} = \ddot{u}^i \frac{\partial\vec{r}}{\partial u^i} + \dot{u}^i \dot{u}^j \frac{\partial^2\vec{r}}{\partial u^j \partial u^i}.
+\]
+Decomposing $\frac{\partial^2\vec{r}}{\partial u^j \partial u^i}$ into its tangential and normal components (Gauss formula):
+\[
+  \frac{\partial^2\vec{r}}{\partial u^j \partial u^i} = \Gamma_{ij}^k \frac{\partial\vec{r}}{\partial u^k} + L_{ij}\hat{n}.
+\]
+Hence the acceleration decomposes as
+\[
+  \frac{d^2\vec{r}}{ds^2} = \underbrace{\bigl(\ddot{u}^k + \Gamma_{ij}^k \dot{u}^i \dot{u}^j\bigr)\frac{\partial\vec{r}}{\partial u^k}}_{\text{tangential component}} + \underbrace{L_{ij}\dot{u}^i \dot{u}^j\,\hat{n}}_{\text{normal component}}.
+\]
+A curve $(u^1(s), u^2(s))$ is a <strong>geodesic</strong> on the surface if its tangential acceleration vanishes:
+\[
+  \ddot{u}^k + \Gamma_{ij}^k \dot{u}^i \dot{u}^j = 0 \qquad (\text{nonlinear coupled ODEs}).
+\]</p>
+        </section><section id="the-three-fundamental-forms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">19.1</span> <span class="sec-title">The Three Fundamental Forms</span><a class="sec-link" href="#the-three-fundamental-forms" aria-label="Link to this section">#</a></h3>
+          <p>$$\begin{aligned}
+  I &amp;= ds^2 = \langle d\vec{r}, d\vec{r} \rangle = g_{ij}\,du^i du^j = E(du^1)^2 + 2F\,du^1 du^2 + G(du^2)^2 \quad (\text{intrinsic}), \\
+  II &amp;= -\langle d\vec{r}, d\hat{n} \rangle = L_{ij}\,du^i du^j = e(du^1)^2 + 2f\,du^1 du^2 + g(du^2)^2 \quad (\text{extrinsic}), \\
+  III &amp;= \langle d\hat{n}, d\hat{n} \rangle,
+\end{aligned}$$
+where
+\[
+  E = g_{11} = \vec{r}_1 \cdot \vec{r}_1, \qquad
+  F = g_{12} = \vec{r}_1 \cdot \vec{r}_2, \qquad
+  G = g_{22} = \vec{r}_2 \cdot \vec{r}_2,
+\]
+and
+\[
+  e = L_{11} = \langle \vec{r}_{11}, \hat{n} \rangle, \qquad
+  f = L_{12} = \langle \vec{r}_{12}, \hat{n} \rangle, \qquad
+  g = L_{22} = \langle \vec{r}_{22}, \hat{n} \rangle.
+\]
+<em>(Clerical note: Manuscript p. 21 omits $\langle \cdot, \hat{n}\rangle$ when introducing $(e,f,g)$; restored above as on p. 22.)</em></p>
+<p><strong>Proof that $II = -\langle d\vec{r}, d\hat{n} \rangle$:</strong>
+Since $\frac{\partial\vec{r}}{\partial u^i} \perp \hat{n}$, we have $\left\langle \frac{\partial\vec{r}}{\partial u^i}, \hat{n} \right\rangle = 0$. Differentiating with respect to $u^j$:
+\[
+  \left\langle \frac{\partial^2\vec{r}}{\partial u^i \partial u^j}, \hat{n} \right\rangle + \left\langle \frac{\partial\vec{r}}{\partial u^i}, \hat{n}_j \right\rangle = 0
+  \implies \langle \vec{r}_i, \hat{n}_j \rangle = -\langle \vec{r}_{ij}, \hat{n} \rangle.
+\]
+Thus $\langle d\vec{r}, d\hat{n} \rangle = \langle \vec{r}_i, \hat{n}_j \rangle du^i du^j = -\langle \vec{r}_{ij}, \hat{n} \rangle du^i du^j = -II$.</p>
+<p><strong>Lagrange's identity for $\|\vec{r}_1 \times \vec{r}_2\|$:</strong>
+Using $(\vec{A}\times\vec{B})\cdot(\vec{C}\times\vec{D}) = \begin{vmatrix}\vec{A}\cdot\vec{C} &amp; \vec{A}\cdot\vec{D} \\ \vec{B}\cdot\vec{C} &amp; \vec{B}\cdot\vec{D}\end{vmatrix}$:
+\[
+  \|\vec{r}_1 \times \vec{r}_2\|^2 = \begin{vmatrix} E &amp; F \\ F &amp; G \end{vmatrix} = EG - F^2 \implies \|\vec{r}_1 \times \vec{r}_2\| = \sqrt{EG - F^2}.
+\]
+Therefore, using the scalar triple product $[\vec{a},\vec{b},\vec{c}] = (\vec{a}\times\vec{b})\cdot\vec{c}$:
+\[
+  e = \frac{[\vec{r}_1, \vec{r}_2, \vec{r}_{11}]}{\sqrt{EG - F^2}}, \qquad
+  f = \frac{[\vec{r}_1, \vec{r}_2, \vec{r}_{12}]}{\sqrt{EG - F^2}}, \qquad
+  g = \frac{[\vec{r}_1, \vec{r}_2, \vec{r}_{22}]}{\sqrt{EG - F^2}}.
+\]</p>
+        </section><section id="normal-curvature-as-iii" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">19.2</span> <span class="sec-title">Normal Curvature as $II/I$</span><a class="sec-link" href="#normal-curvature-as-iii" aria-label="Link to this section">#</a></h3>
+          <p>Decomposing $\hat{T}' = \kappa_g \hat{g} + \kappa_n \hat{n}$ gives $\kappa_n = \langle \hat{T}', \hat{n} \rangle$ and $\kappa_g = \langle \hat{T}', \hat{g} \rangle$. Thus
+\[
+  \kappa_n = \left\langle \ddot{u}^i \frac{\partial\vec{r}}{\partial u^i} + \dot{u}^i \dot{u}^j \frac{\partial^2\vec{r}}{\partial u^i \partial u^j}, \hat{n} \right\rangle = \dot{u}^i \dot{u}^j \langle \vec{r}_{ij}, \hat{n} \rangle = \frac{\langle \vec{r}_{ij}, \hat{n} \rangle du^i du^j}{ds^2} = \frac{II}{I}.
+\]
+Setting $\lambda = \dfrac{dv}{du}$ (with $u = u^1, v = u^2$):
+\[
+  \kappa_n(\lambda) = \frac{e + 2f\lambda + g\lambda^2}{E + 2F\lambda + G\lambda^2}.
+\]</p>
+        </section><section id="principal-gaussian-and-mean-curvatures-hfill-normalfont-small-08-05-25" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">20</span> <span class="sec-title">Principal, Gaussian, and Mean Curvatures   [08/05/25]</span><a class="sec-link" href="#principal-gaussian-and-mean-curvatures-hfill-normalfont-small-08-05-25" aria-label="Link to this section">#</a></h2>
+          <p> <em>Course note in box on p. 27:</em> “Next Int Ass. – 16/05/25”.</p>
+<p>To optimize $\kappa_n(\lambda) = \frac{II^*}{I^*}$, solve $\frac{d\kappa_n}{d\lambda} = 0$:
+\[
+  \frac{I^*(II^*)' - II^*(I^*)'}{(I^*)^2} = 0 \implies \frac{II^*}{I^*} = \frac{(II^*)'}{(I^*)'} = \kappa_n \implies \kappa_n = \frac{f + g\lambda}{F + G\lambda}.
+\]
+Equating $\frac{e + 2\lambda f + g\lambda^2}{E + 2\lambda F + G\lambda^2} = \frac{f + g\lambda}{F + G\lambda}$ also gives $\kappa_n = \frac{e + f\lambda}{E + F\lambda}$. Eliminating $\kappa_n$:
+\[
+  (f + g\lambda)(E + F\lambda) = (F + G\lambda)(e + f\lambda) \implies (Fg - Gf)\lambda^2 + (Eg - Ge)\lambda + (Ef - eF) = 0,
+\]
+or in differential/determinant form:
+\[
+  (Fg - Gf)(dv)^2 + (Eg - Ge)\,du\,dv + (Ef - eF)(du)^2 = 0
+  \iff
+  \begin{vmatrix}
+    (dv)^2 &amp; -du\,dv &amp; (du)^2 \\
+    E &amp; F &amp; G \\
+    e &amp; f &amp; g
+  \end{vmatrix} = 0.
+\]
+<em>(Clerical note: Manuscript writes $(Fg-Gf)dv\,dv$ instead of $(Fg-Gf)(dv)^2$.)</em></p>
+<p>Equivalently, rewriting the linear system
+\[
+  (f - \kappa_n F) + \lambda(g - G\kappa_n) = 0, \qquad
+  (e - \kappa_n E) + \lambda(f - \kappa_n F) = 0,
+\]
+a nontrivial solution exists iff
+\[
+  \begin{vmatrix}
+    f - \kappa_n F &amp; g - \kappa_n G \\
+    e - \kappa_n E &amp; f - \kappa_n F
+  \end{vmatrix} = 0
+  \iff
+  \left|\begin{bmatrix} f &amp; g \\ e &amp; f \end{bmatrix} - \kappa_n \begin{bmatrix} F &amp; G \\ E &amp; F \end{bmatrix}\right| = 0,
+\]
+i.e., $\kappa_n$ is an eigenvalue of the generalized eigenvalue problem $\begin{bmatrix}g &amp; f \\ f &amp; e\end{bmatrix}\vec{w} = \kappa_n \begin{bmatrix}G &amp; F \\ F &amp; E\end{bmatrix}\vec{w}$. Expanding the determinant yields the quadratic
+\[
+  (EG - F^2)\kappa_n^2 - (Eg - 2Ff + Ge)\kappa_n + (eg - f^2) = 0.
+\]
+<em>(Clerical note: Manuscript writes $(eg - f)^2$ instead of $(eg - f^2)$.)</em></p>
+<p>Let $\kappa_n^{(1)} = \kappa_n^{\max}$ and $\kappa_n^{(2)} = \kappa_n^{\min}$ be the two roots (<strong>principal curvatures</strong>). Their corresponding directions are the <strong>principal directions</strong>. By Vieta's formulas:
+$$\begin{aligned}
+  \text{Gaussian curvature:}\quad K &amp;= \kappa_n^{(1)}\kappa_n^{(2)} = \frac{eg - f^2}{EG - F^2} = \frac{\det II}{\det I}, \\
+  \text{Mean curvature:}\quad H &amp;= \frac{1}{2}\bigl(\kappa_n^{(1)} + \kappa_n^{(2)}\bigr) = \frac{Eg - 2Ff + Ge}{2(EG - F^2)}.
+\end{aligned}$$
+<em>(Clerical note: Manuscript writes $2Ff$ as $2Ef$ in the mean curvature formula on p. 26.)</em></p>
+        </section><section id="classification-of-surface-points" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">20.1</span> <span class="sec-title">Classification of Surface Points</span><a class="sec-link" href="#classification-of-surface-points" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li><strong>Case I (Elliptic point):</strong> $\kappa_n^{\max}$ and $\kappa_n^{\min}$ have the same sign and are unequal (e.g., $0 &lt; \kappa_n^{\min} &lt; \kappa_n^{\max}$, or both negative; $K &gt; 0$).</li><li><strong>Case II (Hyperbolic point):</strong> $\kappa_n^{\max}$ and $\kappa_n^{\min}$ have opposite signs ($\kappa_n^{\min} &lt; 0 &lt; \kappa_n^{\max}$; $K &lt; 0$). <em>(Clerical note: Manuscript states $\kappa_n^{\max} \neq \kappa_n^{\min} &lt; 0$; standard definition of hyperbolic is $K &lt; 0$.)</em></li><li><strong>Case III (Umbilic point):</strong> $\kappa_n^{\max} = \kappa_n^{\min} \neq 0$.</li><li><strong>Case IV (Parabolic point):</strong> $\kappa_n^{\max}\cdot\kappa_n^{\min} = 0$ (i.e., $K = 0$).</li></ul>
+        </section><section id="example-circular-cylinder-vec-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">20.2</span> <span class="sec-title">Example: Circular Cylinder $\vec{r</span><a class="sec-link" href="#example-circular-cylinder-vec-r" aria-label="Link to this section">#</a></h3>
+          <p>(u,v) = (\cos u, \sin u, v)$
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+Thus $d\vec{r} = (-\sin u du, \cos u du, dv)$, so $I = d\vec{r}\cdot d\vec{r} = du^2 + dv^2$, giving $E = 1, F = 0, G = 1$.</p>
+<p>The unit normal is
+\[
+  \hat{n} = \frac{\vec{r}_u \times \vec{r}_v}{\|\vec{r}_u \times \vec{r}_v\|} = \begin{vmatrix}\hat{\imath} &amp; \hat{\jmath} &amp; \hat{k} \\ -\sin u &amp; \cos u &amp; 0 \\ 0 &amp; 0 &amp; 1\end{vmatrix} = (\cos u, \sin u, 0).
+\]
+Hence $e = \vec{r}_{uu}\cdot\hat{n} = -1$, $f = \vec{r}_{uv}\cdot\hat{n} = 0$, $g = \vec{r}_{vv}\cdot\hat{n} = 0$, and
+\[
+  \kappa_n = \frac{-(du)^2}{(du)^2 + (dv)^2}, \qquad K = \frac{eg - f^2}{EG - F^2} = 0.
+\]
+For the mean curvature,
+\[
+  H = \frac{Eg - 2Ff + Ge}{2(EG - F^2)} = \frac{-1}{2(1)} = -\frac{1}{2},
+\]
+so the principal curvatures are $\kappa_n^{\max} = 0$ and $\kappa_n^{\min} = -1$. <em>(Clerical note: Manuscript writes $2(EF - G^2) = -2$ in the denominator, obtaining $H = +\frac{1}{2}$ and principal curvatures $1, 0$, which corresponds to the inward normal $-\hat{n}$.)</em></p>
+<p> <strong>Homework (Assignment):</strong> Find $\kappa_n$, $K$, $\kappa_n^{\max}$, $\kappa_n^{\min}$, and classify the points on the surface  $\vec{r}(u,v) = (\sin u\cos v, \sin u\sin v, \cos v)$. <em>(Clerical note: likely intended $\cos u$ for the $z$-component, giving the unit sphere $S^2$.)</em></p>
+        </section><section id="surface-christoffel-symbols-weingarten-gauss-and-codazzi-mainardi-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">21</span> <span class="sec-title">Surface Christoffel Symbols, Weingarten, Gauss, and Codazzi–Mainardi Equations</span><a class="sec-link" href="#surface-christoffel-symbols-weingarten-gauss-and-codazzi-mainardi-equations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="example-gamma-11" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">21.1</span> <span class="sec-title">Example: $\Gamma_{11</span><a class="sec-link" href="#example-gamma-11" aria-label="Link to this section">#</a></h3>
+          <p>^1$ in Terms of $E, F, G$
+With $g = \begin{pmatrix}E &amp; F \ F &amp; G\end{pmatrix}$ and $g^{-1} = \dfrac{1}{EG - F^2}\begin{pmatrix}G &amp; -F \ -F &amp; E\end{pmatrix}$:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<em>(Exercise: Derive the other five independent surface Christoffel symbols $\Gamma_{\beta\gamma}^\alpha$.)</em></p>
+        </section><section id="weingarten-gauss-and-codazzi-mainardi-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">21.2</span> <span class="sec-title">Weingarten, Gauss, and Codazzi–Mainardi Equations</span><a class="sec-link" href="#weingarten-gauss-and-codazzi-mainardi-equations" aria-label="Link to this section">#</a></h3>
+          <p>Since $\langle \hat{n}, \hat{n} \rangle = 1$, differentiating with respect to $u$ gives $\langle \hat{n}_u, \hat{n} \rangle = 0$, so $\hat{n}_u \perp \hat{n}$ (and similarly $\hat{n}_v \perp \hat{n}$). Thus $\hat{n}_u, \hat{n}_v \in \operatorname{span}\{\vec{r}_u, \vec{r}_v\}$.</p>
+<p>The <strong>Weingarten</strong> and <strong>Gauss equations</strong> are
+\[
+  \hat{n}_\alpha = -b_\alpha^\beta \vec{r}_\beta, \qquad \vec{r}_{\alpha\beta} = \Gamma_{\alpha\beta}^\gamma \vec{r}_\gamma + b_{\alpha\beta}\hat{n},
+\]
+where $b_\alpha^\beta = g^{\beta\gamma} b_{\gamma\alpha}$ and $II = b_{\gamma\alpha} du^\gamma du^\alpha$ <em>(clerical note: manuscript writes $I = b_{\gamma\alpha} du^\gamma du^\alpha$ instead of $II$)</em>.</p>
+<p>Differentiating $\vec{r}_{\alpha\beta}$ with respect to $u^\sigma$ and substituting the Gauss and Weingarten equations:
+$$\begin{aligned}
+  \vec{r}_{\alpha\beta\sigma} &amp;= \Gamma_{\alpha\beta,\sigma}^\gamma \vec{r}_\gamma + \Gamma_{\alpha\beta}^\mu \bigl(\Gamma_{\mu\sigma}^\gamma \vec{r}_\gamma + b_{\mu\sigma}\hat{n}\bigr) + b_{\alpha\beta,\sigma}\hat{n} - b_{\alpha\beta} b_\sigma^\gamma \vec{r}_\gamma \\
+  &amp;= \bigl(\Gamma_{\alpha\beta,\sigma}^\gamma + \Gamma_{\alpha\beta}^\mu \Gamma_{\mu\sigma}^\gamma - b_{\alpha\beta} b_\sigma^\gamma\bigr)\vec{r}_\gamma + \bigl(\Gamma_{\alpha\beta}^\mu b_{\mu\sigma} + b_{\alpha\beta,\sigma}\bigr)\hat{n}.
+\end{aligned}$$
+Swapping $\beta$ and $\sigma$ and subtracting ($\vec{r}_{\alpha\beta\sigma} - \vec{r}_{\alpha\sigma\beta} = 0$):
+$$\begin{aligned}
+  0 &amp;= \bigl(\Gamma_{\alpha\beta,\sigma}^\gamma - \Gamma_{\alpha\sigma,\beta}^\gamma + \Gamma_{\alpha\beta}^\mu \Gamma_{\mu\sigma}^\gamma - \Gamma_{\alpha\sigma}^\mu \Gamma_{\mu\beta}^\gamma - b_{\alpha\beta} b_\sigma^\gamma + b_{\alpha\sigma} b_\beta^\gamma\bigr)\vec{r}_\gamma \\
+    &amp;\quad + \bigl(\Gamma_{\alpha\beta}^\mu b_{\mu\sigma} - \Gamma_{\alpha\sigma}^\mu b_{\mu\beta} + b_{\alpha\beta,\sigma} - b_{\alpha\sigma,\beta}\bigr)\hat{n}.
+\end{aligned}$$
+Since $\vec{r}_1, \vec{r}_2, \hat{n}$ are linearly independent, both coefficients vanish separately.</p>
+<p>Defining the <strong>Riemann curvature tensor</strong>
+\[
+  R^\rho_{\alpha\sigma\beta} = \Gamma_{\alpha\beta,\sigma}^\rho - \Gamma_{\alpha\sigma,\beta}^\rho + \Gamma_{\alpha\beta}^\gamma \Gamma_{\gamma\sigma}^\rho - \Gamma_{\alpha\sigma}^\gamma \Gamma_{\gamma\beta}^\rho,
+\]
+we obtain:</p>
+<ul class="note-list"><li><strong>Gauss equation:</strong> $R^\gamma_{\alpha\sigma\beta} = b_{\alpha\beta} b_\sigma^\gamma - b_{\alpha\sigma} b_\beta^\gamma$.</li><li><strong>Codazzi–Mainardi equation</strong> <em>(spelled “Mainani” in manuscript)</em>:
+  \[
+    \Gamma_{\alpha\beta}^\mu b_{\mu\sigma} - \Gamma_{\alpha\sigma}^\mu b_{\mu\beta} + b_{\alpha\beta,\sigma} - b_{\alpha\sigma,\beta} = 0.
+  \]</li></ul>
+        </section><section id="closing-exercises" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">21.3</span> <span class="sec-title">Closing Exercises</span><a class="sec-link" href="#closing-exercises" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>Prove that $R_{\rho\alpha\sigma\beta} = g_{\rho\gamma} R^\gamma_{\alpha\sigma\beta} = b_{\alpha\beta} b_{\sigma\rho} - b_{\alpha\sigma} b_{\beta\rho}$.</li><li><strong>Gauss's Theorema Egregium:</strong> Prove that
+  \[
+    K = \frac{R_{1212}}{g},
+  \]
+  where $g = \det(g_{ij}) = EG - F^2$. <em>(Clerical note: Manuscript writes $K = \frac{R_{12} R_{12}}{g}$; corrected to the Riemann component $R_{1212}$.)</em></li></ol>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

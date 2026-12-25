@@ -1,0 +1,1804 @@
+<section id="functional-analysis-metric-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Functional Analysis: Metric Spaces</span><a class="sec-link" href="#functional-analysis-metric-spaces" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Metric Space).</strong> Let $X$ be any non-empty set. Let a function $d : X \times X \to \mathbb{R}^{+} \cup \{0\}$ be defined such that:
+
+
+<ol class="note-list"><li>$d(x, y) = 0$ if and only if $x = y$;</li><li>$d(x, y) = d(y, x)$;</li><li>$d(x, y) \le d(x, z) + d(z, y)$.</li></ol>
+
+
+Then $d$ is called a <em>metric</em> on $X$, and $(X, d)$ is called a <em>metric space</em>.</div>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>The open ball centered at $x$ with radius $r &gt; 0$ is defined by
+    \[
+        B(x, r) = \{ y \in X : d(x, y) &lt; r \}.
+    \]
+    For $X = \mathbb{R}$ with the usual metric, $B(x, r)$ is the open interval $(x - r, x + r)$ as illustrated in Figure §1..</li><li>Let $X = \mathbb{R}$ with $d(x, y) = \left\lvert x - y\right\rvert$. For any $k \in \mathbb{R}$ with $k &gt; 0$, define
+    \[
+        d_k(x, y) = k\,d(x, y) = k\left\lvert x - y\right\rvert.
+    \]
+    Thus, on a non-empty set we can define infinitely many metrics, and all such metrics $d_k$ are equivalent to $d$.</li><li>Two metrics $d_1$ and $d_2$ on $X$ are said to be <em>equivalent</em> if there exist constants $a, b &gt; 0$ such that
+    \[
+        a\,d_1(x, y) \le d_2(x, y) \le b\,d_1(x, y) \quad \forall\, x, y \in X.
+    \]</li><li>A sequence $\{x_n\}$ converges to $x$ (written $x_n \to x$) if $d(x_n, x) \to 0$ as $n \to \infty$.</li></ul></div>
+<p class="fig-missing">Figure not available here; it is in the PDF.</p>
+<div class="fig-cap">Open ball $B(x,r)$ on the real line $X = \mathbb{R}$ with the usual metric.</div>
+
+<div class="thm-box"><strong>Definition (Cauchy Sequence).</strong> A sequence $\{x_n\}$ in a metric space $(X, d)$ is called a <em>Cauchy sequence</em> if
+\[
+    d(x_m, x_n) \to 0 \quad \text{as } m, n \to \infty.
+\]
+Equivalently:
+
+
+<ul class="note-list"><li>For a given $\epsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that $d(x_m, x_n) &lt; \epsilon$ for all $m, n \ge n_0$.</li><li>For a given $\epsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that $d(x_n, x_{n+p}) &lt; \epsilon$ for all $n \ge n_0$ and $p = 1, 2, \dots$.</li></ul>
+
+
+Every Cauchy sequence is bounded. Every convergent sequence is a Cauchy sequence, but the converse is not true in general.</div>
+<div class="thm-box"><strong>Definition (Complete Metric Space).</strong> A metric space $(X, d)$ is said to be <em>complete</em> if every Cauchy sequence in $X$ converges to a point in $X$.</div>
+<div class="thm-box"><strong>Note.</strong> The distance between two subsets $A$ and $B$ of $(X, d)$ is defined by
+\[
+    d(A, B) = \inf \{ d(x, y) : x \in A,\; y \in B \}.
+\]</div>
+<p><strong class="para-h">Standard Metric Spaces.</strong>
+Examples include $\mathbb{R}, \mathbb{C}, \mathbb{R}^n, \mathbb{C}^n, C[a, b], l_p\ (1 &lt; p &lt; \infty), l_\infty$:</p>
+<ol class="note-list"><li>$(\mathbb{R}, d)$: $d : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ defined by $d(x, y) = \left\lvert x - y\right\rvert$.</li><li>$(\mathbb{C}, d)$: $d : \mathbb{C} \times \mathbb{C} \to \mathbb{R}$ defined for $z_1 = x_1 + i y_1$, $z_2 = x_2 + i y_2$ by
+    \[
+        d(z_1, z_2) = \left\lvert z_1 - z_2\right\rvert = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}.
+    \]</li><li>$(\mathbb{R}^n, d)$: $d : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ defined by
+    \[
+        d(x, y) = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}.
+    \]</li><li>$(\mathbb{C}^n, d)$: $d : \mathbb{C}^n \times \mathbb{C}^n \to \mathbb{R}$ defined by
+    \[
+        d(x, y) = \left\lVert x - y\right\rVert = \sqrt{\sum_{i=1}^n \left\lvert x_i - y_i\right\rvert^2}.
+    \]</li><li>$(C[a, b], d)$: $d(f, g) = \int_a^b \left\lvert f(x) - g(x)\right\rvert\,\,\mathrm{d} x$ for all $f, g \in C[a, b]$.</li><li>$(l_p, d)$: $d(x, y) = \left[ \sum_{i=1}^\infty \left\lvert x_i - y_i\right\rvert^p \right]^{1/p}$, where $x = (x_1, x_2, \dots)$ and $y = (y_1, y_2, \dots)$ are sequences.</li></ol>
+        </section><section id="compact-metric-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Compact Metric Space</span><a class="sec-link" href="#compact-metric-space" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Cover).</strong> Let $(X, d)$ be a metric space (m.s.). A collection $\mathcal{G} = \{G_\alpha : \alpha \in \Lambda\}$ of subsets of $X$ is said to be a <em>cover</em> of $A \subset X$ if
+\[
+    A \subset \bigcup_{\alpha \in \Lambda} G_\alpha.
+\]</div>
+<div class="thm-box"><strong>Definition (Subcover).</strong> Let $(X, d)$ be a metric space. A subcollection $\mathcal{B}$ of $\mathcal{G}$ is said to be a <em>subcover</em> of $A$ if $\mathcal{B}$ is itself a cover of $A$.</div>
+<div class="thm-box"><strong>Definition (Open Cover).</strong> A cover $\mathcal{G}$ of $A$ is said to be an <em>open cover</em> of $A$ if each member of $\mathcal{G}$ is an open set in $(X, d)$.</div>
+<div class="thm-box"><strong>Definition (Finite Subcover).</strong> A subcover $\mathcal{B}$ of $\mathcal{G}$ is said to be a <em>finite subcover</em> if the number of members in $\mathcal{B}$ is finite.</div>
+<div class="thm-box"><strong>Example.</strong> Consider the metric space $(X, d)$ where $X = \mathbb{R}$ and $d$ is the usual metric. Let
+\[
+    \mathcal{G} = \left\{ \left(\frac{1}{n}, 1\right) : n \in \mathbb{N} \right\}.
+\]
+This is an open cover of $(0, 1)$, since $(0, 1) \subset \bigcup_{n=1}^\infty \left(\frac{1}{n}, 1\right)$. However, $\mathcal{G}$ has no subcollection such that $(0, 1)$ admits a finite subcover.</div>
+<div class="thm-box"><strong>Definition (Compact Set).</strong> A subset $S$ in a metric space $(X, d)$ is said to be <em>compact</em> if every open cover of $S$ has a finite subcover.</div>
+<div class="thm-box"><strong>Example.</strong> In the preceding example, the set $(0, 1)$ is not a compact subset of $(\mathbb{R}, d)$.</div>
+<div class="thm-box"><strong>Example.</strong> Every finite subset in $(\mathbb{R}, d_u)$ is compact. For example, $\{1, 3\} \subset (0, 4)$; the collection $\{(0, 4)\}$ is an open cover of $\{1, 3\}$, and $\{(0, 4)\}$ itself is a finite subcover of $\{1, 3\}$.</div>
+<div class="thm-box"><strong>Example.</strong> Show that the real number space $\mathbb{R}$ with respect to the usual metric $d$ is not compact.</div>
+<div class="proof-box"><strong>Solution.</strong> Here $d(x, y) = \left\lvert x - y\right\rvert$ for all $x, y \in \mathbb{R}$. Let
+\[
+    \mathcal{G} = \{ (-n, n) : n \in \mathbb{N} \},
+\]
+which is an open cover of $\mathbb{R}$ with respect to $d$. Indeed, for any $x \in \mathbb{R}$, by the Archimedean property there exists a positive integer $n_x$ such that $n_x &gt; \left\lvert x\right\rvert$, i.e., $x \in (-n_x, n_x)$. [Margin note: every real number belongs to this type of interval.]
+
+If possible, let $\{ (-n_p, n_p) : 1 \le p \le k \}$ be a finite subcollection of $\mathcal{G}$ which covers $\mathbb{R}$. Suppose
+\[
+    n^* = \max \{ n_1, n_2, \dots, n_k \}.
+\]
+Then
+\[
+    n^* \notin \bigcup_{i=1}^k (-n_i, n_i) \subset (-n^*, n^*).
+\]
+Hence $\{ (-n_p, n_p) : 1 \le p \le k \}$ is not a finite subcover of $\mathbb{R}$. Thus $\mathbb{R}$ is not compact.
+
+[Margin note: $n^* \notin \bigcup_{i=1}^k (-n_i, n_i)$; we can say this for a finite collection. But for the infinite collection, every element $x \in \mathbb{R}$ belongs to $\bigcup_{n=1}^\infty (-n, n)$.]</div>
+<div class="thm-box"><strong>Example.</strong> The discrete metric space $(X, d)$, where $X$ is an infinite set, is not compact.</div>
+<div class="proof-box"><strong>Solution.</strong> Here the discrete metric is
+\[
+    d(x, y) = \begin{cases} 1 &amp; \text{if } x \neq y, \\ 0 &amp; \text{if } x = y. \end{cases}
+\]
+Write $X = \{ x_1, x_2, \dots \}$. Consider the collection of singleton sets
+\[
+    \mathcal{G} = \{ \{x_1\}, \{x_2\}, \dots \}.
+\]
+[Margin note: $\{x_1\}, \{x_2\}, \dots$ are open sets and $X = \bigcup_{i=1}^\infty \{x_i\}$. If we eliminate even one singleton $\{x_0\}$ to form a proper subcollection, then it will not cover $X$.]
+
+Then $\mathcal{G}$ is an open cover of $X$ which has no finite subcover. Thus $X$ is not compact.</div>
+        </section><section id="sequentially-compact-metric-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Sequentially Compact Metric Space</span><a class="sec-link" href="#sequentially-compact-metric-space" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Bolzano–Weierstrass Property (BWP)).</strong> A metric space $(X, d)$ is said to have the <em>Bolzano–Weierstrass property</em> (BWP) if every infinite subset of $X$ has a limit point.</div>
+<div class="thm-box"><strong>Definition (Sequentially Compact Set).</strong> Let $(X, d)$ be a metric space and $A \subset X$. The set $A$ is said to be <em>sequentially compact</em> if every sequence in $A$ has a convergent subsequence which converges to some point in $A$.</div>
+<div class="thm-box"><strong>Note.</strong> If the subsequence converges to some point in $X$ but not necessarily in $A$, then we say $A$ is sequentially compact <em>in</em> $X$. For example, $A = (0, 1) \subset \mathbb{R}$: the sequence $\{1/n\}$ converges to $0 \notin A$ as $n \to \infty$, so $A$ is compact in $\mathbb{R}$ (in this sense).</div>
+<div class="thm-box"><strong>Theorem.</strong> A metric space $(X, d)$ is sequentially compact if and only if it has the Bolzano–Weierstrass property (BWP).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Rightarrow)$ Assume that $(X, d)$ is sequentially compact. Let $A$ be an infinite subset of $X$. [Margin note: any infinite set has a countable subset.] We can extract a sequence $\{x_n\}$ of distinct points from $A$.
+
+Since $X$ is sequentially compact, $\{x_n\}$ has a convergent subsequence $\{x_{n_k}\}$ which converges to some $x \in X$. Let $\epsilon &gt; 0$ be arbitrary. Then there exists $n_0 \in \mathbb{N}$ such that
+$$
+    d(x_{n_k}, x) &lt; \epsilon \quad \forall\, k \ge n_0. 
+$$
+Since $\{x_n\}$ is a sequence of distinct points of $A$, we have $x_{n_k} \neq x$ for all $k \ge n_0$ (except possibly at most one index). Hence from <span class="eqref">(p5 1)</span>, $x_{n_k} \in B(x, \epsilon)$ for all $k \ge n_0$, so for any given $\epsilon &gt; 0$, infinitely many members of $\{x_{n_k}\}$ (which are points of $A$) belong to the neighborhood $N_x = B(x, \epsilon)$ of $x$ other than $x$; that is, $N_x \cap (A - \{x\}) \neq \emptyset$. Therefore $x$ is a limit point of $A$. Thus $X$ has the BWP.
+
+
+ 
+  $(\Leftarrow)$ [Margin note: range set $\to$ the set of distinct elements of a sequence without repetition and without regard to the position of a term.]
+
+Suppose that $X$ has the BWP. Choose an arbitrary sequence $\{x_n\}$ in $X$. Let $A$ be the range set of $\{x_n\}$. Two cases arise:
+
+
+
+<ul class="note-list"><li><strong>Case I: $A$ is finite.</strong>
+    Then at least one element of $A$ appears infinitely many times in the sequence $\{x_n\}$. (In a set, even if an element is repeated many times, it is written only once.) Thus we get a constant subsequence of $\{x_n\}$, which converges to that point in $A \subset X$. See Figure §3.. Hence $X$ is sequentially compact.</li><li><strong>Case II: $A$ is infinite.</strong>
+    By the BWP, $A$ has a limit point $x \in X$. Therefore $B(x, 1)$ contains infinitely many elements of $A$ other than $x$; choose $x_{n_1}$ from them. Similarly, $B(x, 1/2)$ contains infinitely many members of $\{x_n\}$ other than $x$; choose $x_{n_2}$ from them with $n_2 &gt; n_1$. [Margin note: $A = \{x_1, x_2, \dots, x_{n_1}, \dots, x_{n_2}, \dots\}$; as $A$ contains infinitely many elements, we can choose $n_2 &gt; n_1$ in position.]
+
+    Proceeding in this way, we obtain a subsequence $\{x_{n_k}\}$ of $\{x_n\}$ such that
+    \[
+        x_{n_k} \in B\left(x, \frac{1}{k}\right) \quad \forall\, k = 1, 2, \dots,
+    \]
+    which implies
+    \[
+        d(x_{n_k}, x) &lt; \frac{1}{k} \quad \forall\, k = 1, 2, \dots.
+    \]
+    Hence $\lim_{k \to \infty} d(x_{n_k}, x) = 0$, i.e., $x_{n_k} \to x$ as $k \to \infty$. Therefore $X$ is sequentially compact.</li></ul> <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig2.svg" alt="Illustration of Case I: a repeated element in an infinite sequence yields a constant subsequence while appearing only once in the finite range set A." width="397" height="166" loading="lazy" decoding="async"><figcaption>Illustration of Case I: a repeated element in an infinite sequence yields a constant subsequence while appearing only once in the finite range set $A$.</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem.</strong> Every compact metric space has the Bolzano–Weierstrass property (BWP).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We prove this by contradiction. Suppose $(X, d)$ is a compact metric space which does not have the BWP. Then there exists an infinite subset $A \subset X$ which has no limit point in $X$.
+
+Let $x \in X$ be arbitrary. Since $x$ is not a limit point of $A$, there exists an open ball $B(x, r_x)$ containing no point of $A$ other than possibly $x$. Thus
+$$
+    A \cap B(x, r_x) = \begin{cases} \emptyset &amp; \text{if } x \notin A, \\ \{x\} &amp; \text{if } x \in A. \end{cases} 
+$$
+Now let $\mathcal{G} = \{ B(x, r_x) : x \in X \}$. Then $\mathcal{G}$ is an open cover of $X$. Since $X$ is compact, $\mathcal{G}$ admits a finite subcover $\{ B(x_i, r_{x_i}) : x_i \in X,\; 1 \le i \le k \}$, so that
+\[
+    X = \bigcup_{i=1}^k B(x_i, r_{x_i}).
+\]
+Then, using <span class="eqref">(p7 1)</span>,
+\[
+    A = A \cap X = \bigcup_{i=1}^k \bigl(A \cap B(x_i, r_{x_i})\bigr) \subset \bigcup_{i=1}^k \{x_i\}.
+\]
+Thus $A$ is finite, which is a contradiction. Hence $(X, d)$ has the BWP. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> From the above two theorems, it follows that every compact metric space is sequentially compact.</div>
+<div class="thm-box"><strong>Theorem.</strong> Every sequentially compact metric space is compact. (Stated here; proved on page 18–19 after introducing total boundedness and the Lebesgue number.)</div>
+<div class="thm-box"><strong>Proposition.</strong> A compact subset of a metric space is closed and bounded.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, d)$ be a metric space and let $A \subset X$ be compact. If $A$ is finite, the result is obvious. Assume that $A$ is infinite.
+
+
+<strong class="para-h">Closedness.</strong>
+Let $x \in \overline{A} = A \cup A'$. Then there exists a sequence $\{x_n\}$ in $A$ such that $x_n \to x$ (by the property of closure). Since $A$ is compact, $A$ is sequentially compact, so $\{x_n\}$ has a subsequence $\{x_{n_k}\}$ converging to some element in $A$. Because $x_n \to x$, every subsequence also satisfies $x_{n_k} \to x$. By uniqueness of limits, $x \in A$. Thus $\overline{A} \subset A$, and hence $A = \overline{A}$, showing that $A$ is closed.
+
+<strong class="para-h">Boundedness.</strong>
+[Margin note: $A$ is bounded $\iff \operatorname{diam}(A) &lt; \infty \iff \operatorname{diam}(A) \le M \iff \sup_{x, y \in A} d(x, y) \le M \iff d(x, y) \le M$ for all $x, y \in A$.]
+
+If possible, suppose that $A$ is unbounded. Fix a point $x_0 \in A$. Negating boundedness (there exists $M$ such that $d(x, x_0) \le M$ for all $x \in A$):
+
+
+<ul class="note-list"><li>there exists $x_1 \in A$ such that $d(x_1, x_0) &gt; 1$,</li><li>there exists $x_2 \in A$ such that $d(x_2, x_0) &gt; 2$,</li><li>and in general, for each $n = 1, 2, 3, \dots$, there exists $x_n \in A$ such that $d(x_n, x_0) &gt; n$.</li></ul>
+
+
+Since $A$ is sequentially compact, the sequence $\{x_n\}$ has a convergent subsequence $\{x_{n_k}\}$ converging to some $x \in A$. Now
+\[
+    d(x_{n_k}, x_0) &gt; n_k \implies \lim_{k \to \infty} d(x_{n_k}, x_0) \ge \lim_{k \to \infty} n_k \implies d(x, x_0) = \infty,
+\]
+which is a contradiction, because $d$ is a real-valued continuous function and must take a finite value. Hence $A$ is bounded. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> A closed and bounded subset of a metric space may not be compact.</div>
+<div class="thm-box"><strong>Example.</strong> Consider the metric space $(X, d)$ where $X = l_2$ and
+\[
+    d(x, y) = \left( \sum_{i=1}^\infty \left\lvert x_i - y_i\right\rvert^2 \right)^{1/2}.
+\]
+Let $A = \{ x_1, x_2, x_3, \dots \}$, where $x_n = (0, 0, \dots, 1, \dots)$ has $1$ at the $n$-th term and $0$ elsewhere. Then
+\[
+    d(x, y) = \begin{cases} \sqrt{2} &amp; \text{if } x \neq y, \\ 0 &amp; \text{if } x = y. \end{cases}
+\]
+[Margin calculation: $d(x, y) = ((1 - 0)^2 + (0 - 1)^2 + (0 - 0)^2 + \dots)^{1/2} = \sqrt{2}$.]
+
+So $d(x, y) \le \sqrt{2}$ for all $x, y \in A$; thus $A$ is bounded. Also $A$ is closed, since $A' = \emptyset$ and $\overline{A} = A$ [Margin note: here the sequence is not convergent, so there is no limit point]. However, the sequence $\{x_n\}$ in $A$ is not convergent and has no convergent subsequence. Thus $A$ is not sequentially compact, and hence not compact.</div>
+<div class="thm-box"><strong>Theorem.</strong> Every compact metric space is complete.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, d)$ be a compact metric space; then $X$ is sequentially compact. Let $\{x_n\}$ be an arbitrary Cauchy sequence in $X$. Since $X$ is sequentially compact, $\{x_n\}$ has a convergent subsequence $\{x_{n_k}\}$ converging to some $x \in X$.
+
+Let $\epsilon &gt; 0$ be given. Since $\{x_n\}$ is Cauchy, there exists $n_0 \in \mathbb{N}$ such that $d(x_n, x_m) &lt; \epsilon / 3$ for all $m, n \ge n_0$. Setting $m = n_0$, we have
+$$
+    d(x_n, x_{n_0}) &lt; \frac{\epsilon}{3} \quad \forall\, n \ge n_0. 
+$$
+
+Again, since $x_{n_k} \to x$, there exists $m_0 \in \mathbb{N}$ with $m_0 \ge n_0$ such that
+$$
+    d(x_{n_{m_0}}, x) &lt; \frac{\epsilon}{3} 
+$$
+(putting $k = m_0$). Since $n_{m_0} \ge m_0 \ge n_0$ [Margin note: $k \ge m_0 \implies n_k \ge k$, so $n_{m_0} \ge m_0$], from <span class="eqref">(p9 1)</span> we obtain
+$$
+    d(x_{n_{m_0}}, x_{n_0}) &lt; \frac{\epsilon}{3}. 
+$$
+Using <span class="eqref">(p9 1)</span>, <span class="eqref">(p10 2)</span>, and <span class="eqref">(p10 3)</span>, for all $n \ge n_0$ we have
+\[
+    d(x_n, x) \le d(x_n, x_{n_0}) + d(x_{n_0}, x_{n_{m_0}}) + d(x_{n_{m_0}}, x) &lt; \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon.
+\]
+Thus $x_n \to x \in X$. Hence $(X, d)$ is a complete metric space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> The converse result may not hold. For example, $(\mathbb{R}, d)$ with the usual metric is complete, yet the sequence $x_n = n$ ($n \in \mathbb{N}$) has no convergent subsequence. Thus $\mathbb{R}$ is not sequentially compact, and hence not compact.</div>
+<div class="thm-box"><strong>Exercise.</strong> Show that a discrete metric space is compact if it contains finitely many points.</div>
+<div class="thm-box"><strong>Note.</strong> [Incomplete attempt in the handwritten notes:] Let $X$ contain finitely many points, and let $(X, d)$ be a metric space with $d(x, y) = 1$ if $x \neq y$ and $0$ if $x = y$. [Margin note: $d(x_{n_k}, x) &lt; \epsilon$, where $0 &lt; \epsilon &lt; 1$.]</div>
+<div class="thm-box"><strong>Proposition.</strong> Let $(X, d)$ be a metric space and $A \subset X$. If $A$ is compact, then its closure $\overline{A}$ is also compact.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Choose an arbitrary sequence $\{y_n\}$ in $\overline{A}$. For each $y_n \in \overline{A} = A \cup A'$, there exists $x_n \in A$ such that
+\[
+    d(y_n, x_n) &lt; \frac{1}{n}, \quad n = 1, 2, 3, \dots
+\]
+(by the property of closure). Since $A$ is compact, $\{x_n\}$ has a convergent subsequence $\{x_{n_k}\}$ converging to some $x \in A \subset \overline{A}$, i.e.,
+\[
+    \lim_{k \to \infty} d(x_{n_k}, x) = 0.
+\]
+Now $d(x_{n_k}, y_{n_k}) &lt; \frac{1}{n_k}$. By the triangle inequality,
+\[
+    d(x, y_{n_k}) \le d(x, x_{n_k}) + d(x_{n_k}, y_{n_k}) &lt; d(x, x_{n_k}) + \frac{1}{n_k} \to 0 \quad \text{as } k \to \infty.
+\]
+Hence $y_{n_k} \to x \in \overline{A}$, so $\overline{A}$ is sequentially compact and therefore compact. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> If $\overline{A}$ is compact, $A$ may not be compact. For example, in $(\mathbb{R}, d)$ with the usual metric, take $A = (0, 1)$, so $\overline{A} = A \cup \{0, 1\} = [0, 1]$. [Margin note: $(0, 1) \subset \bigcup_{n=1}^\infty (\frac{1}{n}, 1)$; the open cover $\mathcal{G} = \{(\frac{1}{n}, 1)\}$ has no finite subcollection covering $(0, 1)$ since taking finitely many we cannot get arbitrarily close to $0$.] Clearly $\overline{A}$ is compact, but $A$ is not compact.</div>
+<div class="thm-box"><strong>Remark.</strong> [Recap box:] $\mathcal{G} = \{G_\alpha : \alpha \in \Lambda\}$ is a cover of $A$ if $\bigcup_{\alpha \in \Lambda} G_\alpha \supset A$. A subcollection $\mathcal{B} \subset \mathcal{G}$ is a subcover of $A$ if $\bigcup_{B \in \mathcal{B}} B \supset A$.</div>
+<div class="thm-box"><strong>Exercise.</strong> Let $A$ be a compact subset of a metric space $(X, d)$. Show that for every subset $B$ of $X$, there exists $x_0 \in A$ such that $d(x_0, B) = d(A, B)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $d(A, B) = k$, so that
+$$
+    \inf \{ d(x, y) : x \in A,\; y \in B \} = k. 
+$$
+By the property of infimum [margin box: $\inf(S) = m \implies \forall\,\epsilon &gt; 0,\; \exists\, x_0 \in S$ such that $x_0 &lt; m + \epsilon$], for every $n \in \mathbb{N}$ there exist $x_n \in A$ and $y_n \in B$ such that
+$$
+    d(x_n, y_n) &lt; k + \frac{1}{n}. 
+$$
+Since $A$ is compact, the sequence $\{x_n\}$ has a convergent subsequence $\{x_{n_r}\}$ converging to some $x_0 \in A$, i.e.,
+$$
+    d(x_{n_r}, x_0) \to 0 \quad \text{as } r \to \infty. 
+$$
+We claim that $d(x_0, B) = k$. If possible, let
+$$
+    d(x_0, B) &gt; k 
+$$
+[Margin note: $k$ is the infimum, so $d(x_0, B)$ cannot be $&lt; k$.]
+
+From <span class="eqref">(p12 3)</span>, for any given $\epsilon &gt; 0$, there exists $r_0 \in \mathbb{N}$ such that
+$$
+    d(x_{n_{r_0}}, x_0) &lt; \frac{\epsilon}{2} \quad \text{and} \quad \frac{1}{n_{r_0}} &lt; \frac{\epsilon}{2} 
+$$
+[Margin box: for $\epsilon &gt; 0$, $\exists\, r_0 \in \mathbb{N}$ such that $d(x_{n_r}, x_0) &lt; \epsilon/2$ for all $r \ge r_0$; put $r = r_0$.]
+
+From <span class="eqref">(p12 2)</span>, we have
+\[
+    d(x_{n_{r_0}}, y_{n_{r_0}}) &lt; k + \frac{1}{n_{r_0}} &lt; k + \frac{\epsilon}{2}.
+\]
+Now, by the triangle inequality,
+\[
+    d(x_0, y_{n_{r_0}}) \le d(x_0, x_{n_{r_0}}) + d(x_{n_{r_0}}, y_{n_{r_0}}) &lt; \frac{\epsilon}{2} + k + \frac{\epsilon}{2} = k + \epsilon.
+\]
+Hence
+\[
+    d(x_0, B) \le d(x_0, y_{n_{r_0}}) &lt; k + \epsilon.
+\]
+Since $\epsilon &gt; 0$ is arbitrary, it follows that $d(x_0, B) \le k$, which contradicts <span class="eqref">(p12 4)</span>. Therefore
+\[
+    k = d(x_0, B) = d(A, B).
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> The continuous image of a compact metric space is compact.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f : (X, d) \to (Y, d_1)$ be continuous, where $(X, d)$ is a compact metric space and $(Y, d_1)$ is another metric space. Here we have to show that $f(X)$ is a compact subset of $Y$.
+
+Let us choose a sequence $\{y_n\}$ in $f(X)$. Then for each $n \in \mathbb{N}$, there exists $x_n \in X$ such that $f(x_n) = y_n$. Thus we obtain a sequence $\{x_n\}$ in $X$.
+
+Since $X$ is compact, $X$ is sequentially compact. Thus $\{x_n\}$ has a convergent subsequence $\{x_{n_k}\}$ which converges to some $x_0 \in X$, i.e.,
+$$\begin{aligned}
+    \lim_{k \to \infty} x_{n_k} &amp;= x_0 \\
+    \implies \lim_{k \to \infty} f(x_{n_k}) &amp;= f(x_0) \in f(X) \qquad [\because f \text{ is continuous}] \\
+    \implies \lim_{k \to \infty} y_{n_k} &amp;= f(x_0) \in f(X).
+\end{aligned}$$
+[Margin note: $\left\lvert x_{n_k} - x_0\right\rvert &lt; \delta \implies \left\lvert f(x_{n_k}) - f(x_0)\right\rvert &lt; \epsilon$; written here with $d, d_1$ understood.]
+
+Thus $f(X)$ is sequentially compact, and hence compact. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Every real-valued continuous function defined on a compact metric space is bounded and attains its l.u.b. and g.l.b.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f : (X, d) \to (\mathbb{R}, d_u)$ be a continuous function, where $X$ is compact. From the previous theorem, $f(X) \subset \mathbb{R}$ is compact.
+
+We know that every compact subset in a metric space is closed and bounded. Therefore $f(X)$ is a closed and bounded subset of $\mathbb{R}$.
+
+Thus the l.u.b. and g.l.b. of $f$ exist, and there exist $x_1, x_2 \in X$ such that
+\[
+    \left.\begin{aligned}
+        f(x_1) &amp;= \operatorname{l.u.b.} f(X), \\
+        f(x_2) &amp;= \operatorname{g.l.b.} f(X),
+    \end{aligned}\right\}
+    \quad \text{as } f(X) \text{ is closed, so } f(x_1), f(x_2) \in \overline{f(X)} = f(X).
+\] <span class="qed">□</span></div>
+        </section><section id="total-boundedness-and-lebesgue-number" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Total Boundedness and Lebesgue Number</span><a class="sec-link" href="#total-boundedness-and-lebesgue-number" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition ($\epsilon$-net).</strong> Let $(X, d)$ be a metric space and $A \subset X$. Let $\epsilon &gt; 0$ be given. A set $B \subset X$ is said to be an <em>$\epsilon$-net</em> for the set $A$ if for any $x \in A$, there exists $y \in B$ such that
+\[
+    d(x, y) &lt; \epsilon \quad \text{(i.e., } x \in B(y, \epsilon),\text{ so } A \subset \bigcup_{y \in B} B(y, \epsilon)\text{)}.
+\]
+The set $B$ may be finite or infinite.</div>
+<div class="thm-box"><strong>Definition (Totally Bounded Set).</strong> A subset $A$ of a metric space $(X, d)$ is said to be <em>totally bounded</em> if for any $\epsilon &gt; 0$, there exists a finite $\epsilon$-net for the set $A$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $(X, d)$ be a metric space and $A \subset X$. If $A$ is totally bounded, then $A$ is bounded.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $A$ is totally bounded, for a given $\epsilon &gt; 0$, there exists a subset $B$ of $X$ containing a finite number of elements such that $B$ is an $\epsilon$-net of $A$.
+
+Let $x_1, x_2 \in A$. Then there exist $y_1, y_2 \in B$ such that
+\[
+    d(x_1, y_1) &lt; \epsilon \quad \text{and} \quad d(x_2, y_2) &lt; \epsilon.
+\]
+Now, by the triangle inequality,
+$$\begin{aligned}
+    d(x_1, x_2) &amp;\le d(x_1, y_1) + d(y_1, y_2) + d(y_2, x_2) \\
+                &amp;&lt; \epsilon + d(y_1, y_2) + \epsilon \\
+                &amp;= 2\epsilon + d(y_1, y_2) \\
+                &amp;&lt; 2\epsilon + \delta(B) \qquad \forall\, x_1, x_2 \in A,
+\end{aligned}$$
+where $\delta(B)$ denotes the diameter of $B$. Taking the supremum over all $x_1, x_2 \in A$,
+\[
+    \sup_{x_1, x_2 \in A} d(x_1, x_2) \le 2\epsilon + \delta(B) \implies \delta(A) \le 2\epsilon + \delta(B).
+\]
+Since $B$ is finite, $B$ is bounded, so $\delta(B)$ is finite. Therefore $\delta(A)$ is finite, which implies that $A$ is bounded. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Show that if $A$ is bounded, then $A$ may not be totally bounded.</div>
+<div class="proof-box"><strong>Solution.</strong> We consider the following example. Choose the metric space $(X, d)$ where $X = l_2$ and
+\[
+    d(x, y) = \left( \sum_{i=1}^\infty \left\lvert x_i - y_i\right\rvert^2 \right)^{1/2},
+\]
+where $x = (x_1, x_2, \dots)$ and $y = (y_1, y_2, \dots)$.
+
+We take the subset $A$ of $X$ consisting of the elements $\{x_1, x_2, \dots\}$, where
+$$\begin{aligned}
+    x_1 &amp;= (1, 0, 0, \dots, 0, \dots), \\
+    x_2 &amp;= (0, 1, 0, \dots, 0, \dots), \\
+        &amp;\;\vdots \\
+    x_n &amp;= (0, 0, 0, \dots, \underbrace{1}_{n\text{-th term}}, \dots, 0, \dots).
+\end{aligned}$$
+Then
+$$
+    d(x_i, x_j) = \begin{cases} \sqrt{2} &amp; \text{if } x_i \neq x_j, \\ 0 &amp; \text{if } x_i = x_j. \end{cases} 
+$$
+Hence $A$ is bounded (since $d(x_i, x_j) \le \sqrt{2}$ for all $x_i, x_j \in A$).
+
+Now choose $\epsilon &gt; 0$ such that $0 &lt; \epsilon &lt; \frac{1}{\sqrt{2}}$. If possible, suppose that $A$ is totally bounded. Then for this given $\epsilon$, there exists a finite $\epsilon$-net $B$ for $A$.
+
+Thus, for any $x_i, x_j \in A$ ($x_i \neq x_j$, i.e., $i \neq j$), there exist $y_i, y_j \in B$ such that
+\[
+    d(x_i, y_i) &lt; \epsilon \quad \text{and} \quad d(x_j, y_j) &lt; \epsilon.
+\]
+Now, the elements $x_i$ are distinct and infinite in number, while $B$ contains only a finite number of elements. Therefore, some $y_i$ and $y_j$ ($i \neq j$) must be equal (see Figure §4.).
+
+Then we have
+$$\begin{aligned}
+    d(x_i, x_j) &amp;\le d(x_i, y_i) + d(y_i, x_j) \\
+                &amp;= d(x_i, y_i) + d(y_j, x_j) \qquad [\because y_i = y_j] \\
+                &amp;&lt; 2\epsilon \\
+                &amp;&lt; \sqrt{2} \qquad (i \neq j), \qquad \left[\because 0 &lt; \epsilon &lt; \frac{1}{\sqrt{2}}\right].
+\end{aligned}$$
+This contradicts relation <span class="eqref">(p15 1)</span> (since for $x_i \neq x_j$, $d(x_i, x_j) = \sqrt{2}$, whereas here $d(x_i, x_j) &lt; \sqrt{2}$). Thus $A$ is not totally bounded.</div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig3.svg" alt="Margin diagram showing that mapping infinitely many points of A into a finite -net B forces at least two distinct points x_i, x_j to map to the same element y_i" width="355" height="66" loading="lazy" decoding="async"><figcaption>Margin diagram showing that mapping infinitely many points of $A$ into a finite $\epsilon$-net $B$ forces at least two distinct points $x_i, x_j$ to map to the same element $y_i = y_j \in B$.</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem.</strong> Every compact subset $A$ of a metric space $(X, d)$ is totally bounded.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\epsilon &gt; 0$ be given.
+
+
+<ul class="note-list"><li>If there exists $x_1 \in X$ such that $d(x, x_1) &lt; \epsilon$ for all $x \in A$, then a finite $\epsilon$-net $B = \{x_1\}$ exists, so $A$ is totally bounded.</li><li>If not, then there exists $x_2 \in A$ such that $d(x_1, x_2) \ge \epsilon$. [Margin note: if for all elements $x \in A$, either $d(x, x_1) &lt; \epsilon$ or $d(x, x_2) &lt; \epsilon$, then take $B = \{x_1, x_2\}$ so that for each $x \in A$, $d(x, x_i) &lt; \epsilon$ for some $x_i \in B$.] Then a finite $\epsilon$-net $B = \{x_1, x_2\}$ exists.</li><li>If, however, this is not true, then there exists $x_3 \in A$ such that $d(x_3, x_1) \ge \epsilon$ and $d(x_3, x_2) \ge \epsilon$. If this suffices, then a finite $\epsilon$-net $B = \{x_1, x_2, x_3\}$ exists for the set $A$.</li><li>If this is not true, then continuing in this way, we obtain points $x_1, x_2, \dots, x_n \in X$ (where $x_i \in A$ for $2 \le i \le n$) for which $d(x_i, x_j) \ge \epsilon$ for $i \neq j$.</li></ul>
+
+
+Then two cases may arise:
+
+
+<ul class="note-list"><li><strong>Case I:</strong> The process stops after a finite number of steps, say $k$. Then a finite $\epsilon$-net $B = \{x_1, x_2, \dots, x_k\}$ exists, and hence $A$ is totally bounded.</li><li><strong>Case II:</strong> The process continues infinitely. Then we obtain an infinite sequence $\{x_n\}$ in $A$ where $d(x_i, x_j) \ge \epsilon$ for $i \neq j$. Such a sequence $\{x_n\}$ has no convergent subsequence. Thus $A$ is not sequentially compact, and hence $A$ is not compact, which is a contradiction.</li></ul>
+
+
+Therefore Case II does not arise. Hence $A$ is totally bounded. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Lebesgue Number).</strong> Let $(X, d)$ be a metric space and $\mathcal{G} = \{ G_\alpha : \alpha \in \Lambda \}$ be an open cover of $X$. A real number $\delta &gt; 0$ is said to be a <em>Lebesgue number</em> for $\mathcal{G}$ if every subset $A$ of $X$ with $\operatorname{diam}(A) &lt; \delta$ is contained in $G_\alpha$ for at least one $\alpha \in \Lambda$. [Margin note: $X = \bigcup_{\alpha \in \Lambda} G_\alpha$; $\operatorname{diam}(A) &lt; \delta \implies A \subset G_\alpha$.]</div>
+<div class="thm-box"><strong>Proposition.</strong> In a sequentially compact metric space, every open cover has a Lebesgue number.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, d)$ be a sequentially compact metric space. If possible, suppose that the statement of the proposition is not true. Thus there exists an open cover, say $\mathcal{G} = \{ G_\alpha : \alpha \in \Lambda \}$ of $X$, which has no Lebesgue number.
+
+Then for each $n \in \mathbb{N}$, there exists $a_n \in X$ such that the open ball $B\bigl(a_n, \frac{1}{n}\bigr)$ is not contained in any of the members of $\mathcal{G}$. [Margin note: $B(a_1, 1) \subset X$, $B(a_1, 1) \not\subset G_\alpha$ for any $\alpha$.] Thus we obtain a sequence $\{a_n\}$ in $X$.
+
+Since $X$ is sequentially compact, the sequence $\{a_n\}$ has a convergent subsequence, say $\{a_{n_k}\}$, which converges to some $a \in X$.
+
+Since $\mathcal{G}$ is an open cover of $X$, we have $a \in G_\beta$ for some $\beta \in \Lambda$. Since $G_\beta$ is an open subset of $X$, we can find $\epsilon &gt; 0$ such that
+\[
+    a \in B(a, 2\epsilon) \subset G_\beta.
+\]
+[Margin note (translated from Bengali): If a point lies in an open set, we can find a neighborhood surrounding it.]
+
+Now, $B(a, \epsilon)$ contains infinitely many members of $\{a_{n_k}\}$. [Margin note: since $a$ is the limit point of $\{a_{n_k}\}$, after some index all points of the subsequence lie inside $B(a, \epsilon)$.]
+
+In particular, there exists $m \in \mathbb{N}$ with $m &gt; \frac{1}{\epsilon}$ such that
+\[
+    a_m \in B(a, \epsilon).
+\]
+[Margin note: since $B(a, \epsilon)$ contains infinitely many members of $\{a_{n_k}\}$, for sufficiently large $m$, the corresponding $a_m \in B(a, \epsilon)$.]
+
+
+Thus
+\[
+    B\left(a_m, \frac{1}{m}\right) \subset B(a_m, \epsilon) \subset B(a, 2\epsilon) \subset G_\beta \qquad \left[\because \frac{1}{m} &lt; \epsilon\right].
+\]
+Indeed, if $x \in B(a_m, \epsilon)$, then $d(x, a_m) &lt; \epsilon$. Now, by the triangle inequality,
+\[
+    d(x, a) \le d(x, a_m) + d(a_m, a) &lt; \epsilon + \epsilon = 2\epsilon \implies d(x, a) &lt; 2\epsilon \implies x \in B(a, 2\epsilon),
+\]
+so $B(a_m, \epsilon) \subset B(a, 2\epsilon)$ (see Figure §4.).
+
+Therefore $B\bigl(a_m, \frac{1}{m}\bigr) \subset G_\beta$, which is a contradiction. [Margin note: $\operatorname{diam}(B) &lt; 2/m$, $B \subset G_\beta$, $X = \bigcup_{\alpha \in \Lambda} G_\alpha$, $G_\beta \in \mathcal{G}$; so $2/m$ would act as a Lebesgue number.]
+
+This completes the proof. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig4.svg" alt="Ball inclusion B(a_m, 1/m)  B(a_m, )  B(a, 2)  G_ used in the proof of the Lebesgue number lemma." width="364" height="146" loading="lazy" decoding="async"><figcaption>Ball inclusion $B(a_m, 1/m) \subset B(a_m, \epsilon) \subset B(a, 2\epsilon) \subset G_\beta$ used in the proof of the Lebesgue number lemma.</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem.</strong> Every sequentially compact metric space is compact.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, d)$ be a sequentially compact metric space, and let $\mathcal{G} = \{ G_\alpha : \alpha \in \Lambda \}$ be an open cover of $X$.
+
+By the previous proposition, there exists a Lebesgue number, say $\delta$, for $\mathcal{G}$.
+
+We know that every sequentially compact metric space is totally bounded. [Margin note: every compact m.s. is sequentially compact, and every sequentially compact m.s. is totally bounded by the argument on page 16.] So it has a finite $\frac{\delta}{3}$-net for $X$. Let this $\frac{\delta}{3}$-net be given by $\{x_1, x_2, \dots, x_n\}$. Then
+\[
+    X \subset \bigcup_{i=1}^n B\left(x_i, \frac{\delta}{3}\right).
+\]
+[Margin note: for every $x \in X$, $\exists\, x_i$ such that $d(x_i, x) &lt; \delta/3$, i.e., $x \in B(x_i, \delta/3)$.]
+
+On the other hand,
+\[
+    \operatorname{diam}\!\left(B\left(x_i, \frac{\delta}{3}\right)\right) \le \frac{2\delta}{3} &lt; \delta \quad \text{for each } i = 1, 2, \dots, n.
+\]
+
+So for each $i = 1, 2, \dots, n$, there exists a member of $\mathcal{G}$ which contains $B\bigl(x_i, \frac{\delta}{3}\bigr)$. [Margin note: since $\delta$ is a Lebesgue number and $\operatorname{diam}(B(x_i, \delta/3)) &lt; \delta$, we have $B(x_i, \delta/3) \subset G_{\alpha_i}$.]
+
+Suppose $B\bigl(x_i, \frac{\delta}{3}\bigr) \subset G_{\alpha_i}$ for $i = 1, 2, \dots, n$. Then
+\[
+    X \subset \bigcup_{i=1}^n B\left(x_i, \frac{\delta}{3}\right) \subset \bigcup_{i=1}^n G_{\alpha_i}.
+\]
+Thus every open cover of $X$ has a finite subcover. Hence $X$ is compact. <span class="qed">□</span></div>
+        </section><section id="normed-linear-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Normed Linear Space</span><a class="sec-link" href="#normed-linear-space" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Normed Linear Space).</strong> Let $X$ be a linear space over the field $\mathbb{K}$ ($\mathbb{R}$ or $\mathbb{C}$). A function $\left\lVert \,\cdot\,\right\rVert : X \to \mathbb{R}^{+} \cup \{0\}$ is said to be a <em>norm</em> on $X$ if the following conditions hold:
+
+
+<ol class="note-list custom-list"><li><strong><strong>(N1)</strong></strong> $\left\lVert x\right\rVert = 0$ if and only if $x = \theta$.</li><li><strong><strong>(N2)</strong></strong> $\left\lVert \alpha x\right\rVert = \left\lvert \alpha\right\rvert\,\left\lVert x\right\rVert$ for all $x \in X$ and all $\alpha \in \mathbb{K}$ ($\alpha$ is a scalar).</li><li><strong><strong>(N3)</strong></strong> $\left\lVert x + y\right\rVert \le \left\lVert x\right\rVert + \left\lVert y\right\rVert$ for all $x, y \in X$.</li></ol>
+
+
+Then the linear space $X$ along with the function $\left\lVert \,\cdot\,\right\rVert$ is called a <em>normed linear space</em> (n.l.s.). It is denoted by $(X, \left\lVert \,\cdot\,\right\rVert)$.</div>
+<div class="thm-box"><strong>Note.</strong> Geometrically, $\left\lVert x\right\rVert$ represents the distance of a vector $x$ from the origin.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$(X, \left\lVert \,\cdot\,\right\rVert)$ where $X = \mathbb{R}$, $\mathbb{K} = \mathbb{R}$, and $\left\lVert x\right\rVert = \left\lvert x\right\rvert$ for all $x \in X$.</li><li>$X = \mathbb{C}$, with $\left\lVert z\right\rVert = \left\lvert z\right\rvert$ for all $z \in X$.</li></ol></div>
+<div class="thm-box"><strong>Definition (Open Ball in a Normed Linear Space).</strong> Let $(X, \left\lVert \,\cdot\,\right\rVert)$ be a normed linear space. Then for a given $r &gt; 0$, we define
+\[
+    B(x, r) = \{ y \in X : \left\lVert x - y\right\rVert &lt; r \}.
+\]
+Then $B(x, r)$ is called an <em>open ball</em> with radius $r$ and center at $x$.</div>
+<div class="thm-box"><strong>Definition (Convergent Sequence in a Normed Linear Space).</strong> A sequence $\{x_n\}$ in a normed linear space $(X, \left\lVert \,\cdot\,\right\rVert)$ is said to be <em>convergent</em> and converges to $x$ if
+\[
+    \lim_{n \to \infty} \left\lVert x_n - x\right\rVert = 0.
+\]</div>
+<div class="thm-box"><strong>Definition (Cauchy Sequence in a Normed Linear Space).</strong> A sequence $\{x_n\}$ in a normed linear space $(X, \left\lVert \,\cdot\,\right\rVert)$ is said to be a <em>Cauchy sequence</em> if
+\[
+    \lim_{m, n \to \infty} \left\lVert x_n - x_m\right\rVert = 0.
+\]
+Equivalently:
+
+
+<ul class="note-list"><li>$\lim_{n \to \infty} \left\lVert x_n - x_{n+p}\right\rVert = 0$ for each $p = 1, 2, 3, \dots$.</li><li>For a given $\epsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that $\left\lVert x_n - x_m\right\rVert &lt; \epsilon$ for all $m, n \ge n_0$.</li></ul></div>
+<div class="thm-box"><strong>Note.</strong> <ol class="note-list"><li>The limit of a convergent sequence in a normed linear space is unique.</li><li>Every convergent sequence is a Cauchy sequence.</li><li>Every Cauchy sequence is bounded.</li></ol></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $(X, \left\lVert \,\cdot\,\right\rVert)$ be a normed linear space. Define $d : X \times X \to \mathbb{R}^{+} \cup \{0\}$ by
+\[
+    d(x, y) = \left\lVert x - y\right\rVert \quad \forall\, x, y \in X.
+\]
+Then $d$ is a metric on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <ol class="note-list"><li>$d(x, y) = 0 \iff \left\lVert x - y\right\rVert = 0 \iff x - y = \theta$ [by (N1)] $\iff x = y$. Thus (M1) holds.</li><li>$d(x, y) = \left\lVert x - y\right\rVert = \left\lvert -1\right\rvert\,\left\lVert y - x\right\rVert = \left\lVert y - x\right\rVert = d(y, x)$ [by (N2)]. So (M2) holds.</li><li>For $x, y, z \in X$ (since $X$ is a linear space),
+    \[
+        d(x, y) = \left\lVert x - y\right\rVert = \left\lVert (x - z) + (z - y)\right\rVert \le \left\lVert x - z\right\rVert + \left\lVert z - y\right\rVert = d(x, z) + d(z, y) \quad [\text{by (N3)}].
+    \]
+    Thus (M3) holds.</li></ol>
+
+
+Hence $d$ is a metric on $X$. <span class="qed">□</span></div>
+<p>Therefore $(X, d)$ is a metric space. This metric $d$ is called the <em>metric induced by the norm</em> $\left\lVert \,\cdot\,\right\rVert$. So every normed linear space is a metric space.</p>
+<div class="thm-box"><strong>Exercise.</strong> Show that every metric space may not be a normed linear space.</div>
+<div class="proof-box"><strong>Solution.</strong> We consider the following example. Take the metric space $(X, d)$ where $X = s$ (the set of all sequences of complex numbers), and $d$ is given by
+$$
+    d(x, y) = \sum_{i=1}^\infty \frac{1}{2^i}\,\frac{\left\lvert x_i - y_i\right\rvert}{1 + \left\lvert x_i - y_i\right\rvert}, 
+$$
+where $x = (x_1, x_2, x_3, \dots)$ and $y = (y_1, y_2, y_3, \dots)$. [Margin note: since $\frac{\left\lvert x_i - y_i\right\rvert}{1 + \left\lvert x_i - y_i\right\rvert} &lt; 1$, the series converges by comparison with the convergent geometric series $\sum 1/2^i$.]
+
+It can be shown that $X$ is a linear space over $\mathbb{C}$. However, from <span class="eqref">(p21 1)</span>, it is easy to verify that for a scalar $\alpha$,
+\[
+    d(\alpha x, \alpha y) \neq \left\lvert \alpha\right\rvert\,d(x, y)
+\]
+(if $d$ were induced by a norm, we would have $d(\alpha x, \alpha y) = \left\lVert \alpha x - \alpha y\right\rVert = \left\lvert \alpha\right\rvert\,\left\lVert x - y\right\rVert$, which fails because of the factor $\frac{\left\lvert x_i - y_i\right\rvert}{1 + \left\lvert x_i - y_i\right\rvert}$, from which we cannot pull out $\left\lvert \alpha\right\rvert$).</div>
+        </section><section id="complete-normed-linear-space-banach-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Complete Normed Linear Space (Banach Space)</span><a class="sec-link" href="#complete-normed-linear-space-banach-space" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Banach Space).</strong> A normed linear space $(X, \left\lVert \,\cdot\,\right\rVert)$ is said to be <em>complete</em> if every Cauchy sequence in $X$ converges to some element in $X$; i.e., if $\{x_n\}$ is a Cauchy sequence in $X$, then there exists $x \in X$ such that
+\[
+    \lim_{n \to \infty} \left\lVert x_n - x\right\rVert = 0.
+\]
+A complete normed linear space is called a <em>Banach space</em>.</div>
+<div class="thm-box"><strong>Example.</strong> Prove that $X = C[a, b]$ is a Banach space with respect to the sup norm.</div>
+<div class="proof-box"><strong>Solution.</strong> We define $\left\lVert \,\cdot\,\right\rVert : X \to \mathbb{R}^{+} \cup \{0\}$ by
+\[
+    \left\lVert x\right\rVert = \sup_{a \le t \le b} \left\lvert x(t)\right\rvert, \quad x \in X.
+\]
+[Margin note: since $x$ is continuous on the closed interval $[a, b]$, $x$ attains its bounds on $[a, b]$, so the supremum exists.]
+
+ 
+  <strong>Step 1: Verify that $\left\lVert \,\cdot\,\right\rVert$ is a norm on $X$.</strong>
+
+
+<ol class="note-list"><li>$\left\lVert x\right\rVert = 0 \iff \sup_{a \le t \le b} \left\lvert x(t)\right\rvert = 0
+    
+    \iff \left\lvert x(t)\right\rvert = 0\;\forall\, t \in [a, b] \iff x(t) = 0\;\forall\, t \in [a, b] \iff x = \theta$. Thus (N1) holds.</li><li>For any scalar $\alpha$, we have
+    $$\begin{aligned}
+        \left\lVert \alpha x\right\rVert &amp;= \sup_{a \le t \le b} \left\lvert (\alpha x)(t)\right\rvert \\
+                        &amp;= \sup_{a \le t \le b} \left\lvert \alpha \cdot x(t)\right\rvert \\
+                        &amp;= \sup_{a \le t \le b} \left\lvert \alpha\right\rvert\,\left\lvert x(t)\right\rvert \\
+                        &amp;= \left\lvert \alpha\right\rvert \sup_{a \le t \le b} \left\lvert x(t)\right\rvert = \left\lvert \alpha\right\rvert\,\left\lVert x\right\rVert.
+    \end{aligned}$$
+    So (N2) holds.</li><li>For $x, y \in X$, we have
+    \[
+        \left\lvert (x + y)(t)\right\rvert = \left\lvert x(t) + y(t)\right\rvert \le \left\lvert x(t)\right\rvert + \left\lvert y(t)\right\rvert \le \sup_{a \le t \le b} \left\lvert x(t)\right\rvert + \sup_{a \le t \le b} \left\lvert y(t)\right\rvert \quad \forall\, t \in [a, b].
+    \]
+    Taking the supremum over $t \in [a, b]$ on the left-hand side,
+    \[
+        \sup_{a \le t \le b} \left\lvert (x + y)(t)\right\rvert \le \sup_{a \le t \le b} \left\lvert x(t)\right\rvert + \sup_{a \le t \le b} \left\lvert y(t)\right\rvert \implies \left\lVert x + y\right\rVert \le \left\lVert x\right\rVert + \left\lVert y\right\rVert.
+    \]
+    Thus (N3) holds.</li></ol>
+
+
+Hence $\left\lVert \,\cdot\,\right\rVert$ is a norm on $X$.
+
+ 
+  <strong>Step 2: Show completeness.</strong>
+Let us choose a Cauchy sequence $\{x_n\}$ in $X$. Thus for a given $\epsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that
+$$\begin{aligned}
+    \left\lVert x_n - x_m\right\rVert &lt; \frac{\epsilon}{2} &amp;\quad \forall\, n, m \ge n_0  \\
+    \implies \sup_{a \le t \le b} \left\lvert (x_n - x_m)(t)\right\rvert &lt; \frac{\epsilon}{2} &amp;\quad \forall\, m, n \ge n_0  \\
+    \implies \sup_{a \le t \le b} \left\lvert x_n(t) - x_m(t)\right\rvert &lt; \frac{\epsilon}{2} &amp;\quad \forall\, m, n \ge n_0  \\
+    \implies \left\lvert x_n(t) - x_m(t)\right\rvert &lt; \frac{\epsilon}{2} &amp;\quad \forall\, m, n \ge n_0 \text{ and } \forall\, t \in [a, b]. 
+\end{aligned}$$
+From relation <span class="eqref">(p22 1)</span>, it follows that the sequence of functions
+
+$\{x_n\}$ is uniformly convergent (by the Cauchy criterion for uniform convergence) and converges to some function $x$. Since each $x_n$ is continuous, the uniform limit $x$ is also continuous, so $x \in X = C[a, b]$; i.e.,
+\[
+    \lim_{n \to \infty} x_n(t) = x(t), \quad t \in [a, b].
+\]
+In <span class="eqref">(p22 1)</span>, keeping $n$ fixed and letting $m \to \infty$, we get
+\[
+    \left\lvert x_n(t) - x(t)\right\rvert \le \frac{\epsilon}{2} \quad \forall\, n \ge n_0 \text{ and } \forall\, t \in [a, b].
+\]
+[Margin note: since the modulus is a continuous function, $\lim_{m \to \infty} \left\lvert x_n(t) - x_m(t)\right\rvert = \left\lvert x_n(t) - \lim_{m \to \infty} x_m(t)\right\rvert = \left\lvert x_n(t) - x(t)\right\rvert$.]
+
+Taking the supremum over $t \in [a, b]$ on both sides,
+$$\begin{aligned}
+    \sup_{a \le t \le b} \left\lvert (x_n - x)(t)\right\rvert &amp;\le \frac{\epsilon}{2} \qquad \forall\, n \ge n_0 \\
+    \implies \left\lVert x_n - x\right\rVert &amp;\le \frac{\epsilon}{2} &lt; \epsilon \qquad \forall\, n \ge n_0 \\
+    \implies \left\lVert x_n - x\right\rVert &amp;&lt; \epsilon \qquad \forall\, n \ge n_0 \\
+    \implies x_n &amp;\to x \in X.
+\end{aligned}$$
+Hence $X = C[a, b]$ is a Banach space.</div>
+<div class="thm-box"><strong>Exercise.</strong> Let $X = \mathbb{R}^2$ and let $\left\lVert \,\cdot\,\right\rVert : X \to \mathbb{R}_{\ge 0}$ be a function. Verify whether the following functions are norms or not (for $x = (x_1, x_2)$):
+
+
+<ol class="note-list"><li>$\left\lVert x\right\rVert = \left\lvert x_1\right\rvert + \left\lvert x_2\right\rvert$.</li><li>$\left\lVert x\right\rVert = x_1^2 + x_2^2$.</li><li>$\left\lVert x\right\rVert = \min\{\left\lvert x_1\right\rvert, \left\lvert x_2\right\rvert\}$.</li><li>$\left\lVert x\right\rVert = \max\{\left\lvert x_1\right\rvert, \left\lvert x_2\right\rvert\}$.</li><li>$\left\lVert x\right\rVert = \dfrac{\left\lvert x_1\right\rvert}{a} + \dfrac{\left\lvert x_2\right\rvert}{b}$, where $a, b &gt; 0$.</li></ol>
+
+
+[Handwritten note: ✓ DONE.]</div>
+<div class="thm-box"><strong>Proposition.</strong> Let $(X, \left\lVert \,\cdot\,\right\rVert)$ be a normed linear space. Then the following results hold:
+
+
+<ol class="note-list"><li>$\left\lvert \left\lVert x\right\rVert - \left\lVert y\right\rVert\right\rvert \le \left\lVert x - y\right\rVert$ for all $x, y \in X$.</li><li>If $\{x_n\}$ is a sequence in $X$ such that $x_n \to x$, then $\left\lVert x_n\right\rVert \to \left\lVert x\right\rVert$ (i.e., $\left\lVert \,\cdot\,\right\rVert$ is a continuous function).</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <ol class="note-list"><li>We have
+    \[
+        \left\lVert x\right\rVert = \left\lVert (x - y) + y\right\rVert \le \left\lVert x - y\right\rVert + \left\lVert y\right\rVert,
+    \]
+    so
+    $$
+        \left\lVert x\right\rVert - \left\lVert y\right\rVert \le \left\lVert x - y\right\rVert. 
+    $$
+    Interchanging $x$ and $y$ in <span class="eqref">(p24 i)</span>, we get
+    $$\begin{aligned}
+        \left\lVert y\right\rVert - \left\lVert x\right\rVert &amp;\le \left\lVert y - x\right\rVert = \left\lVert x - y\right\rVert  \\
+        \implies -\left\lVert x - y\right\rVert &amp;\le \left\lVert x\right\rVert - \left\lVert y\right\rVert \le \left\lVert x - y\right\rVert. 
+    \end{aligned}$$
+    From <span class="eqref">(p24 i)</span> and <span class="eqref">(p24 ii)</span>, we obtain
+    \[
+        \left\lvert \left\lVert x\right\rVert - \left\lVert y\right\rVert\right\rvert \le \left\lVert x - y\right\rVert.
+    \]</li><li>Here $x_n \to x$, which means $\left\lVert x_n - x\right\rVert \to 0$ as $n \to \infty$. Replacing $x$ by $x_n$ and $y$ by $x$ in part (1), we get
+    \[
+        \left\lvert \left\lVert x_n\right\rVert - \left\lVert x\right\rVert\right\rvert \le \left\lVert x_n - x\right\rVert.
+    \]
+    Taking $n \to \infty$, we obtain
+    \[
+        \lim_{n \to \infty} \left\lvert \left\lVert x_n\right\rVert - \left\lVert x\right\rVert\right\rvert = 0 \implies \left\lVert x_n\right\rVert \to \left\lVert x\right\rVert.
+    \]
+    (Note: in $\mathbb{R}$, the usual norm is $\left\lvert \,\cdot\,\right\rvert$.)</li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $(X, \left\lVert \,\cdot\,\right\rVert)$ be a normed linear space, let $\{x_n\}, \{y_n\}$ be sequences in $X$, and let $\{\alpha_n\}$ be a sequence in $\mathbb{K}$.
+
+
+<ol class="note-list"><li>If $x_n \to x$ and $y_n \to y$, then $x_n + y_n \to x + y$.</li><li>If $x_n \to x$ and $\alpha_n \to \alpha$, then $\alpha_n x_n \to \alpha x$.</li><li>If $\{x_n\}$ and $\{y_n\}$ are Cauchy sequences, then
+    
+    $\{x_n + y_n\}$ is a Cauchy sequence.</li><li>If $\{x_n\}$ and $\{\alpha_n\}$ are Cauchy sequences, then $\{\alpha_n x_n\}$ is also a Cauchy sequence.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> [The notes prove part (4):] We have
+$$\begin{aligned}
+    \left\lVert \alpha_n x_n - \alpha_m x_m\right\rVert &amp;= \left\lVert \alpha_n x_n - \alpha_m x_n + \alpha_m x_n - \alpha_m x_m\right\rVert  \\
+    &amp;= \left\lVert (\alpha_n - \alpha_m) x_n + \alpha_m (x_n - x_m)\right\rVert  \\
+    &amp;\le \left\lvert \alpha_n - \alpha_m\right\rvert\,\left\lVert x_n\right\rVert + \left\lvert \alpha_m\right\rvert\,\left\lVert x_n - x_m\right\rVert. 
+\end{aligned}$$
+Since $\{x_n\}$ is Cauchy, $\lim_{n, m \to \infty} \left\lVert x_n - x_m\right\rVert = 0$. Since $\{\alpha_n\}$ is Cauchy, $\lim_{n, m \to \infty} \left\lvert \alpha_n - \alpha_m\right\rvert = 0$. Also, since every Cauchy sequence is bounded, there exist $K_1 &gt; 0$ and $K_2 &gt; 0$ such that
+\[
+    \left\lVert x_n\right\rVert \le K_1 \quad \forall\, n, \qquad \left\lvert \alpha_n\right\rvert \le K_2 \quad \forall\, n.
+\]
+Thus from <span class="eqref">(p25 i)</span>, we get
+\[
+    \left\lVert \alpha_n x_n - \alpha_m x_m\right\rVert \le K_1 \left\lvert \alpha_n - \alpha_m\right\rvert + K_2 \left\lVert x_n - x_m\right\rVert.
+\]
+Taking the limit as $n, m \to \infty$,
+\[
+    \lim_{n, m \to \infty} \left\lVert \alpha_n x_n - \alpha_m x_m\right\rVert = 0 \implies \{\alpha_n x_n\} \text{ is a Cauchy sequence.}
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Show that $l_\infty$ is a Banach space (sequence space).</div>
+<div class="proof-box"><strong>Solution.</strong> Here $X = l_\infty$ is the collection of all bounded sequences of complex numbers (so the supremum of the moduli exists for each sequence). For $x = (\xi_1, \xi_2, \xi_3, \dots) \in l_\infty$, we define
+\[
+    \left\lVert x\right\rVert = \sup_{i} \left\lvert \xi_i\right\rvert.
+\]
+
+ 
+  <strong>Step 1: Verify that $\left\lVert \,\cdot\,\right\rVert$ is a norm on $l_\infty$.</strong>
+
+
+<ol class="note-list"><li>$\left\lVert x\right\rVert = 0 \iff \sup_{i} \left\lvert \xi_i\right\rvert = 0 \iff \left\lvert \xi_i\right\rvert = 0\;\forall\, i \iff \xi_i = 0\;\forall\, i \iff x = (0, 0, 0, \dots) = \theta$. So (N1) holds.</li><li>For a given scalar $\alpha$, we have $\alpha x = (\alpha \xi_1, \alpha \xi_2, \dots)$, so
+    \[
+        \left\lVert \alpha x\right\rVert = \sup_{i} \left\lvert \alpha \xi_i\right\rvert = \sup_{i} \left\lvert \alpha\right\rvert\,\left\lvert \xi_i\right\rvert = \left\lvert \alpha\right\rvert \sup_{i} \left\lvert \xi_i\right\rvert = \left\lvert \alpha\right\rvert\,\left\lVert x\right\rVert.
+    \]
+    So (N2) holds.</li><li>For $x, y \in l_\infty$ where $x = (\xi_1, \xi_2, \xi_3, \dots)$ and $y = (\eta_1, \eta_2, \eta_3, \dots)$, we have
+    \[
+        x + y = (\xi_1 + \eta_1,\; \xi_2 + \eta_2,\; \xi_3 + \eta_3,\; \dots).
+    \]
+    Now, for all $i$,
+    \[
+        \left\lvert \xi_i + \eta_i\right\rvert \le \left\lvert \xi_i\right\rvert + \left\lvert \eta_i\right\rvert \le \sup_{i} \left\lvert \xi_i\right\rvert + \sup_{i} \left\lvert \eta_i\right\rvert \quad \forall\, i.
+    \]
+    Taking the supremum over $i$ on the left-hand side [margin note: here there are only real values on both sides, so no $\forall\, i$ is needed after taking $\sup_i$],
+    \[
+        \sup_{i} \left\lvert \xi_i + \eta_i\right\rvert \le \sup_{i} \left\lvert \xi_i\right\rvert + \sup_{i} \left\lvert \eta_i\right\rvert \implies \left\lVert x + y\right\rVert \le \left\lVert x\right\rVert + \left\lVert y\right\rVert.
+    \]
+    So (N3) holds.</li></ol>
+
+
+Hence $\left\lVert \,\cdot\,\right\rVert$ is a norm on $l_\infty$.
+
+ 
+  <strong>Step 2: Show that $l_\infty$ is complete.</strong>
+Let us choose an arbitrary Cauchy sequence $\{x_n\}$ in $l_\infty$, where
+$$\begin{aligned}
+    x_1 &amp;= (\xi_1^{(1)}, \xi_2^{(1)}, \xi_3^{(1)}, \dots) \in l_\infty, \\
+    x_2 &amp;= (\xi_1^{(2)}, \xi_2^{(2)}, \xi_3^{(2)}, \dots) \in l_\infty, \\
+        &amp;\;\vdots \\
+    x_n &amp;= (\xi_1^{(n)}, \xi_2^{(n)}, \xi_3^{(n)}, \dots) \in l_\infty.
+\end{aligned}$$
+[Note: the handwritten page writes $x_n = (\xi_n^{(n)}, \xi_n^{(n)}, \xi_n^{(n)}, \dots)$, clearly meaning $(\xi_1^{(n)}, \xi_2^{(n)}, \xi_3^{(n)}, \dots)$.]
+
+Since $\{x_n\}$ is a Cauchy sequence, for a given $\epsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that
+$$\begin{aligned}
+    \left\lVert x_n - x_m\right\rVert &lt; \epsilon &amp;\quad \forall\, m, n \ge n_0  \\
+    
+    \implies \sup_{i} \left\lvert \xi_i^{(n)} - \xi_i^{(m)}\right\rvert &lt; \epsilon &amp;\quad \forall\, n, m \ge n_0  \\
+    \implies \left\lvert \xi_i^{(n)} - \xi_i^{(m)}\right\rvert &lt; \epsilon &amp;\quad \forall\, n, m \ge n_0 \text{ and for } i = 1, 2, 3, \dots. 
+\end{aligned}$$
+From <span class="eqref">(p27 1)</span>, it follows that $\{\xi_i^{(n)}\}$ is a Cauchy sequence of complex numbers for each $i$. Since $\mathbb{C}$ is complete with respect to the usual norm, for each $i$ there exists $\xi_i \in \mathbb{C}$ such that
+\[
+    \lim_{n \to \infty} \xi_i^{(n)} = \xi_i \quad \forall\, i.
+\]
+Now we define $x = (\xi_1, \xi_2, \xi_3, \dots)$.
+
+In <span class="eqref">(p27 1)</span>, keeping $n$ fixed and letting $m \to \infty$, we get
+$$\begin{aligned}
+    \left\lvert \xi_i^{(n)} - \xi_i\right\rvert \le \epsilon &amp;\quad \forall\, n \ge n_0,\; i = 1, 2, \dots  \\
+    \implies \sup_{i} \left\lvert \xi_i^{(n)} - \xi_i\right\rvert \le \epsilon &amp;\quad \forall\, n \ge n_0  \\
+    \implies \left\lVert x_n - x\right\rVert \le \epsilon &amp;\quad \forall\, n \ge n_0. 
+\end{aligned}$$
+Thus $x_n \to x$.
+
+ 
+  <strong>Step 3: Show that $x \in l_\infty$.</strong>
+Since $\{x_n\}$ is a Cauchy sequence in $l_\infty$, for each $n$ there exists $K_n &gt; 0$ such that
+$$
+    \left\lvert \xi_i^{(n)}\right\rvert \le K_n \quad \forall\, n \text{ and } \forall\, i. 
+$$
+[Margin box: $\left\lVert x_n\right\rVert \le K_n \implies \sup_i \left\lvert \xi_i^{(n)}\right\rvert \le K_n \implies \left\lvert \xi_i^{(n)}\right\rvert \le K_n$.]
+
+Now, by the triangle inequality and using <span class="eqref">(p27 2)</span> and <span class="eqref">(p27 3)</span>,
+\[
+    \left\lvert \xi_i\right\rvert = \left\lvert \xi_i - \xi_i^{(n)} + \xi_i^{(n)}\right\rvert \le \left\lvert \xi_i^{(n)} - \xi_i\right\rvert + \left\lvert \xi_i^{(n)}\right\rvert \le \epsilon + K_n \quad \forall\, n \ge n_0,\; \forall\, i.
+\]
+(Fixing any single $n \ge n_0$, the right-hand side is independent of $i$.) Hence the sequence $x = (\xi_1, \xi_2, \dots)$ is bounded, and thus $x \in l_\infty$.
+
+Therefore $l_\infty$ is complete, i.e., a Banach space.</div>
+        </section><section id="properties-of-finite-dimensional-normed-linear-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Properties of Finite-Dimensional Normed Linear Spaces</span><a class="sec-link" href="#properties-of-finite-dimensional-normed-linear-spaces" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Lemma.</strong> Let $(X, \left\lVert \,\cdot\,\right\rVert)$ be a normed linear space and $\{x_1, x_2, x_3, \dots, x_n\}$ be a linearly independent set of vectors in $X$. Then there exists $c &gt; 0$ such that for any set of scalars $\{\alpha_1, \alpha_2, \dots, \alpha_n\}$, the relation
+$$
+    \left\lVert \alpha_1 x_1 + \alpha_2 x_2 + \dots + \alpha_n x_n\right\rVert \ge c \sum_{i=1}^n \left\lvert \alpha_i\right\rvert 
+$$
+holds. [Note: the statement in the notes omits the absolute value bars on $\alpha_i$ in <span class="eqref">(p28 1)</span>, which are used throughout the proof below.]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $s = \sum_{i=1}^n \left\lvert \alpha_i\right\rvert$.
+
+
+<ul class="note-list"><li>If $s = 0$, then $\sum_{i=1}^n \left\lvert \alpha_i\right\rvert = 0$, so $\left\lvert \alpha_i\right\rvert = 0$, i.e., $\alpha_i = 0$ for all $i = 1, 2, \dots, n$. In that case, relation <span class="eqref">(p28 1)</span> holds trivially (as $0 \ge 0$) and the lemma is proved.</li><li>So assume that $s \neq 0$. Dividing by $s$, setting $\beta_i = \alpha_i / s$, relation <span class="eqref">(p28 1)</span> is equivalent to
+    $$
+        \left\lVert \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_n x_n\right\rVert \ge c \quad \text{where } \sum_{i=1}^n \left\lvert \beta_i\right\rvert = 1. 
+    $$
+    [Margin box: $\frac{1}{s} \left\lVert \alpha_1 x_1 + \dots + \alpha_n x_n\right\rVert \ge c \implies \left\lVert \frac{\alpha_1}{s} x_1 + \dots + \frac{\alpha_n}{s} x_n\right\rVert \ge c \implies \left\lVert \beta_1 x_1 + \dots + \beta_n x_n\right\rVert \ge c$, with $\sum_{i=1}^n \left\lvert \beta_i\right\rvert = \frac{\sum \left\lvert \alpha_i\right\rvert}{\sum \left\lvert \alpha_i\right\rvert} = 1$.]
+
+    If possible, suppose that relation <span class="eqref">(p28 2)</span> does not hold for any $c &gt; 0$. Then there exists a sequence $\{y_m\}$ of vectors in $X$ of the form
+    \[
+        y_m = \beta_1^{(m)} x_1 + \beta_2^{(m)} x_2 + \dots + \beta_n^{(m)} x_n \quad \text{with } \sum_{i=1}^n \left\lvert \beta_i^{(m)}\right\rvert = 1,
+    \]
+    such that $\left\lVert y_m\right\rVert \to 0$ as $m \to \infty$ (for instance, $\left\lVert y_m\right\rVert &lt; \frac{1}{m}$).
+
+    Now, since $\sum_{i=1}^n \left\lvert \beta_i^{(m)}\right\rvert = 1$ for all $m = 1, 2, \dots$, we have
+    \[
+        \left\lvert \beta_i^{(m)}\right\rvert \le 1 \quad \forall\, m = 1, 2, \dots \text{ and } \forall\, i = 1, 2, \dots, n.
+    \]
+    Thus for each $i = 1, 2, \dots, n$, $\{\beta_i^{(m)}\}$ is a bounded sequence of scalars.
+
+    [Margin box: Every bounded sequence of scalars has a convergent subsequence (Bolzano–Weierstrass Theorem).]
+
+    
+    So by the Bolzano–Weierstrass Theorem, each sequence $\{\beta_i^{(m)}\}$ has a convergent subsequence which converges to some element in $\mathbb{K}$ ($\mathbb{R}$ or $\mathbb{C}$).
+
+    For $i = 1$, $\{\beta_1^{(m)}\}$ has a convergent subsequence; let $\beta_1$ denote the limit of that subsequence, and let $\{y_{1, m}\}$ be the corresponding subsequence of $\{y_m\}$. [Margin note (translated from Bengali): For the subsequence of $\{\beta_1^{(m)}\}$, we take a corresponding subsequence of $\{y_m\}$.]
+
+    By the same argument, $\{y_{1, m}\}$ has a subsequence, say $\{y_{2, m}\}$, for which the corresponding subsequence of $\{\beta_2^{(m)}\}$ converges; let $\beta_2$ denote the limit of that subsequence.
+
+    Continuing in this way, after $n$ steps (see Figure §7.), we obtain a subsequence $\{y_{n, m}\}$ of $\{y_m\}$ of the form
+    \[
+        y_{n, m} = \sum_{i=1}^n \gamma_i^{(m)} x_i, \quad \text{where } \sum_{i=1}^n \left\lvert \gamma_i^{(m)}\right\rvert = 1
+    \]
+    and $\gamma_i^{(m)} \to \beta_i$ as $m \to \infty$ for $i = 1, 2, 3, \dots, n$. [Margin note (translated from Bengali): $\gamma_i^{(m)}$ is written as another notation for $\beta_i^{(m_j)}$ (for some index $m_j$); the limit point of the subsequence is $\beta_i$.]
+
+    Let $y = \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_n x_n$. Since $\sum_{i=1}^n \left\lvert \gamma_i^{(m)}\right\rvert = 1$, taking the limit as $m \to \infty$ yields
+    \[
+        \lim_{m \to \infty} \sum_{i=1}^n \left\lvert \gamma_i^{(m)}\right\rvert = 1 \implies \sum_{i=1}^n \left\lvert \beta_i\right\rvert = 1.
+    \]
+    Again, since $\lim_{m \to \infty} y_{n, m} = \sum_{i=1}^n \beta_i x_i = y$, continuity of the norm gives
+    \[
+        y_{n, m} \to y \implies \left\lVert y_{n, m}\right\rVert \to \left\lVert y\right\rVert \quad \text{as } m \to \infty.
+    \]
+    On the other hand, since $\left\lVert y_m\right\rVert \to 0$ as $m \to \infty$, its subsequence also satisfies $\left\lVert y_{n, m}\right\rVert \to 0$ as $m \to \infty$. Therefore $\left\lVert y\right\rVert = 0$, which implies $y = \theta$.
+
+    
+    Since $\sum_{i=1}^n \left\lvert \beta_i\right\rvert = 1$, there exists at least one $i$ for which $\beta_i \neq 0$. On the other hand, since $\{x_1, \dots, x_n\}$ is linearly independent, $y = \theta$ implies $\beta_i = 0$ for all $i = 1, 2, \dots, n$, which is a contradiction.</li></ul>
+
+
+Hence the lemma is proved. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig5.svg" alt="Margin schematic illustrating successive extraction of nested subsequences \{y_{1,m}\}, \{y_{2,m}\}, , \{y_{n,m}\} so that each scalar coordinate sequence conve" width="247" height="147" loading="lazy" decoding="async"><figcaption>Margin schematic illustrating successive extraction of nested subsequences $\{y_{1,m}\}, \{y_{2,m}\}, \dots, \{y_{n,m}\}$ so that each scalar coordinate sequence converges.</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem.</strong> Every finite-dimensional normed linear space is complete.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, \left\lVert \,\cdot\,\right\rVert)$ be a finite-dimensional normed linear space with $\dim(X) = n$. Suppose $\{e_1, e_2, \dots, e_n\}$ is a basis for $X$.
+
+Let us choose an arbitrary Cauchy sequence, say $\{y_m\}$, in $X$. Then we may write
+\[
+    y_m = \alpha_1^{(m)} e_1 + \alpha_2^{(m)} e_2 + \dots + \alpha_n^{(m)} e_n,
+\]
+where $\{\alpha_1^{(m)}, \alpha_2^{(m)}, \dots, \alpha_n^{(m)}\}$ are suitable scalars.
+
+Let $\epsilon &gt; 0$ be given. Since $\{y_m\}$ is Cauchy, there exists $m_0 \in \mathbb{N}$ such that
+\[
+    \left\lVert y_m - y_p\right\rVert &lt; \epsilon \quad \forall\, m, p \ge m_0.
+\]
+Now by the previous lemma, there exists $c &gt; 0$ such that
+\[
+    \epsilon &gt; \left\lVert y_m - y_p\right\rVert = \left\lVert \sum_{i=1}^n \bigl(\alpha_i^{(m)} - \alpha_i^{(p)}\bigr) e_i\right\rVert \ge c \sum_{i=1}^n \left\lvert \alpha_i^{(m)} - \alpha_i^{(p)}\right\rvert \quad \forall\, m, p \ge m_0.
+\]
+Therefore
+$$\begin{aligned}
+    c \sum_{i=1}^n \left\lvert \alpha_i^{(m)} - \alpha_i^{(p)}\right\rvert &lt; \epsilon &amp;\quad \forall\, m, p \ge m_0  \\
+    \implies \sum_{i=1}^n \left\lvert \alpha_i^{(m)} - \alpha_i^{(p)}\right\rvert &lt; \frac{\epsilon}{c} &amp;\quad \forall\, m, p \ge m_0  \\
+    \implies \left\lvert \alpha_i^{(m)} - \alpha_i^{(p)}\right\rvert &lt; \frac{\epsilon}{c} &amp;\quad \forall\, m, p \ge m_0 \text{ and } i = 1, 2, \dots, n. 
+\end{aligned}$$
+[Note: the handwritten page writes $&lt; \epsilon$ instead of $&lt; \epsilon / c$ in <span class="eqref">(p30 1)</span>; either way, $\epsilon / c$ can be made arbitrarily small since $c &gt; 0$ is fixed.]
+
+From relation <span class="eqref">(p30 1)</span>, it follows that for each $i = 1, 2, \dots, n$, $\{\alpha_i^{(m)}\}$ is a Cauchy sequence in $\mathbb{K}$. Since $\mathbb{K}$ is complete, for each $i$ there exists $\alpha_i \in \mathbb{K}$ such that $\alpha_i^{(m)} \to \alpha_i$ as $m \to \infty$,
+
+i.e., $\left\lvert \alpha_i^{(m)} - \alpha_i\right\rvert \to 0$ as $m \to \infty$.
+
+Let $y = \alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n \in X$. Now, by the triangle inequality and (N2),
+\[
+    \left\lVert y_m - y\right\rVert = \left\lVert \sum_{i=1}^n \bigl(\alpha_i^{(m)} - \alpha_i\bigr) e_i\right\rVert \le \sum_{i=1}^n \left\lvert \alpha_i^{(m)} - \alpha_i\right\rvert\,\left\lVert e_i\right\rVert.
+\]
+Let $K = \max_{1 \le i \le n} \{ \left\lVert e_i\right\rVert \}$. Then
+\[
+    \left\lVert y_m - y\right\rVert \le K \sum_{i=1}^n \left\lvert \alpha_i^{(m)} - \alpha_i\right\rvert.
+\]
+Since $\left\lvert \alpha_i^{(m)} - \alpha_i\right\rvert \to 0$ as $m \to \infty$ for each $i = 1, 2, \dots, n$, it follows that
+\[
+    \lim_{m \to \infty} \left\lVert y_m - y\right\rVert = 0.
+\]
+Hence $X$ is complete. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> In a finite-dimensional normed linear space $(X, \left\lVert \,\cdot\,\right\rVert)$, a subset $M$ is compact if and only if it is closed and bounded.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First assume that $M$ is compact. Since $X$ is also a metric space, $M$ is a closed and bounded subset of $X$ (by the proposition on page 8). [Margin note (translated from Bengali): this much is sufficient to write.]
+
+Conversely, suppose that $M$ is a closed and bounded subset of $X$. Since the dimension of $X$ is finite, suppose $\dim X = n$ and let $\{e_1, e_2, \dots, e_n\}$ be a basis for $X$.
+
+Let us consider an arbitrary sequence $\{y_m\}$ in $M$. Write
+\[
+    y_m = \xi_1^{(m)} e_1 + \xi_2^{(m)} e_2 + \dots + \xi_n^{(m)} e_n,
+\]
+where $(\xi_1^{(m)}, \xi_2^{(m)}, \dots, \xi_n^{(m)})$ are suitable scalars.
+
+Since $\{y_m\}$ is bounded, there exists $K &gt; 0$ such that $\left\lVert y_m\right\rVert \le K$ for all $m$,
+
+i.e.,
+\[
+    \left\lVert \xi_1^{(m)} e_1 + \xi_2^{(m)} e_2 + \dots + \xi_n^{(m)} e_n\right\rVert \le K \quad \forall\, m.
+\]
+By the previous lemma, there exists $c &gt; 0$ such that
+\[
+    K \ge \left\lVert \xi_1^{(m)} e_1 + \xi_2^{(m)} e_2 + \dots + \xi_n^{(m)} e_n\right\rVert \ge c \sum_{i=1}^n \left\lvert \xi_i^{(m)}\right\rvert \quad \forall\, m.
+\]
+Thus
+$$\begin{aligned}
+    K &amp;\ge c \sum_{i=1}^n \left\lvert \xi_i^{(m)}\right\rvert \quad \forall\, m  \\
+    \implies \sum_{i=1}^n \left\lvert \xi_i^{(m)}\right\rvert &amp;\le \frac{K}{c} \quad \forall\, m  \\
+    \implies \left\lvert \xi_i^{(m)}\right\rvert &amp;\le \frac{K}{c} \quad \forall\, m \text{ and for } i = 1, 2, \dots, n. 
+\end{aligned}$$
+From <span class="eqref">(p32 1)</span>, it follows that for each $i = 1, 2, \dots, n$, $\{\xi_i^{(m)}\}$ is a bounded sequence of scalars.
+
+So by the Bolzano–Weierstrass Theorem, each $\{\xi_i^{(m)}\}$ has a convergent subsequence, and consequently (by extracting nested subsequences) $\{y_m\}$ has a convergent subsequence. Suppose this subsequence converges to some $y$. Since $M$ is closed, $y \in M$. Hence $M$ is sequentially compact, and thus it is compact. <span class="qed">□</span></div>
+        </section><section id="equivalent-norms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Equivalent Norms</span><a class="sec-link" href="#equivalent-norms" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Equivalent Norms).</strong> Two norms $\left\lVert \,\cdot\,\right\rVert_1$ and $\left\lVert \,\cdot\,\right\rVert_2$ on a linear space $X$ are said to be <em>equivalent</em> if there exist two positive real numbers $a$ and $b$ ($a, b &gt; 0$) such that
+\[
+    a\,\left\lVert x\right\rVert_1 \le \left\lVert x\right\rVert_2 \le b\,\left\lVert x\right\rVert_1 \quad \forall\, x \in X.
+\]</div>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>It is easy to verify that if a sequence is convergent with respect to $\left\lVert \,\cdot\,\right\rVert_1$, then it is convergent with respect to $\left\lVert \,\cdot\,\right\rVert_2$, and conversely:
+    \[
+        \left\lVert x_n - x\right\rVert_1 \to 0 \iff \left\lVert x_n - x\right\rVert_2 \to 0.
+    \]</li><li>If a sequence is Cauchy with respect to $\left\lVert \,\cdot\,\right\rVert_1$, then it is also Cauchy with respect to $\left\lVert \,\cdot\,\right\rVert_2$, and conversely.</li><li>That is, all topological properties are equivalent with respect to $\left\lVert \,\cdot\,\right\rVert_1$ and $\left\lVert \,\cdot\,\right\rVert_2$.</li></ul></div>
+<div class="thm-box"><strong>Proposition.</strong> Any two norms defined on a finite-dimensional linear space are always equivalent.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $X$ be a linear space with $\dim X = n$ (finite). Suppose $\left\lVert \,\cdot\,\right\rVert_1$ and $\left\lVert \,\cdot\,\right\rVert_2$ are two norms defined on $X$. We have to show that $\left\lVert \,\cdot\,\right\rVert_1$ and $\left\lVert \,\cdot\,\right\rVert_2$ are equivalent.
+
+Let $\{e_1, e_2, \dots, e_n\}$ be a basis for $X$. Then for any $x \in X$, we can write
+\[
+    x = \alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n,
+\]
+where $\{\alpha_1, \alpha_2, \dots, \alpha_n\}$ are suitable scalars. Now,
+$$\begin{aligned}
+    \left\lVert x\right\rVert_1 &amp;= \left\lVert \alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n\right\rVert_1  \\
+               &amp;\le \left\lvert \alpha_1\right\rvert\,\left\lVert e_1\right\rVert_1 + \left\lvert \alpha_2\right\rvert\,\left\lVert e_2\right\rVert_1 + \dots + \left\lvert \alpha_n\right\rvert\,\left\lVert e_n\right\rVert_1  \\
+               &amp;\le K \sum_{i=1}^n \left\lvert \alpha_i\right\rvert, 
+\end{aligned}$$
+where $K = \max_{1 \le i \le n} \left\lVert e_i\right\rVert_1$ and $K &gt; 0$. [Margin box: if $K = 0$, then each $\left\lVert e_i\right\rVert_1 = 0 \implies e_i = \theta$, which is not a basis element.]
+
+Since $\{e_1, e_2, \dots, e_n\}$ is a linearly independent set of vectors, by the previous lemma there exists $c &gt; 0$ such that
+$$
+    \left\lVert x\right\rVert_2 = \left\lVert \alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n\right\rVert_2 \ge c \sum_{i=1}^n \left\lvert \alpha_i\right\rvert. 
+$$
+From <span class="eqref">(p33 1)</span> and <span class="eqref">(p33 2)</span>, we get
+$$
+    \left\lVert x\right\rVert_1 \le \frac{K}{c}\,\left\lVert x\right\rVert_2 \implies \left\lVert x\right\rVert_1 \le b\,\left\lVert x\right\rVert_2, \quad \text{where } b = \frac{K}{c} &gt; 0. 
+$$
+Interchanging the roles of $\left\lVert \,\cdot\,\right\rVert_1$ and $\left\lVert \,\cdot\,\right\rVert_2$, from the same argument we have
+$$
+    \left\lVert x\right\rVert_2 \le b'\,\left\lVert x\right\rVert_1 \quad (\text{where } b' &gt; 0) \implies \frac{1}{b'}\,\left\lVert x\right\rVert_2 \le \left\lVert x\right\rVert_1 \implies a\,\left\lVert x\right\rVert_2 \le \left\lVert x\right\rVert_1, 
+$$
+where $a = \frac{1}{b'} &gt; 0$.
+
+From <span class="eqref">(p33 3)</span> and <span class="eqref">(p33 4)</span>, we have
+\[
+    a\,\left\lVert x\right\rVert_2 \le \left\lVert x\right\rVert_1 \le b\,\left\lVert x\right\rVert_2 \quad \forall\, x \in X.
+\]
+Hence $\left\lVert \,\cdot\,\right\rVert_1$ and $\left\lVert \,\cdot\,\right\rVert_2$ are equivalent. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Show that $\left\lVert x\right\rVert_1 = \max\{\left\lvert x_1\right\rvert, \left\lvert x_2\right\rvert\}$ and $\left\lVert x\right\rVert_2 = (x_1^2 + x_2^2)^{1/2}$ on $\mathbb{R}^2$, where $x = (x_1, x_2)$, are equivalent norms.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $x = (x_1, x_2) \in \mathbb{R}^2$.
+
+
+<ol class="note-list"><li>Clearly $\left\lvert x_1\right\rvert \le (x_1^2 + x_2^2)^{1/2}$ and $\left\lvert x_2\right\rvert \le (x_1^2 + x_2^2)^{1/2}$, so
+  \[
+    \max\{\left\lvert x_1\right\rvert, \left\lvert x_2\right\rvert\} \le (x_1^2 + x_2^2)^{1/2}
+    \implies \left\lVert x\right\rVert_1 \le \left\lVert x\right\rVert_2.
+  \]</li><li>Set $z = (x_1^2 + x_2^2)^{1/2}$. Then
+  $$\begin{aligned}
+    z^2 &amp;= x_1^2 + x_2^2 = \left\lvert x_1\right\rvert^2 + \left\lvert x_2\right\rvert^2 \\
+        &amp;\le 2 \max\{\left\lvert x_1\right\rvert^2, \left\lvert x_2\right\rvert^2\} \\
+        &amp;= 2 \left(\max\{\left\lvert x_1\right\rvert, \left\lvert x_2\right\rvert\}\right)^2.
+  \end{aligned}$$
+  Taking square roots gives
+  \[
+    (x_1^2 + x_2^2)^{1/2} \le \sqrt{2} \max\{\left\lvert x_1\right\rvert, \left\lvert x_2\right\rvert\}
+    \implies \left\lVert x\right\rVert_2 \le \sqrt{2}\left\lVert x\right\rVert_1.
+  \]</li></ol>
+
+
+Combining (1) and (2), we obtain
+\[
+  1 \cdot \left\lVert x\right\rVert_1 \le \left\lVert x\right\rVert_2 \le \sqrt{2}\left\lVert x\right\rVert_1
+\]
+(handwritten note writes $\sqrt{2}\left\lVert x\right\rVert_2$ at the end). Hence the two norms are equivalent.</div>
+<div class="thm-box"><strong>Lemma (Riesz Lemma).</strong> Let $Y$ and $Z$ be two subspaces of a normed linear space (nls) $(X, \left\lVert \cdot\right\rVert)$ of which $Z$ is a closed and proper subset of $Y$. Then for any $\theta \in (0, 1)$, there exists $y_0 \in Y - Z$ such that $\left\lVert y_0\right\rVert = 1$ and $\left\lVert y_0 - v\right\rVert &gt; \theta$ for all $v \in Z$.</div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig6.svg" alt="Geometric picture for Riesz's Lemma: proper closed subspace Z  Y with y_0  Y - Z." width="201" height="201" loading="lazy" decoding="async"><figcaption>Geometric picture for Riesz's Lemma: proper closed subspace $Z \subsetneq Y$ with $y_0 \in Y - Z$.</figcaption></figure>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $Z$ is a proper subset of $Y$, take $y' \in Y - Z$, and let
+\[
+  d = \inf_{v \in Z} \left\lVert y' - v\right\rVert.
+\]
+We claim that $d &gt; 0$. If possible, suppose $d = 0$. Then for any $\epsilon &gt; 0$, there exists $v \in Z$ such that $\left\lVert y' - v\right\rVert &lt; \epsilon$ (margin note: by definition of infimum, $d = 0 \implies \inf \left\lVert y' - v\right\rVert = 0$; in general, for all $\epsilon &gt; 0$, there exists $x \in S$ such that $x &lt; s + \epsilon$, so here for all $\epsilon &gt; 0$, there exists $v \in Z$ such that $\left\lVert y' - v\right\rVert &lt; \epsilon$). Hence $y'$ is a limit point of $Z$. Since $Z$ is closed, $y' \in Z$, which contradicts $y' \in Y - Z$. Thus $d &gt; 0$.
+
+Now choose $\theta \in (0, 1)$. Then $d/\theta &gt; d$ (margin note: between any two distinct real numbers there exist infinitely many real numbers; $m \le y' &lt; y$). By the definition of infimum, there exists $v' \in Z$ such that
+\[
+  0 &lt; d \le \left\lVert y' - v'\right\rVert &lt; \frac{d}{\theta}.
+\]
+
+
+
+
+
+Put
+\[
+  y_0 = \frac{y' - v'}{\left\lVert y' - v'\right\rVert}.
+\]
+Clearly $\left\lVert y_0\right\rVert = 1$ (since $\left\lVert y' - v'\right\rVert$ is a positive scalar). Also $y_0 \in Y - Z$ (margin note: if $y_0 \in Z$, then letting $k = \left\lVert y' - v'\right\rVert &gt; 0$, we have $y' = k y_0 + v' \in Z$, a contradiction since $y' \notin Z$).
+
+Now let $k = \left\lVert y' - v'\right\rVert &gt; 0$. For any $v \in Z$, we have
+$$\begin{aligned}
+  \left\lVert y_0 - v\right\rVert
+    &amp;= \left\lVert \frac{y' - v'}{k} - v\right\rVert \\
+    &amp;= \left\lVert \frac{y' - (v' + k v)}{k}\right\rVert \\
+    &amp;= \frac{1}{k} \left\lVert y' - (v' + k v)\right\rVert \qquad [\text{since } k &gt; 0, \text{ not } \left\lvert k\right\rvert] \\
+    &amp;\ge \frac{d}{k} \qquad [\text{since } v' + k v \in Z] \\
+    &amp;= \frac{d}{\left\lVert y' - v'\right\rVert} &gt; \theta.
+\end{aligned}$$
+Thus $\left\lVert y_0 - v\right\rVert &gt; \theta$ for all $v \in Z$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> If in a normed linear space $(X, \left\lVert \cdot\right\rVert)$, the unit sphere $\{x \in X : \left\lVert x\right\rVert = 1\}$ (written “unit ball” in the notes) is compact, then $X$ is finite dimensional.</div>
+<p class="fig-missing">Figure not available here; it is in the PDF.</p>
+<div class="fig-cap">Unit sphere $\{x \in X : \left\lVert x\right\rVert = 1\}$ illustrating points constrained to lie on the boundary.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If possible, assume that $\dim X = \infty$. Choose $x_1 \in X$ with $\left\lVert x_1\right\rVert = 1$. Let $X_1 = \operatorname{span}\{x_1\}$. Then $\dim X_1 = 1$, so $X_1$ is a proper subspace of $X$ (since $\dim X = \infty$) and $X_1$ is closed (margin note: every finite-dimensional nls is complete $\implies$ closed, so a sequence in it has a convergent subsequence).
+
+By Riesz's Lemma with $\theta = \frac{1}{2}$, there exists $x_2 \in X - X_1$ such that $\left\lVert x_2\right\rVert = 1$ and $\left\lVert x_1 - x_2\right\rVert &gt; \frac{1}{2}$.
+
+Next, let $X_2 = \operatorname{span}\{x_1, x_2\}$. Then $\dim X_2 = 2$, so $X_2$ is a proper and closed subspace of $X$. By Riesz's Lemma with $\theta = \frac{1}{2}$, there exists $x_3 \in X - X_2$ such that $\left\lVert x_3\right\rVert = 1$, and
+\[
+  \left\lVert x_3 - x_1\right\rVert &gt; \frac{1}{2}, \qquad \left\lVert x_3 - x_2\right\rVert &gt; \frac{1}{2}.
+\]
+
+
+
+
+
+Continuing in this way, we obtain a sequence $\{x_n\}$ in $X$ with
+\[
+  \left\lVert x_n\right\rVert = 1 \quad \text{and} \quad \left\lVert x_n - x_m\right\rVert &gt; \frac{1}{2} \quad \text{for } m \ne n.
+\]
+Thus $x_n \in \{x \in X : \left\lVert x\right\rVert = 1\}$ and $\left\lVert x_n - x_m\right\rVert &gt; \frac{1}{2}$ for $m \ne n$. From above, we see that the sequence $\{x_n\}$ has no convergent subsequence. Thus $\{x \in X : \left\lVert x\right\rVert = 1\}$ is not sequentially compact, and hence it is not compact. This contradicts the statement of the proposition. Hence $\dim X &lt; \infty$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Show that an open ball in a nls is a convex set.</div>
+<div class="thm-box"><strong>Note.</strong> (Margin box: Convex set — for $x_1, x_2 \in X$, $\alpha x_1 + \beta x_2 \in X$ where $\alpha + \beta = 1$.)</div>
+<div class="proof-box"><strong>Solution.</strong> Let $(X, \left\lVert \cdot\right\rVert)$ be a nls. Recall the open ball $B(x, r) = \{y : \left\lVert x - y\right\rVert &lt; r\}$.
+Let us consider an open ball $B(x_0, r) = \{x \in X : \left\lVert x - x_0\right\rVert &lt; r\}$. Take two elements $x, y \in B(x_0, r)$. So we have
+\[
+  \left\lVert x - x_0\right\rVert &lt; r \quad \text{and} \quad \left\lVert y - x_0\right\rVert &lt; r.
+\]
+Now, for $\alpha \in (0, 1)$ (so $\alpha + (1 - \alpha) = 1$),
+$$\begin{aligned}
+  \left\lVert \alpha x + (1 - \alpha)y - x_0\right\rVert
+    &amp;= \left\lVert \alpha x + (1 - \alpha)y - \alpha x_0 - (1 - \alpha)x_0\right\rVert \\
+    &amp;= \left\lVert \alpha(x - x_0) + (1 - \alpha)(y - x_0)\right\rVert \\
+    &amp;\le \alpha\left\lVert x - x_0\right\rVert + (1 - \alpha)\left\lVert y - x_0\right\rVert \\
+    &amp;&lt; \alpha r + (1 - \alpha)r \\
+    &amp;= r.
+\end{aligned}$$
+That is, $\left\lVert \alpha x + (1 - \alpha)y - x_0\right\rVert &lt; r \implies \alpha x + (1 - \alpha)y \in B(x_0, r)$. Therefore $B(x_0, r)$ is convex.</div>
+<div class="thm-box"><strong>Exercise.</strong> Show that the closure of a convex subset in a nls is convex.</div>
+<div class="proof-box"><strong>Solution.</strong> Let $A$ be a convex subset in a nls $(X, \left\lVert \cdot\right\rVert)$. Let $y, x \in \overline{A}$. Then for any $\epsilon &gt; 0$, there exist $x' \in A$ and $y' \in A$ such that
+\[
+  \left\lVert x' - x\right\rVert &lt; \epsilon, \qquad \left\lVert y' - y\right\rVert &lt; \epsilon.
+\]
+(Margin note: for $\epsilon &gt; 0$, $x \in \overline{A}$, there exists $y \in A$ such that $\left\lVert x - y\right\rVert &lt; \epsilon$.)
+
+Since $A$ is convex, for $\lambda \in [0, 1]$, $\lambda x' + (1 - \lambda)y' \in A$ (handwritten typo writes $(1 - y')$). Now,
+$$\begin{aligned}
+  \left\lVert \lambda x' + (1 - \lambda)y' - (\lambda x + (1 - \lambda)y)\right\rVert
+    &amp;= \left\lVert \lambda(x' - x) + (1 - \lambda)(y' - y)\right\rVert \\
+    &amp;\le \left\lVert \lambda(x' - x)\right\rVert + \left\lVert (1 - \lambda)(y' - y)\right\rVert \\
+    &amp;= \left\lvert \lambda\right\rvert\left\lVert x' - x\right\rVert + \left\lvert 1 - \lambda\right\rvert\left\lVert y' - y\right\rVert \\
+    &amp;&lt; \lambda \epsilon + (1 - \lambda)\epsilon \\
+    &amp;= \epsilon.
+\end{aligned}$$
+Thus $\lambda x + (1 - \lambda)y \in \overline{A}$. Therefore $\overline{A}$ is convex.</div>
+<div class="thm-box"><strong>Exercise.</strong> Show that a nls $(X, \left\lVert \cdot\right\rVert)$ is a Banach space iff $S = \{x \in X : \left\lVert x\right\rVert = 1\}$ is complete.</div>
+<div class="proof-box"><strong>Solution.</strong> 
+<strong class="para-h">($\Rightarrow$)</strong> First we assume that $X$ is a Banach space. Let us choose a Cauchy sequence $\{x_n\}$ in $S$. Then $\{x_n\}$ is a Cauchy sequence in $X$, and since $X$ is complete, suppose $x_n \to x_0$ for some $x_0 \in X$. Since $\{x_n\}$ is a sequence in $S$, we have $\left\lVert x_n\right\rVert = 1$ for all $n$. Again, $x_n \to x_0$ as $n \to \infty$. Since $\left\lVert \cdot\right\rVert$ is a continuous function (margin note: $x_n \to x \implies \left\lVert x_n\right\rVert \to \left\lVert x\right\rVert$, as $\left\lVert \cdot\right\rVert$ is a continuous function),
+\[
+  \left\lVert x_n\right\rVert \to \left\lVert x_0\right\rVert \quad \text{as } n \to \infty.
+\]
+This implies that $\left\lVert x_0\right\rVert = 1$, i.e., $x_0 \in S$. Hence $S$ is complete.
+
+<strong class="para-h">($\Leftarrow$)</strong> Next we assume that $S = \{x \in X : \left\lVert x\right\rVert = 1\}$ is complete. We have to show that $X$ is complete. Let us consider a Cauchy sequence $\{y_n\}$ in $X$. So $\left\lVert y_n - y_m\right\rVert \to 0$ as $m, n \to \infty$ (definition of Cauchy sequence). Now,
+\[
+  \left\lvert \left\lVert y_n\right\rVert - \left\lVert y_m\right\rVert\right\rvert \le \left\lVert y_n - y_m\right\rVert
+\]
+(margin box: $\left\lvert \left\lvert a\right\rvert - \left\lvert b\right\rvert\right\rvert \le \left\lvert a - b\right\rvert$; example: $\left\lvert \left\lvert 2\right\rvert - \left\lvert -3\right\rvert\right\rvert = \left\lvert 2 - 3\right\rvert = 1 \le \left\lvert 2 - (-3)\right\rvert = \left\lvert 2 + 3\right\rvert = 5$).
+Thus
+\[
+  \lim_{m, n \to \infty} \left\lvert \left\lVert y_n\right\rVert - \left\lVert y_m\right\rVert\right\rvert = 0
+  \implies \{\left\lVert y_n\right\rVert\} \text{ is a Cauchy sequence in } \mathbb{R}.
+\]
+Since $\mathbb{R}$ is complete, there exists $\lambda \in \mathbb{R}$ such that
+\[
+  \lim_{n \to \infty} \left\lVert y_n\right\rVert = \lambda.
+\]
+Now we define $x_n = \frac{y_n}{\left\lVert y_n\right\rVert}$ (for $y_n \ne \theta$). Since $\left\lVert x_n\right\rVert = \frac{\left\lVert y_n\right\rVert}{\left\lVert y_n\right\rVert} = 1$ for all $n$, $\{x_n\}$ is a sequence in $S$. We have
+$$\begin{aligned}
+  \left\lVert x_n - x_m\right\rVert
+    &amp;= \left\lVert \frac{y_n}{\left\lVert y_n\right\rVert} - \frac{y_m}{\left\lVert y_m\right\rVert}\right\rVert \\
+    &amp;= \left\lVert \frac{y_n}{\left\lVert y_n\right\rVert} - \frac{y_n}{\left\lVert y_m\right\rVert} + \frac{y_n}{\left\lVert y_m\right\rVert} - \frac{y_m}{\left\lVert y_m\right\rVert}\right\rVert \\
+    &amp;\le \left\lVert \frac{y_n}{\left\lVert y_n\right\rVert} - \frac{y_n}{\left\lVert y_m\right\rVert}\right\rVert + \left\lVert \frac{y_n}{\left\lVert y_m\right\rVert} - \frac{y_m}{\left\lVert y_m\right\rVert}\right\rVert \\
+    
+    
+    
+    &amp;\le \left\lvert \frac{1}{\left\lVert y_n\right\rVert} - \frac{1}{\left\lVert y_m\right\rVert}\right\rvert \left\lVert y_n\right\rVert + \frac{1}{\left\lVert y_m\right\rVert} \left\lVert y_n - y_m\right\rVert \\
+    &amp;= \left\lvert \frac{\left\lVert y_m\right\rVert - \left\lVert y_n\right\rVert}{\left\lVert y_n\right\rVert\left\lVert y_m\right\rVert}\right\rvert \left\lVert y_n\right\rVert + \frac{\left\lVert y_n - y_m\right\rVert}{\left\lVert y_m\right\rVert} \\
+    &amp;\le \frac{\left\lVert y_m - y_n\right\rVert}{\left\lVert y_m\right\rVert} + \frac{\left\lVert y_n - y_m\right\rVert}{\left\lVert y_m\right\rVert} \\
+    &amp;= 2 \frac{\left\lVert y_n - y_m\right\rVert}{\left\lVert y_m\right\rVert}.
+\end{aligned}$$
+(Note: on p. 39 the handwritten note momentarily writes $\left\lVert y_m\right\rVert$ in the first term after the first inequality and then correctly $\left\lVert y_n\right\rVert$ in the second line. Also note the margin box: $\left\lVert y_m\right\rVert \to \lambda$ as $m \to \infty$ and $\left\lVert y_n - y_m\right\rVert \to 0$ as $m, n \to \infty$.)
+Hence (for $\lambda \ne 0$; if $\lambda = 0$ then $y_n \to \theta \in X$ directly),
+\[
+  \lim_{m, n \to \infty} \left\lVert x_n - x_m\right\rVert = 0
+  \implies \{x_n\} \text{ is a Cauchy sequence in } S.
+\]
+Since $S$ is complete, there exists $x_0 \in S$ such that $\lim_{n \to \infty} x_n = x_0$, i.e.,
+\[
+  \lim_{n \to \infty} \frac{y_n}{\left\lVert y_n\right\rVert} = x_0
+  \implies \lim_{n \to \infty} y_n = \lambda x_0 \in X.
+\]
+Therefore $X$ is complete. Hence $(X, \left\lVert \cdot\right\rVert)$ is a Banach space.</div>
+        </section><section id="ch-3-properties-of-bounded-linear-operators-in-nls" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Ch-3: Properties of Bounded Linear Operators in nls</span><a class="sec-link" href="#ch-3-properties-of-bounded-linear-operators-in-nls" aria-label="Link to this section">#</a></h2>
+          <p>Recall that a mapping $T$ satisfying $T(\alpha x + \beta y) = \alpha T(x) + \beta T(y)$ is a <em>linear operator</em>.</p>
+<div class="thm-box"><strong>Definition (Bounded linear operator).</strong> A linear operator $T : (X, \left\lVert \cdot\right\rVert) \to (Y, \left\lVert \cdot\right\rVert')$ is said to be <em>bounded</em> if there exists $M &gt; 0$ such that
+\[
+  \left\lVert Tx\right\rVert' \le M \left\lVert x\right\rVert, \qquad \forall x \in X.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> 
+
+
+<ol class="note-list"><li>$T : X \to X$, $T(x) = x$, $\forall x \in X$. Then $\left\lVert Tx\right\rVert = \left\lVert x\right\rVert = 1 \cdot \left\lVert x\right\rVert$, $\forall x \in X$.</li><li>$T : X \to X$, $T(x) = kx$, $k \in \mathbb{K}$. Then $\left\lVert Tx\right\rVert = \left\lvert k\right\rvert\left\lVert x\right\rVert$, $\forall x \in X$.</li></ol></div>
+<div class="thm-box"><strong>Definition (Continuous at a point).</strong> Let $T : (X, \left\lVert \cdot\right\rVert) \to (Y, \left\lVert \cdot\right\rVert)$ be an operator. $T$ is said to be <em>continuous at $x_0 \in X$</em> if for any sequence $\{x_n\}$ in $X$ such that $x_n \to x_0$, we have $T(x_n) \to T(x_0)$.</div>
+<div class="thm-box"><strong>Definition (Continuous on $X$).</strong> If $T$ is continuous at each point of $X$, then we say $T$ is <em>continuous on $X$</em>.</div>
+<div class="thm-box"><strong>Note.</strong> (Margin box: $B(X, Y) \subset L(X, Y)$, where $B(X, Y)$ is the set of all bounded linear operators defined from $X$ to $Y$, and $L(X, Y)$ is the set of all linear operators defined from $X$ to $Y$.)</div>
+<div class="thm-box"><strong>Proposition.</strong> Let $T : X \to Y$ be a linear operator where $X$ and $Y$ are nls. If $T$ is continuous at one point, say $x_0 \in X$, then $T$ is continuous on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us choose an arbitrary point $x \in X$ and suppose $\{x_n\}$ is a sequence in $X$ such that $x_n \to x$. Since $x_n \to x$, we have $x_n - x + x_0 \to x_0$ as $n \to \infty$. Thus we obtain a sequence $\{x_n - x + x_0\}$ which converges to $x_0$.
+
+
+
+
+
+Since $T$ is continuous at $x_0$, we get
+$$\begin{aligned}
+  &amp;T(x_n - x + x_0) \to T(x_0) \quad \text{as } n \to \infty \\
+  \implies{} &amp;T(x_n) - T(x) + T(x_0) \to T(x_0) \quad \text{as } n \to \infty \qquad [\text{since } T \text{ is linear}] \\
+  \implies{} &amp;T(x_n) \to T(x) \quad \text{as } n \to \infty \\
+  \implies{} &amp;T \text{ is continuous at } x.
+\end{aligned}$$
+(Note: $T(x_0)$ is a constant value, so it cancels from both sides.) Since $x \in X$ is arbitrary, $T$ is continuous on $X$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $T : X \to Y$ be a linear operator where $X, Y$ are nls. Then $T$ is <em>continuous</em> iff $T$ is <em>bounded</em>.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+<strong class="para-h">($\Rightarrow$)</strong> First we assume that $T$ is continuous on $X$. We have to show that $T$ is bounded. If possible, suppose that $T$ is unbounded. Then there exists a sequence $\{x_n\}$ in $X$ such that
+\[
+  \left\lVert Tx_n\right\rVert &gt; n\left\lVert x_n\right\rVert, \qquad \forall n
+\]
+(here $\left\lVert Tx_n\right\rVert$ is the norm in $Y$ and $\left\lVert x_n\right\rVert$ is the norm in $X$; margin box contrasts boundedness “$\exists M, \left\lVert Tx\right\rVert \le M\left\lVert x\right\rVert, \forall x \in X$” with its negation “$\forall n, \exists x \in X, \left\lVert Tx\right\rVert &gt; n\left\lVert x\right\rVert$”).
+
+Clearly $x_n \ne \theta$ for all $n$ (margin box: if $x_n = \theta$, then $\left\lVert \theta\right\rVert = 0$ and since $T$ is linear, $T(\theta) = \theta$, so $\left\lVert Tx_n\right\rVert &gt; n\left\lVert x_n\right\rVert$ would give $0 &gt; n \cdot 0$, impossible).
+
+Now define
+\[
+  x_n' = \frac{x_n}{n\left\lVert x_n\right\rVert}.
+\]
+Then $\left\lVert x_n'\right\rVert = \frac{1}{n}$, so $\lim_{n \to \infty} \left\lVert x_n'\right\rVert = 0$. This implies that $x_n' \to \theta$ as $n \to \infty$ (margin note: if $x_n' \to x$, then $\left\lVert x_n'\right\rVert \to \left\lVert x\right\rVert$ since $\left\lVert \cdot\right\rVert$ is continuous, so $\lim \left\lVert x_n'\right\rVert = 0 \implies \left\lVert x\right\rVert = 0 \implies x = \theta$).
+
+Since $T$ is continuous and linear,
+$$\begin{aligned}
+  T(x_n') \to T(\theta) = \theta \quad &amp;\text{as } n \to \infty  \\
+  \implies \left\lVert T(x_n')\right\rVert \to 0 \quad &amp;\text{as } n \to \infty \qquad [\because \left\lVert \theta\right\rVert = 0]. 
+\end{aligned}$$
+Now from above, we have
+\[
+  T(x_n') = \frac{T(x_n)}{n\left\lVert x_n\right\rVert}
+  \implies \left\lVert T(x_n')\right\rVert = \frac{\left\lVert T(x_n)\right\rVert}{n\left\lVert x_n\right\rVert} &gt; 1, \qquad \forall n
+\]
+(since $\left\lVert Tx_n\right\rVert &gt; n\left\lVert x_n\right\rVert$). Thus $\left\lVert T(x_n')\right\rVert &gt; 1$ for all $n$, implying $\lim_{n \to \infty} \left\lVert T(x_n')\right\rVert \ge 1$ (handwritten writes $&gt; 1$), which contradicts <span class="eqref">(p41 1)</span>. Hence $T$ is bounded.
+
+
+
+
+
+<strong class="para-h">($\Leftarrow$ Conversely)</strong> Next we assume that $T$ is bounded. We have to show that $T$ is continuous. Thus there exists $M &gt; 0$ such that
+\[
+  \left\lVert Tx\right\rVert \le M\left\lVert x\right\rVert, \qquad \forall x \in X.
+\]
+Let us choose an arbitrary $x \in X$ and a sequence $\{x_n\}$ in $X$ such that $x_n \to x$ as $n \to \infty$, i.e., $\left\lVert x_n - x\right\rVert \to 0$ as $n \to \infty$. Now,
+\[
+  \left\lVert Tx_n - Tx\right\rVert = \left\lVert T(x_n - x)\right\rVert \le M\left\lVert x_n - x\right\rVert.
+\]
+Taking the limit as $n \to \infty$,
+\[
+  \lim_{n \to \infty} \left\lVert Tx_n - Tx\right\rVert \le M \lim_{n \to \infty} \left\lVert x_n - x\right\rVert = 0
+  \implies \lim_{n \to \infty} \left\lVert Tx_n - Tx\right\rVert = 0
+  \implies T(x_n) \to T(x).
+\]
+Hence $T$ is continuous on $X$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Every linear operator defined on a finite dimensional nls is bounded.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $T : X \to Y$ be a linear operator where $X$ and $Y$ are nls and the dimension of $X$ is finite. Let $\dim X = n$ and $\{e_1, e_2, \dots, e_n\}$ be a basis for $X$ (margin note: linearly independent). Then any $x \in X$ can be expressed as
+\[
+  x = \alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n,
+\]
+where $\{\alpha_1, \dots, \alpha_n\}$ are suitable scalars. Now,
+$$\begin{aligned}
+  \left\lVert Tx\right\rVert &amp;= \left\lVert T(\alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n)\right\rVert \\
+            &amp;\le \left\lvert \alpha_1\right\rvert\left\lVert T(e_1)\right\rVert + \left\lvert \alpha_2\right\rvert\left\lVert Te_2\right\rVert + \dots + \left\lvert \alpha_n\right\rvert\left\lVert Te_n\right\rVert \\
+            &amp;\le K \sum_{i=1}^{n} \left\lvert \alpha_i\right\rvert,
+\end{aligned}$$
+where $K = \max_{1 \le i \le n} \left\lVert Te_i\right\rVert$ and $K \ge 0$ (handwritten writes $\alpha_i$ without absolute value in the second line, and $K &gt; 0$). Thus
+$$
+  \left\lVert Tx\right\rVert \le K \sum_{i=1}^{n} \left\lvert \alpha_i\right\rvert. \tag{A}
+$$
+
+
+
+
+
+Again, by a previous lemma (for finite-dimensional nls), it follows that there exists $c &gt; 0$ such that
+\[
+  \left\lVert x\right\rVert = \left\lVert \alpha_1 e_1 + \alpha_2 e_2 + \dots + \alpha_n e_n\right\rVert \ge c \sum_{i=1}^{n} \left\lvert \alpha_i\right\rvert,
+\]
+i.e.,
+$$
+  \left\lVert x\right\rVert \ge c \sum_{i=1}^{n} \left\lvert \alpha_i\right\rvert. \tag{B}
+$$
+From (A) and (B), we have
+\[
+  \left\lVert Tx\right\rVert \le \frac{K}{c} \left\lVert x\right\rVert, \qquad \forall x \in X.
+\]
+Letting $M = K/c$ (with $M &gt; 0$ if $K &gt; 0$; if $K = 0$ then $T = 0$ is trivially bounded), we get $\left\lVert Tx\right\rVert \le M\left\lVert x\right\rVert$ for all $x \in X$. Hence $T$ is bounded. <span class="qed">□</span></div>
+        </section><section id="norm-of-a-bounded-linear-operator" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Norm of a Bounded Linear Operator</span><a class="sec-link" href="#norm-of-a-bounded-linear-operator" aria-label="Link to this section">#</a></h3>
+          <p>Let $T : X \to Y$ be a bounded linear operator where $X$ and $Y$ are nls. Let $B(X, Y)$ be the set of all bounded linear operators $T : X \to Y$. We define a function $\left\lVert \cdot\right\rVert$ on $B(X, Y)$ by
+\[
+  \left\lVert T\right\rVert = \inf \{M &gt; 0 : \left\lVert Tx\right\rVert_Y \le M\left\lVert x\right\rVert_X,\ \forall x \in X\}
+\]
+(handwritten uses $\bigwedge$ for infimum). Then it can be shown that $\left\lVert \cdot\right\rVert$ is a norm on $B(X, Y)$.</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> Let $\left\lVert T\right\rVert = 0$. Then
+  $$\begin{aligned}
+    \left\lVert T\right\rVert = 0
+      &amp;\iff \inf \{M &gt; 0 : \left\lVert Tx\right\rVert \le M\left\lVert x\right\rVert,\ \forall x \in X\} = 0 \\
+      &amp;\iff \left\lVert Tx\right\rVert \le 0 \cdot \left\lVert x\right\rVert = 0, \qquad \forall x \in X \\
+      &amp;\iff T = 0.
+  \end{aligned}$$</li><li><strong>(ii)</strong> Let $\alpha \in \mathbb{K}$. Now,
+  $$\begin{aligned}
+    \left\lVert \alpha T\right\rVert
+      &amp;= \inf \{M \ge 0 : \left\lVert \alpha Tx\right\rVert \le M\left\lVert x\right\rVert,\ \forall x \in X\} \\
+      &amp;= \inf \{M \ge 0 : \left\lvert \alpha\right\rvert\left\lVert Tx\right\rVert \le M\left\lVert x\right\rVert,\ \forall x \in X\} \\
+      &amp;= \left\lvert \alpha\right\rvert \inf \left\{\frac{M}{\left\lvert \alpha\right\rvert} \ge 0 : \left\lVert Tx\right\rVert \le \frac{M}{\left\lvert \alpha\right\rvert}\left\lVert x\right\rVert,\ \forall x \in X\right\} \qquad [\alpha \ne 0] \\
+      &amp;= \left\lvert \alpha\right\rvert\left\lVert T\right\rVert.
+  \end{aligned}$$</li><li><strong>(iii)</strong> Triangle inequality (handwritten notes a “(?)” next to this step, showing the idea for $T_1, T_2 \in B(X, Y)$): Since $T_1 x, T_2 x \in Y$, in $Y$ we have $\left\lVert y_1 + y_2\right\rVert \le \left\lVert y_1\right\rVert + \left\lVert y_2\right\rVert$. Thus
+  \[
+    \left\lVert (T_1 + T_2)x\right\rVert = \left\lVert T_1 x + T_2 x\right\rVert \le \left\lVert T_1 x\right\rVert + \left\lVert T_2 x\right\rVert \le (\left\lVert T_1\right\rVert + \left\lVert T_2\right\rVert)\left\lVert x\right\rVert, \qquad \forall x \in X.
+  \]
+  Hence
+  \[
+    \left\lVert T_1 + T_2\right\rVert \le \left\lVert T_1\right\rVert + \left\lVert T_2\right\rVert.
+  \]
+  (Side scratch in the notes also writes: $\left\lVert (T_1+T_2)x\right\rVert = \inf\{M : \left\lVert (T_1+T_2)x\right\rVert \le M\left\lVert x\right\rVert\} = \inf\{M : \left\lVert T_1 x + T_2 x\right\rVert \le M\left\lVert x\right\rVert\} \le \inf\{M : \left\lVert T_1 x\right\rVert \le M\left\lVert x\right\rVert\} + \inf\{M : \left\lVert T_2 x\right\rVert \le M\left\lVert x\right\rVert\}$.)</li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Property).</strong> For a bounded linear operator $T : X \to Y$ where $X$ and $Y$ are nls,
+$$
+  \left\lVert Tx\right\rVert \le \left\lVert T\right\rVert\left\lVert x\right\rVert, \qquad \forall x \in X. \tag{1}
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any $\epsilon &gt; 0$, we have (from the definition of $\left\lVert T\right\rVert$ as an infimum; margin note: since $T$ is a bounded linear operator, for any $\epsilon &gt; 0$ there exists $M &gt; 0$ with $M &lt; \left\lVert T\right\rVert + \epsilon$, so $\left\lVert Tx\right\rVert \le M\left\lVert x\right\rVert \le (\left\lVert T\right\rVert + \epsilon)\left\lVert x\right\rVert$ both for $x \ne \theta$ and for $x = \theta$ where $0 \le 0$):
+$$
+  \left\lVert Tx\right\rVert \le (\left\lVert T\right\rVert + \epsilon)\left\lVert x\right\rVert, \qquad \forall x \in X. \tag{2}
+$$
+If possible, suppose that (1) does not hold. Then there exists $x' \in X$ such that
+$$
+  \left\lVert Tx'\right\rVert &gt; \left\lVert T\right\rVert\left\lVert x'\right\rVert. \tag{3}
+$$
+Clearly $x' \ne \theta$ (otherwise (3) would give $0 &gt; 0$, contradiction). So we can choose $\epsilon_1 &gt; 0$ sufficiently small such that
+\[
+  \left\lVert Tx'\right\rVert &gt; (\left\lVert T\right\rVert + \epsilon_1)\left\lVert x'\right\rVert &gt; \left\lVert T\right\rVert\left\lVert x'\right\rVert.
+\]
+That is, $\left\lVert Tx'\right\rVert &gt; (\left\lVert T\right\rVert + \epsilon_1)\left\lVert x'\right\rVert$, which contradicts (2). Hence relation (1) holds. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $T : X \to Y$ be a bounded linear operator where $X$ and $Y$ are nls. Then:
+
+
+<ol class="note-list"><li>$\left\lVert T\right\rVert = \sup_{\substack{x \in X \\ x \ne \theta}} \dfrac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert}$;</li><li>$\left\lVert T\right\rVert = \sup \{ \left\lVert Tx\right\rVert : \left\lVert x\right\rVert = 1 \}$;</li><li>$\left\lVert T\right\rVert = \sup \{ \left\lVert Tx\right\rVert : \left\lVert x\right\rVert &lt; 1 \}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Without loss of generality, we may assume that $T \ne 0$.
+
+<strong class="para-h">(1)</strong> We have
+$$
+  \left\lVert Tx\right\rVert \le \left\lVert T\right\rVert\left\lVert x\right\rVert, \qquad \forall x \in X. \tag{A}
+$$
+From (A), we get
+\[
+  \frac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert} \le \left\lVert T\right\rVert, \qquad \forall x\ (\ne \theta) \in X.
+\]
+Since the right-hand side is independent of $x$, taking the supremum gives
+$$
+  \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert} \le \left\lVert T\right\rVert. \tag{B}
+$$
+
+
+
+
+
+Now choose $0 &lt; \epsilon &lt; \left\lVert T\right\rVert$. (Translated Bengali margin note: if $\left\lVert T\right\rVert$ is slightly decreased by $\epsilon$, the condition breaks/fails.) From the definition of $\left\lVert T\right\rVert$ as the infimum of such constants $M$, there exists $x' \in X$ such that
+\[
+  \left\lVert Tx'\right\rVert &gt; (\left\lVert T\right\rVert - \epsilon)\left\lVert x'\right\rVert.
+\]
+Clearly $x' \ne \theta$. (Margin diagram: a vertical number line ordering $\left\lVert T\right\rVert\left\lVert x'\right\rVert$ above $\left\lVert Tx'\right\rVert$ above $(\left\lVert T\right\rVert - \epsilon)\left\lVert x'\right\rVert$.) Thus
+\[
+  \frac{\left\lVert Tx'\right\rVert}{\left\lVert x'\right\rVert} &gt; \left\lVert T\right\rVert - \epsilon
+  \implies \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert} &gt; \left\lVert T\right\rVert - \epsilon.
+\]
+Since $\epsilon &gt; 0$ is arbitrary, we get
+$$
+  \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert} \ge \left\lVert T\right\rVert. \tag{C}
+$$
+Combining (B) and (C), we obtain
+\[
+  \left\lVert T\right\rVert = \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert}.
+\]
+
+<strong class="para-h">(2)</strong> From (A), for $\left\lVert x\right\rVert = 1$, we have $\left\lVert Tx\right\rVert \le \left\lVert T\right\rVert$. Hence
+$$
+  \sup \{ \left\lVert Tx\right\rVert : \left\lVert x\right\rVert = 1 \} \le \left\lVert T\right\rVert. \tag{D}
+$$
+Again, for $0 &lt; \epsilon &lt; \left\lVert T\right\rVert$, there exists $x' \in X$ ($x' \ne \theta$) such that
+\[
+  \left\lVert Tx'\right\rVert &gt; (\left\lVert T\right\rVert - \epsilon)\left\lVert x'\right\rVert.
+\]
+Let $y = \dfrac{x'}{\left\lVert x'\right\rVert}$. Then $\left\lVert y\right\rVert = 1$, and
+\[
+  \left\lVert Ty\right\rVert = \left\lVert T\!\left(\frac{x'}{\left\lVert x'\right\rVert}\right)\right\rVert = \frac{1}{\left\lVert x'\right\rVert}\left\lVert Tx'\right\rVert &gt; \left\lVert T\right\rVert - \epsilon.
+\]
+(Translated Bengali margin note: here $y$ belongs to the set where $\left\lVert y\right\rVert = 1$, so $\sup\{\left\lVert Tx\right\rVert : \left\lVert x\right\rVert = 1\} \ge \left\lVert Ty\right\rVert$.) Thus
+\[
+  \sup \{ \left\lVert Tx\right\rVert : \left\lVert x\right\rVert = 1 \} &gt; \left\lVert T\right\rVert - \epsilon.
+\]
+
+
+
+
+
+Since $\epsilon &gt; 0$ is arbitrary, we get
+$$
+  \sup \{ \left\lVert Tx\right\rVert : \left\lVert x\right\rVert = 1 \} \ge \left\lVert T\right\rVert. \tag{E}
+$$
+From (D) and (E), we conclude that $\left\lVert T\right\rVert = \sup\{\left\lVert Tx\right\rVert : \left\lVert x\right\rVert = 1\}$. (Part (3) is left unproved in the handwritten notes.) <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $X = Y = C[a, b]$ and let the norm be the sup norm. Define $T : X \to Y$ by $T(f) = \phi$, where $\phi(x) = \int_a^x f(t)\,\,\mathrm{d} t$ (since $f$ is continuous, $\phi$ is also continuous). Prove that $T$ is a bounded linear operator and find $\left\lVert T\right\rVert$.</div>
+<div class="proof-box"><strong>Solution.</strong> We have $\phi(x) = \int_a^x f(t)\,\,\mathrm{d} t$.
+
+
+<ul class="note-list"><li><strong>Linearity:</strong> For $f_1, f_2 \in X$,
+  $$\begin{aligned}
+    T(f_1 + f_2)(x) &amp;= \int_a^x (f_1 + f_2)(t)\,\,\mathrm{d} t \\
+                    &amp;= \int_a^x f_1(t)\,\,\mathrm{d} t + \int_a^x f_2(t)\,\,\mathrm{d} t \\
+                    &amp;= Tf_1(x) + Tf_2(x) \\
+                    &amp;= (Tf_1 + Tf_2)(x), \qquad \forall x \in [a, b].
+  \end{aligned}$$
+  Hence $T(f_1 + f_2) = Tf_1 + Tf_2$. Similarly, for any scalar $\lambda$, it can be shown that $T(\lambda f) = \lambda T(f)$. Thus $T$ is linear.</li><li><strong>Boundedness:</strong> We have
+  $$\begin{aligned}
+    \left\lvert Tf(x)\right\rvert &amp;= \left\lvert \int_a^x f(t)\,\,\mathrm{d} t\right\rvert \\
+                &amp;\le \int_a^x \left\lvert f(t)\right\rvert\,\,\mathrm{d} t \\
+                &amp;\le \sup_{a \le t \le b} \left\lvert f(t)\right\rvert \int_a^x \,\mathrm{d} t \qquad [\text{since } f \text{ is continuous real-valued, } \sup \text{ exists}] \\
+                &amp;= \left\lVert f\right\rVert \int_a^x \,\mathrm{d} t, \qquad \forall x \in [a, b] \qquad [\text{sup norm}] \\
+                &amp;\le \left\lVert f\right\rVert(b - a), \qquad \forall x \in [a, b],\ \forall f \in X \qquad \left[\text{since } a \le x \le b \implies \int_a^x \,\mathrm{d} t \le \int_a^b \,\mathrm{d} t\right].
+  \end{aligned}$$
+  Taking the supremum over $a \le x \le b$ (the right-hand side is constant, not depending on $x$),
+  \[
+    \sup_{a \le x \le b} \left\lvert Tf(x)\right\rvert \le (b - a)\left\lVert f\right\rVert, \qquad \forall f \in X
+    \implies \left\lVert Tf\right\rVert \le (b - a)\left\lVert f\right\rVert, \qquad \forall f \in X.
+  \]
+  
+  
+  
+  Thus $T$ is bounded, and moreover
+  $$
+    \left\lVert T\right\rVert \le b - a. 
+  $$</li><li><strong>Exact norm:</strong> Now consider a function $h \in X$ given by $h(t) = 1$ for all $t \in [a, b]$. Then $\left\lVert h\right\rVert = \sup_{a \le t \le b} \left\lvert h(t)\right\rvert = 1$. Again,
+  \[
+    Th(x) = \int_a^x h(t)\,\,\mathrm{d} t = x - a,
+  \]
+  so
+  \[
+    \left\lVert Th\right\rVert = \sup_{a \le x \le b} \left\lvert Th(x)\right\rvert = \sup_{a \le x \le b} \left\lvert x - a\right\rvert = b - a.
+  \]
+  Now, using $\left\lVert T\right\rVert = \sup\{\left\lVert Tg\right\rVert : g \in X,\ \left\lVert g\right\rVert = 1\}$ (since $\left\lVert h\right\rVert = 1$, $h$ is a member of this set),
+  $$
+    \left\lVert T\right\rVert = \sup_{\substack{g \in X \\ \left\lVert g\right\rVert = 1}} \left\lVert Tg\right\rVert \ge \left\lVert Th\right\rVert = b - a. 
+  $$
+  From <span class="eqref">(p47 1)</span> and <span class="eqref">(p47 2)</span>, we conclude $\left\lVert T\right\rVert = b - a$.</li></ul></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $T(x) = \frac{d }{d s}\{x(s)\}$ be defined on the differentiable functions $x(s)$ such that $x'(s)$ is continuous on $[0, 1]$. Show that $T$ is an unbounded linear operator. (Handwritten note marks “(?)” above $T(x)$.)</div>
+<div class="proof-box"><strong>Solution.</strong> We have $T(x)(s) = x'(s)$.
+
+
+<ul class="note-list"><li>For $x_1, x_2 \in X$ (handwritten writes $X = C[0,1]$, meaning $C^1[0,1]$):
+  \[
+    T(x_1 + x_2)(s) = (x_1 + x_2)'(s) = x_1'(s) + x_2'(s) = T(x_1)(s) + T(x_2)(s), \qquad \forall s \in [0, 1].
+  \]
+  Thus $T(x_1 + x_2) = T(x_1) + T(x_2)$.</li><li>For any $\lambda \in \mathbb{K}$ and all $s \in [0, 1]$,
+  \[
+    T(\lambda x_1)(s) = (\lambda x_1)'(s) = \lambda x_1'(s) = \lambda T(x_1)(s)
+    \implies T(\lambda x_1) = \lambda T(x_1).
+  \]</li></ul>
+
+
+Thus $T$ is linear. (The proof of unboundedness is not completed on p. 47; the notes jump to Bounded Linear Functionals on p. 48.)</div>
+        </section><section id="bounded-linear-functional" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.2</span> <span class="sec-title">Bounded Linear Functional</span><a class="sec-link" href="#bounded-linear-functional" aria-label="Link to this section">#</a></h3>
+          <p>Consider $T : X \to Y$ where $Y = \mathbb{R}$ or $\mathbb{C} = \mathbb{K}$. Then (with the usual norm on $\mathbb{K}$),
+\[
+  \left\lVert T\right\rVert = \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lVert Tx\right\rVert}{\left\lVert x\right\rVert} = \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lvert Tx\right\rvert}{\left\lVert x\right\rVert}.
+\]
+(Margin notes: $\left\lvert Tx\right\rvert$ uses the usual norm on $\mathbb{K}$; $\left\lVert x\right\rVert$ is the norm of an element $x \in X$.)</p>
+<div class="thm-box"><strong>Definition (Functional).</strong> An operator $T : X \to Y$, where $X$ and $Y$ are nls, is said to be a <em>functional</em> if $Y = \mathbb{K}$ ($\mathbb{R}$ or $\mathbb{C}$).</div>
+<div class="thm-box"><strong>Note.</strong> In that case, when $T$ is bounded,
+\[
+  \left\lVert T\right\rVert = \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lvert T(x)\right\rvert}{\left\lVert x\right\rVert}.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> If $Y$ is a Banach space, then $B(X, Y)$ is also a Banach space, where $B(X, Y)$ denotes the collection of all bounded linear operators defined from the nls $X$ to the nls $Y$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us consider a Cauchy sequence $\{T_n\}$ in $B(X, Y)$. So
+\[
+  \left\lVert T_n - T_m\right\rVert \to 0 \quad \text{as } m, n \to \infty.
+\]
+Now,
+\[
+  \left\lvert \left\lVert T_n\right\rVert - \left\lVert T_m\right\rVert\right\rvert \le \left\lVert T_n - T_m\right\rVert
+  \implies \lim_{m, n \to \infty} \left\lvert \left\lVert T_n\right\rVert - \left\lVert T_m\right\rVert\right\rvert = 0.
+\]
+Thus $\{\left\lVert T_n\right\rVert\}$ is a Cauchy sequence in $\mathbb{R}$ (non-negative real numbers). Since every Cauchy sequence in $\mathbb{R}$ is bounded, there exists $K &gt; 0$ such that
+$$
+  \left\lVert T_n\right\rVert \le K, \qquad \forall n. \tag{I}
+$$
+Again, for each $x \in X$, we have
+$$\begin{aligned}
+  \left\lVert T_n(x) - T_m(x)\right\rVert
+    &amp;= \left\lVert (T_n - T_m)(x)\right\rVert \\
+    &amp;\le \left\lVert T_n - T_m\right\rVert\left\lVert x\right\rVert \qquad [\because T_n - T_m \text{ is bounded}].
+\end{aligned}$$
+Hence
+\[
+  \lim_{m, n \to \infty} \left\lVert T_n(x) - T_m(x)\right\rVert = 0, \qquad \forall x \in X.
+\]
+Thus $\{T_n(x)\}$ is a Cauchy sequence in $Y$ for each $x \in X$.
+
+
+
+
+
+Since $Y$ is complete, for each $x \in X$ there exists $y \in Y$ such that $\lim_{n \to \infty} T_n(x) = y$. Define $T : X \to Y$ by
+$$
+  \lim_{n \to \infty} T_n(x) = T(x). \tag{II}
+$$
+
+<strong>Linearity of $T$:</strong> For $x_1, x_2 \in X$ and scalars $\alpha, \beta$,
+\[
+  T(\alpha x_1 + \beta x_2) = \lim_{n \to \infty} T_n(\alpha x_1 + \beta x_2) = \lim_{n \to \infty} (\alpha T_n(x_1) + \beta T_n(x_2)) = \alpha T(x_1) + \beta T(x_2).
+\]
+Thus $T$ is linear.
+
+<strong>Boundedness of $T$:</strong> For any $x \in X$,
+$$\begin{aligned}
+  \left\lVert T(x)\right\rVert
+    &amp;= \left\lVert \lim_{n \to \infty} T_n(x)\right\rVert \\
+    &amp;= \lim_{n \to \infty} \left\lVert T_n(x)\right\rVert \qquad [\text{translated Bengali margin note: norm is a continuous function} \to \lim \text{comes outside}] \\
+    &amp;\le \lim_{n \to \infty} \left\lVert T_n\right\rVert\left\lVert x\right\rVert \\
+    &amp;\le K \lim_{n \to \infty} \left\lVert x\right\rVert = K\left\lVert x\right\rVert.
+\end{aligned}$$
+Thus $T \in B(X, Y)$.
+
+<strong>Convergence $T_n \to T$ in $B(X, Y)$:</strong> For all $x \in X$ with $\left\lVert x\right\rVert \le 1$,
+$$
+  \left\lVert T_n(x) - T_m(x)\right\rVert = \left\lVert (T_n - T_m)(x)\right\rVert \le \left\lVert T_n - T_m\right\rVert\left\lVert x\right\rVert \le \left\lVert T_n - T_m\right\rVert. \tag{III}
+$$
+
+
+
+
+
+Since $\{T_n\}$ is a Cauchy sequence, for a given $\epsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that
+\[
+  \left\lVert T_n - T_m\right\rVert &lt; \frac{\epsilon}{2}, \qquad \forall m, n \ge n_0.
+\]
+Now from (III), we get
+$$
+  \left\lVert T_n(x) - T_m(x)\right\rVert &lt; \frac{\epsilon}{2}, \qquad \forall m, n \ge n_0 \text{ and } \forall x \in X \text{ with } \left\lVert x\right\rVert \le 1. \tag{IV}
+$$
+In (IV), keeping $n$ fixed and letting $m \to \infty$, we get
+\[
+  \left\lVert T_n(x) - T(x)\right\rVert \le \frac{\epsilon}{2}, \qquad \forall n \ge n_0 \text{ and } \left\lVert x\right\rVert \le 1
+\]
+(handwritten writes $&lt;$ before taking the supremum). Therefore,
+\[
+  \sup_{\substack{x \in X \\ \left\lVert x\right\rVert \le 1}} \left\lVert T_n(x) - T(x)\right\rVert \le \frac{\epsilon}{2}, \qquad \forall n \ge n_0
+  \implies \left\lVert T_n - T\right\rVert \le \frac{\epsilon}{2} &lt; \epsilon, \qquad \forall n \ge n_0.
+\]
+Hence $T_n \to T \in B(X, Y)$. Therefore $B(X, Y)$ is complete (i.e., a Banach space). <span class="qed">□</span></div>
+        </section><section id="dual-space" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.3</span> <span class="sec-title">Dual Space</span><a class="sec-link" href="#dual-space" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Note.</strong> 
+
+
+<ul class="note-list"><li>The collection of all <em>bounded linear functionals</em> defined over a nls $(X, \left\lVert \cdot\right\rVert)$ is denoted by $X^*$, which is called the <em>dual space</em> (<em>conjugate space</em>) of $X$.</li><li>$X^*$ is also called the <em>1st dual space</em> of $X$.</li><li>From the above theorem, it follows that $X^*$ is always a Banach space. (Here $B(X, Y)$ with $Y \equiv \mathbb{K} = \mathbb{R}$ or $\mathbb{C}$, which is complete, implies $X^* = B(X, \mathbb{K})$ is complete.)</li><li>From $X^*$ we get another dual space $X^{**} = B(X^*, \mathbb{K})$, which is called the <em>2nd dual space</em>.</li></ul></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $X = C[0, 1]$. Define a function $f$ on $X$ by $f(x) = x(t_0)$ for all $x \in X$, where $t_0 \in [0, 1]$ is fixed. Show that $f$ is a bounded linear functional and also find $\left\lVert f\right\rVert$.</div>
+<div class="proof-box"><strong>Solution.</strong> 
+
+
+<ul class="note-list"><li><strong>Linearity:</strong> For $x, y \in X$ and scalars $\alpha, \beta$,
+  \[
+    f(\alpha x + \beta y) = (\alpha x + \beta y)(t_0) = \alpha x(t_0) + \beta y(t_0) = \alpha f(x) + \beta f(y).
+  \]
+  So $f$ is linear.</li><li><strong>Boundedness:</strong>
+  \[
+    \left\lvert f(x)\right\rvert = \left\lvert x(t_0)\right\rvert \le \sup_{0 \le t \le 1} \left\lvert x(t)\right\rvert = \left\lVert x\right\rVert.
+  \]
+  So $\left\lvert f(x)\right\rvert \le 1 \cdot \left\lVert x\right\rVert$ for all $x \in X$. Hence $f$ is bounded and
+  $$
+    \left\lVert f\right\rVert \le 1. \tag{A}
+  $$
+  (Margin note: $\left\lvert f(x)\right\rvert/\left\lVert x\right\rVert \le 1 \implies \sup \left\lvert f(x)\right\rvert/\left\lVert x\right\rVert \le 1 \implies \left\lVert f\right\rVert \le 1$.)</li><li><strong>Lower bound on $\left\lVert f\right\rVert$:</strong> Now choose $x_0 \in X$ given by $x_0(t) = 1$ for all $t \in [0, 1]$. Then $\left\lVert x_0\right\rVert = \sup_{t \in [0, 1]} \left\lvert x_0(t)\right\rvert = 1$ (handwritten writes $\left\lVert x_0(t)\right\rVert/\left\lVert t\right\rVert$, meaning $\left\lvert x_0(t)\right\rvert$). Again,
+  \[
+    1 = \frac{\left\lvert f(x_0)\right\rvert}{\left\lVert x_0\right\rVert} \le \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert x\right\rVert} = \left\lVert f\right\rVert
+    \implies 1 \le \left\lVert f\right\rVert. \tag{B}
+  \]
+  (Margin box verifies: $\frac{\left\lvert f(x_0)\right\rvert}{\left\lVert x_0\right\rVert} = \frac{\left\lvert x_0(t_0)\right\rvert}{\left\lVert x_0\right\rVert} = \frac{1}{1} = 1$.)</li></ul>
+
+
+From (A) and (B), we get $\left\lVert f\right\rVert = 1$.</div>
+<div class="thm-box"><strong>Exercise.</strong> Let $X = C[0, 1]$ and $f(x) = \int_0^1 x(t)\,\,\mathrm{d} t$. Show that $f$ is a bounded linear functional.</div>
+<div class="thm-box"><strong>Remark.</strong> The handwritten notes on p. 51 start this problem incorrectly by substituting $\alpha x + \beta y$ into the upper limit of integration ($\int_0^{\alpha x + \beta y} f(t)\,\,\mathrm{d} t = \int_0^{\alpha x} f(t)\,\,\mathrm{d} t + \int_0^{\beta y} f(t)\,\,\mathrm{d} t$) and stop there. (The correct start is $f(\alpha x + \beta y) = \int_0^1 (\alpha x + \beta y)(t)\,\,\mathrm{d} t = \alpha f(x) + \beta f(y)$.)</div>
+<div class="thm-box"><strong>Exercise.</strong> Let $X = \ell_2$ and let $u = (a_1, a_2, \dots, a_n, \dots) \in X$ be fixed, where $a_i \in \mathbb{R}$ for all $i$ and not all $a_i$'s are zero.
+
+
+<ul class="note-list"><li>Define a functional $f$ on $X$ by $f(x) = \sum_{i=1}^\infty a_i x_i$, where $x = (x_1, x_2, \dots) \in X$.</li><li>Show that $f$ is linear and bounded.</li><li>Find $\left\lVert f\right\rVert$. (Answer noted: $\left\lVert f\right\rVert = \left(\sum_{i=1}^\infty \left\lvert a_i\right\rvert^2\right)^{1/2} = \left\lVert u\right\rVert$.)</li></ul>
+
+
+(Only the problem statement and final answer are written on p. 52; no proof is included in the handwritten notes.)</div>
+        </section><section id="ch-4-four-fundamental-theorems-in-functional-analysis" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Ch-4: Four Fundamental Theorems in Functional Analysis</span><a class="sec-link" href="#ch-4-four-fundamental-theorems-in-functional-analysis" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Hahn–Banach Theorem (Over Linear Space)).</strong> Let $X$ be a linear space, $Y$ a subspace of $X$, and $p : X \to \mathbb{R}$ a sublinear functional satisfying
+\[
+  p(x + y) \le p(x) + p(y) \quad \text{and} \quad p(\alpha x) = \left\lvert \alpha\right\rvert p(x)
+\]
+(handwritten gives the seminorm homogeneity form with $\left\lvert \alpha\right\rvert$). Let $f$ be a linear functional defined on $Y$ such that $\left\lvert f(x)\right\rvert \le p(x)$ for all $x \in Y$. Then there exists a linear extension $\hat{f}$ of $f$ defined on $X$ (i.e., $\hat{f}(x) = f(x)$ for all $x \in Y$) such that $\left\lvert \hat{f}(x)\right\rvert \le p(x)$ for all $x \in X$.</div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig8.svg" alt="Hahn&amp;ndash;Banach extension diagram: f on Y  X extended to {f} on X." width="337" height="183" loading="lazy" decoding="async"><figcaption>Hahn–Banach extension diagram: $f$ on $Y \subset X$ extended to $\hat{f}$ on $X$.</figcaption></figure>
+<div class="thm-box"><strong>Theorem (Hahn–Banach Theorem (Over Normed Linear Space)).</strong> Let $X$ be a nls, $Y$ a subspace of $X$, and $f$ a bounded linear functional on $Y$. Then there exists a bounded linear functional $\hat{f}$ on $X$ which is an extension of $f$ such that $\left\lVert \hat{f}\right\rVert = \left\lVert f\right\rVert$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ is a bounded linear functional on $Y$,
+$$
+  \left\lVert f\right\rVert = \sup_{\substack{x \in Y \\ x \ne \theta}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert x\right\rVert}. \tag{1}
+$$
+Define a function $p : X \to \mathbb{R}$ by $p(x) = \left\lVert x\right\rVert\left\lVert f\right\rVert$. Then for $x, y \in X$ and $\alpha \in \mathbb{K}$,
+$$\begin{aligned}
+  p(x + y) &amp;= \left\lVert x + y\right\rVert\left\lVert f\right\rVert \le (\left\lVert x\right\rVert + \left\lVert y\right\rVert)\left\lVert f\right\rVert = \left\lVert x\right\rVert\left\lVert f\right\rVert + \left\lVert y\right\rVert\left\lVert f\right\rVert = p(x) + p(y), \\
+  p(\alpha x) &amp;= \left\lVert \alpha x\right\rVert\left\lVert f\right\rVert = \left\lvert \alpha\right\rvert\left\lVert x\right\rVert\left\lVert f\right\rVert = \left\lvert \alpha\right\rvert p(x).
+\end{aligned}$$
+
+
+
+
+
+Hence $p$ is sublinear. From (1), we have
+\[
+  \left\lvert f(x)\right\rvert \le \left\lVert f\right\rVert\left\lVert x\right\rVert = p(x), \qquad \forall x \in Y.
+\]
+Therefore, by the Hahn–Banach Theorem over a linear space, there exists a linear extension $\hat{f}$ of $f$ on $X$ such that
+$$
+  \left\lvert \hat{f}(x)\right\rvert \le p(x) = \left\lVert f\right\rVert\left\lVert x\right\rVert, \qquad \forall x \in X. \tag{2}
+$$
+This shows that $\hat{f}$ is bounded, and moreover
+$$
+  \left\lVert \hat{f}\right\rVert \le \left\lVert f\right\rVert. \tag{3}
+$$
+Conversely,
+$$\begin{aligned}
+  \left\lVert f\right\rVert
+    &amp;= \sup_{\substack{x \in Y \\ x \ne \theta}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert x\right\rVert} \\
+    &amp;= \sup_{\substack{x \in Y \\ x \ne \theta}} \frac{\left\lvert \hat{f}(x)\right\rvert}{\left\lVert x\right\rVert} \qquad [\text{translated Bengali margin note: in } Y, \text{ values of } f \text{ and } \hat{f} \text{ are equal, as } \hat{f} \text{ extends } f] \\
+    &amp;\le \sup_{\substack{x \in X \\ x \ne \theta}} \frac{\left\lvert \hat{f}(x)\right\rvert}{\left\lVert x\right\rVert} = \left\lVert \hat{f}\right\rVert.
+\end{aligned}$$
+So
+$$
+  \left\lVert f\right\rVert \le \left\lVert \hat{f}\right\rVert. \tag{4}
+$$
+Combining (3) and (4), we get $\left\lVert \hat{f}\right\rVert = \left\lVert f\right\rVert$. <span class="qed">□</span></div>
+        </section><section id="application-of-hahn-banach-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Application of Hahn–Banach Theorem</span><a class="sec-link" href="#application-of-hahn-banach-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem.</strong> Let $X$ be a nls and let $x_0 \ (\ne \theta) \in X$ be given. Then there exists $f \in X^*$ (collection of all bounded linear functionals defined on $X$) such that $\left\lVert f\right\rVert = 1$ and $f(x_0) = \left\lVert x_0\right\rVert$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us define
+\[
+  Y = \{\alpha x_0 : \alpha \text{ is a scalar in } \mathbb{K}\}.
+\]
+Clearly, $Y$ is a subspace of $X$. Again, define a functional $g$ on $Y$ by
+\[
+  g(\alpha x_0) = \alpha \left\lVert x_0\right\rVert.
+\]
+
+<strong>Linearity of $g$:</strong> Take $x', y' \in Y$ and $a, b \in \mathbb{K}$. Then $x' = \alpha x_0$ and $y' = \beta x_0$ for some $\alpha, \beta \in \mathbb{K}$. Now,
+$$\begin{aligned}
+  g(ax' + by') &amp;= g(a \cdot \alpha x_0 + b \cdot \beta x_0) \\
+               &amp;= g((a\alpha + b\beta)x_0) \\
+               &amp;= (a\alpha + b\beta)\left\lVert x_0\right\rVert \\
+               &amp;= a\alpha\left\lVert x_0\right\rVert + b\beta\left\lVert x_0\right\rVert \\
+               &amp;= a(\alpha\left\lVert x_0\right\rVert) + b(\beta\left\lVert x_0\right\rVert) \\
+               &amp;= a g(x') + b g(y').
+\end{aligned}$$
+Thus $g$ is linear (and by definition, $g$ is a functional).
+
+<strong>Boundedness of $g$:</strong> We have $\left\lvert g(\alpha x_0)\right\rvert = \left\lvert \alpha\right\rvert\left\lVert x_0\right\rVert$ for all $\alpha \in \mathbb{K}$. Now,
+\[
+  \sup_{\substack{x \in Y \\ x \ne \theta}} \frac{\left\lvert g(x)\right\rvert}{\left\lVert x\right\rVert}
+    = \sup_{\substack{\alpha x_0 \in Y \\ \alpha x_0 \ne \theta}} \frac{\left\lvert g(\alpha x_0)\right\rvert}{\left\lVert \alpha x_0\right\rVert}
+    = \sup_{\substack{\alpha x_0 \in Y \\ \alpha x_0 \ne \theta}} \frac{\left\lvert \alpha\right\rvert\left\lVert x_0\right\rVert}{\left\lvert \alpha\right\rvert\left\lVert x_0\right\rVert}
+    = 1.
+\]
+That is, $\left\lVert g\right\rVert = 1$ (margin note: norm exists and is finite $\implies g$ must be bounded), and thus $g$ is bounded.
+
+By the Hahn–Banach Theorem, there exists a bounded linear functional $f$ over $X$ which is an extension of $g$ and satisfies $\left\lVert f\right\rVert = \left\lVert g\right\rVert$. So
+\[
+  \left\lVert f\right\rVert = \left\lVert g\right\rVert = 1.
+\]
+Also $f(x) = g(x)$ for all $x \in Y$. Since $g(\alpha x_0) = \alpha \left\lVert x_0\right\rVert$ for all $\alpha \in \mathbb{K}$, putting $\alpha = 1$ gives $g(x_0) = \left\lVert x_0\right\rVert$. Therefore,
+\[
+  f(x_0) = g(x_0) = \left\lVert x_0\right\rVert \qquad [\because x_0 \in Y].
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If $(X, \left\lVert \cdot\right\rVert)$ is a nls and $x \in X$, then
+\[
+  \left\lVert x\right\rVert = \sup_{\substack{f \in X^* \\ f \ne 0}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert f\right\rVert}
+\]
+(handwritten writes $f \in X$ in the statement and conclusion, meaning $f \in X^*$).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $x = \theta$, then the theorem is obvious (margin box: $\left\lVert x\right\rVert = 0$, and $f(\theta) = 0 \in \mathbb{K}$ so $\left\lvert f(\theta)\right\rvert = 0$).
+
+Next we assume that $x \ne \theta$. For any $f \in X^*$, we have $\left\lvert f(x)\right\rvert \le \left\lVert f\right\rVert\left\lVert x\right\rVert$, so
+\[
+  \frac{\left\lvert f(x)\right\rvert}{\left\lVert f\right\rVert} \le \left\lVert x\right\rVert, \qquad \forall f \in X^* \text{ with } f \ne 0.
+\]
+Taking the supremum gives
+$$
+  \sup_{\substack{f \in X^* \\ f \ne 0}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert f\right\rVert} \le \left\lVert x\right\rVert. \tag{1}
+$$
+Again, by the application of the Hahn–Banach Theorem above, there exists $f_0 \in X^*$ such that $\left\lVert f_0\right\rVert = 1$ and $f_0(x) = \left\lVert x\right\rVert$. Now,
+\[
+  \sup_{\substack{f \in X^* \\ f \ne 0}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert f\right\rVert} \ge \frac{\left\lvert f_0(x)\right\rvert}{\left\lVert f_0\right\rVert} = \frac{\left\lVert x\right\rVert}{1} = \left\lVert x\right\rVert
+\]
+(handwritten writes $\left\lVert f\right\rVert$ in the denominator, meaning $\left\lVert f_0\right\rVert$). Thus
+$$
+  \sup_{\substack{f \in X^* \\ f \ne 0}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert f\right\rVert} \ge \left\lVert x\right\rVert. \tag{2}
+$$
+From (1) and (2), we conclude
+\[
+  \left\lVert x\right\rVert = \sup_{\substack{f \in X^* \\ f \ne 0}} \frac{\left\lvert f(x)\right\rvert}{\left\lVert f\right\rVert}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise.</strong> Let $X$ be a nls and $x, y \in X$. If $f(x) = f(y)$ for all $f \in X^*$, then show that $x = y$. (Problem statement only on p. 56; proof not written.)</div>
+<div class="thm-box"><strong>Theorem (Uniform Boundedness Principle).</strong> Let $\{T_n\}$ be a sequence of bounded linear operators $T_n : X \to Y$, where $X$ is a Banach space and $Y$ is a nls. Suppose that $\{\left\lVert T_n x\right\rVert\}$ is bounded for every $x \in X$ (i.e., for each $x \in X$ there exists $C_x &gt; 0$ depending on $x$ such that $\left\lVert T_n x\right\rVert \le C_x$ for all $n$). Then $\{\left\lVert T_n\right\rVert\}$ is bounded, i.e., $\sup_n \left\lVert T_n\right\rVert &lt; \infty$.</div>
+<div class="thm-box"><strong>Note.</strong> (Margin boxes on p. 57:)
+
+
+<ul class="note-list"><li><em>Nowhere dense set:</em> $(\overline{A})^\circ = \emptyset$.</li><li><em>1st category:</em> countable union of nowhere dense sets.</li><li><em>2nd category:</em> not of 1st category.</li><li><em>Baire Category Theorem:</em> Every complete metric space is of the 2nd category.</li><li>Recall: $x \in \overline{A} \implies$ there exists a sequence $\{x_j\} \subset A$ with $\left\lVert x - x_j\right\rVert \to 0$.</li></ul></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For every $k \in \mathbb{N}$, define
+$$
+  A_k = \{x \in X : \left\lVert T_n x\right\rVert \le k,\ \forall n\}. \tag{1}
+$$
+First we show that each $A_k$ is closed. Let $x \in \overline{A_k}$. Then there exists a sequence $\{x_j\} \subset A_k$ such that $x_j \to x$ as $j \to \infty$. Since $x_j \in A_k$, we have $\left\lVert T_n x_j\right\rVert \le k$ for all $n$ and all $j$. Since each $T_n$ is bounded (hence continuous) and the norm is continuous, letting $j \to \infty$ gives $\left\lVert T_n x\right\rVert \le k$ for all $n$. Thus $x \in A_k$, so $A_k$ is closed.
+
+Since $\{\left\lVert T_n x\right\rVert\}$ is bounded for every $x \in X$, for each $x \in X$ there exists $k \in \mathbb{N}$ such that $x \in A_k$. Hence
+\[
+  X = \bigcup_{k=1}^{\infty} A_k.
+\]
+Since $X$ is a Banach space (hence a complete metric space), by Baire's Category Theorem $X$ is of the 2nd category, so at least one $A_k$, say $A_{k_0}$, is not nowhere dense. Since $A_{k_0}$ is closed, it has non-empty interior, i.e., there exists an open ball $B_0 = B(x_0, r) \subset A_{k_0}$ (with $r &gt; 0$).
+
+
+
+
+
+Let $x \in X$ with $x \ne \theta$ be arbitrary. Set
+\[
+  z = x_0 + \gamma x, \qquad \text{where } \gamma = \frac{r}{2\left\lVert x\right\rVert}.
+\]
+Then $\left\lVert z - x_0\right\rVert = \left\lVert \gamma x\right\rVert = \frac{r}{2} &lt; r$, so $z \in B_0 \subset A_{k_0}$. Also $x_0 \in B_0 \subset A_{k_0}$. Hence, for all $n$,
+\[
+  \left\lVert T_n z\right\rVert \le k_0 \qquad \text{and} \qquad \left\lVert T_n x_0\right\rVert \le k_0.
+\]
+Now, $x = \frac{1}{\gamma}(z - x_0)$, so for all $n$,
+$$\begin{aligned}
+  \left\lVert T_n x\right\rVert
+    &amp;= \frac{1}{\gamma}\left\lVert T_n(z - x_0)\right\rVert \\
+    &amp;\le \frac{1}{\gamma}(\left\lVert T_n z\right\rVert + \left\lVert T_n x_0\right\rVert) \\
+    &amp;\le \frac{1}{\gamma}(k_0 + k_0) \\
+    &amp;= 2k_0 \cdot \frac{2\left\lVert x\right\rVert}{r} \\
+    &amp;= \frac{4k_0}{r}\left\lVert x\right\rVert.
+\end{aligned}$$
+Taking the supremum over $\left\lVert x\right\rVert = 1$, we get $\left\lVert T_n\right\rVert \le \frac{4k_0}{r}$ for all $n$. Hence
+\[
+  \sup_n \left\lVert T_n\right\rVert \le \frac{4k_0}{r} &lt; \infty.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Open Mapping Theorem).</strong> Let $T : X \to Y$ be a bounded linear operator from a Banach space $X$ onto a Banach space $Y$. Then $T$ is an open mapping, i.e., the image of an open set in $X$ is an open set in $Y$ (margin box: $O$ open in $X \implies T(O)$ open in $Y$).</div>
+        </section><section id="closed-graph-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.2</span> <span class="sec-title">Closed Graph Theorem</span><a class="sec-link" href="#closed-graph-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Graph and Closed Graph).</strong> Let $T : X \to Y$ be a mapping where $X$ and $Y$ are linear spaces. Then the set
+\[
+  G(T) = \{(x, Tx) : x \in X\} \subset X \times Y
+\]
+is said to be the <em>graph of $T$</em>.
+
+$G(T)$ is said to be <em>closed</em> if for any sequence $\{x_n\}$ in $X$ such that $x_n \to x$ and $Tx_n \to y$, it follows that $y = Tx$, i.e., $(x, y) = (x, Tx) \in G(T)$ (margin box: recall that $A$ is closed iff $x_n \in A,\ x_n \to x \implies x \in A$). In that case, $T$ is said to be a <em>closed mapping</em>.</div>
+<div class="thm-box"><strong>Note.</strong> Let $(X, \left\lVert \cdot\right\rVert)$ and $(Y, \left\lVert \cdot\right\rVert')$ be two normed linear spaces (written “linear spaces” in the notes). For $(x, y), (x', y') \in X \times Y$ and $\alpha \in \mathbb{K}$, if we define
+\[
+  (x, y) + (x', y') = (x + x', y + y') \qquad \text{and} \qquad \alpha(x, y) = (\alpha x, \alpha y),
+\]
+then the function $\left\lVert \cdot\right\rVert_0$ defined on $X \times Y$ by
+\[
+  \left\lVert (x, y)\right\rVert_0 = \left\lVert x\right\rVert + \left\lVert y\right\rVert'
+\]
+is a norm on $X \times Y$. Hence $(X \times Y, \left\lVert \cdot\right\rVert_0)$ is a normed linear space.</div>
+<div class="thm-box"><strong>Theorem (Closed Graph Theorem).</strong> Let $(X, \left\lVert \cdot\right\rVert)$ and $(Y, \left\lVert \cdot\right\rVert')$ be Banach spaces and let $T : X \to Y$ be a closed linear mapping (i.e., $G(T)$ is closed in $X \times Y$). Then $T$ is bounded (hence continuous).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We equip $X \times Y$ with the norm $\left\lVert (x, y)\right\rVert_0 = \left\lVert x\right\rVert + \left\lVert y\right\rVert'$, making $(X \times Y, \left\lVert \cdot\right\rVert_0)$ a nls.
+
+<strong>Completeness of $X \times Y$:</strong> Let $\{(x_n, y_n)\}$ be a Cauchy sequence in $X \times Y$. Then
+\[
+  \left\lVert (x_n, y_n) - (x_m, y_m)\right\rVert_0 = \left\lVert x_n - x_m\right\rVert + \left\lVert y_n - y_m\right\rVert' \to 0 \quad \text{as } m, n \to \infty.
+\]
+Hence $\{x_n\}$ is Cauchy in $X$ and $\{y_n\}$ is Cauchy in $Y$. Since $X$ and $Y$ are complete, there exist $x \in X$ and $y \in Y$ such that $x_n \to x$ and $y_n \to y$, so $(x_n, y_n) \to (x, y)$ in $X \times Y$. Thus $X \times Y$ is complete.
+
+<strong>Completeness and subspace property of $G(T)$:</strong> Since $G(T)$ is closed in the complete space $X \times Y$, $G(T)$ is complete. Also, for $(x_1, Tx_1), (x_2, Tx_2) \in G(T)$ and scalars $\alpha, \beta$, by linearity of $T$:
+\[
+  \alpha(x_1, Tx_1) + \beta(x_2, Tx_2) = (\alpha x_1 + \beta x_2, \alpha Tx_1 + \beta Tx_2) = (\alpha x_1 + \beta x_2, T(\alpha x_1 + \beta x_2)) \in G(T).
+\]
+Hence $G(T)$ is a subspace of $X \times Y$. Therefore $(G(T), \left\lVert \cdot\right\rVert_0)$ is a Banach space.
+
+
+
+
+
+Now define the projection $p : G(T) \to X$ by $p(x, Tx) = x$ (first line writes $\phi : G(T) \to X$, then uses $p$).
+
+
+<ul class="note-list"><li>Clearly $p$ is onto (translated Bengali margin note: for each $x$, we get $Tx$, so $(x, Tx) \in G(T)$).</li><li>$p$ is one-one: if $p(x_1, Tx_1) = p(x_2, Tx_2)$, then $x_1 = x_2 \implies Tx_1 = Tx_2 \implies (x_1, Tx_1) = (x_2, Tx_2)$.</li><li>$p$ is linear: $p(\alpha(x_1, Tx_1) + \beta(x_2, Tx_2)) = \alpha x_1 + \beta x_2 = \alpha p(x_1, Tx_1) + \beta p(x_2, Tx_2)$.</li><li>$p$ is bounded: $\left\lVert p(x, Tx)\right\rVert = \left\lVert x\right\rVert \le \left\lVert x\right\rVert + \left\lVert Tx\right\rVert' = \left\lVert (x, Tx)\right\rVert_0$.</li></ul>
+
+
+Since $p : G(T) \to X$ is a bounded linear operator from the Banach space $G(T)$ onto the Banach space $X$, by the Open Mapping Theorem $p$ is an open mapping.
+
+Since $p$ is bijective, $p^{-1} : X \to G(T)$ exists. For any open set $O$ in $G(T)$,
+\[
+  (p^{-1})^{-1}(O) = p(O)
+\]
+is open in $X$. Hence $p^{-1}$ is continuous and therefore bounded: there exists $C &gt; 0$ such that
+\[
+  \left\lVert p^{-1}(x)\right\rVert_0 \le C\left\lVert x\right\rVert, \qquad \forall x \in X,
+\]
+i.e., $\left\lVert (x, Tx)\right\rVert_0 \le C\left\lVert x\right\rVert$, i.e., $\left\lVert x\right\rVert + \left\lVert Tx\right\rVert' \le C\left\lVert x\right\rVert$ for all $x \in X$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig9.svg" alt="Openness of p : G(T)  X and continuity of p^{-1} : X  G(T)." width="497" height="139" loading="lazy" decoding="async"><figcaption>Openness of $p : G(T) \to X$ and continuity of $p^{-1} : X \to G(T)$.</figcaption></figure>
+
+
+
+
+
+
+
+
+So
+\[
+  \left\lVert Tx\right\rVert' \le \left\lVert x\right\rVert + \left\lVert Tx\right\rVert' \le C\left\lVert x\right\rVert, \qquad \forall x \in X
+  \implies \left\lVert Tx\right\rVert' \le C\left\lVert x\right\rVert, \qquad \forall x \in X.
+\]
+Hence $T$ is bounded and therefore continuous (since in a nls, bounded $\iff$ continuous). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note (Comparison summary at bottom of p. 62).</strong> 
+
+
+<ul class="note-list"><li><strong>Metric space (m.s.):</strong> $d : X \times X \to \mathbb{R}^+ \cup \{0\}$, where $X$ is a non-empty set.</li><li><strong>Normed linear space (nls):</strong> $\left\lVert \cdot\right\rVert : X \to \mathbb{R}^+ \cup \{0\}$, where $X$ is a linear space over $\mathbb{K}$.</li><li><strong>Inner product space (IPS):</strong> $\left\langle \cdot, \cdot\right\rangle : X \times X \to \mathbb{K}$, where $X$ is a linear space over $\mathbb{K}$.</li></ul></div>
+        </section><section id="inner-product-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Inner Product Space</span><a class="sec-link" href="#inner-product-space" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Inner product space (IPS)).</strong> Let $X$ be a linear space over the field $\mathbb{C}$ (or $\mathbb{K}$). A function $\left\langle \cdot, \cdot\right\rangle : X \times X \to \mathbb{C}$ is said to be an <em>inner product</em> if it satisfies the following conditions:
+
+
+<ol class="note-list custom-list"><li><strong>(IP1)</strong> $\left\langle x, x\right\rangle \ge 0$ and $\left\langle x, x\right\rangle = 0$ iff $x = \theta$.</li><li><strong>(IP2)</strong> $\left\langle x, y\right\rangle = \overline{\left\langle y, x\right\rangle}$ for all $x, y \in X$.</li><li><strong>(IP3)</strong> $\left\langle \lambda x, y\right\rangle = \lambda \left\langle x, y\right\rangle$ for all $x, y \in X$ and $\lambda \in \mathbb{K}$.</li><li><strong>(IP4)</strong> $\left\langle x + y, z\right\rangle = \left\langle x, z\right\rangle + \left\langle y, z\right\rangle$ for all $x, y, z \in X$.</li></ol>
+
+
+Then $(X, \left\langle \cdot, \cdot\right\rangle)$ is called an <em>inner product space</em>.</div>
+<div class="thm-box"><strong>Note.</strong> 
+
+
+<ul class="note-list"><li>If the associated field is $\mathbb{R}$, then (IP2) is of the form $\left\langle x, y\right\rangle = \left\langle y, x\right\rangle$.</li><li>For $y = \theta$ and all $x \in X$ (with $0 \in \mathbb{K}$):
+  \[
+    \left\langle x, \theta\right\rangle = \left\langle x, 0 \cdot \theta\right\rangle = 0 \left\langle x, \theta\right\rangle = 0.
+  \]</li></ul></div>
+<div class="thm-box"><strong>Example.</strong> 
+
+
+<ol class="note-list"><li>$X = \mathbb{R}$, $\mathbb{K} = \mathbb{R}$: $\left\langle x, y\right\rangle = xy$ for all $x, y \in X (= \mathbb{R})$.</li><li>$X = \mathbb{C}$, $\mathbb{K} = \mathbb{C}$: $\left\langle z_1, z_2\right\rangle = z_1 \overline{z_2}$ for all $z_1, z_2 \in X$ (handwritten writes $\left\langle x_1, z_2\right\rangle$).</li></ol></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $(X, \left\langle \cdot, \cdot\right\rangle)$ be an IPS and $x, y, y_1, y_2 \in X$, $\lambda \in \mathbb{K}$. Then:
+
+
+<ol class="note-list"><li>$\left\langle x, y_1 + y_2\right\rangle = \left\langle x, y_1\right\rangle + \left\langle x, y_2\right\rangle$;</li><li>$\left\langle x, \lambda y\right\rangle = \overline{\lambda}\left\langle x, y\right\rangle$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+
+
+<ol class="note-list"><li>We have
+  $$\begin{aligned}
+    \left\langle x, y_1 + y_2\right\rangle
+      &amp;= \overline{\left\langle y_1 + y_2, x\right\rangle} &amp;&amp; [\text{by (IP2)}] \\
+      &amp;= \overline{\left\langle y_1, x\right\rangle + \left\langle y_2, x\right\rangle} &amp;&amp; [\text{by (IP4)}] \\
+      &amp;= \overline{\left\langle y_1, x\right\rangle} + \overline{\left\langle y_2, x\right\rangle} \\
+      &amp;= \left\langle x, y_1\right\rangle + \left\langle x, y_2\right\rangle &amp;&amp; [\text{by (IP2)}].
+  \end{aligned}$$</li><li>We have
+  $$\begin{aligned}
+    \left\langle x, \lambda y\right\rangle
+      &amp;= \overline{\left\langle \lambda y, x\right\rangle} &amp;&amp; [\text{by (IP2)}] \\
+      &amp;= \overline{\lambda \left\langle y, x\right\rangle} &amp;&amp; [\text{by (IP3)}] \\
+      &amp;= \overline{\lambda} \cdot \overline{\left\langle y, x\right\rangle} \\
+      &amp;= \overline{\lambda}\left\langle x, y\right\rangle &amp;&amp; [\text{by (IP2)}].
+  \end{aligned}$$</li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Cauchy–Schwarz Inequality (C–S inequality)).</strong> Let $(X, \left\langle \cdot, \cdot\right\rangle)$ be an IPS. If we define a function $\left\lVert \cdot\right\rVert$ on $X$ by $\left\lVert x\right\rVert^2 = \left\langle x, x\right\rangle$ (i.e., $\left\lVert x\right\rVert = \sqrt{\left\langle x, x\right\rangle}$) for all $x \in X$ (note: $\left\langle x, x\right\rangle \ge 0$), then
+\[
+  \left\lvert \left\langle x, y\right\rangle\right\rvert \le \left\lVert x\right\rVert\left\lVert y\right\rVert, \qquad \forall x, y \in X.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any scalar $\lambda$, we have
+$$\begin{aligned}
+  \left\lVert x + \lambda y\right\rVert^2 = \left\langle x + \lambda y, x + \lambda y\right\rangle \ge 0, \qquad &amp;\forall x, y \in X  \\
+  \implies \left\langle x, x\right\rangle + \left\langle x, \lambda y\right\rangle + \left\langle \lambda y, x\right\rangle + \left\langle \lambda y, \lambda y\right\rangle &amp;\ge 0  \\
+  \implies \left\langle x, x\right\rangle + \overline{\lambda}\left\langle x, y\right\rangle + \lambda\left\langle y, x\right\rangle + \lambda\overline{\lambda}\left\langle y, y\right\rangle &amp;\ge 0  \\
+  \implies \left\lVert x\right\rVert^2 + \overline{\lambda}\left\langle x, y\right\rangle + \lambda\left\langle y, x\right\rangle + \left\lvert \lambda\right\rvert^2\left\lVert y\right\rVert^2 &amp;\ge 0. 
+\end{aligned}$$
+If $y = \theta$, then $\left\lvert \left\langle x, \theta\right\rangle\right\rvert = 0$ and $\left\lVert x\right\rVert\left\lVert \theta\right\rVert = \left\lVert x\right\rVert \cdot 0 = 0$, so the inequality holds trivially (margin box).
+
+Without loss of generality, we may assume that $y \ne \theta$. So $\left\lVert y\right\rVert^2 = \left\langle y, y\right\rangle \ne 0$. Let us choose
+\[
+  \lambda = -\frac{\left\langle x, y\right\rangle}{\left\langle y, y\right\rangle}.
+\]
+Then from <span class="eqref">(p64 1)</span> (using $\left\langle y, x\right\rangle = \overline{\left\langle x, y\right\rangle}$ and $\left\langle y, y\right\rangle = \overline{\left\langle y, y\right\rangle}$ from (IP2)),
+$$\begin{aligned}
+  \left\lVert x\right\rVert^2 - \frac{\overline{\left\langle x, y\right\rangle}\left\langle x, y\right\rangle}{\left\langle y, y\right\rangle} - \frac{\left\langle x, y\right\rangle}{\left\langle y, y\right\rangle}\left\langle y, x\right\rangle + \frac{\left\lvert \left\langle x, y\right\rangle\right\rvert^2}{\left\lvert \left\langle y, y\right\rangle\right\rvert^2}\left\lVert y\right\rVert^2 &amp;\ge 0 \\
+  \implies \left\lVert x\right\rVert^2 - \frac{\left\lvert \left\langle x, y\right\rangle\right\rvert^2}{\left\lVert y\right\rVert^2} - \frac{\left\lvert \left\langle x, y\right\rangle\right\rvert^2}{\left\lVert y\right\rVert^2} + \frac{\left\lvert \left\langle x, y\right\rangle\right\rvert^2}{\left\lVert y\right\rVert^4}\left\lVert y\right\rVert^2 &amp;\ge 0 \\
+  \implies \left\lVert x\right\rVert^2 - \frac{\left\lvert \left\langle x, y\right\rangle\right\rvert^2}{\left\lVert y\right\rVert^2} &amp;\ge 0 \\
+  \implies \left\lvert \left\langle x, y\right\rangle\right\rvert^2 &amp;\le \left\lVert x\right\rVert^2\left\lVert y\right\rVert^2 \\
+  \implies \left\lvert \left\langle x, y\right\rangle\right\rvert &amp;\le \left\lVert x\right\rVert\left\lVert y\right\rVert.
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> Let $(X, \left\langle \cdot, \cdot\right\rangle)$ be an IPS. If we define a function $\left\lVert \cdot\right\rVert$ by $\left\lVert x\right\rVert = \sqrt{\left\langle x, x\right\rangle}$ for all $x \in X$, then $\left\lVert \cdot\right\rVert$ is a norm on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> 
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> From the definition, it is clear that $\left\lVert x\right\rVert \ge 0$ for all $x \in X$ (since $\left\langle x, x\right\rangle \ge 0 \implies \sqrt{\left\langle x, x\right\rangle} \ge 0$). Again,
+  \[
+    \left\lVert x\right\rVert = 0 \iff \sqrt{\left\langle x, x\right\rangle} = 0 \iff \left\langle x, x\right\rangle = 0 \iff x = \theta \quad [\text{by (IP1)}].
+  \]
+  Thus (N1) holds.</li><li><strong>(ii)</strong> For any scalar $\lambda$, we get
+  \[
+    \left\lVert \lambda x\right\rVert = \sqrt{\left\langle \lambda x, \lambda x\right\rangle} = \sqrt{\lambda\overline{\lambda}\left\langle x, x\right\rangle} = \sqrt{\left\lvert \lambda\right\rvert^2\left\lVert x\right\rVert^2} = \left\lvert \lambda\right\rvert\left\lVert x\right\rVert.
+  \]
+  So (N2) holds.</li><li><strong>(iii)</strong> For $x, y \in X$, we get
+  $$\begin{aligned}
+    \left\lVert x + y\right\rVert^2 &amp;= \left\langle x + y, x + y\right\rangle \\
+                   &amp;= \left\langle x, x\right\rangle + \left\langle x, y\right\rangle + \left\langle y, x\right\rangle + \left\langle y, y\right\rangle \\
+                   &amp;= \left\lVert x\right\rVert^2 + \left\langle x, y\right\rangle + \overline{\left\langle x, y\right\rangle} + \left\lVert y\right\rVert^2 \\
+                   &amp;\le \left\lVert x\right\rVert^2 + 2\left\lvert \left\langle x, y\right\rangle\right\rvert + \left\lVert y\right\rVert^2 \\
+                   &amp;\le \left\lVert x\right\rVert^2 + 2\left\lVert x\right\rVert\left\lVert y\right\rVert + \left\lVert y\right\rVert^2 \qquad [\text{by C--S inequality}],
+  \end{aligned}$$
+  (margin box: writing $\left\langle x, y\right\rangle = a + ib$ and $\overline{\left\langle x, y\right\rangle} = a - ib$, their sum is $2\operatorname{Re}\left\langle x, y\right\rangle = 2a \le 2\sqrt{a^2 + b^2} = 2\left\lvert a + ib\right\rvert = 2\left\lvert \left\langle x, y\right\rangle\right\rvert$).
+  That is, $\left\lVert x + y\right\rVert^2 \le (\left\lVert x\right\rVert + \left\lVert y\right\rVert)^2 \implies \left\lVert x + y\right\rVert \le \left\lVert x\right\rVert + \left\lVert y\right\rVert$. Thus (N3) holds.</li></ol>
+
+
+Hence this function $\left\lVert \cdot\right\rVert$ is a norm on $X$. This norm is called the <em>induced norm</em>, which is induced by the inner product $\left\langle \cdot, \cdot\right\rangle$. Thus every IPS is a nls. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Parallelogram Law).</strong> In an IPS $(X, \left\langle \cdot, \cdot\right\rangle)$,
+\[
+  \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2 = 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2,
+\]
+where $\left\lVert x\right\rVert = \sqrt{\left\langle x, x\right\rangle}$.</div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-i-tb-msc-sem-ii_fig10.svg" alt="Geometric illustration of the Parallelogram Law in an inner product space." width="178" height="99" loading="lazy" decoding="async"><figcaption>Geometric illustration of the Parallelogram Law in an inner product space.</figcaption></figure>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+$$\begin{aligned}
+  \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2
+    &amp;= \left\langle x + y, x + y\right\rangle + \left\langle x - y, x - y\right\rangle \\
+    &amp;= \left\langle x, x\right\rangle + \left\langle x, y\right\rangle + \left\langle y, x\right\rangle + \left\langle y, y\right\rangle + \left\langle x, x\right\rangle - \left\langle x, y\right\rangle - \left\langle y, x\right\rangle + (-1)^2\left\langle y, y\right\rangle \\
+    &amp;= 2\left\langle x, x\right\rangle + 2\left\langle y, y\right\rangle \\
+    &amp;= 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2.
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Convergent sequence in an IPS).</strong> A sequence $\{x_n\}$ in an IPS $(X, \left\langle \cdot, \cdot\right\rangle)$ is said to <em>converge</em> to $x \in X$ if
+\[
+  \lim_{n \to \infty} \left\langle x_n - x, x_n - x\right\rangle = 0,
+\]
+i.e., $\lim_{n \to \infty} \left\lVert x_n - x\right\rVert = 0$ (margin note: $\lim_{n \to \infty} \left\lVert x_n - x\right\rVert^2 = 0$).</div>
+<div class="thm-box"><strong>Definition (Cauchy sequence in an IPS).</strong> A sequence $\{x_n\}$ in an IPS $(X, \left\langle \cdot, \cdot\right\rangle)$ is said to be a <em>Cauchy sequence</em> if
+\[
+  \lim_{m, n \to \infty} \left\langle x_n - x_m, x_n - x_m\right\rangle = 0,
+\]
+i.e., $\lim_{m, n \to \infty} \left\lVert x_n - x_m\right\rVert = 0$.</div>
+        </section>

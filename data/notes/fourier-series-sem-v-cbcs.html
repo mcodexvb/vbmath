@@ -1,0 +1,515 @@
+<section id="some-important-integrals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Some Important Integrals</span><a class="sec-link" href="#some-important-integrals" aria-label="Link to this section">#</a></h3>
+          <p> Fourier Series<br>
+  <br>
+   B.Sc. Sem-V CBCS Analysis $\cdot$ Visva-Bharati University<br>
+  <em>Complete 1-to-1 transcription of handwritten classnotes (21 pages)</em></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+<div class="thm-box"><strong>Definition.</strong> A series of the form
+\[
+  \frac{1}{2}a_0 + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)
+\]
+where $a_n, b_n$ are constants, is called trigonometric series.
+
+If $f$ is a integrable $2\pi$ periodic function in $[-\pi, \pi]$ and
+\[
+  a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx\,dx \;;\; n = 0, 1, 2, \dots
+\]
+&amp;
+\[
+  b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx\,dx \;;\; n = 1, 2, \dots,
+\]
+then the above trigonometric series is called Fourier series of $f$ and we write
+\[
+  f \sim \frac{1}{2}a_0 + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx).
+\]
+We can not write equality sign because the series may not converge to $f$.</div>
+<div class="thm-box"><strong>Theorem.</strong> If the trigonometric series $\dfrac{1}{2}a_0 + \displaystyle\sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)$ converges uniformly to a function $f$ in $[-\pi, \pi]$, then the trigonometric series is Fourier series of $f$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\sin x, \cos x$ are periodic function of period $2\pi$, then $f$ is also periodic function of period $2\pi$. Again since the convergence is uniform and each term of the trigonometric series is integrable, then $f$ is integrable.
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 2</span>
+$$
+  f(x) = \frac{1}{2}a_0 + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)
+$$
+Now,
+$$\begin{aligned}
+  \int_{-\pi}^{\pi} f(x)\,dx
+  &amp;= \frac{1}{2}\int_{-\pi}^{\pi} a_0\,dx + \int_{-\pi}^{\pi} \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)\,dx \\
+  \implies \int_{-\pi}^{\pi} f(x)\,dx
+  &amp;= \frac{1}{2}(2\pi)a_0 + \sum_{n=1}^{\infty} \left(\int_{-\pi}^{\pi} (a_n \cos nx + b_n \sin nx)\,dx\right) \\
+  \implies \int_{-\pi}^{\pi} f(x)\,dx
+  &amp;= \pi a_0 \qquad \left[\,\int_{-\pi}^{\pi} \sin nx = 0 \;\text{\&amp;}\; \int_{-\pi}^{\pi} \cos nx = 0\,\right] \\
+  \therefore\; a_0 &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\,dx.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original omits $dx$ in the bracketed integrals; both vanish for $n \ge 1$.]</span>
+
+Multiplying <span class="eqref">(trig)</span> by $\cos rx$, we get
+\[
+  f(x)\cos rx = \frac{1}{2}a_0 \cos rx + \sum_{n=1}^{\infty} (a_n \cos nx \cos rx + b_n \sin nx \cos rx).
+\]
+Now,
+$$\begin{aligned}
+  \int_{-\pi}^{\pi} f(x)\cos rx\,dx
+  &amp;= \frac{1}{2}\int_{-\pi}^{\pi} a_0 \cos rx\,dx + \int_{-\pi}^{\pi} \sum_{n=1}^{\infty} (a_n \cos nx \cos rx + b_n \sin nx \cos rx)\,dx \\
+  \implies \int_{-\pi}^{\pi} f(x)\cos rx\,dx
+  &amp;= \frac{1}{2}\times 0 + \sum_{n=1}^{\infty}\left[\int_{-\pi}^{\pi} a_n \cos nx \cos rx\,dx + \int_{-\pi}^{\pi} b_n \sin nx \cos rx\,dx\right] \\
+  \implies \int_{-\pi}^{\pi} f(x)\cos rx\,dx
+  &amp;= a_r \pi \\
+  \therefore\; a_r &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos rx\,dx.
+\end{aligned}$$
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 3</span>
+Multiplying <span class="eqref">(trig)</span> by $\sin rx$, we get
+\[
+  f(x)\sin rx = \frac{1}{2}a_0 \sin rx + \sum_{n=1}^{\infty} (a_n \cos nx \sin rx + b_n \sin nx \sin rx).
+\]
+Now,
+$$\begin{aligned}
+  \int_{-\pi}^{\pi} f(x)\sin rx\,dx
+  &amp;= \frac{1}{2}a_0 \int_{-\pi}^{\pi} \sin rx\,dx + \int_{-\pi}^{\pi} \sum_{n=1}^{\infty} (a_n \cos nx \sin rx + b_n \sin nx \sin rx)\,dx \\
+  \implies \int_{-\pi}^{\pi} f(x)\sin rx\,dx
+  &amp;= \sum_{n=1}^{\infty}\left[\int_{-\pi}^{\pi} a_n \cos nx \sin rx\,dx + \int_{-\pi}^{\pi} b_n \sin nx \sin rx\,dx\right] \\
+  \implies \int_{-\pi}^{\pi} f(x)\sin rx\,dx
+  &amp;= b_n \pi \\
+  \therefore\; b_r &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin rx\,dx.
+\end{aligned}$$
+<span class="ednote">[Ed.: Minor index slip in original notes: should be $b_r \pi$ (the $n=r$ term survives), matching the next line.]</span>
+Hence the trigonometric series is Fourier series of $f$. <span class="qed">□</span></div><ol class="note-list custom-list"><li><strong>(i)</strong> $\displaystyle\int_{-\pi}^{\pi} \sin px \cos qx\,dx = 0$</li><li><strong>(ii)</strong> $\displaystyle\int_{-\pi}^{\pi} \sin px \sin qx\,dx = \begin{cases} 0 \;; &amp; p \neq q \\ \pi \;; &amp; p = q \end{cases}$<span class="ednote">[Ed.: In (ii) and (iii), $p, q$ are assumed to be positive integers. For $p = q = 0$, $\int_{-\pi}^{\pi} \sin^2 0\,dx = 0$ and $\int_{-\pi}^{\pi} \cos^2 0\,dx = 2\pi$.]</span></li><li><strong>(iii)</strong> $\displaystyle\int_{-\pi}^{\pi} \cos px \cos qx\,dx = \begin{cases} 0 \;; &amp; p \neq q \\ \pi \;; &amp; p = q \end{cases}$</li></ol>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span></p>
+<div class="thm-box"><strong>Example.</strong> Find Fourier series of $f(x) = x^2$ in $[0, 2\pi]$ and $f(x + 2\pi) = f(x)\;\forall x$.
+
+ 
+ $\Rightarrow$
+$$\begin{aligned}
+  a_0 &amp;= \frac{1}{\pi}\int_{0}^{2\pi} f(x)\,dx \\
+      &amp;= \frac{1}{\pi}\int_{0}^{2\pi} x^2\,dx \\
+      &amp;= \frac{1}{\pi} \times \frac{8\pi^3}{3} = \frac{8\pi^2}{3}.
+\end{aligned}$$
+$$\begin{aligned}
+  a_n &amp;= \frac{1}{\pi}\int_{0}^{2\pi} f(x)\cos nx\,dx \\
+      &amp;= \frac{1}{\pi}\int_{0}^{2\pi} x^2 \cos nx\,dx \\
+      &amp;= \frac{1}{\pi}\left[\left(\frac{x^2 \sin nx}{n}\right)_{0}^{2\pi} - \int_{0}^{2\pi} \frac{2x \sin nx}{n}\,dx\right] \\
+      &amp;= -\frac{1}{\pi}\left[-\left(\frac{2x \cos nx}{n^2}\right)_{0}^{2\pi} + 2\int_{0}^{2\pi} \frac{\cos nx}{n^2}\,dx\right] \\
+      &amp;= \frac{1}{\pi} \times \frac{4\pi}{n^2} = \frac{4}{n^2}.
+\end{aligned}$$
+$$\begin{aligned}
+  b_n &amp;= \frac{1}{\pi}\int_{0}^{2\pi} x^2 \sin nx\,dx \\
+      &amp;= \frac{1}{\pi}\left[-\left(\frac{x^2 \cos nx}{n}\right)_{0}^{2\pi} + \int_{0}^{2\pi} \frac{2x \cos nx}{n}\,dx\right] \\
+      &amp;= \frac{1}{\pi}\times\left(-\frac{4\pi^2}{n}\right) + \frac{1}{\pi}\left[\left(\frac{2x \sin nx}{n^2}\right)_{0}^{2\pi} - 2\int_{0}^{2\pi} \frac{\sin nx}{n^2}\,dx\right] \\
+      &amp;= -\frac{4\pi}{n} + \frac{1}{\pi}\left[0 + 2\left(\frac{\cos nx}{n^3}\right)_{0}^{2\pi}\right] \\
+      &amp;= -\frac{4\pi}{n}.
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 5</span>
+Fourier series of $f \implies$
+$$\begin{aligned}
+  &amp;\frac{4\pi^2}{3} + \sum_{n=1}^{\infty}\left(\frac{4}{n^2}\cos nx - \frac{4\pi}{n}\sin nx\right) \\
+  &amp;= \frac{4\pi^2}{3} + 4\sum_{n=1}^{\infty}\left(\frac{1}{n^2}\cos nx - \frac{\pi}{n}\sin nx\right).
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Example.</strong> Find Fourier series $f(x) = x^2$ in $[-\pi, \pi]$ where $f(x + 2\pi) = f(x)\;\forall x$.
+
+ 
+ $\Rightarrow$
+$$\begin{aligned}
+  a_0 &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} x^2\,dx = \frac{2}{\pi}\int_{0}^{\pi} x^2\,dx \\
+      &amp;= \frac{2}{\pi} \times \frac{\pi^3}{3} = \frac{2\pi^2}{3}.
+\end{aligned}$$
+$$\begin{aligned}
+  a_n &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} x^2 \cos nx\,dx \\
+      &amp;= \frac{1}{\pi} \times 2\int_{0}^{\pi} x^2 \cos nx\,dx \\
+      &amp;= \frac{2}{\pi}\left[\left(\frac{x^2 \sin nx}{n}\right)_{0}^{\pi} - \int_{0}^{\pi} \frac{2x \sin nx}{n}\,dx\right] \\
+      &amp;= \frac{2}{\pi}\left[\left(\frac{2x \cos nx}{n^2}\right)_{0}^{\pi} - 2\int_{0}^{\pi} \frac{\cos nx}{n^2}\,dx\right] \\
+      &amp;= \frac{2}{\pi} \times \frac{(-1)^n \times 2\pi}{n^2} = (-1)^n \frac{4}{n^2}.
+\end{aligned}$$
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 6</span>
+$$\begin{aligned}
+  b_n &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} x^2 \sin nx\,dx \\
+      &amp;= 0 \qquad [\,\because \text{Integrand is odd function}\,]
+\end{aligned}$$
+$\therefore$ Fourier series of $f \implies$
+\[
+  \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}\cos nx.
+\]</div>
+<div class="thm-box"><strong>Theorem (Bessel's inequality).</strong> If $a_n$ &amp; $b_n$ are Fourier coefficients of $f$, then
+\[
+  \frac{1}{2}a_0^2 + \sum_{n=1}^{\infty} (a_n^2 + b_n^2) \le \frac{1}{\pi}\int_{-\pi}^{\pi} [f(x)]^2\,dx.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $S_n = \dfrac{1}{2}a_0 + \displaystyle\sum_{r=1}^{n} (a_r \cos rx + b_r \sin rx)$.
+
+Now, since $f$ is integrable then $f - S_n$ is also integrable.
+\[
+  (f - S_n)^2 = f^2 - 2fS_n + S_n^2.
+\]
+Now,
+$$\begin{aligned}
+  \int_{-\pi}^{\pi} fS_n\,dx
+  &amp;= \frac{1}{2}a_0 \int_{-\pi}^{\pi} f(x)\,dx + \sum_{r=1}^{n}\left[a_r \int_{-\pi}^{\pi} f(x)\cos rx\,dx + b_r \int_{-\pi}^{\pi} f(x)\sin rx\,dx\right] \\
+  \implies \int_{-\pi}^{\pi} fS_n\,dx
+  &amp;= \frac{1}{2}a_0^2 \cdot \pi + \sum_{r=1}^{n} \pi(a_r^2 + b_r^2).
+\end{aligned}$$
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 7</span>
+$S_n^2$ consists of the terms of the form
+\[
+  a_r a_k \cos rx \cos kx, \quad a_r b_k \cos rx \sin kx, \quad b_r b_k \sin rx \sin kx, \quad 0 \le r, k \le n.
+\]
+<span class="ednote">[Ed.: For $r = k = 0$, the constant term in $S_n^2$ carries a factor of $\frac{1}{4}$, i.e., $\left(\frac{1}{2}a_0\right)^2$, whose integral over $[-\pi,\pi]$ is $\frac{1}{2}\pi a_0^2$; cross terms involving $r=0$ or $k=0$ carry a factor of $\frac{1}{2}$ and integrate to $0$.]</span>
+So, integrating $S_n^2$, we get
+\[
+  \int_{-\pi}^{\pi} S_n^2\,dx = \frac{1}{2}\pi a_0^2 + \pi \sum_{r=1}^{n} (a_r^2 + b_r^2).
+\]
+Now, $\displaystyle\int_{-\pi}^{\pi} (f - S_n)^2\,dx \ge 0$
+$$\begin{aligned}
+  \implies &amp;\int_{-\pi}^{\pi} [f(x)]^2 - 2\int_{-\pi}^{\pi} fS_n\,dx + \int_{-\pi}^{\pi} S_n^2\,dx \ge 0 ^{\text{\textcolor{red!70!black}{[*]}}} \\
+  \implies &amp;\int_{-\pi}^{\pi} [f(x)]^2 \ge 2\left[\frac{\pi a_0^2}{2} + \sum_{r=1}^{n} \pi(a_r^2 + b_r^2)\right] - \left[\frac{\pi a_0^2}{2} + \pi\sum_{r=1}^{n}(a_r^2 + b_r^2)\right] \\
+           &amp;\phantom{\int_{-\pi}^{\pi} [f(x)]^2} = \frac{\pi a_0^2}{2} + \pi\sum_{r=1}^{n}(a_r^2 + b_r^2) \\
+  \implies &amp;\frac{1}{2}a_0^2 + \sum_{r=1}^{n}(a_r^2 + b_r^2) \le \frac{1}{\pi}\int_{-\pi}^{\pi} [f(x)]^2\,dx.
+\end{aligned}$$
+<span class="ednote">[Ed.: <sup>*</sup>Original omits $dx$ on the first integral $\int_{-\pi}^{\pi}[f(x)]^2\,dx$.]</span>
+Since this is true for all $n \in \mathbb{N}$, then we have
+\[
+  \frac{1}{2}a_0^2 + \sum_{r=1}^{\infty}(a_r^2 + b_r^2) \le \frac{1}{\pi}\int_{-\pi}^{\pi} [f(x)]^2\,dx. 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span></p>
+<div class="thm-box"><strong>Corollary.</strong> If $a_n$ &amp; $b_n$ are Fourier Coefficients of $f$, then
+\[
+  \sum_{n=1}^{\infty}(a_n^2 + b_n^2), \quad \sum_{n=1}^{\infty} a_n^2, \quad \sum_{n=1}^{\infty} b_n^2
+\]
+all are convergent.</div>
+<div class="thm-box"><strong>Note.</strong> Also $\displaystyle\sum_{n=1}^{\infty} a_n$, $\displaystyle\sum_{n=1}^{\infty} b_n$ are convergent.<span class="ednote">[Ed.: Mathematical slip in the original notes: convergence of $\sum a_n^2$ and $\sum b_n^2$ does <em>not</em> imply convergence of $\sum a_n$ or $\sum b_n$ (for example, $a_n = 1/n$). Rather, since $\sum a_n^2$ and $\sum b_n^2$ converge, their $n$-th terms tend to $0$, giving $a_n^2 \to 0, b_n^2 \to 0 \implies a_n \to 0, b_n \to 0$ as $n \to \infty$ (assuming $f^2$ is integrable).]</span>
+\[
+  \therefore\; a_n \to 0, \quad b_n \to 0 \quad \text{as } n \to \infty.
+\]</div>
+        </section><section id="results" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Results</span><a class="sec-link" href="#results" aria-label="Link to this section">#</a></h3>
+          <p>If $f$ is $2\pi$ periodic, then</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $\displaystyle\int_{\alpha}^{\beta} f(x)\,dx = \int_{\alpha+2\pi}^{\beta+2\pi} f(x)\,dx$</li><li><strong>(ii)</strong> $\displaystyle\int_{-\pi}^{\pi} f(x)\,dx = \int_{\alpha}^{\alpha+2\pi} f(x)\,dx$</li><li><strong>(iii)</strong> $\displaystyle\int_{-\pi}^{\pi} f(x)\,dx = \int_{-\pi}^{\pi} f(\gamma + x)\,dx$</li></ol>
+<p>where $\alpha, \beta, \gamma$ are any real number.</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong>
+\[
+  \begin{array}{r@{\;=\;}l@{\qquad\quad|\quad\qquad}l}
+    \displaystyle\int_{\alpha}^{\beta} f(x)\,dx
+    &amp; \displaystyle\int_{\alpha+2\pi}^{\beta+2\pi} f(t - 2\pi)\,dt
+    &amp; \text{Put } x + 2\pi = t \\[6pt]
+    &amp; \displaystyle\int_{\alpha+2\pi}^{\beta+2\pi} f(t)\,dt \quad [\,\because f \text{ is } 2\pi \text{ periodic}\,]
+    &amp; \implies dx = dt \\[12pt]
+    &amp; \displaystyle\int_{\alpha+2\pi}^{\beta+2\pi} f(x)\,dx. &amp;
+  \end{array}
+\]
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 9</span>
+<strong>(ii)</strong>
+\[
+  \int_{\alpha}^{\alpha+2\pi} f(x)\,dx = \int_{\alpha}^{-\pi} f(x)\,dx + \int_{-\pi}^{\pi} f(x)\,dx + \int_{\pi}^{\alpha+2\pi} f(x)\,dx.
+\]
+Now,
+$$\begin{aligned}
+  \int_{\pi}^{\alpha+2\pi} \,dx
+  &amp;= \int_{-\pi}^{\alpha} f(x)\,dx \qquad [\,\text{By (i)}\,] \\
+  &amp;= -\int_{\alpha}^{-\pi} f(x)\,dx.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original omits $f(x)$ in $\int_{\pi}^{\alpha+2\pi} f(x)\,dx$.]</span>
+\[
+  \therefore\; \int_{\alpha}^{\alpha+2\pi} f(x)\,dx = \int_{-\pi}^{\pi} f(x)\,dx.
+\]
+
+<strong>(iii)</strong>
+\[
+  \begin{array}{r@{\;=\;}l@{\qquad\quad|\quad\qquad}l}
+    \displaystyle\int_{-\pi}^{\pi} f(\gamma + x)\,dx
+    &amp; \displaystyle\int_{\gamma-\pi}^{\gamma+\pi} f(t)\,dt
+    &amp; \text{Put } \gamma + x = t \\[6pt]
+    &amp; \displaystyle\int_{-\pi}^{\pi} f(t)\,dt \quad (\text{By (ii)})
+    &amp; \implies dx = dt \\[12pt]
+    &amp; \displaystyle\int_{-\pi}^{\pi} f(x)\,dx. &amp;
+  \end{array}
+\] <span class="qed">□</span></div>
+<p> <strong>#</strong> For a $R$-integrable function $f$,
+\[
+  \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{\sin x}\,dx = \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx \;;\; 0 &lt; a &lt; \pi.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Clearly, $\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right)$ is continuous in $[0, a]$ (Assuming it be zero at zero).
+$$\begin{aligned}
+  &amp;\lim_{n\to\infty} \int_{-\pi}^{\pi} f(x)\left(\frac{1}{\sin x} - \frac{1}{x}\right)\sin nx\,dx = 0 \\
+  \implies &amp;\lim_{n\to\infty} \int_{-\pi}^{\pi} \frac{f(x)\sin nx}{\sin x}\,dx = \lim_{n\to\infty} \int_{-\pi}^{\pi} f(x)\frac{\sin nx}{x}\,dx. 
+\end{aligned}$$
+<span class="ednote">[Ed.: The limits of integration here and in the next line should be $\int_{0}^{a}$ to match the statement (and this invokes the Riemann–Lebesgue theorem proved immediately below). The same result is restated and proved cleanly on pages 11–12.]</span> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> If $f$ is integrable on $[a, b]$, then
+\[
+  \lim_{n\to\infty} \int_{a}^{b} f(x)\cos nx = 0 \quad\text{\&amp;}\quad \lim_{n\to\infty} \int_{a}^{b} f(x)\sin nx = 0.
+\]
+<span class="ednote">[Ed.: Original omits $dx$ in both integrals.]</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $[a, b] \subset [n\pi, (n+2)\pi]$ for some $n \in \mathbb{N}$.<span class="ednote">[Ed.: Notation clash in original notes: $n$ is used both as the fixed integer defining the interval $[n\pi,(n+2)\pi]$ and as the limit variable $n \to \infty$ (also $n \in \mathbb{Z}$ is needed if $a &lt; 0$). Using $k$ for the interval index avoids ambiguity.]</span>
+
+Define $f(x) = 0$ if $x \in [n\pi, (n+2)\pi] - [a, b]$.
+\[
+  \therefore\; \int_{n\pi}^{(n+2)\pi} f(x)\,dx = \int_{a}^{b} f(x)\,dx.
+\]
+$$\begin{aligned}
+  \therefore\; \lim_{n\to\infty} \int_{a}^{b} f(x)\cos nx\,dx
+  &amp;= \lim_{n\to\infty} \int_{a}^{b} f(x)\cos nx\,dx \\
+  &amp;= \lim_{n\to\infty} \int_{n\pi}^{(n+2)\pi} f(x)\cos nx\,dx
+   = \lim_{n\to\infty} \int_{-\pi}^{\pi} f(x)\cos nx\,dx = 0.
+\end{aligned}$$
+<span class="ednote">[Ed.: Extending the modified function $f$ to be $2\pi$-periodic, the last equality follows from $a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\,dx \to 0$ (page 8).]</span>
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 11</span>
+Suppose, $[a, b] \not\subset [n\pi, (n+2)\pi]$ for any $n \in \mathbb{N}$.
+
+Divide the interval $[a, b]$ into a finite number of sub-intervals $[c_{r-1}, c_r]$; $r = 1, 2, \dots, k$ such that $c_0 = a$, $c_k = b$ such that $[c_{r-1}, c_r] \subset [n\pi, (n+2)\pi]$.
+
+So,
+$$\begin{aligned}
+  \lim_{n\to\infty} \int_{a}^{b} f(x)\cos nx\,dx
+  &amp;= \lim_{n\to\infty} \sum_{r=1}^{k} \int_{c_{r-1}}^{c_r} f(x)\cos nx\,dx \\
+  &amp;= \sum_{r=1}^{k} \lim_{n\to\infty} \int_{c_{r-1}}^{c_r} f(x)\cos nx\,dx \\
+  &amp;= 0.
+\end{aligned}$$
+Then proof for $\displaystyle\lim_{n\to\infty} \int_{a}^{b} f(x)\sin nx = 0$ is similar. <span class="qed">□</span></div>
+<p> <strong>#</strong> For a $R$-integrable function $f$,
+\[
+  \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{\sin x}\,dx = \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx \quad \text{for } 0 \le a &lt; \pi.
+\]
+$\implies$ Clearly $\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right)$ is continuous in $[0, a]$. (Assuming zero at the origin)</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span>
+Then, $f(x)\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right)$ is integrable on $[0, a]$.
+$$\begin{aligned}
+  \therefore\;&amp; \lim_{n\to\infty} \int_{0}^{a} f(x)\left(\frac{1}{\sin x} - \frac{1}{x}\right)\sin nx = 0 \\
+  \implies&amp; \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{\sin x}\,dx = \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Theorem.</strong> If $f$ is integrable on $[0, a]$ &amp; monotone in $[0, \delta]$ for $0 &lt; \delta &lt; a$, then
+\[
+  \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx = f(0+)\frac{\pi}{2}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong><u>Case–I:</u></strong> $f(0+) = 0$.
+
+Applying 2nd Mean value theorem, we get
+$$\begin{aligned}
+  \int_{0}^{\delta} f(x)\frac{\sin nx}{x}\,dx
+  &amp;= f(0)\int_{0}^{\delta_1} \frac{\sin nx}{x}\,dx + f(\delta)\int_{\delta_1}^{\delta} \frac{\sin nx}{x}\,dx, \quad \text{where } 0 \le \delta_1 \le \delta. \\
+  &amp;= f(\delta)\int_{\delta_1}^{\delta} \frac{\sin nx}{x}\,dx \\
+  &amp;= f(\delta)\int_{n\delta_1}^{n\delta} \frac{\sin t}{t}\,dt \qquad \quad|\quad\quad \text{Put } nx = t \implies n\,dx = dt.
+\end{aligned}$$
+<span class="ednote">[Ed.: Using $f(0+)$ in place of $f(0)$ (since redefining $f$ at the single point $0$ does not change the integral), the first term vanishes because $f(0+) = 0$.]</span>
+Since $\displaystyle\int_{0}^{\infty} \frac{\sin x}{x}\,dx$ is convergent, then $\exists\, K &gt; 0$ such that
+\[
+  \left|\int_{0}^{X} \frac{\sin x}{x}\,dx\right| \le K \qquad \forall X &gt; 0.
+\]
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+Now,
+$$\begin{aligned}
+  \left|\int_{n\delta_1}^{n\delta} \frac{\sin x}{x}\,dx\right|
+  &amp;= \left|\int_{0}^{n\delta} \frac{\sin x}{x}\,dx - \int_{0}^{n\delta_1} \frac{\sin x}{x}\,dx\right| \\
+  &amp;\le \left|\int_{0}^{n\delta} \frac{\sin x}{x}\,dx\right| + \left|\int_{0}^{n\delta_1} \frac{\sin x}{x}\,dx\right| \\
+  &amp;\le K + K = 2K.
+\end{aligned}$$
+Also, $f(0+) = \displaystyle\lim_{\delta\to 0+} f(\delta) = 0$.
+
+Then $\forall \varepsilon &gt; 0$, $\exists\, \gamma &gt; 0$ such that
+\[
+  |f(\delta)| &lt; \frac{\varepsilon}{4K} \quad \text{for } 0 &lt; \delta &lt; \gamma.
+\]
+\[
+  \therefore\; \left|\int_{0}^{\delta} f(x)\frac{\sin nx}{x}\,dx\right| &lt; \frac{\varepsilon}{4K}\cdot 2K = \frac{\varepsilon}{2} \quad \text{for } 0 &lt; \delta &lt; \gamma.
+\]
+Now,
+\[
+  \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx = \int_{0}^{\delta} f(x)\frac{\sin nx}{x}\,dx + \int_{\delta}^{a} f(x)\frac{\sin nx}{x}\,dx.
+\]
+Since $f$ is integrable on $[\delta, a]$, then
+\[
+  \lim_{n\to\infty} \int_{\delta}^{a} f(x)\frac{\sin nx}{x}\,dx = 0.
+\]
+<span class="ednote">[Ed.: Because $1/x$ is continuous on $[\delta, a]$ ($\delta &gt; 0$), $f(x)/x$ is integrable on $[\delta, a]$, so the Riemann–Lebesgue theorem applies.]</span>
+Then $\forall \varepsilon &gt; 0$, $\exists\, m \in \mathbb{N}$ such that
+\[
+  \left|\int_{\delta}^{a} f(x)\frac{\sin nx}{x}\,dx\right| &lt; \frac{\varepsilon}{2} \qquad \forall n \ge m.
+\]
+
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 14</span>
+Now for $n \ge m$,
+\[
+  \left|\int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx\right| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+\[
+  \therefore\; \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx = 0 = f(0+)\frac{\pi}{2}.
+\]
+
+ 
+ <strong><u>Case–II:</u></strong> $f(0+) \neq 0$.
+
+Since $\displaystyle\lim_{x\to 0+} [f(x) - f(0+)] = 0$, then replacing $f(x)$ by $[f(x) - f(0+)]$, we get
+$$\begin{aligned}
+  &amp;\lim_{n\to\infty} \int_{0}^{a} [f(x) - f(0+)]\frac{\sin nx}{x}\,dx = 0 \\
+  \implies &amp;\lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx
+   = \lim_{n\to\infty} f(0+)\int_{0}^{a} \frac{\sin nx}{x}\,dx \\
+  \implies &amp;\lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx
+   = \lim_{n\to\infty} f(0+)\int_{0}^{na} \frac{\sin t}{t}\,dt \qquad \quad|\quad\quad \text{Put } nx = t \\
+  &amp;\phantom{\lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx}
+   = \lim_{n\to\infty} f(0+)\int_{0}^{na} \frac{\sin x}{x}\,dx \\
+  &amp;\phantom{\lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx}
+   = f(0+)\int_{0}^{\infty} \frac{\sin x}{x}\,dx \\
+  \therefore\;&amp; \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx = \frac{\pi}{2}f(0+). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span></p>
+<div class="thm-box"><strong>Note.</strong> $\displaystyle\lim_{n\to\infty} \int_{0}^{a} f(-x)\frac{\sin nx}{x}\,dx = f(0-)\frac{\pi}{2}$   [ Here we need $f$ to be monotone in $[-\delta, 0]$. ]</div>
+<div class="thm-box"><strong>Note.</strong> <strong>#</strong>
+\[
+  \begin{array}{r@{\;=\;}l@{\qquad\quad|\quad\qquad}l}
+    \displaystyle\lim_{m\to\infty} \int_{0}^{\pi/2} f(2t + \xi)\frac{\sin(2m+1)t}{\sin t}\,dt
+    &amp; \displaystyle\lim_{m\to\infty} \int_{0}^{\pi/2} f(2t + \xi)\frac{\sin(2m+1)t}{t}\,dt
+    &amp; \text{Put } 2m + 1 = n \\[10pt]
+    &amp; \displaystyle\lim_{n\to\infty} \int_{0}^{\pi/2} f(2t + \xi)\frac{\sin nt}{t}\,dt
+    &amp; \text{Put } f(2t + \xi) = g(t) \\[10pt]
+    &amp; \displaystyle\lim_{n\to\infty} \int_{0}^{\pi/2} g(t)\frac{\sin nt}{t}\,dt &amp; \\[10pt]
+    &amp; g(0+)\dfrac{\pi}{2} = f(\xi+)\dfrac{\pi}{2}. &amp;
+  \end{array}
+\]
+
+ 
+ <strong>#</strong>
+\[
+  \lim_{m\to\infty} \int_{0}^{\pi/2} f(-2t + \xi)\frac{\sin(2m+1)t}{\sin t}\,dt = f(\xi-)\frac{\pi}{2}.
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span>
+ <strong>#</strong> $\dfrac{1}{2} + \cos x + \cos 2x + \dots + \cos nx = \dfrac{\sin\left(n+\frac{1}{2}\right)x}{2\sin x/2}$.<span class="ednote">[Ed.: Valid for $x \neq 2k\pi$ ($k \in \mathbb{Z}$), so that $\sin(x/2) \neq 0$.]</span></p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  \sum_{k=1}^{n} 2\sin\frac{x}{2}\cos kx
+  &amp;= \sum_{k=1}^{n}\left[\sin\left\{\left(k + \frac{1}{2}\right)x\right\} - \sin\left\{\left(k - \frac{1}{2}\right)x\right\}\right] \\
+  &amp;= \sin\frac{3}{2}x - \sin\frac{1}{2}x + \sin\frac{5}{2}x - \sin\frac{3}{2}x + \dots + \sin\left(n + \frac{1}{2}\right)x - \sin\left(n - \frac{1}{2}\right)x \\
+  &amp;= \sin\left(n + \frac{1}{2}\right)x - \sin\frac{1}{2}x.
+\end{aligned}$$
+$$\begin{aligned}
+  &amp;\therefore\; \sin\frac{1}{2}x + 2\sin\frac{x}{2}\cos x + 2\sin\frac{x}{2}\cos 2x + \dots + 2\sin\frac{x}{2}\cos nx = \sin\left(n + \frac{1}{2}\right)x \\
+  &amp;\implies \frac{1}{2} + \cos x + \cos 2x + \dots + \cos nx = \frac{\sin\left(n + \frac{1}{2}\right)x}{2\sin\frac{x}{2}}. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Main Theorem).</strong> If $f$ is bounded, periodic of period $2\pi$ and integrable in $[-\pi, \pi]$ &amp; piecewise monotonic in $[-\pi, \pi]$, then
+$$\begin{aligned}
+  \frac{1}{2}a_0 + \sum_{n=1}^{\infty}(a_n \cos n\xi + b_n \sin n\xi)
+  &amp;= \frac{1}{2}\bigl[f(\xi-) + f(\xi+)\bigr] \qquad \text{if } -\pi &lt; \xi &lt; \pi \\
+  &amp;= \frac{1}{2}\bigl[f(\pi-) + f(-\pi+)\bigr] \qquad \text{if } \xi = +\pi,
+\end{aligned}$$
+<span class="ednote">[Ed.: Also holds for $\xi = -\pi$ by $2\pi$-periodicity, as shown on page 18.]</span>
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 17</span>
+where $a_n, b_n$ are Fourier coefficients of $f$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\dfrac{1}{2}a_0 + \displaystyle\sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx)$ be the Fourier series of $f$.
+
+The $m$th partial sum at the point $\xi$,
+$$\begin{aligned}
+  S_m &amp;= \frac{1}{2}a_0 + \sum_{n=1}^{m}(a_n \cos n\xi + b_n \sin n\xi) \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx + \sum_{n=1}^{m}\frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\bigl[\cos nx \cos n\xi + \sin nx \sin n\xi\bigr]\,dx \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx + \frac{1}{\pi}\sum_{n=1}^{m}\int_{-\pi}^{\pi} f(x)\cos\{n(x - \xi)\}\,dx \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\left[1 + 2\sum_{n=1}^{m}\cos n(x - \xi)\right]dx \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi-\xi}^{\pi-\xi} f(\xi + t)\left[1 + 2\sum_{n=1}^{m}\cos nt\right]dt \qquad \quad|\quad\quad \text{Put } x - \xi = t \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x + \xi)\left[1 + 2\sum_{n=1}^{m}\cos nx\right]dx \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x + \xi)\frac{\sin\left(m + \frac{1}{2}\right)x}{\sin x/2}\,dx \qquad \left[\,\because \int_{-\pi}^{\pi} f(x)\,dx = \int_{\alpha}^{\alpha+2\pi} f(x)\,dx\,\right] \\
+      &amp;= \frac{1}{2\pi}\int_{-\pi}^{0} f(x + \xi)\frac{\sin\left(m + \frac{1}{2}\right)x}{\sin x/2}\,dx + \frac{1}{2\pi}\int_{0}^{\pi} f(x + \xi)\frac{\sin\left(m + \frac{1}{2}\right)x}{\sin x/2}\,dx \\
+      &amp;= \frac{1}{\pi}\int_{0}^{\pi/2} f(-2t + \xi)\frac{\sin(2m+1)t}{\sin t}\,dt + \frac{1}{\pi}\int_{0}^{\pi/2} f(2t + \xi)\frac{\sin(2m+1)t}{\sin t}\,dt.
+\end{aligned}$$
+<span class="ednote">[Ed.: Obtained by substituting $x = -2t$ in the first integral and $x = 2t$ in the second integral.]</span>
+<span class="src-page" title="Page in the handwritten or printed original">p. 18</span>
+Taking limit as $m \to \infty$, we get
+$$\begin{aligned}
+  \lim_{m\to\infty} S_m
+  &amp;= \frac{1}{\pi}\left[f(\xi-)\frac{\pi}{2}\right] + \frac{1}{\pi}\left[f(\xi+)\frac{\pi}{2}\right] \\
+  &amp;= \frac{1}{2}\bigl[f(\xi-) + f(\xi+)\bigr].
+\end{aligned}$$
+\[
+  \therefore\; \frac{1}{2}a_0 + \sum_{n=1}^{\infty}(a_n \cos n\xi + b_n \sin n\xi) = \frac{1}{2}\bigl[f(\xi-) + f(\xi+)\bigr] \quad \text{for } -\pi &lt; \xi &lt; \pi.
+\]
+By the periodicity of $f$, putting $\xi = \pm\pi$, we get
+\[
+  \lim_{m\to\infty} [S_m(\pi) \text{ or } S_m(-\pi)] = \frac{1}{2}\bigl[f(\pi-) + f(-\pi+)\bigr]. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> At a point $\xi$ of continuity of $f$, the sum of the Fourier Series of $f$,
+$$\begin{aligned}
+  \frac{1}{2}a_0 + \sum_{n=1}^{\infty}(a_n \cos n\xi + b_n \sin n\xi)
+  &amp;= \frac{1}{2}\bigl[f(\xi-) + f(\xi+)\bigr] \\
+  &amp;= \frac{1}{2}\bigl[f(\xi) + f(\xi)\bigr] \\
+  &amp;= f(\xi).
+\end{aligned}$$
+That is, the Fourier series of $f$ converges to $f(\xi)$.</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span></p>
+        </section><section id="example" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Example</span><a class="sec-link" href="#example" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> <strong>Q)</strong> Find the Fourier series of $f$ with period $2\pi$ defined as follows:
+\[
+  f(x) = \begin{cases} 0 \;; &amp; -\pi &lt; x &lt; 0 \\ 1 \;; &amp; 0 \le x \le \pi \end{cases}
+\]
+What is the sum of the series at $x = 0$.
+
+ 
+ $\Rightarrow$
+$$\begin{aligned}
+  a_0 &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\,dx \\
+      &amp;= \frac{1}{\pi}\int_{0}^{\pi} 1\cdot dx = \frac{1}{\pi}(\pi - 0) = 1.
+\end{aligned}$$
+$$\begin{aligned}
+  a_n &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} 0\cdot \cos nx\,dx + \int_{0}^{\pi} 1\cdot \cos nx\,dx\right] \\
+      &amp;= \frac{1}{\pi}\left[\frac{\sin nx}{n}\right]_{0}^{\pi} = 0.
+\end{aligned}$$
+$$\begin{aligned}
+  b_n &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} 0\cdot \sin nx\,dx + \int_{0}^{\pi} \sin nx\,dx\right] \\
+      &amp;= \frac{1}{\pi}\left[\frac{\cos nx}{n}\right]_{\pi}^{0} \\
+      &amp;= \frac{1}{n\pi}\bigl[1 - (-1)^n\bigr].
+\end{aligned}$$
+Fourier series of $f \implies \dfrac{1}{2} + \displaystyle\sum_{n=1}^{\infty}\left\{\frac{1}{n\pi}\bigl(1 - (-1)^n\bigr)\right\}\sin nx$.
+
+The function $f$ is piecewise monotonic, bounded and integrable on $[-\pi, \pi]$. Then the sum of the series at $x = 0$ is
+\[
+  \frac{1}{2}\bigl[f(0-) + f(0+)\bigr] = \frac{1}{2}\bigl[0 + 1\bigr] = \frac{1}{2}.
+\]</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span></p>
+<div class="thm-box"><strong>Example.</strong> <strong>Q)</strong> Find the Fourier series of $f$ with period $2\pi$ defined as follows:
+\[
+  f(x) = \begin{cases} -1 \;; &amp; -\pi &lt; x &lt; 0 \\ 1 \;; &amp; 0 \le x \le \pi \end{cases}
+\]
+Also calculates the sum of the series at $x = 0$, $x = \dfrac{\pi}{2}$.
+
+ 
+ $\Rightarrow$
+$$\begin{aligned}
+  a_0 &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} f(x)\,dx + \int_{0}^{\pi} f(x)\,dx\right] \\
+      &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} -dx + \int_{0}^{\pi} dx\right] \\
+      &amp;= \frac{1}{\pi}\bigl[(-\pi - 0) + (\pi - 0)\bigr] = 0.
+\end{aligned}$$
+<span class="ednote">[Ed.: Minor notation slip in intermediate evaluation: $\int_{-\pi}^{0}(-dx) = [-x]_{-\pi}^{0} = 0 - \pi = -\pi$, giving the same result $0$.]</span>
+$$\begin{aligned}
+  a_n &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} -\cos nx\,dx + \int_{0}^{\pi} \cos nx\,dx\right] \\
+      &amp;= \frac{1}{\pi}\left[\left(\frac{\sin nx}{n}\right)_{0}^{-\pi} + \left(\frac{\sin nx}{n}\right)_{0}^{\pi}\right] \\
+      &amp;= 0.
+\end{aligned}$$
+$$\begin{aligned}
+  b_n &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} -\sin nx\,dx + \int_{0}^{\pi} \sin nx\,dx\right] \\
+      &amp;= \frac{1}{\pi}\left[\left(\frac{\cos nx}{n}\right)_{-\pi}^{0} + \left(\frac{\cos nx}{n}\right)_{\pi}^{0}\right] \\
+      &amp;= \frac{1}{n\pi}\bigl[1 - (-1)^n + 1 - (-1)^n\bigr] \\
+      &amp;= \frac{1}{n\pi}\bigl[2 - 2\cdot(-1)^n\bigr] \\
+      &amp;= \frac{2}{n\pi}\bigl[1 - (-1)^n\bigr].
+\end{aligned}$$
+<span class="src-page" title="Page in the handwritten or printed original">p. 21</span>
+Fourier series of $f \implies$
+$$\begin{aligned}
+  &amp;\sum_{n=1}^{\infty} \frac{2}{n\pi}\bigl[1 - (-1)^n\bigr]\sin nx \\
+  &amp;= \frac{4}{\pi}\left[\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right].
+\end{aligned}$$
+The function $f$ is piecewise monotonic, bounded and integrable on $[-\pi, \pi]$.
+
+At $x = \dfrac{\pi}{2}$, a point of continuity of $f$, the sum of the series is
+\[
+  f\!\left(\frac{\pi}{2}\right) = 1.
+\]
+At $x = 0$, the sum of the series is
+\[
+  \frac{1}{2}\bigl[f(0-) + f(0+)\bigr] = \frac{1}{2}(-1 + 1) = 0.
+\]</div>
+        </section>

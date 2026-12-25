@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Numerical Differentiation · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Numerical Differentiation: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Principle of Numerical Differentiation:, Errors in computing derivatives:, Numerical differentiation based on Newton&#x27;s forward interpolation:, Error estimate:, Numerical Differentiation b">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/numerical-differentiation-sem-v-cbcs/">
+<meta property="og:title" content="Numerical Differentiation · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Numerical Differentiation: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Principle of Numerical Differentiation:, Errors in computing derivatives:, Numerical differentiation based on Newton&#x27;s forward interpolation:, Error estimate:, Numerical Differentiation b">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/numerical-differentiation-sem-v-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Numerical Differentiation · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Numerical Differentiation", "url": "https://vbmath.pages.dev/notes/numerical-differentiation-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Numerical analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="numerical-differentiation-sem-v-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=5">B.Sc. CBCS · Semester V</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(6)</span></summary><ol><li class="toc-l3"><a href="#underline-principle-of-numerical-differentiation"><span class="toc-num">1</span><span><u>Principle of Numerical Differentiation:</u></span></a></li><li class="toc-l3"><a href="#errors-in-computing-derivatives"><span class="toc-num">2</span><span>Errors in computing derivatives:</span></a></li><li class="toc-l3"><a href="#underline-numerical-differentiation-based-on-newton-s-forward-interpolation"><span class="toc-num">3</span><span><u>Numerical differentiation based on Newton's forward interpolation:</u></span></a></li><li class="toc-l3"><a href="#underline-error-estimate"><span class="toc-num">4</span><span><u>Error estimate:</u></span></a></li><li class="toc-l3"><a href="#underline-numerical-differentiation-based-on-newton-s-backward-interpolation"><span class="toc-num">5</span><span><u>Numerical Differentiation based on Newton's Backward interpolation:</u></span></a></li><li class="toc-l3"><a href="#underline-error-estimate-2"><span class="toc-num">6</span><span><u>Error estimate:</u></span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester V · Numerical analysis</div>
+<h1>Numerical Differentiation</h1>
+<p class="note-meta">6 sections · about 4 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1v3I-b8eOH6PiUIBDa33UqBhuXBeOCY3g/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma16">MJMA16 · Numerical Analysis</a></div></div>
+</header>
+<div class="note-body">
+<section id="underline-principle-of-numerical-differentiation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1</span> <span class="sec-title"><u>Principle of Numerical Differentiation:</u></span><a class="sec-link" href="#underline-principle-of-numerical-differentiation" aria-label="Link to this section">#</a></h3>
+          <p><u>Numerical Differentiation</u></p>
+<ol class="note-list"><li>Why we need to study numerical differentiation?</li><li>What is numerical differentiation?</li><li>What is the main application of numerical differentiation?</li></ol>
+<p> <strong>(2)</strong> The process of finding approximate numerical value of the derivative of a function at some value of $x$ when $f(x)$ is not known explicitly but is known only for a set of arguments or nodes.<span class="ednote">[Ed.: Preceded by a crossed-out phrase resembling “Numerical differentiation”.]</span></p>
+<p> <strong>(3)</strong> It plays an important role in the numerical solution of ordinary differential equation.</p>
+<p>$$\begin{aligned}
+    f(x) &amp;= \phi_n(x) + R_{n+1}(x) \\
+    f'(x) &amp;= \phi_n'(x) + R_{n+1}'(x) \\
+          &amp;\;\;\vdots \\
+    f^{(p)}(x) &amp;= \phi_n^{(p)}(x) + R_{n+1}^{(p)}(x).
+\end{aligned}$$
+<span class="ednote">[Ed.: Page 1 uses derivative order $(p)$; Page 2 switches to $(r)$.]</span></p>
+<p> 
+  Fit a suitable interpolating polynomial to the given set of values of the function and then differentiate as many times as we desire.<span class="ednote">[Ed.: The word “interpolating” is inserted above “polynomial” with a caret in the original.]</span></p>
+<p> 
+  Let $f(x)$ be known for the arguments $x_i\;(i = 0, 1, 2, \dots, n)$. Now our aim is to find $f'$, $f''$, $f'''$, $\dots$ for an arbitrary values of $x$ in terms of known value of $f(x)$ at $x = x_i\;;\; i = 0, 1, \dots, n$.</p>
+<p> 
+  Let $\phi_n(x)$ approximates $f(x)$ at $x = x_i\;(i = 0, 1, \dots, n)$. Then
+$$\begin{aligned}
+    f(x) &amp;= \phi_n(x) + R_{n+1}(x) \\
+    f'(x) &amp;= \phi_n'(x) + R_{n+1}'(x) \\
+          &amp;\;\;\vdots
+\end{aligned}$$
+In general,
+\[
+    f^{(r)}(x) = \phi_n^{(r)}(x) + R_{n+1}^{(r)}(x)
+\]
+$$\begin{aligned}
+    f(x) &amp;\simeq \phi_n(x) \\
+         &amp;\;\;\vdots \\
+    f^{(r)}(x) &amp;\simeq \phi_n^{(r)}(x).
+\end{aligned}$$</p>
+        </section><section id="errors-in-computing-derivatives" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Errors in computing derivatives:</span><a class="sec-link" href="#errors-in-computing-derivatives" aria-label="Link to this section">#</a></h3>
+          <p>\[
+    R_{n+1}(x) = \frac{\Omega(x)\, f^{(n+1)}(\xi)}{(n+1)!}\,; \qquad \min\{x, x_0, \dots, x_n\} &lt; \xi &lt; \max\{x, x_0, \dots, x_n\}.
+\]
+<span class="ednote">[Ed.: A circled and crossed-out margin note on Page 2 reads: $\Delta^{n+1} f(x) = h^n f^{(n+1)}(x) + O(h^n)$ (the exact standard relation is $\Delta^{n+1} f(x) = h^{n+1} f^{(n+1)}(x) + O(h^{n+2})$).]</span></p>
+<p>\[
+    R_{n+1}(x) = \Omega'(x)\frac{f^{(n+1)}(\xi)}{(n+1)!} + \Omega(x)\frac{f^{(n+2)}(\xi)}{(n+1)!}\,\xi'(x).
+\]
+<span class="ednote">[Ed.: Original omits the prime on the left-hand side; it should read $R_{n+1}'(x)$.]</span></p>
+<p> <span class="ednote">[Ed.: A circled and crossed-out passage beneath the equation repeats the sentence given cleanly below: “$\xi$ is an arbitrary function of $x$, then bound for derivative is not known to us. So we find the error in interpolating nodes.”]</span></p>
+<p>\[
+    R_{n+1}'(x_i) = \Omega'(x_i)\frac{f^{(n+1)}(\xi_i)}{(n+1)!}
+\]
+where $\min\{x_0, \dots, x_n\} &lt; \xi_i &lt; \max\{x_0, \dots, x_n\}$.</p>
+<p> 
+  $\xi(x)$ is an arbitrary function of $x$ &amp; bound for its derivative is not known to us. So we find the error in interpolating nodes.</p>
+        </section><section id="underline-numerical-differentiation-based-on-newton-s-forward-interpolation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3</span> <span class="sec-title"><u>Numerical differentiation based on Newton's forward interpolation:</u></span><a class="sec-link" href="#underline-numerical-differentiation-based-on-newton-s-forward-interpolation" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    y = f(x) \simeq \phi_n(x) = y_0 + u\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \dots + \frac{u(u-1)\cdots(u-\overline{n-1})}{n!}\Delta^n y_0
+\]
+where $u = \dfrac{x - x_0}{h}$, $x_i = x_0 + ih$ $(i = 1, 2, \dots, n)$.<span class="ednote">[Ed.: The index starts at $i=1$ in the original; $i=0$ corresponds to $x_0$.]</span></p>
+<p>$$\begin{aligned}
+    \frac{dy}{dx} = f'(x) \simeq \phi_n(x) &amp;= u'\Delta y_0 + \frac{(u-1)u'}{2!}\Delta^2 y_0 + \frac{u\cdot u'}{2!}\Delta^2 y_0 \\
+    &amp;\quad + \dots + \Big[(u-1)\cdots(u-n+1) + u(u-2)\cdots(u-n+1) \\
+    &amp;\qquad\qquad + \dots + u(u-1)\cdots(u-\overline{n-2})\Big]\frac{\Delta^n y_0}{n!}\,u'.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $\phi_n(x)$ instead of $\phi_n'(x)$ on the left-hand side. A small crossed-out margin scratch on the left reads $x = a\cos\theta = -a\sin\theta\,\frac{d\theta}{dx}$.]</span></p>
+<p>$$\begin{aligned}
+    &amp;= \frac{1}{h}\left[\Delta y_0 + \frac{2u-1}{2!}\Delta^2 y_0 + \frac{3u^2 - 6u + 2}{3!}\Delta^3 y_0 + \dots\right].
+\end{aligned}$$</p>
+<p>\[
+    \frac{d^2 y}{dx^2} = \frac{1}{h^2}\left[\Delta^2 y_0 + (u-1)\Delta^3 y_0 + \frac{6u^2 - 18u + 11}{12}\Delta^4 y_0 + \dots\right]
+\]</p>
+<p>\[
+    \left.\frac{dy}{dx}\right|_{x=x_0} = \left.\frac{dy}{dx}\right|_{u=0}
+\]
+\[
+    \left.\frac{d^2 y}{dx^2}\right|_{x=x_0} = \left.\frac{dy}{dx}\right|_{u=0}.
+\] <span class="ednote ednote-block">[Ed.: Original writes $\left.\frac{dy}{dx}\right|_{u=0}$ on the RHS; it should be $\left.\frac{d^2 y}{dx^2}\right|_{u=0}$.]</span></p>
+        </section><section id="underline-error-estimate" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4</span> <span class="sec-title"><u>Error estimate:</u></span><a class="sec-link" href="#underline-error-estimate" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    R_{n+1}(x) = \frac{u(u-1)\cdots(u-n)}{(n+1)!}\,h^{n+1}\,f^{(n+1)}(\xi)
+\]
+\[
+    \min\{x, x_0, \dots, x_n\} &lt; \xi &lt; \max\{x, x_0, \dots, x_n\}
+\]</p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x) &amp;= \frac{h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)\,\frac{d}{du}\bigl[u(u-1)\cdots(u-n)\bigr]\cdot\frac{1}{h} \\
+    &amp;\quad + \frac{h^{n+1}}{(n+1)}\,u(u-1)\cdots(u-n)\,h^{n+1}\,f^{(n+2)}(\xi)\,\xi'(x).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits the factorial in $(n+1)!$ and writes $h^{n+1}$ twice in the second term.]</span></p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x_0) &amp;= \frac{h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)\left[\frac{d}{du}\bigl(u(u-1)\cdots(u-n)\bigr)\right]_{u=0} \times \frac{1}{h} \\
+    &amp;= \frac{(-1)^n\,h^n \times f^{(n+1)}(\xi)}{(n+1)} \\
+    &amp;= \frac{(-1)^n\,\Delta^{n+1} f(\xi)}{(n+1)h} \\
+    &amp;= \frac{(-1)^n\,\Delta^{n+1} y_0}{(n+1)h}.
+\end{aligned}$$</p>
+        </section><section id="underline-numerical-differentiation-based-on-newton-s-backward-interpolation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5</span> <span class="sec-title"><u>Numerical Differentiation based on Newton's Backward interpolation:</u></span><a class="sec-link" href="#underline-numerical-differentiation-based-on-newton-s-backward-interpolation" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    y = f(x) \simeq \phi_n(x) = y_n + u\nabla y_n + \frac{u(u+1)}{2!}\nabla^2 y_n + \frac{u(u+1)(u+2)}{3!} + \dots + \frac{u(u+1)\cdots(u+\overline{n-1})}{n!}\nabla^n y_n
+\]
+<span class="ednote">[Ed.: Original omits the factor $\nabla^3 y_n$ after $\frac{u(u+1)(u+2)}{3!}$ and writes $i=1,2,\dots,n$ below instead of $i=0,1,\dots,n$.]</span>
+where $u = \dfrac{x - x_n}{h}$, $x_i = x_0 + ih$ $(i = 1, 2, \dots, n)$.</p>
+<p>\[
+    \frac{dy}{dx} = f'(x) \simeq \phi_n'(x) = \frac{1}{h}\left[\nabla y_n + \frac{2u+1}{2!}\nabla^2 y_n + \frac{3u^2 + 6u + 2}{3!}\nabla^3 y_n + \dots\right]
+\]</p>
+<p>\[
+    \frac{d^2 y}{dx^2} = f''(x) \simeq \phi_n''(x) = \frac{1}{h^2}\left[\nabla^2 y_n + (u+1)\nabla^3 y_n + \dots\right]
+\]</p>
+<p>\[
+    \left.\frac{dy}{dx}\right|_{x=x_n} = \left.\frac{dy}{dx}\right|_{u=0}
+\]
+\[
+    \left.\frac{d^2 y}{dx^2}\right|_{x=x_n} = \left.\frac{dy}{dx}\right|_{u=0}.
+\] <span class="ednote ednote-block">[Ed.: Original writes $\left.\frac{dy}{dx}\right|_{u=0}$ on the RHS; it should be $\left.\frac{d^2 y}{dx^2}\right|_{u=0}$.]</span></p>
+        </section><section id="underline-error-estimate-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6</span> <span class="sec-title"><u>Error estimate:</u></span><a class="sec-link" href="#underline-error-estimate-2" aria-label="Link to this section">#</a></h3>
+          
+<p>\[
+    R_{n+1}(x) = \frac{u(u+1)\cdots(u+n)\,h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)
+\]
+where $\min\{x, x_0, \dots, x_n\} &lt; \xi &lt; \max\{x, x_0, \dots, x_n\}$.</p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x) &amp;= \frac{h^{n+1}}{(n+1)!}\,f^{(n+1)}(\xi)\,\frac{d}{du}\bigl[u(u+1)\cdots(u+n)\bigr]\cdot\frac{1}{h} \\
+    &amp;\quad + \frac{f^{(n+2)}(\xi)}{(n+1)!}\,\xi'(x)\,u(u+1)\cdots(u+n)\cdot h^{n+1}
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+    R_{n+1}'(x_n) &amp;= \frac{h^{n+1}}{h\cdot(n+1)!}\,f^{(n+1)}(\xi)\left.\frac{d}{du}\bigl[u(u+1)\cdots(u+n)\bigr]\right|_{u=0} \\
+    &amp;= \frac{h^n}{(n+1)!}\,f^{(n+1)}(\xi)\cdot n! \\
+    &amp;= \frac{h^n}{(n+1)}\cdot\frac{\nabla^n f(\xi)}{h^{n+1}} \\
+    &amp;= \frac{\nabla^n y_n}{(n+1)h}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $\nabla^n f(\xi)$ and $\nabla^n y_n$ in the last two lines; mathematically these should be $\nabla^{n+1} f(\xi)$ and $\nabla^{n+1} y_n$.]</span></p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

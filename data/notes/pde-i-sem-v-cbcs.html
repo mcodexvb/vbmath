@@ -1,0 +1,661 @@
+<section id="formulation-of-partial-differential-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Formulation of Partial Differential Equations</span><a class="sec-link" href="#formulation-of-partial-differential-equations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="linear-pdes-of-order-one" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Linear PDEs of Order One</span><a class="sec-link" href="#linear-pdes-of-order-one" aria-label="Link to this section">#</a></h3>
+          <p>Categories of first-order PDEs:</p>
+<ul class="note-list"><li><strong>Linear</strong></li><li><strong>Semi-linear</strong></li><li><strong>Quasi-linear</strong></li><li><strong>Non-linear</strong></li></ul>
+<div class="thm-box"><strong>Remark.</strong> If the number of arbitrary constants and the number of independent variables are the same, the order of the resulting PDE will be $1$.</div>
+<div class="thm-box"><strong>Example.</strong> Eliminate the arbitrary constants $a, b$ from $ax + by + z = 2023$.</div>
+<p><strong>Solution.</strong> Differentiating partially with respect to $x$ and $y$:
+\[
+  a + \frac{\partial z}{\partial x} = 0 \implies a = -\frac{\partial z}{\partial x} = -p,
+  \qquad
+  b + \frac{\partial z}{\partial y} = 0 \implies b = -\frac{\partial z}{\partial y} = -q.
+\]
+Substituting $a$ and $b$ into the given relation:
+\[
+  (-p)x + (-q)y + z = 2023 \implies px + qy = z - 2023.
+\]</p>
+        </section><section id="eliminating-arbitrary-constants-and-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Eliminating Arbitrary Constants and Functions</span><a class="sec-link" href="#eliminating-arbitrary-constants-and-functions" aria-label="Link to this section">#</a></h3>
+          <p>Form a partial differential equation by eliminating arbitrary constants or arbitrary functions from the following:</p>
+<div class="thm-box"><strong>Problem.</strong> $z = y^2 + 2f\!\left(\dfrac{1}{x} + \log_e y\right)$.</div>
+<p><strong>Solution.</strong> Differentiating partially with respect to $x$ and $y$:
+$$\begin{aligned}
+  \frac{\partial z}{\partial x} &amp;= 0 + 2f'\!\left(\frac{1}{x} + \log y\right)\left(-\frac{1}{x^2}\right)
+  \implies -p x^2 = 2f'\!\left(\frac{1}{x} + \log y\right),  \\
+  \frac{\partial z}{\partial y} &amp;= 2y + 2f'\!\left(\frac{1}{x} + \log y\right)\left(\frac{1}{y}\right)
+  \implies yq - 2y^2 = 2f'\!\left(\frac{1}{x} + \log y\right). 
+\end{aligned}$$
+From <span class="eqref">(f1 1)</span> and <span class="eqref">(f1 2)</span>:
+\[
+  -px^2 = qy - 2y^2 \implies px^2 + qy = 2y^2.
+\]
+This is of the general first-order quasi-linear form
+\[
+  \boxed{pP + qQ = R}
+\]
+where $P, Q, R$ are functions of $x, y, z$.</p>
+<div class="thm-box"><strong>Problem.</strong> $ax^2 + by^2 + z^2 = 1$.</div>
+<p><strong>Solution.</strong> Differentiating partially with respect to $x$ and $y$:
+\[
+  2ax + 2z\frac{\partial z}{\partial x} = 0 \implies a = -\frac{zp}{x},
+  \qquad
+  2by + 2z\frac{\partial z}{\partial y} = 0 \implies b = -\frac{zq}{y}.
+\]
+Substituting into the given equation:
+\[
+  -\frac{zp}{x} x^2 - \frac{zq}{y} y^2 + z^2 = 1 \implies z(px + qy) = z^2 - 1,
+\]
+which is a <em>first-order quasi-linear PDE</em>.</p>
+<div class="thm-box"><strong>Problem.</strong> $z = f\!\left(\dfrac{xy}{z}\right)$.</div>
+<p><strong>Solution.</strong> Differentiating partially with respect to $x$ and $y$:
+$$\begin{aligned}
+  p &amp;= \frac{\partial z}{\partial x} = f'\!\left(\frac{xy}{z}\right)\left(\frac{y}{z} - \frac{xy}{z^2}p\right),  \\
+  q &amp;= \frac{\partial z}{\partial y} = f'\!\left(\frac{xy}{z}\right)\left(\frac{x}{z} - \frac{xy}{z^2}q\right). 
+\end{aligned}$$
+Dividing <span class="eqref">(f3 1)</span> by <span class="eqref">(f3 2)</span>:
+\[
+  \frac{p}{q} = \frac{\dfrac{y}{z} - \dfrac{xy}{z^2}p}{\dfrac{x}{z} - \dfrac{xy}{z^2}q}
+              = \frac{yz - xyp}{xz - xyq}
+  \implies pxz - xypq = qyz - xypq
+  \implies z(px - qy) = 0,
+\]
+which is a <em>first-order quasi-linear PDE</em>.</p>
+<div class="thm-box"><strong>Problem.</strong> $z = (x + a)(y + b)$.</div>
+<p><strong>Solution.</strong>
+\[
+  p = \frac{\partial z}{\partial x} = y + b \implies b = p - y,
+  \qquad
+  q = \frac{\partial z}{\partial y} = x + a \implies a = q - x.
+\]
+Substituting into $z = (x + a)(y + b)$ gives $z = pq$, which is a <em>first-order non-linear PDE</em>.</p>
+<div class="thm-box"><strong>Problem.</strong> $2z = (ax + y)^2 + b$.</div>
+<p><strong>Solution.</strong> Differentiating partially with respect to $x$ and $y$:
+$$\begin{aligned}
+  2\frac{\partial z}{\partial x} &amp;= 2(ax + y)a \implies 2p = 2(ax + y)a \implies p = a^2 x + ay, \\
+  2\frac{\partial z}{\partial y} &amp;= 2(ax + y) \implies 2q = 2(ax + y) \implies a = \frac{q - y}{x}.
+\end{aligned}$$
+Substituting $a$ into the first equation:
+\[
+  p = \left(\frac{q - y}{x}\right)^2 x + \left(\frac{q - y}{x}\right) y
+  \implies px = q^2 - 2qy + y^2 + qy - y^2
+  \implies px = q^2 - qy,
+\]
+which is a <em>first-order non-linear PDE</em>.</p>
+<div class="thm-box"><strong>Problem.</strong> $z = xy + f(x^2 + y^2)$.</div>
+<p><strong>Solution.</strong>
+$$\begin{aligned}
+  p &amp;= \frac{\partial z}{\partial x} = y + f'(x^2 + y^2)\cdot 2x \implies f'(x^2 + y^2) = \frac{p - y}{2x}, \\
+  q &amp;= \frac{\partial z}{\partial y} = x + f'(x^2 + y^2)\cdot 2y \implies f'(x^2 + y^2) = \frac{q - x}{2y}.
+\end{aligned}$$
+Equating the two expressions for $f'(x^2 + y^2)$:
+\[
+  \frac{p - y}{2x} = \frac{q - x}{2y} \implies py - y^2 = qx - x^2 \implies py - qx = y^2 - x^2,
+\]
+which is a <em>first-order linear PDE</em>.</p>
+<div class="thm-box"><strong>Problem.</strong> Form a partial differential equation by eliminating $a, b, c$ from
+$$
+  \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1.
+$$</div>
+<p><strong>Solution.</strong> Differentiating <span class="eqref">(ellip)</span> partially with respect to $x$:
+$$\begin{aligned}
+  \frac{2x}{a^2} + \frac{2z}{c^2}\frac{\partial z}{\partial x} = 0
+  &amp;\implies \frac{c^2}{a^2} = -\frac{zp}{x} \implies c^2 x + a^2 z \frac{\partial z}{\partial x} = 0.
+\end{aligned}$$
+Differentiating again with respect to $x$:
+$$\begin{aligned}
+  c^2 + a^2\left(\frac{\partial z}{\partial x}\right)^2 + a^2 z \frac{\partial^2 z}{\partial x^2} = 0
+  &amp;\implies \frac{c^2}{a^2} + \left(\frac{\partial z}{\partial x}\right)^2 + z \frac{\partial^2 z}{\partial x^2} = 0 \\
+  &amp;\implies -\frac{z}{x}\frac{\partial z}{\partial x} + \left(\frac{\partial z}{\partial x}\right)^2 + z\frac{\partial^2 z}{\partial x^2} = 0 \\
+  &amp;\implies z\frac{\partial^2 z}{\partial x^2} + \left(\frac{\partial z}{\partial x}\right)^2 - \frac{z}{x}\frac{\partial z}{\partial x} = 0.
+\end{aligned}$$
+Similarly, differentiating <span class="eqref">(ellip)</span> partially with respect to $y$ twice:
+$$\begin{aligned}
+  \frac{2y}{b^2} + \frac{2zq}{c^2} = 0 &amp;\implies \frac{c^2}{b^2} = -\frac{zq}{y} \implies c^2 y + b^2 z\frac{\partial z}{\partial y} = 0 \\
+  &amp;\implies c^2 + b^2\left(\frac{\partial z}{\partial y}\right)^2 + b^2 z\frac{\partial^2 z}{\partial y^2} = 0 \\
+  &amp;\implies -\frac{z}{y}\frac{\partial z}{\partial y} + \left(\frac{\partial z}{\partial y}\right)^2 + z\frac{\partial^2 z}{\partial y^2} = 0 \\
+  &amp;\implies z\frac{\partial^2 z}{\partial y^2} + \left(\frac{\partial z}{\partial y}\right)^2 - \frac{z}{y}\frac{\partial z}{\partial y} = 0.
+\end{aligned}$$</p>
+        </section><section id="formulation-of-pde-by-eliminating-an-arbitrary-function-texorpdfstring-fuv0" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Formulation of PDE by Eliminating an Arbitrary Function $F(u, v) = 0$</span><a class="sec-link" href="#formulation-of-pde-by-eliminating-an-arbitrary-function-texorpdfstring-fuv0" aria-label="Link to this section">#</a></h3>
+          <p>F(u, v) = 0</p>
+<p>For a relation $F(u, v) = 0$ (or $v = f(u)$, $u = \phi(v)$), the resulting first-order quasi-linear PDE is
+\[
+  p P(x, y, z) + q Q(x, y, z) = R(x, y, z),
+\]
+where
+\[
+  P = \frac{\partial(u, v)}{\partial(y, z)} = \begin{vmatrix} \dfrac{\partial u}{\partial y} &amp; \dfrac{\partial v}{\partial y} \\[8pt] \dfrac{\partial u}{\partial z} &amp; \dfrac{\partial v}{\partial z} \end{vmatrix},
+  \qquad
+  Q = \frac{\partial(u, v)}{\partial(z, x)} = \begin{vmatrix} \dfrac{\partial u}{\partial z} &amp; \dfrac{\partial v}{\partial z} \\[8pt] \dfrac{\partial u}{\partial x} &amp; \dfrac{\partial v}{\partial x} \end{vmatrix},
+  \qquad
+  R = \frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} \dfrac{\partial u}{\partial x} &amp; \dfrac{\partial v}{\partial x} \\[8pt] \dfrac{\partial u}{\partial y} &amp; \dfrac{\partial v}{\partial y} \end{vmatrix}.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Form the PDE by eliminating the arbitrary function $\phi$ from:
+
+
+<ol class="note-list"><li>$\phi(x^2 + y^2 + z^2,\, z^2 - 2xy) = 0$,</li><li>$\phi(x^2 + 2yz,\, y^2 + 2zx) = 0$.</li></ol></div>
+<p><strong>Solution (i).</strong> Here $\phi(u, v) = 0$ where $u = x^2 + y^2 + z^2$ and $v = z^2 - 2xy$. The required PDE is $pP + qQ = R$, where:
+$$\begin{aligned}
+  P &amp;= \begin{vmatrix} \dfrac{\partial u}{\partial y} &amp; \dfrac{\partial v}{\partial y} \\[6pt] \dfrac{\partial u}{\partial z} &amp; \dfrac{\partial v}{\partial z} \end{vmatrix}
+     = \begin{vmatrix} 2y &amp; -2x \\ 2z &amp; 2z \end{vmatrix}
+     = 4yz + 4zx = 4z(x + y), \\
+  Q &amp;= \begin{vmatrix} \dfrac{\partial u}{\partial z} &amp; \dfrac{\partial v}{\partial z} \\[6pt] \dfrac{\partial u}{\partial x} &amp; \dfrac{\partial v}{\partial x} \end{vmatrix}
+     = \begin{vmatrix} 2z &amp; 2z \\ 2x &amp; -2y \end{vmatrix}
+     = 2z(-2y) - 2z(2x) = -4z(x + y), \\
+  R &amp;= \begin{vmatrix} \dfrac{\partial u}{\partial x} &amp; \dfrac{\partial v}{\partial x} \\[6pt] \dfrac{\partial u}{\partial y} &amp; \dfrac{\partial v}{\partial y} \end{vmatrix}
+     = \begin{vmatrix} 2x &amp; -2y \\ 2y &amp; -2x \end{vmatrix}
+     = 2x(-2x) - (-2y)(2y) = 4(y^2 - x^2).
+\end{aligned}$$
+Hence the PDE is
+\[
+  4z(x + y)p - 4z(x + y)q = 4(y^2 - x^2) \implies z(x + y)(p - q) = y^2 - x^2.
+\]</p>
+<p><strong>Solution (ii).</strong> Here $u = x^2 + 2yz$ and $v = y^2 + 2zx$.
+$$\begin{aligned}
+  P &amp;= \begin{vmatrix} 2z &amp; 2y \\ 2y &amp; 2x \end{vmatrix} = 4zx - 4y^2, \\
+  Q &amp;= \begin{vmatrix} 2y &amp; 2x \\ 2x &amp; 2z \end{vmatrix} = 4yz - 4x^2, \\
+  R &amp;= \begin{vmatrix} 2x &amp; 2z \\ 2z &amp; 2y \end{vmatrix} = 4xy - 4z^2.
+\end{aligned}$$
+Dividing by $-4$, the PDE is
+\[
+  (y^2 - zx)p + (x^2 - yz)q = z^2 - xy.
+\]</p>
+<div class="thm-box"><strong>Exercise.</strong> Eliminate $f$ from $x + y + z = f(x^2 + y^2 + z^2)$. <em>[Ans: $(y - z)p + (z - x)q = x - y$.]</em></div>
+        </section><section id="second-order-pdes-and-transformations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Second-Order PDEs and Transformations</span><a class="sec-link" href="#second-order-pdes-and-transformations" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem (Wave Equation).</strong> Eliminate the arbitrary functions $f$ and $g$ from $z = f(x - ct) + g(x + ct)$.</div>
+<p><strong>Solution.</strong>
+\begin{align*}
+  \frac{\partial z}{\partial x} &amp;= f'(x - ct) + g'(x + ct), \\
+  \frac{\partial z}{\partial t} &amp;= f'(x - ct)(-c) + g'(x + ct)(c), \\
+  \frac{\partial^2 z}{\partial x^2} &amp;= f''(x - ct) + g''(x + ct), \tag{i} \\
+  \frac{\partial^2 z}{\partial t^2} &amp;= (-c)^2 f''(x - ct) + c^2 g''(x + ct). \tag{ii}
+\end{align*}
+From (i) and (ii), the PDE is
+\[
+  \frac{\partial^2 z}{\partial x^2} = \frac{1}{c^2}\frac{\partial^2 z}{\partial t^2}
+  \implies \frac{\partial^2 z}{\partial t^2} = c^2 \frac{\partial^2 z}{\partial x^2}
+  \qquad (\text{Wave equation}).
+\]</p>
+<div class="thm-box"><strong>Problem (Laplace Equation).</strong> Eliminate the arbitrary functions $\phi$ and $\psi$ from $z = \phi(x + iy) + \psi(x - iy)$, where $i = \sqrt{-1}$.</div>
+<p><strong>Solution.</strong>
+$$\begin{aligned}
+  p &amp;= \frac{\partial z}{\partial x} = \phi'(x + iy) + \psi'(x - iy), \\
+  r &amp;= \frac{\partial^2 z}{\partial x^2} = \phi''(x + iy) + \psi''(x - iy), \\
+  q &amp;= \frac{\partial z}{\partial y} = i\phi'(x + iy) + (-i)\psi'(x - iy), \\
+  t &amp;= \frac{\partial^2 z}{\partial y^2} = i^2\phi''(x + iy) + (-i)^2\psi''(x - iy) = -\bigl[\phi''(x + iy) + \psi''(x - iy)\bigr].
+\end{aligned}$$
+Hence $\dfrac{\partial^2 z}{\partial x^2} = -\dfrac{\partial^2 z}{\partial y^2}$, i.e.,
+\[
+  \boxed{\frac{\partial^2 z}{\partial x^2} + \frac{\partial^2 z}{\partial y^2} = 0}
+  \qquad (\text{Laplace equation}).
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Show that the partial differential equation $\dfrac{\partial^2 z}{\partial x^2} - \dfrac{1}{c^2}\dfrac{\partial^2 z}{\partial t^2} = 0$ can be reduced to the form $\dfrac{\partial^2 z}{\partial \xi\,\partial \eta} = 0$ by the transformation $\xi = x + ct$, $\eta = x - ct$.</div>
+<p><strong>Solution.</strong> Solving for $x$ and $t$:
+\[
+  x = \frac{\xi + \eta}{2}, \qquad t = \frac{\xi - \eta}{2c}.
+\]
+Using the chain rule:
+$$\begin{aligned}
+  \frac{\partial z}{\partial \xi} &amp;= \frac{\partial z}{\partial x}\frac{\partial x}{\partial \xi} + \frac{\partial z}{\partial t}\frac{\partial t}{\partial \xi} = \frac{1}{2}\frac{\partial z}{\partial x} + \frac{1}{2c}\frac{\partial z}{\partial t}, \\
+  \frac{\partial z}{\partial \eta} &amp;= \frac{\partial z}{\partial x}\frac{\partial x}{\partial \eta} + \frac{\partial z}{\partial t}\frac{\partial t}{\partial \eta} = \frac{1}{2}\frac{\partial z}{\partial x} - \frac{1}{2c}\frac{\partial z}{\partial t}.
+\end{aligned}$$
+In operator form,
+\[
+  \frac{\partial}{\partial \xi} \equiv \frac{1}{2}\frac{\partial}{\partial x} + \frac{1}{2c}\frac{\partial}{\partial t},
+  \qquad
+  \frac{\partial}{\partial \eta} \equiv \frac{1}{2}\frac{\partial}{\partial x} - \frac{1}{2c}\frac{\partial}{\partial t}.
+\]
+Therefore,
+$$\begin{aligned}
+  \frac{\partial^2 z}{\partial \xi\,\partial \eta}
+  &amp;= \frac{\partial}{\partial \xi}\left(\frac{\partial z}{\partial \eta}\right)
+   = \frac{\partial}{\partial \xi}\left[\frac{1}{2}\frac{\partial z}{\partial x} - \frac{1}{2c}\frac{\partial z}{\partial t}\right] \\
+  &amp;= \frac{1}{2}\frac{\partial}{\partial \xi}\left(\frac{\partial z}{\partial x}\right) - \frac{1}{2c}\frac{\partial}{\partial \xi}\left(\frac{\partial z}{\partial t}\right) \\
+  &amp;= \frac{1}{2}\left[\frac{1}{2}\frac{\partial}{\partial x}\left(\frac{\partial z}{\partial x}\right) + \frac{1}{2c}\frac{\partial}{\partial t}\left(\frac{\partial z}{\partial x}\right)\right]
+   - \frac{1}{2c}\left[\frac{1}{2}\frac{\partial}{\partial x}\left(\frac{\partial z}{\partial t}\right) + \frac{1}{2c}\frac{\partial}{\partial t}\left(\frac{\partial z}{\partial t}\right)\right] \\
+  &amp;= \frac{1}{4}\left(\frac{\partial^2 z}{\partial x^2} - \frac{1}{c^2}\frac{\partial^2 z}{\partial t^2}\right) = 0.
+\end{aligned}$$
+Thus $\dfrac{\partial^2 z}{\partial \xi\,\partial \eta} = 0$.</p>
+<div class="thm-box"><strong>Exercise.</strong> <ol class="note-list"><li>Show that the PDE $p^2 + q^2 = z^2$ has solutions of the form $z = c_1 e^x$ and $z = c_2 e^y$, where $c_1$ and $c_2$ are arbitrary constants, but their sum $z = c_1 e^x + c_2 e^y$ is not a solution of the equation.</li><li>Show that the PDE $\dfrac{\partial^2 z}{\partial x^2} - \dfrac{\partial^2 z}{\partial y^2} = 0$ can be reduced to the form $\dfrac{\partial^2 z}{\partial \xi\,\partial \eta} = 0$ by the transformation $\xi = \dfrac{x + y}{2}$, $\eta = \dfrac{x - y}{2}$.</li><li>Using the transformation $x = r\cos\theta$, $y = r\sin\theta$, show that
+  \[
+    \left(\frac{\partial z}{\partial r}\right)^2 + \frac{1}{r^2}\left(\frac{\partial z}{\partial \theta}\right)^2 = \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2.
+  \]</li></ol></div>
+        </section><section id="lagrange-s-method-and-classification-of-first-order-pdes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Lagrange's Method and Classification of First-Order PDEs</span><a class="sec-link" href="#lagrange-s-method-and-classification-of-first-order-pdes" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="general-solution-of-texorpdfstring-ppqqr" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">General Solution of $pP + qQ = R$</span><a class="sec-link" href="#general-solution-of-texorpdfstring-ppqqr" aria-label="Link to this section">#</a></h3>
+          <p>pP + qQ = R</p>
+<p>Consider the surface of the form
+$$
+  F(u, v) = 0,
+$$
+where $u = u(x, y, z)$, $v = v(x, y, z)$, and $F$ is an arbitrary function of $u$ and $v$ having continuous first-order partial derivatives with respect to $u, v$. We form a PDE by eliminating $F$.</p>
+<p>Differentiating <span class="eqref">(lag1)</span> partially with respect to $x$:
+$$\begin{aligned}
+  \frac{\partial F}{\partial u}\frac{\partial u}{\partial x} + \frac{\partial F}{\partial v}\frac{\partial v}{\partial x} &amp;= 0  \\
+  \implies \frac{\partial F}{\partial u}\left(\frac{\partial u}{\partial x} + \frac{\partial u}{\partial z}\frac{\partial z}{\partial x}\right) + \frac{\partial F}{\partial v}\left(\frac{\partial v}{\partial x} + \frac{\partial v}{\partial z}\frac{\partial z}{\partial x}\right) &amp;= 0  \\
+  \implies \frac{\partial F}{\partial u}\left(\frac{\partial u}{\partial x} + \frac{\partial u}{\partial z}p\right) &amp;= -\frac{\partial F}{\partial v}\left(\frac{\partial v}{\partial x} + \frac{\partial v}{\partial z}p\right). 
+\end{aligned}$$
+Similarly, differentiating <span class="eqref">(lag1)</span> partially with respect to $y$:
+$$\begin{aligned}
+  \frac{\partial F}{\partial u}\left(\frac{\partial u}{\partial y} + \frac{\partial u}{\partial z}q\right) &amp;= -\frac{\partial F}{\partial v}\left(\frac{\partial v}{\partial y} + \frac{\partial v}{\partial z}q\right). 
+\end{aligned}$$
+Dividing <span class="eqref">(lag2)</span> by <span class="eqref">(lag3)</span>:
+$$\begin{aligned}
+  \frac{\dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial z}p}{\dfrac{\partial u}{\partial y} + \dfrac{\partial u}{\partial z}q}
+  &amp;= \frac{\dfrac{\partial v}{\partial x} + \dfrac{\partial v}{\partial z}p}{\dfrac{\partial v}{\partial y} + \dfrac{\partial v}{\partial z}q} \\
+  \implies \frac{\partial u}{\partial x}\frac{\partial v}{\partial y} + \frac{\partial u}{\partial z}\frac{\partial v}{\partial y}p + \frac{\partial u}{\partial x}\frac{\partial v}{\partial z}q + \frac{\partial u}{\partial z}\frac{\partial v}{\partial z}pq
+  &amp;= \frac{\partial u}{\partial y}\frac{\partial v}{\partial x} + \frac{\partial u}{\partial z}\frac{\partial v}{\partial x}q + \frac{\partial u}{\partial y}\frac{\partial v}{\partial z}p + \frac{\partial u}{\partial z}\frac{\partial v}{\partial z}pq \\
+  \implies \left(\frac{\partial u}{\partial z}\frac{\partial v}{\partial y} - \frac{\partial u}{\partial y}\frac{\partial v}{\partial z}\right)p
+         + \left(\frac{\partial u}{\partial x}\frac{\partial v}{\partial z} - \frac{\partial u}{\partial z}\frac{\partial v}{\partial x}\right)q
+  &amp;= \frac{\partial u}{\partial y}\frac{\partial v}{\partial x} - \frac{\partial u}{\partial x}\frac{\partial v}{\partial y}.
+\end{aligned}$$
+Multiplying by $-1$, we obtain
+$$
+  \frac{\partial(u, v)}{\partial(y, z)} p + \frac{\partial(u, v)}{\partial(z, x)} q = \frac{\partial(u, v)}{\partial(x, y)}.
+$$
+Thus from relation <span class="eqref">(lag1)</span> involving an arbitrary function $F$, we obtain the quasi-linear PDE <span class="eqref">(lag4)</span>, known as <strong>Lagrange's linear equation</strong>, $pP + qQ = R$, where $P, Q, R$ are functions of $x, y, z$.</p>
+<p>Its <strong>general solution</strong> is $F(u, v) = 0$, where $F$ is an arbitrary function of $u$ and $v$, and $u(x, y, z) = c_1$, $v(x, y, z) = c_2$ are two independent integrals of the simultaneous auxiliary equations:
+\[
+  du = 0 \implies \frac{\partial u}{\partial x}dx + \frac{\partial u}{\partial y}dy + \frac{\partial u}{\partial z}dz = 0,
+  \qquad
+  dv = 0 \implies \frac{\partial v}{\partial x}dx + \frac{\partial v}{\partial y}dy + \frac{\partial v}{\partial z}dz = 0,
+\]
+which yield
+\[
+  \frac{dx}{u_y v_z - v_y u_z} = \frac{dy}{u_z v_x - u_x v_z} = \frac{dz}{u_x v_y - u_y v_x}
+  \implies \boxed{\frac{dx}{P} = \frac{dy}{Q} = \frac{dz}{R}}.
+\]</p>
+        </section><section id="classification-of-first-order-pdes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Classification of First-Order PDEs</span><a class="sec-link" href="#classification-of-first-order-pdes" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/pde-i-sem-v-cbcs_fig1.svg" alt="Figure 1 in PDE I" width="404" height="145" loading="lazy" decoding="async"></figure><p>A first-order PDE in two independent variables $x, y$ and one dependent variable $z$ has the general form
+$$
+  f(x, y, z, p, q) = 0.
+$$</p>
+<ul class="note-list"><li><strong>Non-linear PDE:</strong> Equation <span class="eqref">(cls1)</span> is non-linear when it is not a linear function of $z, p, q$ (in a strictly non-linear PDE, at least one of $p, q$ occurs in some way other than to the first degree).
+  <em>Examples:</em> $p^2 + q^2 = 1$, $pq = 2023$, $p^2 x^2 + q^2 y^2 = z^2$.</li><li><strong>Quasi-linear PDE:</strong> Linear in $p$ and $q$, but not necessarily linear in $z$ (coefficients of $p, q$ may depend on $z$):
+  \[
+    p P(x, y, z) + q Q(x, y, z) = R(x, y, z).
+  \]
+  <em>Examples:</em> $xe^z p + 3yz q = xyz$,   $3x^2 y z p + 8x^2 e^y z^2 q = e^z \sin(xy)$.</li><li><strong>Semi-linear PDE:</strong> Coefficients $P, Q$ of $p, q$ depend on $x, y$ only, and the only non-linearity in $z$ is in $R$:
+  \[
+    p P(x, y) + q Q(x, y) = R(x, y, z).
+  \]
+  <em>Examples:</em> $x\sin y\,p + e^x \cos y\,q = 2023 x^2 y^2 z^2$,   $5xy p + 8y^3 q = 5z^3 xy$.</li><li><strong>Linear PDE:</strong> Linear in $p, q$, and $z$:
+  \[
+    P(x, y)p + Q(x, y)q = z R(x, y) + S(x, y).
+  \]
+  <em>Examples:</em> $p + q = 2023$,   $px + qy = z$,   $yp - xq = xyz + x$.</li></ul>
+        </section><section id="worked-problems-on-lagrange-s-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Worked Problems on Lagrange's Method</span><a class="sec-link" href="#worked-problems-on-lagrange-s-method" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> Solve $p + q = 2023$.</div>
+<p><strong>Solution.</strong> Comparing with $pP + qQ = R$: $P = 1$, $Q = 1$, $R = 2023$. Lagrange's auxiliary equations are
+\[
+  \frac{dx}{1} = \frac{dy}{1} = \frac{dz}{2023}.
+\]
+From $\dfrac{dx}{1} = \dfrac{dy}{1} \implies y - x = c_1$. From $\dfrac{dy}{1} = \dfrac{dz}{2023} \implies z - 2023y = c_2$.</p>
+<p><strong>General solution:</strong> $\phi(y - x,\, z - 2023y) = 0$, or $z - 2023y = \phi(y - x)$.</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $z(px + qy) = z^2 - 1$.</div>
+<p><strong>Solution.</strong> Here $P = zx$, $Q = zy$, $R = z^2 - 1$. Lagrange's auxiliary equations:
+\[
+  \frac{dx}{zx} = \frac{dy}{zy} = \frac{dz}{z^2 - 1}.
+\]
+From the first two ratios: $\dfrac{dx}{x} = \dfrac{dy}{y} \implies \dfrac{y}{x} = c_1$.
+From the second and third ratios:
+\[
+  \frac{dy}{y} = \frac{1}{2}\frac{2z}{z^2 - 1}dz \implies 2\log y = \log|z^2 - 1| - \log c_2 \implies c_2 = \frac{z^2 - 1}{y^2}.
+\]
+<strong>General solution:</strong> $F\!\left(\dfrac{y}{x},\, \dfrac{z^2 - 1}{y^2}\right) = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $z(px - qy) = y^2 - x^2$.</div>
+<p><strong>Solution.</strong> Here $P = zx$, $Q = -zy$, $R = y^2 - x^2$. Auxiliary equations:
+\[
+  \frac{dx}{zx} = \frac{dy}{-zy} = \frac{dz}{y^2 - x^2}.
+\]
+First two ratios: $\dfrac{dx}{zx} = \dfrac{dy}{-zy} \implies xy = c_1$.
+Using multipliers $x, y$:
+\[
+  \frac{x\,dx + y\,dy}{-z(y^2 - x^2)} = \frac{dz}{y^2 - x^2} \implies x\,dx + y\,dy + z\,dz = 0 \implies x^2 + y^2 + z^2 = c_2.
+\]
+<strong>General solution:</strong> $F(xy,\, x^2 + y^2 + z^2) = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $px(z - 2y^2) = (z - qy)(z - y^2 - 2x^3)$.</div>
+<p><strong>Solution.</strong> Rewriting:
+\[
+  p(zx - 2xy^2) + q(yz - y^3 - 2yx^3) = z^2 - y^2 z - 2x^3 z.
+\]
+Auxiliary equations:
+\[
+  \frac{dx}{x(z - 2y^2)} = \frac{dy}{y(z - y^2 - 2x^3)} = \frac{dz}{z(z - y^2 - 2x^3)}.
+\]
+From the last two ratios: $\dfrac{dy}{y} = \dfrac{dz}{z} \implies \dfrac{y}{z} = c_1$.
+Combining the last two ratios with multipliers $1, -2y$:
+\[
+  \frac{dx}{x(z - 2y^2)} = \frac{dz - 2y\,dy}{(z - y^2 - 2x^3)(z - 2y^2)}
+  \implies \frac{dx}{x} = \frac{d(z - y^2)}{z - y^2 - 2x^3}.
+\]
+Put $w = z - y^2$:
+\[
+  \frac{dw}{dx} - \frac{w}{x} = -2x^2.
+\]
+Integrating factor: $\text{I.F.} = e^{-\int \frac{1}{x}dx} = \dfrac{1}{x}$. Thus
+\[
+  \frac{w}{x} = \int (-2x)\,dx + c_2 = -x^2 + c_2 \implies \frac{z - y^2}{x} + x^2 = c_2.
+\]
+<strong>General solution:</strong> $F\!\left(\dfrac{y}{z},\, \dfrac{z - y^2}{x} + x^2\right) = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $y^2 p - xy q = x(z - 2y)$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{y^2} = \frac{dy}{-xy} = \frac{dz}{x(z - 2y)}.
+\]
+First two ratios: $\dfrac{dx}{y} = \dfrac{dy}{-x} \implies x^2 + y^2 = c_1$.
+Using multipliers $z, y$ on the last two ratios:
+\[
+  \frac{z\,dy + y\,dz}{-2xy^2} = \frac{dx}{y^2} \implies d(yz) = -2x\,dx \implies yz + x^2 = c_2.
+\]
+<strong>General solution:</strong> $F(x^2 + y^2,\, x^2 + yz) = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $px(x + y) = qy(x + y) - (x - y)(2x + 2y + z)$.</div>
+<p><strong>Solution.</strong> Here $P = x(x + y)$, $Q = -y(x + y)$, $R = -(x - y)(2x + 2y + z)$. Auxiliary equations:
+\[
+  \frac{dx}{x(x + y)} = \frac{dy}{-y(x + y)} = \frac{dz}{-(x - y)(2x + 2y + z)}.
+\]
+First two ratios: $\dfrac{dx}{x} = \dfrac{dy}{-y} \implies xy = c_1$ <em>[note: handwritten page 19 wrote $x+y=c_1$, though $\frac{dx}{x} = -\frac{dy}{y}$ integrates to $xy = c_1$]</em>.
+For the second integral:
+\[
+  \frac{dx + dy}{(x + y)(x - y)} = \frac{dz}{-(x - y)(2x + 2y + z)}
+  \implies \frac{dx + dy}{x + y} = \frac{dz}{-(2x + 2y + z)}.
+\]
+Put $w = x + y$:
+\[
+  \frac{dw}{w} = \frac{dz}{-(2w + z)} \implies \frac{dz}{dw} + \frac{z}{w} = -2.
+\]
+Integrating factor: $\text{I.F.} = e^{\int \frac{1}{w}dw} = w$. Thus
+\[
+  zw = \int (-2w)\,dw + c_2 = -w^2 + c_2 \implies z(x + y) + (x + y)^2 = c_2.
+\]
+<strong>General solution:</strong> $F\bigl(xy,\, z(x + y) + (x + y)^2\bigr) = 0$ (written $F\bigl(x + y,\, z(x + y) + (x + y)^2\bigr) = 0$ in notes).</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $(y + zx)p - (x + yz)q = x^2 - y^2$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{y + zx} = \frac{dy}{-(x + yz)} = \frac{dz}{x^2 - y^2}.
+\]
+Adding the first two ratios:
+$$\begin{aligned}
+  \frac{dx + dy}{(y - x) + z(x - y)} = \frac{dz}{x^2 - y^2}
+  &amp;\implies \frac{dx + dy}{(x - y)(z - 1)} = \frac{dz}{x^2 - y^2} \\
+  &amp;\implies \frac{dx + dy}{z - 1} = \frac{dz}{x + y} \\
+  &amp;\implies (x + y)\,d(x + y) = (z - 1)\,dz \\
+  &amp;\implies (x + y)^2 - z^2 + 2z = c_1.
+\end{aligned}$$
+Using multipliers $y, x$ on the first two ratios:
+\[
+  \frac{y\,dx + x\,dy}{y^2 - x^2} = \frac{dz}{x^2 - y^2} \implies d(xy) = -dz \implies xy + z = c_2.
+\]
+<strong>General solution:</strong> $F\bigl((x + y)^2 - z^2 + 2z,\, xy + z\bigr) = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Solve $x(x^2 + 3y^2)p - y(3x^2 + y^2)q = 2z(y^2 - x^2)$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{x(x^2 + 3y^2)} = \frac{dy}{-y(3x^2 + y^2)} = \frac{dz}{2z(y^2 - x^2)}
+  \implies \frac{dx/x}{x^2 + 3y^2} = \frac{dy/y}{-(3x^2 + y^2)} = \frac{dz/z}{2(y^2 - x^2)}.
+\]
+Adding the first two:
+\[
+  \frac{\dfrac{dx}{x} + \dfrac{dy}{y}}{2(y^2 - x^2)} = \frac{dz/z}{2(y^2 - x^2)} \implies \frac{xy}{z} = c_1.
+\]
+Using multipliers $x, y$ on the original first two ratios:
+\[
+  \frac{x\,dx + y\,dy}{x^4 - y^4} = \frac{dz}{2z(y^2 - x^2)}
+  \implies \frac{x\,dx + y\,dy}{x^2 + y^2} + \frac{dz}{2z} = 0
+  \implies \frac{d(x^2 + y^2)}{x^2 + y^2} + \frac{dz}{z} = 0
+  \implies (x^2 + y^2)z = c_2.
+\]
+<strong>General solution:</strong> $F\!\left(\dfrac{xy}{z},\, (x^2 + y^2)z\right) = 0$.</p>
+        </section><section id="integral-surfaces-through-a-given-curve-the-cauchy-problem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Integral Surfaces Through a Given Curve (The Cauchy Problem)</span><a class="sec-link" href="#integral-surfaces-through-a-given-curve-the-cauchy-problem" aria-label="Link to this section">#</a></h2>
+          <p>The general solution of the $n$-variable quasi-linear PDE
+$$
+  P_1 \frac{\partial z}{\partial x_1} + P_2 \frac{\partial z}{\partial x_2} + \dots + P_n \frac{\partial z}{\partial x_n} = R,
+$$
+where $P_1, P_2, \dots, P_n, R$ (not all simultaneously zero) are continuously differentiable functions of $x_1, \dots, x_n, z$, is
+\[
+  \phi(u_1, u_2, \dots, u_n) = 0,
+\]
+where $\phi$ is an arbitrary differentiable function and $u_i(x_1, \dots, x_n, z) = c_i$ ($i = 1, \dots, n$) are independent integrals of
+\[
+  \frac{dx_1}{P_1} = \frac{dx_2}{P_2} = \dots = \frac{dx_n}{P_n} = \frac{dz}{R}.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Obtain the general integral of $x\dfrac{\partial u}{\partial x} + y\dfrac{\partial u}{\partial y} + z\dfrac{\partial u}{\partial z} = xyz$, where $u = u(x, y, z)$.</div>
+<p><strong>Solution.</strong> Lagrange's auxiliary equations:
+\[
+  \frac{dx}{x} = \frac{dy}{y} = \frac{dz}{z} = \frac{du}{xyz}.
+\]
+From the 1st and 2nd ratios: $\dfrac{x}{y} = c_1$. From the 1st and 3rd ratios: $\dfrac{x}{z} = c_2$.
+Using multipliers $yz, zx, xy$:
+\[
+  \frac{yz\,dx + zx\,dy + xy\,dz}{3xyz} = \frac{du}{xyz} \implies d(xyz) = 3\,du \implies 3u - xyz = c_3.
+\]
+<strong>General integral:</strong> $\phi\!\left(\dfrac{x}{y},\, \dfrac{x}{z},\, 3u - xyz\right) = 0$.</p>
+        </section><section id="method-for-the-cauchy-problem-in-two-independent-variables" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Method for the Cauchy Problem in Two Independent Variables</span><a class="sec-link" href="#method-for-the-cauchy-problem-in-two-independent-variables" aria-label="Link to this section">#</a></h3>
+          <p>Let $F(u, v) = 0$ be the general integral of $pP + qQ = R$, where $u(x, y, z) = c_1$ and $v(x, y, z) = c_2$ are solutions of $\dfrac{dx}{P} = \dfrac{dy}{Q} = \dfrac{dz}{R}$. Consider a curve $C$ given parametrically by
+\[
+  C \colon x = x_0(s),\quad y = y_0(s),\quad z = z_0(s),
+\]
+where $s$ is a parameter. For an integral surface $z = z(x, y)$ to pass through $C$, we require
+\[
+  u(x_0(s), y_0(s), z_0(s)) = c_1, \qquad v(x_0(s), y_0(s), z_0(s)) = c_2.
+\]
+Eliminating $s$ between these two equations yields $F(c_1, c_2) = 0$, which fixes $F$; the required integral surface is $F(u, v) = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Find the integral surface (particular solution) of $2y(z - 3)p + (2x - z)q = y(2x - 3)$ which passes through the circle $x^2 + y^2 = 2x$, $z = 0$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{2y(z - 3)} = \frac{dy}{2x - z} = \frac{dz}{y(2x - 3)}.
+\]
+First integral:
+$$\begin{aligned}
+  \frac{dx - 2\,dz}{2yz - 6y - 4xy + 6y} = \frac{dy}{2x - z}
+  &amp;\implies \frac{dx - 2\,dz}{2y(z - 2x)} = \frac{dy}{2x - z} \\
+  &amp;\implies dx - 2\,dz + 2y\,dy = 0
+  \implies x - 2z + y^2 = c_1.
+\end{aligned}$$
+Second integral:
+$$\begin{aligned}
+  \frac{x\,dx - z\,dz}{y(2xz - 6x - 2xz + 3z)} = \frac{dy}{2x - z}
+  &amp;\implies \frac{x\,dx - z\,dz}{3y(z - 2x)} = \frac{dy}{2x - z} \\
+  &amp;\implies x\,dx - z\,dz + 3y\,dy = 0
+  \implies x^2 - z^2 + 3y^2 = c_2.
+\end{aligned}$$
+Parametrizing the circle: $x_0 = s$, $y_0 = \sqrt{2s - s^2}$, $z_0 = 0$. Substituting:
+\[
+  c_1 = s - 0 + 2s - s^2 = 3s - s^2, \qquad c_2 = s^2 - 0 + 6s - 3s^2 = 6s - 2s^2.
+\]
+Hence $c_2 = 2c_1$, giving
+\[
+  x^2 - z^2 + 3y^2 = 2x - 4z + 2y^2 \implies x^2 + y^2 - z^2 - 2x + 4z = 0.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Find the equation of the integral surface of $x(y^2 + z)p - y(x^2 + z)q = (x^2 - y^2)z$ which contains the straight line $x + y = 0$, $z = 1$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{x(y^2 + z)} = \frac{dy}{-y(x^2 + z)} = \frac{dz}{(x^2 - y^2)z}
+  \implies \frac{dx/x}{y^2 + z} = \frac{dy/y}{-(x^2 + z)} = \frac{dz/z}{x^2 - y^2}.
+\]
+First integral:
+\[
+  \frac{\dfrac{dx}{x} + \dfrac{dy}{y}}{-(x^2 - y^2)} = \frac{dz/z}{x^2 - y^2}
+  \implies \log x + \log y + \log z = \log c_1 \implies u = xyz = c_1.
+\]
+Second integral:
+\[
+  \frac{x\,dx + y\,dy}{z(x^2 - y^2)} = \frac{dz}{z(x^2 - y^2)} \implies v = x^2 + y^2 - 2z = c_2.
+\]
+Parametrizing the line: $x_0 = s$, $y_0 = -s$, $z_0 = 1$. Then
+\[
+  c_1 = -s^2, \qquad c_2 = 2s^2 - 2 \implies c_2 = 2(-c_1) - 2 \implies 2c_1 + c_2 = -2.
+\]
+<strong>Integral surface:</strong> $x^2 + y^2 - 2z + 2xyz + 2 = 0$.</p>
+<div class="thm-box"><strong>Problem.</strong> Find the general integral of $(2xy - 1)p + (z - 2x^2)q = 2(x - yz)$ and the particular integral passing through $x = 1$, $y = 0$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{2xy - 1} = \frac{dy}{z - 2x^2} = \frac{dz}{2(x - yz)}.
+\]
+First integral:
+\[
+  \frac{x\,dx + y\,dy}{yz - x} = \frac{dz}{2(x - yz)} \implies 2x\,dx + 2y\,dy + dz = 0 \implies x^2 + y^2 + z = c_1.
+\]
+Second integral:
+\[
+  \frac{z\,dx + x\,dz}{2x^2 - z} = \frac{dy}{z - 2x^2} \implies d(xz) + dy = 0 \implies xz + y = c_2.
+\]
+On the curve $x = 1$, $y = 0$, $z = z_0$: $c_1 = 1 + z_0$ and $c_2 = z_0 \implies c_1 - c_2 = 1$. Thus
+\[
+  x^2 + y^2 + z - xz - y = 1 \implies x^2 + y^2 - y + z(1 - x) = 1.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Find the integral surface of $(x - y)y^2 p + (y - x)x^2 q = (x^2 + y^2)z$ passing through $xz = a^3$, $y = 0$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{(x - y)y^2} = \frac{dy}{(y - x)x^2} = \frac{dz}{(x^2 + y^2)z}.
+\]
+First integral: $\dfrac{dx}{y^2} = \dfrac{dy}{-x^2} \implies x^3 + y^3 = c_1$.
+Second integral:
+\[
+  \frac{dx - dy}{(x - y)(x^2 + y^2)} = \frac{dz}{(x^2 + y^2)z}
+  \implies \log(x - y) = \log z + \log c_2 \implies \frac{x - y}{z} = c_2.
+\]
+Parametrizing: $x_0 = s$, $y_0 = 0$, $z_0 = \dfrac{a^3}{s}$. Then $s^3 = c_1$ and $\dfrac{s}{a^3 / s} = c_2 \implies s^2 = c_2 a^3$. Eliminating $s$:
+\[
+  c_1^2 = c_2^3 a^9 \implies (x^3 + y^3)^2 = \left(\frac{x - y}{z}\right)^3 a^9 \implies z^3(x^3 + y^3)^2 = a^9(x - y)^3.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Find the general integral of $(x - y)p + (y - x - z)q = z$ and the particular solution through the circle $z = 1$, $x^2 + y^2 = 1$.</div>
+<p><strong>Solution.</strong> Auxiliary equations:
+\[
+  \frac{dx}{x - y} = \frac{dy}{y - x - z} = \frac{dz}{z}.
+\]
+First integral: $\dfrac{dx + dy}{-z} = \dfrac{dz}{z} \implies x + y + z = c_1$.
+Second integral: $\dfrac{dx - dy}{2(x - y) + z} = \dfrac{dz}{z}$. Put $w = x - y$:
+\[
+  \frac{dw}{dz} - \frac{2w}{z} = 1, \qquad \text{I.F.} = e^{-\int \frac{2}{z}dz} = \frac{1}{z^2}.
+\]
+Integrating:
+\[
+  \frac{w}{z^2} = -\frac{1}{z} + c_2 \implies \frac{x - y}{z^2} + \frac{1}{z} = c_2 \implies \frac{x - y + z}{z^2} = c_2.
+\]
+On the circle $x_0 = s$, $y_0 = \sqrt{1 - s^2}$ (taking positive sign), $z_0 = 1$:
+\[
+  c_1 = s + 1 + \sqrt{1 - s^2}, \qquad c_2 = s + 1 - \sqrt{1 - s^2}.
+\]
+Then $c_1 + c_2 = 2(s + 1)$ and $c_1^2 + c_2^2 = 2(s + 1)^2 + 2(1 - s^2) = 4(1 + s) = 2(c_1 + c_2)$. Thus
+$$\begin{aligned}
+  (x + y + z)^2 + \frac{(x - y + z)^2}{z^4} - 2\left(\frac{x - y + z}{z^2}\right) - 2(x + y + z) &amp;= 0 \\
+  \implies z^4(x + y + z)^2 + (x - y + z)^2 - 2z^2(x - y + z) - 2z^4(x + y + z) &amp;= 0.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Exercise.</strong> Obtain the integral surface of $x^2 p + y^2 q + z^2 = 0$ passing through the hyperbola $xy = x + y$, $z = 1$.
+<em>[Ans: $\dfrac{1}{x} + \dfrac{1}{y} + \dfrac{2}{z} = 3$.]</em></div>
+        </section><section id="surfaces-orthogonal-to-a-given-system-of-surfaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Surfaces Orthogonal to a Given System of Surfaces</span><a class="sec-link" href="#surfaces-orthogonal-to-a-given-system-of-surfaces" aria-label="Link to this section">#</a></h2>
+          <p>Let
+$$
+  f(x, y, z) = c
+$$
+represent a one-parameter system of surfaces, where $c$ is a parameter. The direction ratios of the normal at $(x, y, z)$ to the surface <span class="eqref">(orth1)</span> passing through that point are $\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}, \dfrac{\partial f}{\partial z}$.</p>
+<p>Let the surface
+$$
+  z = \phi(x, y)
+$$
+cut each surface of <span class="eqref">(orth1)</span> at right angles. The normal at $(x, y, z)$ to <span class="eqref">(orth2)</span> has direction ratios $\dfrac{\partial z}{\partial x}, \dfrac{\partial z}{\partial y}, -1$. Since the normals are perpendicular ($\cos\frac{\pi}{2} = 0$):
+\[
+  \frac{\left(\dfrac{\partial z}{\partial x}\right)\left(\dfrac{\partial f}{\partial x}\right) + \left(\dfrac{\partial z}{\partial y}\right)\left(\dfrac{\partial f}{\partial y}\right) + (-1)\dfrac{\partial f}{\partial z}}{\sqrt{\left(\dfrac{\partial z}{\partial x}\right)^2 + \left(\dfrac{\partial z}{\partial y}\right)^2 + 1}\sqrt{\left(\dfrac{\partial f}{\partial x}\right)^2 + \left(\dfrac{\partial f}{\partial y}\right)^2 + \left(\dfrac{\partial f}{\partial z}\right)^2}} = 0
+\]
+which gives
+$$
+  p\frac{\partial f}{\partial x} + q\frac{\partial f}{\partial y} = \frac{\partial f}{\partial z}.
+$$
+This is of Lagrange's form $pP + qQ = R$ with auxiliary equations $\dfrac{dx}{f_x} = \dfrac{dy}{f_y} = \dfrac{dz}{f_z}$. Conversely, any solution of <span class="eqref">(orth3)</span> is orthogonal to every surface of <span class="eqref">(orth1)</span>.</p>
+<div class="thm-box"><strong>Remark.</strong> Similarly, the equation $P\,dx + Q\,dy + R\,dz = 0$ (if integrable) represents a family of surfaces orthogonal to the family represented by $pP + qQ = R$.</div>
+<div class="thm-box"><strong>Problem.</strong> Find the family of surfaces orthogonal to $\phi\bigl(z(x + y)^2,\, x^2 - y^2\bigr) = 0$.</div>
+<p><strong>Solution.</strong> Let $u = z(x + y)^2$ and $v = x^2 - y^2$, so $\phi(u, v) = 0$. Differentiating partially with respect to $x$ and $y$:
+$$\begin{aligned}
+  \frac{\partial \phi}{\partial u}\bigl\{2z(x + y) + (x + y)^2 p\bigr\} + \frac{\partial \phi}{\partial v}(2x) &amp;= 0, \\
+  \frac{\partial \phi}{\partial u}\bigl\{2z(x + y) + (x + y)^2 q\bigr\} + \frac{\partial \phi}{\partial v}(-2y) &amp;= 0.
+\end{aligned}$$
+Eliminating $\phi$:
+$$\begin{aligned}
+  \frac{2z(x + y) + (x + y)^2 p}{2x} &amp;= \frac{2z(x + y) + (x + y)^2 q}{-2y} \\
+  \implies \frac{2z + px + py}{x} &amp;= \frac{2z + qx + qy}{-y} \\
+  \implies -2yz - pyx - py^2 &amp;= 2zx + qx^2 + qxy \\
+  \implies py(x + y) + qx(x + y) &amp;= -2z(x + y) \\
+  \implies yp + xq &amp;= -2z.
+\end{aligned}$$
+Here $P = y$, $Q = x$, $R = -2z$. Hence the orthogonal surfaces satisfy
+\[
+  P\,dx + Q\,dy + R\,dz = 0 \implies y\,dx + x\,dy - 2z\,dz = 0 \implies xy - z^2 = c.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Find the surface which intersects the surfaces of the system $z(x + y) = c(3z + 1)$ orthogonally and passes through the circle $x^2 + y^2 = 1$, $z = 1$.</div>
+<p><strong>Solution.</strong> Express the system as $f(x, y, z) = \dfrac{z(x + y)}{3z + 1} = c$. Then:
+\[
+  \frac{\partial f}{\partial x} = \frac{z}{3z + 1},
+  \qquad
+  \frac{\partial f}{\partial y} = \frac{z}{3z + 1},
+  \qquad
+  \frac{\partial f}{\partial z} = \frac{(3z + 1)(x + y) - 3z(x + y)}{(3z + 1)^2} = \frac{x + y}{(3z + 1)^2}.
+\]
+The auxiliary equations are
+\[
+  \frac{dx}{\dfrac{z}{3z + 1}} = \frac{dy}{\dfrac{z}{3z + 1}} = \frac{dz}{\dfrac{x + y}{(3z + 1)^2}}.
+\]
+From the 1st and 2nd ratios: $x - y = c_1$.
+Combining the first two ratios with multipliers $x, y$:
+\[
+  \frac{x\,dx + y\,dy}{\dfrac{z(x + y)}{3z + 1}} = \frac{dz}{\dfrac{x + y}{(3z + 1)^2}}
+  \implies x\,dx + y\,dy = (3z + 1)z\,dz
+  \implies x^2 + y^2 - 2z^3 - z^2 = c_2.
+\]
+Thus any orthogonal surface has the form $x^2 + y^2 - 2z^3 - z^2 = f(x - y)$. Passing through $x^2 + y^2 = 1$, $z = 1$ gives $f(x - y) = 1 - 2 - 1 = -2$. Hence the required surface is
+\[
+  x^2 + y^2 - 2z^3 - z^2 = -2.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Find the surface orthogonal to the one-parameter system $z = cxy(x^2 + y^2)$ which passes through the hyperbola $x^2 - y^2 = a^2$, $z = 0$.</div>
+<p><strong>Solution.</strong> Write $f(x, y, z) = \dfrac{xy(x^2 + y^2)}{z} = \dfrac{1}{c}$. Then:
+\[
+  \frac{\partial f}{\partial x} = \frac{3x^2 y + y^3}{z},
+  \qquad
+  \frac{\partial f}{\partial y} = \frac{x^3 + 3xy^2}{z},
+  \qquad
+  \frac{\partial f}{\partial z} = -\frac{xy(x^2 + y^2)}{z^2}.
+\]
+Auxiliary equations:
+\[
+  \frac{dx}{3x^2 y + y^3} = \frac{dy}{x^3 + 3xy^2} = \frac{z\,dz}{-xy(x^2 + y^2)}.
+\]
+First integral:
+\[
+  \frac{x\,dx + y\,dy}{4xy(x^2 + y^2)} = \frac{z\,dz}{-xy(x^2 + y^2)}
+  \implies x\,dx + y\,dy + 4z\,dz = 0
+  \implies x^2 + y^2 + 4z^2 = c_1. \tag{i}
+\]
+Second integral: from $\dfrac{dy}{dx} = \dfrac{x^3 + 3xy^2}{3x^2 y + y^3}$, put $y = vx$:
+$$\begin{aligned}
+  v + x\frac{dv}{dx} &amp;= \frac{1 + 3v^2}{3v + v^3}
+  \implies x\frac{dv}{dx} = \frac{1 - v^4}{3v + v^3}
+  \implies \frac{(3v + v^3)\,dv}{1 - v^4} = \frac{dx}{x}.
+\end{aligned}$$
+Integrating:
+\begin{align*}
+  \int \frac{v(v^2 + 1 + 2)}{1 - v^4}\,dv = \int \frac{dx}{x}
+  &amp;\implies \int \frac{v\,dv}{1 - v^2} + \int \frac{v\bigl((1 - v^2) + (1 + v^2)\bigr)}{1 - v^4}\,dv = \int \frac{dx}{x} \\
+  &amp;\implies -\frac{1}{2}\log|1 - v^2| - \frac{1}{2}\log|1 - v^2| + \frac{1}{2}\log(1 + v^2) = \log|x| + \frac{1}{2}\log c_2 \\
+  &amp;\implies -2\log|x^2 - y^2| + 4\log|x| + \log(x^2 + y^2) - 2\log|x| = 2\log|x| + \log c_2 \\
+  &amp;\implies \log\frac{x^2 + y^2}{(x^2 - y^2)^2} = \log c_2 \implies \frac{x^2 + y^2}{(x^2 - y^2)^2} = c_2. \tag{ii}
+\end{align*}
+General solution: $\dfrac{x^2 + y^2}{(x^2 - y^2)^2} = f(x^2 + y^2 + 4z^2)$.
+On $x^2 - y^2 = a^2$, $z = 0$: from (i), $x^2 + y^2 = c_1$; from (ii), $x^2 + y^2 = c_2 a^4$. Hence $c_1 = c_2 a^4$, giving
+\[
+  x^2 + y^2 + 4z^2 = a^4 \frac{x^2 + y^2}{(x^2 - y^2)^2}.
+\]</p>
+<div class="thm-box"><strong>Exercise.</strong> Find the orthogonal surface for:
+
+
+<ol class="note-list"><li>$x(x^2 + y^2 + z^2) = cy^2$ passing through $x^2 + y^2 + z^2 = a^2$, $z = 1$. <em>[Ans: $2x^2 + y^2 = a^2 z^2$.]</em></li><li>$x^2 + y^2 + z^2 = cxy$ passing through $x^2 - y^2 = a^2$, $z = 1$. <em>[Ans: $x^2 - y^2 - z^2 = a^2$.]</em></li></ol></div>
+        </section>

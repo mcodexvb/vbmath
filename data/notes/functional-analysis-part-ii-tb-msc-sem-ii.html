@@ -1,0 +1,667 @@
+<section id="inner-product-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Inner Product Spaces</span><a class="sec-link" href="#inner-product-spaces" aria-label="Link to this section">#</a></h2>
+          
+<p>
+<strong>Editorial Note.</strong> This document faithfully transcribes all 19 pages of <code>TB II.pdf</code> together with the 5 supplementary scanned pages (presented in Appendix §8.). Minor clerical typos in the original handwritten notes are corrected or flagged inline using bracketed remarks. All original figures are rendered natively in TikZ.</p>
+
+<div class="thm-box"><strong>Definition (Inner Product Space (IPS)).</strong> Let $X$ be a linear space over the field $\mathbb{C}$ <span class="ed-fix" title="Corrected in transcription">or more generally over $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, matching (IP3) below</span>. A function $\left\langle \cdot\right\rangle{\cdot} : X \times X \to \mathbb{C}$ is said to be an <em>inner product</em> if it satisfies the following conditions:
+
+
+<ol class="note-list custom-list"><li><strong><strong>(IP1)</strong></strong> $\left\langle x\right\rangle{x} \ge 0$, and $\left\langle x\right\rangle{x} = 0 \iff x = \theta$, for all $x \in X$;</li><li><strong><strong>(IP2)</strong></strong> $\left\langle x\right\rangle{y} = \overline{\left\langle y\right\rangle{x}}$, for all $x, y \in X$;</li><li><strong><strong>(IP3)</strong></strong> $\left\langle \lambda x\right\rangle{y} = \lambda \left\langle x\right\rangle{y}$, for all $x, y \in X$ and $\lambda \in \mathbb{K}$;</li><li><strong><strong>(IP4)</strong></strong> $\left\langle x + y\right\rangle{z} = \left\langle x\right\rangle{z} + \left\langle y\right\rangle{z}$, for all $x, y, z \in X$.</li></ol>
+
+
+Then $(X, \left\langle \cdot\right\rangle{\cdot})$ is called an <em>inner product space</em> (IPS).</div>
+<div class="thm-box"><strong>Note.</strong> <ul class="note-list"><li>If the associated field is $\mathbb{R}$, then (IP2) takes the symmetric form $\left\langle x\right\rangle{y} = \left\langle y\right\rangle{x}$.</li><li>For any $x \in X$ and $y = \theta$, with $0 \in \mathbb{K}$:
+    \[
+        \left\langle x\right\rangle{y} = \left\langle x\right\rangle{\theta} = \left\langle x\right\rangle{0 \cdot \theta} = 0 \cdot \left\langle x\right\rangle{\theta} = 0.
+    \]
+    <span class="ed-fix" title="Corrected in transcription">The original margin corrects $y \neq \theta$ to $y = \theta$; pulling out $0$ from the second slot uses $\bar{0} = 0$ by Proposition §1. below.</span></li></ul></div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$X = \mathbb{R}$, $\mathbb{K} = \mathbb{R}$: $\left\langle x\right\rangle{y} = xy$ for all $x, y \in X (= \mathbb{R})$.</li><li>$X = \mathbb{C}$, $\mathbb{K} = \mathbb{C}$: $\left\langle z_1\right\rangle{z_2} = z_1 \overline{z_2}$ for all $z_1, z_2 \in X$.</li></ol></div>
+<div class="thm-box"><strong>Proposition (Conjugate-linearity in the second argument).</strong> 
+Let $(X, \left\langle \cdot\right\rangle{\cdot})$ be an IPS, and let $x, y, y_1, y_2 \in X$, $\lambda \in \mathbb{K}$. Then:
+
+
+<ol class="note-list"><li>$\left\langle x\right\rangle{y_1 + y_2} = \left\langle x\right\rangle{y_1} + \left\langle x\right\rangle{y_2}$;</li><li>$\left\langle x\right\rangle{\lambda y} = \overline{\lambda}\,\left\langle x\right\rangle{y}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>1.</strong> We have
+$$\begin{aligned}
+    \left\langle x\right\rangle{y_1 + y_2}
+    &amp;= \overline{\left\langle y_1 + y_2\right\rangle{x}} &amp;&amp; \text{[by (IP2)]} \\
+    &amp;= \overline{\left\langle y_1\right\rangle{x} + \left\langle y_2\right\rangle{x}} &amp;&amp; \text{[by (IP4)]} \\
+    &amp;= \overline{\left\langle y_1\right\rangle{x}} + \overline{\left\langle y_2\right\rangle{x}} \\
+    &amp;= \left\langle x\right\rangle{y_1} + \left\langle x\right\rangle{y_2}. &amp;&amp; \text{[by (IP2)]}
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">The original notes crossed out an erroneous intermediate line $\overline{\left\langle x\right\rangle{y_1}} + \overline{\left\langle x\right\rangle{y_2}}$.</span>
+
+ 
+ <strong>2.</strong> Similarly,
+$$\begin{aligned}
+    \left\langle x\right\rangle{\lambda y}
+    &amp;= \overline{\left\langle \lambda y\right\rangle{x}} &amp;&amp; \text{[by (IP2)]} \\
+    &amp;= \overline{\lambda \left\langle y\right\rangle{x}} &amp;&amp; \text{[by (IP3)]} \\
+    &amp;= \overline{\lambda}\,\overline{\left\langle y\right\rangle{x}} \\
+    &amp;= \overline{\lambda}\,\left\langle x\right\rangle{y}. &amp;&amp; \text{[by (IP2)]} 
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="cauchy-schwarz-inequality-induced-norm-and-parallelogram-law" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Cauchy–Schwarz Inequality, Induced Norm, and Parallelogram Law</span><a class="sec-link" href="#cauchy-schwarz-inequality-induced-norm-and-parallelogram-law" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Cauchy–Schwarz Inequality (C–S Inequality)).</strong> 
+Let $(X, \left\langle \cdot\right\rangle{\cdot})$ be an IPS. If we define a function $\left\lVert \cdot\right\rVert$ on $X$ by $\left\lVert x\right\rVert^2 = \left\langle x\right\rangle{x}$ (i.e. $\left\lVert x\right\rVert = \sqrt{\left\langle x\right\rangle{x}} \ge 0$) for all $x \in X$, then
+\[
+    \bigl|\left\langle x\right\rangle{y}\bigr| \le \left\lVert x\right\rVert\,\left\lVert y\right\rVert, \qquad \forall\, x, y \in X.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any scalar $\lambda \in \mathbb{K}$ and any $x, y \in X$, we have
+$$\begin{aligned}
+    \left\lVert x + \lambda y\right\rVert^2 &amp;= \left\langle x + \lambda y\right\rangle{x + \lambda y} \ge 0  \\
+    &amp;\implies \left\langle x\right\rangle{x} + \left\langle x\right\rangle{\lambda y} + \left\langle \lambda y\right\rangle{x} + \left\langle \lambda y\right\rangle{\lambda y} \ge 0  \\
+    &amp;\implies \left\langle x\right\rangle{x} + \overline{\lambda}\,\left\langle x\right\rangle{y} + \lambda\,\left\langle y\right\rangle{x} + \lambda\overline{\lambda}\,\left\langle y\right\rangle{y} \ge 0  \\
+    &amp;\implies \left\lVert x\right\rVert^2 + \overline{\lambda}\,\left\langle x\right\rangle{y} + \lambda\,\left\langle y\right\rangle{x} + |\lambda|^2 \left\lVert y\right\rVert^2 \ge 0. 
+\end{aligned}$$
+If $y = \theta$, then $\bigl|\left\langle x\right\rangle{\theta}\bigr| = 0$ and $\left\lVert x\right\rVert\,\left\lVert \theta\right\rVert = \left\lVert x\right\rVert\cdot 0 = 0$, so the inequality holds trivially.
+
+Now assume $y \neq \theta$, so that $\left\lVert y\right\rVert^2 = \left\langle y\right\rangle{y} &gt; 0$. Choose
+\[
+    \lambda = -\frac{\left\langle x\right\rangle{y}}{\left\langle y\right\rangle{y}}.
+\]
+Note that $\left\langle y\right\rangle{y} = \overline{\left\langle y\right\rangle{y}}$ (since it is real) and $\left\langle y\right\rangle{x} = \overline{\left\langle x\right\rangle{y}}$ by (IP2). Substituting this $\lambda$ into <span class="eqref">(cs quad)</span> yields
+$$\begin{aligned}
+    &amp;\left\lVert x\right\rVert^2 - \frac{\overline{\left\langle x\right\rangle{y}}\,\left\langle x\right\rangle{y}}{\left\langle y\right\rangle{y}} - \frac{\left\langle x\right\rangle{y}}{\left\langle y\right\rangle{y}}\,\overline{\left\langle x\right\rangle{y}} + \frac{|\left\langle x\right\rangle{y}|^2}{|\left\langle y\right\rangle{y}|^2}\,\left\lVert y\right\rVert^2 \ge 0 \\
+    &amp;\implies \left\lVert x\right\rVert^2 - \frac{|\left\langle x\right\rangle{y}|^2}{\left\lVert y\right\rVert^2} - \frac{|\left\langle x\right\rangle{y}|^2}{\left\lVert y\right\rVert^2} + \frac{|\left\langle x\right\rangle{y}|^2}{\left\lVert y\right\rVert^4}\,\left\lVert y\right\rVert^2 \ge 0 \\
+    &amp;\implies \left\lVert x\right\rVert^2 - \frac{|\left\langle x\right\rangle{y}|^2}{\left\lVert y\right\rVert^2} \ge 0 \\
+    &amp;\implies |\left\langle x\right\rangle{y}|^2 \le \left\lVert x\right\rVert^2 \left\lVert y\right\rVert^2 \\
+    &amp;\implies |\left\langle x\right\rangle{y}| \le \left\lVert x\right\rVert\,\left\lVert y\right\rVert. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Induced Norm).</strong> Let $(X, \left\langle \cdot\right\rangle{\cdot})$ be an IPS. If we define a function $\left\lVert \cdot\right\rVert$ on $X$ by $\left\lVert x\right\rVert = \sqrt{\left\langle x\right\rangle{x}}$ for all $x \in X$, then $\left\lVert \cdot\right\rVert$ is a norm on $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We take the non-negative square root $\sqrt{\left\langle x\right\rangle{x}} \ge 0$ (since $\left\langle x\right\rangle{x} \ge 0$).
+
+
+<ol class="note-list"><li>From the definition, it is clear that $\left\lVert x\right\rVert \ge 0$ for all $x \in X$. Again,
+    \[
+        \left\lVert x\right\rVert = 0 \iff \sqrt{\left\langle x\right\rangle{x}} = 0 \iff \left\langle x\right\rangle{x} = 0 \iff x = \theta \quad \text{[by (IP1)].}
+    \]
+    Thus <strong>(N1)</strong> holds.</li><li>For any scalar $\lambda \in \mathbb{K}$ and $x \in X$,
+    \[
+        \left\lVert \lambda x\right\rVert = \sqrt{\left\langle \lambda x\right\rangle{\lambda x}} = \sqrt{\lambda\overline{\lambda}\,\left\langle x\right\rangle{x}} = \sqrt{|\lambda|^2 \left\lVert x\right\rVert^2} = |\lambda|\,\left\lVert x\right\rVert.
+    \]
+    Thus <strong>(N2)</strong> holds.</li><li>For $x, y \in X$, we obtain
+    $$\begin{aligned}
+        \left\lVert x + y\right\rVert^2 &amp;= \left\langle x + y\right\rangle{x + y} \\
+        &amp;= \left\langle x\right\rangle{x} + \left\langle x\right\rangle{y} + \left\langle y\right\rangle{x} + \left\langle y\right\rangle{y} \\
+        &amp;= \left\lVert x\right\rVert^2 + \left\langle x\right\rangle{y} + \overline{\left\langle x\right\rangle{y}} + \left\lVert y\right\rVert^2 \\
+        &amp;= \left\lVert x\right\rVert^2 + 2\,\operatorname{Re}\left\langle x\right\rangle{y} + \left\lVert y\right\rVert^2 \\
+        &amp;\le \left\lVert x\right\rVert^2 + 2\,|\left\langle x\right\rangle{y}| + \left\lVert y\right\rVert^2 \\
+        &amp;\le \left\lVert x\right\rVert^2 + 2\,\left\lVert x\right\rVert\,\left\lVert y\right\rVert + \left\lVert y\right\rVert^2 &amp;&amp; \text{[by C--S inequality]} \\
+        &amp;= (\left\lVert x\right\rVert + \left\lVert y\right\rVert)^2.
+    \end{aligned}$$
+    <span class="ed-fix" title="Corrected in transcription">Side note from original page: if $\left\langle x\right\rangle{y} = a + ib$, then $\left\langle x\right\rangle{y} + \overline{\left\langle x\right\rangle{y}} = (a + ib) + (a - ib) = 2\operatorname{Re}\left\langle x\right\rangle{y} = 2a \le 2\sqrt{a^2 + b^2} = 2|a + ib| = 2|\left\langle x\right\rangle{y}|$.</span>
+    Taking non-negative square roots yields $\left\lVert x + y\right\rVert \le \left\lVert x\right\rVert + \left\lVert y\right\rVert$. Thus <strong>(N3)</strong> holds.</li></ol>
+
+
+Hence $\left\lVert \cdot\right\rVert$ is a norm on $X$, called the <em>induced norm</em> induced by the inner product $\left\langle \cdot\right\rangle{\cdot}$. That is, <strong>every IPS is a normed linear space (NLS)</strong>. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Parallelogram Law).</strong> 
+Let $(X, \left\langle \cdot\right\rangle{\cdot})$ be an IPS. Then for all $x, y \in X$,
+\[
+    \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2 = 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2,
+\]
+where $\left\lVert \cdot\right\rVert$ is the norm induced by $\left\langle \cdot\right\rangle{\cdot}$.</div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-ii-tb-msc-sem-ii_fig1.svg" alt="Geometric illustration of the parallelogram law in an inner product space:  x+y^2 +  x-y^2 = 2 x^2 + 2 y^2." width="228" height="124" loading="lazy" decoding="async"><figcaption>Geometric illustration of the parallelogram law in an inner product space: $\left\lVert x+y\right\rVert^2 + \left\lVert x-y\right\rVert^2 = 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2$.</figcaption></figure>
+
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We expand both terms directly:
+$$\begin{aligned}
+    \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2
+    &amp;= \left\langle x + y\right\rangle{x + y} + \left\langle x - y\right\rangle{x - y} \\
+    &amp;= \left\langle x\right\rangle{x} + \left\langle x\right\rangle{y} + \left\langle y\right\rangle{x} + \left\langle y\right\rangle{y} \\
+    &amp;\quad + \left\langle x\right\rangle{x} + \left\langle x\right\rangle{-y} + \left\langle -y\right\rangle{x} + \left\langle -y\right\rangle{-y} \\
+    &amp;= \left\lVert x\right\rVert^2 + \left\langle x\right\rangle{y} + \left\langle y\right\rangle{x} + \left\lVert y\right\rVert^2 \\
+    &amp;\quad + \left\lVert x\right\rVert^2 - \left\langle x\right\rangle{y} - \left\langle y\right\rangle{x} + (-1)^2\left\langle y\right\rangle{y} \\
+    &amp;= 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2. 
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="convergence-continuity-of-the-inner-product-and-hilbert-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Convergence, Continuity of the Inner Product, and Hilbert Spaces</span><a class="sec-link" href="#convergence-continuity-of-the-inner-product-and-hilbert-spaces" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Convergent Sequence).</strong> A sequence $\{x_n\}$ in an IPS $(X, \left\langle \cdot\right\rangle{\cdot})$ is said to be <em>convergent</em> and <em>converges to $x \in X$</em> if
+\[
+    \lim_{n \to \infty} \left\langle x_n - x\right\rangle{x_n - x} = 0, \qquad \text{i.e., } \lim_{n \to \infty} \left\lVert x_n - x\right\rVert^2 = 0,
+\]
+or equivalently $\lim_{n \to \infty} \left\lVert x_n - x\right\rVert = 0$.</div>
+<div class="thm-box"><strong>Definition (Cauchy Sequence).</strong> A sequence $\{x_n\}$ in an IPS $(X, \left\langle \cdot\right\rangle{\cdot})$ is said to be <em>Cauchy</em> if
+\[
+    \lim_{m, n \to \infty} \left\langle x_n - x_m\right\rangle{x_n - x_m} = 0, \qquad \text{i.e., } \lim_{m, n \to \infty} \left\lVert x_n - x_m\right\rVert = 0.
+\]</div>
+<div class="thm-box"><strong>Proposition (Continuity of the Inner Product).</strong> 
+The inner product is a continuous function; that is, if $x_n \to x$ and $y_n \to y$ in an IPS $(X, \left\langle \cdot\right\rangle{\cdot})$, then $\left\langle x_n\right\rangle{y_n} \to \left\langle x\right\rangle{y}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ and $\{y_n\}$ be two sequences in an IPS $(X, \left\langle \cdot\right\rangle{\cdot})$ such that $x_n \to x$ and $y_n \to y$. We know that $(X, \left\langle \cdot\right\rangle{\cdot})$ is an NLS with the induced norm given by $\left\lVert x\right\rVert^2 = \left\langle x\right\rangle{x}$. Now,
+$$\begin{aligned}
+    \bigl|\left\langle x_n\right\rangle{y_n} - \left\langle x\right\rangle{y}\bigr|
+    &amp;= \bigl|\left\langle x_n\right\rangle{y_n} - \left\langle x_n\right\rangle{y} + \left\langle x_n\right\rangle{y} - \left\langle x\right\rangle{y}\bigr|  \\
+    &amp;= \bigl|\left\langle x_n\right\rangle{y_n - y} + \left\langle x_n - x\right\rangle{y}\bigr|  \\
+    &amp;\le \bigl|\left\langle x_n\right\rangle{y_n - y}\bigr| + \bigl|\left\langle x_n - x\right\rangle{y}\bigr|  \\
+    &amp;\le \left\lVert x_n\right\rVert\,\left\lVert y_n - y\right\rVert + \left\lVert x_n - x\right\rVert\,\left\lVert y\right\rVert &amp;&amp; \text{[by C--S inequality].} 
+\end{aligned}$$
+Since $x_n \to x$ and $y_n \to y$, we have $\left\lVert x_n - x\right\rVert \to 0$ and $\left\lVert y_n - y\right\rVert \to 0$. Again, $\{x_n\}$ is convergent, so it is bounded: there exists $K &gt; 0$ such that $\left\lVert x_n\right\rVert \le K$ for all $n$. Note also that $\left\lVert y\right\rVert &lt; \infty$ (the norm of any vector is finite). From <span class="eqref">(ip cont)</span>,
+\[
+    \lim_{n \to \infty} \bigl|\left\langle x_n\right\rangle{y_n} - \left\langle x\right\rangle{y}\bigr|
+    \le K\!\left(\lim_{n \to \infty} \left\lVert y_n - y\right\rVert\right) + \left(\lim_{n \to \infty} \left\lVert x_n - x\right\rVert\right)\left\lVert y\right\rVert = 0.
+\]
+Therefore $\lim_{n \to \infty} \bigl|\left\langle x_n\right\rangle{y_n} - \left\langle x\right\rangle{y}\bigr| = 0$, i.e. $\left\langle x_n\right\rangle{y_n} \to \left\langle x\right\rangle{y}$. Hence $\left\langle \cdot\right\rangle{\cdot}$ is a continuous function. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Hilbert Space).</strong> A <em>complete</em> inner product space is called a <em>Hilbert space</em>. That is, if $\{x_n\}$ is a Cauchy sequence in a Hilbert space $(X, \left\langle \cdot\right\rangle{\cdot})$, then there exists $x \in X$ such that
+\[
+    \left\langle x_n - x\right\rangle{x_n - x} \to 0 \text{ as } n \to \infty, \qquad \text{or equivalently } \left\lVert x_n - x\right\rVert \to 0 \text{ as } n \to \infty.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> <ul class="note-list"><li>$\mathbb{R}$, $\mathbb{C}$, $\mathbb{R}^n$, $\mathbb{C}^n$, and $\ell_2$ are Hilbert spaces.</li><li>$C[a,b]$ and $\ell_p$ ($p \ge 1$, $p \neq 2$) are <strong>not</strong> Hilbert spaces.</li></ul></div>
+<div class="thm-box"><strong>Problem.</strong> Show that $\mathbb{R}^n$ is a Hilbert space with respect to an inner product defined by you.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\left\langle \cdot\right\rangle{\cdot} : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ by
+\[
+    \left\langle x\right\rangle{y} = \sum_{i=1}^{n} x_i y_i,
+\]
+where $x = (x_1, x_2, \dots, x_n) \in \mathbb{R}^n$ and $y = (y_1, y_2, \dots, y_n) \in \mathbb{R}^n$.
+
+First we show that $\left\langle \cdot\right\rangle{\cdot}$ is an inner product:
+
+
+<ol class="note-list"><li>For all $x \in \mathbb{R}^n$, $\left\langle x\right\rangle{x} = \sum_{i=1}^{n} x_i^2 \ge 0$ (as $x_i \in \mathbb{R}$). Moreover,
+    \[
+        \left\langle x\right\rangle{x} = 0 \iff \sum_{i=1}^{n} x_i^2 = 0 \iff x_i = 0 \;\; \forall\, i = 1, \dots, n \iff x = (0, \dots, 0) = \theta.
+    \]
+    So (IP1) holds.</li><li>Since $x, y \in \mathbb{R}^n$, it is obvious that $\left\langle x\right\rangle{y} = \sum_{i=1}^n x_i y_i = \sum_{i=1}^n y_i x_i = \left\langle y\right\rangle{x} = \overline{\left\langle y\right\rangle{x}}$. Thus (IP2) holds.</li><li>For any scalar $\lambda \in \mathbb{R}$,
+    \[
+        \left\langle \lambda x\right\rangle{y} = \sum_{i=1}^{n} (\lambda x_i) y_i = \lambda \sum_{i=1}^{n} x_i y_i = \lambda \left\langle x\right\rangle{y}.
+    \]
+    So (IP3) holds.</li><li>For $x, y, z \in \mathbb{R}^n$ with $z = (z_1, z_2, \dots, z_n)$,
+    \[
+        \left\langle x + y\right\rangle{z} = \sum_{i=1}^{n} (x_i + y_i) z_i = \sum_{i=1}^{n} x_i z_i + \sum_{i=1}^{n} y_i z_i = \left\langle x\right\rangle{z} + \left\langle y\right\rangle{z}.
+    \]
+    So (IP4) holds.</li></ol>
+
+
+Thus $\left\langle \cdot\right\rangle{\cdot}$ is an inner product on $\mathbb{R}^n$. It induces a norm $\left\lVert \cdot\right\rVert$ on $\mathbb{R}^n$ given by $\left\lVert x\right\rVert = \left(\sum_{i=1}^n |x_i|^2\right)^{1/2}$, so that
+$$
+    \left\lVert x - y\right\rVert = \sqrt{\left\langle x - y\right\rangle{x - y}} = \left(\sum_{i=1}^{n} |x_i - y_i|^2\right)^{1/2}.
+$$
+We know that $\mathbb{R}^n$ is a Banach space with respect to the norm given by <span class="eqref">(rn norm)</span> <span class="ed-fix" title="Corrected in transcription">i.e. $\left\langle x_n - x_m\right\rangle{x_n - x_m} \to 0 \iff \left\lVert x_n - x_m\right\rVert \to 0$, so $\exists\, x \in \mathbb{R}^n$ with $\left\lVert x_n - x\right\rVert \to 0$</span>. Hence $\mathbb{R}^n$ is complete with respect to $\left\langle \cdot\right\rangle{\cdot}$. Therefore $(\mathbb{R}^n, \left\langle \cdot\right\rangle{\cdot})$ is a Hilbert space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Prove that $\mathbb{C}^n$ is a Hilbert space with respect to an inner product defined by you.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\left\langle \cdot\right\rangle{\cdot} : \mathbb{C}^n \times \mathbb{C}^n \to \mathbb{C}$ by
+\[
+    \left\langle \xi\right\rangle{\eta} = \sum_{i=1}^{n} \xi_i \overline{\eta_i},
+\]
+where $\xi = (\xi_1, \xi_2, \dots, \xi_n) \in \mathbb{C}^n$ and $\eta = (\eta_1, \eta_2, \dots, \eta_n) \in \mathbb{C}^n$.
+
+First we show that $\left\langle \cdot\right\rangle{\cdot}$ is an inner product:
+
+
+<ol class="note-list"><li>$\left\langle \xi\right\rangle{\xi} = \sum_{i=1}^{n} \xi_i \overline{\xi_i} = \sum_{i=1}^{n} |\xi_i|^2 \ge 0$ for all $\xi \in \mathbb{C}^n$. And
+    \[
+        \left\langle \xi\right\rangle{\xi} = 0 \iff \sum_{i=1}^{n} |\xi_i|^2 = 0 \iff |\xi_i|^2 = 0 \;\forall i \iff \xi_i = 0 \;\forall i \iff \xi = \theta.
+    \]
+    Thus (IP1) holds.</li><li>We have
+    \[
+        \overline{\left\langle \eta\right\rangle{\xi}} = \overline{\sum_{i=1}^{n} \eta_i \overline{\xi_i}} = \sum_{i=1}^{n} \overline{\eta_i}\,\overline{\overline{\xi_i}} = \sum_{i=1}^{n} \xi_i \overline{\eta_i} = \left\langle \xi\right\rangle{\eta}, \qquad \forall\, \xi, \eta \in \mathbb{C}^n.
+    \]
+    Thus (IP2) holds.</li><li>Let $\lambda \in \mathbb{K} = \mathbb{C}$. Then
+    \[
+        \left\langle \lambda \xi\right\rangle{\eta} = \sum_{i=1}^{n} (\lambda \xi_i)\overline{\eta_i} = \lambda \sum_{i=1}^{n} \xi_i \overline{\eta_i} = \lambda \left\langle \xi\right\rangle{\eta}.
+    \]
+    Thus (IP3) holds.</li><li>Let $\alpha = (\alpha_1, \alpha_2, \dots, \alpha_n) \in \mathbb{C}^n$. Then
+    \[
+        \left\langle \xi + \eta\right\rangle{\alpha} = \sum_{i=1}^{n} (\xi_i + \eta_i)\overline{\alpha_i} = \sum_{i=1}^{n} \xi_i \overline{\alpha_i} + \sum_{i=1}^{n} \eta_i \overline{\alpha_i} = \left\langle \xi\right\rangle{\alpha} + \left\langle \eta\right\rangle{\alpha}.
+    \]
+    <span class="ed-fix" title="Corrected in transcription">Original notes omitted the conjugate bar on $\alpha_i$ in the middle term $\xi_i \alpha_i$.</span>
+    Thus (IP4) holds.</li></ol>
+
+
+Hence $(\mathbb{C}^n, \left\langle \cdot\right\rangle{\cdot})$ is an inner product space <span class="ed-fix" title="Corrected in transcription">original notes wrote $(X, \left\langle \cdot\right\rangle{\cdot})$</span>.
+
+Since $\left\langle \cdot\right\rangle{\cdot}$ is an inner product, it induces a norm $\left\lVert \cdot\right\rVert$ on $\mathbb{C}^n$ given by
+$$
+    \left\lVert \xi - \eta\right\rVert = \sqrt{\left\langle \xi - \eta\right\rangle{\xi - \eta}} = \sqrt{\sum_{i=1}^{n} (\xi_i - \eta_i)\overline{(\xi_i - \eta_i)}} = \left(\sum_{i=1}^{n} |\xi_i - \eta_i|^2\right)^{1/2}.
+$$
+Since $\mathbb{C}^n$ is a Banach space with respect to the norm given by <span class="eqref">(cn norm)</span>, $\mathbb{C}^n$ is complete with respect to $\left\langle \cdot\right\rangle{\cdot}$. So $(\mathbb{C}^n, \left\langle \cdot\right\rangle{\cdot})$ is a Hilbert space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Show that $\ell_2$ is a Hilbert space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x, y \in \ell_2$, where $x = (\xi_1, \xi_2, \dots)$ and $y = (\eta_1, \eta_2, \dots)$. Define
+\[
+    \left\langle x\right\rangle{y} = \sum_{i=1}^{\infty} \xi_i \overline{\eta_i}.
+\]
+<span class="ed-fix" title="Corrected in transcription">Well-definedness (absolute convergence of $\sum_{i=1}^\infty \xi_i \overline{\eta_i}$ by Cauchy–Schwarz) is verified explicitly in the supplementary scan in Appendix §8.2..</span>
+
+First we show that $(\ell_2, \left\langle \cdot\right\rangle{\cdot})$ is an IPS:
+
+
+<ol class="note-list"><li>$\left\langle x\right\rangle{x} = \sum_{i=1}^{\infty} |\xi_i|^2 \ge 0$ for all $x \in \ell_2$. And
+    \[
+        \left\langle x\right\rangle{x} = 0 \iff \sum_{i=1}^{\infty} |\xi_i|^2 = 0 \iff |\xi_i|^2 = 0 \;\forall i \iff \xi_i = 0 \;\forall i \iff x = \theta.
+    \]
+    Thus (IP1) holds.</li><li>We have
+    \[
+        \overline{\left\langle y\right\rangle{x}} = \overline{\sum_{i=1}^{\infty} \eta_i \overline{\xi_i}} = \sum_{i=1}^{\infty} \overline{\eta_i}\,\overline{\overline{\xi_i}} = \sum_{i=1}^{\infty} \xi_i \overline{\eta_i} = \left\langle x\right\rangle{y}.
+    \]
+    <span class="ed-fix" title="Corrected in transcription">Original notes wrote $\overline{\sum_{i=1}^\infty \overline{\xi_i}\eta_i}$, which is algebraically identical.</span>
+    Thus (IP2) holds.</li><li>For any scalar $\lambda$,
+    \[
+        \left\langle \lambda x\right\rangle{y} = \sum_{i=1}^{\infty} (\lambda \xi_i)\overline{\eta_i} = \lambda \sum_{i=1}^{\infty} \xi_i \overline{\eta_i} = \lambda \left\langle x\right\rangle{y}.
+    \]
+    Thus (IP3) holds.</li><li>Let $z = (\alpha_1, \alpha_2, \dots) \in \ell_2$. Then
+    \[
+        \left\langle x + y\right\rangle{z} = \sum_{i=1}^{\infty} (\xi_i + \eta_i)\overline{\alpha_i} = \sum_{i=1}^{\infty} \xi_i \overline{\alpha_i} + \sum_{i=1}^{\infty} \eta_i \overline{\alpha_i} = \left\langle x\right\rangle{z} + \left\langle y\right\rangle{z}.
+    \]
+    Thus (IP4) holds.</li></ol>
+
+
+Hence $(\ell_2, \left\langle \cdot\right\rangle{\cdot})$ is an IPS. The induced norm is given by
+\[
+    \left\lVert x - y\right\rVert = \sqrt{\left\langle x - y\right\rangle{x - y}} = \left(\sum_{i=1}^{\infty} |\xi_i - \eta_i|^2\right)^{1/2},
+\]
+with $\left\lVert x\right\rVert = \left(\sum_{i=1}^\infty |\xi_i|^2\right)^{1/2}$. Since $\ell_2$ is complete with respect to $\left\lVert \cdot\right\rVert$ (see Appendix §8.1.), $\ell_2$ is a Hilbert space. <span class="qed">□</span></div>
+        </section><section id="spaces-that-are-not-hilbert-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Spaces That Are Not Hilbert Spaces</span><a class="sec-link" href="#spaces-that-are-not-hilbert-spaces" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Jordan–von Neumann Characterization — Stated).</strong> A Banach space $X$ is a Hilbert space if and only if the parallelogram law
+\[
+    \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2 = 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2
+\]
+holds in $X$.</div>
+<div class="thm-box"><strong>Problem.</strong> Show that $C[a,b]$ is not a Hilbert space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Recall that for $x \in C[a,b]$, the norm is $\left\lVert x\right\rVert = \sup_{a \le t \le b} |x(t)|$. Choose two real-valued continuous functions $x, y \in C[a,b]$ defined by
+\[
+    x(t) = 1, \qquad y(t) = \frac{t - a}{b - a}, \qquad \forall\, t \in [a,b].
+\]
+Then:
+$$\begin{aligned}
+    \left\lVert x\right\rVert &amp;= \sup_{a \le t \le b} |x(t)| = 1, \\
+    \left\lVert y\right\rVert &amp;= \sup_{a \le t \le b} \left|\frac{t - a}{b - a}\right| = \frac{b - a}{b - a} = 1, \\
+    \left\lVert x + y\right\rVert &amp;= \sup_{a \le t \le b} \left|1 + \frac{t - a}{b - a}\right| = 2 &amp;&amp; \text{(attained at $t = b$),} \\
+    \left\lVert x - y\right\rVert &amp;= \sup_{a \le t \le b} \left|1 - \frac{t - a}{b - a}\right| = 1 &amp;&amp; \text{(attained at $t = a$).}
+\end{aligned}$$
+Now compute both sides of the parallelogram law:
+\[
+    \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2 = 4 + 1 = 5, \qquad 2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2 = 2 + 2 = 4.
+\]
+Since $5 \neq 4$, the parallelogram law does not hold in $C[a,b]$. Hence $C[a,b]$ is not a Hilbert space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Show that $\ell_p$ ($p \ge 1$, $p \neq 2$) is not a Hilbert space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For $x = (x_1, x_2, x_3, \dots) \in \ell_p$, the norm is $\left\lVert x\right\rVert = \left(\sum_{i=1}^{\infty} |x_i|^p\right)^{1/p}$. Choose
+\[
+    x = (1, 1, 0, 0, \dots), \qquad y = (1, -1, 0, 0, \dots) \in \ell_p,
+\]
+since $\sum_{i=1}^\infty |x_i|^p = 2 &lt; \infty$ and $\sum_{i=1}^\infty |y_i|^p = 2 &lt; \infty$ <span class="ed-fix" title="Corrected in transcription">original note omitted exponent $p$ in $\sum_{i=1}^\infty |y_i|^p &lt; \infty$</span>. Then:
+$$\begin{aligned}
+    \left\lVert x\right\rVert &amp;= \bigl(|1|^p + |1|^p + 0 + \cdots\bigr)^{1/p} = 2^{1/p}, \\
+    \left\lVert y\right\rVert &amp;= \bigl(|1|^p + |-1|^p + 0 + \cdots\bigr)^{1/p} = 2^{1/p}, \\
+    \left\lVert x + y\right\rVert &amp;= \bigl(|1+1|^p + |1-1|^p + |0+0|^p + \cdots\bigr)^{1/p} = 2, \\
+    \left\lVert x - y\right\rVert &amp;= \bigl(|1-1|^p + |1+1|^p + |0+0|^p + \cdots\bigr)^{1/p} = 2.
+\end{aligned}$$
+Therefore,
+\[
+    \left\lVert x + y\right\rVert^2 + \left\lVert x - y\right\rVert^2 = 4 + 4 = 8,
+\]
+while
+\[
+    2\left\lVert x\right\rVert^2 + 2\left\lVert y\right\rVert^2 = 2 \cdot 2^{2/p} + 2 \cdot 2^{2/p} = 4 \cdot 2^{2/p}.
+\]
+Notice that $4 \cdot 2^{2/p} = 8 \iff 2^{2/p} = 2 \iff p = 2$. (Indeed, for $p = 2$, $4 \cdot 2^{2/2} = 4 \cdot 2 = 8$.) For $p \neq 2$, the parallelogram law does not hold in $\ell_p$. Hence $\ell_p$ ($p \neq 2$) is not a Hilbert space. <span class="qed">□</span></div>
+        </section><section id="orthogonal-and-orthonormal-sets" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Orthogonal and Orthonormal Sets</span><a class="sec-link" href="#orthogonal-and-orthonormal-sets" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Orthogonal Set).</strong> Let $(X, \left\langle \cdot\right\rangle{\cdot})$ be an IPS. A subset $M \subseteq X$ <span class="ed-fix" title="Corrected in transcription">original notes omitted the symbol $M$ in the first sentence</span> is said to be <em>orthogonal</em> if for all $x, y \in M$,
+\[
+    \left\langle x\right\rangle{y} =
+    \begin{cases}
+        0, &amp; \text{when } x \neq y, \\
+        \text{non-zero}, &amp; \text{when } x = y \text{ (i.e.\ } x \neq \theta\text{).}
+    \end{cases}
+\]</div>
+<div class="thm-box"><strong>Example.</strong> In $\mathbb{R}^2$, the set $M = \{(a, 0), (0, a)\}$ with $a \neq 0$ is orthogonal, since $\left\langle (a,0)\right\rangle{(0,a)} = a \cdot 0 + 0 \cdot a = 0$.</div>
+<div class="thm-box"><strong>Definition (Orthonormal Set).</strong> A subset $M \subseteq X$ of an IPS $(X, \left\langle \cdot\right\rangle{\cdot})$ is said to be <em>orthonormal</em> if for all $x, y \in M$,
+\[
+    \left\langle x\right\rangle{y} =
+    \begin{cases}
+        0, &amp; \text{when } x \neq y, \\
+        1, &amp; \text{when } x = y.
+    \end{cases}
+\]</div>
+<div class="thm-box"><strong>Example.</strong> In $\mathbb{R}^2$, $\{(1, 0), (0, 1)\}$ is an orthonormal subset, because $\left\langle (1,0)\right\rangle{(0,1)} = 1\cdot 0 + 0\cdot 1 = 0$ and $\left\langle (1,0)\right\rangle{(1,0)} = 1\cdot 1 + 0\cdot 0 = 1$ (and similarly $\left\langle (0,1)\right\rangle{(0,1)} = 1$).
+
+ 
+ <span class="ed-fix" title="Corrected in transcription">A boxed note on page 11 of the original PDF writes $\sqrt{(1-0)^2 + (0-1)^2} = \sqrt{2} = \left\langle (1,0)\right\rangle{(0,1)}$ and concludes “in $\ell_2$, set $\{(1,0),(0,1)\}$ is not orthogonal in $\ell_2$.” That is a clerical error: $\sqrt{(1-0)^2 + (0-1)^2} = \sqrt{2}$ is the <em>Euclidean distance</em> $\left\lVert (1,0) - (0,1)\right\rVert$, <strong>not</strong> the inner product. In $\ell_2$, the elements $e_1 = (1,0,0,\dots)$ and $e_2 = (0,1,0,\dots)$ satisfy $\left\langle e_1\right\rangle{e_2} = 1\cdot 0 + 0\cdot 1 + 0 = 0$ and $\left\lVert e_1\right\rVert = \left\lVert e_2\right\rVert = 1$, so $\{e_1, e_2\}$ <strong>is</strong> orthonormal (and hence orthogonal) in $\ell_2$.</span></div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-ii-tb-msc-sem-ii_fig2.svg" alt="Orthogonal set \{(a,0),(0,a)\} (a  0) versus orthonormal set \{(1,0),(0,1)\} in {R}^2." width="464" height="222" loading="lazy" decoding="async"><figcaption>Orthogonal set $\{(a,0),(0,a)\}$ ($a \neq 0$) versus orthonormal set $\{(1,0),(0,1)\}$ in $\mathbb{R}^2$.</figcaption></figure>
+
+<div class="thm-box"><strong>Problem.</strong> In an IPS $X$ containing all real-valued continuous functions defined on $[0, 2\pi]$ with the inner product given by
+\[
+    \left\langle x\right\rangle{y} = \int_0^{2\pi} x(t)\,y(t)\,dt,
+\]
+show that $\left\{\dfrac{1}{\sqrt{2\pi}},\, \dfrac{\cos t}{\sqrt{\pi}},\, \dfrac{\cos 2t}{\sqrt{\pi}},\, \dots\right\}$ is an orthonormal set in $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Set $u_n(t) = \cos nt$ for $n = 0, 1, 2, \dots$. We compute
+\[
+    \left\langle u_m\right\rangle{u_n} = \int_0^{2\pi} \cos mt \cos nt\,dt =
+    \begin{cases}
+        0, &amp; \text{if } m \neq n, \\
+        \pi, &amp; \text{if } m = n = 1, 2, 3, \dots, \\
+        2\pi, &amp; \text{if } m = n = 0.
+    \end{cases}
+\]
+Checking each case explicitly:
+
+
+<ul class="note-list"><li>For $m = n \neq 0$:
+    \[
+        \int_0^{2\pi} \cos^2 mt\,dt = \frac{1}{2}\int_0^{2\pi} (1 + \cos 2mt)\,dt = \frac{1}{2}\left[t + \frac{\sin 2mt}{2m}\right]_0^{2\pi} = \pi.
+    \]</li><li>For $m = n = 0$:
+    \[
+        \int_0^{2\pi} 1 \cdot 1\,dt = 2\pi.
+    \]</li><li>For $m \neq n$ (using $\cos(A+B) + \cos(A-B) = 2\cos A\cos B$):
+    $$\begin{aligned}
+        \int_0^{2\pi} \cos mt \cos nt\,dt
+        &amp;= \frac{1}{2}\int_0^{2\pi} \bigl[\cos(m+n)t + \cos(m-n)t\bigr]\,dt \\
+        &amp;= \frac{1}{2}\left[\frac{\sin(m+n)t}{m+n} + \frac{\sin(m-n)t}{m-n}\right]_0^{2\pi} = 0.
+    \end{aligned}$$</li></ul>
+
+
+Thus, for $n \ge 1$,
+\[
+    \left\langle \frac{1}{\sqrt{2\pi}},\, \frac{\cos nt}{\sqrt{\pi}} \right\rangle
+    = \int_0^{2\pi} \frac{\cos nt}{\pi\sqrt{2}}\,dt
+    = \frac{1}{\pi\sqrt{2}}\left[\frac{\sin nt}{n}\right]_0^{2\pi} = 0,
+\]
+<span class="ed-fix" title="Corrected in transcription">original notes wrote $\cos t$ in the integrand and $\sqrt{2}\,\pi$ in the denominator, both corresponding to $\frac{\cos nt}{\pi\sqrt{2}}$.</span>
+and
+\[
+    \left\langle \frac{1}{\sqrt{2\pi}},\, \frac{1}{\sqrt{2\pi}} \right\rangle
+    = \int_0^{2\pi} \frac{1}{2\pi}\,dt = \frac{2\pi}{2\pi} = 1.
+\]
+For $x = \frac{u_m}{\sqrt{\pi}}$ and $y = \frac{u_n}{\sqrt{\pi}}$ ($m, n \ge 1$), $\left\langle x\right\rangle{y} = \frac{1}{\pi}\left\langle u_m\right\rangle{u_n} = \delta_{mn}$. Hence $\left\langle x\right\rangle{y} = 0$ for $x \neq y$ and $\left\langle x\right\rangle{x} = 1$, so $\left\{\frac{1}{\sqrt{2\pi}}, \frac{\cos t}{\sqrt{\pi}}, \frac{\cos 2t}{\sqrt{\pi}}, \dots\right\}$ is an orthonormal set in $X$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-ii-tb-msc-sem-ii_fig3.svg" alt="First three members of the orthonormal cosine system on [0, 2] (vertical scale equal to function values)." width="336" height="126" loading="lazy" decoding="async"><figcaption>First three members of the orthonormal cosine system on $[0, 2\pi]$ (vertical scale equal to function values).</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem (Linear Independence of Orthonormal Sets).</strong> Every orthonormal set of vectors in an IPS is linearly independent.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(X, \left\langle \cdot\right\rangle{\cdot})$ be an IPS and let $\{e_1, e_2, \dots\}$ be an orthonormal set of vectors in $X$. Choose an arbitrary finite subset $\{e_1, e_2, \dots, e_n\}$ of $\{e_1, e_2, \dots\}$. Now take scalars $\alpha_1, \alpha_2, \dots, \alpha_n \in \mathbb{K}$ such that
+\[
+    \alpha_1 e_1 + \alpha_2 e_2 + \cdots + \alpha_n e_n = \theta.
+\]
+Taking the inner product on both sides with a fixed vector $e_j$ ($1 \le j \le n$), we get
+$$\begin{aligned}
+    \left\langle \alpha_1 e_1 + \alpha_2 e_2 + \cdots + \alpha_n e_n\right\rangle{e_j} &amp;= \left\langle \theta\right\rangle{e_j} \\
+    \implies \left\langle \alpha_j e_j\right\rangle{e_j} &amp;= 0 &amp;&amp; \text{[since $\left\langle e_i\right\rangle{e_j} = 0$ for $i \neq j$]} \\
+    \implies \alpha_j \left\langle e_j\right\rangle{e_j} &amp;= 0 \\
+    \implies \alpha_j &amp;= 0, &amp;&amp; \text{for } 1 \le j \le n \quad \text{[since $\left\langle e_j\right\rangle{e_j} = 1$].}
+\end{aligned}$$
+Thus $\{e_1, e_2, \dots, e_n\}$ is linearly independent. Since $\{e_1, e_2, \dots, e_n\}$ is an arbitrary finite subset of $\{e_1, e_2, \dots\}$, it follows that $\{e_1, e_2, \dots\}$ is linearly independent. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Bessel's Inequality).</strong> 
+Let $\{e_1, e_2, \dots\}$ be an orthonormal sequence in a Hilbert space $H$. Then for any $x \in H$,
+\[
+    \sum_{i=1}^{\infty} \bigl|\left\langle x\right\rangle{e_i}\bigr|^2 \le \left\lVert x\right\rVert^2.
+\]
+<span class="ed-fix" title="Corrected in transcription">The original statement first wrote “orthogonal” and corrected it above to “orthonormal”; it also wrote $\{e_1, e_2, \dots, e_n\}$ for the full sequence.</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First consider a finite number of members, say $\{e_1, e_2, \dots, e_n\}$. For $x \in H$, denote $\xi_i = \left\langle x\right\rangle{e_i}$ for $i = 1, 2, \dots, n$. Then
+$$\begin{aligned}
+    &amp;\left\langle x - \sum_{i=1}^{n} \xi_i e_i,\; x - \sum_{j=1}^{n} \xi_j e_j \right\rangle \ge 0 \\
+    &amp;\implies \left\langle x\right\rangle{x} + \left\langle x,\, -\sum_{j=1}^{n} \xi_j e_j \right\rangle - \left\langle \sum_{i=1}^{n} \xi_i e_i,\, x \right\rangle + \left\langle \sum_{i=1}^{n} \xi_i e_i,\, \sum_{j=1}^{n} \xi_j e_j \right\rangle \ge 0 \\
+    &amp;\implies \left\lVert x\right\rVert^2 - \sum_{j=1}^{n} \overline{\xi_j}\,\left\langle x\right\rangle{e_j} - \sum_{i=1}^{n} \xi_i\,\left\langle e_i\right\rangle{x} + \sum_{i=1}^{n} |\xi_i|^2 \left\langle e_i\right\rangle{e_i} \ge 0 \\
+    &amp;\implies \left\lVert x\right\rVert^2 - \sum_{j=1}^{n} \overline{\xi_j}\,\xi_j - \sum_{i=1}^{n} \xi_i\,\overline{\xi_i} + \sum_{i=1}^{n} |\xi_i|^2 \ge 0 \\
+    &amp;\implies \left\lVert x\right\rVert^2 - \sum_{i=1}^{n} |\xi_i|^2 \ge 0
+    \qquad \text{[original note had a sign typo: $+\left\lVert x\right\rVert^2 + \sum_{i=1}^n |\xi_i|^2 \ge 0$]} \\
+    &amp;\implies \sum_{i=1}^{n} \bigl|\left\langle x\right\rangle{e_i}\bigr|^2 \le \left\lVert x\right\rVert^2.
+\end{aligned}$$
+From this inequality, the partial sums of the series of non-negative terms $\sum_{i=1}^{n} |\left\langle x\right\rangle{e_i}|^2$ are bounded above by $\left\lVert x\right\rVert^2$, which is independent of $n$. Hence, letting $n \to \infty$,
+\[
+    \sum_{i=1}^{\infty} \bigl|\left\langle x\right\rangle{e_i}\bigr|^2 \le \left\lVert x\right\rVert^2. 
+\] <span class="qed">□</span></div>
+        </section><section id="orthogonal-complement-and-projection-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Orthogonal Complement and Projection Theorem</span><a class="sec-link" href="#orthogonal-complement-and-projection-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Orthogonal Complement).</strong> Let $X$ be an IPS and $M \subseteq X$. Then the set
+\[
+    M^{\perp} = \{x \in X : x \perp M\} = \{x \in X : \left\langle x\right\rangle{\xi} = 0 \;\; \forall\, \xi \in M\}
+\]
+is called the <em>orthogonal complement</em> of $M$.</div>
+<div class="thm-box"><strong>Proposition.</strong> The orthogonal complement $M^{\perp}$ of any subset $M$ of an IPS $X$ is a closed subspace of $X$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $M$ be a subset of $X$ and $M^{\perp}$ its orthogonal complement. Clearly $\theta \in M^{\perp}$, so $M^{\perp} \neq \emptyset$.
+
+ 
+ <em>Subspace:</em> Let $x, y \in M^{\perp}$ and choose scalars $\alpha, \beta \in \mathbb{K}$. Then $\left\langle x\right\rangle{\xi} = 0$ and $\left\langle y\right\rangle{\xi} = 0$ for all $\xi \in M$. Now,
+\[
+    \left\langle \alpha x + \beta y\right\rangle{\xi} = \alpha \left\langle x\right\rangle{\xi} + \beta \left\langle y\right\rangle{\xi} = 0, \qquad \forall\, \xi \in M.
+\]
+Hence $\alpha x + \beta y \in M^{\perp}$, so $M^{\perp}$ is a subspace of $X$.
+
+ 
+ <em>Closedness:</em> Choose $x \in \overline{M^{\perp}}$. Then there exists a sequence $\{x_n\}$ in $M^{\perp}$ such that $x_n \to x$. Since $x_n \in M^{\perp}$ for all $n$, we have $\left\langle x_n\right\rangle{\xi} = 0$ for all $\xi \in M$ and all $n$. Taking the limit as $n \to \infty$,
+\[
+    \lim_{n \to \infty} \left\langle x_n\right\rangle{\xi} = 0 \implies \left\langle x\right\rangle{\xi} = 0, \quad \forall\, \xi \in M \qquad \text{[by continuity of $\left\langle \cdot\right\rangle{\cdot}$, Prop.~\text{§3.}].}
+\]
+Thus $x \in M^{\perp}$, i.e. $\overline{M^{\perp}} \subseteq M^{\perp}$. Since $M^{\perp} \subseteq \overline{M^{\perp}}$ always holds, $\overline{M^{\perp}} = M^{\perp}$, and therefore $M^{\perp}$ is closed. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Projection Theorem — Stated on p. 19).</strong> 
+Let $H$ be any Hilbert space and $Y$ a closed subspace of $H$. Then
+\[
+    H = Y + Y^{\perp} \qquad \text{\text{[more precisely, the orthogonal direct sum $H = Y \oplus Y^{\perp}$]}},
+\]
+where $Y$ and $Y^{\perp}$ are closed subspaces of $H$ <span class="ed-fix" title="Corrected in transcription">the original note writes “closed proper subspaces,” which requires $Y \neq \{\theta\}, H$</span>.</div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-ii-tb-msc-sem-ii_fig4.svg" alt="Orthogonal decomposition in {R}^2 illustrating H = N(f)  N(f)^{} (reproduced from p.&amp;nbsp;19 of TB II.pdf)." width="424" height="200" loading="lazy" decoding="async"><figcaption>Orthogonal decomposition in $\mathbb{R}^2$ illustrating $H = N(f) \oplus N(f)^{\perp}$ (reproduced from p. 19 of <code>TB II.pdf</code>).</figcaption></figure>
+
+        </section><section id="riesz-representation-theorem-and-orthogonality-characterization" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Riesz Representation Theorem and Orthogonality Characterization</span><a class="sec-link" href="#riesz-representation-theorem-and-orthogonality-characterization" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Riesz Representation Theorem).</strong> In a Hilbert space $H$, every bounded linear functional $f \in H^*$ (where $H^*$ denotes the dual space of $H$, the collection of all bounded linear functionals defined on $H$) can be represented as
+\[
+    f(x) = \left\langle x\right\rangle{z}, \qquad \forall\, x \in H,
+\]
+where $z \in H$ depends on $f$ and is uniquely determined by $f$, such that $\left\lVert f\right\rVert = \left\lVert z\right\rVert$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Case 1:</strong> If $f$ is the zero functional, then taking $z = \theta$ gives $f(x) = 0 = \left\langle x\right\rangle{\theta}$ and $\left\lVert f\right\rVert = 0 = \left\lVert \theta\right\rVert$, so the theorem is obvious.
+
+ 
+ <strong>Case 2:</strong> Assume that $f$ is a non-zero functional. Define the null space
+\[
+    N(f) = \{x \in H : f(x) = 0\}.
+\]
+We verify from the margin note that:
+
+
+<ul class="note-list"><li><em>$N(f)$ is a subspace:</em> for $x, y \in N(f)$ and $\alpha, \beta \in \mathbb{K}$, $f(\alpha x + \beta y) = \alpha f(x) + \beta f(y) = 0$.</li><li><em>$N(f)$ is closed:</em> if $x_n \in N(f)$ and $x_n \to x$, then $f(x_n) = 0$ for all $n$; by continuity of $f$, $f(x) = 0$, so $x \in N(f)$.</li><li><em>$N(f)$ is a proper subspace of $H$:</em> since $f$ is non-zero, there exists $x' \in H$ such that $f(x') \neq 0$, so $x' \notin N(f)$.</li></ul>
+
+
+By the Projection Theorem (Theorem §6.), $(N(f))^{\perp} \neq \{\theta\}$. Hence there exists $x_0 \in (N(f))^{\perp}$ with $x_0 \neq \theta$.
+
+For any $x \in H$, put
+\[
+    v = f(x) x_0 - f(x_0) x.
+\]
+Then
+\[
+    f(v) = f(x) f(x_0) - f(x_0) f(x) = 0 \implies v \in N(f).
+\]
+Since $x_0 \in (N(f))^{\perp}$, we have $\left\langle v\right\rangle{x_0} = 0$, so:
+$$\begin{aligned}
+    \left\langle f(x) x_0 - f(x_0) x\right\rangle{x_0} &amp;= 0 \\
+    \implies f(x)\left\langle x_0\right\rangle{x_0} - f(x_0)\left\langle x\right\rangle{x_0} &amp;= 0 \\
+    \implies f(x) &amp;= \frac{f(x_0)\left\langle x\right\rangle{x_0}}{\left\lVert x_0\right\rVert^2} = \left\langle x,\, \frac{\overline{f(x_0)}}{\left\lVert x_0\right\rVert^2}\,x_0 \right\rangle = \left\langle x\right\rangle{z},
+\end{aligned}$$
+where
+\[
+    z = \frac{\overline{f(x_0)}}{\left\lVert x_0\right\rVert^2}\,x_0 \in H.
+\]
+Clearly $z$ depends on $f$.
+
+ 
+ <em>Uniqueness:</em> Suppose there exists $z_1 \in H$ such that $f(x) = \left\langle x\right\rangle{z} = \left\langle x\right\rangle{z_1}$ for all $x \in H$. Then
+\[
+    \left\langle x\right\rangle{z} - \left\langle x\right\rangle{z_1} = 0 \implies \left\langle x\right\rangle{z - z_1} = 0, \qquad \forall\, x \in H.
+\]
+Setting $x = z - z_1$ gives $\left\lVert z - z_1\right\rVert^2 = 0 \implies z - z_1 = \theta \implies z = z_1$.
+
+ 
+ <em>Norm equality $\left\lVert f\right\rVert = \left\lVert z\right\rVert$:</em> We have $f(x) = \left\langle x\right\rangle{z}$ for all $x \in H$. Putting $x = z$, we get
+\[
+    f(z) = \left\langle z\right\rangle{z} = \left\lVert z\right\rVert^2.
+\]
+Hence
+\[
+    \left\lVert z\right\rVert^2 = f(z) = |f(z)| \le \left\lVert f\right\rVert\,\left\lVert z\right\rVert.
+\]
+Since $f \neq 0$ implies $z \neq \theta$, cancelling $\left\lVert z\right\rVert &gt; 0$ from both sides gives
+$$
+    \left\lVert z\right\rVert \le \left\lVert f\right\rVert.
+$$
+Again, by the Cauchy–Schwarz inequality,
+\[
+    |f(x)| = \bigl|\left\langle x\right\rangle{z}\bigr| \le \left\lVert x\right\rVert\,\left\lVert z\right\rVert = \left\lVert z\right\rVert\,\left\lVert x\right\rVert, \qquad \forall\, x \in H.
+\]
+By definition of boundedness ($\left\lVert f\right\rVert = \inf\{M : |f(x)| \le M\left\lVert x\right\rVert \;\forall x \in H\}$), this yields
+$$
+    \left\lVert f\right\rVert \le \left\lVert z\right\rVert.
+$$
+Combining <span class="eqref">(riesz a)</span> and <span class="eqref">(riesz b)</span>, we conclude that $\left\lVert f\right\rVert = \left\lVert z\right\rVert$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/functional-analysis-part-ii-tb-msc-sem-ii_fig5.svg" alt="Geometric picture of the Riesz Representation Theorem: picking x_0  N(f)^{}\{\} forces v = f(x)x_0 - f(x_0)x  N(f) to be orthogonal to x_0." width="397" height="164" loading="lazy" decoding="async"><figcaption>Geometric picture of the Riesz Representation Theorem: picking $x_0 \in N(f)^{\perp}\setminus\{\theta\}$ forces $v = f(x)x_0 - f(x_0)x \in N(f)$ to be orthogonal to $x_0$.</figcaption></figure>
+
+<div class="thm-box"><strong>Problem.</strong> Let $X$ be an IPS. Then for any $x, y \in X$,
+\[
+    x \perp y \iff \left\lVert x + \alpha y\right\rVert = \left\lVert x - \alpha y\right\rVert, \qquad \forall\, \alpha \in \mathbb{K}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Recall that for any $x, y \in X$ and $\alpha \in \mathbb{K}$,
+$$\begin{aligned}
+    \left\lVert x + \alpha y\right\rVert = \left\lVert x - \alpha y\right\rVert
+    &amp;\iff \left\lVert x + \alpha y\right\rVert^2 = \left\lVert x - \alpha y\right\rVert^2 \\
+    &amp;\iff \left\langle x + \alpha y\right\rangle{x + \alpha y} = \left\langle x - \alpha y\right\rangle{x - \alpha y} \\
+    &amp;\iff \left\langle x\right\rangle{x} + \left\langle x\right\rangle{\alpha y} + \left\langle \alpha y\right\rangle{x} + \left\langle \alpha y\right\rangle{\alpha y} \\
+    &amp;\qquad = \left\langle x\right\rangle{x} - \left\langle x\right\rangle{\alpha y} - \left\langle \alpha y\right\rangle{x} + \left\langle \alpha y\right\rangle{\alpha y} \\
+    &amp;\iff \left\langle x\right\rangle{\alpha y} + \left\langle \alpha y\right\rangle{x} = -\left\langle x\right\rangle{\alpha y} - \left\langle \alpha y\right\rangle{x} \\
+    &amp;\iff 2\bigl(\left\langle x\right\rangle{\alpha y} + \left\langle \alpha y\right\rangle{x}\bigr) = 0 \\
+    &amp;\iff \overline{\alpha}\,\left\langle x\right\rangle{y} + \alpha\,\left\langle y\right\rangle{x} = 0 \iff \operatorname{Re}\!\bigl(\overline{\alpha}\,\left\langle x\right\rangle{y}\bigr) = 0.
+\end{aligned}$$
+
+
+<ul class="note-list custom-list"><li><strong>$(\Rightarrow)$</strong> If $x \perp y$, then $\left\langle x\right\rangle{y} = 0$ and $\left\langle y\right\rangle{x} = 0$, so $\left\langle x\right\rangle{\alpha y} = \overline{\alpha}\left\langle x\right\rangle{y} = 0$ and $\left\langle \alpha y\right\rangle{x} = \alpha\left\langle y\right\rangle{x} = 0$ for every $\alpha \in \mathbb{K}$. Hence $\left\lVert x + \alpha y\right\rVert = \left\lVert x - \alpha y\right\rVert$ for all $\alpha \in \mathbb{K}$.</li><li><strong>$(\Leftarrow)$</strong> Conversely, if $\operatorname{Re}(\overline{\alpha}\left\langle x\right\rangle{y}) = 0$ for all $\alpha \in \mathbb{K}$, then: taking $\alpha = 1$ gives $\operatorname{Re}\left\langle x\right\rangle{y} = 0$ (sufficient when $\mathbb{K} = \mathbb{R}$), and when $\mathbb{K} = \mathbb{C}$, taking $\alpha = i$ gives $\operatorname{Re}(-i\left\langle x\right\rangle{y}) = \operatorname{Im}\left\langle x\right\rangle{y} = 0$. Therefore $\left\langle x\right\rangle{y} = 0$, i.e. $x \perp y$.</li></ul>
+
+
+<span class="ed-fix" title="Corrected in transcription">The original notes wrote all steps with $\iff$ directly between $x \perp y$ and $\left\langle x\right\rangle{\alpha y} + \left\langle \alpha y\right\rangle{x} = 0$ (and wrote $\alpha\left\langle x\right\rangle{y}$ instead of $\overline{\alpha}\left\langle x\right\rangle{y}$). Separating the two directions makes the complex case completely rigorous.</span> <span class="qed">□</span></div>
+
+        </section><section id="supplementary-scanned-pages" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Supplementary Scanned Pages</span><a class="sec-link" href="#supplementary-scanned-pages" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="texorpdfstring-ellp-pge1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">$\ell_p$ ($p \ge 1$)</span><a class="sec-link" href="#texorpdfstring-ellp-pge1" aria-label="Link to this section">#</a></h3>
+          <p>l_p (p &gt;= 1) is a Banach Space
+ <em> Source: <code>IMG-20250724-WA0008.jpg</code></em>, \texttt{IMG-20250724-WA0010.jpg, and <code>IMG-20250724-WA0009.jpg</code>.</p>
+<div class="thm-box"><strong>Theorem.</strong> The sequence space $\ell_p$ ($p \ge 1$), consisting of all scalar sequences $x = (x_1, x_2, \dots)$ with $\sum_{i=1}^{\infty} |x_i|^p &lt; \infty$, is a Banach space under the norm
+\[
+    \left\lVert x\right\rVert = \left(\sum_{i=1}^{\infty} |x_i|^p\right)^{1/p}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Part 1: $\left\lVert \cdot\right\rVert$ is a norm on $\ell_p$.</strong>
+
+
+<ol class="note-list"><li>Clearly $\left\lVert x\right\rVert \ge 0$, and
+    \[
+        \left\lVert x\right\rVert = 0 \iff \left(\sum_{i=1}^{\infty} |x_i|^p\right)^{1/p} = 0 \iff x_i = 0 \;\forall i \iff x = (0, 0, \dots) = \theta.
+    \]
+    Thus <strong>(N1)</strong> holds.</li><li>For any scalar $\alpha$, $\alpha x = (\alpha x_1, \alpha x_2, \dots)$, so
+    \[
+        \left\lVert \alpha x\right\rVert = \left(\sum_{i=1}^{\infty} |\alpha x_i|^p\right)^{1/p} = \left(\sum_{i=1}^{\infty} |\alpha|^p |x_i|^p\right)^{1/p} = |\alpha|\left(\sum_{i=1}^{\infty} |x_i|^p\right)^{1/p} = |\alpha|\,\left\lVert x\right\rVert.
+    \]
+    Thus <strong>(N2)</strong> holds.</li><li>Let $x, y \in \ell_p$ with $x = (x_1, x_2, \dots)$ and $y = (y_1, y_2, \dots)$. Then $x + y = (x_1 + y_1, x_2 + y_2, \dots)$, and by Minkowski's inequality,
+    \[
+        \left\lVert x + y\right\rVert = \left(\sum_{i=1}^{\infty} |x_i + y_i|^p\right)^{1/p} \le \left(\sum_{i=1}^{\infty} |x_i|^p\right)^{1/p} + \left(\sum_{i=1}^{\infty} |y_i|^p\right)^{1/p} = \left\lVert x\right\rVert + \left\lVert y\right\rVert.
+    \]
+    Thus <strong>(N3)</strong> holds.</li></ol>
+
+
+Hence $\left\lVert \cdot\right\rVert$ is a norm on $\ell_p$.
+
+ 
+ <strong>Part 2: $\ell_p$ is complete.</strong>
+Let $\{x_n\}$ be an arbitrary Cauchy sequence in $\ell_p$, where
+\[
+    x_1 = (x_1^{(1)}, x_2^{(1)}, \dots), \quad x_2 = (x_1^{(2)}, x_2^{(2)}, \dots), \quad \dots, \quad x_n = (x_1^{(n)}, x_2^{(n)}, \dots).
+\]
+For any given $\varepsilon &gt; 0$, there exists $n_0 \in \mathbb{N}$ such that
+\[
+    \left\lVert x_n - x_m\right\rVert &lt; \frac{\varepsilon}{2}, \qquad \forall\, m, n \ge n_0,
+\]
+i.e.,
+$$
+    \left(\sum_{i=1}^{\infty} |x_i^{(n)} - x_i^{(m)}|^p\right)^{1/p} &lt; \frac{\varepsilon}{2}
+    \implies \sum_{i=1}^{\infty} |x_i^{(n)} - x_i^{(m)}|^p &lt; \frac{\varepsilon^p}{2^p}, \qquad \forall\, m, n \ge n_0.
+$$
+In particular, for every $i = 1, 2, \dots$,
+\[
+    |x_i^{(n)} - x_i^{(m)}|^p &lt; \frac{\varepsilon^p}{2^p} \implies |x_i^{(n)} - x_i^{(m)}| &lt; \frac{\varepsilon}{2}, \qquad \forall\, m, n \ge n_0.
+\]
+Hence $\{x_i^{(n)}\}_{n=1}^{\infty}$ is a Cauchy sequence in $\mathbb{R}$ or $\mathbb{C}$ for each fixed $i$. Since both $\mathbb{R}$ and $\mathbb{C}$ are complete normed linear spaces, for each $i$ there exists $x_i \in \mathbb{R}$ (or $\mathbb{C}$) such that
+\[
+    \lim_{n \to \infty} x_i^{(n)} = x_i, \qquad \forall\, i.
+\]
+Denote $x = (x_1, x_2, \dots)$. Keeping $n \ge n_0$ fixed and letting $m \to \infty$, we obtain
+\[
+    |x_i^{(n)} - x_i| \le \frac{\varepsilon}{2} &lt; \varepsilon, \qquad \forall\, n \ge n_0,\; i = 1, 2, \dots.
+\]
+<span class="ed-fix" title="Corrected in transcription">To rigorously deduce $\left\lVert x_n - x\right\rVert \to 0$ from <span class="eqref">(lp cauchy)</span>, truncate to any finite $k \in \mathbb{N}$: $\sum_{i=1}^{k} |x_i^{(n)} - x_i^{(m)}|^p &lt; (\varepsilon/2)^p$ for $m, n \ge n_0$. Let $m \to \infty$ (finite sum) to get $\sum_{i=1}^{k} |x_i^{(n)} - x_i|^p \le (\varepsilon/2)^p$, then let $k \to \infty$ to get $\sum_{i=1}^{\infty} |x_i^{(n)} - x_i|^p \le (\varepsilon/2)^p &lt; \varepsilon^p$, so $\left\lVert x_n - x\right\rVert \le \varepsilon/2 &lt; \varepsilon$ for all $n \ge n_0$.</span>
+Thus $\left\lVert x_n - x\right\rVert = \left(\sum_{i=1}^{\infty} |x_i^{(n)} - x_i|^p\right)^{1/p} \to 0$ as $n \to \infty$, i.e. $x_n \to x$.
+
+Finally, we verify that $x \in \ell_p$. Since $x_n \to x$, for $\varepsilon &gt; 0$ there exists $n_0 \in \mathbb{N}$ such that $\left\lVert x_n - x\right\rVert &lt; \varepsilon$ for all $n \ge n_0$, i.e.,
+\[
+    \sum_{i=1}^{\infty} |x_i^{(n)} - x_i|^p &lt; \varepsilon^p &lt; \infty, \qquad \forall\, n \ge n_0.
+\]
+Thus $x_n - x \in \ell_p$, and hence $x - x_n \in \ell_p$. Since $\ell_p$ is a linear space and $x_n \in \ell_p$,
+\[
+    x = (x - x_n) + x_n \in \ell_p.
+\]
+Therefore $\ell_p$ is complete, hence a Banach space. <span class="qed">□</span></div>
+        </section><section id="alternative-proof-that-texorpdfstring-ell2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Alternative Proof that $\ell_2$</span><a class="sec-link" href="#alternative-proof-that-texorpdfstring-ell2" aria-label="Link to this section">#</a></h3>
+          <p>l_2 is a Hilbert Space
+ <em> Source: <code>IMG_20250724_111356.jpg</code></em>.</p>
+<div class="thm-box"><strong>Problem.</strong> Show that $\ell_2$ is a Hilbert space with respect to an inner product defined by you.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\left\langle \cdot\right\rangle{\cdot} : \ell_2 \times \ell_2 \to \mathbb{C}$ by
+\[
+    \left\langle x\right\rangle{y} = \sum_{i=1}^{\infty} x_i \overline{y_i}, \qquad x = (x_1, x_2, \dots),\; y = (y_1, y_2, \dots) \in \ell_2.
+\]
+This is <strong>well-defined</strong> because $x, y \in \ell_2 \implies \sum_{i=1}^{\infty} |x_i|^2 &lt; \infty$ and $\sum_{i=1}^{\infty} |y_i|^2 &lt; \infty$, so by the Cauchy–Schwarz inequality, $\sum_{i=1}^{\infty} x_i \overline{y_i}$ converges absolutely.
+
+We verify the inner product axioms:
+
+
+<ol class="note-list"><li>$\left\langle x\right\rangle{x} = \sum_{i=1}^{\infty} x_i \overline{x_i} = \sum_{i=1}^{\infty} |x_i|^2 \ge 0$ for all $x \in \ell_2$, and
+    \[
+        \left\langle x\right\rangle{x} = 0 \iff \sum_{i=1}^{\infty} |x_i|^2 = 0 \iff x_i = 0 \;\forall i \iff x = (0, 0, \dots) = \theta.
+    \]</li><li>$\left\langle x\right\rangle{y} = \sum_{i=1}^{\infty} x_i \overline{y_i} = \overline{\sum_{i=1}^{\infty} \overline{x_i}\,y_i} = \overline{\sum_{i=1}^{\infty} y_i \overline{x_i}} = \overline{\left\langle y\right\rangle{x}}$.</li><li>For any scalar $\lambda$, $\left\langle \lambda x\right\rangle{y} = \sum_{i=1}^{\infty} \lambda x_i \overline{y_i} = \lambda \sum_{i=1}^{\infty} x_i \overline{y_i} = \lambda \left\langle x\right\rangle{y}$.</li><li>$\left\langle x + y\right\rangle{z} = \sum_{i=1}^{\infty} (x_i + y_i)\overline{z_i} = \sum_{i=1}^{\infty} x_i \overline{z_i} + \sum_{i=1}^{\infty} y_i \overline{z_i} = \left\langle x\right\rangle{z} + \left\langle y\right\rangle{z}$.</li></ol>
+
+
+So $\left\langle \cdot\right\rangle{\cdot}$ is an inner product on $\ell_2$, inducing the norm
+$$
+    \left\lVert x - y\right\rVert = \sqrt{\left\langle x - y\right\rangle{x - y}} = \left(\sum_{i=1}^{\infty} (x_i - y_i)\overline{(x_i - y_i)}\right)^{1/2} = \left(\sum_{i=1}^{\infty} |x_i - y_i|^2\right)^{1/2}.
+$$
+Since $\ell_2$ is a Banach space with respect to <span class="eqref">(l2 alt norm)</span>, it is complete with respect to $\left\langle \cdot\right\rangle{\cdot}$. Hence $(\ell_2, \left\langle \cdot\right\rangle{\cdot})$ is a Hilbert space. <span class="qed">□</span></div>
+        </section><section id="bounded-linear-functional-problem-on-texorpdfstring-ell2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.3</span> <span class="sec-title">Bounded Linear Functional Problem on $\ell_2$</span><a class="sec-link" href="#bounded-linear-functional-problem-on-texorpdfstring-ell2" aria-label="Link to this section">#</a></h3>
+          <p>l_2
+ <em> Source: <code>IMG_20250724_155942.jpg</code></em> (annotated “2nd internal”).</p>
+<div class="thm-box"><strong>Problem (Listed without solution on scan).</strong> For $X = C[0,1]$ and $f(x) = \int_0^1 x(t)\,dt$, find $\left\lVert f\right\rVert$. <span class="ed-fix" title="Corrected in transcription">The preceding line shows “from (A) &amp; (B) we get $\left\lVert f\right\rVert = 1$,” corresponding to the standard result $\left\lVert f\right\rVert = 1$ on $C[0,1]$.</span></div>
+<div class="thm-box"><strong>Problem.</strong> Let $X = \ell_2$ and let $a = (a_1, a_2, \dots, a_n, \dots) \in X$ be fixed, where $a_i \in \mathbb{R}$ and not all $a_i$'s are zero. Define a functional $f$ on $X$ by
+\[
+    f(x) = \sum_{i=1}^{\infty} a_i x_i, \qquad \text{where } x = (x_1, x_2, x_3, \dots) \in X.
+\]
+Show that $f$ is linear and bounded, and find $\left\lVert f\right\rVert$. (Answer: $\left\lVert f\right\rVert = \left(\sum_{i=1}^{\infty} |a_i|^2\right)^{1/2} = \left\lVert a\right\rVert$.)</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Linearity:</strong> For any $x, y \in \ell_2$ and scalars $\alpha, \beta$,
+\[
+    f(\alpha x + \beta y) = \sum_{i=1}^{\infty} a_i (\alpha x_i + \beta y_i) = \alpha \sum_{i=1}^{\infty} a_i x_i + \beta \sum_{i=1}^{\infty} a_i y_i = \alpha f(x) + \beta f(y).
+\]
+Hence $f$ is linear.
+
+ 
+ <strong>Boundedness and upper bound:</strong> By the triangle inequality and the Cauchy–Schwarz inequality,
+\[
+    |f(x)| = \left|\sum_{i=1}^{\infty} a_i x_i\right| \le \sum_{i=1}^{\infty} |a_i|\,|x_i| \le \left(\sum_{i=1}^{\infty} |a_i|^2\right)^{1/2}\left(\sum_{i=1}^{\infty} |x_i|^2\right)^{1/2} = \left\lVert a\right\rVert\,\left\lVert x\right\rVert.
+\]
+Thus $f$ is bounded and
+$$
+    \left\lVert f\right\rVert \le \left\lVert a\right\rVert = \left(\sum_{i=1}^{\infty} |a_i|^2\right)^{1/2}.
+$$
+
+ 
+ <strong>Lower bound:</strong> Since not all $a_i$ are zero, $\left\lVert a\right\rVert \neq 0$. Define $y = \dfrac{a}{\left\lVert a\right\rVert} \in \ell_2$; then $\left\lVert y\right\rVert = 1$. Therefore,
+\[
+    \left\lVert f\right\rVert = \sup\{\,|f(y)| : \left\lVert y\right\rVert = 1\,\} \ge |f(y)|.
+\]
+Now,
+$$\begin{aligned}
+    |f(y)|
+    &amp;= \left|f\!\left(\frac{a}{\left\lVert a\right\rVert}\right)\right| = \frac{1}{\left\lVert a\right\rVert}\,|f(a)| = \frac{1}{\left\lVert a\right\rVert}\left|\sum_{i=1}^{\infty} a_i^2\right| \\
+    &amp;= \frac{1}{\left\lVert a\right\rVert}\sum_{i=1}^{\infty} |a_i|^2 = \frac{\sum_{i=1}^{\infty} |a_i|^2}{\left(\sum_{i=1}^{\infty} |a_i|^2\right)^{1/2}} = \left(\sum_{i=1}^{\infty} |a_i|^2\right)^{1/2} = \left\lVert a\right\rVert.
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">Original notes wrote $\le$ instead of $=$ before $\frac{1}{\left\lVert a\right\rVert}\sum_{i=1}^\infty |a_i|^2$; since $a_i \in \mathbb{R}$, $a_i^2 = |a_i|^2 \ge 0$, so equality holds.</span>
+Hence
+$$
+    \left\lVert f\right\rVert \ge \left\lVert a\right\rVert.
+$$
+From <span class="eqref">(f upper)</span> and <span class="eqref">(f lower)</span>, we conclude that
+\[
+    \left\lVert f\right\rVert = \left\lVert a\right\rVert = \left(\sum_{i=1}^{\infty} |a_i|^2\right)^{1/2}. 
+\] <span class="qed">□</span></div>
+        </section>

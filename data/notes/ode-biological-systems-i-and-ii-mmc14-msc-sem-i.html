@@ -1,0 +1,829 @@
+<section id="textcolor-primary" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">
+        </span></h2></section><section id="mathematical-modelling-and-dynamical-systems" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§2.</span> Mathematical Modelling and Dynamical Systems<a class="sec-link" href="#mathematical-modelling-and-dynamical-systems" aria-label="Link to this section">#</a></h2>
+          
+        <section id="dynamical-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Dynamical System</span><a class="sec-link" href="#dynamical-system" aria-label="Link to this section">#</a></h3>
+          <p>A <strong>dynamical system</strong> is a system in which a function describes the time dependence of a point in a geometrical space. This function describes what future state follows from the current state. Thinking of the word <em>dynamical</em>, it suggests movement or change in time. Another way of defining a dynamical system is to say that it consists of a set of objects called <strong>states</strong> and some rules that take us from one state to another in some prescribed way.</p>
+<p><strong>Examples:</strong> Swinging of a pendulum, the flow of water, position of a moving car at time $t$.</p>
+        </section><section id="linear-dynamical-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Linear Dynamical System</span><a class="sec-link" href="#linear-dynamical-system" aria-label="Link to this section">#</a></h3>
+          <p>Linear dynamical systems, in general, are dynamical systems whose evolution functions <em>[note: handwritten as “evaluation functions”]</em> are linear. Linear dynamical systems can be solved exactly, and they have a rich set of mathematical properties. Linear systems can also be used to understand the qualitative behaviour of general dynamical systems by calculating the equilibrium points of the system and approximating it as a linear system around each such point.</p>
+<div class="thm-box"><strong>Example.</strong> $$\begin{aligned}
+  \frac{dx}{dt} &amp;= 2x + 5y, \\
+  \frac{dy}{dt} &amp;= x - y,
+\end{aligned}$$
+where $x = x(t)$ and $y = y(t)$.</div>
+        </section><section id="non-linear-system" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Non-Linear System</span><a class="sec-link" href="#non-linear-system" aria-label="Link to this section">#</a></h3>
+          <p>A <strong>non-linear dynamical system</strong> is a system where non-linear equations represent the evolution of a solution with time. Non-linear equations are equations where the unknown quantity that we want to solve for appears in a non-linear fashion. For example, if the quantity in question is a function $y(t)$, then terms like
+\[
+  y^2, \qquad y\frac{dy}{dt}, \qquad \left(\frac{dy}{dt}\right)^2, \qquad \sin y, \quad \text{etc.}
+\]
+are non-linear.</p>
+<p>There are mainly two types of non-linear systems: <strong>differential equations</strong> and <strong>iterated maps</strong>. Iterated maps arise in problems where the variables on which the solution of the system depends take only discrete values. For example:
+$$\begin{aligned}
+  \frac{dy}{dt} &amp;= y(1 - y), \\
+  y_{n+1} &amp;= y_n(1 - y_n).
+\end{aligned}$$
+<em>[Remark: In the original notes, equation (2) is written $y_{n+1} = y_n * (1 - y_n)$ using an asterisk for multiplication; standard logistic maps also include a growth parameter $r$ multiplying $y_n(1-y_n)$.]</em></p>
+<p>Equation (1) represents a differential equation (<strong>continuous system</strong>), and equation (2) represents an iterated map (<strong>discrete system</strong>).</p>
+        </section><section id="autonomous-and-non-autonomous-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Autonomous and Non-Autonomous Systems</span><a class="sec-link" href="#autonomous-and-non-autonomous-systems" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Autonomous system).</strong> An <strong>autonomous system</strong> is a system of ordinary differential equations which does not depend explicitly on the independent variable, i.e., the independent variable does not appear explicitly on the right-hand side of the equation.</div>
+<div class="thm-box"><strong>Example:</strong>
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= 4x - 5y = f(x,y), \\
+  \frac{dy}{dt} &amp;= 45x - 63y - 20 = g(x,y).
+\end{aligned}$$</div>
+<div class="thm-box"><strong>Definition (Non-autonomous system).</strong> A <strong>non-autonomous system</strong> is a system of ODEs which depends explicitly on the independent variable, i.e., the independent variable is contained explicitly on the right-hand side of the equation.</div>
+<div class="thm-box"><strong>Example:</strong>
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= 14x + 32y - 11t = f(x,y,t), \\
+  \frac{dy}{dt} &amp;= 8x - 15y + \sin t = g(x,y,t).
+\end{aligned}$$</div>
+<p><strong>Conversion from non-autonomous to autonomous system:</strong> Put $z = t$. Then:
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= 14x + 32y - 11z, \\
+  \frac{dy}{dt} &amp;= 8x - 15y + \sin z, \\
+  \frac{dz}{dt} &amp;= 1.
+\end{aligned}$$
+(The dimension increases by $1$.)</p>
+        </section><section id="phase-plane-critical-points-and-classification" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Phase Plane, Critical Points, and Classification</span><a class="sec-link" href="#phase-plane-critical-points-and-classification" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="phase-plane-and-trajectory-orbit" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Phase Plane and Trajectory (Orbit)</span><a class="sec-link" href="#phase-plane-and-trajectory-orbit" aria-label="Link to this section">#</a></h3>
+          <p>Let us consider a system of two first-order equations of the form
+$$
+  \left.
+  \begin{aligned}
+    \frac{dx}{dt} &amp;= f_1(x,y), \\
+    \frac{dy}{dt} &amp;= f_2(x,y).
+  \end{aligned}
+  \right\}
+$$
+Let $f_1(x,y)$ and $f_2(x,y)$ be continuously differentiable functions in some region $R$ in the $xy$-plane. Then the $xy$-plane is known as the <strong>phase plane</strong> for system <span class="eqref">(planar sys)</span>.</p>
+<p>For a given $t_0$ and any point $(x_0, y_0)$ of the region $R$, there exists a unique solution $x = x(t)$, $y = y(t)$ of system <span class="eqref">(planar sys)</span>, defined on some open interval $a &lt; t_0 &lt; b$, satisfying the initial conditions
+$$
+  x(t_0) = x_0 \quad \text{and} \quad y(t_0) = y_0.
+$$
+The equations $x = x(t)$, $y = y(t)$ describe a solution in the phase plane. Any such solution curve is called a <strong>trajectory</strong> or <strong>orbit</strong> of system <span class="eqref">(planar sys)</span>. When closed (periodic), such a trajectory defines a <em>Jordan curve</em>, i.e., a simple closed curve which separates the $xy$-plane into two disjoint, connected point sets. <em>[Remark: Non-periodic trajectories are open curves rather than Jordan curves.]</em></p>
+        </section><section id="critical-point-and-equilibrium-solutions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Critical Point and Equilibrium Solutions</span><a class="sec-link" href="#critical-point-and-equilibrium-solutions" aria-label="Link to this section">#</a></h3>
+          <p>A <strong>critical point</strong> of system <span class="eqref">(planar sys)</span> is a point $(x^*, y^*)$ obtained by setting
+\[
+  \frac{dx}{dt} = 0, \qquad \frac{dy}{dt} = 0,
+\]
+such that $f_1(x^*, y^*) = 0$ and $f_2(x^*, y^*) = 0$. Conversely, if $(x^*, y^*)$ is a critical point of the system, then the constant-valued functions
+\[
+  x(t) = x^*, \qquad y(t) = y^*
+\]
+satisfy system <span class="eqref">(planar sys)</span> and are called <strong>equilibrium solutions</strong> of the system. A non-critical point is called a <strong>regular point</strong>.</p>
+        </section><section id="simple-and-non-simple-fixed-points" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Simple and Non-Simple Fixed Points</span><a class="sec-link" href="#simple-and-non-simple-fixed-points" aria-label="Link to this section">#</a></h3>
+          <p>In a one-dimensional system, there are only three types of fixed points: <em>attractors</em>, <em>repellors</em>, and <em>shunts</em>. For a system of two equations, there are many possibilities as the phase diagram is two-dimensional.</p>
+<p>For a linear system $\dot{\mathbf{x}} = A\mathbf{x} + \mathbf{b}$, the fixed points are given by the solution of
+\[
+  A\mathbf{x}^* + \mathbf{b} = \mathbf{0}.
+\]</p>
+<ul class="note-list"><li><strong>Simple fixed point:</strong> If $A^{-1}$ exists (i.e., $|A| \neq 0$, if and only if neither eigenvalue $\lambda_1$ nor $\lambda_2$ of $A$ is equal to zero), then $\mathbf{x}^*$ is a <strong>simple fixed point</strong>.</li><li><strong>Non-simple fixed point:</strong> If $|A| = 0$, i.e., at least one of $\lambda_1$ and $\lambda_2$ is zero, then the fixed point is <strong>non-simple</strong>.</li></ul>
+        </section><section id="jacobian-matrix-and-characteristic-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Jacobian Matrix and Characteristic Equation</span><a class="sec-link" href="#jacobian-matrix-and-characteristic-equation" aria-label="Link to this section">#</a></h3>
+          <p>For the general planar system $\dot{x} = f_1(x,y)$, $\dot{y} = f_2(x,y)$, the <strong>Jacobian matrix</strong> is
+\[
+  J = \begin{pmatrix}
+    \dfrac{\partial f_1}{\partial x} &amp; \dfrac{\partial f_1}{\partial y} \\[8pt]
+    \dfrac{\partial f_2}{\partial x} &amp; \dfrac{\partial f_2}{\partial y}
+  \end{pmatrix}
+  = \begin{pmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{pmatrix}.
+\]
+The <strong>characteristic equation</strong> is
+$$\begin{aligned}
+  \begin{vmatrix} J_{11} - \lambda &amp; J_{12} \\ J_{21} &amp; J_{22} - \lambda \end{vmatrix} = 0
+  &amp;\implies \lambda^2 - (J_{11} + J_{22})\lambda + (J_{11}J_{22} - J_{21}J_{12}) = 0 \\
+  &amp;\implies \lambda^2 - (\operatorname{tr} J)\lambda + (\det J) = 0,
+\end{aligned}$$
+<em>[Clerical fix: original notes wrote $(J_{11} + J_{12})\lambda$ instead of $(J_{11} + J_{22})\lambda$.]</em></p>
+<p>Hence the eigenvalues are
+\[
+  \lambda = \frac{\operatorname{tr} J \pm \sqrt{(\operatorname{tr} J)^2 - 4\det J}}{2}.
+\]</p>
+        </section><section id="classification-of-simple-fixed-points" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.5</span> <span class="sec-title">Classification of Simple Fixed Points</span><a class="sec-link" href="#classification-of-simple-fixed-points" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Eigenvalues are real and distinct:</strong>
+  
+
+<ol class="note-list"><li><em>Saddle</em> if $\lambda_1$ and $\lambda_2$ are of opposite signs.</li><li><em>Unstable node</em> if $\lambda_1$ and $\lambda_2$ are both positive.</li><li><em>Stable node</em> if $\lambda_1$ and $\lambda_2$ are both negative.</li></ol></li><li><strong>Eigenvalues are real and equal (defective matrix):</strong>
+  
+
+<ol class="note-list"><li><em>Unstable improper node</em> if $\lambda &gt; 0$.</li><li><em>Stable improper node</em> if $\lambda &lt; 0$.</li></ol></li><li><strong>Eigenvalues are complex ($\alpha \pm i\beta$, $\beta \neq 0$):</strong>
+  
+
+<ol class="note-list"><li><em>Unstable spiral or focus</em> if $\alpha &gt; 0$.</li><li><em>Stable spiral or focus</em> if $\alpha &lt; 0$.</li><li><em>Neutrally stable centre</em> if $\alpha = 0$.</li></ol></li><li><strong>$A = \lambda I$ ($I$ being the identity matrix; eigenvalues are real and repeated, $\lambda_1 = \lambda_2 = \lambda$):</strong>
+  
+
+<ol class="note-list"><li><em>Unstable star node</em> if $\lambda &gt; 0$.</li><li><em>Stable star node</em> if $\lambda &lt; 0$.</li></ol></li></ol>
+        </section><section id="worked-examples-of-linear-systems-and-phase-portraits" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Worked Examples of Linear Systems and Phase Portraits</span><a class="sec-link" href="#worked-examples-of-linear-systems-and-phase-portraits" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Example (Neutrally stable centre).</strong> Consider
+\[
+  \frac{dx}{dt} = y, \qquad \frac{dy}{dt} = -5x
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ -5 &amp; 0 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+$(0,0)$ is the only equilibrium point because $\frac{dx}{dt} = 0$ and $\frac{dy}{dt} = 0$ imply $x = 0, y = 0$.
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -\lambda &amp; 1 \\ -5 &amp; -\lambda \end{vmatrix} = 0
+  \implies \lambda^2 = -5 \implies \lambda = \pm i\sqrt{5}.
+\]
+Therefore, $(0,0)$ is a <strong>neutrally stable centre</strong>.
+
+Since $\dot{x} = y$, we have $\ddot{x} = \dot{y} = -5x$, so
+\[
+  \frac{d^2x}{dt^2} + 5x = 0.
+\]
+Thus
+$$\begin{aligned}
+  x &amp;= c_1\cos(\sqrt{5}\,t) + c_2\sin(\sqrt{5}\,t), \\
+  y &amp;= \dot{x} = -\sqrt{5}\,c_1\sin(\sqrt{5}\,t) + \sqrt{5}\,c_2\cos(\sqrt{5}\,t).
+\end{aligned}$$
+Eliminating $t$:
+\[
+  x^2 + \frac{y^2}{5} = c_1^2 + c_2^2
+  \implies \frac{x^2}{c_1^2 + c_2^2} + \frac{y^2}{5(c_1^2 + c_2^2)} = 1,
+\]
+which is a family of concentric ellipses centred at $(0,0)$. At $(1,0)$, $(\dot{x},\dot{y}) = (0,-5)$, so the flow is clockwise.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig1.svg" alt="Figure 1 in ODE Biological Systems I and II" width="231" height="233" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Example (Stable focus / spiral).</strong> Consider
+\[
+  \frac{dx}{dt} = -x - y, \qquad \frac{dy}{dt} = x - y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -1 &amp; -1 \\ 1 &amp; -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+$(0,0)$ is the only equilibrium point of the system. Here $A = \begin{pmatrix} -1 &amp; -1 \\ 1 &amp; -1 \end{pmatrix}$ <em>[clerical fix: the notes briefly copied entry $(2,1)$ as $-1$ before computing correctly]</em>. We have:
+\[
+  \operatorname{tr}(A) = -2 &lt; 0, \qquad \det(A) = 1 - (-1) = 2 &gt; 0.
+\]
+Hence $(0,0)$ is <strong>stable</strong> by the Routh–Hurwitz criterion <em>[spelled “Routh–Harwitz” in notes]</em>.
+
+Now,
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -1-\lambda &amp; -1 \\ 1 &amp; -1-\lambda \end{vmatrix} = 0
+  \implies (1+\lambda)^2 + 1 = 0 \implies 1 + \lambda = \pm i \implies \lambda = -1 \pm i = \alpha \pm i\beta.
+\]
+Since $\alpha = -1 &lt; 0$, $(0,0)$ is a <strong>stable focus/spiral</strong>. At $(1,0)$, $(\dot{x},\dot{y}) = (-1,1)$, so trajectories spiral inward counter-clockwise.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig2.svg" alt="Figure 2 in ODE Biological Systems I and II" width="218" height="238" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Example (Degenerate case with zero determinant).</strong> Consider
+\[
+  \frac{dx}{dt} = -2x + y, \qquad \frac{dy}{dt} = 2x - y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -2 &amp; 1 \\ 2 &amp; -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+Here $A = \begin{pmatrix} -2 &amp; 1 \\ 2 &amp; -1 \end{pmatrix}$, with $\operatorname{tr}(A) = -3 &lt; 0$, $\det(A) = 0$, and $\Delta = (\operatorname{tr} A)^2 - 4\det A = 9 - 4(0) = 9 &gt; 0$.
+
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -2-\lambda &amp; 1 \\ 2 &amp; -1-\lambda \end{vmatrix} = 0
+  \implies (2+\lambda)(1+\lambda) - 2 = 0 \implies \lambda^2 + 3\lambda = 0 \implies \lambda = 0, -3.
+\]
+<em>[Clerical fix: original notes wrote $\lambda = 0, 3$ instead of $\lambda = 0, -3$.]</em>
+
+The notes remark: <em>“The system has a bifurcation behaviour [saddle-node / transcritical / pitchfork bifurcation].”</em> <em>[Remark: Since $\det(A) = 0$, the line $y = 2x$ consists of non-isolated equilibrium points; in parameter-dependent nonlinear systems, a zero eigenvalue signals a saddle-node, transcritical, or pitchfork bifurcation.]</em></div>
+        </section><section id="trace-determinant-curve" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Trace–Determinant Curve</span><a class="sec-link" href="#trace-determinant-curve" aria-label="Link to this section">#</a></h3>
+          <p>Let $\Delta = (\operatorname{tr} A)^2 - 4\det(A)$. The classification of simple fixed points of linear planar systems is summarized by the $(\operatorname{tr} A, \det A)$ plane below:</p>
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig3.svg" alt="Figure 3 in ODE Biological Systems I and II" width="461" height="275" loading="lazy" decoding="async"></figure><p><em>[Clerical fix: the notes labeled the unstable node region “$A &gt; 0$”, corrected to $\Delta &gt; 0$.]</em></p>
+<div class="thm-box"><strong>Problem (Saddle point).</strong> Analyze the linear system
+\[
+  \frac{dx}{dt} = y, \qquad \frac{dy}{dt} = 2x + y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ 2 &amp; 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+Here $A = \begin{pmatrix} 0 &amp; 1 \\ 2 &amp; 1 \end{pmatrix}$, with $\operatorname{tr}(A) = 1 &gt; 0$ and $\det(A) = -2 &lt; 0$.
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -\lambda &amp; 1 \\ 2 &amp; 1-\lambda \end{vmatrix} = 0
+  \implies \lambda^2 - \lambda - 2 = 0 \implies (\lambda + 1)(\lambda - 2) = 0 \implies \lambda = 2, -1.
+\]
+<strong>Eigenvectors:</strong>
+
+
+<ul class="note-list"><li>For $\lambda = 2$:
+  \[
+    \begin{pmatrix} -2 &amp; 1 \\ 2 &amp; -1 \end{pmatrix}\begin{pmatrix} u_{11} \\ u_{12} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies -2u_{11} + u_{12} = 0 \implies \begin{pmatrix} u_{11} \\ u_{12} \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}.
+  \]</li><li>For $\lambda = -1$:
+  \[
+    \begin{pmatrix} 1 &amp; 1 \\ 2 &amp; 2 \end{pmatrix}\begin{pmatrix} u_{21} \\ u_{22} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies u_{21} + u_{22} = 0 \implies \begin{pmatrix} u_{21} \\ u_{22} \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}.
+  \]</li></ul>
+
+
+The equilibrium point $(0,0)$ is a <strong>saddle point</strong>. The general solution is
+\[
+  \begin{pmatrix} x \\ y \end{pmatrix} = c_1\begin{pmatrix} 1 \\ 2 \end{pmatrix} e^{2t} + c_2\begin{pmatrix} 1 \\ -1 \end{pmatrix} e^{-t}.
+\]
+As $t \to \infty$, $e^{2t} \to \infty$ (repels) and $e^{-t} \to 0$ (attracts).
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig4.svg" alt="Figure 4 in ODE Biological Systems I and II" width="223" height="225" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Saddle point).</strong> Analyze
+\[
+  \frac{dx}{dt} = 4x, \qquad \frac{dy}{dt} = 2x - y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 &amp; 0 \\ 2 &amp; -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+Here $A = \begin{pmatrix} 4 &amp; 0 \\ 2 &amp; -1 \end{pmatrix}$, $\operatorname{tr}(A) = 3 &gt; 0$, $\det(A) = -4 &lt; 0$.
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} 4-\lambda &amp; 0 \\ 2 &amp; -1-\lambda \end{vmatrix} = 0
+  \implies -(4-\lambda)(\lambda+1) = 0 \implies \lambda = -1, 4.
+\]
+The equilibrium point $(0,0)$ is a <strong>saddle point</strong>.
+
+<strong>Eigenvectors:</strong>
+
+
+<ul class="note-list"><li>For $\lambda = -1$:
+  \[
+    \begin{pmatrix} 5 &amp; 0 \\ 2 &amp; 0 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies 5u_1 = 0,\ 2u_1 = 0 \implies \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \quad (\text{attracts}).
+  \]</li><li>For $\lambda = 4$ <em>[clerical fix: label in notes looks like $\lambda=1$, but matrix $A-4I_2$ is exact]</em>:
+  \[
+    \begin{pmatrix} 0 &amp; 0 \\ 2 &amp; -5 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies 2v_1 - 5v_2 = 0 \implies \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix} \quad (\text{repels}).
+  \]</li></ul>
+
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig5.svg" alt="Figure 5 in ODE Biological Systems I and II" width="318" height="205" loading="lazy" decoding="async"></figure></div>
+        </section><section id="stability-and-the-phase-plane" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Stability and the Phase Plane</span><a class="sec-link" href="#stability-and-the-phase-plane" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem (Unstable node).</strong> Analyze
+\[
+  \frac{dx}{dt} = 3x + y, \qquad \frac{dy}{dt} = 4x + 3y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 &amp; 1 \\ 4 &amp; 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+$(0,0)$ is the only equilibrium point of the system. Here $A = \begin{pmatrix} 3 &amp; 1 \\ 4 &amp; 3 \end{pmatrix}$.
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} 3-\lambda &amp; 1 \\ 4 &amp; 3-\lambda \end{vmatrix} = 0
+  \implies (\lambda - 3)^2 - 4 = 0 \implies \lambda - 3 = \pm 2 \implies \lambda = 5, 1.
+\]
+<strong>Eigenvectors:</strong>
+
+
+<ul class="note-list"><li>For $\lambda = 5$:
+  \[
+    \begin{pmatrix} -2 &amp; 1 \\ 4 &amp; -2 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies -2u_1 + u_2 = 0 \implies \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}.
+  \]</li><li>For $\lambda = 1$:
+  \[
+    \begin{pmatrix} 2 &amp; 1 \\ 4 &amp; 2 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies 2v_1 + v_2 = 0 \implies \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 1 \\ -2 \end{pmatrix}.
+  \]</li></ul>
+
+
+<strong>General solution:</strong>
+\[
+  \begin{pmatrix} x \\ y \end{pmatrix} = c_1 e^{5t}\begin{pmatrix} 1 \\ 2 \end{pmatrix} + c_2 e^{t}\begin{pmatrix} 1 \\ -2 \end{pmatrix}.
+\]
+Since both eigenvalues are positive, $(0,0)$ is an <strong>unstable node</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig6.svg" alt="Figure 6 in ODE Biological Systems I and II" width="204" height="269" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Stable node).</strong> Analyze
+\[
+  \frac{dx}{dt} = -5x - 4y, \qquad \frac{dy}{dt} = 2x + y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -5 &amp; -4 \\ 2 &amp; 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+$(0,0)$ is the only equilibrium point of the system. Here $A = \begin{pmatrix} -5 &amp; -4 \\ 2 &amp; 1 \end{pmatrix}$.
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -5-\lambda &amp; -4 \\ 2 &amp; 1-\lambda \end{vmatrix} = 0
+  \implies (\lambda + 5)(\lambda - 1) + 8 = 0 \implies \lambda^2 + 4\lambda + 3 = 0 \implies (\lambda + 3)(\lambda + 1) = 0,
+\]
+so $\lambda = -1, -3$.
+
+<strong>Eigenvectors:</strong>
+
+
+<ul class="note-list"><li>For $\lambda = -1$:
+  \[
+    \begin{pmatrix} -4 &amp; -4 \\ 2 &amp; 2 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}.
+  \]</li><li>For $\lambda = -3$:
+  \[
+    \begin{pmatrix} -2 &amp; -4 \\ 2 &amp; 4 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+    \implies \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} -2 \\ 1 \end{pmatrix}.
+  \]</li></ul>
+
+
+<strong>General solution:</strong>
+\[
+  \begin{pmatrix} x \\ y \end{pmatrix} = c_1 e^{-t}\begin{pmatrix} 1 \\ -1 \end{pmatrix} + c_2 e^{-3t}\begin{pmatrix} -2 \\ 1 \end{pmatrix}.
+\]
+Since both eigenvalues are negative, $(0,0)$ is a <strong>stable node</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig7.svg" alt="Figure 7 in ODE Biological Systems I and II" width="239" height="191" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Stable focus / spiral).</strong> Analyze
+\[
+  \frac{dx}{dt} = -2x + 3y, \qquad \frac{dy}{dt} = -3x - 2y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -2 &amp; 3 \\ -3 &amp; -2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+$(0,0)$ is the only equilibrium point.
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -2-\lambda &amp; 3 \\ -3 &amp; -2-\lambda \end{vmatrix} = 0
+  \implies (\lambda + 2)^2 + 9 = 0 \implies \lambda^2 + 4\lambda + 13 = 0,
+\]
+<em>[Clerical fix: entry $(2,2)$ of the determinant in the notes was written $-2+\lambda$ instead of $-2-\lambda$.]</em>
+\[
+  \lambda = \frac{-4 \pm \sqrt{16 - 52}}{2} = -2 \pm 3i.
+\]
+Hence $(0,0)$ is a <strong>stable focus/spiral</strong>. At $(1,0)$, $(\dot{x},\dot{y}) = (-2,-3)$, so trajectories spiral inward clockwise.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig8.svg" alt="Figure 8 in ODE Biological Systems I and II" width="214" height="231" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Unstable focus / spiral).</strong> Analyze
+\[
+  \frac{dx}{dt} = 2x + 3y, \qquad \frac{dy}{dt} = -3x + 2y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 &amp; 3 \\ -3 &amp; 2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+<strong>Eigenvalues:</strong>
+$$\begin{aligned}
+  |A - \lambda I_2| = \begin{vmatrix} 2-\lambda &amp; 3 \\ -3 &amp; 2-\lambda \end{vmatrix} = 0
+  &amp;\implies (\lambda - 2)^2 + 9 = 0 \implies \lambda^2 - 4\lambda + 13 = 0 \\
+  &amp;\implies \lambda = \frac{4 \pm \sqrt{16 - 52}}{2} = 2 \pm 3i.
+\end{aligned}$$
+Hence $(0,0)$ is an <strong>unstable focus/spiral</strong>. At $(1,0)$, $(\dot{x},\dot{y}) = (2,-3)$, so trajectories spiral outward clockwise.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig9.svg" alt="Figure 9 in ODE Biological Systems I and II" width="222" height="231" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Stable improper node).</strong> Analyze
+\[
+  \frac{dx}{dt} = -7x + y, \qquad \frac{dy}{dt} = -4x - 3y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} -7 &amp; 1 \\ -4 &amp; -3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+<em>[Clerical fix: the notes omitted the minus sign on entry $(2,1)$ of $A$, writing $4$ instead of $-4$, though the determinant used $-4$ correctly.]</em>
+
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -7-\lambda &amp; 1 \\ -4 &amp; -3-\lambda \end{vmatrix} = 0
+  \implies (7+\lambda)(\lambda+3) + 4 = 0 \implies \lambda^2 + 10\lambda + 25 = 0 \implies (\lambda + 5)^2 = 0,
+\]
+so $\lambda = -5, -5$.
+
+<strong>Eigenvector:</strong> For $\lambda = -5$,
+\[
+  \begin{pmatrix} -2 &amp; 1 \\ -4 &amp; 2 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+  \implies \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}.
+\]
+<em>[Clerical fix: entry $(2,1)$ of $A+5I_2$ was first written $-14$ in the notes, then correctly written $-4$ below.]</em>
+
+For the generalized eigenvector:
+$$\begin{aligned}
+  (A - \lambda I)\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} u_1 \\ u_2 \end{pmatrix}
+  &amp;\implies \begin{pmatrix} -2 &amp; 1 \\ -4 &amp; 2 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} \\
+  &amp;\implies -2v_1 + v_2 = 1,\ -4v_1 + 2v_2 = 2
+  \implies \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}.
+\end{aligned}$$
+Since $\lambda = -5 &lt; 0$ is repeated with only one independent eigenvector, $(0,0)$ is a <strong>stable improper node</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig10.svg" alt="Figure 10 in ODE Biological Systems I and II" width="204" height="205" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Unstable improper node).</strong> Analyze
+\[
+  \frac{dx}{dt} = 2x - 3y, \qquad \frac{dy}{dt} = \frac{x}{3} + 4y
+  \implies \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 2 &amp; -3 \\ \frac{1}{3} &amp; 4 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+\]
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} 2-\lambda &amp; -3 \\ \frac{1}{3} &amp; 4-\lambda \end{vmatrix} = 0
+  \implies (\lambda - 2)(\lambda - 4) + 1 = 0 \implies \lambda^2 - 6\lambda + 9 = 0 \implies (\lambda - 3)^2 = 0,
+\]
+so $\lambda = 3, 3$.
+
+<strong>Eigenvector and generalized eigenvector:</strong>
+\[
+  \begin{pmatrix} -1 &amp; -3 \\ \frac{1}{3} &amp; 1 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+  \implies \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 3 \\ -1 \end{pmatrix}.
+\]
+Again,
+\[
+  \begin{pmatrix} -1 &amp; -3 \\ \frac{1}{3} &amp; 1 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 3 \\ -1 \end{pmatrix}
+  \implies -v_1 - 3v_2 = 3,\ \frac{1}{3}v_1 + v_2 = -1
+  \implies \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ -1 \end{pmatrix}.
+\]
+Since $\lambda = 3 &gt; 0$, $(0,0)$ is an <strong>unstable improper node</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig11.svg" alt="Figure 11 in ODE Biological Systems I and II" width="225" height="191" loading="lazy" decoding="async"></figure></div>
+        </section><section id="textcolor-primary-2" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">
+        </span></h2></section><section id="linear-stability-analysis" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§7.</span> Linear Stability Analysis<a class="sec-link" href="#linear-stability-analysis" aria-label="Link to this section">#</a></h2>
+          <p>Linear stability of dynamical equations can be analysed in two parts: one for <strong>scalar equations</strong> and the other for <strong>two-dimensional systems</strong>.</p>
+        <section id="linear-stability-analysis-for-scalar-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Linear Stability Analysis for Scalar Equations</span><a class="sec-link" href="#linear-stability-analysis-for-scalar-equations" aria-label="Link to this section">#</a></h3>
+          <p>To analyse the ODE
+\[
+  \frac{dx}{dt} = f(x)
+\]
+locally about the equilibrium $x = x^*$, we expand $f(x)$ in a Taylor series about $x^*$. Using the method of perturbation, let
+\[
+  x(t) = x^* + \bar{x}(t), \qquad |\bar{x}(t)| \ll 1.
+\]
+Then
+\[
+  \frac{d\bar{x}}{dt} = f(x^* + \bar{x}) = f(x^*) + \bar{x}f'(x^*) + \frac{f''(x^*)}{2}\bar{x}^2(t) + \cdots \approx f'(x^*)\bar{x}(t),
+\]
+since $f(x^*) = 0$. Separating variables:
+\[
+  \frac{d\bar{x}}{\bar{x}} = f'(x^*)\,dt \implies \bar{x}(t) = c\,e^{f'(x^*)t}.
+\]
+With initial condition $\bar{x}(0) = \bar{x}_0$ (a constant), $c = \bar{x}_0$, so
+\[
+  \bar{x}(t) = \bar{x}_0 e^{f'(x^*)t}.
+\]
+Hence the perturbation grows if $f'(x^*) &gt; 0$ and decays if $f'(x^*) &lt; 0$. As a result, the equilibrium point $x^*$ is:</p>
+<ul class="note-list"><li><strong>Stable</strong> if $f'(x^*) &lt; 0$,</li><li><strong>Unstable</strong> if $f'(x^*) &gt; 0$.</li></ul>
+<div class="thm-box"><strong>Note:</strong> If $f'(x^*) = 0$, the linear stability test is inconclusive; further investigation is required.</div>
+<div class="thm-box"><strong>Example (Logistic growth equation).</strong> Consider the logistic growth equation (the rate of change of population density):
+\[
+  \frac{dx}{dt} = rx\left(1 - \frac{x}{K}\right), \qquad r, K &gt; 0,
+\]
+where $K$ is the carrying capacity of the $x$-species, and $r = \text{birth rate }(b) - \text{death rate }(d)$ is the intrinsic growth rate of the $x$-species.
+
+<strong>Equilibrium points</strong> (time-independent situation):
+\[
+  \frac{dx}{dt} = 0 \implies x = 0,\ K.
+\]
+Let $f(x) = rx\left(1 - \frac{x}{K}\right)$. Then
+\[
+  f'(x) = r - \frac{2rx}{K}.
+\]
+
+
+<ul class="note-list"><li>$f'(0) = r &gt; 0 \implies x = 0$ is an <strong>unstable</strong> equilibrium point.</li><li>$f'(K) = -r &lt; 0 \implies x = K$ is a <strong>stable</strong> equilibrium point.</li></ul></div>
+<div class="thm-box"><strong>Problem (One-dimensional autonomous systems).</strong> Determine all equilibria and their linearised stability for the following one-dimensional autonomous systems:
+\[
+  \text{(i) } \frac{dx}{dt} = x(x-1)^2, \quad
+  \text{(ii) } \frac{dx}{dt} = \tan x, \quad
+  \text{(iii) } \frac{dx}{dt} = e^{-3x} - 5, \quad
+  \text{(iv) } \frac{dx}{dt} = \sin x,
+\]
+\[
+  \text{(v) } \frac{dx}{dt} = x(x-1), \quad
+  \text{(vi) } \frac{dx}{dt} = x^3.
+\]
+<em>[Note: Parts (v) and (vi) are stated in the original notes without worked solutions.]</em>
+
+
+
+<ol class="note-list"><li>$\dfrac{dx}{dt} = x(x-1)^2 = 0 \implies x = 0, 1, 1$. Let $f(x) = x(x-1)^2$, so
+  \[
+    f'(x) = (x-1)^2 + 2x(x-1).
+  \]
+  
+
+<ul class="note-list"><li>$f'(0) = 1 &gt; 0 \implies x = 0$ is an <strong>unstable</strong> equilibrium point.</li><li>$f'(1) = 0$ (inconclusive case). Differentiating again:
+    \[
+      f''(x) = 2(x-1) + 2(x-1) + 2x \implies f''(1) = 2 &gt; 0,
+    \]
+    so $x = 1$ is an <strong>unstable</strong> equilibrium point <em>[more precisely, semi-stable: attracting from the left for $0 &lt; x &lt; 1$ and repelling to the right for $x &gt; 1$]</em>.</li></ul></li><li>$\dfrac{dx}{dt} = \tan x = 0 \implies x = n\pi$, $n \in \mathbb{Z}$. Let $f(x) = \tan x$, so $f'(x) = \sec^2 x$.
+  \[
+    f'(n\pi) = \sec^2(n\pi) = 1 &gt; 0 \implies x = n\pi \text{ is an \textbf{unstable} equilibrium point.}
+  \]</li><li>$\dfrac{dx}{dt} = e^{-3x} - 5 = 0 \implies e^{-3x} = 5 \implies -3x = \log 5 \implies x = -\dfrac{1}{3}\log 5$. Let $f(x) = e^{-3x} - 5$, so $f'(x) = -3e^{-3x}$.
+  \[
+    f'\!\left(-\frac{1}{3}\log 5\right) = -3e^{\log 5} = -15 &lt; 0
+    \implies x = -\frac{1}{3}\log 5 \text{ is a \textbf{stable} equilibrium point.}
+  \]</li><li>$\dfrac{dx}{dt} = \sin x = 0 \implies x = n\pi$, $n \in \mathbb{Z}$. Let $f(x) = \sin x$, so $f'(x) = \cos x$.
+  \[
+    f'(n\pi) = \begin{cases} 1, &amp; n \text{ even}, \\ -1, &amp; n \text{ odd}. \end{cases}
+  \]
+  Hence $x = n\pi$ is <strong>unstable</strong> for $n$ even and <strong>stable</strong> for $n$ odd.</li></ol></div>
+<div class="thm-box"><strong>Problem (Phase portrait from eigenvalues and eigenvectors).</strong> Graph the phase portrait given the eigenvalues and eigenvectors:
+\[
+  \lambda_1 = 1,\ \vec{v}_1 = \begin{pmatrix} 2 \\ 1 \end{pmatrix}; \qquad
+  \lambda_2 = -1,\ \vec{v}_2 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}.
+\]
+Since the eigenvalues are real and of opposite signs, $(0,0)$ is a <strong>saddle point</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig12.svg" alt="Figure 12 in ODE Biological Systems I and II" width="241" height="220" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Unforced undamped spring–mass system).</strong> Sketch the trajectories in the phase plane for the first-order system corresponding to the unforced undamped spring–mass system:
+\[
+  m\frac{d^2x}{dt^2} + kx = 0 \qquad (m, k &gt; 0).
+\]
+Let $x_1 = x$ and $x_2 = \dfrac{dx_1}{dt} = \dfrac{dx}{dt}$, so $\dfrac{d^2x}{dt^2} = \dfrac{dx_2}{dt}$. Substituting:
+\[
+  m\frac{dx_2}{dt} + kx_1 = 0 \implies \frac{dx_2}{dt} = -\frac{k}{m}x_1 = -a^2 x_1,
+\]
+where $a^2 = \dfrac{k}{m} &gt; 0$. In matrix form:
+\[
+  \frac{d}{dt}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+  = \begin{pmatrix} 0 &amp; 1 \\ -a^2 &amp; 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
+\]
+<strong>Eigenvalues:</strong>
+\[
+  |A - \lambda I_2| = \begin{vmatrix} -\lambda &amp; 1 \\ -a^2 &amp; -\lambda \end{vmatrix} = 0
+  \implies \lambda^2 + a^2 = 0 \implies \lambda = \pm ia.
+\]
+The eigenvalues are purely imaginary.
+
+<strong>General solution:</strong>
+\[
+  x(t) = c_1\cos(at) + c_2\sin(at), \qquad \frac{dx}{dt} = -ac_1\sin(at) + ac_2\cos(at).
+\]
+<em>[Clerical fix: original notes wrote $\cos ax, \sin ax$ instead of $\cos at, \sin at$.]</em>
+
+Eliminating $t$:
+\[
+  x^2 + \left(\frac{1}{a}\frac{dx}{dt}\right)^2 = c_1^2 + c_2^2
+  \implies \frac{x^2}{c_1^2 + c_2^2} + \frac{(dx/dt)^2}{a^2(c_1^2 + c_2^2)} = 1,
+\]
+which represents concentric ellipses around $(0,0)$. Since $\begin{pmatrix} 0 &amp; 1 \\ -a^2 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ -a^2 \end{pmatrix}$, the flow is clockwise.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig13.svg" alt="Figure 13 in ODE Biological Systems I and II" width="208" height="220" loading="lazy" decoding="async"></figure></div>
+        </section><section id="almost-linear-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Almost Linear Systems</span><a class="sec-link" href="#almost-linear-systems" aria-label="Link to this section">#</a></h2>
+          <p>Consider a non-linear system of the form
+$$\begin{aligned}
+  \frac{dx}{dt} &amp;= a_1 x + b_1 y + f(x,y), \\
+  \frac{dy}{dt} &amp;= a_2 x + b_2 y + g(x,y).
+\end{aligned}$$
+In matrix form, this can be written as
+$$
+  \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix}
+  = \begin{pmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}
+  + \begin{pmatrix} f(x,y) \\ g(x,y) \end{pmatrix},
+$$
+where $a_1, b_1, a_2, b_2$ are constants. Ignoring the non-linear terms $f(x,y)$ and $g(x,y)$ gives the related linear system
+\[
+  \frac{dx}{dt} = a_1 x + b_1 y, \qquad \frac{dy}{dt} = a_2 x + b_2 y.
+\]
+We assume that:</p>
+<ol class="note-list"><li>$\begin{vmatrix} a_1 &amp; b_1 \\ a_2 &amp; b_2 \end{vmatrix} \neq 0$,</li><li>$f(x,y)$ and $g(x,y)$ are continuous and have continuous partial derivatives for all $(x,y)$,</li><li>$\displaystyle\lim_{(x,y)\to(0,0)} \frac{f(x,y)}{\sqrt{x^2+y^2}} = 0$ and $\displaystyle\lim_{(x,y)\to(0,0)} \frac{g(x,y)}{\sqrt{x^2+y^2}} = 0$.</li></ol>
+<p>Then $(0,0)$ is called a <strong>simple fixed point</strong> of system <span class="eqref">(almost lin)</span>, and system <span class="eqref">(almost lin)</span> is called an <strong>almost linear system</strong>.</p>
+<div class="thm-box"><strong>Problem (Verifying an almost linear system).</strong> For the system
+\[
+  \frac{dx}{dt} = x - y + xy, \qquad \frac{dy}{dt} = 3x - 2y - xy,
+\]
+verify that $(0,0)$ is a fixed point, show that the system is almost linear, and discuss the type and stability of $(0,0)$.
+
+<strong>Fixed point:</strong> Setting $\dot{x} = 0$ and $\dot{y} = 0$, clearly $(0,0)$ satisfies both equations. In matrix representation:
+\[
+  \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix}
+  = \begin{pmatrix} 1 &amp; -1 \\ 3 &amp; -2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}
+  + \begin{pmatrix} xy \\ -xy \end{pmatrix}.
+\]
+<strong>Eigenvalues of the linear part:</strong>
+\[
+  \lambda^2 + \lambda + 1 = 0 \implies \lambda = \frac{-1 \pm \sqrt{1 - 4}}{2} = -\frac{1 \pm i\sqrt{3}}{2}.
+\]
+Since the real part is $-1/2 &lt; 0$, $(0,0)$ is a <strong>stable focus/spiral</strong>. Note $\begin{pmatrix} 1 &amp; -1 \\ 3 &amp; -2 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}$, so the spiral turns counter-clockwise inward.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig14.svg" alt="Figure 14 in ODE Biological Systems I and II" width="189" height="208" loading="lazy" decoding="async"></figure><strong>Proof that the system is almost linear:</strong>
+
+
+<ol class="note-list"><li>$\begin{vmatrix} 1 &amp; -1 \\ 3 &amp; -2 \end{vmatrix} = -2 + 3 = 1 \neq 0$.</li><li>Clearly $f(x,y) = xy$ and $g(x,y) = -xy$ are continuous and have continuous partial derivatives everywhere:
+  \[
+    \frac{\partial f}{\partial x} = y, \quad \frac{\partial f}{\partial y} = x, \qquad
+    \frac{\partial g}{\partial x} = -y, \quad \frac{\partial g}{\partial y} = -x.
+  \]</li><li>Using $|x| \le \sqrt{x^2+y^2}$ and $|y| \le \sqrt{x^2+y^2}$:
+  \[
+    \left|\frac{f(x,y)}{\sqrt{x^2+y^2}} - 0\right| = \frac{|xy|}{\sqrt{x^2+y^2}} \le \frac{\sqrt{x^2+y^2}\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}} = \sqrt{x^2+y^2} &lt; \varepsilon
+  \]
+  whenever $0 &lt; \sqrt{(x-0)^2 + (y-0)^2} &lt; \delta = \varepsilon$. Hence $\lim_{(x,y)\to(0,0)} \frac{xy}{\sqrt{x^2+y^2}} = 0$. Similarly,
+  \[
+    \left|\frac{g(x,y)}{\sqrt{x^2+y^2}} - 0\right| = \frac{|xy|}{\sqrt{x^2+y^2}} \le \sqrt{x^2+y^2} &lt; \varepsilon
+  \]
+  whenever $0 &lt; \sqrt{x^2+y^2} &lt; \delta = \varepsilon$, so $\lim_{(x,y)\to(0,0)} \frac{-xy}{\sqrt{x^2+y^2}} = 0$.</li></ol>
+
+
+Therefore, the system is an <strong>almost linear system</strong>.</div>
+        </section><section id="non-linear-systems-equilibrium-and-stability-examples" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Non-Linear Systems: Equilibrium and Stability Examples</span><a class="sec-link" href="#non-linear-systems-equilibrium-and-stability-examples" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem (Predator–prey-type Lotka–Volterra system).</strong> Consider the set of non-linear differential equations
+\[
+  \frac{dx}{dt} = x - xy, \qquad \frac{dy}{dt} = xy - y.
+\]
+
+
+<ol class="note-list"><li>Show that $(0,0)$ and $(1,1)$ are the equilibrium points of the system.</li><li>Show that $(0,0)$ is a saddle point and $(1,1)$ is a centre of the given system.</li></ol>
+
+
+
+<strong>Solution:</strong>
+
+
+<ol class="note-list"><li>Setting $\dot{x} = 0$ and $\dot{y} = 0$:
+  \[
+    x - xy = 0, \qquad xy - y = 0.
+  \]
+  Adding gives $x - y = 0 \implies x = y$. Substituting into the first equation yields $x - x^2 = 0 \implies x = 0, 1$. Thus $(0,0)$ and $(1,1)$ are the equilibrium points.</li><li>Let $f(x,y) = x - xy$ and $g(x,y) = xy - y$. Then
+  \[
+    J = \begin{pmatrix} 1 - y &amp; -x \\ y &amp; x - 1 \end{pmatrix}.
+  \]
+  
+
+<ul class="note-list"><li>At $(0,0)$: $J\big|_{(0,0)} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$ <em>[clerical fix: notes briefly wrote $-1$ in entry $(1,1)$]</em>. The characteristic equation is $\begin{vmatrix} 1-\lambda &amp; 0 \\ 0 &amp; -1-\lambda \end{vmatrix} = 0 \implies \lambda = 1, -1$.
+    
+
+<ul class="note-list"><li>For $\lambda = 1$: $\begin{pmatrix} 0 &amp; 0 \\ 0 &amp; -2 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \mathbf{0} \implies \mathbf{u} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ ($x$-axis, repelling).</li><li>For $\lambda = -1$: $\begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \mathbf{0} \implies \mathbf{v} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ ($y$-axis, attracting).</li></ul>
+
+
+    Hence $(0,0)$ is a <strong>saddle point</strong>.</li><li>At $(1,1)$: $J\big|_{(1,1)} = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$. Eigenvalues satisfy $\lambda^2 + 1 = 0 \implies \lambda = \pm i$ (purely imaginary). Thus $(1,1)$ is a <strong>neutrally stable centre</strong> <em>[clerical fix: notes wrote “$(0,0) \Rightarrow$ Neutrally stable centre” instead of $(1,1)$]</em>. Since $\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$, orbits circulate counter-clockwise around $(1,1)$.</li></ul></li></ol>
+
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig15.svg" alt="Figure 15 in ODE Biological Systems I and II" width="454" height="215" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Non-linear saddle point at $(0,0)$).</strong> Determine the type and stability of the equilibrium point $(0,0)$ of the non-linear system
+\[
+  \frac{dx}{dt} = 4x + 2y + 2x^2 - 3y^2, \qquad \frac{dy}{dt} = 4x - 3y + 7xy.
+\]
+Here $f(x,y) = 4x + 2y + 2x^2 - 3y^2$ and $g(x,y) = 4x - 3y + 7xy$. The Jacobian matrix is
+\[
+  J = \begin{pmatrix} 4 + 4x &amp; 2 - 6y \\ 4 + 7y &amp; -3 + 7x \end{pmatrix}
+  \implies J\big|_{(0,0)} = \begin{pmatrix} 4 &amp; 2 \\ 4 &amp; -3 \end{pmatrix}.
+\]
+<strong>Eigenvalues:</strong>
+\[
+  \lambda^2 - \lambda - 20 = 0 \implies \lambda^2 - 5\lambda + 4\lambda - 20 = 0 \implies (\lambda - 5)(\lambda + 4) = 0
+  \implies \lambda = 5, -4.
+\]
+Hence $(0,0)$ is an unstable <strong>saddle point</strong>.
+
+<strong>Eigenvectors:</strong>
+
+
+<ul class="note-list"><li>For $\lambda = 5$: $\begin{pmatrix} -1 &amp; 2 \\ 4 &amp; -8 \end{pmatrix}\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \mathbf{0} \implies -u_1 + 2u_2 = 0 \implies \mathbf{u} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.</li><li>For $\lambda = -4$: $\begin{pmatrix} 8 &amp; 2 \\ 4 &amp; 1 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \mathbf{0} \implies 4v_1 + v_2 = 0 \implies \mathbf{v} = \begin{pmatrix} 1 \\ -4 \end{pmatrix}$.</li></ul>
+
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig16.svg" alt="Figure 16 in ODE Biological Systems I and II" width="225" height="293" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Problem (Multiple equilibria).</strong> Find all real equilibrium points of the system and discuss their types and stability:
+\[
+  \frac{dx}{dt} = x + y^2, \qquad \frac{dy}{dt} = x + y.
+\]
+Setting $\dot{x} = 0$ and $\dot{y} = 0$:
+\[
+  x + y^2 = 0, \qquad x + y = 0 \implies y^2 = y \implies y = 0, 1.
+\]
+The corresponding $x$-values are $x = 0, -1$. Hence the equilibrium points are $(0,0)$ and $(-1,1)$.
+
+The Jacobian matrix is
+\[
+  J = \begin{pmatrix} 1 &amp; 2y \\ 1 &amp; 1 \end{pmatrix}.
+\]
+
+
+<ul class="note-list"><li>At $(0,0)$: $J\big|_{(0,0)} = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix}$. Eigenvalues satisfy $(1-\lambda)^2 = 0 \implies \lambda = 1, 1$. Therefore, $(0,0)$ is an <strong>unstable improper node</strong>.</li><li>At $(-1,1)$: $J\big|_{(-1,1)} = \begin{pmatrix} 1 &amp; 2 \\ 1 &amp; 1 \end{pmatrix}$. Eigenvalues satisfy
+  \[
+    (1-\lambda)^2 - 2 = 0 \implies \lambda^2 - 2\lambda - 1 = 0 \implies \lambda = \frac{2 \pm \sqrt{4 + 4}}{2} = 1 \pm \sqrt{2}.
+  \]
+  Since $1 + \sqrt{2} &gt; 0$ and $1 - \sqrt{2} &lt; 0$, $(-1,1)$ is an <strong>unstable saddle point</strong>.</li></ul></div>
+<div class="thm-box"><strong>Problem (Harmonic oscillator / centre).</strong> Find the equilibrium point of the system
+\[
+  \frac{dx}{dt} = -y, \qquad \frac{dy}{dt} = x,
+\]
+and discuss its nature and stability. Sketch the trajectories.
+
+<strong>Solution:</strong> $(0,0)$ is the only equilibrium point. The Jacobian is
+\[
+  J = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix},
+\]
+with characteristic equation $\lambda^2 + 1 = 0 \implies \lambda = \pm i$. Hence $(0,0)$ is a <strong>neutrally stable centre</strong>. Since $\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$, trajectories are concentric circles traversed counter-clockwise.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/ode-biological-systems-i-and-ii-mmc14-msc-sem-i_fig17.svg" alt="Figure 17 in ODE Biological Systems I and II" width="175" height="176" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Remark.</strong> On p. 18 of Part II, the system $\dot{x} = x - xy$, $\dot{y} = -y + xy$ is briefly written and crossed out before proceeding to the next problem.</div>
+<div class="thm-box"><strong>Problem (Quadratic non-linear system).</strong> Find the equilibrium points and dynamics of
+\[
+  \frac{dx}{dt} = y^2 - 5x + 6, \qquad \frac{dy}{dt} = x - y.
+\]
+Setting $\dot{y} = 0$ gives $y = x$. Substituting into $\dot{x} = 0$:
+\[
+  x^2 - 5x + 6 = 0 \implies x = 2,\ x = 3.
+\]
+Hence the equilibrium points are $(2,2)$ and $(3,3)$. The Jacobian matrix is
+\[
+  J = \begin{pmatrix} -5 &amp; 2y \\ 1 &amp; -1 \end{pmatrix}.
+\]
+
+
+<ul class="note-list"><li>At $(2,2)$: $J\big|_{(2,2)} = \begin{pmatrix} -5 &amp; 4 \\ 1 &amp; -1 \end{pmatrix}$. Eigenvalues satisfy
+  \[
+    \lambda^2 + 6\lambda + 1 = 0 \implies \lambda = \frac{-6 \pm \sqrt{36 - 4}}{2} = \frac{-6 \pm 4\sqrt{2}}{2} = -3 \pm 2\sqrt{2}.
+  \]
+  Since both eigenvalues are real and negative ($2\sqrt{2} &lt; 3$), $(2,2)$ is a <strong>stable node</strong>.</li><li>At $(3,3)$: $J\big|_{(3,3)} = \begin{pmatrix} -5 &amp; 6 \\ 1 &amp; -1 \end{pmatrix}$. Eigenvalues satisfy
+  \[
+    \lambda^2 + 6\lambda - 1 = 0 \implies \lambda = \frac{-6 \pm \sqrt{36 + 4}}{2} = \frac{-6 \pm 2\sqrt{10}}{2} = -3 \pm \sqrt{10}.
+  \]
+  Since $\sqrt{10} &gt; 3$, the eigenvalues have opposite signs, so $(3,3)$ is a <strong>saddle point</strong>.</li></ul></div>
+<div class="thm-box"><strong>Problem (Parameter-dependent linear system).</strong> For the system
+\[
+  \frac{dx}{dt} = -x + \alpha y, \qquad \frac{dy}{dt} = x - y,
+\]
+discuss the nature and stability of the equilibrium $(0,0)$ if:
+\[
+  \text{(i) } \alpha = 0, \qquad \text{(ii) } \alpha &lt; 0, \qquad \text{(iii) } 0 &lt; \alpha &lt; 1.
+\]
+Setting $\dot{x} = \dot{y} = 0$ gives $y = x$ and $-x + \alpha x = 0$, so for $\alpha \neq 1$, $(0,0)$ is the only equilibrium point. The Jacobian is
+\[
+  J = \begin{pmatrix} -1 &amp; \alpha \\ 1 &amp; -1 \end{pmatrix},
+\]
+with characteristic equation $\lambda^2 + 2\lambda + (1 - \alpha) = 0$, $\operatorname{tr} J = -2 &lt; 0$, and $\det J = 1 - \alpha$.
+
+
+<ol class="note-list"><li><strong>If $\alpha = 0$:</strong> The eigenvalues are $\lambda = -1, -1$ (repeated, defective matrix). Thus $(0,0)$ is a <strong>stable improper node</strong>.</li><li><strong>If $\alpha &lt; 0$:</strong> Here $\det J = 1 - \alpha &gt; 0$, and the eigenvalues are
+  \[
+    \lambda = \frac{-2 \pm \sqrt{4\alpha}}{2} = -1 \pm \sqrt{\alpha} \quad (\text{complex, since } \alpha &lt; 0).
+  \]
+  Since $\operatorname{Re}(\lambda) = -1 &lt; 0$, $(0,0)$ is a <strong>stable focus/spiral</strong>.</li><li><strong>If $0 &lt; \alpha &lt; 1$:</strong> Here $\operatorname{tr} J = -2 &lt; 0$ and $\det J = 1 - \alpha &gt; 0$. The eigenvalues are
+  \[
+    \lambda = \frac{-2 \pm \sqrt{4 - 4(1-\alpha)}}{2} = \frac{-2 \pm \sqrt{4\alpha}}{2} = -1 \pm \sqrt{\alpha} &lt; 0 \qquad (\because 0 &lt; \alpha &lt; 1).
+  \]
+  Since both eigenvalues are real and negative, $(0,0)$ is a <strong>stable node</strong>.</li></ol></div>
+        </section>
+      </div></section></div></section>

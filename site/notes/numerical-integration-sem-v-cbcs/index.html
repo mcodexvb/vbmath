@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Numerical Integration · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Numerical Integration: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Numerical Integration, Principle of Numerical Integration, Methods for Approximating Integrals, Geometrical Interpretation, Numerical Integration Formula from Lagrange&#x27;s Interpolation, Newton">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/numerical-integration-sem-v-cbcs/">
+<meta property="og:title" content="Numerical Integration · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Numerical Integration: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Numerical Integration, Principle of Numerical Integration, Methods for Approximating Integrals, Geometrical Interpretation, Numerical Integration Formula from Lagrange&#x27;s Interpolation, Newton">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/numerical-integration-sem-v-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Numerical Integration · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Numerical Integration", "url": "https://vbmath.pages.dev/notes/numerical-integration-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Numerical analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="numerical-integration-sem-v-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=5">B.Sc. CBCS · Semester V</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(17)</span></summary><ol><li class="toc-l2"><a href="#numerical-integration"><span class="toc-num">1</span><span>Numerical Integration</span></a></li><li class="toc-l3"><a href="#principle-of-numerical-integration"><span class="toc-num">1.1</span><span>Principle of Numerical Integration</span></a></li><li class="toc-l3"><a href="#methods-for-approximating-integrals"><span class="toc-num">1.2</span><span>Methods for Approximating Integrals</span></a></li><li class="toc-l3"><a href="#geometrical-interpretation"><span class="toc-num">1.3</span><span>Geometrical Interpretation</span></a></li><li class="toc-l3"><a href="#numerical-integration-formula-from-lagrange-s-interpolation"><span class="toc-num">1.4</span><span>Numerical Integration Formula from Lagrange's Interpolation</span></a></li><li class="toc-l2"><a href="#newton-s-cotes-quadrature-formula-closed-type"><span class="toc-num">2</span><span>Newton's Cotes Quadrature Formula (Closed Type)</span></a></li><li class="toc-l2"><a href="#trapezoidal-rule"><span class="toc-num">3</span><span>Trapezoidal Rule</span></a></li><li class="toc-l3"><a href="#proofs-of-properties-h-w"><span class="toc-num">3.1</span><span>Proofs of Properties (H.W.)</span></a></li><li class="toc-l3"><a href="#error-estimate-for-trapezoidal-rule"><span class="toc-num">3.2</span><span>Error Estimate for Trapezoidal Rule</span></a></li><li class="toc-l2"><a href="#simpson-s-one-third-rule-parabolic-rule"><span class="toc-num">4</span><span>Simpson's One-Third Rule (Parabolic Rule)</span></a></li><li class="toc-l3"><a href="#geometrical-interpretation-2"><span class="toc-num">4.1</span><span>Geometrical Interpretation</span></a></li><li class="toc-l3"><a href="#error-estimate-for-simpson-s-one-third-rule"><span class="toc-num">4.2</span><span>Error Estimate for Simpson's One-Third Rule</span></a></li><li class="toc-l2"><a href="#weddle-s-rule"><span class="toc-num">5</span><span>Weddle's Rule</span></a></li><li class="toc-l2"><a href="#composite-rule"><span class="toc-num">6</span><span>Composite Rule</span></a></li><li class="toc-l3"><a href="#composite-trapezoidal-rule"><span class="toc-num">6.1</span><span>Composite Trapezoidal Rule</span></a></li><li class="toc-l3"><a href="#composite-simpson-s-rule"><span class="toc-num">6.2</span><span>Composite Simpson's Rule</span></a></li><li class="toc-l3"><a href="#composite-weddle-s-rule-homework"><span class="toc-num">6.3</span><span>Composite Weddle's Rule (Homework)</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester V · Numerical analysis</div>
+<h1>Numerical Integration</h1>
+<p class="note-meta">17 sections · 6 figures · about 11 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1rjnQpjMLOscfvfVdXn5DSD09cYlNP7kN/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma16">MJMA16 · Numerical Analysis</a></div></div>
+</header>
+<div class="note-body">
+<section id="numerical-integration" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Numerical Integration</span><a class="sec-link" href="#numerical-integration" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> The process of finding an approximate numerical value of the integral of a function of some variable $x$ when $f(x)$ is not known explicitly, but is known only for a set of arguments or nodes.</div>
+<p>This process is also known as <strong>Numerical Quadrature</strong> or <strong>Mechanical Quadrature</strong>.</p>
+        </section><section id="principle-of-numerical-integration" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Principle of Numerical Integration</span><a class="sec-link" href="#principle-of-numerical-integration" aria-label="Link to this section">#</a></h3>
+          <p>Fit up a suitable interpolating polynomial to the given set of values of $f(x)$ and then integrate it within the desired limits.</p>
+<p>Thus, instead of $f(x)$, we integrate a suitable interpolating polynomial.</p>
+<p>Let
+\[
+I(f) = \int_a^b f(x)\,dx, \qquad |f(x) - p(x)| &lt; \frac{\varepsilon}{b - a}.
+\]
+Then
+$$\begin{aligned}
+|I(f) - I(p)| &amp;= \left|\int_a^b \{f(x) - p(x)\}\,dx\right| \\
+&amp;\le \int_a^b |f(x) - p(x)|\,dx \\
+&amp;&lt; \varepsilon.
+\end{aligned}$$
+Hence,
+\[
+I(f) \simeq I(p).
+\]
+<span class="ednote">[Ed.: Original omits the outer absolute value bars on the LHS $I(f) - I(p)$.]</span></p>
+        </section><section id="methods-for-approximating-integrals" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Methods for Approximating Integrals</span><a class="sec-link" href="#methods-for-approximating-integrals" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>Newton's Cotes method</li><li>Gauss method / Gaussian quadrature</li></ol>
+<div class="thm-box"><strong>Definition.</strong> A quadrature formula is said to be <strong>closed type</strong> if the limits of integration are taken as interpolating nodes; otherwise it is known as <strong>open type</strong>.</div>
+<div class="thm-box"><strong>Definition (Order of the Integration / Degree of Precision).</strong> A numerical quadrature formula is said to have <strong>degree of precision</strong> $k$ ($k \in \mathbb{N}$) if it is exact, i.e., the error is zero for an arbitrary polynomial of degree $\le k$,<span class="ednote">[Ed.: Original writes “degree $k \le n$”.]</span> but $\exists$ a polynomial of degree $k + 1$ for which it is not exact, i.e., the error is not zero.</div>
+        </section><section id="geometrical-interpretation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Geometrical Interpretation</span><a class="sec-link" href="#geometrical-interpretation" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/numerical-integration-sem-v-cbcs_fig1.svg" alt="Figure 1 in Numerical Integration" width="408" height="238" loading="lazy" decoding="async"></figure><p>\[
+I = \int_a^b f(x)\,dx \simeq \int_{x_0}^{x_n} \phi_n(x)\,dx.
+\]</p>
+        </section><section id="numerical-integration-formula-from-lagrange-s-interpolation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Numerical Integration Formula from Lagrange's Interpolation</span><a class="sec-link" href="#numerical-integration-formula-from-lagrange-s-interpolation" aria-label="Link to this section">#</a></h3>
+          <p>Given the table of values:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th></tr><tr><td>$x_0$</td><td>$y_0$</td></tr><tr><td>$x_1$</td><td>$y_1$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$x_n$</td><td>$y_n$</td></tr></table></div>
+<p>We approximate $f(x) \simeq \phi_n(x)$, where
+\[
+y = f(x) = \phi_n(x) + \frac{\Omega(x) f^{(n+1)}(\xi)}{(n+1)!} = \sum_{i=0}^{n} \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)}\,y_i + \frac{\Omega(x) f^{(n+1)}(\xi)}{(n+1)!}.
+\]
+Integrating from $a$ to $b$:
+\begin{align*}
+\int_a^b f(x) dx &amp;= \int_a^b \phi_n(x) dx + \int_a^b R_{n+1}(x) dx \\
+&amp;= \int_a^b \sum_{i=0}^{n} \frac{\Omega(x)}{(x - x_i) \Omega'(x_i)} y_i dx</p>
+<p>+ \int_a^b \frac{\Omega(x) f^{(n+1)}(\xi)}{(n+1)!} dx.
+\end{align*}</p>
+        </section><section id="newton-s-cotes-quadrature-formula-closed-type" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Newton's Cotes Quadrature Formula (Closed Type)</span><a class="sec-link" href="#newton-s-cotes-quadrature-formula-closed-type" aria-label="Link to this section">#</a></h2>
+          <p>\[
+\int_a^b f(x)\,dx = \sum_{i=0}^{n} H_i^{(n)} y_i + R_{n+1}(f),
+\]
+where
+\[
+H_i^{(n)} = \int_a^b \frac{\Omega(x)\,dx}{(x - x_i)\,\Omega'(x_i)}
+\qquad \text{and} \qquad
+R_{n+1}(f) = \int_a^b \frac{\Omega(x) f^{(n+1)}(\xi)}{(n+1)!}\,dx.
+\]</p>
+<p>To calculate $H_i^{(n)}$, we take equally spaced nodes $x_i = x_0 + ih$ and substitute
+\[
+x = x_0 + th \qquad (0 \le t \le n), \quad dx = h\,dt.
+\]
+Then:
+$$\begin{aligned}
+\Omega(x) &amp;\equiv (x - x_0)(x - x_1)\cdots(x - x_n) \\
+&amp;= \prod_{i=0}^{n} (x - x_i) = \prod_{i=0}^{n} (x_0 + th - x_0 - ih) \\
+&amp;= h^{n+1}\, t(t-1)(t-2)\cdots(t-n).
+\end{aligned}$$
+Also,
+\begin{align*}
+\Omega'(x_i) &amp;= (x_i - x_0)(x_i - x_1)\cdots(x_i - x_{i-1})(x_i - x_{i+1})\cdots(x_i - x_n) \\
+&amp;= {ih (i-1)h \cdots h}\cdot{(-h)(-2h)\cdots(-(n-i)h)} \\</p>
+<p>&amp;= (-1)^{n-i}  h^n  i! (n-i)!,   i = 0(1)n.
+\end{align*}</p>
+<p>Substituting into $H_i^{(n)}$:
+$$\begin{aligned}
+H_i^{(n)} &amp;= \int_0^n \frac{h^{n+1}\,t(t-1)\cdots(t-n)}{h(t-i)\,(-1)^{n-i}\,h^n\,i!\,(n-i)!}\, h\,dt \\
+&amp;= \frac{(-1)^{n-i}\,h}{i!\,(n-i)!} \int_0^n \frac{t(t-1)\cdots(t-n)}{t - i}\,dt \\
+&amp;= \frac{(-1)^{n-i}}{i!\,(n-i)!}\,\frac{b - a}{n} \int_0^n \frac{t(t-1)\cdots(t-n)}{t - i}\,dt \\
+&amp;= (b - a)\,K_i^{(n)},
+\end{aligned}$$
+where
+\[
+K_i^{(n)} = \frac{(-1)^{n-i}}{n\,i!\,(n-i)!} \int_0^n \frac{t(t-1)\cdots(t-n)}{t - i}\,dt, \qquad i = 0(1)n
+\]
+are called the <strong>Cotes coefficients</strong>.</p>
+<p>The remainder term becomes:
+$$\begin{aligned}
+R_{n+1}(f) &amp;= \int_0^n \frac{h^{n+1}\,t(t-1)\cdots(t-n)}{(n+1)!}\,f^{(n+1)}(\xi)\,h\,dt \\
+&amp;= \frac{h^{n+2}}{(n+1)!} \int_0^n t(t-1)\cdots(t-n)\,f^{(n+1)}(\xi)\,dt, \qquad 0 &lt; \xi &lt; n.
+\end{aligned}$$
+<span class="ednote">[Ed.: Here $\xi \in (a, b)$ in the original $x$-variable (corresponding to $t \in (0, n)$).]</span></p>
+<p>Therefore,
+\[
+\int_a^b f(x)\,dx = (b - a) \sum_{i=0}^{n} K_i^{(n)} y_i + R_{n+1}(f).
+\]</p>
+<p><strong class="para-h">Note (H.W. Properties of Cotes Coefficients):</strong></p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $K_i^{(n)} = K_{n-i}^{(n)}, \qquad i = 0(1)n$.</li><li><strong>(ii)</strong> $\displaystyle\sum_{i=0}^{n} K_i^{(n)} = 1$.</li></ol>
+        </section><section id="trapezoidal-rule" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Trapezoidal Rule</span><a class="sec-link" href="#trapezoidal-rule" aria-label="Link to this section">#</a></h2>
+          <p>Putting $n = 1$ in the Newton's Cotes quadrature formula:
+\[
+\int_a^b f(x)\,dx = (b - a) \sum_{i=0}^{1} K_i^{(1)} y_i + R_2(f) \simeq (b - a) \sum_{i=0}^{1} K_i^{(1)} y_i.
+\]
+Calculating the Cotes coefficients:
+$$\begin{aligned}
+K_0^{(1)} &amp;= \frac{(-1)^{1-0}}{1 \cdot 0!\cdot 1!} \int_0^1 \frac{t(t-1)}{t}\,dt \\
+&amp;= -1 \int_0^1 (t - 1)\,dt \\
+&amp;= -1 \times \left(\frac{1}{2} - 1\right) = \frac{1}{2}.
+\end{aligned}$$
+Using $\sum_{i=0}^{1} K_i^{(1)} = 1$,
+\[
+K_1^{(1)} = 1 - \frac{1}{2} = \frac{1}{2}.
+\]</p>
+<p>Therefore,
+\[
+\int_a^b f(x)\,dx = (b - a)\left(\frac{1}{2}y_0 + \frac{1}{2}y_1\right) + R_2(f) = \frac{h}{2}(y_0 + y_1) + R_2(f).
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-integration-sem-v-cbcs_fig2.svg" alt="Figure 2 in Numerical Integration" width="358" height="242" loading="lazy" decoding="async"></figure></section><section id="proofs-of-properties-h-w" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Proofs of Properties (H.W.)</span><a class="sec-link" href="#proofs-of-properties-h-w" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">(i) Proof of $K_{n-i}^{(n)} = K_i^{(n)}$:</strong>
+$$\begin{aligned}
+K_{n-i}^{(n)} &amp;= \frac{(-1)^{n-(n-i)}}{n\,(n-i)!\,(n-n+i)!} \int_0^n \frac{t(t-1)\cdots(t-n)}{t-(n-i)}\,dt \\
+&amp;= \frac{(-1)^i}{n\,i!\,(n-i)!} \int_0^n \frac{t(t-1)\cdots(t-n)}{t - n + i}\,dt.
+\end{aligned}$$
+Put $n - t = u$, so $-dt = du$. When $t = 0$, $u = n$; when $t = n$, $u = 0$. Thus:
+$$\begin{aligned}
+K_{n-i}^{(n)} &amp;= \frac{(-1)^i(-1)^n}{n\,i!\,(n-i)!} \int_n^0 \frac{(n-u)(n-1-u)\cdots(-u)}{-(u-i)}\,(-du) \\
+&amp;= \frac{(-1)^i(-1)^n}{n\,i!\,(n-i)!} \int_n^0 \frac{(u-n)(u-(n-1))\cdots(u-1)\,u}{u-i}\,(-du) \\
+&amp;= \frac{(-1)^{n-i}(-1)^{2i}}{n\,i!\,(n-i)!} \int_0^n \frac{u(u-1)\cdots(u-n)}{u-i}\,du \\
+&amp;= \frac{(-1)^{n-i}}{n\,i!\,(n-i)!} \int_0^n \frac{t(t-1)\cdots(t-n)}{t-i}\,dt \\
+&amp;= K_i^{(n)}.
+\end{aligned}$$
+<span class="ednote">[Ed.: The factor $(-1)^{n+1}$ from flipping the $n+1$ factors in the numerator and $(-1)$ from $t-n+i = -(u-i)$ give $(-1)^n$; swapping limits absorbs $-du$.]</span></p>
+<p><strong class="para-h">(ii) Proof of $\displaystyle\sum_{i=0}^{n} K_i^{(n)} = 1$:</strong>
+We know that the Lagrange fundamental polynomials satisfy
+\[
+\sum_{i=0}^{n} L_i(x) = 1 \implies \sum_{i=0}^{n} \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)} = 1.
+\]
+Integrating both sides from $a$ to $b$:
+$$\begin{aligned}
+\int_a^b \sum_{i=0}^{n} \frac{\Omega(x)}{(x - x_i)\,\Omega'(x_i)}\,dx &amp;= \int_a^b dx \\
+\implies \sum_{i=0}^{n} H_i^{(n)} &amp;= \int_a^b dx = (b - a) \\
+\implies (b - a) \sum_{i=0}^{n} K_i^{(n)} &amp;= (b - a) \\
+\implies \sum_{i=0}^{n} K_i^{(n)} &amp;= 1.
+\end{aligned}$$</p>
+        </section><section id="error-estimate-for-trapezoidal-rule" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Error Estimate for Trapezoidal Rule</span><a class="sec-link" href="#error-estimate-for-trapezoidal-rule" aria-label="Link to this section">#</a></h3>
+          <p>\[
+R_2(f) = \int_a^b f(x)\,dx - \frac{h}{2}(y_0 + y_1).
+\]</p>
+<p><strong class="para-h">Assumptions:</strong></p>
+<ol class="note-list"><li>$f(x)$ and its first, second, and higher order derivatives are continuous in the interval $[x_0, x_0 + h]$.</li><li>The primitive of $f(x)$ exists; let $f(x) = \dfrac{d}{dx}F(x)$, where $F(x)$ is the primitive of $f(x)$.</li></ol>
+<p>Expanding by Taylor's theorem about $x_0$:
+$$\begin{aligned}
+R_2(f) &amp;= \int_{x_0}^{x_0+h} f(x)\,dx - \frac{h}{2}\bigl[f(x_0) + f(x_0+h)\bigr] \\
+&amp;= F(x_0+h) - F(x_0) - \frac{h}{2}\bigl[f(x_0) + f(x_0+h)\bigr] \\
+&amp;= \left\{F(x_0) + hF'(x_0) + \frac{h^2}{2!}F''(x_0) + \frac{h^3}{3!}F'''(x_0) + \cdots\right\} - F(x_0) \\
+&amp;\qquad - \frac{h}{2}\bigl[f(x_0) + f(x_0+h)\bigr] \\
+&amp;= \left\{hf(x_0) + \frac{h^2}{2!}f'(x_0) + \frac{h^3}{3!}f''(x_0) + \cdots\right\} \\
+&amp;\qquad - \frac{h}{2}\left[f(x_0) + f(x_0) + hf'(x_0) + \frac{h^2}{2!}f''(x_0) + \frac{h^3}{3!}f'''(x_0) + \cdots\right] \\
+&amp;= \left(\frac{h^3}{6} - \frac{h^3}{4}\right)f''(x_0) + \left(\frac{h^4}{24} - \frac{h^4}{12}\right)f'''(x_0) + \cdots \\
+&amp;= -\frac{h^3}{12}f''(x_0) - \frac{h^4}{24}f'''(x_0) + \cdots \\
+&amp;\simeq -\frac{h^3}{12}f''(x_0) \qquad \text{if } h \text{ is small.}
+\end{aligned}$$
+Since $f''(x)$ is assumed to be continuous in $[a, b]$ and $h = x_1 - x_0 = b - a$ is small, we get</p>
+<p>\[
+R_2(f) \simeq -\frac{h^3}{12}f''(\xi), \qquad x_0 &lt; \xi &lt; x_1.
+\]
+Therefore,
+\[
+\int_a^b f(x)\,dx = \frac{h}{2}(y_0 + y_1) - \frac{h^3}{12}f''(\xi), \qquad \text{where } x_0 &lt; \xi &lt; x_1.
+\]</p>
+        </section><section id="simpson-s-one-third-rule-parabolic-rule" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Simpson's One-Third Rule (Parabolic Rule)</span><a class="sec-link" href="#simpson-s-one-third-rule-parabolic-rule" aria-label="Link to this section">#</a></h2>
+          <p>From Newton's Cotes quadrature formula:
+\[
+\int_a^b f(x)\,dx = (b - a)\sum_{i=0}^{n} K_i^{(n)} y_i + R_{n+1}(f).
+\]
+Putting $n = 2$:
+\[
+\int_a^b f(x)\,dx = (b - a)\sum_{i=0}^{2} K_i^{(2)} y_i + R_3(f).
+\]
+Calculating the Cotes coefficients:
+$$\begin{aligned}
+K_0^{(2)} &amp;= \frac{(-1)^{2-0}}{2 \times 0! \times 2!} \int_0^2 \frac{t(t-1)(t-2)}{t}\,dt \\
+&amp;= \frac{1}{4} \int_0^2 (t^2 - 3t + 2)\,dt \\
+&amp;= \frac{1}{4}\left(\frac{8}{3} - 3 \times \frac{4}{2} + 2 \times 2\right) \\
+&amp;= \frac{1}{4} \times \left(\frac{8}{3} - 6 + 4\right) \\
+&amp;= \frac{1}{4}\left(\frac{8}{3} - 2\right) = \frac{1}{4} \times \frac{2}{3} = \frac{1}{6}.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+K_1^{(2)} &amp;= \frac{(-1)^{2-1}}{2 \times 1! \times 1!} \int_0^2 \frac{t(t-1)(t-2)}{(t-1)}\,dt \\
+&amp;= -\frac{1}{2}\left(\frac{t^3}{3} - 2 \times \frac{t^2}{2}\right)_0^2 \\
+&amp;= -\frac{1}{2}\left(\frac{8}{3} - 4\right) \\
+&amp;= -\frac{1}{2} \times \left(-\frac{4}{3}\right) \\
+&amp;= \frac{2}{3}.
+\end{aligned}$$
+Using $\sum_{i=0}^{2} K_i^{(2)} = 1$:
+$$\begin{aligned}
+K_2^{(2)} &amp;= 1 - \frac{2}{3} - \frac{1}{6} \\
+&amp;= 1 - \left(\frac{4 + 1}{6}\right) \\
+&amp;= 1 - \frac{5}{6} = \frac{1}{6}.
+\end{aligned}$$
+Therefore,
+\[
+\int_a^b f(x)\,dx = \frac{b - a}{6}\bigl[y_0 + 4y_1 + y_2\bigr] + R_3(f) = \frac{h}{3}(y_0 + 4y_1 + y_2) + R_3(f),
+\]
+where $h = \dfrac{b - a}{2}$.</p>
+        </section><section id="geometrical-interpretation-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Geometrical Interpretation</span><a class="sec-link" href="#geometrical-interpretation-2" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/numerical-integration-sem-v-cbcs_fig3.svg" alt="Figure 3 in Numerical Integration" width="354" height="219" loading="lazy" decoding="async"></figure><p>Consider the parabola
+\[
+y = a_0 + a_1 x + a_2 x^2.
+\]
+Put $x = x_0$: $\quad y_0 = a_0 + a_1 x_0 + a_2 x_0^2$.</p>
+<p>Put $x = x_1$: $\quad y_1 = a_0 + a_1 x_1 + a_2 x_1^2$.</p>
+<p>Put $x = x_2$: $\quad y_2 = a_0 + a_1 x_2 + a_2 x_2^2$.<span class="ednote">[Ed.: Original writes $a_2 x_2$ instead of $a_1 x_2$.]</span></p>
+<p>Using $x_1 = x_0 + h$ and $x_2 = x_0 + 2h$:
+$$\begin{aligned}
+\frac{h}{3}[y_0 + 4y_1 + y_2] &amp;= \frac{h}{3}\bigl[6a_0 + a_1(x_0 + 4x_1 + x_2) + a_2(x_0^2 + 4x_1^2 + x_2^2)\bigr] \\
+&amp;= h\left[2a_0 + 2a_1(x_0 + h) + a_2\left(2x_0^2 + 4x_0 h + \frac{8}{3}h^2\right)\right].
+\end{aligned}$$
+On the other hand, integrating directly:
+\begin{align*}
+\int_a^b f(x) dx &amp;= \int_{x_0}^{x_0+2h} (a_0 + a_1 x + a_2 x^2) dx \\
+&amp;= a_0(x_0 + 2h - x_0) + a_1\left[\frac{(x_0+2h)^2}{2} - \frac{x_0^2}{2}\right] \\
+&amp;  + a_2\left[\frac{(x_0+2h)^3}{3} - \frac{x_0^3}{3}\right] \\</p>
+<p>&amp;= a_0 \cdot 2h + a_1\bigl[2x_0 h + 2h^2\bigr] + \frac{a_2}{3}\bigl(3x_0^2 \cdot 2h + 3x_0 \cdot 4h^2 + 8h^3\bigr) \\
+&amp;= h\left[2a_0 + 2a_1(x_0 + h) + a_2\left(2x_0^2 + 4x_0 h + \frac{8h^2}{3}\right)\right].
+\end{align*}
+Thus Simpson's one-third rule gives the exact area under a parabola through the three points $(x_0, y_0), (x_1, y_1), (x_2, y_2)$.</p>
+        </section><section id="error-estimate-for-simpson-s-one-third-rule" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Error Estimate for Simpson's One-Third Rule</span><a class="sec-link" href="#error-estimate-for-simpson-s-one-third-rule" aria-label="Link to this section">#</a></h3>
+          <p>\begin{align*}
+R_3(f) &amp;= \int_{x_0}^{x_0+2h} f(x) dx - \frac{h}{3}\bigl[f(x_0) + 4f(x_0+h) + f(x_0+2h)\bigr] \\
+&amp;= F(x_0+2h) - F(x_0) - \frac{h}{3}\bigl[f(x_0) + 4f(x_0+h) + f(x_0+2h)\bigr] \\
+&amp;= \left{F(x_0) + 2hF'(x_0) + \frac{4h^2}{2!}F”(x_0) + \frac{8h^3}{3!}F”'(x_0) + \cdots\right} - F(x_0) \\
+&amp;  - \frac{h}{3}\bigl[f(x_0) + 4f(x_0+h) + f(x_0+2h)\bigr] \\</p>
+<p>&amp;= \left(2hf(x_0) + 2h^2f'(x_0) + \frac{8h^3}{6}f”(x_0) + \cdots\right) \\
+&amp;  - \frac{h}{3}\Bigg[f(x_0) + 4\left{f(x_0) + hf'(x_0) + \frac{h^2}{2!}f”(x_0) + \frac{h^3}{3!}f”'(x_0) + \cdots\right} \\
+&amp;   + \left{f(x_0) + 2hf'(x_0) + \frac{4h^2}{2!}f”(x_0) + \frac{8h^3}{3!}f”'(x_0) + \cdots\right}\Bigg].
+\end{align*}
+<span class="ednote">[Ed.: Original omits the coefficient $4$ before $f(x_0+h)$ in the first two lines before including it in the third line; scratch algebra is crossed out on page 14.]</span></p>
+<p>Simplifying terms up to $h^4$ (which all cancel out; the leading non-zero term is the $h^5$ term: $\left(\frac{32}{120} - \frac{1}{3}\left(\frac{4}{24} + \frac{16}{24}\right)\right)h^5 f^{(iv)}(x_0) = \left(\frac{4}{15} - \frac{5}{18}\right)h^5 f^{(iv)}(x_0) = -\frac{1}{90}h^5 f^{(iv)}(x_0)$), we obtain:
+\[
+R_3(f) \simeq -\frac{h^5}{90}f^{(iv)}(\xi), \qquad \text{where } a &lt; \xi &lt; b.
+\]
+\[
+\textbf{Degree of precision} \implies \mathbf{3}.
+\]</p>
+        </section><section id="weddle-s-rule" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Weddle's Rule</span><a class="sec-link" href="#weddle-s-rule" aria-label="Link to this section">#</a></h2>
+          <p>Newton's Cotes quadrature formula is given by
+\[
+\int_a^b f(x)\,dx = (b - a)\sum_{i=0}^{n} K_i^{(n)} y_i + R_{n+1}(f).
+\]
+Putting $n = 6$:
+\[
+\int_a^b f(x)\,dx = (b - a)\sum_{i=0}^{6} K_i^{(6)} y_i + R_7(f).
+\]
+The Cotes coefficients for $n = 6$ are:
+$$\begin{aligned}
+K_0^{(6)} &amp;= \frac{41}{840}, &amp; K_1^{(6)} &amp;= \frac{216}{840}, &amp; K_2^{(6)} &amp;= \frac{27}{840}, \\
+K_3^{(6)} &amp;= \frac{272}{840}, &amp; K_4^{(6)} &amp;= \frac{27}{840}, &amp; K_5^{(6)} &amp;= \frac{216}{840}, \\
+K_6^{(6)} &amp;= \frac{41}{840}.
+\end{aligned}$$</p>
+<p>Therefore, since $b - a = 6h$ (i.e., $h = \dfrac{b-a}{6}$):
+$$
+\int_a^b f(x)\,dx = \frac{h}{140}\bigl[41y_0 + 216y_1 + 27y_2 + 272y_3 + 27y_4 + 216y_5 + 41y_6\bigr] + R_7(f). \tag{1}
+$$</p>
+<p>Now,
+$$\begin{aligned}
+\Delta^6 y_0 &amp;= (E - 1)^6 y_0 \\
+&amp;= E^6 y_0 - 6E^5 y_0 + {}^{6}C_2 E^4 y_0 - {}^{6}C_3 E^3 y_0 + {}^{6}C_4 E^2 y_0 - {}^{6}C_5 E y_0 + y_0 \\
+&amp;= y_0 - 6y_1 + 15y_2 - 20y_3 + 15y_4 - 6y_5 + y_6.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $E^3 y_2$, $E^2 y_0$, and omits $E$ on ${}^6C_5 y_0$ before writing the correct expanded line $y_0 - 6y_1 + 15y_2 - 20y_3 + 15y_4 - 6y_5 + y_6$.]</span></p>
+<p>Adjusting $\dfrac{h}{140}\Delta^6 y_0$ in (1):
+$$\begin{aligned}
+\int_a^b f(x)\,dx &amp;= \frac{h}{140}\bigl[42y_0 + 210y_1 + 42y_2 + 252y_3 + 42y_4 + 210y_5 + 42y_6\bigr] + R_7(f) - \frac{h}{140}\Delta^6 y_0 \\
+&amp;= \frac{3h}{10}\bigl[y_0 + 5y_1 + y_2 + 6y_3 + y_4 + 5y_5 + y_6\bigr] + E_W.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $210y_0$ instead of $210y_1$ in the first bracket.]</span></p>
+        </section><section id="composite-rule" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Composite Rule</span><a class="sec-link" href="#composite-rule" aria-label="Link to this section">#</a></h2>
+          <figure class="note-fig"><img src="/notes/svg/numerical-integration-sem-v-cbcs_fig4.svg" alt="Figure 4 in Numerical Integration" width="222" height="45" loading="lazy" decoding="async"></figure><p>Partition the interval $[a, b]$ as
+\[
+a = a_0 &lt; a_1 &lt; a_2 &lt; \cdots &lt; a_{m-1} &lt; a_m = b,
+\]
+giving subintervals
+\[
+[a_{j-1}, a_j], \qquad j = 1, 2, \dots, m.
+\]
+We apply a quadrature formula separately to each of these subintervals and then add the results. The formula thus obtained is called the <strong>composite rule</strong> corresponding to that quadrature formula.</p>
+        </section><section id="composite-trapezoidal-rule" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Composite Trapezoidal Rule</span><a class="sec-link" href="#composite-trapezoidal-rule" aria-label="Link to this section">#</a></h3>
+          <p>Let
+\[
+a = x_0 &lt; x_1 &lt; x_2 &lt; \cdots &lt; x_n = b, \qquad x_i = x_0 + ih, \quad h &gt; 0, \quad i = 0, 1, \dots, n.
+\]
+Applying the trapezoidal rule in each of $[x_i, x_{i+1}]$, $i = 0, 1, 2, \dots, n - 1$:
+\begin{align*}
+I_T^C = \int_a^b f(x) dx &amp;= \int_{x_0}^{x_n} f(x) dx \\</p>
+<p>&amp;= \int_{x_0}^{x_1} f(x) dx + \int_{x_1}^{x_2} f(x) dx + \cdots + \int_{x_{n-1}}^{x_n} f(x) dx \\
+I_T^C &amp;\simeq \frac{h}{2}[y_0 + y_1] + \frac{h}{2}[y_1 + y_2] + \cdots + \frac{h}{2}[y_{n-1} + y_n] \\
+&amp;= \frac{h}{2}\bigl[(y_0 + y_n) + 2(y_1 + y_2 + \cdots + y_{n-1})\bigr] \\
+&amp;= \frac{h}{2}\bigl[(sum of 1st and last ordinates) + 2 \times (sum of all other ordinates)\bigr].
+\end{align*}</p>
+<h4 class="note-h4">Geometrical Interpretation</h4>
+<figure class="note-fig"><img src="/notes/svg/numerical-integration-sem-v-cbcs_fig5.svg" alt="Figure 5 in Numerical Integration" width="382" height="257" loading="lazy" decoding="async"></figure><p>\[
+\int_a^b f(x)\,dx \simeq \text{Sum of areas of the trapeziums.}
+\]</p>
+        </section><section id="composite-simpson-s-rule" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Composite Simpson's Rule</span><a class="sec-link" href="#composite-simpson-s-rule" aria-label="Link to this section">#</a></h3>
+          <p>On the interval $[a, b]$, we choose $n = 2m$ (say), i.e., an even number of subintervals.</p>
+<figure class="note-fig"><img src="/notes/svg/numerical-integration-sem-v-cbcs_fig6.svg" alt="Figure 6 in Numerical Integration" width="315" height="98" loading="lazy" decoding="async"></figure><p>$$\begin{aligned}
+I_S^C = \int_a^b f(x)\,dx &amp;= \int_{x_0}^{x_{2m}} f(x)\,dx \\
+&amp;= \int_{x_0}^{x_2} f(x)\,dx + \int_{x_2}^{x_4} f(x)\,dx + \cdots + \int_{x_{2m-2}}^{x_{2m}} f(x)\,dx \\
+&amp;\simeq \frac{h}{3}(y_0 + 4y_1 + y_2) + \frac{h}{3}(y_2 + 4y_3 + y_4) + \cdots + \frac{h}{3}(y_{2m-2} + 4y_{2m-1} + y_{2m}) \\
+&amp;= \frac{h}{3}\bigl[(y_0 + y_n) + 4(y_1 + y_3 + \cdots + y_{n-1}) + 2(y_2 + y_4 + \cdots + y_{n-2})\bigr].
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $y_{2m-1} + 4y_{2m-1} + y_{2m}$ instead of $y_{2m-2} + 4y_{2m-1} + y_{2m}$ in the last term.]</span></p>
+        </section><section id="composite-weddle-s-rule-homework" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Composite Weddle's Rule (Homework)</span><a class="sec-link" href="#composite-weddle-s-rule-homework" aria-label="Link to this section">#</a></h3>
+          <p>Partition $[a, b]$ into $n = 6m$ equal subintervals, grouped into blocks of 6:
+\[
+[x_0, x_6], \quad [x_6, x_{12}], \quad \dots, \quad [x_{6m-6}, x_{6m}].
+\]</p>
+<p>$$\begin{aligned}
+I_W^C = \int_a^b f(x)\,dx &amp;= \int_{x_0}^{x_{6m}} f(x)\,dx \\
+&amp;= \int_{x_0}^{x_6} f(x)\,dx + \int_{x_6}^{x_{12}} f(x)\,dx + \cdots + \int_{x_{6m-6}}^{x_{6m}} f(x)\,dx \\
+&amp;\simeq \frac{3h}{10}\bigl(y_0 + 5y_1 + y_2 + 6y_3 + y_4 + 5y_5 + y_6\bigr) \\
+&amp;\quad + \frac{3h}{10}\bigl(y_6 + 5y_7 + y_8 + 6y_9 + y_{10} + 5y_{11} + y_{12}\bigr) \\
+&amp;\quad + \cdots \\
+&amp;\quad + \frac{3h}{10}\bigl(y_{n-6} + 5y_{n-5} + y_{n-4} + 6y_{n-3} + y_{n-2} + 5y_{n-1} + y_n\bigr) \\
+&amp;= \frac{3h}{10}\Bigl[(y_0 + y_n) + 5\bigl(y_1 + y_5 + y_7 + y_{11} + \cdots + y_{n-5} + y_{n-1}\bigr) \\
+&amp;\qquad + \bigl(y_2 + y_4 + y_8 + y_{10} + y_{14} + y_{16} + \cdots + y_{n-4} + y_{n-2}\bigr) \\
+&amp;\qquad + 6\bigl(y_3 + y_9 + y_{15} + \cdots + y_{n-3}\bigr) \\
+&amp;\qquad + 2\bigl(y_6 + y_{12} + \cdots + y_{n-6}\bigr)\Bigr].
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $y_{18}$ instead of $y_{16}$ in the coefficient-$1$ group (since $18$ is a multiple of $6$ and belongs in the coefficient-$2$ group).]</span></p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

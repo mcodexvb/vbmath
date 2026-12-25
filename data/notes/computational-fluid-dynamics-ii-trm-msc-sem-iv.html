@@ -1,0 +1,1326 @@
+<section id="boundary-layer-theory" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Boundary Layer Theory</span><a class="sec-link" href="#boundary-layer-theory" aria-label="Link to this section">#</a></h2>
+          
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Section</strong></th><th><strong>Source Notebook Pages (102-page Scan)</strong></th></tr><tr><td>1. Boundary Layer Theory (Prandtl, Blasius, Wedge, Jet)</td><td>pp. 65–72, 1–4, 52–59</td></tr><tr><td>2. 2D Navier–Stokes \</td><td>MAC Staggered Grid Method</td><td>pp. 9–17, 20–21</td></tr><tr><td>3. Stream-Function Vorticity Approach \</td><td>Wall BCs</td><td>pp. 5–6, 18–19, 80–85, 94–95</td></tr><tr><td>4. Grid Generation \</td><td>Strong Conservation Form</td><td>pp. 7–8, 86–93</td></tr><tr><td>5. Time-Marching Schemes for 2D Unsteady Euler Eqns.</td><td>pp. 32–40</td></tr><tr><td>6. Higher-Order Compact (HOC) Finite Difference Schemes</td><td>pp. 22–31, 41–51, 60–64, 73–79</td></tr><tr><td>7. Turbulent Flow \</td><td>Incompressible RANS Equations</td><td>pp. 96–102</td></tr></table></div>
+
+<p>
+ <strong>Editorial Note on Organization.</strong> The original 102-page handwritten scan contains several out-of-order and duplicate pages from the same notebook (e.g., backward-facing step on pp. 5 &amp; 85; strong conservation form in $(\xi,\eta)$ on pp. 7–8 &amp; 91–92; variable-coefficient HOC on pp. 22 &amp; 48; corner BCs and Gauss–Seidel example on pp. 29 &amp; 62; wall BCs on pp. 60 &amp; 79; stream-function vorticity and pressure Poisson derivations on pp. 80–81 &amp; 94–95). These have been organized chronologically and logically into seven non-redundant sections while preserving every unique derivation, step, worked example, and diagram.</p>
+        </section><section id="2d-prandtl-boundary-layer-equations-order-of-magnitude-approach" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">2D Prandtl Boundary Layer Equations (Order-of-Magnitude Approach)</span><a class="sec-link" href="#2d-prandtl-boundary-layer-equations-order-of-magnitude-approach" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 16.03.2021; scan pp. 65–67.)</em></p>
+<p>For simplicity we first derive the boundary layer equations for the flow over a semi-infinite flat plate. We take rectangular Cartesian coordinates $(x,y)$ with $x$ measured in the direction of the plane of the plate and $y$ measured normal to the plate. Let $U(x,t)$ be the velocity in the main stream just outside the boundary layer.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig1.svg" alt="Boundary layer development over a semi-infinite flat plate (cf. p. 65)." width="385" height="161" loading="lazy" decoding="async"><figcaption>Boundary layer development over a semi-infinite flat plate (cf. p. 65).</figcaption></figure>
+
+<p>The two-dimensional incompressible Navier–Stokes equations without body forces are
+$$\begin{aligned}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}
+  &amp;= -\frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right), \\
+  \frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}
+  &amp;= -\frac{1}{\rho}\frac{\partial p}{\partial y} + \nu\left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}\right), 
+\end{aligned}$$
+together with the continuity equation
+$$
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0. 
+$$
+The boundary conditions are
+\[
+  u = 0,\quad v = 0 \quad \text{at } y = 0; \qquad u = U(x,t) \quad \text{as } y \to \infty.
+\]</p>
+<p>Let us assign orders of magnitude (in dimensionless form):
+\[
+  O(u) = 1, \qquad O(x) = 1, \qquad O(y) = \delta \ll 1, \qquad O(t) = 1.
+\]
+From the continuity equation <span class="eqref">(cont bl)</span>,
+\[
+  O\!\left(\frac{\partial u}{\partial x}\right) = O\!\left(\frac{1}{1}\right) = 1, \qquad
+  O\!\left(\frac{\partial v}{\partial y}\right) = \frac{O(v)}{O(y)} = \frac{O(v)}{\delta}.
+\]
+Since $\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0$, we must have $O\!\left(\frac{\partial u}{\partial x}\right) = O\!\left(\frac{\partial v}{\partial y}\right)$, i.e.,
+\[
+  1 = \frac{O(v)}{\delta} \implies \boxed{O(v) = \delta}.
+\]</p>
+<p>Next, we estimate the orders of the derivatives in the $x$-momentum equation <span class="eqref">(ns bl x)</span>:
+\[
+  O\!\left(\frac{\partial u}{\partial t}\right) = 1, \qquad
+  O\!\left(\frac{\partial u}{\partial x}\right) = 1, \qquad
+  O\!\left(\frac{\partial u}{\partial y}\right) = \frac{1}{\delta}, \qquad
+  O\!\left(\frac{\partial^2 u}{\partial x^2}\right) = 1, \qquad
+  O\!\left(\frac{\partial^2 u}{\partial y^2}\right) = \frac{1}{\delta^2}.
+\]
+Comparing orders term by term in <span class="eqref">(ns bl x)</span>:
+\[
+  \underbrace{\frac{\partial u}{\partial t}}_{1}
+  + \underbrace{u\frac{\partial u}{\partial x}}_{1\cdot 1}
+  + \underbrace{v\frac{\partial u}{\partial y}}_{\delta\cdot \frac{1}{\delta}}
+  = -\frac{1}{\rho}\frac{\partial p}{\partial x}
+  + \nu\Bigl(\underbrace{\frac{\partial^2 u}{\partial x^2}}_{1}
+  + \underbrace{\frac{\partial^2 u}{\partial y^2}}_{\frac{1}{\delta^2}}\Bigr).
+\]
+Within the boundary layer, the viscous force is taken to be of the same order as the inertial force:
+\[
+  O\!\left(\frac{\nu}{\delta^2}\right) = 1 \implies O(\delta) = \sqrt{\nu} = \sqrt{\frac{\mu}{\rho}}.
+\]
+Hence, the smaller the viscosity of the fluid, the thinner the boundary layer.</p>
+<p>In the $y$-momentum equation <span class="eqref">(ns bl y)</span>, the orders of magnitude are:
+\[
+  \underbrace{\frac{\partial v}{\partial t}}_{\delta}
+  + \underbrace{u\frac{\partial v}{\partial x}}_{1\cdot\delta}
+  + \underbrace{v\frac{\partial v}{\partial y}}_{\delta\cdot\frac{\delta}{\delta}}
+  = -\frac{1}{\rho}\frac{\partial p}{\partial y}
+  + \underbrace{\nu}_{\delta^2}\Bigl(\underbrace{\frac{\partial^2 v}{\partial x^2}}_{\delta}
+  + \underbrace{\frac{\partial^2 v}{\partial y^2}}_{\frac{1}{\delta}}\Bigr).
+\]
+Neglecting terms of order $\delta$ and smaller than $\delta$, we obtain <strong>Prandtl's boundary layer equations</strong>:
+$$\begin{aligned}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}
+  &amp;= -\frac{1}{\rho}\frac{\partial p}{\partial x} + \nu\frac{\partial^2 u}{\partial y^2}, \\
+  0 &amp;= -\frac{1}{\rho}\frac{\partial p}{\partial y}, \\
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &amp;= 0.
+\end{aligned}$$
+Since $\partial p/\partial y = 0$, the pressure is constant across the boundary layer and equals the free-stream pressure. At the outer edge of the boundary layer ($u = U(x,t)$), the $x$-momentum equation reduces to
+\[
+  \frac{\partial U}{\partial t} + U\frac{\partial U}{\partial x} = -\frac{1}{\rho}\frac{\partial p}{\partial x}.
+\]
+Substituting this back gives the final form of Prandtl's boundary layer equations:
+\[\boxed{
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}
+  = \frac{\partial U}{\partial t} + U\frac{\partial U}{\partial x} + \nu\frac{\partial^2 u}{\partial y^2},
+   
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0.
+}\]</p>
+        </section><section id="boundary-layer-flow-over-a-flat-plate-blasius-t-opfer-solution" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Boundary Layer Flow over a Flat Plate (Blasius–T\"opfer Solution)</span><a class="sec-link" href="#boundary-layer-flow-over-a-flat-plate-blasius-t-opfer-solution" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Scan pp. 68–72.)</em></p>
+<p>Consider a thin infinite flat plate submerged in steady, incompressible, plane parallel flow with undisturbed free-stream velocity $U = \text{constant}$. The origin is at the leading edge, with $x$ along the plate and $y$ normal to it. Since $U$ is constant, $\frac{dU}{dx} = 0 \implies \frac{dp}{dx} = 0$. The steady Prandtl equations reduce to
+$$\begin{aligned}
+  u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &amp;= \nu\frac{\partial^2 u}{\partial y^2}, \\
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &amp;= 0, 
+\end{aligned}$$
+with boundary conditions
+\[
+  u = v = 0 \quad \text{at } y = 0; \qquad u = U \quad \text{as } y \to \infty.
+\]</p>
+<p><strong class="para-h">Similarity variable.</strong>
+From dimensional balance $\left[\frac{\partial u}{\partial t}\right] = \left[\nu\frac{\partial^2 u}{\partial y^2}\right]$, we get $\frac{L}{t^2} = [\nu]\frac{L}{tL^2} \implies [\nu] = \frac{L^2}{t}$. With time scale $t \sim \frac{x}{U}$, the boundary layer thickness scales as
+\[
+  \delta = \sqrt{\frac{\nu x}{U}}.
+\]
+Define the similarity variable
+\[
+  \eta = \frac{y}{\delta} = y\sqrt{\frac{U}{\nu x}} = \sqrt{\frac{U}{\nu}}\,y x^{-1/2},
+  \qquad \text{so that } \frac{\partial\eta}{\partial x} = -\frac{1}{2}\frac{\eta}{x},\quad \frac{\partial\eta}{\partial y} = \frac{1}{\delta} = \sqrt{\frac{U}{\nu x}}.
+\]
+Let the velocity component $u$ take the similarity form $u = U f'(\eta)$. From continuity,
+\[
+  \frac{\partial v}{\partial y} = -\frac{\partial u}{\partial x} = -U f''(\eta)\!\left(-\frac{1}{2}\frac{\eta}{x}\right) = \frac{U}{2}\frac{\eta}{x}f''(\eta).
+\]
+Using $\frac{\partial v}{\partial y} = \frac{\partial v}{\partial\eta}\frac{\partial\eta}{\partial y} = \frac{1}{\delta}\frac{\partial v}{\partial\eta}$, we obtain
+\[
+  \frac{\partial v}{\partial\eta} = \frac{U}{2}\frac{\eta}{x}\delta f''(\eta) = \frac{1}{2}\sqrt{\frac{U\nu}{x}}\,\eta f''(\eta).
+\]
+Integrating with respect to $\eta$ (with $v=0$ at $\eta=0$, taking $f(0)=0$) gives
+\[
+  v = \frac{1}{2}\sqrt{\frac{U\nu}{x}}\,(\eta f' - f).
+\]
+Computing the remaining derivatives of $u$:
+\[
+  \frac{\partial u}{\partial x} = -\frac{U}{2}\frac{\eta}{x} f''(\eta), \qquad
+  \frac{\partial u}{\partial y} = U\sqrt{\frac{U}{\nu x}}\,f''(\eta), \qquad
+  \frac{\partial^2 u}{\partial y^2} = \frac{U^2}{\nu x}\,f'''(\eta).
+\]
+Substituting into <span class="eqref">(blasius mom)</span>:
+\[
+  U f'(\eta)\!\left(-\frac{U}{2}\frac{\eta}{x}f''(\eta)\right)
+  + \frac{1}{2}\sqrt{\frac{U\nu}{x}}(\eta f' - f) U\sqrt{\frac{U}{\nu x}} f''(\eta)
+  = \nu\frac{U^2}{\nu x} f'''(\eta).
+\]
+Dividing through by $U^2/x$ and canceling $-\frac{1}{2}\eta f'f'' + \frac{1}{2}\eta f'f''$, we obtain the <strong>Blasius equation</strong>:
+\[\boxed{\begin{aligned}
+  2f”' + f f” = 0,
+\end{aligned}}\]
+subject to the boundary conditions:
+\[
+  f(0) = 0, \qquad f'(0) = 0, \qquad f'(\infty) = 1.
+\]</p>
+<p><strong class="para-h">Power series solution near $\eta = 0$.</strong>
+Assume a power series expansion
+$$\begin{aligned}
+  f(\eta)   &amp;= A_0 + A_1\eta + \frac{A_2}{2!}\eta^2 + \frac{A_3}{3!}\eta^3 + \frac{A_4}{4!}\eta^4 + \frac{A_5}{5!}\eta^5 + \cdots, \\
+  f'(\eta)  &amp;= A_1 + A_2\eta + \frac{A_3}{2!}\eta^2 + \frac{A_4}{3!}\eta^3 + \cdots, \\
+  f''(\eta) &amp;= A_2 + A_3\eta + \frac{A_4}{2!}\eta^2 + \frac{A_5}{3!}\eta^3 + \cdots, \\
+  f'''(\eta)&amp;= A_3 + A_4\eta + \frac{A_5}{2!}\eta^2 + \frac{A_6}{3!}\eta^3 + \cdots.
+\end{aligned}$$
+From $f(0) = 0$ and $f'(0) = 0$, we immediately have $A_0 = 0$ and $A_1 = 0$. Substituting into $2f''' + ff'' = 0$:
+$$\begin{aligned}
+  2\!\left(A_3 + A_4\eta + \frac{A_5}{2!}\eta^2 + \frac{A_6}{3!}\eta^3 + \cdots\right)
+  + \left(\frac{A_2}{2!}\eta^2 + \frac{A_3}{3!}\eta^3 + \cdots\right)\!\left(A_2 + A_3\eta + \frac{A_4}{2!}\eta^2 + \frac{A_5}{3!}\eta^3 + \cdots\right) = 0.
+\end{aligned}$$
+Collecting coefficients of powers of $\eta$ and equating each to zero:
+$$\begin{aligned}
+  \eta^0:\quad &amp; 2A_3 = 0 \implies A_3 = 0, \\
+  \eta^1:\quad &amp; 2A_4 = 0 \implies A_4 = 0, \\
+  \eta^2:\quad &amp; \frac{1}{2!}\bigl(2A_5 + A_2^2\bigr) = 0 \implies A_5 = -\frac{A_2^2}{2}, \\
+  \eta^3:\quad &amp; \frac{1}{3!}\bigl(2A_6 + 4A_2 A_3\bigr) = 0 \implies A_6 = 0, \\
+  \eta^4:\quad &amp; \frac{1}{4!}\bigl(2A_7 + 6A_2 A_4 + \cdots\bigr) = 0 \implies A_7 = 0, \\
+  \eta^5:\quad &amp; \frac{2A_8}{5!} + \frac{A_5 A_2}{5!} + \frac{A_2 A_5}{2!\,3!} = 0 \implies 2A_8 + 11 A_2 A_5 = 0 \implies A_8 = -\frac{11 A_2 A_5}{2} = \frac{11 A_2^3}{4}.
+\end{aligned}$$
+(Note: On scan p. 71, the sign of $A_8$ is written correctly as $+\frac{11 A_2^3}{4}$, while the following copied series line contains a stray minus sign; it is corrected here to $+$.) Thus
+$$\begin{aligned}
+  f(\eta) &amp;= \frac{A_2}{2!}\eta^2 - \frac{1}{2}\frac{A_2^2}{5!}\eta^5 + \frac{11}{4}\frac{A_2^3}{8!}\eta^8 - \cdots \\
+          &amp;= A_2^{1/3}\left[\frac{(A_2^{1/3}\eta)^2}{2!} - \frac{1}{2}\frac{(A_2^{1/3}\eta)^5}{5!} + \frac{11}{4}\frac{(A_2^{1/3}\eta)^8}{8!} - \cdots\right].
+\end{aligned}$$
+Let $\xi = A_2^{1/3}\eta$ and $f(\eta) = A_2^{1/3} F(\xi)$. Then $F(\xi)$ satisfies the same ODE $2F''' + F F'' = 0$ with $F(0)=0$, $F'(0)=0$, $F''(0)=1$. Differentiating,
+\[
+  f'(\eta) = A_2^{2/3} F'(\xi).
+\]
+Imposing $f'(\infty) = 1$ gives $A_2^{2/3} F'(\infty) = 1$, i.e.,
+\[
+  A_2 = \left[\frac{1}{F'(\infty)}\right]^{3/2}.
+\]
+Numerical integration yields $A_2 = f''(0) \approx 0.332$.</p>
+<p><strong class="para-h">Wall shear stress, skin friction, and total drag.</strong>
+The shearing stress at the plate ($y=0$) is
+\[
+  \tau_0 = \mu\left.\frac{\partial u}{\partial y}\right|_{y=0}
+  = \mu U \sqrt{\frac{U}{\nu x}}\,f''(0)
+  = \nu\rho\,\frac{U^{3/2}}{\nu^{1/2} x^{1/2}}\,f''(0)
+  = \sqrt{\frac{\nu}{x}}\,\rho U^{3/2} f''(0).
+\]
+Introducing the local Reynolds number $Re_x = \frac{Ux}{\nu}$ (so $\frac{\nu}{x} = \frac{U}{Re_x}$),
+\[
+  \tau_0 = \frac{0.332\,\rho U^2}{\sqrt{Re_x}}.
+\]
+The local coefficient of friction (skin-friction coefficient) is
+\[
+  C_f = \frac{\tau_0}{\frac{1}{2}\rho U^2} = \frac{0.664}{\sqrt{Re_x}}.
+\]
+For a flat plate of length $l$ and breadth $b$ (planform area $A = lb$, one side), the total drag is
+\[
+  D = \int_0^l b\,\tau_0\,dx
+    = b \int_0^l 0.332\,\rho U^2 \sqrt{\frac{\nu}{Ux}}\,dx
+    = \frac{0.664\,\rho U^2 b l}{\sqrt{Re_l}},
+\]
+where $Re_l = \frac{Ul}{\nu}$. The drag coefficient is
+\[
+  C_D = \frac{D}{\frac{1}{2}\rho U^2 A} = \frac{1.328}{\sqrt{Re_l}}.
+\]</p>
+        </section><section id="boundary-layer-flow-over-a-wedge-falkner-skan-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Boundary Layer Flow over a Wedge (Falkner–Skan Equation)</span><a class="sec-link" href="#boundary-layer-flow-over-a-wedge-falkner-skan-equation" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 19.03.2021; scan pp. 1–4.)</em></p>
+<p>Consider the flow around a wedge submerged in a fluid of very small viscosity. At the leading stagnation point $O$, the boundary layer thickness is zero and grows slowly towards the rear of the wedge. Within the thin boundary layer of thickness $\delta$, a large velocity gradient exists. Choosing the $x$-axis along the wedge wall and the $y$-axis perpendicular to it, the steady Prandtl boundary layer equations are
+$$\begin{aligned}
+  u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} &amp;= -\frac{1}{\rho}\frac{dp}{dx} + \nu\frac{\partial^2 u}{\partial y^2}, \\
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &amp;= 0.
+\end{aligned}$$
+At the outer edge $y\to\delta$, $u \to U(x)$, so $U\frac{dU}{dx} = -\frac{1}{\rho}\frac{dp}{dx}$. Thus
+$$
+  u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = U\frac{dU}{dx} + \nu\frac{\partial^2 u}{\partial y^2},
+  
+$$
+with boundary conditions $u = v = 0$ on $y=0$, and $u = U(x)$ as $y\to\infty$.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig2.svg" alt="Boundary layer flow over a wedge with external potential velocity U(x) = U_1 x^m (cf. p. 1)." width="348" height="169" loading="lazy" decoding="async"><figcaption>Boundary layer flow over a wedge with external potential velocity $U(x) = U_1 x^m$ (cf. p. 1).</figcaption></figure>
+
+<p>For potential flow past a wedge, the outer velocity is given by a power law:
+\[
+  U(x) = U_1 x^m \qquad (U_1 = \text{const.}), \qquad \frac{dU}{dx} = m\frac{U}{x}.
+\]
+The boundary layer thickness scales as $\delta = \sqrt{\frac{\nu x}{U}} = \sqrt{\frac{\nu}{U_1}}\,x^{\frac{1-m}{2}}$. Introduce the similarity variable
+\[
+  \eta = \frac{y}{\delta} = y\sqrt{\frac{U}{\nu x}} = \sqrt{\frac{U_1}{\nu}}\,x^{\frac{m-1}{2}} y,
+\]
+and set $u = U f'(\eta)$. From continuity,
+\[
+  \frac{\partial v}{\partial y} = -\frac{\partial u}{\partial x}
+  = -U f''(\eta)\frac{m-1}{2}\eta x^{-1} - m U x^{-1} f'(\eta).
+\]
+Multiplying by $\delta = \sqrt{\frac{\nu}{U_1}}\,x^{\frac{1-m}{2}}$ gives
+\[
+  \frac{\partial v}{\partial\eta}
+  = -\frac{m-1}{2}\sqrt{\frac{U\nu}{x}}\,\eta f''(\eta) - m\sqrt{\frac{U\nu}{x}}\,f'(\eta).
+\]
+Integrating with respect to $\eta$ (using $\int\eta f''\,d\eta = \eta f' - f$ and $f(0)=0$) yields
+\[
+  v = -\frac{m-1}{2}\sqrt{\frac{U\nu}{x}}\,(\eta f' - f) - m\sqrt{\frac{U\nu}{x}}\,f
+    = -\sqrt{\frac{U\nu}{x}}\!\left(\frac{m-1}{2}\eta f' + \frac{m+1}{2}f\right).
+\]
+Substituting $u$, $v$, and their derivatives into <span class="eqref">(wedge mom)</span>:
+$$\begin{aligned}
+  \frac{m U^2}{x} f'^2
+  + \frac{m-1}{2}\frac{U^2}{x}\eta f' f''
+  - \frac{U^2}{x}\!\left(\frac{m-1}{2}\eta f' + \frac{m+1}{2}f\right) f''
+  = \frac{m U^2}{x} + \frac{U^2}{x} f'''.
+\end{aligned}$$
+Simplifying (the $\eta f' f''$ terms cancel) and dividing by $U^2/x$:
+\[
+  f''' + \frac{m+1}{2} f f'' - m(f'^2 - 1) = 0.
+\]
+Rescaling via $\xi = c\eta$ and $f(\eta) = F(\xi)/c$ gives
+\[
+  f'(\eta) = F'(\xi), \qquad f''(\eta) = c F''(\xi), \qquad f'''(\eta) = c^2 F'''(\xi).
+\]
+Choosing $c = \sqrt{\frac{m+1}{2}}$ yields the canonical <strong>Falkner–Skan equation</strong>:
+\[\boxed{\begin{aligned}
+  F”' + F F” - \frac{2m}{m+1}\bigl(F'^2 - 1\bigr) = 0,
+\end{aligned}}\]
+with boundary conditions
+\[
+  F(0) = 0, \qquad F'(0) = 0, \qquad F'(\infty) = 1.
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> In scan pp. 2–4, the handwritten algebra briefly wrote $\frac{m-1}{2}$ in place of $\frac{m+1}{2}$ when combining the two terms of $v$, producing $\frac{2}{m-1}f''' - ff'' - \frac{2m}{m-1}(f'^2-1)=0$ on p. 3, before arriving at the standard boxed Falkner–Skan equation with $\frac{2m}{m+1}$ on p. 4 (marked “??” in the margin). Both steps are reconciled cleanly above.</div>
+<p><strong class="para-h">Reduction to a first-order system and shooting / secant method.</strong>
+To solve the third-order boundary value problem numerically, introduce $Y = F'$ and $Z = F''$:
+$$\begin{aligned}
+  F' &amp;= Y = f_1(F, Y, Z), \\
+  Y' &amp;= Z = f_2(F, Y, Z), \\
+  Z' &amp;= -F Z + \frac{2m}{m+1}(Y^2 - 1) = f_3(F, Y, Z),
+\end{aligned}$$
+with initial conditions $F(0)=0$, $Y(0)=0$, and an unknown initial guess $Z(0) = \beta$. The value of $\beta$ is iterated so that $Y(\infty) - 1 = 0$ using Newton–Raphson or the secant method:
+\[
+  x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+  \qquad\text{or}\qquad
+  x_{n+1} = x_n - \frac{f(x_n)}{\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}}.
+\]
+(Note: The notes also recall linear superposition for a linear 3rd-order ODE $F''' + F'' + F' = 0$: if $F_1, F_2$ are solutions, then $C_1 F_1 + C_2 F_2$ is also a solution; this does not apply directly to the nonlinear Falkner–Skan equation.)</p>
+        </section><section id="plane-free-jet-two-dimensional-slit-jet" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Plane Free Jet (Two-Dimensional Slit Jet)</span><a class="sec-link" href="#plane-free-jet-two-dimensional-slit-jet" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture dates: 26.03.2021 &amp; 27.03.2021; scan pp. 52–59.)</em></p>
+<p>Consider the flow of an incompressible fluid passing through a narrow slit $O$ in a wall $AB$ and mixing with the surrounding fluid at rest.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig3.svg" alt="Two-dimensional plane free jet issuing from a slit O into quiescent fluid (cf. p. 52)." width="331" height="246" loading="lazy" decoding="async"><figcaption>Two-dimensional plane free jet issuing from a slit $O$ into quiescent fluid (cf. p. 52).</figcaption></figure>
+
+<p>Since the surrounding fluid is at constant pressure, $\frac{dp}{dx} = 0$, and the steady boundary layer equations are
+$$
+  u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \nu\frac{\partial^2 u}{\partial y^2},
+  \qquad
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0.
+  
+$$
+Adding $u\left(\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y}\right) = 0$ to the momentum equation gives the conservative form:
+\[
+  \rho\frac{\partial u^2}{\partial x} + \rho\frac{\partial (uv)}{\partial y} = \mu\frac{\partial^2 u}{\partial y^2}.
+\]
+Integrating with respect to $y$ from $-\infty$ to $\infty$:
+\[
+  \int_{-\infty}^{\infty} \rho\frac{\partial u^2}{\partial x}\,dy + \rho\bigl[uv\bigr]_{-\infty}^{\infty} = \mu\left.\frac{\partial u}{\partial y}\right|_{-\infty}^{\infty}.
+\]
+By symmetry and far-field boundary conditions,
+\[
+  \left.\frac{\partial u}{\partial y}\right|_{y=0} = 0, \qquad \left.v\right|_{y=0} = 0, \qquad
+  u = 0,\quad \frac{\partial u}{\partial y} = 0 \quad \text{as } y \to \pm\infty.
+\]
+Hence the momentum flux per unit height is conserved along the jet:
+$$
+  \rho\frac{d}{dx}\int_{-\infty}^{\infty} u^2\,dy = 0
+  \implies \rho\int_{-\infty}^{\infty} u^2\,dy = J_0 = \text{constant}.
+  
+$$</p>
+<p><strong class="para-h">Similarity transformation.</strong>
+Assume $u = A x^{p-q} f'(\eta)$ with $\eta = y x^{-q}$. From continuity,
+\[
+  \frac{\partial v}{\partial y} = -\frac{\partial u}{\partial x}
+  = -(p-q) A x^{p-q-1} f'(\eta) + q A x^{p-q-1} \eta f''(\eta).
+\]
+Multiplying by $x^q$ gives $\frac{\partial v}{\partial\eta} = -(p-q) A x^{p-1} f'(\eta) + q A x^{p-1} \eta f''(\eta)$. Integrating w.r.t. $\eta$ (using $f(0)=0$) yields
+\[
+  v = -(p-q) A x^{p-1} f + q A x^{p-1}(\eta f' - f) = -p A x^{p-1} f + q A x^{p-1}\eta f'.
+\]
+Substituting $u$ and $v$ into <span class="eqref">(jet bl)</span>:
+\[
+  A x^{p+q-1}\bigl[(p-q)f'^2 - p f f''\bigr] = \nu f'''
+  \implies \frac{A}{\nu} x^{p+q-1}\bigl[(p-q)f'^2 - p f f''\bigr] = f'''.
+\]
+For similarity (free of $x$), we require $p + q - 1 = 0$.
+Substituting $u$ into the momentum invariant <span class="eqref">(jet momentum inv)</span> (with $dy = x^q\,d\eta$):
+\[
+  \rho A^2 x^{2p-q}\int_{-\infty}^{\infty} f'^2\,d\eta = J_0.
+\]
+For this to be independent of $x$, we require $2p - q = 0$. Solving the linear system:
+\[
+  p = 1 - q,\quad 2(1-q)-q = 0 \implies q = \frac{2}{3}, \qquad p = \frac{1}{3}.
+\]
+Thus $p - q = -\frac{1}{3}$, and the ODE becomes
+\[
+  \frac{A}{3\nu}\bigl(f'^2 + f f''\bigr) + f''' = 0.
+\]
+Without loss of generality set $\frac{A}{3\nu} = 1$, i.e., $A = 3\nu$. Then:
+\[
+  u = 3\nu x^{-1/3} f'(\eta), \qquad
+  v = \nu x^{-2/3}(2\eta f' - f), \qquad
+  \eta = y x^{-2/3},
+\]
+and $f$ satisfies
+$$
+  f''' + f f'' + f'^2 = 0, \qquad
+  f(0) = 0,\quad f''(0) = 0,\quad f'(\pm\infty) = 0,
+  
+$$
+together with the integral constraint
+$$
+  9\rho\nu^2 \int_{-\infty}^{\infty} f'^2\,d\eta = J_0.
+  
+$$</p>
+<p><strong class="para-h">Exact closed-form solution.</strong>
+Rewriting <span class="eqref">(jet ode)</span> as $f''' + \frac{d}{d\eta}(ff') = 0$ and integrating once gives $f'' + f f' = C$. Applying $f(0)=0$ and $f''(0)=0$ gives $C = 0$, so
+\[
+  f'' + f f' = 0.
+\]
+Introduce the rescaling $\xi = \alpha\eta$ and $f(\eta) = 2\alpha F(\xi)$, so $f'(\eta) = 2\alpha^2 F'(\xi)$ and $f''(\eta) = 2\alpha^3 F''(\xi)$. Substituting gives
+\[
+  F''(\xi) + 2 F(\xi) F'(\xi) = 0.
+\]
+Integrating once gives $F'(\xi) + F(\xi)^2 = D$. Since $F(0)=0$, taking $F'(0) = 1$ (without loss of generality) gives
+\[
+  \frac{dF}{d\xi} = 1 - F^2 \implies \int\frac{dF}{1-F^2} = \int d\xi \implies \tanh^{-1} F = \xi + E.
+\]
+With $F(0)=0$, $E=0$, hence
+\[
+  F(\xi) = \tanh\xi, \qquad F'(\xi) = \operatorname{sech}^2\xi.
+\]
+Evaluating $\alpha$ from <span class="eqref">(jet norm)</span>:
+\[
+  9\rho\nu^2 \int_{-\infty}^{\infty} \bigl(2\alpha^2\operatorname{sech}^2\xi\bigr)^2 \frac{d\xi}{\alpha}
+  = 36\rho\nu^2\alpha^3 \cdot 2\int_0^\infty \operatorname{sech}^4\xi\,d\xi = J_0.
+\]
+With the substitution $t = \tanh\xi$ ($dt = \operatorname{sech}^2\xi\,d\xi$, $\operatorname{sech}^2\xi = 1 - t^2$):
+\[
+  \int_0^\infty \operatorname{sech}^4\xi\,d\xi = \int_0^1 (1-t^2)\,dt = \left[t - \frac{t^3}{3}\right]_0^1 = \frac{2}{3}.
+\]
+Therefore $72\rho\nu^2\alpha^3\cdot\frac{2}{3} = 48\rho\nu^2\alpha^3 = J_0$, giving
+\[
+  \alpha = \left(\frac{J_0}{48\rho\nu^2}\right)^{1/3} = 0.2752\left(\frac{J_0}{\rho\nu^2}\right)^{1/3}.
+\]</p>
+<p><strong class="para-h">Velocity field, discharge, centerline velocity, and jet semi-width.</strong>
+$$\begin{aligned}
+  u &amp;= 6\nu x^{-1/3}\left(\frac{J_0}{48\rho\nu^2}\right)^{2/3}\operatorname{sech}^2\xi, \\
+  v &amp;= 2\nu x^{-2/3}\left(\frac{J_0}{48\rho\nu^2}\right)^{1/3}\bigl(2\xi\operatorname{sech}^2\xi - \tanh\xi\bigr), \\
+  \xi &amp;= 0.2752\left(\frac{J_0}{\rho\nu^2}\right)^{1/3} y x^{-2/3}.
+\end{aligned}$$
+The volume rate of discharge per unit height of the slit at distance $x$ is
+$$\begin{aligned}
+  Q &amp;= \int_{-\infty}^{\infty} u\,dy
+     = 6\nu x^{1/3}\alpha \int_{-\infty}^{\infty}\operatorname{sech}^2\xi\,d\xi
+     = 12\nu x^{1/3}\alpha\bigl[\tanh\xi\bigr]_0^\infty \\
+    &amp;= 12\nu x^{1/3}\left(\frac{J_0}{48\rho\nu^2}\right)^{1/3}
+     = 3.3019\left(\frac{J_0 x\nu}{\rho}\right)^{1/3}.
+\end{aligned}$$
+The maximum (centerline) velocity is
+\[
+  u_{\max} = u\big|_{\eta=0} = 6\nu x^{-1/3}\left(\frac{J_0}{48\rho\nu^2}\right)^{2/3}
+           = 0.4543\left(\frac{J_0^2}{\nu\rho^2 x}\right)^{1/3}.
+\]
+The normalized profile is $\dfrac{u}{u_{\max}} = \operatorname{sech}^2\xi$, which decays rapidly so that $u \to 0$ at $\xi \approx 3$. Defining the semi-width $b(x) = y|_{u\to 0}$ at $\xi = 3$:
+\[
+  b(x) = \frac{3 x^{2/3}}{0.2752\,(J_0/\rho\nu^2)^{1/3}}
+       \approx 10.90\left(\frac{\rho\nu^2}{J_0}\right)^{1/3} x^{2/3}.
+\]
+(Note: Scan p. 59 rounds $3/0.2752$ to $10.91$; exact is $3/0.2752 = 10.901$ and $3\cdot 48^{1/3} = 10.903$.) Thus the width of the plane free jet grows as $x^{2/3}$.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig4.svg" alt="Self-similar velocity profile u/u_{} = {sech}^2 of the 2D plane free jet (cf. p. 59)." width="361" height="157" loading="lazy" decoding="async"><figcaption>Self-similar velocity profile $u/u_{\max} = \operatorname{sech}^2\xi$ of the 2D plane free jet (cf. p. 59).</figcaption></figure>
+
+<h4 class="note-h3">2D Navier–Stokes Equations &amp; Primitive Variable (MAC) Method</h4><p>
+ <em>(Scan pp. 9–17, 20–21.)</em></p>
+        </section><section id="non-dimensionalization-and-reynolds-number" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Non-Dimensionalization and Reynolds Number</span><a class="sec-link" href="#non-dimensionalization-and-reynolds-number" aria-label="Link to this section">#</a></h3>
+          <p>Starting from Euler's equation $\frac{d\mathbf{q}}{dt} = -\frac{1}{\rho}\nabla p + \mathbf{f}$ and adding viscous diffusion gives the incompressible Navier–Stokes equation (with kinematic viscosity $\nu = \mu/\rho$):
+\[
+  \frac{d\mathbf{q}}{dt} = -\frac{1}{\rho}\nabla p + \nu\nabla^2\mathbf{q}.
+\]
+In 2D dimensional variables $(x',y',t',u',v',p')$:
+$$\begin{aligned}
+  \frac{\partial u'}{\partial t'} + u'\frac{\partial u'}{\partial x'} + v'\frac{\partial u'}{\partial y'}
+  &amp;= -\frac{1}{\rho}\frac{\partial p'}{\partial x'} + \nu\left(\frac{\partial^2 u'}{\partial x'^2} + \frac{\partial^2 u'}{\partial y'^2}\right), \\
+  \frac{\partial v'}{\partial t'} + u'\frac{\partial v'}{\partial x'} + v'\frac{\partial v'}{\partial y'}
+  &amp;= -\frac{1}{\rho}\frac{\partial p'}{\partial y'} + \nu\left(\frac{\partial^2 v'}{\partial x'^2} + \frac{\partial^2 v'}{\partial y'^2}\right).
+\end{aligned}$$
+Define non-dimensional variables using characteristic velocity $U$ and length $L$:
+\[
+  u = \frac{u'}{U},\quad v = \frac{v'}{U},\quad x = \frac{x'}{L},\quad y = \frac{y'}{L},\quad
+  p = \frac{p'}{\rho U^2},\quad t = \frac{t'}{L/U}.
+\]
+Then $\frac{\partial}{\partial t'} = \frac{U}{L}\frac{\partial}{\partial t}$, $\frac{\partial}{\partial x'} = \frac{1}{L}\frac{\partial}{\partial x}$, etc. (Dimensional check: $[\rho U^2] = \frac{M}{L^3}\frac{L^2}{T^2} = \frac{M}{LT^2} = [p']$, $[L/U] = T$.) Substituting into the $x$-momentum equation:
+\[
+  \frac{U^2}{L}\left(\frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}\right)
+  = -\frac{U^2}{L}\frac{\partial p}{\partial x} + \nu\frac{U}{L^2}\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right).
+\]
+Dividing by $U^2/L$ and defining the <strong>Reynolds number</strong> $Re = \dfrac{UL}{\nu}$, we obtain the non-dimensional 2D incompressible Navier–Stokes equations:
+$$\begin{aligned}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}
+  &amp;= -\frac{\partial p}{\partial x} + \frac{1}{Re}\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right), \\
+  \frac{\partial v}{\partial t} + u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}
+  &amp;= -\frac{\partial p}{\partial y} + \frac{1}{Re}\left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}\right), \\
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &amp;= 0. 
+\end{aligned}$$
+Note that by continuity <span class="eqref">(nd cont)</span>, the convective term may be written in conservative form:
+\[
+  \frac{\partial u^2}{\partial x} + \frac{\partial (uv)}{\partial y}
+  = u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + u\underbrace{\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)}_{0}
+  = (\mathbf{q}\cdot\nabla)u.
+\]</p>
+        </section><section id="mac-staggered-grid-discretization" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">MAC Staggered Grid Discretization</span><a class="sec-link" href="#mac-staggered-grid-discretization" aria-label="Link to this section">#</a></h3>
+          <p>In the Marker-and-Cell (MAC) method, pressure $p_{ij}$ is stored at the center of cell $(i,j)$, horizontal velocity $u_{ij}$ is stored at the midpoint of the right vertical face, and vertical velocity $v_{ij}$ is stored at the midpoint of the top horizontal face.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig5.svg" alt="MAC staggered grid showing cell-centered pressures p_{ij} and face-centered velocities u_{ij}, v_{ij} (cf. pp. 9, 21)." width="383" height="367" loading="lazy" decoding="async"><figcaption>MAC staggered grid showing cell-centered pressures $p_{ij}$ and face-centered velocities $u_{ij}$, $v_{ij}$ (cf. pp. 9, 21).</figcaption></figure>
+
+<p><strong class="para-h">Continuity equation.</strong>
+$$
+  \mathrm{Div}_{ij}^n \equiv \frac{u_{ij}^n - u_{i-1,j}^n}{\delta x} + \frac{v_{ij}^n - v_{i,j-1}^n}{\delta y} = 0.
+  
+$$</p>
+<p><strong class="para-h">$u$-momentum equation.</strong>
+Rewrite <span class="eqref">(nd ns x)</span> as
+\[
+  \frac{\partial u}{\partial t} + \mathrm{CON}\,u = -\frac{\partial p}{\partial x} + \frac{1}{Re}\mathrm{DIFF}\,u,
+\]
+where $\mathrm{CON}\,u = \frac{\partial u^2}{\partial x} + \frac{\partial(uv)}{\partial y}$ and $\mathrm{DIFF}\,u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$. Defining $U_{cd,ij}^n = \frac{1}{Re}\mathrm{DIFF}\,u_{ij}^n - \mathrm{CON}\,u_{ij}^n$, the discrete form is
+\[
+  \frac{\partial u_{ij}^n}{\partial t} = -\frac{\partial p_{ij}^n}{\partial x} + U_{cd,ij}^n.
+\]
+The diffusive terms are approximated by second-order central differences:
+\[
+  \frac{\partial^2 u_{ij}^n}{\partial x^2} = \frac{u_{i+1,j}^n - 2u_{ij}^n + u_{i-1,j}^n}{(\delta x)^2} + O(\delta x^2),
+  \qquad
+  \frac{\partial^2 u_{ij}^n}{\partial y^2} = \frac{u_{i,j+1}^n - 2u_{ij}^n + u_{i,j-1}^n}{(\delta y)^2} + O(\delta y^2).
+\]
+For the convective terms, a hybrid combination of central differencing and second-order upwind differencing is employed. At the faces of the $u_{ij}$ control volume, linear interpolation gives:
+$$\begin{aligned}
+  u_r &amp;= \tfrac{1}{2}(u_{ij}^n + u_{i+1,j}^n), &amp; u_l &amp;= \tfrac{1}{2}(u_{ij}^n + u_{i-1,j}^n), \\
+  u_t &amp;= \tfrac{1}{2}(u_{ij}^n + u_{i,j+1}^n), &amp; u_b &amp;= \tfrac{1}{2}(u_{ij}^n + u_{i,j-1}^n), \\
+  v_t &amp;= \tfrac{1}{2}(v_{ij}^n + v_{i+1,j}^n), &amp; v_b &amp;= \tfrac{1}{2}(v_{i,j-1}^n + v_{i+1,j-1}^n).
+\end{aligned}$$
+The upwind momentum fluxes $\phi$ depend on the sign of the convecting velocity:
+$$\begin{aligned}
+  \phi_{ur} &amp;= \begin{cases} u_{ij}^n, &amp; u_r \ge 0,\\ u_{i+1,j}^n, &amp; u_r &lt; 0,\end{cases} &amp;
+  \phi_{ul} &amp;= \begin{cases} u_{i-1,j}^n, &amp; u_l \ge 0,\\ u_{ij}^n, &amp; u_l &lt; 0,\end{cases} \\[4pt]
+  \phi_{ut} &amp;= \begin{cases} u_{ij}^n, &amp; v_t \ge 0,\\ u_{i,j+1}^n, &amp; v_t &lt; 0,\end{cases} &amp;
+  \phi_{ub} &amp;= \begin{cases} u_{i,j-1}^n, &amp; v_b \ge 0,\\ u_{ij}^n, &amp; v_b &lt; 0.\end{cases}
+\end{aligned}$$
+With combination factor $\beta$, the convective derivatives are
+$$\begin{aligned}
+  \frac{\partial u^2}{\partial x} &amp;= (1-\beta)\frac{u_r^2 - u_l^2}{\delta x} + \beta\frac{u_r\phi_{ur} - u_l\phi_{ul}}{\delta x}, \\
+  \frac{\partial (uv)}{\partial y} &amp;= (1-\beta)\frac{u_t v_t - u_b v_b}{\delta y} + \beta\frac{v_t\phi_{ut} - v_b\phi_{ub}}{\delta y},
+\end{aligned}$$
+where
+\[
+  1 \ge \beta \ge \max_{i,j}\left[\left|\frac{u\delta t}{\delta x}\right|,\left|\frac{v\delta t}{\delta y}\right|\right].
+\]
+For $\beta = 0$ the scheme reduces to pure central differencing; for $\beta = 1$ it becomes pure upwind differencing.</p>
+<p><strong class="para-h">$v$-momentum equation.</strong>
+Similarly, $\frac{\partial v_{ij}^n}{\partial t} = -\frac{\partial p_{ij}^n}{\partial y} + V_{cd,ij}^n$, with $V_{cd,ij}^n = \frac{1}{Re}\mathrm{DIFF}\,v_{ij}^n - \mathrm{CON}\,v_{ij}^n$ and
+\[
+  \frac{\partial^2 v_{ij}^n}{\partial x^2} = \frac{v_{i+1,j}^n - 2v_{ij}^n + v_{i-1,j}^n}{(\delta x)^2} + O(\delta x^2),
+  \qquad
+  \frac{\partial^2 v_{ij}^n}{\partial y^2} = \frac{v_{i,j+1}^n - 2v_{ij}^n + v_{i,j-1}^n}{(\delta y)^2} + O(\delta y^2).
+\]
+Face-averaged velocities for the $v_{ij}$ control volume are
+$$\begin{aligned}
+  u_r &amp;= \tfrac{1}{2}(u_{ij}^n + u_{i,j+1}^n), &amp; u_l &amp;= \tfrac{1}{2}(u_{i-1,j}^n + u_{i-1,j+1}^n), \\
+  v_r &amp;= \tfrac{1}{2}(v_{ij}^n + v_{i+1,j}^n), &amp; v_l &amp;= \tfrac{1}{2}(v_{ij}^n + v_{i-1,j}^n), \\
+  v_t &amp;= \tfrac{1}{2}(v_{ij}^n + v_{i,j+1}^n), &amp; v_b &amp;= \tfrac{1}{2}(v_{ij}^n + v_{i,j-1}^n),
+\end{aligned}$$
+(correcting minor index typos on scan p. 12), and the convective terms are
+$$\begin{aligned}
+  \frac{\partial (uv)}{\partial x} &amp;= (1-\beta)\frac{u_r v_r - u_l v_l}{\delta x} + \beta\frac{u_r\phi_{vr} - u_l\phi_{vl}}{\delta x}, \\
+  \frac{\partial v^2}{\partial y} &amp;= (1-\beta)\frac{v_t^2 - v_b^2}{\delta y} + \beta\frac{v_t\phi_{vt} - v_b\phi_{vb}}{\delta y},
+\end{aligned}$$
+where
+\[
+  \phi_{vr} = \begin{cases} v_{ij}^n, &amp; u_r \ge 0,\\ v_{i+1,j}^n, &amp; u_r &lt; 0,\end{cases}
+  \quad
+  \phi_{vl} = \begin{cases} v_{i-1,j}^n, &amp; u_l \ge 0,\\ v_{ij}^n, &amp; u_l &lt; 0,\end{cases}
+  \quad
+  \phi_{vt} = \begin{cases} v_{ij}^n, &amp; v_t \ge 0,\\ v_{i,j+1}^n, &amp; v_t &lt; 0,\end{cases}
+  \quad
+  \phi_{vb} = \begin{cases} v_{i,j-1}^n, &amp; v_b \ge 0,\\ v_{ij}^n, &amp; v_b &lt; 0.\end{cases}
+\]</p>
+        </section><section id="stability-restrictions-hirt-s-analysis" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Stability Restrictions (Hirt's Analysis)</span><a class="sec-link" href="#stability-restrictions-hirt-s-analysis" aria-label="Link to this section">#</a></h3>
+          <p>For numerical stability of the explicit time-stepping scheme, two restrictions govern $\delta t$:</p>
+<ol class="note-list"><li><strong>Convective (CFL) condition:</strong> Fluid must not traverse more than one cell in one time step:
+  \[
+    \delta t \le \min_{i,j}\left(\frac{\delta x}{|u_{ij}|},\,\frac{\delta y}{|v_{ij}|}\right).
+  \]</li><li><strong>Viscous (diffusive) condition:</strong> Momentum must not diffuse more than one cell in one time step (Hirt's stability analysis):
+  \[
+    \delta t \le \min_{i,j}\left[\frac{Re}{2}\,\frac{\delta x^2\,\delta y^2}{\delta x^2 + \delta y^2}\right].
+  \]</li></ol>
+<p>The resulting time step is multiplied by a safety/relaxation factor in $[0.2,\,0.4]$.</p>
+        </section><section id="derivation-of-the-pressure-poisson-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Derivation of the Pressure Poisson Equation</span><a class="sec-link" href="#derivation-of-the-pressure-poisson-equation" aria-label="Link to this section">#</a></h3>
+          <p>The explicit time-stepped $u$-momentum equations at cells $(i,j)$ and $(i-1,j)$ are
+$$\begin{aligned}
+  \frac{u_{ij}^{n+1} - u_{ij}^n}{\delta t} &amp;= -\frac{p_{i+1,j}^n - p_{ij}^n}{\delta x} + U_{cd,ij}^n, \\
+  \frac{u_{i-1,j}^{n+1} - u_{i-1,j}^n}{\delta t} &amp;= -\frac{p_{ij}^n - p_{i-1,j}^n}{\delta x} + U_{cd,i-1,j}^n. 
+\end{aligned}$$
+Subtracting <span class="eqref">(mac u2)</span> from <span class="eqref">(mac u1)</span> and dividing by $\delta x$:
+$$
+  \frac{1}{\delta t}\left[\frac{u_{ij}^{n+1}-u_{i-1,j}^{n+1}}{\delta x} - \frac{u_{ij}^n-u_{i-1,j}^n}{\delta x}\right]
+  = -\frac{p_{i+1,j}^n - 2p_{ij}^n + p_{i-1,j}^n}{(\delta x)^2} + \frac{U_{cd,ij}^n - U_{cd,i-1,j}^n}{\delta x}.
+  
+$$
+Similarly, from the $v$-momentum equations at $(i,j)$ and $(i,j-1)$, subtracting and dividing by $\delta y$:
+$$
+  \frac{1}{\delta t}\left[\frac{v_{ij}^{n+1}-v_{i,j-1}^{n+1}}{\delta y} - \frac{v_{ij}^n-v_{i,j-1}^n}{\delta y}\right]
+  = -\frac{p_{i,j+1}^n - 2p_{ij}^n + p_{i,j-1}^n}{(\delta y)^2} + \frac{V_{cd,ij}^n - V_{cd,i,j-1}^n}{\delta y}.
+  
+$$
+Adding <span class="eqref">(mac pp x)</span> and <span class="eqref">(mac pp y)</span>:
+$$\begin{aligned}
+  \frac{1}{\delta t}\bigl(\mathrm{Div}_{ij}^{n+1} - \mathrm{Div}_{ij}^n\bigr)
+  &amp;= -\frac{p_{i+1,j}^n - 2p_{ij}^n + p_{i-1,j}^n}{(\delta x)^2}
+     -\frac{p_{i,j+1}^n - 2p_{ij}^n + p_{i,j-1}^n}{(\delta y)^2} \\
+  &amp;\quad +\frac{U_{cd,ij}^n - U_{cd,i-1,j}^n}{\delta x}
+     +\frac{V_{cd,ij}^n - V_{cd,i,j-1}^n}{\delta y}.
+\end{aligned}$$
+Imposing the continuity constraint at the new time level, $\mathrm{Div}_{ij}^{n+1} = 0$, yields the discrete <strong>Pressure Poisson Equation</strong>:
+\[\boxed{
+  \frac{p_{i+1,j}^n - 2p_{ij}^n + p_{i-1,j}^n}{(\delta x)^2}
+  + \frac{p_{i,j+1}^n - 2p_{ij}^n + p_{i,j-1}^n}{(\delta y)^2}
+  = \frac{\mathrm{Div}_{ij}^n}{\delta t}
+    + \frac{U_{cd,ij}^n - U_{cd,i-1,j}^n}{\delta x}
+    + \frac{V_{cd,ij}^n - V_{cd,i,j-1}^n}{\delta y}.
+}\]
+This linear system is solved by Gauss–Seidel, SOR (Successive Over-Relaxation), or similar iterative methods for $p_{ij}^n$. Once $p_{ij}^n$ is obtained, velocities are updated explicitly:
+\[
+  u_{ij}^{n+1} = u_{ij}^n + \delta t\left[-\frac{p_{i+1,j}^n - p_{ij}^n}{\delta x} + U_{cd,ij}^n\right],
+  \qquad
+  v_{ij}^{n+1} = v_{ij}^n + \delta t\left[-\frac{p_{i,j+1}^n - p_{ij}^n}{\delta y} + V_{cd,ij}^n\right].
+\]</p>
+<div class="thm-box thm-algorithm"><strong>Algorithm (MAC Two-Stage Numerical Algorithm).</strong> 
+One complete calculation cycle consists of:
+<ul class="note-list"><li><strong>Stage 1:</strong>
+  
+
+<ol class="note-list"><li>Initialize velocities $u_{ij}^n$ and $v_{ij}^n$ at each cell $(i,j)$ (from previous cycle or initial conditions).</li><li>Compute time step $\delta t$ from the convective and viscous stability criteria.</li><li>Solve the Pressure Poisson equation for the intermediate pressure field $p_{ij}^n$ using $u_{ij}^n, v_{ij}^n$.</li><li>Solve the momentum equations to obtain $u_{ij}^{n+1}$ and $v_{ij}^{n+1}$.</li></ol></li><li><strong>Stage 2:</strong>
+  
+
+<ol class="note-list"><li>Compute the maximum cell divergence $\max|\mathrm{Div}_{ij}^{n+1}|$ and check against the tolerance. If satisfied, check steady-state convergence or limiting non-dimensional time. If not satisfactorily low, return to step (c) and repeat.</li></ol></li></ul>
+</div>
+<h4 class="note-h3">Stream-Function Vorticity Approach &amp; Boundary Conditions</h4><p>
+ <em>(Lecture dates: 18.05.2021–19.05.2021; scan pp. 5–6, 18–19, 80–85, 94–95.)</em></p>
+        </section><section id="governing-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Governing Equations</span><a class="sec-link" href="#governing-equations" aria-label="Link to this section">#</a></h3>
+          <p>Starting from the non-dimensional 2D incompressible Navier–Stokes equations <span class="eqref">(nd ns x)</span>–<span class="eqref">(nd cont)</span>, define the vorticity vector
+\[
+  \boldsymbol{\zeta} = \nabla\times\mathbf{q}
+  = \begin{vmatrix} \hat{\mathbf{i}} &amp; \hat{\mathbf{j}} &amp; \hat{\mathbf{k}} \\ \partial/\partial x &amp; \partial/\partial y &amp; \partial/\partial z \\ u(x,y) &amp; v(x,y) &amp; 0 \end{vmatrix}
+  = \hat{\mathbf{k}}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right),
+  \qquad \zeta = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}.
+\]
+Introduce the stream function $\psi$ defined by
+$$
+  u = \frac{\partial\psi}{\partial y}, \qquad v = -\frac{\partial\psi}{\partial x},
+  
+$$
+which satisfies continuity identically. Substituting <span class="eqref">(psi def)</span> into the definition of $\zeta$ gives the <strong>stream-function Poisson equation</strong>:
+\[\boxed{
+  \nabla^2\psi = \frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2} = -\zeta.
+}\]
+To eliminate pressure, apply $\frac{\partial}{\partial x}$ to the $v$-momentum equation <span class="eqref">(nd ns y)</span> and subtract $\frac{\partial}{\partial y}$ of the $u$-momentum equation <span class="eqref">(nd ns x)</span>:
+\[
+  \frac{\partial}{\partial t}\!\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)
+  + u\frac{\partial\zeta}{\partial x} + v\frac{\partial\zeta}{\partial y}
+  + \zeta\underbrace{\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)}_{0}
+  = \frac{1}{Re}\left(\frac{\partial^2\zeta}{\partial x^2} + \frac{\partial^2\zeta}{\partial y^2}\right).
+\]
+This yields the <strong>vorticity transport equation</strong>:
+\[\boxed{
+  \frac{\partial\zeta}{\partial t} + u\frac{\partial\zeta}{\partial x} + v\frac{\partial\zeta}{\partial y}
+  = \frac{1}{Re}\left(\frac{\partial^2\zeta}{\partial x^2} + \frac{\partial^2\zeta}{\partial y^2}\right)
+   \Longleftrightarrow 
+  \frac{D\zeta}{Dt} = \frac{1}{Re}\nabla^2\zeta.
+}\]</p>
+        </section><section id="pressure-poisson-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Pressure Poisson Equation</span><a class="sec-link" href="#pressure-poisson-equation" aria-label="Link to this section">#</a></h3>
+          <p>Since pressure does not appear explicitly in the $(\psi,\zeta)$ system, it is recovered afterwards by differentiating <span class="eqref">(nd ns x)</span> w.r.t. $x$, <span class="eqref">(nd ns y)</span> w.r.t. $y$, and adding:
+$$\begin{aligned}
+  &amp;\frac{\partial}{\partial t}\!\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)
+  + \left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial y}\right)^2
+  + 2\frac{\partial u}{\partial y}\frac{\partial v}{\partial x} \\
+  &amp;\qquad + u\frac{\partial}{\partial x}\!\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)
+  + v\frac{\partial}{\partial y}\!\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)
+  = -\nabla^2 p + \frac{1}{Re}\nabla^2\!\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right).
+\end{aligned}$$
+Using continuity $\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0$, we note that
+\[
+  \left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial y}\right)^2
+  = \frac{\partial u}{\partial x}\!\left(-\frac{\partial v}{\partial y}\right) + \frac{\partial v}{\partial y}\!\left(-\frac{\partial u}{\partial x}\right)
+  = -2\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}.
+\]
+Hence
+\[
+  \nabla^2 p = 2\left(\frac{\partial u}{\partial x}\frac{\partial v}{\partial y} - \frac{\partial u}{\partial y}\frac{\partial v}{\partial x}\right).
+\]
+Substituting $u = \psi_y$, $v = -\psi_x$ yields the <strong>Pressure Poisson equation</strong> in stream-function form:
+\[\boxed{
+  \nabla^2 p = 2\left[\frac{\partial^2\psi}{\partial x^2}\frac{\partial^2\psi}{\partial y^2} - \left(\frac{\partial^2\psi}{\partial x\partial y}\right)^2\right].
+}\]
+Its second-order central finite difference discretization is
+$$\begin{aligned}
+  \frac{p_{i+1,j}^n - 2p_{ij}^n + p_{i-1,j}^n}{(\delta x)^2}
+  + \frac{p_{i,j+1}^n - 2p_{ij}^n + p_{i,j-1}^n}{(\delta y)^2}
+  &amp;= 2\left[
+    \frac{\psi_{i+1,j}-2\psi_{ij}+\psi_{i-1,j}}{(\delta x)^2}\cdot
+    \frac{\psi_{i,j+1}-2\psi_{ij}+\psi_{i,j-1}}{(\delta y)^2}\right.\\
+  &amp;\qquad\left.-\left(\frac{\psi_{i+1,j+1}-\psi_{i-1,j+1}-\psi_{i+1,j-1}+\psi_{i-1,j-1}}{4\,\delta x\,\delta y}\right)^2
+  \right].
+\end{aligned}$$</p>
+<div class="thm-box thm-algorithm"><strong>Algorithm (Stream-Function Vorticity Solution Procedure).</strong> 
+<ol class="note-list"><li>Prescribe initial (or guess) values of $\psi$ and $\zeta$ at all internal mesh points. Compute boundary values of $\zeta$ from interior values, and velocities $u,v$ using three-point central differences.</li><li>Advance the vorticity transport equation from $t$ to $t+\Delta t$ using an explicit or implicit scheme (second-order ADI—Alternating Direction Implicit—is popular for efficiency, stability, and accuracy).</li><li>Solve the Poisson equation $\nabla^2\psi = -\zeta$ (e.g., via approximate factorization or multigrid).</li><li>Compute updated velocity components $u = \psi_y$ and $v = -\psi_x$ using central differences.</li><li>Update boundary values of $\zeta$ using the newly computed interior values.</li><li>Test convergence. If all variables change by less than a prescribed tolerance, solve the Pressure Poisson equation (once, if only steady state is needed). Otherwise return to step 2.</li></ol>
+</div>
+        </section><section id="boundary-conditions-for-benchmark-flows" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.11</span> <span class="sec-title">Boundary Conditions for Benchmark Flows</span><a class="sec-link" href="#boundary-conditions-for-benchmark-flows" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">Two-dimensional lid-driven cavity.</strong>
+Consider a rectangular cavity $ABCD$ filled with incompressible viscous fluid. The top lid $AD$ moves to the right with uniform speed $u=1$. All walls form a streamline $\psi = \text{const.}$, chosen as $\psi = 0$. By no-slip:</p>
+<ul class="note-list"><li>On vertical walls $AB$ and $CD$: $u = v = 0$, so $\frac{\partial^2\psi}{\partial y^2} = 0$ and $\zeta = -\frac{\partial^2\psi}{\partial x^2}$.</li><li>On horizontal walls $BC$ ($u=0,v=0$) and $AD$ ($u=1,v=0$): $\frac{\partial v}{\partial x} = 0 \implies \frac{\partial^2\psi}{\partial x^2} = 0$, so $\zeta = -\frac{\partial^2\psi}{\partial y^2}$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig6.svg" alt="Boundary conditions for the 2D lid-driven cavity ABCD (cf. p. 84)." width="374" height="209" loading="lazy" decoding="async"><figcaption>Boundary conditions for the 2D lid-driven cavity $ABCD$ (cf. p. 84).</figcaption></figure>
+
+<p><strong class="para-h">Flow past a backward-facing step.</strong>
+Consider a backward-facing step $ABCDE$. The flow separates at corner $B$ and reattaches at $D$ on the bottom wall $CE$, forming a recirculating eddy around $BCD$. $GA$ is the inflow boundary, $FE$ is the outflow boundary, and $GF$ is the far-field boundary.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig7.svg" alt="Flow past a backward-facing step ABCDE with separation at B and reattachment at D (cf. pp. 5, 85)." width="420" height="179" loading="lazy" decoding="async"><figcaption>Flow past a backward-facing step $ABCDE$ with separation at $B$ and reattachment at $D$ (cf. pp. 5, 85).</figcaption></figure>
+
+<ul class="note-list"><li><strong>Inflow $GA$:</strong> $u$ is specified, which in view of $\frac{\partial\psi}{\partial y} = u$ determines $\psi$ by integration along $GA$ (e.g. trapezoidal $\psi_{i+1} = \psi_i + \frac{h}{2}(u_{i+1}+u_i)$ or Simpson's rule $\psi_{i+2} = \psi_i + \frac{h}{3}(u_i + 4u_{i+1} + u_{i+2})$).</li><li><strong>Outflow $FE$:</strong> Sufficiently far downstream, set $\frac{\partial v}{\partial x} = 0$, $\frac{\partial u}{\partial x} = 0$, equivalent to $\zeta = -\frac{\partial^2\psi}{\partial y^2}$.</li><li><strong>Far field $GF$:</strong> Set $u = U_\infty$, $\zeta = 0$, and with $v=0$, $\psi = \psi_G$ is held constant.</li></ul>
+        </section><section id="first-order-and-second-order-wall-vorticity-formulas" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.12</span> <span class="sec-title">First-Order and Second-Order Wall Vorticity Formulas</span><a class="sec-link" href="#first-order-and-second-order-wall-vorticity-formulas" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Scan pp. 6, 18–19.)</em></p>
+<p>At a rigid horizontal wall ($k=1$, with ghost node $k=0$ and interior nodes $k=2,3$), $\frac{\partial v}{\partial x} = 0$, so
+\[
+  \zeta\big|_{\text{wall}} = -\left.\frac{\partial u}{\partial y}\right|_{\text{wall}} = -\left.\frac{\partial^2\psi}{\partial y^2}\right|_{\text{wall}}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig8.svg" alt="Wall-normal stencil k=0,1,2,3 for deriving wall vorticity formulas (cf. p. 6)." width="259" height="203" loading="lazy" decoding="async"><figcaption>Wall-normal stencil $k=0,1,2,3$ for deriving wall vorticity formulas (cf. p. 6).</figcaption></figure>
+
+<p><strong class="para-h">First-order accurate formula.</strong>
+Expanding $\psi_{j2}$ about the wall node $(j,1)$ (with $\left.\frac{\partial\psi}{\partial y}\right|_{\text{wall}} = u_{\text{wall}} = 0$):
+\[
+  \psi_{j2} = \psi_{j1} + \delta y\left.\frac{\partial\psi}{\partial y}\right|_{\text{wall}} + \frac{(\delta y)^2}{2}\left.\frac{\partial^2\psi}{\partial y^2}\right|_{\text{wall}} + O(\delta y^3)
+  = \psi_{j1} - \frac{(\delta y)^2}{2}\zeta\big|_{\text{wall}} + O(\delta y^3).
+\]
+Solving for $\zeta|_{\text{wall}}$ gives the <strong>first-order (Thom's) formula</strong>:
+\[\boxed{
+  \zeta\big|_{wall} = -\frac{2(\psi_{j2} - \psi_{j1})}{(\delta y)^2} + O(\delta y).
+}\]</p>
+<p><strong class="para-h">Second-order accurate formula (Woods/Jensen type).</strong>
+At the wall node $(j,1)$, the central second difference gives
+$$
+  \zeta_{j1} = -\frac{\psi_{j0} - 2\psi_{j1} + \psi_{j2}}{(\delta y)^2} + O(\delta y^2)
+  \implies \psi_{j0} = -\delta y^2 \zeta_{j1} + 2\psi_{j1} - \psi_{j2} + O(\delta y^4).
+  
+$$
+Now consider the third-order one-sided representation for $\left.\frac{\partial\psi}{\partial y}\right|_{j1} \equiv g_j$:
+$$
+  g_j = \left.\frac{\partial\psi}{\partial y}\right|_{j1}
+  = \frac{1}{6\,\delta y}\bigl[-2\psi_{j0} - 3\psi_{j1} + 6\psi_{j2} - \psi_{j3}\bigr] + O(\delta y^3).
+  
+$$
+<em>Verification of <span class="eqref">(third order dpsi</span></em>:) By Taylor expansions about $(i,j)$:
+$$\begin{aligned}
+  \psi_{i,j-1} &amp;= \psi_{ij} - \delta y\,\psi_y + \frac{\delta y^2}{2!}\psi_{yy} - \frac{\delta y^3}{3!}\psi_{yyy} + \frac{\delta y^4}{4!}\psi_{yyyy} - \cdots, \\
+  \psi_{i,j+1} &amp;= \psi_{ij} + \delta y\,\psi_y + \frac{\delta y^2}{2!}\psi_{yy} + \frac{\delta y^3}{3!}\psi_{yyy} + \frac{\delta y^4}{4!}\psi_{yyyy} + \cdots, \\
+  \psi_{i,j+2} &amp;= \psi_{ij} + 2\delta y\,\psi_y + \frac{4\delta y^2}{2!}\psi_{yy} + \frac{8\delta y^3}{3!}\psi_{yyy} + \frac{16\delta y^4}{4!}\psi_{yyyy} + \cdots.
+\end{aligned}$$
+Forming the linear combination $-2\psi_{i,j-1} - 3\psi_{ij} + 6\psi_{i,j+1} - \psi_{i,j+2}$:
+$$\begin{aligned}
+  &amp;= (2+6-2)\delta y\,\psi_y + (-1+3-2)\delta y^2\psi_{yy} + \left(\frac{1}{3}+1-\frac{4}{3}\right)\delta y^3\psi_{yyy} + \left(-\frac{1}{12}+\frac{1}{4}-\frac{2}{3}\right)\delta y^4\psi_{yyyy} + \cdots \\
+  &amp;= 6\,\delta y\,\psi_y - \frac{1}{2}\delta y^4\psi_{yyyy} + O(\delta y^5).
+\end{aligned}$$
+Dividing by $6\,\delta y$ confirms <span class="eqref">(third order dpsi)</span>.</p>
+<p>Solving <span class="eqref">(third order dpsi)</span> for the ghost value $\psi_{j0}$:
+\[
+  \psi_{j0} = -3\,\delta y\,g_j - \frac{3}{2}\psi_{j1} + 3\psi_{j2} - \frac{1}{2}\psi_{j3} + O(\delta y^4).
+\]
+Equating this with <span class="eqref">(ghost from zeta)</span> to eliminate $\psi_{j0}$:
+\[
+  \delta y^2 \zeta_{j1} = 3\,\delta y\,g_j + \frac{7}{2}\psi_{j1} - 4\psi_{j2} + \frac{1}{2}\psi_{j3} + O(\delta y^4).
+\]
+Hence the <strong>second-order accurate wall vorticity formula</strong> is
+\[\boxed{
+  \zeta_{j1} = -\frac{1}{2(\delta y)^2}\bigl[-7\psi_{j1} + 8\psi_{j2} - \psi_{j3}\bigr] + \frac{3 g_j}{\delta y} + O(\delta y^2).
+}\]</p>
+<h4 class="note-h3">Grid Generation &amp; Strong Conservation Form</h4><p>
+ <em>(Lecture date: 21.05.2021; scan pp. 7–8, 86–93.)</em></p>
+        </section><section id="elliptic-grid-generation-via-laplace-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.13</span> <span class="sec-title">Elliptic Grid Generation via Laplace Equations</span><a class="sec-link" href="#elliptic-grid-generation-via-laplace-equations" aria-label="Link to this section">#</a></h3>
+          <p>To solve PDEs on irregular physical domains $(x,y)$, we construct a smooth mapping to a rectangular computational domain $(\xi,\eta)$ such that physical boundaries map to computational boundaries.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig9.svg" alt="Elliptic grid generation mapping the physical (x,y) domain to a uniform rectangular (,) domain (cf. p. 86)." width="485" height="159" loading="lazy" decoding="async"><figcaption>Elliptic grid generation mapping the physical $(x,y)$ domain to a uniform rectangular $(\xi,\eta)$ domain (cf. p. 86).</figcaption></figure>
+
+<p>Start with the Laplace equations in the physical plane:
+$$
+  \xi_{xx} + \xi_{yy} = 0, \qquad \eta_{xx} + \eta_{yy} = 0.
+  
+$$
+We interchange dependent and independent variables so that $x = x(\xi,\eta)$ and $y = y(\xi,\eta)$. From differentials:
+\[
+  \begin{pmatrix} dx \\ dy \end{pmatrix}
+  = \begin{pmatrix} x_\xi &amp; x_\eta \\ y_\xi &amp; y_\eta \end{pmatrix}
+    \begin{pmatrix} d\xi \\ d\eta \end{pmatrix},
+  \qquad
+  \begin{pmatrix} d\xi \\ d\eta \end{pmatrix}
+  = \begin{pmatrix} \xi_x &amp; \xi_y \\ \eta_x &amp; \eta_y \end{pmatrix}
+    \begin{pmatrix} dx \\ dy \end{pmatrix}.
+\]
+Inverting the Jacobian matrix (with Jacobian determinant $J = \frac{\partial(x,y)}{\partial(\xi,\eta)} = x_\xi y_\eta - y_\xi x_\eta \neq 0$):
+\[
+  \begin{pmatrix} \xi_x &amp; \xi_y \\ \eta_x &amp; \eta_y \end{pmatrix}
+  = \begin{pmatrix} x_\xi &amp; x_\eta \\ y_\xi &amp; y_\eta \end{pmatrix}^{-1}
+  = \frac{1}{J}\begin{pmatrix} y_\eta &amp; -x_\eta \\ -y_\xi &amp; x_\xi \end{pmatrix}.
+\]
+Thus the **metric identities** are
+$$
+  \xi_x = \frac{1}{J}y_\eta,\qquad
+  \xi_y = -\frac{1}{J}x_\eta,\qquad
+  \eta_x = -\frac{1}{J}y_\xi,\qquad
+  \eta_y = \frac{1}{J}x_\xi.
+  
+$$
+Applying the chain rule gives the first- and second-order differential operators:
+$$\begin{aligned}
+  \frac{\partial}{\partial x} &amp;= \xi_x\frac{\partial}{\partial\xi} + \eta_x\frac{\partial}{\partial\eta}
+  = \frac{1}{J}\!\left(y_\eta\frac{\partial}{\partial\xi} - y_\xi\frac{\partial}{\partial\eta}\right), \\
+  \frac{\partial}{\partial y} &amp;= \xi_y\frac{\partial}{\partial\xi} + \eta_y\frac{\partial}{\partial\eta}
+  = \frac{1}{J}\!\left(x_\xi\frac{\partial}{\partial\eta} - x_\eta\frac{\partial}{\partial\xi}\right), \\
+  \frac{\partial^2}{\partial x^2} &amp;= \xi_{xx}\frac{\partial}{\partial\xi} + \eta_{xx}\frac{\partial}{\partial\eta}
+  + \xi_x^2\frac{\partial^2}{\partial\xi^2} + \eta_x^2\frac{\partial^2}{\partial\eta^2}
+  + 2\xi_x\eta_x\frac{\partial^2}{\partial\xi\partial\eta}, \\
+  \frac{\partial^2}{\partial y^2} &amp;= \xi_{yy}\frac{\partial}{\partial\xi} + \eta_{yy}\frac{\partial}{\partial\eta}
+  + \xi_y^2\frac{\partial^2}{\partial\xi^2} + \eta_y^2\frac{\partial^2}{\partial\eta^2}
+  + 2\xi_y\eta_y\frac{\partial^2}{\partial\xi\partial\eta}.
+\end{aligned}$$</p>
+<p><strong class="para-h">Transformation of $\xi_{xx} + \xi_{yy} = 0$ and $\eta_{xx} + \eta_{yy} = 0$.</strong>
+Computing $J_x = J_\xi\xi_x + J_\eta\eta_x$ and $J_y = J_\xi\xi_y + J_\eta\eta_y$ using $J_\xi = x_{\xi\xi}y_\eta + x_\xi y_{\xi\eta} - y_{\xi\xi}x_\eta - y_\xi x_{\xi\eta}$ and $J_\eta = x_{\xi\eta}y_\eta + x_\xi y_{\eta\eta} - y_{\xi\eta}x_\eta - y_\xi x_{\eta\eta}$:
+$$\begin{aligned}
+  J_x &amp;= \frac{1}{J}\bigl(A_1 + A_2 y_{\xi\eta} - A_3\bigr), &amp;
+  J_y &amp;= \frac{1}{J}\bigl(B_1 + A_2 x_{\xi\eta} - B_3\bigr),
+\end{aligned}$$
+where
+$$\begin{aligned}
+  A_1 &amp;= x_{\xi\xi}y_\eta^2 - 2x_{\xi\eta}y_\xi y_\eta + x_{\eta\eta}y_\xi^2, &amp;
+  A_2 &amp;= x_\xi y_\eta + x_\eta y_\xi, \\
+  A_3 &amp;= x_\eta y_\eta y_{\xi\xi} + x_\xi y_\xi y_{\eta\eta}, &amp;
+  B_1 &amp;= y_{\eta\eta}x_\xi^2 - 2x_\xi y_\eta y_{\xi\eta} + y_{\xi\xi}x_\eta^2, \\
+  B_3 &amp;= x_\xi y_\xi x_{\eta\eta} + x_\eta y_\eta x_{\xi\xi}.
+\end{aligned}$$
+Now compute $\xi_{xx} = \frac{\partial}{\partial x}\!\left(\frac{y_\eta}{J}\right) = -\frac{J_x y_\eta}{J^2} + \frac{1}{J^2}(y_{\xi\eta}y_\eta - y_{\eta\eta}y_\xi)$ and $\xi_{yy} = -\frac{\partial}{\partial y}\!\left(\frac{x_\eta}{J}\right) = \frac{J_y x_\eta}{J^2} - \frac{1}{J^2}(x_\xi x_{\eta\eta} - x_\eta x_{\xi\eta})$. Adding and simplifying gives
+$$\begin{aligned}
+  \xi_{xx} + \xi_{yy} &amp;= y_\eta\bigl(A x_{\xi\xi} - 2B x_{\xi\eta} + C x_{\eta\eta}\bigr)
+                        - x_\eta\bigl(A y_{\xi\xi} - 2B y_{\xi\eta} + C y_{\eta\eta}\bigr) = 0, \\
+  \eta_{xx} + \eta_{yy} &amp;= -y_\xi\bigl(A x_{\xi\xi} - 2B x_{\xi\eta} + C x_{\eta\eta}\bigr)
+                         + x_\xi\bigl(A y_{\xi\xi} - 2B y_{\xi\eta} + C y_{\eta\eta}\bigr) = 0,
+\end{aligned}$$
+where
+\[
+  A = x_\eta^2 + y_\eta^2, \qquad B = x_\xi x_\eta + y_\xi y_\eta, \qquad C = x_\xi^2 + y_\xi^2.
+\]
+Viewing these as a homogeneous linear system for $(A x_{\xi\xi} - 2B x_{\xi\eta} + C x_{\eta\eta})$ and $(A y_{\xi\xi} - 2B y_{\xi\eta} + C y_{\eta\eta})$, the coefficient determinant is $y_\eta x_\xi - x_\eta y_\xi = J \neq 0$. Therefore, the unique solution is the <strong>Winslow elliptic grid generation equations</strong>:
+\[\boxed{
+  A x_{\xi\xi} - 2B x_{\xi\eta} + C x_{\eta\eta} = 0,
+   
+  A y_{\xi\xi} - 2B y_{\xi\eta} + C y_{\eta\eta} = 0.
+}\]</p>
+<p><strong class="para-h">Algebraic stretching example (scan p. 93).</strong>
+For a channel with a localized indentation $y = f(x)$ on $[-x_0, x_0]$ and $f(x)=1$ for $|x| &gt; x_0$, an algebraic coordinate transformation is
+\[
+  \xi = \tanh(kx) = \frac{e^{kx} - e^{-kx}}{e^{kx} + e^{-kx}}
+  \quad (\xi \to \pm 1 \text{ as } x \to \pm\infty),
+  \qquad
+  \eta = \begin{cases} y/f(x), &amp; -x_0 \le x \le x_0, \\ y, &amp; |x| &gt; x_0. \end{cases}
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig10.svg" alt="Algebraic stretching  = (kx) mapping a channel with an indentation to a uniform rectangle (cf. p. 93)." width="454" height="140" loading="lazy" decoding="async"><figcaption>Algebraic stretching $\xi = \tanh(kx)$ mapping a channel with an indentation to a uniform rectangle (cf. p. 93).</figcaption></figure>
+
+        </section><section id="strong-conservation-form-in-xieta-coordinates" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.14</span> <span class="sec-title">Strong Conservation Form in $(\xi,\eta)$ Coordinates</span><a class="sec-link" href="#strong-conservation-form-in-xieta-coordinates" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Scan pp. 7–8, 91–92.)</em></p>
+<div class="thm-box"><strong>Example.</strong> When $\dfrac{\partial U}{\partial t} + \dfrac{\partial F}{\partial x} + \dfrac{\partial G}{\partial y} = 0$ is transformed to the $(\xi,\eta)$ plane, can it be recast in strong conservation form?</div>
+<p> <strong>Proof.</strong> By the chain rule,
+\[
+  \frac{\partial U}{\partial t} + \frac{\partial F}{\partial\xi}\frac{\partial\xi}{\partial x}
+  + \frac{\partial F}{\partial\eta}\frac{\partial\eta}{\partial x}
+  + \frac{\partial G}{\partial\xi}\frac{\partial\xi}{\partial y}
+  + \frac{\partial G}{\partial\eta}\frac{\partial\eta}{\partial y} = 0.
+\]
+Multiplying by the Jacobian $J = x_\xi y_\eta - x_\eta y_\xi$:
+\[
+  J\frac{\partial U}{\partial t}
+  + J\frac{\partial F}{\partial\xi}\frac{\partial\xi}{\partial x}
+  + J\frac{\partial F}{\partial\eta}\frac{\partial\eta}{\partial x}
+  + J\frac{\partial G}{\partial\xi}\frac{\partial\xi}{\partial y}
+  + J\frac{\partial G}{\partial\eta}\frac{\partial\eta}{\partial y} = 0.
+\]
+Using the product rule, we rewrite each flux term:
+$$\begin{aligned}
+  J\frac{\partial F}{\partial\xi}\frac{\partial\xi}{\partial x} &amp;= \frac{\partial}{\partial\xi}\!\left(JF\frac{\partial\xi}{\partial x}\right) - F\frac{\partial}{\partial\xi}\!\left(J\frac{\partial\xi}{\partial x}\right), \\
+  J\frac{\partial F}{\partial\eta}\frac{\partial\eta}{\partial x} &amp;= \frac{\partial}{\partial\eta}\!\left(JF\frac{\partial\eta}{\partial x}\right) - F\frac{\partial}{\partial\eta}\!\left(J\frac{\partial\eta}{\partial x}\right), \\
+  J\frac{\partial G}{\partial\xi}\frac{\partial\xi}{\partial y} &amp;= \frac{\partial}{\partial\xi}\!\left(JG\frac{\partial\xi}{\partial y}\right) - G\frac{\partial}{\partial\xi}\!\left(J\frac{\partial\xi}{\partial y}\right), \\
+  J\frac{\partial G}{\partial\eta}\frac{\partial\eta}{\partial y} &amp;= \frac{\partial}{\partial\eta}\!\left(JG\frac{\partial\eta}{\partial y}\right) - G\frac{\partial}{\partial\eta}\!\left(J\frac{\partial\eta}{\partial y}\right).
+\end{aligned}$$
+Substituting these identities gives
+$$\begin{aligned}
+  J\frac{\partial U}{\partial t}
+  &amp;+ \frac{\partial}{\partial\xi}\!\left(JF\frac{\partial\xi}{\partial x} + JG\frac{\partial\xi}{\partial y}\right)
+   + \frac{\partial}{\partial\eta}\!\left(JF\frac{\partial\eta}{\partial x} + JG\frac{\partial\eta}{\partial y}\right) \\
+  &amp;- F\left[\frac{\partial}{\partial\xi}\!\left(J\frac{\partial\xi}{\partial x}\right) + \frac{\partial}{\partial\eta}\!\left(J\frac{\partial\eta}{\partial x}\right)\right]
+   - G\left[\frac{\partial}{\partial\xi}\!\left(J\frac{\partial\xi}{\partial y}\right) + \frac{\partial}{\partial\eta}\!\left(J\frac{\partial\eta}{\partial y}\right)\right] = 0.
+\end{aligned}$$
+By the metric identities <span class="eqref">(metrics)</span>, the two bracketed metric conservation terms vanish identically:
+$$\begin{aligned}
+  \frac{\partial}{\partial\xi}\!\left(J\frac{\partial\xi}{\partial x}\right) + \frac{\partial}{\partial\eta}\!\left(J\frac{\partial\eta}{\partial x}\right)
+  &amp;= \frac{\partial y_\eta}{\partial\xi} + \frac{\partial(-y_\xi)}{\partial\eta} = y_{\eta\xi} - y_{\xi\eta} = 0, \\
+  \frac{\partial}{\partial\xi}\!\left(J\frac{\partial\xi}{\partial y}\right) + \frac{\partial}{\partial\eta}\!\left(J\frac{\partial\eta}{\partial y}\right)
+  &amp;= \frac{\partial(-x_\eta)}{\partial\xi} + \frac{\partial x_\xi}{\partial\eta} = -x_{\eta\xi} + x_{\xi\eta} = 0.
+\end{aligned}$$
+Therefore, the transformed equation <strong>can</strong> be recast in strong conservation form:
+\[\boxed{
+  \frac{\partial U_1}{\partial t} + \frac{\partial F_1}{\partial\xi} + \frac{\partial G_1}{\partial\eta} = 0,
+}\]
+where
+\[
+  U_1 = J U, \qquad
+  F_1 = J F\xi_x + J G\xi_y = F y_\eta - G x_\eta, \qquad
+  G_1 = J F\eta_x + J G\eta_y = -F y_\xi + G x_\xi.
+\]</p>
+<h4 class="note-h3">Time-Marching Schemes for 2D Unsteady Euler Equations</h4><p>
+ <em>(Lecture dates: 25.05.2021 &amp; 29.05.2021; scan pp. 32–40.)</em></p>
+<p>Consider an unsteady, two-dimensional, inviscid, compressible flow without body forces. The governing Euler equations are:
+$$\begin{aligned}
+  \frac{\partial\rho}{\partial t} &amp;= -\nabla\cdot(\rho\mathbf{q}) = -\left(\rho\frac{\partial u}{\partial x} + u\frac{\partial\rho}{\partial x} + \rho\frac{\partial v}{\partial y} + v\frac{\partial\rho}{\partial y}\right), \\
+  \frac{\partial u}{\partial t} &amp;= -\left(u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} + \frac{1}{\rho}\frac{\partial p}{\partial x}\right), \\
+  \frac{\partial v}{\partial t} &amp;= -\left(u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y} + \frac{1}{\rho}\frac{\partial p}{\partial y}\right). 
+\end{aligned}$$</p>
+        </section><section id="lax-wendroff-technique" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.15</span> <span class="sec-title">Lax–Wendroff Technique</span><a class="sec-link" href="#lax-wendroff-technique" aria-label="Link to this section">#</a></h3>
+          <p>We expand the density at grid point $(i,j)$ at time $t+\delta t$ in a Taylor series about time $t$:
+$$
+  \rho_{ij}^{t+\delta t} = \rho_{ij}^t + \left.\frac{\partial\rho}{\partial t}\right|_{ij}^t \delta t
+  + \left.\frac{\partial^2\rho}{\partial t^2}\right|_{ij}^t \frac{(\delta t)^2}{2} + \cdots.
+  
+$$
+Using second-order central differences in <span class="eqref">(euler cont)</span> gives the first time derivative:
+\[
+  \left.\frac{\partial\rho}{\partial t}\right|_{ij}^t
+  = -\left(\rho_{ij}^t\frac{u_{i+1,j}^t - u_{i-1,j}^t}{2\delta x}
+    + u_{ij}^t\frac{\rho_{i+1,j}^t - \rho_{i-1,j}^t}{2\delta x}
+    + \rho_{ij}^t\frac{v_{i,j+1}^t - v_{i,j-1}^t}{2\delta y}
+    + v_{ij}^t\frac{\rho_{i,j+1}^t - \rho_{i,j-1}^t}{2\delta y}\right).
+\]
+For the second time derivative, differentiate <span class="eqref">(euler cont)</span> with respect to $t$:
+$$
+  \frac{\partial^2\rho}{\partial t^2}
+  = -\left(\rho\frac{\partial^2 u}{\partial x\partial t} + \frac{\partial u}{\partial x}\frac{\partial\rho}{\partial t}
+    + u\frac{\partial^2\rho}{\partial x\partial t} + \frac{\partial\rho}{\partial x}\frac{\partial u}{\partial t}
+    + \rho\frac{\partial^2 v}{\partial y\partial t} + \frac{\partial v}{\partial y}\frac{\partial\rho}{\partial t}
+    + v\frac{\partial^2\rho}{\partial y\partial t} + \frac{\partial\rho}{\partial y}\frac{\partial v}{\partial t}\right).
+  
+$$
+The four mixed space-time derivatives are obtained by differentiating the governing equations w.r.t. $x$ or $y$:</p>
+<ol class="note-list"><li>Differentiating <span class="eqref">(euler u)</span> w.r.t. $x$:
+  \[
+    \frac{\partial^2 u}{\partial x\partial t}
+    = -\left[u\frac{\partial^2 u}{\partial x^2} + \left(\frac{\partial u}{\partial x}\right)^2
+      + v\frac{\partial^2 u}{\partial x\partial y} + \frac{\partial v}{\partial x}\frac{\partial u}{\partial y}
+      + \frac{1}{\rho}\frac{\partial^2 p}{\partial x^2} - \frac{1}{\rho^2}\frac{\partial\rho}{\partial x}\frac{\partial p}{\partial x}\right].
+  \]</li><li>Differentiating <span class="eqref">(euler cont)</span> w.r.t. $x$:
+  \[
+    \frac{\partial^2\rho}{\partial x\partial t}
+    = -\left[\rho\frac{\partial^2 u}{\partial x^2} + 2\frac{\partial\rho}{\partial x}\frac{\partial u}{\partial x}
+      + u\frac{\partial^2\rho}{\partial x^2} + \frac{\partial\rho}{\partial x}\frac{\partial v}{\partial y}
+      + \rho\frac{\partial^2 v}{\partial x\partial y} + \frac{\partial v}{\partial x}\frac{\partial\rho}{\partial y}
+      + v\frac{\partial^2\rho}{\partial x\partial y}\right].
+  \]</li><li>Differentiating <span class="eqref">(euler v)</span> w.r.t. $y$:
+  \[
+    \frac{\partial^2 v}{\partial y\partial t}
+    = -\left[u\frac{\partial^2 v}{\partial x\partial y} + \frac{\partial u}{\partial y}\frac{\partial v}{\partial x}
+      + v\frac{\partial^2 v}{\partial y^2} + \left(\frac{\partial v}{\partial y}\right)^2
+      + \frac{1}{\rho}\frac{\partial^2 p}{\partial y^2} - \frac{1}{\rho^2}\frac{\partial\rho}{\partial y}\frac{\partial p}{\partial y}\right].
+  \]</li><li>Differentiating <span class="eqref">(euler cont)</span> w.r.t. $y$:
+  \[
+    \frac{\partial^2\rho}{\partial y\partial t}
+    = -\left[\rho\frac{\partial^2 u}{\partial x\partial y} + \frac{\partial\rho}{\partial y}\frac{\partial u}{\partial x}
+      + u\frac{\partial^2\rho}{\partial x\partial y} + \frac{\partial u}{\partial y}\frac{\partial\rho}{\partial x}
+      + \rho\frac{\partial^2 v}{\partial y^2} + 2\frac{\partial\rho}{\partial y}\frac{\partial v}{\partial y}
+      + v\frac{\partial^2\rho}{\partial y^2}\right].
+  \]</li></ol>
+<p>Each spatial derivative on the right-hand sides is replaced by its second-order central difference quotient at time $t$ (using $\frac{\partial^2 f}{\partial x^2} \approx \frac{f_{i+1,j}-2f_{ij}+f_{i-1,j}}{(\delta x)^2}$, $\frac{\partial^2 f}{\partial x\partial y} \approx \frac{f_{i+1,j+1}+f_{i-1,j-1}-f_{i-1,j+1}-f_{i+1,j-1}}{4\,\delta x\,\delta y}$, etc.). Similarly, $\left.\frac{\partial u}{\partial t}\right|_{ij}^t$ and $\left.\frac{\partial v}{\partial t}\right|_{ij}^t$ are evaluated via central differences in <span class="eqref">(euler u)</span>–<span class="eqref">(euler v)</span>:
+$$\begin{aligned}
+  \left.\frac{\partial u}{\partial t}\right|_{ij}^t &amp;= -\left[u_{ij}^t\frac{u_{i+1,j}^t-u_{i-1,j}^t}{2\delta x} + v_{ij}^t\frac{u_{i,j+1}^t-u_{i,j-1}^t}{2\delta y} + \frac{1}{\rho_{ij}^t}\frac{p_{i+1,j}^t-p_{i-1,j}^t}{2\delta x}\right], \\
+  \left.\frac{\partial v}{\partial t}\right|_{ij}^t &amp;= -\left[u_{ij}^t\frac{v_{i+1,j}^t-v_{i-1,j}^t}{2\delta x} + v_{ij}^t\frac{v_{i,j+1}^t-v_{i,j-1}^t}{2\delta y} + \frac{1}{\rho_{ij}^t}\frac{p_{i,j+1}^t-p_{i,j-1}^t}{2\delta y}\right].
+\end{aligned}$$
+Substituting these into <span class="eqref">(lw d2rho)</span> and <span class="eqref">(lw taylor)</span> gives $\rho_{ij}^{t+\delta t}$ to second-order accuracy in both space and time.</p>
+        </section><section id="maccormack-s-predictor-corrector-technique" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.16</span> <span class="sec-title">MacCormack's Predictor–Corrector Technique</span><a class="sec-link" href="#maccormack-s-predictor-corrector-technique" aria-label="Link to this section">#</a></h3>
+          <p>MacCormack's technique is an explicit variant of the Lax–Wendroff approach that is second-order accurate in both space and time while avoiding the heavy algebra of computing $\partial^2/\partial t^2$.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig11.svg" alt="Two-dimensional MacCormack grid and (x,y,t) time-marching planes (cf. pp. 37&amp;ndash;38)." width="468" height="200" loading="lazy" decoding="async"><figcaption>Two-dimensional MacCormack grid and $(x,y,t)$ time-marching planes (cf. pp. 37–38).</figcaption></figure>
+
+<p>The update formulas use average time derivatives:
+$$
+  \rho_{ij}^{t+\delta t} = \rho_{ij}^t + \left(\frac{\partial\rho}{\partial t}\right)_{\mathrm{av}}\delta t, \qquad
+  u_{ij}^{t+\delta t} = u_{ij}^t + \left(\frac{\partial u}{\partial t}\right)_{\mathrm{av}}\delta t, \qquad
+  v_{ij}^{t+\delta t} = v_{ij}^t + \left(\frac{\partial v}{\partial t}\right)_{\mathrm{av}}\delta t.
+  
+$$</p>
+<p><strong class="para-h">Step 1: Predictor (forward differences).</strong>
+Replace spatial derivatives on the RHS of <span class="eqref">(euler cont)</span>–<span class="eqref">(euler v)</span> with forward differences:
+\[
+  \left(\frac{\partial\rho}{\partial t}\right)_{ij}^t
+  = -\left(u_{ij}^t\frac{\rho_{i+1,j}^t - \rho_{ij}^t}{\delta x}
+    + v_{ij}^t\frac{\rho_{i,j+1}^t - \rho_{ij}^t}{\delta y}
+    + \rho_{ij}^t\frac{u_{i+1,j}^t - u_{ij}^t}{\delta x}
+    + \rho_{ij}^t\frac{v_{i,j+1}^t - v_{ij}^t}{\delta y}\right).
+\]
+Compute the first-order predicted values:
+\[
+  (\bar{\rho})_{ij}^{t+\delta t} = \rho_{ij}^t + \left(\frac{\partial\rho}{\partial t}\right)_{ij}^t \delta t, \qquad
+  (\bar{u})_{ij}^{t+\delta t} = u_{ij}^t + \left(\frac{\partial u}{\partial t}\right)_{ij}^t \delta t, \qquad
+  (\bar{v})_{ij}^{t+\delta t} = v_{ij}^t + \left(\frac{\partial v}{\partial t}\right)_{ij}^t \delta t.
+\]</p>
+<p><strong class="para-h">Step 2: Corrector (backward differences).</strong>
+Evaluate the predicted time derivative using the barred quantities and rearward differences:
+$$\begin{aligned}
+  \left(\frac{\partial\bar{\rho}}{\partial t}\right)_{ij}^{t+\delta t}
+  = -\Biggl[&amp;(\bar{u})_{ij}^{t+\delta t}\frac{(\bar{\rho})_{ij}^{t+\delta t} - (\bar{\rho})_{i-1,j}^{t+\delta t}}{\delta x}
+    + (\bar{v})_{ij}^{t+\delta t}\frac{(\bar{\rho})_{ij}^{t+\delta t} - (\bar{\rho})_{i,j-1}^{t+\delta t}}{\delta y} \\
+    &amp;+ (\bar{\rho})_{ij}^{t+\delta t}\frac{(\bar{u})_{ij}^{t+\delta t} - (\bar{u})_{i-1,j}^{t+\delta t}}{\delta x}
+    + (\bar{\rho})_{ij}^{t+\delta t}\frac{(\bar{v})_{ij}^{t+\delta t} - (\bar{v})_{i,j-1}^{t+\delta t}}{\delta y}\Biggr].
+\end{aligned}$$
+Form the arithmetic mean
+\[
+  \left(\frac{\partial\rho}{\partial t}\right)_{\mathrm{av}}
+  = \frac{1}{2}\left[\left(\frac{\partial\rho}{\partial t}\right)_{ij}^t + \left(\frac{\partial\bar{\rho}}{\partial t}\right)_{ij}^{t+\delta t}\right],
+\]
+and substitute into <span class="eqref">(mc update)</span> to obtain the final second-order accurate corrected values at $t+\delta t$. (The same procedure applies to $u$ and $v$.)</p>
+<h4 class="note-h3">Higher-Order Compact (HOC) Finite Difference Schemes</h4><p>
+ <em>(Lecture dates: 02.06.2021–09.07.2021; scan pp. 22–31, 41–51, 60–64, 73–79.)</em></p>
+        </section><section id="1d-convection-diffusion-oh4-hoc-scheme" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.17</span> <span class="sec-title">1D Convection–Diffusion $O(h^4)$ HOC Scheme</span><a class="sec-link" href="#1d-convection-diffusion-oh4-hoc-scheme" aria-label="Link to this section">#</a></h3>
+          <p>Consider the 1D boundary value problem on $[a,b]$ with uniform spacing $h$:
+$$
+  -k\frac{d^2\phi}{dx^2} + c\frac{d\phi}{dx} + \phi = f(x), \qquad \phi(a)=\phi_a,\quad \phi(b)=\phi_b.
+  
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig12.svg" alt="One-dimensional uniform 3-point stencil (cf. p. 41)." width="79" height="83" loading="lazy" decoding="async"><figcaption>One-dimensional uniform 3-point stencil (cf. p. 41).</figcaption></figure>
+
+<p>From Taylor expansions of $\phi_{i\pm 1}$ about node $i$:
+\[
+  \frac{d^2\phi_i}{dx^2} = \frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{h^2} - \frac{h^2}{12}\frac{d^4\phi_i}{dx^4} + O(h^4),
+  \qquad
+  \frac{d\phi_i}{dx} = \frac{\phi_{i+1}-\phi_{i-1}}{2h} - \frac{h^2}{3!}\frac{d^3\phi_i}{dx^3} + O(h^4).
+\]
+Substituting into <span class="eqref">(hoc1d)</span>:
+$$
+  -\frac{k}{h^2}(\phi_{i+1}-2\phi_i+\phi_{i-1}) + \frac{c}{2h}(\phi_{i+1}-\phi_{i-1}) + \phi_i - \tau_i = f_i,
+  
+$$
+where the truncation error is
+\[
+  \tau_i = \frac{h^2}{12}\left(2c\frac{d^3\phi_i}{dx^3} - k\frac{d^4\phi_i}{dx^4}\right) + O(h^4).
+\]
+Differentiating <span class="eqref">(hoc1d)</span> once and twice yields
+$$\begin{aligned}
+  \frac{d^3\phi}{dx^3} &amp;= \frac{c}{k}\frac{d^2\phi}{dx^2} + \frac{1}{k}\left(\frac{d\phi}{dx} - \frac{df}{dx}\right), \\
+  \frac{d^4\phi}{dx^4} &amp;= \frac{c^2+k}{k^2}\frac{d^2\phi}{dx^2} + \frac{c}{k^2}\left(\frac{d\phi}{dx} - \frac{df}{dx}\right) - \frac{1}{k}\frac{d^2 f}{dx^2}.
+\end{aligned}$$
+Approximating these derivatives with $O(h^2)$ central differences and substituting back into <span class="eqref">(hoc1d disc)</span> yields the fourth-order compact scheme:
+$$\begin{aligned}
+  &amp;-\frac{k}{h^2}(\phi_{i+1}-2\phi_i+\phi_{i-1}) + \frac{c}{2h}(\phi_{i+1}-\phi_{i-1}) + \phi_i \\
+  &amp;-\frac{h^2}{12}\left[
+    2c\!\left(\frac{c}{k}\delta_x^2\phi_i + \frac{1}{k}\delta_x\phi_i - \frac{1}{k}\delta_x f_i\right)
+    -k\!\left(\frac{c^2+k}{k^2}\delta_x^2\phi_i + \frac{c}{k^2}\delta_x\phi_i - \frac{c}{k^2}\delta_x f_i - \frac{1}{k}\delta_x^2 f_i\right)
+  \right] = f_i + O(h^4),
+\end{aligned}$$
+where $\delta_x\phi_i = \frac{\phi_{i+1}-\phi_{i-1}}{2h}$ and $\delta_x^2\phi_i = \frac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{h^2}$.</p>
+        </section><section id="2d-constant-coefficient-convection-diffusion-oh4-hoc-scheme" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.18</span> <span class="sec-title">2D Constant-Coefficient Convection–Diffusion $O(h^4)$ HOC Scheme</span><a class="sec-link" href="#2d-constant-coefficient-convection-diffusion-oh4-hoc-scheme" aria-label="Link to this section">#</a></h3>
+          <p>Consider the 2D model convection–diffusion equation with constant coefficients $c,d$:
+$$
+  -\left(\frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2}\right) + c\frac{\partial\phi}{\partial x} + d\frac{\partial\phi}{\partial y} = f(x,y),
+  \qquad \phi = \Phi \text{ on } \partial\Omega.
+  
+$$
+Using central difference operators $\delta_x, \delta_y, \delta_x^2, \delta_y^2$:
+\[
+  -\delta_x^2\phi_{ij} - \delta_y^2\phi_{ij} + c\,\delta_x\phi_{ij} + d\,\delta_y\phi_{ij} - \tau_{ij} = f_{ij},
+\]
+with leading truncation error
+\[
+  \tau_{ij} = h^2\left[\frac{1}{6}\!\left(c\frac{\partial^3\phi_{ij}}{\partial x^3} + d\frac{\partial^3\phi_{ij}}{\partial y^3}\right)
+  - \frac{1}{12}\!\left(\frac{\partial^4\phi_{ij}}{\partial x^4} + \frac{\partial^4\phi_{ij}}{\partial y^4}\right)\right] + O(h^4).
+\]
+Differentiating <span class="eqref">(hoc2d const)</span> gives:
+$$\begin{aligned}
+  \frac{\partial^3\phi}{\partial x^3} &amp;= -\frac{\partial^3\phi}{\partial x\partial y^2} + c\frac{\partial^2\phi}{\partial x^2} + d\frac{\partial^2\phi}{\partial x\partial y} - \frac{\partial f}{\partial x}, \\
+  \frac{\partial^3\phi}{\partial y^3} &amp;= -\frac{\partial^3\phi}{\partial x^2\partial y} + c\frac{\partial^2\phi}{\partial x\partial y} + d\frac{\partial^2\phi}{\partial y^2} - \frac{\partial f}{\partial y}, \\
+  \frac{\partial^4\phi}{\partial x^4} &amp;= -\frac{\partial^4\phi}{\partial x^2\partial y^2} - c\frac{\partial^3\phi}{\partial x\partial y^2} + c^2\frac{\partial^2\phi}{\partial x^2} + cd\frac{\partial^2\phi}{\partial x\partial y} + d\frac{\partial^3\phi}{\partial x^2\partial y} - c\frac{\partial f}{\partial x} - \frac{\partial^2 f}{\partial x^2}, \\
+  \frac{\partial^4\phi}{\partial y^4} &amp;= -\frac{\partial^4\phi}{\partial x^2\partial y^2} + c\frac{\partial^3\phi}{\partial x\partial y^2} - d\frac{\partial^3\phi}{\partial x^2\partial y} + cd\frac{\partial^2\phi}{\partial x\partial y} + d^2\frac{\partial^2\phi}{\partial y^2} - d\frac{\partial f}{\partial y} - \frac{\partial^2 f}{\partial y^2}.
+\end{aligned}$$
+Substituting into $\tau_{ij}$ and collecting terms:
+$$\begin{aligned}
+  \tau_{ij} &amp;= \frac{h^2}{12}\left[
+    c^2\frac{\partial^2\phi}{\partial x^2} + 2cd\frac{\partial^2\phi}{\partial x\partial y} + d^2\frac{\partial^2\phi}{\partial y^2}
+    + 2\frac{\partial^4\phi}{\partial x^2\partial y^2} - 2c\frac{\partial^3\phi}{\partial x\partial y^2} - 2d\frac{\partial^3\phi}{\partial x^2\partial y}
+  \right]_{ij} \\
+  &amp;\quad + \frac{h^2}{12}\left[\frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} - c\frac{\partial f}{\partial x} - d\frac{\partial f}{\partial y}\right]_{ij} + O(h^4).
+\end{aligned}$$
+Replacing the derivatives by compact $O(h^2)$ operators ($\delta_x^2, \delta_y^2, \delta_x\delta_y, \delta_x^2\delta_y^2, \delta_x\delta_y^2, \delta_x^2\delta_y$) gives the **2D constant-coefficient $O(h^4)$ HOC scheme**:
+$$\begin{aligned}
+  &amp;-\delta_x^2\phi_{ij} - \delta_y^2\phi_{ij} + c\,\delta_x\phi_{ij} + d\,\delta_y\phi_{ij}
+   -\frac{h^2}{12}\bigl[c^2\delta_x^2 + 2cd\,\delta_x\delta_y + d^2\delta_y^2 + 2\delta_x^2\delta_y^2 - 2c\,\delta_x\delta_y^2 - 2d\,\delta_x^2\delta_y\bigr]\phi_{ij} \\
+  &amp;= f_{ij} + \frac{h^2}{12}\left(\frac{\partial^2 f_{ij}}{\partial x^2} + \frac{\partial^2 f_{ij}}{\partial y^2} - c\frac{\partial f_{ij}}{\partial x} - d\frac{\partial f_{ij}}{\partial y}\right).
+\end{aligned}$$</p>
+        </section><section id="2d-variable-coefficient-oh4-hoc-scheme" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.19</span> <span class="sec-title">2D Variable-Coefficient $O(h^4)$ HOC Scheme</span><a class="sec-link" href="#2d-variable-coefficient-oh4-hoc-scheme" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 04.06.2021; scan pp. 22–25, 48–49.)</em></p>
+<p>For variable coefficients $c = c(x,y)$ and $d = d(x,y)$:
+$$
+  -\left(\frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2}\right) + c(x,y)\frac{\partial\phi}{\partial x} + d(x,y)\frac{\partial\phi}{\partial y} = f(x,y).
+  
+$$
+Differentiating <span class="eqref">(hoc2d var)</span> with respect to $x$ and $y$ produces additional terms involving $\partial c/\partial x$, $\partial c/\partial y$, $\partial d/\partial x$, $\partial d/\partial y$ and their second derivatives:
+$$\begin{aligned}
+  \frac{\partial^3\phi}{\partial x^3} &amp;= -\frac{\partial^3\phi}{\partial x\partial y^2} + c\frac{\partial^2\phi}{\partial x^2} + c_x\frac{\partial\phi}{\partial x} + d\frac{\partial^2\phi}{\partial x\partial y} + d_x\frac{\partial\phi}{\partial y} - f_x, \\
+  \frac{\partial^3\phi}{\partial y^3} &amp;= -\frac{\partial^3\phi}{\partial x^2\partial y} + c\frac{\partial^2\phi}{\partial x\partial y} + c_y\frac{\partial\phi}{\partial x} + d\frac{\partial^2\phi}{\partial y^2} + d_y\frac{\partial\phi}{\partial y} - f_y.
+\end{aligned}$$
+Differentiating again w.r.t. $x$ and $y$ respectively, replacing all derivatives by $O(h^2)$ central difference operators, and substituting into $\tau_{ij}$ yields the compact **$O(h^4)$ variable-coefficient HOC scheme**:
+\[\boxed{
+  -\alpha_{ij}\delta_x^2\phi_{ij} - \beta_{ij}\delta_y^2\phi_{ij} + C_{ij}\delta_x\phi_{ij} + D_{ij}\delta_y\phi_{ij}
+  -\frac{h^2}{6}\bigl[\delta_x^2\delta_y^2 - c_{ij}\delta_x\delta_y^2 - d_{ij}\delta_x^2\delta_y - \gamma_{ij}\delta_x\delta_y\bigr]\phi_{ij} = F_{ij},
+}\]
+where the modified coefficients are
+$$\begin{aligned}
+  \alpha_{ij} &amp;= 1 + \frac{h^2}{12}\bigl(c_{ij}^2 - 2\delta_x c_{ij}\bigr), \\
+  \beta_{ij}  &amp;= 1 + \frac{h^2}{12}\bigl(d_{ij}^2 - 2\delta_y d_{ij}\bigr), \\
+  \gamma_{ij} &amp;= \delta_y c_{ij} - c_{ij}d_{ij} + \delta_x d_{ij}, \\
+  C_{ij}      &amp;= c_{ij} + \frac{h^2}{12}\bigl(\delta_x^2 c_{ij} - c_{ij}\delta_x c_{ij} - d_{ij}\delta_y c_{ij} + \delta_y^2 c_{ij}\bigr), \\
+  D_{ij}      &amp;= d_{ij} + \frac{h^2}{12}\bigl(\delta_x^2 d_{ij} - c_{ij}\delta_x d_{ij} - d_{ij}\delta_y d_{ij} + \delta_y^2 d_{ij}\bigr), \\
+  F_{ij}      &amp;= f_{ij} + \frac{h^2}{12}\bigl(\delta_x^2 f_{ij} + \delta_y^2 f_{ij} - c_{ij}\delta_x f_{ij} - d_{ij}\delta_y f_{ij}\bigr).
+\end{aligned}$$</p>
+        </section><section id="oh6-9-point-compact-scheme-for-the-2d-laplace-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.20</span> <span class="sec-title">$O(h^6)$ 9-Point Compact Scheme for the 2D Laplace Equation</span><a class="sec-link" href="#oh6-9-point-compact-scheme-for-the-2d-laplace-equation" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 09.06.2021; scan pp. 25–28.)</em></p>
+<p>For the 2D Laplace equation $\frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} = 0$, Taylor expansions give
+\[
+  \frac{\partial^2\phi_{ij}}{\partial x^2} = \delta_x^2\phi_{ij} - \frac{h^2}{12}\frac{\partial^4\phi_{ij}}{\partial x^4} - \frac{h^4}{360}\frac{\partial^6\phi_{ij}}{\partial x^6} + O(h^6),
+\]
+and analogously for $y$. Using $\frac{\partial^4\phi}{\partial x^4} = -\frac{\partial^4\phi}{\partial x^2\partial y^2}$ and $\frac{\partial^4\phi}{\partial y^4} = -\frac{\partial^4\phi}{\partial x^2\partial y^2}$, together with
+\[
+  \delta_x^2\delta_y^2\phi_{ij} = \frac{\partial^4\phi_{ij}}{\partial x^2\partial y^2} + \frac{h^2}{12}\left(\frac{\partial^6\phi_{ij}}{\partial x^4\partial y^2} + \frac{\partial^6\phi_{ij}}{\partial x^2\partial y^4}\right) + O(h^4),
+\]
+we obtain the 9-point compact discretization:
+\[
+  -\left[\delta_x^2 + \delta_y^2 + \frac{h^2}{6}\delta_x^2\delta_y^2\right]\phi_{ij} - \hat{\tau}_{ij} = 0,
+\]
+or explicitly,
+\[\boxed{
+  \frac{1}{h^2}\Bigl[20\phi_{ij} - 4\bigl(\phi_{i-1,j}+\phi_{i+1,j}+\phi_{i,j-1}+\phi_{i,j+1}\bigr)
+  - \bigl(\phi_{i-1,j-1}+\phi_{i+1,j-1}+\phi_{i+1,j+1}+\phi_{i-1,j+1}\bigr)\Bigr] = 0.
+}\]
+The leading truncation error is
+\[
+  \hat{\tau}_{ij} = \frac{h^4}{360}\left[\frac{\partial^6\phi}{\partial x^6} + 5\frac{\partial^6\phi}{\partial x^4\partial y^2} + 5\frac{\partial^6\phi}{\partial x^2\partial y^4} + \frac{\partial^6\phi}{\partial y^6}\right]_{ij} + O(h^6).
+\]
+Using $\nabla^2\phi = 0$, we regroup:
+\[
+  \hat{\tau}_{ij} = \frac{h^4}{360}\left[
+    \frac{\partial^4}{\partial x^4}(\nabla^2\phi) + 4\frac{\partial^4}{\partial x^2\partial y^2}(\nabla^2\phi) + \frac{\partial^4}{\partial y^4}(\nabla^2\phi)
+  \right]_{ij} = 0 + 0 + 0 = 0.
+\]
+Hence the 9-point compact stencil is **$O(h^6)$ accurate** for the 2D Laplace equation!</p>
+        </section><section id="hoc-stream-function-vorticity-formulation-velocity-approximations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.21</span> <span class="sec-title">HOC Stream-Function Vorticity Formulation &amp; Velocity Approximations</span><a class="sec-link" href="#hoc-stream-function-vorticity-formulation-velocity-approximations" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 11.06.2021; scan pp. 49–50, 73–75.)</em></p>
+<p>For steady-state 2D viscous incompressible flow with nondimensional forcing $\mathbf{F}$ ($f = |\nabla\times\mathbf{F}|$), the stream-function vorticity equations are
+$$\begin{aligned}
+  -\nabla^2\psi &amp;= \zeta, \\
+  -\nabla^2\zeta + Re(\mathbf{q}\cdot\nabla)\zeta &amp;= f\,Re. 
+\end{aligned}$$
+With moving-wall velocity $V_w$, the no-slip and no-penetration conditions are $\frac{\partial\psi}{\partial n} = \pm V_w$ and $\frac{\partial\psi}{\partial s} = 0$.</p>
+<p>Using the 9-point compact formula for Poisson's equation $-\nabla^2\phi = f$ (where $\frac{\partial^4\phi}{\partial x^4} + \frac{\partial^4\phi}{\partial y^4} = -2\frac{\partial^4\phi}{\partial x^2\partial y^2} - \nabla^2 f$), the **HOC approximation for the stream-function equation <span class="eqref">(hoc psi)</span>** is
+\[\boxed{
+  -\left(\delta_x^2 + \delta_y^2 + \frac{h^2}{6}\delta_x^2\delta_y^2\right)\psi_{ij}
+  = \left[1 + \frac{h^2}{12}(\delta_x^2 + \delta_y^2)\right]\zeta_{ij}.
+}\]
+The HOC approximation for the vorticity equation <span class="eqref">(hoc zeta)</span> is obtained directly from the variable-coefficient HOC scheme with $\phi = \zeta$, $c = Re\,u$, $d = Re\,v$, and RHS $= f\,Re$.</p>
+<p>To maintain $O(h^4)$ accuracy, the velocity components must also be computed to $O(h^4)$:
+\[
+  u_{ij} = \left.\frac{\partial\psi}{\partial y}\right|_{ij}
+  = \delta_y\psi_{ij} - \frac{h^2}{6}\left.\frac{\partial^3\psi}{\partial y^3}\right|_{ij} + O(h^4).
+\]
+Using <span class="eqref">(hoc psi)</span>, $\frac{\partial^3\psi}{\partial y^3} = -\frac{\partial\zeta}{\partial y} - \frac{\partial^3\psi}{\partial x^2\partial y}$, yielding the compact **$O(h^4)$ velocity formulas**:
+$$\begin{aligned}
+  u_{ij} &amp;= \delta_y\psi_{ij} + \frac{h^2}{6}\bigl(\delta_y\zeta_{ij} + \delta_x^2\delta_y\psi_{ij}\bigr) + O(h^4), \\
+  v_{ij} &amp;= -\delta_x\psi_{ij} - \frac{h^2}{6}\bigl(\delta_x\zeta_{ij} + \delta_x\delta_y^2\psi_{ij}\bigr) + O(h^4).
+\end{aligned}$$</p>
+        </section><section id="hoc-oh4-wall-boundary-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.22</span> <span class="sec-title">HOC $O(h^4)$ Wall Boundary Conditions</span><a class="sec-link" href="#hoc-oh4-wall-boundary-conditions" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture dates: 18.06.2021; scan pp. 51, 60, 76–79.)</em></p>
+<p>Consider the left vertical wall ($i=1$, $x=0$, $u_{1j}=0$, $v_{1j}=V_w$). Expanding $\psi_{2j}$ about $(x_1,y_j)$ with forward operator $\delta_x^+$:
+$$
+  v_{1j} = -\delta_x^+\psi_{1j} + \frac{h}{2}\frac{\partial^2\psi_{1j}}{\partial x^2} + \frac{h^2}{6}\frac{\partial^3\psi_{1j}}{\partial x^3} + \frac{h^3}{24}\frac{\partial^4\psi_{1j}}{\partial x^4} + O(h^4).
+  
+$$
+Using $-\nabla^2\psi = \zeta$ along the wall ($u_{1j}=0 \implies \partial u_{1j}/\partial y = 0$, $v_{1j}=V_w \implies \partial^2 v_{1j}/\partial y^2 = 0$):
+\[
+  \frac{\partial^2\psi_{1j}}{\partial x^2} = -\zeta_{1j}, \qquad
+  \frac{\partial^3\psi_{1j}}{\partial x^3} = -\frac{\partial\zeta_{1j}}{\partial x}, \qquad
+  \frac{\partial^4\psi_{1j}}{\partial x^4} = -\frac{\partial^2\zeta_{1j}}{\partial x^2} + \frac{\partial^3 v_{1j}}{\partial x\partial y^2}.
+\]
+Substituting into <span class="eqref">(hoc wall exp)</span>:
+\[
+  v_{1j} = -\delta_x^+\psi_{1j} - \frac{h}{2}\zeta_{1j} - \frac{h^2}{6}\frac{\partial\zeta_{1j}}{\partial x} - \frac{h^3}{24}\frac{\partial^2\zeta_{1j}}{\partial x^2} + \frac{h^3}{24}\frac{\partial^3 v_{1j}}{\partial x\partial y^2} + O(h^4).
+\]
+(Truncating to the first two terms gives the $O(h^2)$ wall formula; using $\frac{\partial\zeta}{\partial x} = \delta_x^+\zeta + O(h)$ gives an $O(h^3)$ formula.)</p>
+<p>For **$O(h^4)$ accuracy**, use $\frac{\partial^3 v_{1j}}{\partial x\partial y^2} = \delta_x^+\delta_y^2 v_{1j} + O(h)$ and $\frac{\partial\zeta_{1j}}{\partial x} = \delta_x^+\zeta_{1j} - \frac{h}{2}\frac{\partial^2\zeta_{1j}}{\partial x^2} + O(h^2)$, so
+\[
+  \frac{h^2}{6}\frac{\partial\zeta_{1j}}{\partial x} + \frac{h^3}{24}\frac{\partial^2\zeta_{1j}}{\partial x^2}
+  = \frac{h^2}{6}\delta_x^+\zeta_{1j} - \frac{h^3}{24}\frac{\partial^2\zeta_{1j}}{\partial x^2} + O(h^4).
+\]
+From the vorticity transport equation <span class="eqref">(hoc zeta)</span> with $u_{1j}=0$:
+\[
+  \frac{\partial^2\zeta_{1j}}{\partial x^2} = Re\,v_{1j}\delta_y\zeta_{1j} - \delta_y^2\zeta_{1j} - f_{1j} Re + O(h^2).
+\]
+Substituting yields the **$O(h^4)$ compact boundary conditions for all four walls** of an $M\times N$ rectangular cavity:
+$$\begin{aligned}
+  \textbf{Left ($i=1$):}\quad &amp;
+    -\delta_x^+\psi_{1j} - \left[\frac{h}{2} + \frac{h^2}{6}\delta_x^+ + \frac{h^3}{24}\bigl(Re\,v_{1j}\delta_y - \delta_y^2\bigr)\right]\zeta_{1j} \\
+    &amp;\qquad = v_{1j} - \frac{h^3}{24}\bigl(\delta_x^+\delta_y^2 v_{1j} - f_{1j} Re\bigr), \\[4pt]
+  \textbf{Right ($i=M$):}\quad &amp;
+    -\delta_x^-\psi_{Mj} + \left[\frac{h}{2} - \frac{h^2}{6}\delta_x^- - \frac{h^3}{24}\bigl(Re\,v_{Mj}\delta_y - \delta_y^2\bigr)\right]\zeta_{Mj} \\
+    &amp;\qquad = v_{Mj} + \frac{h^3}{24}\bigl(\delta_x^-\delta_y^2 v_{Mj} - f_{Mj} Re\bigr), \\[4pt]
+  \textbf{Top ($j=N$):}\quad &amp;
+    \delta_y^-\psi_{iN} - \left[\frac{h}{2} - \frac{h^2}{6}\delta_y^- - \frac{h^3}{24}\bigl(Re\,u_{iN}\delta_x - \delta_x^2\bigr)\right]\zeta_{iN} \\
+    &amp;\qquad = u_{iN} + \frac{h^3}{24}\bigl(\delta_x^2\delta_y^- u_{iN} + f_{iN} Re\bigr), \\[4pt]
+  \textbf{Bottom ($j=1$):}\quad &amp;
+    \delta_y^+\psi_{i1} + \left[\frac{h}{2} + \frac{h^2}{6}\delta_y^+ - \frac{h^3}{24}\bigl(Re\,u_{i1}\delta_x - \delta_x^2\bigr)\right]\zeta_{i1} \\
+    &amp;\qquad = u_{i1} - \frac{h^3}{24}\bigl(\delta_x^2\delta_y^+ u_{i1} + f_{i1} Re\bigr).
+\end{aligned}$$</p>
+        </section><section id="hoc-oh3-corner-boundary-conditions-mtimesn-cavity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.23</span> <span class="sec-title">HOC $O(h^3)$ Corner Boundary Conditions ($M\times N$ Cavity)</span><a class="sec-link" href="#hoc-oh3-corner-boundary-conditions-mtimesn-cavity" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 22.06.2021; scan pp. 29, 60–64.)</em></p>
+<p>At each of the four corners, combining the one-sided $O(h^3)$ normal derivative expansions along the two meeting walls using $\nabla^2\psi = -\zeta$ (e.g., for the upper-left corner $(1,N)$, adding $v_{1N} = -\delta_x^+\psi_{1N} + \frac{h}{2}\left(-\zeta_{1N} - \frac{\partial u_{1N}}{\partial y}\right) + \frac{h^2}{6}\left(-\frac{\partial\zeta_{1N}}{\partial x} - \frac{\partial^2 u_{1N}}{\partial x\partial y}\right) + O(h^3)$ and $u_{1N} = \delta_y^-\psi_{1N} + \frac{h}{2}\left(-\zeta_{1N} + \frac{\partial v_{1N}}{\partial x}\right) - \frac{h^2}{6}\left(-\frac{\partial\zeta_{1N}}{\partial y} + \frac{\partial^2 v_{1N}}{\partial y\partial x}\right) + O(h^3)$ and using $\zeta = v_x - u_y$) yields the four corner conditions:
+$$\begin{aligned}
+  \textbf{Upper Left $(1,N)$:}\quad &amp;
+    (\delta_x^+ - \delta_y^-)\psi_{1N} + \frac{h}{2}\zeta_{1N} + \frac{h^2}{6}(\delta_x^+ - \delta_y^-)\zeta_{1N} \\
+    &amp;\qquad = -u_{1N} - v_{1N} - \frac{h^2}{6}\bigl(\delta_x^+\delta_y^- u_{1N} + \delta_x^+\delta_y^- v_{1N}\bigr) + O(h^3), \\[4pt]
+  \textbf{Lower Left $(1,1)$:}\quad &amp;
+    (\delta_x^+ + \delta_y^+)\psi_{11} + \frac{h}{2}\zeta_{11} + \frac{h^2}{6}(\delta_x^+ + \delta_y^+)\zeta_{11} \\
+    &amp;\qquad = u_{11} - v_{11} - \frac{h^2}{6}\bigl(\delta_x^+\delta_y^+ u_{11} - \delta_x^+\delta_y^+ v_{11}\bigr) + O(h^3), \\[4pt]
+  \textbf{Lower Right $(M,1)$:}\quad &amp;
+    -(\delta_x^- - \delta_y^+)\psi_{M1} + \frac{h}{2}\zeta_{M1} - \frac{h^2}{6}(\delta_x^- - \delta_y^+)\zeta_{M1} \\
+    &amp;\qquad = u_{M1} + v_{M1} + \frac{h^2}{6}\bigl(\delta_x^-\delta_y^+ u_{M1} + \delta_x^-\delta_y^+ v_{M1}\bigr) + O(h^3), \\[4pt]
+  \textbf{Upper Right $(M,N)$:}\quad &amp;
+    -(\delta_x^- + \delta_y^-)\psi_{MN} + \frac{h}{2}\zeta_{MN} - \frac{h^2}{6}(\delta_x^- + \delta_y^-)\zeta_{MN} \\
+    &amp;\qquad = -u_{MN} + v_{MN} + \frac{h^2}{6}\bigl(\delta_x^-\delta_y^- u_{MN} - \delta_x^-\delta_y^- v_{MN}\bigr) + O(h^3).
+\end{aligned}$$</p>
+        </section><section id="worked-example-gauss-seidel-method-for-2d-laplace-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.24</span> <span class="sec-title">Worked Example: Gauss–Seidel Method for 2D Laplace Equation</span><a class="sec-link" href="#worked-example-gauss-seidel-method-for-2d-laplace-equation" aria-label="Link to this section">#</a></h3>
+          <p> <em>(Lecture date: 09.07.2021; scan pp. 29–31, 62.)</em></p>
+<div class="thm-box"><strong>Example.</strong> Write down the $O(h^2)$ finite difference analogue of $\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} = 0$ on the square $0 \le x \le 4$, $0 \le y \le 4$ with boundary conditions
+\[
+  u = 0 \text{ at } x=0,\qquad u = 8+2y \text{ at } x=4,\qquad
+  u = \tfrac{1}{2}x^2 \text{ at } y=0,\qquad u = x^2 \text{ at } y=4.
+\]
+Taking $\Delta x = \Delta y = h = 1.0$, compute the values of $u$ at the internal mesh points by Gauss–Seidel iteration.</div>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-ii-trm-msc-sem-iv_fig13.svg" alt="Uniform 4 4 mesh with Dirichlet boundary values for the Gauss&amp;ndash;Seidel worked example (cf. p. 30)." width="253" height="284" loading="lazy" decoding="async"><figcaption>Uniform $4\times 4$ mesh with Dirichlet boundary values for the Gauss–Seidel worked example (cf. p. 30).</figcaption></figure>
+
+<p> <strong>Solution.</strong> The boundary values are:</p>
+<ul class="note-list"><li>$y=0$ ($u=\frac{1}{2}x^2$): $u_{00}=0,\; u_{10}=\tfrac{1}{2},\; u_{20}=2,\; u_{30}=\tfrac{9}{2},\; u_{40}=8$.</li><li>$y=4$ ($u=x^2$): $u_{04}=0,\; u_{14}=1,\; u_{24}=4,\; u_{34}=9,\; u_{44}=16$.</li><li>$x=0$ ($u=0$): $u_{00}=u_{01}=u_{02}=u_{03}=u_{04}=0$.</li><li>$x=4$ ($u=8+2y$): $u_{40}=8,\; u_{41}=10,\; u_{42}=12,\; u_{43}=14,\; u_{44}=16$.</li></ul>
+<p>The $O(h^2)$ five-point scheme $\frac{u_{i+1,j}-2u_{ij}+u_{i-1,j}}{h^2} + \frac{u_{i,j+1}-2u_{ij}+u_{i,j-1}}{h^2} = 0$ yields the Gauss–Seidel iteration formula:
+\[
+  u_{ij}^{(k+1)} = \frac{1}{4}\left(u_{i+1,j}^{(k)} + u_{i-1,j}^{(k+1)} + u_{i,j+1}^{(k)} + u_{i,j-1}^{(k+1)}\right).
+\]
+Starting from the initial guess $u_{ij}^{(0)} = 0$ for all interior nodes:</p>
+<div class="env-table">
+ 
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Node $(i,j)$</th><th>Iteration $k=1$ (Exact / Decimal)</th><th>Iteration $k=2$ (Exact / Decimal)</th></tr><tr><td>$u_{11}$</td><td>$\frac{1}{4}(0+0+0+\frac{1}{2}) = \frac{1}{8} = 0.1250$</td><td>$\frac{17}{64} = 0.2656$</td></tr><tr><td>$u_{21}$</td><td>$\frac{1}{4}(0+\frac{1}{8}+0+2) = \frac{17}{32} = 0.5313$</td><td>$\frac{789}{512} = 1.5410$</td></tr><tr><td>$u_{31}$</td><td>$\frac{1}{4}(10+\frac{17}{32}+0+\frac{9}{2}) = \frac{481}{128} = 3.7578$</td><td>$\frac{1281}{256} = 5.0039$</td></tr><tr><td>$u_{12}$</td><td>$\frac{1}{4}(0+0+0+\frac{1}{8}) = \frac{1}{32} = 0.0313$</td><td>$\frac{85}{512} = 0.1660$</td></tr><tr><td>$u_{22}$</td><td>$\frac{1}{4}(0+\frac{1}{32}+0+\frac{17}{32}) = \frac{9}{64} = 0.1406$</td><td>$\frac{217}{128} = 1.6953$</td></tr><tr><td>$u_{32}$</td><td>$\frac{1}{4}(12+\frac{9}{64}+0+\frac{481}{128}) = \frac{2035}{512} = 3.9746$</td><td>$\frac{26335}{4096} = 6.4294$</td></tr><tr><td>$u_{13}$</td><td>$\frac{33}{128} = 0.2578$</td><td>$\frac{145}{256} = 0.5664$</td></tr><tr><td>$u_{23}$</td><td>$\frac{563}{512} = 1.0996$</td><td>$\frac{13599}{4096} = 3.3201$</td></tr><tr><td>$u_{33}$</td><td>$\frac{7187}{1024} = 7.0186$</td><td>$\frac{67071}{8192} = 8.1874$</td></tr></table></div>
+<div class="fig-cap">First two Gauss–Seidel iterations for the 2D Laplace example (all $k=1$ values and $u_{11}^{(2)}, u_{21}^{(2)}, u_{31}^{(2)}$ verified verbatim against pp. 30–31).</div>
+</div>
+<p>Iterations continue until $\bigl|u_{ij}^{(k)} - u_{ij}^{(k+1)}\bigr| &lt; \varepsilon$ at all internal mesh points.</p>
+<h4 class="note-h3">Turbulent Flow &amp; Incompressible RANS Equations</h4><p>
+ <em>(Scan pp. 96–102; pp. 96–100 reproduced from textbook <em>Introduction to Computational Fluid Dynamics</em>, pp. 452–456.)</em></p>
+        </section><section id="characteristics-of-turbulent-flow" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.25</span> <span class="sec-title">Characteristics of Turbulent Flow</span><a class="sec-link" href="#characteristics-of-turbulent-flow" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li>Turbulent flows are <strong>three-dimensional</strong>. Although the time-averaged velocity may depend on only two space coordinates, the instantaneous velocity field is random in all three dimensions.</li><li>Strong <strong>vorticity</strong> is present. Vortex stretching is one of the principal mechanisms by which turbulence intensity is increased.</li><li>Turbulence is <strong>diffusive</strong>: it enhances the rate at which conserved quantities are stirred and mixed by bringing fluid parcels of differing concentrations into contact.</li><li>Turbulence is <strong>dissipative</strong>: viscous action reduces velocity gradients, irreversibly converting kinetic energy into internal energy.</li><li>At any fixed point in space, velocity and pressure exhibit irregular fluctuations caused by fluid “lumps” of varying sizes called <strong>eddies</strong>, which continually form and disintegrate. External flow conditions determine the size of the largest eddies.</li></ul>
+        </section><section id="reynolds-decomposition-and-properties-of-averaging" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.26</span> <span class="sec-title">Reynolds Decomposition and Properties of Averaging</span><a class="sec-link" href="#reynolds-decomposition-and-properties-of-averaging" aria-label="Link to this section">#</a></h3>
+          <p>Following Osborne Reynolds (1894), each instantaneous flow variable is decomposed into a mean and a fluctuating part:
+$$
+  u = \bar{u} + u', \qquad v = \bar{v} + v', \qquad w = \bar{w} + w', \qquad p = \bar{p} + p',
+  
+$$
+where the time-averaged quantity $\bar{g}$ is defined by
+\[
+  \bar{g} = \frac{1}{\Delta t}\int_{t_0}^{t_0+\Delta t} g\,dt,
+\]
+with $\Delta t$ large compared to the period of turbulent fluctuations yet small compared to any slow unsteadiness of the mean flow.</p>
+<p><strong class="para-h">Reynolds averaging axioms.</strong>
+$$\begin{gathered}
+  \overline{a + b} = \bar{a} + \bar{b}, \qquad
+  \overline{Ka} = K\bar{a}\;\;(K=\text{const.}), \qquad
+  \bar{K} = K, \\
+  \overline{\frac{\partial a}{\partial t}} = \frac{\partial\bar{a}}{\partial t}, \qquad
+  \overline{\frac{\partial a}{\partial x^\alpha}} = \frac{\partial\bar{a}}{\partial x^\alpha}\;\;(x^\alpha = x,y,z), \qquad
+  \overline{\bar{a} b} = \bar{a}\bar{b}.
+\end{gathered}$$
+Setting $b=1$ gives $\overline{\bar{a}} = \bar{a}$, so $\overline{a'} = \overline{a - \bar{a}} = 0$. Setting $b=b'$ and $b=\bar{b}$ gives
+\[
+  \overline{\bar{a} b'} = \overline{a'\bar{b}} = 0, \qquad \overline{\bar{a}\bar{b}} = \bar{a}\bar{b}.
+\]
+Consequently,
+$$
+  \overline{ab} = \overline{(\bar{a}+a')(\bar{b}+b')} = \bar{a}\bar{b} + \overline{a'b'}.
+  
+$$
+In general, the correlation $\overline{a'b'}$ does <em>not</em> vanish identically.</p>
+        </section><section id="derivation-of-3d-and-2d-incompressible-rans-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.27</span> <span class="sec-title">Derivation of 3D and 2D Incompressible RANS Equations</span><a class="sec-link" href="#derivation-of-3d-and-2d-incompressible-rans-equations" aria-label="Link to this section">#</a></h3>
+          <p>The 3D incompressible continuity and momentum equations in conservative form are
+$$\begin{aligned}
+  \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} &amp;= 0, \\
+  \rho\left[\frac{\partial u}{\partial t} + \frac{\partial u^2}{\partial x} + \frac{\partial(uv)}{\partial y} + \frac{\partial(uw)}{\partial z}\right]
+  &amp;= -\frac{\partial p}{\partial x} + \left(\frac{\partial\tau_{xx}}{\partial x} + \frac{\partial\tau_{xy}}{\partial y} + \frac{\partial\tau_{xz}}{\partial z}\right) + f_x,
+\end{aligned}$$
+and analogously for $y$ and $z$, where the viscous stress tensor components are
+$$\begin{gathered}
+  \tau_{xx} = 2\mu\frac{\partial u}{\partial x},\qquad
+  \tau_{yy} = 2\mu\frac{\partial v}{\partial y},\qquad
+  \tau_{zz} = 2\mu\frac{\partial w}{\partial z}, \\
+  \tau_{xy} = \tau_{yx} = \mu\!\left(\frac{\partial u}{\partial y} + \frac{\partial v}{\partial x}\right),\qquad
+  \tau_{xz} = \tau_{zx} = \mu\!\left(\frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}\right),\qquad
+  \tau_{yz} = \tau_{zy} = \mu\!\left(\frac{\partial v}{\partial z} + \frac{\partial w}{\partial y}\right).
+\end{gathered}$$
+Substituting <span class="eqref">(reynolds decomp)</span> and time-averaging using <span class="eqref">(reynolds prod)</span> yields the <strong>mean continuity equation</strong>
+\[
+  \frac{\partial\bar{u}}{\partial x} + \frac{\partial\bar{v}}{\partial y} + \frac{\partial\bar{w}}{\partial z} = 0,
+\]
+and the <strong>3D $x$-momentum RANS equation</strong>:
+$$\begin{aligned}
+  \rho\left[\frac{\partial\bar{u}}{\partial t} + \frac{\partial\bar{u}^2}{\partial x} + \frac{\partial(\bar{u}\bar{v})}{\partial y} + \frac{\partial(\bar{u}\bar{w})}{\partial z}\right]
+  &amp;= -\frac{\partial\bar{p}}{\partial x}
+   + \left\{\frac{\partial\bar{\tau}_{xx}}{\partial x} + \frac{\partial\bar{\tau}_{xy}}{\partial y} + \frac{\partial\bar{\tau}_{xz}}{\partial z}\right\} \\
+  &amp;\quad + \left[\frac{\partial}{\partial x}(-\rho\overline{u'^2}) + \frac{\partial}{\partial y}(-\rho\overline{u'v'}) + \frac{\partial}{\partial z}(-\rho\overline{u'w'})\right],
+\end{aligned}$$
+with analogous equations for $y$ and $z$. The additional terms form the symmetric <strong>Reynolds (eddy) stress tensor</strong> $\overline{\overline{\tau}}^t$:
+\[
+  \tau_{xx}^t = -\rho\overline{u'^2},\qquad
+  \tau_{yy}^t = -\rho\overline{v'^2},\qquad
+  \tau_{zz}^t = -\rho\overline{w'^2},
+\]
+\[
+  \tau_{xy}^t = -\rho\overline{u'v'},\qquad
+  \tau_{yz}^t = -\rho\overline{v'w'},\qquad
+  \tau_{zx}^t = -\rho\overline{w'u'}.
+\]
+The total mean stress tensor is thus $\overline{\overline{\tau}} = \overline{\overline{\tau}}^l + \overline{\overline{\tau}}^t$.</p>
+<p>For a <strong>two-dimensional mean flow</strong>, the incompressible RANS equations reduce to:
+$$\begin{aligned}
+  \rho\left[\frac{\partial\bar{u}}{\partial t} + \frac{\partial\bar{u}^2}{\partial x} + \frac{\partial(\bar{u}\bar{v})}{\partial y}\right]
+  &amp;= -\frac{\partial\bar{p}}{\partial x} + \left\{\frac{\partial\bar{\tau}_{xx}}{\partial x} + \frac{\partial\bar{\tau}_{xy}}{\partial y}\right\}
+   + \left[\frac{\partial}{\partial x}(-\rho\overline{u'^2}) + \frac{\partial}{\partial y}(-\rho\overline{u'v'})\right], \\
+  \rho\left[\frac{\partial\bar{v}}{\partial t} + \frac{\partial(\bar{v}\bar{u})}{\partial x} + \frac{\partial\bar{v}^2}{\partial y}\right]
+  &amp;= -\frac{\partial\bar{p}}{\partial y} + \left\{\frac{\partial\bar{\tau}_{yx}}{\partial x} + \frac{\partial\bar{\tau}_{yy}}{\partial y}\right\}
+   + \left[\frac{\partial}{\partial x}(-\rho\overline{u'v'}) + \frac{\partial}{\partial y}(-\rho\overline{v'^2})\right], \\
+  \frac{\partial\bar{u}}{\partial x} + \frac{\partial\bar{v}}{\partial y} &amp;= 0.
+\end{aligned}$$</p>
+        </section><section id="closure-problem-and-turbulence-modelling" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.28</span> <span class="sec-title">Closure Problem and Turbulence Modelling</span><a class="sec-link" href="#closure-problem-and-turbulence-modelling" aria-label="Link to this section">#</a></h3>
+          <p>In 3D, the RANS system consists of <strong>4 equations</strong> (1 continuity + 3 momentum) for <strong>10 unknowns</strong>:
+\[
+  \underbrace{\bar{u},\;\bar{v},\;\bar{w},\;\bar{p}}_{4\text{ mean quantities}}, \qquad
+  \underbrace{-\rho\overline{u'^2},\;-\rho\overline{v'^2},\;-\rho\overline{w'^2},\;-\rho\overline{u'v'},\;-\rho\overline{v'w'},\;-\rho\overline{w'u'}}_{6\text{ Reynolds stress components}}.
+\]
+Because the number of equations is smaller than the number of unknowns, the system is unclosed—this is the <strong>closure problem of turbulence</strong>. Salient points (Majumdar, 1991):</p>
+<ul class="note-list"><li>Additional model equations (<strong>turbulence models</strong>) are required to determine the Reynolds stresses $-\rho\overline{u'^2}, -\rho\overline{u'v'}, \dots$ in terms of mean flow quantities.</li><li>Exact transport equations can be derived for each second-order Reynolds stress, but they introduce unknown third-order correlations, which again require modelling.</li><li>Closure is therefore only possible through <strong>semi-empirical information</strong>, either via purely <em>algebraic relations</em> connecting Reynolds stresses to mean flow gradients or via <em>differential transport equations</em> for turbulence quantities (such as turbulent kinetic energy and dissipation rate).</li><li>Because empirical constants depend heavily on experimental data, turbulence models have limited validity and generally cannot be extrapolated blindly to unrelated geometries or flow regimes.</li><li>Coupled nonlinear RANS and turbulence-model equations are typically solved using finite volume, finite element, or finite difference methods.</li></ul>
+        </section>

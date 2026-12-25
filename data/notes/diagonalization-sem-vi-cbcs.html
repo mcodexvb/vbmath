@@ -1,0 +1,636 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Diagonalization</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> Diagonalization<br>
+   Visva-Bharati University — B.Sc. Sem-VI (CBCS), Linear Algebra</p>
+
+<p><strong>Q1.</strong> Given a linear operator $T : V \to V$. Does $\exists$ a basis $B$ of $V$ such that the matrix of $T$ relative to $B$ is diagonal?</p>
+<p><strong>#</strong> Assume that $\exists$ a basis $B = \{v_1, v_2, \dots, v_n\}$ of $V$ such that the matrix of $T$ is diagonal relative to the basis $B$.
+$$\begin{aligned}
+  T(v_1) &amp;= c_1 v_1 + 0 \cdot v_2 + \cdots + 0 \cdot v_n \\
+  T(v_2) &amp;= 0 \cdot v_1 + c_2 \cdot v_2 + \cdots + 0 \cdot v_n \\
+  &amp;\;\;\vdots \\
+  T(v_n) &amp;= 0 \cdot v_1 + 0 \cdot v_2 + \cdots + c_n v_n.
+\end{aligned}$$</p>
+<p><strong><u>Definition</u></strong>: An element $c \in F$ is said to be an “eigenvalue” of $T$ if $T(v) = cv$ for some $v (\neq 0) \in V$. In that case, $v$ is called an “eigenvector” of $T$ corresponding to the eigenvalue $c$.</p>
+<p><strong><u>Proposition</u></strong>: Let $T : V \to V$ be a linear operator. For $c \in F$, let $W_c = \{v \in V \mid T(v) = cv\}$. Then $W_c$ is a subspace of $V$.</p>
+<p><strong><u>Proof</u></strong>: Clearly, $0 \in W_c$ since $T(0) = 0 = c \cdot 0$.</p>
+<p>Let $v_1, v_2 \in W_c$ &amp; $\alpha \in F$.</p>
+<p>Then $T(v_1) = c v_1$ &amp; $T(v_2) = c v_2$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(\alpha v_1 + v_2) &amp;= \alpha T(v_1) + T(v_2) \quad [\because T \text{ is linear}] \\
+  &amp;= \alpha c v_1 + c v_2 \\
+  &amp;= c \alpha v_1 + c v_2 \\
+  &amp;= c(\alpha v_1 + v_2)
+\end{aligned}$$
+$\Rightarrow \alpha v_1 + v_2 \in W_c \ \forall\,\alpha \in F \text{ \&amp; } v_1, v_2 \in V$. <span class="ednote">[Ed.: Original writes $v_1, v_2 \in V$; this should be $v_1, v_2 \in W_c$.]</span></p>
+<p>Hence $W_c$ is a subspace of $V$.</p>
+<p><strong>#</strong> If $v (\neq 0) \in V$ be an eigenvector of $T$ corresponding to an eigenvalue $c \in F$, then
+$$\begin{aligned}
+  T(v) &amp;= cv \\
+  \Leftrightarrow T(v) - cv &amp;= 0 \\
+  \Leftrightarrow (T - cI)(v) &amp;= 0.
+\end{aligned}$$
+In other words, $v$ is annihilated by the operator $(T - cI)$.</p>
+<p>That is, $v \in \ker(T - cI)$</p>
+<p> i.e., $(T - cI)$ is not injective   $[\because (0 \neq) v \in \ker(T - cI)]$.</p>
+<p>If the matrix of $T$ relative to some basis $B$ of $V$ is $A$, then the matrix of $(T - cI)$ relative to the same basis is $(A - cI)$.</p>
+<p>Since $(T - cI)$ is not injective, then $(T - cI)$ is not an invertible linear operator. Hence the matrix of $(T - cI)$, i.e., the matrix $(A - cI)$ is also not invertible. That is, $\det(A - cI) = 0$.</p>
+<p><strong><u>Definition</u></strong>: Let $A_{n\times n} \in M_{n\times n}(F)$. The characteristic polynomial of $A$ is $f_A(x) = \det(xI - A)$.</p>
+<p><strong><u>Remark</u></strong>: If $A_{n\times n} \in M_{n\times n}(F)$, then the degree of the characteristic polynomial of $A$ is $n$. Hence $A$ can have at most $n$ distinct eigenvalues in $F$.</p>
+<p><strong><u>Example</u></strong>: Let $A = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$.</p>
+<p>Now,
+$$\begin{aligned}
+  \det(xI - A) &amp;= \det\!\left\{\begin{pmatrix} x &amp; 0 \\ 0 &amp; x \end{pmatrix} - \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\right\} \\
+  &amp;= \det\begin{pmatrix} x &amp; 1 \\ -1 &amp; x \end{pmatrix} = x^2 + 1.
+\end{aligned}$$
+If $A$ is considered as a matrix over $\mathbb{R}$, then $A$ does not have any eigenvalue in $\mathbb{R}$.</p>
+<p>On the other hand, if $A$ is considered as a matrix over $\mathbb{C}$, then $A$ has two distinct eigenvalues in $\mathbb{C}$, viz., $i$ &amp; $-i$.</p>
+<p><strong><u>Theorem</u></strong>: If $A$ &amp; $B$ are two $(n\times n)$ matrices over $F$ which are similar, then eigenvalues of $A$ &amp; $B$ are same.</p>
+<p><strong><u>Proof</u></strong>: Since the matrices $A$ &amp; $B$ are similar, then $\exists$ an invertible matrix $P$ such that
+\[
+  B = P^{-1} A P.
+\]
+Now, the characteristic polynomial of $B$ is,
+$$\begin{aligned}
+  f_B(x) &amp;= \det(xI - B) \\
+  &amp;= \det(xI - P^{-1} A P) \\
+  &amp;= \det\!\left(P^{-1}(xI)P - P^{-1}AP\right) \\
+  &amp;= \det\!\left(P^{-1}(xI - A)P\right) \qquad \left[\begin{aligned}\because\; &amp; P^{-1}(xI)P \\ &amp;= x(P^{-1}I)P \\ &amp;= x(IP^{-1})P \\ &amp;= xI\end{aligned}\right] \\
+  &amp;= \det(P^{-1})\det(xI - A)\det(P) \\
+  &amp;= \det(P)^{-1}\det(P)\det(xI - A) \qquad \left[\because \det(P^{-1}) = \det(P)^{-1}\right] \\
+  &amp;= \det(xI - A) \\
+  &amp;= f_A(x).
+\end{aligned}$$
+Hence the roots of $f_A(x) = 0$ &amp; those of $f_B(x) = 0$ are the same. Consequently, the eigenvalues of $A$ &amp; those of $B$ are the same.</p>
+<p><strong><u>Remark</u></strong>: If for two matrices $A$ &amp; $B$ over a field $F$, $f_A(x)$ &amp; $f_B(x)$ are same, then $A$ is not necessarily similar to $B$.</p>
+<p>For example, let $A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$ &amp; $B = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}$.</p>
+<p>Then $A \neq B$,
+$$\begin{aligned}
+  f_A(x) &amp;= \det(xI - A) \\
+  &amp;= \det\begin{pmatrix} x-1 &amp; 0 \\ 0 &amp; x-1 \end{pmatrix} \\
+  &amp;= (x-1)^2
+\end{aligned}$$
+&amp;
+$$\begin{aligned}
+  f_B(x) &amp;= \det(xI - B) \\
+  &amp;= \det\begin{pmatrix} x-1 &amp; -1 \\ 0 &amp; x-1 \end{pmatrix} \\
+  &amp;= (x-1)^2.
+\end{aligned}$$
+Hence $f_A(x)$ &amp; $f_B(x)$ are same.</p>
+<p>We need to ensure that $A$ is not similar to $B$.</p>
+<p>If possible, let $A$ is similar to $B$. Then
+\[
+  B = P^{-1}AP \quad \text{for some invertible matrix } P.
+\]
+But
+\[
+  P^{-1}AP = P^{-1}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}P = P^{-1}P = I \neq B.
+\]
+So, $A$ is not similar to $B$.</p>
+<p><strong><u>Definition</u></strong>: Let $V$ be a finite-dimensional vector space over a field $F$. Let $T : V \to V$ be a linear operator. We say that $T$ is diagonalizable if $\exists$ a basis of $V$ consisting of eigenvectors.</p>
+<p><strong>#</strong> Let $\{v_1, v_2, \dots, v_n\}$ be a basis of $V$ consisting of eigenvectors. Then
+$$\begin{aligned}
+  T(v_1) &amp;= c_1 v_1 + \cdots + 0 \cdot v_n \\
+  T(v_2) &amp;= 0 \cdot v_1 + c_2 v_2 + \cdots + 0 \cdot v_n \\
+  &amp;\;\;\vdots \\
+  T(v_n) &amp;= 0 \cdot v_1 + 0 \cdot v_2 + \cdots + c_n v_n \qquad \text{where } c_i \in F_i.\; 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Typo for $c_i \in F$.]</span>
+Now matrix of $T$ relative to the basis $\{v_1, \dots, v_n\}$ is
+\[
+  \begin{pmatrix}
+    c_1 &amp; \cdots &amp; \cdots &amp; 0 \\
+    0 &amp; \ddots &amp; &amp; \vdots \\
+    \vdots &amp; &amp; \ddots &amp; \vdots \\
+    0 &amp; \cdots &amp; \cdots &amp; c_n
+  \end{pmatrix}.
+\]</p>
+<p><strong><u>Lemma</u></strong>: If $D = \begin{bmatrix} c_1 &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; c_2 &amp; \cdots &amp; 0 \\ \vdots &amp; &amp; \ddots &amp; \vdots \\ 0 &amp; \cdots &amp; \cdots &amp; c_n \end{bmatrix}$ be a diagonal matrix, then the eigenvalues of $D$ are $c_1, c_2, \dots, c_n$.</p>
+<p><strong><u>Proof</u></strong>: We have
+$$\begin{aligned}
+  f_D(x) &amp;= \det(xI - D) \\
+  &amp;= \det\!\left(\begin{bmatrix} x &amp; \cdots &amp; 0 \\ \vdots &amp; x &amp; \vdots \\ 0 &amp; \cdots &amp; x \end{bmatrix} - \begin{bmatrix} c_1 &amp; \cdots &amp; 0 \\ 0 &amp; c_2 &amp; \vdots \\ \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; \cdots &amp; c_n \end{bmatrix}\right) \\
+  &amp;= \det\begin{pmatrix} x-c_1 &amp; \cdots &amp; \cdots &amp; 0 \\ 0 &amp; x-c_2 &amp; &amp; \vdots \\ \vdots &amp; &amp; \ddots &amp; \vdots \\ 0 &amp; \cdots &amp; \cdots &amp; x-c_n \end{pmatrix} \\
+  &amp;= (x - c_1)(x - c_2)\cdots(x - c_n).
+\end{aligned}$$</p>
+<p>$\therefore$ Eigenvalues of $D$ are $c_1, c_2, \dots, c_n$.</p>
+<p><strong><u>Example</u></strong>: Let $A = \begin{bmatrix} 3 &amp; 1 &amp; -1 \\ 2 &amp; 2 &amp; -1 \\ 2 &amp; 2 &amp; 0 \end{bmatrix} \in M_{3\times 3}(\mathbb{R})$.</p>
+<p>Check the diagonalizability of $A$:</p>
+<p>$\Rightarrow$ To check if $A$ is diagonalizable, we have to check if $\exists$ some invertible $(3\times 3)$ matrix $P$ such that $P^{-1}AP$ is diagonal.</p>
+<p>Now, $\det(x - AI) = 0$ <span class="ednote">[Ed.: Slip for $\det(xI - A) = 0$; the matrix on the next line is correctly $xI - A$.]</span>
+$$\begin{aligned}
+  \Rightarrow \det\begin{bmatrix} x-3 &amp; -1 &amp; 1 \\ -2 &amp; x-2 &amp; 1 \\ -2 &amp; -2 &amp; x \end{bmatrix} &amp;= 0 \\
+  \Rightarrow (x-3)\bigl(x(x-2)+2\bigr) + 1(-2x+2) + 1\bigl(4+2(x-2)\bigr) &amp;= 0 \\
+  \Rightarrow (x-3)(x^2-2x+2) - 2x + 2 + 2x &amp;= 0 \\
+  \Rightarrow x^3 - 3x^2 - 2x^2 + 6x + 2x - 6 + 2 &amp;= 0 \\
+  \Rightarrow x^3 - 5x^2 + 8x - 4 &amp;= 0 \\
+  \Rightarrow x^3 - x^2 - 4x^2 + 4x + 4x - 4 &amp;= 0 \\
+  \Rightarrow x^2(x-1) - 4x(x-1) + 4(x-1) &amp;= 0 \\
+  \Rightarrow (x-1)(x^2 - 4x + 4) &amp;= 0 \\
+  \Rightarrow (x-1)(x-2)^2 &amp;= 0.
+\end{aligned}$$
+$\therefore x = 1, 2, 2$.</p>
+<p>Therefore the eigenvalues of $A$ are $1, 2$ &amp; $2$.</p>
+<p>To find a basis of the eigenspace $W_1 = \{x \in \mathbb{R}^3 \mid Ax = 1\cdot x\}$ it is enough to find a basis of $\ker(A - I)$.</p>
+<p>Now,
+$$\begin{aligned}
+  A - I &amp;= \begin{bmatrix} 3 &amp; 1 &amp; -1 \\ 2 &amp; 2 &amp; -1 \\ 2 &amp; 2 &amp; 0 \end{bmatrix} - \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \\
+  &amp;= \begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 2 &amp; 1 &amp; -1 \\ 2 &amp; 2 &amp; -1 \end{bmatrix}.
+\end{aligned}$$
+We see that $\operatorname{rank}(A - I) = 2$ &amp; therefore by rank-nullity theorem, we have
+\[
+  \dim(\ker(A - I)) = 1.
+\]
+To find a non-zero element in $\ker(A - I)$, let $\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}$ be one such element. Then
+$$\begin{aligned}
+  (A - I)\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} &amp;= \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \\
+  \Rightarrow \begin{pmatrix} 2 &amp; 1 &amp; -1 \\ 2 &amp; 1 &amp; -1 \\ 2 &amp; 2 &amp; -1 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} &amp;= \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}
+\end{aligned}$$
+$$\begin{aligned}
+  \Rightarrow \quad 2x_1 + x_2 &amp;= x_3 \\
+  2x_1 + x_2 &amp;= x_3 \\
+  2x_1 + 2x_2 &amp;= x_3.
+\end{aligned}$$
+We immediately see that $\begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}$ is a non-zero element in $\ker(A - I)$.</p>
+<p>Since $\dim(\ker(A - I)) = 1$, we conclude that $\left\{\begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix}\right\}$ is a basis of $\ker(A - I)$.</p>
+<p>Now, we find a basis of $\ker(A - 2I)$.
+$$\begin{aligned}
+  A - 2I &amp;= \begin{pmatrix} 3 &amp; 1 &amp; -1 \\ 2 &amp; 2 &amp; -1 \\ 2 &amp; 2 &amp; 0 \end{pmatrix} - \begin{pmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 1 &amp; 1 &amp; -1 \\ 2 &amp; 0 &amp; -1 \\ 2 &amp; 2 &amp; -2 \end{pmatrix}.
+\end{aligned}$$
+We find that $\operatorname{rank}(A - 2I) = 2$. Hence by rank-nullity theorem, we have $\dim(\ker(A - 2I)) = 3 - 2 = 1$.</p>
+<p>Let $\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}$ be a non-zero element in $\ker(A - 2I)$.</p>
+<p>Then,
+$$\begin{aligned}
+  (A - 2I)\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} &amp;= \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \\
+  \Rightarrow \begin{pmatrix} 1 &amp; 1 &amp; -1 \\ 2 &amp; 0 &amp; -1 \\ 2 &amp; 2 &amp; -2 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} &amp;= \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}.
+\end{aligned}$$
+$$\begin{aligned}
+  \therefore \quad x_1 + x_2 &amp;= x_3 \\
+  2x_1 + 0 \cdot x_2 &amp;= x_3 \\
+  2x_1 + 2x_2 &amp;= +2x_3.
+\end{aligned}$$
+We immediately see that $\begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix} \in \ker(A - 2I)$.</p>
+<p>Since $\dim(\ker(A - 2I)) = 1$, then we conclude that $\left\{\begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix}\right\}$ is a basis of $\ker(A - 2I)$.</p>
+<p>Thus we find that $\dim(\ker(A - 2I)) = \dim(\ker(A - I)) = 1$.</p>
+<p>Hence $\nexists$ any basis $\{v_1, v_2, v_3\}$ consisting of eigenvectors &amp; therefore $A$ is not diagonalizable.</p>
+<p><strong><u>Lemma</u></strong>: Let $V$ be a finite-dimensional vector space over a field $F$ and $T \in L(V, V)$. If $\alpha$ is an eigenvector corresponding to the eigenvalue $c$, then for any $f(x) \in F[x]$, we have $(f(T))(\alpha) = f(c) \cdot \alpha$.</p>
+<p><strong><u>Proof</u></strong>: Let $f(x) = a_0 + a_1 x + \cdots + a_k x^k \in F[x]$.</p>
+<p>Since $\alpha$ is an eigenvector with eigenvalue $c$, then $T(\alpha) = c\alpha$.</p>
+<p>Now,
+$$\begin{aligned}
+  T^2(\alpha) &amp;= T(T(\alpha)) \\
+  &amp;= T(c\alpha) \\
+  &amp;= c T(\alpha) \quad [\because T \text{ is linear}] \\
+  &amp;= c(c\alpha) \\
+  &amp;= c^2\alpha.
+\end{aligned}$$
+By induction on $n$, we obtain
+\[
+  T^n(\alpha) = c^n \alpha \quad \forall\, n \in \mathbb{N}.
+\]
+Now,
+$$\begin{aligned}
+  (f(T))(\alpha) &amp;= (a_0 I + a_1 T + \cdots + a_k T^k)(\alpha) \\
+  &amp;= a_0 I(\alpha) + a_1 T(\alpha) + \cdots + a_k T^k(\alpha) \\
+  &amp;= a_0 \alpha + a_1(c\alpha) + \cdots + a_k(c^k \alpha) \\
+  &amp;= (a_0 + a_1 c + \cdots + a_k c^k)(\alpha) \\
+  &amp;= f(c) \cdot \alpha.
+\end{aligned}$$</p>
+<p><strong><u>Proposition</u></strong>: Let $V$ be a finite dimensional vector space over a field $F$ &amp; $T \in L(V, V)$. Let $c_1, c_2, \dots, c_k$ be the distinct eigenvalues of $T$ and $W_{c_1}, W_{c_2}, \dots, W_{c_k}$ be the respective eigenspaces. If $W = W_{c_1} + W_{c_2} + \cdots + W_{c_k}$, then
+\[
+  \dim(V) = \dim(W_{c_1}) + \cdots + \dim(W_{c_k}). \qquad 
+\] <span class="ednote ednote-block">[Ed.: Original writes $\dim(V)$; this should be $\dim(W)$, as proved on p. 12.]</span></p>
+<p><strong><u>Proof</u></strong>: It is enough to prove that if $\alpha_1 + \cdots + \alpha_k = 0$ for $\alpha_i \in W_i$ <span class="ednote">[Ed.: Short for $W_{c_i}$.]</span>, then $\alpha_1 = \alpha_2 = \cdots = \alpha_k = 0$.</p>
+<p>For that, let $f_i(x) \in F[x]$ be such that
+\[
+  f_i(c_j) = \begin{cases} 1 &amp; \text{if } i = j \\ 0 &amp; \text{if } i \neq j \end{cases} \qquad \forall\, i = 1, 2, \dots, k,\; \forall\, j = 1, 2, \dots, k.
+\]
+<span class="ednote">[Ed.: Such $f_i(x)$ exist by Lagrange interpolation since $c_1, \dots, c_k$ are distinct.]</span></p>
+<p>Then,
+$$\begin{aligned}
+  (f_i(T))(\alpha_1 + \alpha_2 + \cdots + \alpha_k) &amp;= 0 \\
+  \Rightarrow (f_i(T))(\alpha_1) + (f_i(T))(\alpha_2) + \cdots + (f_i(T))(\alpha_k) &amp;= 0 \qquad \forall\, i = 1, 2, \dots, k \\
+  \Rightarrow f_i(c_1)\cdot \alpha_1 + f_i(c_2)\cdot \alpha_2 + \cdots + f_i(c_i)\alpha_i + \cdots + f_i(c_k)\alpha_k &amp;= 0 \qquad \forall\, i \\
+  \Rightarrow 1 \cdot \alpha_i &amp;= 0 \qquad \forall\, i \quad \left[f_i(c_j) = \begin{cases} 0 &amp; \text{if } i \neq j \\ 1 &amp; \text{if } i = j \end{cases}\right] \\
+  \Rightarrow \alpha_i &amp;= 0 \qquad \forall\, i = 1, 2, \dots, k \\
+  \Rightarrow \alpha_1 = \alpha_2 = \cdots = \alpha_k &amp;= 0.
+\end{aligned}$$
+Hence, $\dim(W) = \dim(W_{c_1}) + \cdots + \dim(W_{c_k})$.</p>
+<p><strong><u>Theorem</u></strong>: Let $V$ be a finite-dimensional vector space &amp; $T : V \to V$ be a linear operator. Let $c_1, c_2, \dots, c_k$ be the distinct eigenvalues of $T$ with corresponding eigenspaces $W_{c_1}, W_{c_2}, \dots, W_{c_k}$. Then the followings are equivalent:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $T$ is diagonalizable.</li><li><strong>(ii)</strong> The characteristic polynomial of $T$ is $f_T(x) = (x - c_1)^{d_1} \cdots (x - c_k)^{d_k}$ where $d_i = \dim(W_{c_i})$; $i = 1, 2, \dots, k$.</li><li><strong>(iii)</strong> $\dim(W_{c_1}) + \cdots + \dim(W_{c_k}) = \dim(V)$.</li></ol>
+<p><strong><u>Proof</u></strong>: (i) $\Rightarrow$ (ii).</p>
+<p>First assume that $T$ is diagonalizable. Then $\exists$ a basis $B$ of $V$ consisting of eigenvectors.</p>
+<p>Let $V = \{v_{11}, v_{12}, \dots, v_{1d_1}, v_{21}, \dots, v_{2d_2}, \dots, v_{k1}, \dots, v_{kd_k}\}$ <span class="ednote">[Ed.: Original writes $V = \{\dots\}$; this should be $B = \{\dots\}$.]</span> where $v_{i1}, v_{i2}, \dots, v_{id_i}$ are eigenvectors corresponding to $c_i$.</p>
+
+
+<p>Hence $\dim(\ker(A - c_i I)) = d_i$
+\[
+  \Rightarrow \dim(W_i) = d_i \qquad \forall\, i = 1, 2, \dots, k.
+\]
+So, characteristic polynomial of $T$ is
+\[
+  f_T(x) = (x - c_1)^{d_1} \cdots (x - c_k)^{d_k} \quad \text{where } d_i = \dim(W_i).
+\]</p>
+<p><strong>(ii) $\Rightarrow$ (iii)</strong></p>
+<p>Assume that characteristic polynomial of $T$ is $f_T(x) = (x - c_1)^{d_1} \cdots (x - c_k)^{d_k}$ where $d_i = \dim(W_i)$.</p>
+<p>Let $W = W_{c_1} + \cdots + W_{c_k}$. Since $W_{c_1}, \dots, W_{c_k}$ are eigenspaces, then
+$$\begin{aligned}
+  \dim(W) &amp;= \dim(W_{c_1}) + \cdots + \dim(W_{c_k}) \\
+  &amp;= d_1 + d_2 + \cdots + d_k \qquad \left[\begin{aligned}\because\; &amp; \deg(f_T(x)) \\ &amp;= d_1 + d_2 + \cdots + d_k \\ &amp;= \dim(V)\end{aligned}\right] \\
+  &amp;= \dim(V).
+\end{aligned}$$
+Since $W \subseteq V$ &amp; $\dim(V) = \dim(W)$, we have $V = W$.</p>
+<p>Hence $\dim(W_{c_1}) + \cdots + \dim(W_{c_k}) = \dim(V)$.</p>
+<p><strong>(iii) $\Rightarrow$ (i)</strong></p>
+<p>Suppose, $\dim(V) = \dim(W_{c_1}) + \cdots + \dim(W_{c_k})$.</p>
+<p>A basis of $V$ can be picked by the following way:
+\[
+  \{\text{a basis of } W_{c_1}\} \cup \{\text{a basis of } W_{c_2}\} \cup \cdots \cup \{\text{a basis of } W_{c_k}\}.
+\]
+Hence $V$ has a basis consisting of eigenvectors.</p>
+<p>Hence $T$ is diagonalizable.</p>
+<p><strong><u>Example</u></strong>: <strong>(1)</strong> Determine whether the matrix $A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$ is diagonalizable over $\mathbb{R}$.</p>
+<p><strong><u>Solution</u></strong>: Characteristic polynomial of $A \Rightarrow$
+$$\begin{aligned}
+  f_A(x) &amp;= \det(xI - A) \\
+  &amp;= \det\!\left(\begin{bmatrix} x-1 &amp; -1 \\ 0 &amp; x \end{bmatrix}\right) \\
+  &amp;= x(x-1).
+\end{aligned}$$
+Eigenvalues $\Rightarrow 0, 1$.</p>
+<p>Therefore, the dimension of the eigenspaces are $1$ each.</p>
+<p>Hence $\exists$ a basis consisting of eigenvectors.</p>
+<p>Consequently $A$ is diagonalizable.</p>
+<p><strong>(2)</strong> Let $A = \begin{bmatrix} 5 &amp; -6 &amp; -6 \\ -1 &amp; 4 &amp; 2 \\ 3 &amp; -6 &amp; -4 \end{bmatrix}$. Determine whether $A$ is diagonalizable or not.</p>
+<p>$\Rightarrow$ Characteristic polynomial of $A \Rightarrow$
+$$\begin{aligned}
+  f_A(x) &amp;= \det(xI - A) \\
+  &amp;= \begin{vmatrix} x-5 &amp; 6 &amp; 6 \\ 1 &amp; x-4 &amp; -2 \\ -3 &amp; 6 &amp; x+4 \end{vmatrix} \\
+  &amp;= (x-5)(x^2 - 16 + 12) - 6(x + 4 - 6) + 6(6 + 3x - 12) \\
+  &amp;= (x-5)(x^2 - 4) - 6x + 12 - 36 + 18x \\
+  &amp;= x^3 - 5x^2 - 4x + 20 + 12x - 24 \\
+  &amp;= x^3 - 5x^2 + 8x - 4 \\
+  &amp;= (x-2)^2(x-1).
+\end{aligned}$$
+$\therefore$ Eigenvalues of $A \Rightarrow 1, 2, 2$.</p>
+<p>Let $W_1 = \ker(A - I)$ &amp; $W_2 = \ker(A - 2I)$.
+\[
+  A - I = \begin{pmatrix} 4 &amp; -6 &amp; -6 \\ -1 &amp; 3 &amp; 2 \\ 3 &amp; -6 &amp; -5 \end{pmatrix}.
+\]
+Since $(A - I)$ is not invertible, then $\operatorname{rank}(A - I) \le 2$.</p>
+<p>By inspection, $\operatorname{rank}(A - I) \le 2$. <span class="ednote">[Ed.: Likely meant $\operatorname{rank}(A - I) \ge 2$ (e.g., $\det\begin{pmatrix} 4 &amp; -6 \\ -1 &amp; 3 \end{pmatrix} = 6 \neq 0$) to conclude $\operatorname{rank}(A-I)=2$ on p. 17.]</span></p>
+<p>So, $\operatorname{rank}(A - I) = 2$.
+\[
+  \therefore \dim(W_1) = 3 - 2 = 1.
+\]
+Again,
+\[
+  (A - 2I) = \begin{pmatrix} 3 &amp; -6 &amp; 6 \\ -1 &amp; 2 &amp; 2 \\ 3 &amp; -6 &amp; -6 \end{pmatrix}. \qquad 
+\] <span class="ednote ednote-block">[Ed.: Slip in $(1,3)$ entry: should be $-6$, as correctly written on p. 18.]</span>
+$\operatorname{rank}(A - 2I) = 1$
+\[
+  \therefore \dim(W_2) = 2.
+\]
+Hence, $\dim(W_1) + \dim(W_2) = 3$.</p>
+<p>Therefore $A$ is diagonalizable.</p>
+<p><strong>#</strong> Now the question is to find an invertible matrix $P$ such that $P^{-1}AP$ is diagonal.
+\[
+  A - I = \begin{bmatrix} 4 &amp; -6 &amp; -6 \\ -1 &amp; 3 &amp; 2 \\ 3 &amp; -6 &amp; -5 \end{bmatrix}.
+\]
+If $\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} \in \ker(A - I) = W_1$, then
+\[
+  \begin{bmatrix} 4 &amp; -6 &amp; -6 \\ -1 &amp; 3 &amp; 2 \\ +3 &amp; -6 &amp; -5 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}.
+\]
+$$\begin{aligned}
+  \therefore \quad 4x_1 &amp;= 6x_2 + 6x_3 \\
+  x_1 &amp;= 3x_2 + 2x_3 \\
+  3x_1 &amp;= 6x_2 + 5x_3
+\end{aligned}$$
+$\Rightarrow \begin{pmatrix} -3 \\ 1 \\ -3 \end{pmatrix} \in W_1$.</p>
+<p>Again,
+\[
+  A - 2I = \begin{bmatrix} 3 &amp; -6 &amp; -6 \\ -1 &amp; 2 &amp; 2 \\ 3 &amp; -6 &amp; -6 \end{bmatrix}.
+\]
+If $\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} \in \ker(A - 2I) = W_2$, then
+\[
+  (A - 2I)\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}.
+\]
+$$\begin{aligned}
+  \therefore \quad 3x_1 &amp;= 6x_2 + 6x_3 \\
+  +x_1 &amp;= 2x_2 + 2x_3 \\
+  3x_1 &amp;= 6x_2 + 6x_3.
+\end{aligned}$$
+Clearly, $\begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix} \in W_2$.</p>
+<p>Therefore, $B' = \left\{\begin{pmatrix} -3 \\ 1 \\ -3 \end{pmatrix}, \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}\right\}$ is a basis of $\mathbb{R}^3$ relative to which $A$ is diagonal.
+\[
+  \therefore \begin{bmatrix} -3 &amp; 2 &amp; 2 \\ 1 &amp; 0 &amp; 1 \\ -3 &amp; 1 &amp; 0 \end{bmatrix}^{-1} \begin{bmatrix} 5 &amp; -6 &amp; -6 \\ -1 &amp; 4 &amp; 2 \\ 3 &amp; -6 &amp; -4 \end{bmatrix} \begin{bmatrix} -3 &amp; 2 &amp; 2 \\ 1 &amp; 0 &amp; 1 \\ -3 &amp; 1 &amp; 0 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}.
+\]</p>
+<p><strong>Q3)</strong> Let $A = \begin{bmatrix} 0 &amp; 0 &amp; 0 &amp; 0 \\ a &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; b &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; c &amp; 0 \end{bmatrix}$. Find the condition on $a, b, c$ such that $A$ is diagonalizable.</p>
+<p>$\Rightarrow$ Characteristic polynomial of $A \Rightarrow$
+$$\begin{aligned}
+  \det(xI - A) &amp;= 0 \\
+  \Rightarrow \begin{vmatrix} x &amp; 0 &amp; 0 &amp; 0 \\ -a &amp; x &amp; 0 &amp; 0 \\ 0 &amp; -b &amp; x &amp; 0 \\ 0 &amp; 0 &amp; -c &amp; x \end{vmatrix} &amp;= 0 \\
+  \Rightarrow x^4 &amp;= 0.
+\end{aligned}$$
+Eigenvalues $\Rightarrow 0, 0, 0, 0$.</p>
+<p>$A$ is diagonalizable over $\mathbb{R}$
+$$\begin{aligned}
+  &amp;\Leftrightarrow \dim(\ker(A - 0 \cdot I)) = 4 \\
+  &amp;\Leftrightarrow \dim(\ker A) = 4 \\
+  &amp;\Leftrightarrow \operatorname{rank}(A) = 0 \\
+  &amp;\Leftrightarrow A = 0.
+\end{aligned}$$
+Therefore, the desired condition is that $a = b = c = 0$.</p>
+<p><strong>Q)</strong> Let $A$ and $B$ be $(n\times n)$ matrices over $F$ such that $(I - AB)$ is invertible. Prove that $(I - BA)$ is also invertible. Hence or otherwise, prove that eigenvalues of $AB$ &amp; those of $BA$ are same.</p>
+<p><strong><u>Solution</u></strong>:</p>
+<p>We claim that the matrix $I + B(I - AB)^{-1}A$ is the inverse of the matrix $(I - BA)$.</p>
+
+<p><em>(Marginal heuristic:)</em>
+$$\begin{aligned}
+  (I - BA)^{-1} &amp;= I + BA + BABA + \cdots \\
+  &amp;= I + B(I + AB + ABAB + \cdots)A \\
+  &amp;= I + B(I - AB)^{-1}A.
+\end{aligned}$$</p>
+<p>For that, we have
+$$\begin{aligned}
+  (I - BA)\bigl(I + B(I - AB)^{-1}A\bigr) &amp;= (I - BA) + (I - BA)B(I - AB)^{-1}A \\
+  &amp;= (I - BA) + (B - BAB)(I - AB)^{-1}A \\
+  &amp;= (I - BA) + B(I - AB)(I - AB)^{-1}A \\
+  &amp;= (I - BA) + BIA \\
+  &amp;= I - BA + BA = I.
+\end{aligned}$$
+<span class="ednote">[Ed.: For square matrices, a right inverse is also a left inverse; explicitly checking $\bigl(I + B(I-AB)^{-1}A\bigr)(I-BA)=I$ completes the verification.]</span></p>
+<p>Hence $(I - BA)$ is invertible.</p>
+<p>To prove that $AB$ &amp; $BA$ have same eigenvalues, it is enough to prove that $f_{AB}(x) = f_{BA}(x)$. That is, it is enough to prove that
+\[
+  \det(xI - AB) = \det(xI - BA).
+\]
+If $0$ is an eigenvalue of $AB$, then
+$$\begin{aligned}
+  \det(0 \cdot I - AB) &amp;= 0 \\
+  \Rightarrow \det(-AB) &amp;= 0 \\
+  \Rightarrow \det(A)\det(B) &amp;= 0 \qquad  \\
+  \Rightarrow \det(BA) &amp;= 0 \\
+  \Rightarrow \det(BA) &amp;= 0 \Rightarrow \det(0 \cdot I - BA) = 0.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Strict step: $\det(-AB) = (-1)^n \det(A)\det(B) = 0 \Rightarrow \det(A)\det(B) = 0$.]</span>
+$\therefore 0$ is an eigenvalue of $BA$.</p>
+<p>Similarly if $0$ is an eigenvalue of $BA$, then $0$ is also an eigenvalue of $AB$.</p>
+<p>Now, assume that $c \neq 0 \in F$ is not an eigenvalue of $AB$. Then
+$$\begin{aligned}
+  \det(cI - AB) &amp;\neq 0 \\
+  \Leftrightarrow (cI - AB) &amp;\text{ is invertible} \\
+  \Leftrightarrow c\!\left(I - \tfrac{1}{c}AB\right) &amp;\text{ is invertible}.
+\end{aligned}$$
+So, $c\!\left(I - \tfrac{1}{c}BA\right)$ is also invertible   $\bigl(\because \text{If } (I-AB) \text{ is invertible, then } (I-BA) \text{ is invertible}\bigr)$
+$$\begin{aligned}
+  \Leftrightarrow (cI - BA) &amp;\text{ is invertible} \\
+  \Leftrightarrow \det(cI - BA) &amp;\neq 0 \\
+  \Leftrightarrow c &amp;\text{ is not an eigenvalue of } BA.
+\end{aligned}$$
+Hence the eigenvalues of $AB$ &amp; those of $BA$ are same. <span class="ednote">[Ed.: This establishes the exact same <em>set</em> of eigenvalues in $F$ (without necessarily proving equality of algebraic multiplicities, i.e., $f_{AB}(x) = f_{BA}(x)$).]</span></p>
+<p><strong>Q)</strong> Let $V$ be the set of all continuous functions from $\mathbb{R}$ to $\mathbb{R}$. Prove that the linear operator $T : V \to V$ defined by
+\[
+  T(f(x)) = \int_0^x f(t)\,dt
+\]
+has no eigenvalue.</p>
+<p>$\Rightarrow$ Let $c \in \mathbb{R}$ be an eigenvalue of $T$. Then
+\begin{align*}
+  T(f(x)) &amp;= c f(x) \qquad \text{for some } f \not\equiv 0 \\
+  \Rightarrow \int_0^x f(t)\,dt &amp;= c f(x). \tag{1}
+\end{align*}</p>
+<p>If $c = 0$, then $\int_0^x f(t)\,dt = 0$. This implies that $f \equiv 0$.</p>
+<p>So, $c \neq 0$.</p>
+<p>Since $f$ is continuous, $\int_0^x f(t)\,dt$ is differentiable function of $x$.</p>
+<p>Differentiating the equation (1),
+$$\begin{aligned}
+  f(x) &amp;= c f'(x) \\
+  \Rightarrow \frac{f'(x)}{f(x)} &amp;= \frac{1}{c} \\
+  \Rightarrow \log(f(x)) &amp;= \frac{1}{c}x + \log K \\
+  \Rightarrow f(x) &amp;= K e^{\frac{x}{c}} \qquad \text{where } K \text{ is constant.}
+\end{aligned}$$
+<span class="ednote">[Ed.: Dividing by $f(x)$ and taking $\log(f(x))$ requires $f(x) &gt; 0$; multiplying $f'(x) - \frac{1}{c}f(x) = 0$ by the integrating factor $e^{-x/c}$ avoids sign/zero assumptions and yields $(e^{-x/c}f(x))' = 0 \Rightarrow f(x) = K e^{x/c}$ on all of $\mathbb{R}$.]</span></p>
+<p>Since $f \not\equiv 0$, then $K \neq 0$.</p>
+<p>From (1), we have $f(0) = 0$.</p>
+<p>But then, $f(0) = K = 0$, a contradiction.</p>
+<p>Hence $T$ has no eigenvalue.</p>
+<p><strong>Q)</strong> Let $V$ be the vector space of all infinitely differentiable functions from $\mathbb{R}$ to $\mathbb{R}$. Prove that $c \in \mathbb{R}$ is an eigenvalue of $T$, where $T : V \to V$ is defined by $T(f(x)) = f'(x)$.</p>
+<p><strong><u>Proof</u></strong>: If $c = 0$, then we take $f$ as any <span class="ednote">[Ed.: nonzero]</span> constant function. Then $f' \equiv 0$ &amp; hence
+\[
+  T(f(x)) = f'(x) = 0 = 0 \cdot f(x).
+\]
+Hence $0$ is an eigenvalue of $T$.</p>
+<p>If $c \neq 0$, then take $f(x) = e^{cx}$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(f(x)) &amp;= f'(x) \\
+  &amp;= c e^{cx} \\
+  &amp;= c \cdot f(x).
+\end{aligned}$$
+Hence in this case, $e^{cx}$ is an eigenvector with eigenvalue $c$.</p>
+<p>Therefore, any $c \in \mathbb{R}$ is an eigenvalue of $T$.</p>
+<p><strong>Q)</strong> Let $T : \mathbb{R}^2 \to \mathbb{R}^2$ be a linear operator such that $T^2 \equiv 0$. Prove that either $T \equiv 0$ or $\exists$ a basis of $\mathbb{R}^2$ relative to which the matrix of $T$ is $\begin{bmatrix} 0 &amp; 0 \\ 1 &amp; 0 \end{bmatrix}$.</p>
+<p>$\Rightarrow$ Assume that $T \not\equiv 0$. Then $\exists\, v \in \mathbb{R}^2$ such that $T(v) \neq 0$.</p>
+<p>Since $T(v) \neq 0$, we have $v \neq 0$, because otherwise, $v = 0 \Rightarrow T(v) = T(0) = 0$.</p>
+<p>Now, we claim that $\{v, T(v)\}$ is a basis of $\mathbb{R}^2$.</p>
+<p>For that it is enough to show that $T(v) \neq c v \ \forall\, c \in \mathbb{R}$.</p>
+<p>If possible, let $T(v) = c v$ for some $c \in \mathbb{R}$.</p>
+<p>First note that, since $T(v) \neq 0$, we have $c \neq 0$.
+$$\begin{aligned}
+  \Rightarrow T(T(v)) &amp;= T(cv) \\
+  \Rightarrow T^2(v) &amp;= c T(v) \qquad [\because T \text{ is linear}] \\
+  \Rightarrow c T(v) &amp;= 0, \qquad [\because T^2 \equiv 0]
+\end{aligned}$$
+which is a contradiction to the fact that $c \neq 0, v \neq 0$. <span class="ednote">[Ed.: Original writes $v \neq 0$; should be $T(v) \neq 0$.]</span></p>
+<p>So, $T(v) \neq cv \ \forall\, c \in \mathbb{R}$.</p>
+<p>Hence $\{v, T(v)\}$ is a basis of $\mathbb{R}^2$.</p>
+<p>We have to determine the matrix of $T$ relative to the basis $\{v, T(v)\}$.
+$$\begin{aligned}
+  T(v) &amp;= 0 \cdot v + 1 \cdot T(v) \\
+  T(T(v)) &amp;= T^2(v) = 0 = 0 \cdot v + 0 \cdot T(v).
+\end{aligned}$$
+Hence the matrix of $T$ relative to this basis $\Rightarrow$
+\[
+  \begin{bmatrix} 0 &amp; 0 \\ 1 &amp; 0 \end{bmatrix}.
+\]</p>
+<p><strong>Q)</strong> Let $A = \begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} \in M_{2\times 2}(\mathbb{R})$. Prove that $A$ is diagonalizable.</p>
+<p>$\Rightarrow$ Characteristic polynomial of $A \Rightarrow$
+$$\begin{aligned}
+  f_A(x) &amp;= \det(xI - A) \\
+  &amp;= \det\!\left(\begin{bmatrix} x &amp; 0 \\ 0 &amp; x \end{bmatrix} - \begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix}\right)
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  &amp;= \det\!\left(\begin{bmatrix} x-a &amp; -b \\ -b &amp; x-c \end{bmatrix}\right) \\
+  &amp;= (x-a)(x-c) - b^2 = x^2 - (a+c)x - b^2 + ac.
+\end{aligned}$$
+Now if $f_A(x) = 0$ has distinct real roots, then $A$ is diagonalizable because in this case we can pick a basis consisting of eigenvectors of $\mathbb{R}^2$.</p>
+<p>Now, the discriminant of $f_A(x) = 0$ is
+$$\begin{aligned}
+  D &amp;= \{-(a+c)\}^2 - 4(ac - b^2) \\
+  &amp;= (a-c)^2 + 4b^2 \ge 0.
+\end{aligned}$$
+$\therefore f_A(x) = 0$ has equal roots
+$$\begin{aligned}
+  &amp;\Leftrightarrow D = 0 \\
+  &amp;\Leftrightarrow (a-c)^2 + 4b^2 = 0 \\
+  &amp;\Leftrightarrow a - c = 0 \text{ \&amp; } b = 0 \\
+  &amp;\Leftrightarrow a = c \text{ \&amp; } b = 0.
+\end{aligned}$$
+In this case, $A = \begin{bmatrix} a &amp; 0 \\ 0 &amp; a \end{bmatrix}$ is itself diagonal matrix.</p>
+<p>Hence $A$ is diagonalizable.</p>
+<p>
+<strong><u>Annihilating Polynomial</u></strong>:</p>
+<p>Let $A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$.</p>
+<p>Characteristic polynomial of $A \Rightarrow$</p>
+<p>$$\begin{aligned}
+  f_A(x) &amp;= \det(xI - A) \qquad  \\
+  &amp;= \det\!\left(\begin{bmatrix} x &amp; 0 \\ 0 &amp; x \end{bmatrix} - \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\right) \\
+  &amp;= \det\!\left(\begin{bmatrix} x-1 &amp; -1 \\ 0 &amp; x \end{bmatrix}\right) = x(x-1) = x^2 - x.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original omits the “$=$” sign between $f_A(x)$ and $\det(xI-A)$.]</span>
+Now,
+$$\begin{aligned}
+  f_A(A) &amp;= A^2 - A \\
+  &amp;= \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} - \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} \\
+  &amp;= \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} - \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} = 0.
+\end{aligned}$$</p>
+<p><strong>Q)</strong> Given a linear operator $T : V \to V$, does $\exists$ some $f(x) \in F[x]$ such that $f(T) \equiv 0$? Here $V$ is a finite-dimensional vector space over a field $F$.</p>
+<p>$\Rightarrow$ Yes. <span class="ednote">[Ed.: More precisely, a <em>nonzero</em> polynomial $f(x) \in F[x]$, as stated in the theorem below.]</span></p>
+<p><strong><u>Theorem</u></strong>: Let $V$ be a finite-dimensional vector space over a field $F$ &amp; let $T : V \to V$ be a linear operator. Then $\exists$ a polynomial $f(x) (\neq 0) \in F[x]$ such that $f(T) \equiv 0$.</p>
+<p><strong><u>Proof</u></strong>: Let $\dim(V) = n$. Then
+$$\begin{aligned}
+  \dim(L(V, V)) &amp;= \dim(V) \cdot \dim(V) \\
+  &amp;= n^2.
+\end{aligned}$$
+Consider the elements $I, T, T^2, \dots, T^{n^2} \in L(V, V)$.</p>
+<p>Since $\dim(L(V, V)) = n^2$, then the set $\{I, T, \dots, T^{n^2}\}$</p>
+<p>is linearly dependent over $F$. That is, $\exists\, c_0, c_1, \dots, c_{n^2} \in F$ not all zero such that
+\[
+  c_0 I + c_1 T + c_2 T^2 + \cdots + c_{n^2} T^{n^2} \equiv 0.
+\]
+Then, $f(T) \equiv 0$ where
+\[
+  f(x) = c_0 + c_1 x + \cdots + c_{n^2} x^{n^2} \not\equiv 0 \quad (\because c_0, \dots, c_{n^2} \text{ not all zero}).
+\]</p>
+<p><strong><u>Definition</u></strong>: Let $V$ be a finite-dimensional vector space over a field $F$ &amp; let $T : V \to V$ be a linear operator. A polynomial $f(x) \in F[x]$ is called an annihilating polynomial for $T$ if $f(T) \equiv 0$.</p>
+<p><strong>#</strong> Define $S = \{f(x) \in F[x] \mid f(T) \equiv 0\}$. Then $S \neq \emptyset$.</p>
+<p><strong><u>Theorem</u></strong>: $S$ is an ideal of $F[x]$.</p>
+<p><strong><u>Proof</u></strong>: Let $f(x), g(x) \in S$. Then
+\[
+  f(T) \equiv 0 \quad \text{\&amp;} \quad g(T) \equiv 0.
+\]
+Now, $f(x) - g(x) \in S$ because
+\[
+  f(T) - g(T) \equiv 0.
+\]
+Let $f(x) \in S$ &amp; $h(x) \in F[x]$. Then $f(T) \equiv 0$.</p>
+<p>Now, $f(T) \cdot h(T) \equiv 0 \Rightarrow f(x)h(x) \in S \quad \forall\, f(x) \in S \text{ \&amp; } h(x) \in F[x]$.</p>
+<p>Hence $S$ is an ideal of $F[x]$.</p>
+<p><strong>#</strong> Since $F$ is a field, the polynomial ring $F[x]$ is a principal ideal domain (PID). Since $S$ is an ideal of $F[x]$, then $S = \langle f(x) \rangle$ for some $f(x) \in F[x]$.</p>
+<p><strong><u>Definition</u></strong>: Let $T$ be a linear operator on a finite-dimensional vector space $V$ over a field $F$. The minimal polynomial for $T$ is the monic generator of the ideal of polynomials over $F$ which annihilate $T$.</p>
+<p>Equivalently, the minimal polynomial for $T$ is the minimal degree monic polynomial in $S$.</p>
+<p><strong><u>Theorem</u></strong>: Similar matrices have the same minimal polynomial.</p>
+<p>$\Rightarrow$ Let $A$ &amp; $B$ be two $(n\times n)$ matrices over $F$ which are similar. Then $B = P^{-1}AP$ for some invertible matrix $P$.</p>
+<p>Let $p_A(x) \in F[x]$ be the minimal polynomial of $A$.</p>
+<p>We claim that $p_B(x) = p_A(x)$.</p>
+<p>Let $p_A(x) = a_0 + a_1 x + \cdots + a_k x^k \in F[x]$.</p>
+<p>Then $p_A(A) = 0$.</p>
+<p>Now, $p_A(B) = p_A(P^{-1}AP)$</p>
+<p>$$\begin{aligned}
+  &amp;= a_0 I + a_1(P^{-1}AP) + a_2(P^{-1}AP)^2 + \cdots + a_k(P^{-1}AP)^k \\
+  &amp;= a_0 I + a_1 P^{-1}AP + a_2 P^{-1}A^2 P + \cdots + a_k P^{-1}A^k P \\
+  &amp;= P^{-1}(a_0 I + a_1 A + \cdots + a_k A^k)P \\
+  &amp;= P^{-1} p_A(A) P = 0.
+\end{aligned}$$
+In other words, $p_A(x)$ annihilates the matrix $B$.</p>
+<p>Hence $p_B(x) \mid p_A(x)$.   (i)</p>
+<p>Interchanging the roles of $A$ &amp; $B$, we obtain
+\[
+  p_A(x) \mid p_B(x). \tag{ii}
+\]
+From (i) &amp; (ii), we conclude that $p_A(x)$ is a scalar multiple of $p_B(x)$.</p>
+<p>By definition of the minimal polynomial, both $p_A(x)$ &amp; $p_B(x)$ are monic. Hence
+\[
+  p_A(x) = p_B(x).
+\]
+Therefore, similar matrices have <span class="ednote">[Ed.: the same]</span> minimal polynomial.</p>
+<p><strong><u>Theorem</u></strong>: Let $V$ be a finite-dimensional vector space over $F$ &amp; let $T : V \to V$ be a linear operator. Let $f_T(x)$ &amp; $p_T(x)$ be the characteristic &amp; minimal polynomial of $T$ respectively. Then for any $c \in F$, we have $f_T(c) = 0$ if &amp; only if $p_T(c) = 0$.</p>
+<p><strong><u>Proof</u></strong>: Assume that $p_T(c) = 0$ for some $c \in F$. Then by division algorithm in $F[x]$, we have
+\[
+  (x - c) \mid p_T(x).
+\]
+That is, $p_T(x) = (x - c) q(x)$ for some $q(x) \in F[x]$.</p>
+<p>We have, $\deg(q(x)) &lt; \deg(p_T(x))$.</p>
+<p>Since $p_T(x)$ is the minimal polynomial of $T$, then $q(T) \not\equiv 0$.</p>
+<p>So, $(q(T))(\alpha) \neq 0$ <span class="ednote">[Ed.: for some $\alpha \in V$.]</span></p>
+<p>Let $(q(T))(\alpha) = \beta$.</p>
+<p>Since $p_T(x)$ is the minimal polynomial of $T$, we have
+$$\begin{aligned}
+  p_T(T) &amp;\equiv 0 \\
+  \text{i.e., } (p_T(T))(\alpha) &amp;= 0 \\
+  \text{i.e., } \bigl((T - cI) \cdot q(T)\bigr)(\alpha) &amp;= 0 \\
+  \text{i.e., } (T - cI)(q(T))(\alpha) &amp;= 0 \\
+  \text{i.e., } (T - cI)(\beta) &amp;= 0 \\
+  \text{i.e., } T(\beta) &amp;= c\beta.
+\end{aligned}$$
+Therefore $c$ is an eigenvalue of $T$.</p>
+<p>Hence $f_T(c) = 0$.</p>
+<p>Conversely suppose that $f_T(c) = 0$.</p>
+<p>This implies $c$ is an eigenvalue of $T$.</p>
+<p>Let $\alpha$ be an eigenvector of $T$ corresponding to the eigenvalue $c$, i.e., $T(\alpha) = c\alpha$.</p>
+<p>Now,
+$$\begin{aligned}
+  (p_T(T))(\alpha) &amp;= p_T(c) \cdot \alpha \\
+  \Rightarrow p_T(c) \cdot \alpha &amp;= 0 \qquad [\because p_T(x) \text{ is the minimal polynomial of } T] \\
+  \Rightarrow p_T(c) &amp;= 0 \qquad [\because \alpha \neq 0].
+\end{aligned}$$
+Hence $p_T(c) = 0$ if &amp; only if $f_T(c) = 0$.</p>
+<p>
+<strong><u>Cayley–Hamilton Theorem</u></strong>:</p>
+<p>Let $T : V \to V$ be a linear operator on a finite-dimensional vector space over a field $F$. Then the characteristic polynomial $f_T(x)$ of $T$ annihilates $T$.</p>
+<p><strong><u>Matrix Formulation</u></strong>: Let $A \in M_{n\times n}(F)$ &amp; let $f_A(x)$ be the characteristic polynomial of $A$. Then $f_A(A) = 0$.</p>
+<p><strong><u>Example</u></strong>: Let $A \in M_{n\times n}(F)$ be such that $A^k = 0$ for some $k \ge 1$. Prove that $A^n = 0$.</p>
+<p>$\Rightarrow$ Since $A^k = 0$, then $x^k$ is an annihilating polynomial of $A$.</p>
+<p>Let $p_A(x)$ be the minimal polynomial of $A$.</p>
+<p>Then, $p_A(x) \mid x^k$.</p>
+<p>So, $p_A(x) = x^m$ for some $m \le k$.</p>
+<p>Let $f_A(x)$ be the characteristic polynomial of $A$.</p>
+<p>Since $f_A(x)$ &amp; $p_A(x)$ have the same root <span class="ednote">[Ed.: (over an algebraic closure $\overline{F}$ of $F$, since every eigenvalue of $A$ in $\overline{F}$ is a root of $p_A(x) = x^m$, hence $0$)]</span>, we have $f_A(x) = x^n$.</p>
+<p>Now by Cayley–Hamilton theorem, we have
+$$\begin{aligned}
+  f_A(A) &amp;= 0 \\
+  \Rightarrow A^n &amp;= 0.
+\end{aligned}$$</p>
+<p><strong><u>Example</u></strong>: Let $A = \begin{bmatrix} 0 &amp; 0 &amp; a \\ 1 &amp; 0 &amp; b \\ 0 &amp; 1 &amp; c \end{bmatrix} \in M_n(F)$. <span class="ednote">[Ed.: Typo for $M_3(F)$.]</span></p>
+<p>Find the characteristic &amp; minimal polynomial of $A$.</p>
+<p>$\Rightarrow$ Characteristic polynomial of $A$,
+$$\begin{aligned}
+  f_A(x) &amp;= \det(xI - A) \\
+  &amp;= \det\!\left\{\begin{pmatrix} x &amp; 0 &amp; 0 \\ 0 &amp; x &amp; 0 \\ 0 &amp; 0 &amp; x \end{pmatrix} - \begin{pmatrix} 0 &amp; 0 &amp; a \\ 1 &amp; 0 &amp; b \\ 0 &amp; 1 &amp; c \end{pmatrix}\right\} \\
+  &amp;= \det\!\left\{\begin{pmatrix} x &amp; 0 &amp; -a \\ -1 &amp; x &amp; -b \\ 0 &amp; -1 &amp; x-c \end{pmatrix}\right\} \\
+  &amp;= x(x^2 - cx - b) - a(1 - 0) \\
+  &amp;= x^3 - cx^2 - bx - a.
+\end{aligned}$$
+Consider a first degree monic polynomial $f(x) = x + a_0$.</p>
+<p>Now,
+\[
+  f(A) = A + a_0 I = \begin{bmatrix} 0 &amp; 0 &amp; a \\ 1 &amp; 0 &amp; b \\ 0 &amp; 1 &amp; c \end{bmatrix} + \begin{bmatrix} a_0 &amp; 0 &amp; 0 \\ 0 &amp; a_0 &amp; 0 \\ 0 &amp; 0 &amp; a_0 \end{bmatrix}
+\]</p>
+<p>\[
+  = \begin{bmatrix} a_0 &amp; 0 &amp; a \\ 1 &amp; a_0 &amp; b \\ 0 &amp; 1 &amp; c + a_0 \end{bmatrix} \neq 0.
+\]
+So, $f(x)$ is not minimal polynomial of $A$.</p>
+<p>Now consider a second degree monic polynomial
+\[
+  g(x) = x^2 + a_0 x + a_1.
+\]
+Now,
+$$\begin{aligned}
+  g(A) &amp;= A^2 + a_0 A + a_1 I \\
+  &amp;= \begin{bmatrix} 0 &amp; 0 &amp; a \\ 1 &amp; 0 &amp; b \\ 0 &amp; 1 &amp; c \end{bmatrix}\begin{bmatrix} 0 &amp; 0 &amp; a \\ 1 &amp; 0 &amp; b \\ 0 &amp; 1 &amp; c \end{bmatrix} + a_0\begin{bmatrix} 0 &amp; 0 &amp; a \\ 1 &amp; 0 &amp; b \\ 0 &amp; 1 &amp; c \end{bmatrix} + a_1\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \\
+  &amp;= \begin{bmatrix} 0 &amp; a &amp; ac \\ 0 &amp; b &amp; a + bc \\ 1 &amp; c &amp; b + c^2 \end{bmatrix} + \begin{bmatrix} 0 &amp; 0 &amp; a a_0 \\ a_0 &amp; 0 &amp; a_0 b \\ 0 &amp; a_0 &amp; c a_0 \end{bmatrix} + \begin{bmatrix} a_1 &amp; 0 &amp; 0 \\ 0 &amp; a_1 &amp; 0 \\ 0 &amp; 0 &amp; a_1 \end{bmatrix} \\
+  &amp;= \begin{bmatrix} a_1 &amp; a &amp; ac + a_0 a \\ a_0 &amp; b + a_1 &amp; a + bc + a_0 b \\ 1 &amp; c + a_0 &amp; b + c^2 + c a_0 + a_1 \end{bmatrix} \neq 0.
+\end{aligned}$$
+So, $g(x)$ is not minimal polynomial of $A$.</p>
+<p>So, any first- &amp; second-degree polynomial is not minimal polynomial of $A$. <span class="ednote">[Ed.: Nor is the degree-$0$ monic polynomial $1$, since $I \neq 0$.]</span></p>
+<p>Now since $f_A(A) = 0$ &amp; $f_A(x)$ is a monic polynomial, so the minimal polynomial of $A$ is $f_A(x)$.</p>
+<p>So, the minimal polynomial &amp; the characteristic polynomial are same for this matrix $A$.</p>
+        </section>

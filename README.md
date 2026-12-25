@@ -29,6 +29,7 @@ VBMath turns ten years of scanned B.Sc. and M.Sc. Mathematics papers into a sear
 | **Topics** | 16 broad areas and 84 specific topics, with a year-by-year trend table |
 | **Repeats** | Questions set in more than one year are marked, with the years |
 | **Question Maker** | Collect questions or set a sample paper for any course: whole questions from its past papers, spread across its topics, in syllabus order, with an optional short-answer group. Edit, then print, save as PDF, open in Overleaf or download .tex |
+| **Syllabus & notes** | The B.Sc. (NEP 2025) and M.Sc. syllabus unit by unit, each topic linked to the section of a typed note that covers it, with past questions for each paper; 251 typed class notes with searchable sections, figures and maths |
 | **Resources** | JAM, NET, NBHM, TIFR papers and typed GATE Mathematics papers 2000–2026; notes; syllabi; books; guides |
 | **Math Gallery** | 25 live simulations (Fourier series, interference, Mandelbrot and Julia sets, chaos, orbits, heat flow) laid out as one explorable page |
 
@@ -62,12 +63,15 @@ site/                  the website — deploy this folder as it is
   data/                generated JSON the site reads, plus content.json (hand-edited links)
 data/
   questions.jsonl      master records: one line per question part
+  notes/               typed class notes: <slug>.html (cleaned body) and notes.json
+  syllabus.json        syllabus units and topics, each topic matched to a note section
   topics.json          topic taxonomy (broad → specific)
   solutions/           accepted solutions, one Markdown file each
 tools/
   import_tex.py        audited LaTeX papers → questions.jsonl
   tag.py, topics.py    first-pass topic tagger
-  build_site.py        questions + scans → site/data/*.json
+  build_site.py        questions + scans → site/data/*.json, and the note and syllabus pages (build_notes.py)
+  import_notes.py      a typed-notes bundle → data/notes/, data/syllabus.json, site/notes/svg/
   contrib.py           issue form → data change (used by GitHub Actions)
   scans_raw.tsv        Drive id, folder and name of every scan
 .github/

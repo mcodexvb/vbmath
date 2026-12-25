@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Plasma Physics MHD · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Plasma Physics MHD: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Chapter 1: Definition of Plasma and Debye Shielding, Definition of Plasma and Plasma Criteria, Collective Behaviour, Quasineutrality, Concept of Debye&#x27;s Length (Debye Shielding), Calculation of App">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/plasma-physics-mhd-apm-msc-sem-iii/">
+<meta property="og:title" content="Plasma Physics MHD · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Plasma Physics MHD: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Chapter 1: Definition of Plasma and Debye Shielding, Definition of Plasma and Plasma Criteria, Collective Behaviour, Quasineutrality, Concept of Debye&#x27;s Length (Debye Shielding), Calculation of App">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/plasma-physics-mhd-apm-msc-sem-iii/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plasma Physics MHD · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Plasma Physics MHD", "url": "https://vbmath.pages.dev/notes/plasma-physics-mhd-apm-msc-sem-iii/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Mechanics", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="plasma-physics-mhd-apm-msc-sem-iii">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=3">M.Sc. · Semester III</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(32)</span></summary><ol><li class="toc-l2"><a href="#chapter-1-definition-of-plasma-and-debye-shielding"><span class="toc-num">1</span><span>Chapter 1: Definition of Plasma and Debye Shielding</span></a></li><li class="toc-l3"><a href="#definition-of-plasma-and-plasma-criteria"><span class="toc-num">1.1</span><span>Definition of Plasma and Plasma Criteria</span></a></li><li class="toc-l3"><a href="#collective-behaviour"><span class="toc-num">1.2</span><span>Collective Behaviour</span></a></li><li class="toc-l3"><a href="#quasineutrality"><span class="toc-num">1.3</span><span>Quasineutrality</span></a></li><li class="toc-l3"><a href="#concept-of-debye-s-length-debye-shielding"><span class="toc-num">1.4</span><span>Concept of Debye's Length (Debye Shielding)</span></a></li><li class="toc-l3"><a href="#calculation-of-approximate-thickness-of-a-charged-cloud-debye-length"><span class="toc-num">1.5</span><span>Calculation of Approximate Thickness of a Charged Cloud (Debye Length)</span></a></li><li class="toc-l2"><a href="#chapter-2-single-particle-motions-under-electric-and-magnetic-fields"><span class="toc-num">2</span><span>Chapter 2: Single Particle Motions under Electric and Magnetic Fields</span></a></li><li class="toc-l3"><a href="#case-1-uniform-magnetic-field-with-zero-electric-field"><span class="toc-num">2.1</span><span>Case 1: Uniform Magnetic Field with Zero Electric Field</span></a></li><li class="toc-l3"><a href="#case-2-constant-electric-and-magnetic-fields"><span class="toc-num">2.2</span><span>Case 2: Constant Electric and Magnetic Fields</span></a></li><li class="toc-l3"><a href="#important-vec-e"><span class="toc-num">2.3</span><span>[Important] $\vec{E</span></a></li><li class="toc-l3"><a href="#important-conservation-of-energy-under-magnetic-and-electric-fields"><span class="toc-num">2.4</span><span>[Important] Conservation of Energy under Magnetic and Electric Fields</span></a></li><li class="toc-l3"><a href="#magnetic-moment-of-a-charged-particle-and-magnetic-mirror"><span class="toc-num">2.5</span><span>Magnetic Moment of a Charged Particle and Magnetic Mirror</span></a></li><li class="toc-l2"><a href="#chapter-3-plasmas-as-fluids"><span class="toc-num">3</span><span>Chapter 3: Plasmas as Fluids</span></a></li><li class="toc-l3"><a href="#equation-of-continuity-conservation-of-mass"><span class="toc-num">3.1</span><span>Equation of Continuity (Conservation of Mass)</span></a></li><li class="toc-l3"><a href="#equation-of-state"><span class="toc-num">3.2</span><span>Equation of State</span></a></li><li class="toc-l3"><a href="#equation-of-motion-conservation-of-momentum"><span class="toc-num">3.3</span><span>Equation of Motion (Conservation of Momentum)</span></a></li><li class="toc-l3"><a href="#approximate-distribution-for-electrons-boltzmann-distribution"><span class="toc-num">3.4</span><span>Approximate Distribution for Electrons: Boltzmann Distribution</span></a></li><li class="toc-l2"><a href="#chapter-4-waves-in-plasmas"><span class="toc-num">4</span><span>Chapter 4: Waves in Plasmas</span></a></li><li class="toc-l3"><a href="#important-phase-velocity-of-a-wave"><span class="toc-num">4.1</span><span>[Important] Phase Velocity of a Wave</span></a></li><li class="toc-l3"><a href="#important-group-velocity-of-a-wave"><span class="toc-num">4.2</span><span>[Important] Group Velocity of a Wave</span></a></li><li class="toc-l2"><a href="#waves-in-plasmas-continued"><span class="toc-num">5</span><span>Waves in Plasmas (Continued)</span></a></li><li class="toc-l3"><a href="#langmuir-waves-electron-plasma-waves"><span class="toc-num">5.1</span><span>Langmuir Waves (Electron Plasma Waves)</span></a></li><li class="toc-l3"><a href="#ion-acoustic-wave-ion-sound-wave"><span class="toc-num">5.2</span><span>Ion-Acoustic Wave (Ion-Sound Wave)</span></a></li><li class="toc-l2"><a href="#waves-in-magnetized-plasmas"><span class="toc-num">6</span><span>Waves in Magnetized Plasmas</span></a></li><li class="toc-l3"><a href="#electron-plasma-oscillation-in-a-magnetized-plasma-upper-hybrid-frequency"><span class="toc-num">6.1</span><span>Electron Plasma Oscillation in a Magnetized Plasma: Upper Hybrid Frequency</span></a></li><li class="toc-l3"><a href="#propagation-of-electrostatic-ion-waves-perpendicular-to-the-external-magnetic-field"><span class="toc-num">6.2</span><span>Propagation of Electrostatic Ion Waves Perpendicular to the External Magnetic Field</span></a></li><li class="toc-l3"><a href="#lower-hybrid-frequency"><span class="toc-num">6.3</span><span>Lower Hybrid Frequency</span></a></li><li class="toc-l2"><a href="#nonlinear-theory-of-ion-acoustic-waves-the-korteweg-de-vries-kdv-equation"><span class="toc-num">7</span><span>Nonlinear Theory of Ion-Acoustic Waves: The Korteweg–de Vries (KdV) Equation</span></a></li><li class="toc-l3"><a href="#derivation-of-stretched-coordinates"><span class="toc-num">7.1</span><span>Derivation of Stretched Coordinates</span></a></li><li class="toc-l3"><a href="#reductive-perturbation-technique-rpt"><span class="toc-num">7.2</span><span>Reductive Perturbation Technique (RPT)</span></a></li><li class="toc-l3"><a href="#travelling-wave-solution-soliton-of-the-kdv-equation"><span class="toc-num">7.3</span><span>Travelling-Wave Solution (Soliton) of the KdV Equation</span></a></li><li class="toc-l3"><a href="#soliton-properties-energy-and-n-soliton-generation"><span class="toc-num">7.4</span><span>Soliton Properties, Energy, and $n$-Soliton Generation</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester III · Mechanics</div>
+<h1>Plasma Physics MHD</h1>
+<p class="note-meta">32 sections · 7 figures · about 46 min read · Source: APM</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1QknTaLZkfEjtY7pc4ytKMRoEEzN__Gfz/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=3#msc.mmo31_a8">MMO31 (A8) · Magnetohydrodynamics-I (Plasma Physics)</a></div></div>
+</header>
+<div class="note-body">
+<section id="chapter-1-definition-of-plasma-and-debye-shielding" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Chapter 1: Definition of Plasma and Debye Shielding</span><a class="sec-link" href="#chapter-1-definition-of-plasma-and-debye-shielding" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Lecture Date:</strong> 21/08/25 <br>
+<strong>Reference Book:</strong> <em>Introduction to Plasma Physics and Controlled Fusion, Volume - I</em>, F. F. Chen.</p>
+        </section><section id="definition-of-plasma-and-plasma-criteria" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Definition of Plasma and Plasma Criteria</span><a class="sec-link" href="#definition-of-plasma-and-plasma-criteria" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Plasma).</strong> The term <em>plasma</em> is of Greek origin — pi, lambda, alpha, sigma, mu, alpha ($\pi\lambda\alpha\sigma\mu\alpha$). A plasma is a quasineutral gas of charged and neutral particles, which exhibits collective behaviour and approximate quasineutrality.</div>
+<p>Not all ionized gases are said to be a plasma. Some criteria are to be satisfied for a gas to qualify as a plasma:</p>
+<ol class="note-list"><li>The Debye length satisfies $\lambda_D \ll L$, where $L$ is the scale size (characteristic dimension) of the system.</li><li>$N_D \gg 1$, where $N_D$ is the number of particles inside the Debye sphere.</li><li>$\omega \tau &gt; 1$, where $\omega$ is the plasma oscillation frequency and $\tau$ is the mean time between collisions among particles.</li></ol>
+        </section><section id="collective-behaviour" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Collective Behaviour</span><a class="sec-link" href="#collective-behaviour" aria-label="Link to this section">#</a></h3>
+          <p><strong>What is meant by “collective behaviour”?</strong> By “collective behaviour” we mean a motion that depends not only on local conditions, but on the state of the plasma in remote regions as well.</p>
+<div class="thm-box"><strong>Example.</strong> Consider a plasma medium under a given external force. As the charged particles move around (because of their thermal motion), they can generate local concentrations of positive and negative charges, which in turn create an electric field. Motion of charges also generates currents and hence magnetic fields. These fields affect the motion of other charged particles in the remote region (far away).</div>
+        </section><section id="quasineutrality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Quasineutrality</span><a class="sec-link" href="#quasineutrality" aria-label="Link to this section">#</a></h3>
+          <p><strong>What is meant by “quasineutrality”?</strong> Plasmas, in general, are not strictly neutral. There is always a few percentage of neutral atoms in the medium. By quasineutrality we mean plasmas are approximately neutral, i.e.,
+$$
+    n_+ \approx n_-,
+$$
+where $n_+$ and $n_-$ denote the number densities of positively and negatively charged particles, respectively.</p>
+        </section><section id="concept-of-debye-s-length-debye-shielding" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Concept of Debye's Length (Debye Shielding)</span><a class="sec-link" href="#concept-of-debye-s-length-debye-shielding" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig1.svg" alt="Debye shielding of two oppositely charged spherical electrodes immersed in a plasma and connected to a DC battery. Oppositely charged clouds form around each el" width="466" height="270" loading="lazy" decoding="async"><figcaption>Debye shielding of two oppositely charged spherical electrodes immersed in a plasma and connected to a DC battery. Oppositely charged clouds form around each electrode.</figcaption></figure>
+    
+<p>One of the most important behaviours of a plasma is its ability to shield out (screen) electric potentials that are applied to it.</p>
+<p>Inserting a positively charged ball and a negatively charged ball inside a plasma (as shown in Fig. §1.4.), the balls attract particles of opposite charge; that is, a cloud of positive ions surrounds the negatively charged ball and a cloud of electrons surrounds the positively charged ball.</p>
+<p>If the plasma particles have no thermal motion (that is, the plasma is <em>cold</em>), then the number of charges inside each ball and in its surrounding cloud will be the same and the screening (shielding) will be perfect; i.e., no electric field would be present in the medium outside the clouds.</p>
+<p> <strong>Lecture Date:</strong> 25/08/25</p>
+<p>On the other hand, if the particles have thermal motion with finite temperature, then the particles at the edge of the cloud (where the electric field is weak) have enough thermal energy to escape from the electrostatic potential well. The edge of the cloud then occurs where the potential energy is approximately equal to the thermal energy, i.e.,
+$$
+    e\phi \approx k_B T_e,
+$$
+where $e$ is the elementary charge, $\phi$ is the electrostatic potential, $k_B$ is Boltzmann's constant, and $T$ (or $T_e$) is the temperature of the particle (electron). Consequently, the shielding is not complete.</p>
+        </section><section id="calculation-of-approximate-thickness-of-a-charged-cloud-debye-length" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Calculation of Approximate Thickness of a Charged Cloud (Debye Length)</span><a class="sec-link" href="#calculation-of-approximate-thickness-of-a-charged-cloud-debye-length" aria-label="Link to this section">#</a></h3>
+          <p>We calculate the approximate thickness of a charged cloud in a plasma medium where $e\phi \approx k_B T$. Assume that the potential at the initial point $x = 0$ is $\phi_0$; we wish to compute $\phi(x)$. For simplicity, consider an electron-ion plasma in which electrons are inertialess ($m_e \ll m_i$) and ions are massive, providing only a stationary neutralizing background.</p>
+<figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig2.svg" alt="Symmetric exponential decay of the electrostatic potential (x) away from x = 0 over the characteristic Debye length _D." width="396" height="186" loading="lazy" decoding="async"><figcaption>Symmetric exponential decay of the electrostatic potential $\phi(x)$ away from $x = 0$ over the characteristic Debye length $\lambda_D$.</figcaption></figure>
+    
+<p>The equation governing the charge separation is given by Poisson's equation (from Gauss's law):
+$$
+    \nabla \cdot \vec{E} = \frac{\sum_j n_j q_j}{\varepsilon_0} = \frac{e}{\varepsilon_0}(n_i - n_e).
+$$
+Since $\vec{E} = -\nabla \phi$ and the stationary ion background has uniform density $n_i = n_0$, we obtain
+$$
+    \nabla^2 \phi = -\frac{e}{\varepsilon_0}(n_0 - n_e).
+$$
+In one dimension, this becomes
+$$
+    \frac{d^2\phi}{dx^2} = \frac{e}{\varepsilon_0}(n_e - n_0), 
+$$
+where $\varepsilon_0$ is the permittivity of free space.</p>
+<p>The electron number density is given by the Boltzmann distribution (to be derived in Chapter 3):
+$$
+    n_e = n_0 \exp\!\left(\frac{e\phi}{k_B T}\right).
+$$
+Defining the dimensionless potential $\Phi = \frac{e\phi}{k_B T}$ and keeping only the linear term in the Taylor expansion for $\Phi \ll 1$, we have
+$$
+    n_e \approx n_0 (1 + \Phi) = n_0 \left(1 + \frac{e\phi}{k_B T}\right).
+$$
+Substituting this into Eq. <span class="eqref">(ch1 poisson1d)</span>:
+$$
+    \frac{d^2\phi}{dx^2} = \frac{e^2 n_0}{\varepsilon_0 k_B T}\,\phi = \frac{1}{\lambda_D^2}\,\phi, 
+$$
+where
+$$
+    \lambda_D = \sqrt{\frac{\varepsilon_0 k_B T}{e^2 n_0}}
+$$
+is the <strong>electron Debye length</strong> (the characteristic thickness of the shielding layer).</p>
+<p>Solving the differential equation
+$$
+    \frac{d^2\phi}{dx^2} - \frac{1}{\lambda_D^2}\phi = 0
+$$
+subject to the boundary conditions $\phi = \phi_0$ at $x = 0$ and $\phi \to 0$ as $|x| \to \infty$, we obtain
+$$
+    \phi(x) = \phi_0 \exp\!\left(-\frac{|x|}{\lambda_D}\right).
+$$
+This implies that the electrostatic potential drops exponentially as one moves away from the center across the Debye sphere (Fig. §1.5.).</p>
+<p> 
+ <em>[End of Chapter 1.]</em></p>
+        </section><section id="chapter-2-single-particle-motions-under-electric-and-magnetic-fields" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Chapter 2: Single Particle Motions under Electric and Magnetic Fields</span><a class="sec-link" href="#chapter-2-single-particle-motions-under-electric-and-magnetic-fields" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Lecture Date:</strong> 01/09/2025</p>
+        </section><section id="case-1-uniform-magnetic-field-with-zero-electric-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Case 1: Uniform Magnetic Field with Zero Electric Field</span><a class="sec-link" href="#case-1-uniform-magnetic-field-with-zero-electric-field" aria-label="Link to this section">#</a></h3>
+          <p>Consider a charged particle of charge $q$ and mass $m$ moving in a uniform magnetic field $\vec{B}$ with no electric field ($\vec{E} = \vec{0}$). The equation of motion is
+$$
+    m\frac{d\vec{v}}{dt} = q\,(\vec{v} \times \vec{B}), 
+$$
+where $\vec{v}$ is the velocity of the particle at time $t$.</p>
+<p>Without loss of generality, assume that the magnetic field is directed along the $z$-axis: $\vec{B} = B_0\hat{z}$, where $B_0$ is a constant. Computing the cross product:
+$$
+    \vec{v} \times \vec{B} = \begin{vmatrix}
+        \hat{i} &amp; \hat{j} &amp; \hat{k} \\
+        v_x &amp; v_y &amp; v_z \\
+        0 &amp; 0 &amp; B_0
+    \end{vmatrix} = (v_y B_0)\hat{i} - (v_x B_0)\hat{j} + 0\,\hat{k}.
+$$
+Separating Eq. <span class="eqref">(ch2 lorentz B)</span> into its $x$, $y$, and $z$ components gives:
+$$\begin{aligned}
+    m\frac{dv_x}{dt} &amp;= q B_0 v_y,  \\
+    m\frac{dv_y}{dt} &amp;= -q B_0 v_x,  \\
+    m\frac{dv_z}{dt} &amp;= 0. 
+\end{aligned}$$
+From Eq. <span class="eqref">(ch2 c1 z)</span>, $v_z = \text{constant}$, implying that the particle undergoes constant (uniform) motion along the direction of the magnetic field.</p>
+<p>Differentiating Eq. <span class="eqref">(ch2 c1 x)</span> with respect to $t$ and substituting Eq. <span class="eqref">(ch2 c1 y)</span>, and similarly differentiating Eq. <span class="eqref">(ch2 c1 y)</span> and substituting Eq. <span class="eqref">(ch2 c1 x)</span>, we obtain:
+$$\begin{aligned}
+    \frac{d^2 v_x}{dt^2} + \left(\frac{q B_0}{m}\right)^2 v_x &amp;= 0,  \\
+    \frac{d^2 v_y}{dt^2} + \left(\frac{q B_0}{m}\right)^2 v_y &amp;= 0. 
+\end{aligned}$$
+Equations <span class="eqref">(ch2 c1 shmx)</span> and <span class="eqref">(ch2 c1 shmy)</span> represent simple harmonic motion (SHM) of the particle in the $xy$-plane. Their general solution is
+$$
+    v_{x,y} = v_\perp \exp\!\left(\pm i\omega_c t + i\delta_{x,y}\right),
+$$
+where
+$$
+    \omega_c = \frac{e B_0}{m} \qquad (q = \pm e,\text{ with } e\text{ the elementary charge})
+$$
+is called the <strong>Cyclotron Frequency</strong> (or gyrofrequency), and $v_\perp$ is the constant speed of the particle in the plane perpendicular to the magnetic field.</p>
+<p>Choosing the phase $\delta_x = 0$:
+$$
+    v_x = v_\perp e^{i\omega_c t}. 
+$$
+Using Eq. <span class="eqref">(ch2 c1 x)</span> and Eq. <span class="eqref">(ch2 c1 vx)</span>:
+$$
+    v_y = \frac{m}{q B_0}\frac{dv_x}{dt} = \pm \frac{1}{\omega_c}\frac{dv_x}{dt} = \pm i v_\perp e^{i\omega_c t} = \frac{dy}{dt}.
+$$
+Integrating $\frac{dy}{dt} = \pm i v_\perp e^{i\omega_c t}$ with respect to $t$ and applying initial conditions gives
+$$
+    y - y_0 = \pm \frac{v_\perp}{\omega_c} e^{i\omega_c t}. 
+$$
+Similarly, integrating Eq. <span class="eqref">(ch2 c1 vx)</span> with respect to $t$ gives
+$$
+    x - x_0 = -i\frac{v_\perp}{\omega_c} e^{i\omega_c t}. 
+$$
+Taking the real parts of Eqs. <span class="eqref">(ch2 c1 xint)</span> and <span class="eqref">(ch2 c1 yint)</span> and defining the <strong>Larmor radius</strong> (or <strong>gyro radius</strong>)
+$$
+    r_L = \frac{v_\perp}{\omega_c},
+$$
+we obtain the parametric equations of the orbit:
+$$
+    x - x_0 = r_L \sin(\omega_c t), \qquad y - y_0 = \pm r_L \cos(\omega_c t). 
+$$
+Equation <span class="eqref">(ch2 c1 orbit)</span> describes a circular orbit with radius $r_L$ and center $(x_0, y_0)$, which is called the <strong>Guiding Centre</strong>.</p>
+<div class="thm-box"><strong>Remark (Diamagnetic Nature of Plasma).</strong> The direction of gyration of a charged particle is always such that the magnetic field generated by its circulating motion is opposite to the externally applied magnetic field inside the orbit. Therefore, plasma particles tend to reduce the applied magnetic field, and thus plasmas are <strong>diamagnetic</strong> in nature.</div>
+<p>Combining the circular motion in the $xy$-plane with the uniform motion $v_z = \text{constant}$ along $\hat{z}$, the general trajectory of a plasma particle in a uniform magnetic field describes a <strong>helix</strong> about the external magnetic field line.</p>
+        </section><section id="case-2-constant-electric-and-magnetic-fields" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Case 2: Constant Electric and Magnetic Fields</span><a class="sec-link" href="#case-2-constant-electric-and-magnetic-fields" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 03/09/25</p>
+<p>Consider constant electric and magnetic fields $\vec{E}$ and $\vec{B}$. Without loss of generality, let $\vec{B}$ lie along the $z$-axis and let $\vec{E}$ lie in the $xz$-plane:
+$$
+    \vec{E} = (E_x, 0, E_z), \qquad \vec{B} = (0, 0, B_0).
+$$
+The equation of motion is
+$$
+    m\frac{d\vec{v}}{dt} = q\,(\vec{E} + \vec{v} \times \vec{B}). 
+$$
+Using $\vec{v} \times \vec{B} = (v_y B_0, -v_x B_0, 0)$, the $z$-component gives:
+$$
+    m\frac{dv_z}{dt} = q E_z \implies v_z = \frac{q E_z}{m}t + v_{z0},
+$$
+where $v_{z0}$ is the constant initial velocity along $z$ at $t = 0$.</p>
+<p>The $x$- and $y$-components of Eq. <span class="eqref">(ch2 c2 lorentz)</span> are:
+$$\begin{aligned}
+    \frac{dv_x}{dt} &amp;= \frac{q}{m}E_x \pm \omega_c v_y,  \\
+    \frac{dv_y}{dt} &amp;= \mp \omega_c v_x, 
+\end{aligned}$$
+where $\omega_c = \frac{e B_0}{m}$ and $q = \pm e$.</p>
+<p>Differentiating Eq. <span class="eqref">(ch2 c2 x)</span> with respect to $t$ (noting $\frac{dE_x}{dt} = 0$ since $E_x$ is constant) and substituting Eq. <span class="eqref">(ch2 c2 y)</span>:
+$$
+    \frac{d^2 v_x}{dt^2} = -\omega_c^2 v_x \implies \frac{d^2 v_x}{dt^2} + \omega_c^2 v_x = 0. 
+$$
+Differentiating Eq. <span class="eqref">(ch2 c2 y)</span> with respect to $t$ and substituting Eq. <span class="eqref">(ch2 c2 x)</span>:
+$$\begin{aligned}
+    \frac{d^2 v_y}{dt^2} &amp;= \mp \omega_c \left(\frac{q}{m}E_x \pm \omega_c v_y\right) \\
+    &amp;= \mp \omega_c \left(\pm \frac{e}{m}E_x \pm \omega_c v_y\right) \\
+    &amp;= -\omega_c^2 \left(\frac{E_x}{B_0} + v_y\right).
+\end{aligned}$$
+Since $E_x/B_0$ is constant, this can be rewritten as
+$$
+    \frac{d^2}{dt^2}\!\left(v_y + \frac{E_x}{B_0}\right) = -\omega_c^2\!\left(v_y + \frac{E_x}{B_0}\right) \implies \frac{d^2 v_y'}{dt^2} + \omega_c^2 v_y' = 0, 
+$$
+where $v_y' = v_y + \frac{E_x}{B_0}$.</p>
+<p>From Eqs. <span class="eqref">(ch2 c2 shmx)</span> and <span class="eqref">(ch2 c2 shmy)</span>, the particle motion along the $x$-axis exhibits SHM, and so does the motion along the $y$-direction, but in terms of the shifted velocity $v_y' = v_y + \frac{E_x}{B_0}$, which is up-shifted by $E_x/B_0$ due to the constant electric field along the $x$-axis.</p>
+<p>The solutions are:
+$$\begin{aligned}
+    v_x &amp;= v_\perp e^{i\omega_c t},  \\
+    v_y' &amp;= \pm i v_\perp e^{i\omega_c t}. 
+\end{aligned}$$
+From Eq. <span class="eqref">(ch2 c2 vxsol)</span>, integrating and taking the real part gives
+$$
+    \frac{dx}{dt} = v_\perp e^{i\omega_c t} \implies x - x_0 = r_L \sin(\omega_c t), 
+$$
+where $r_L = \frac{v_\perp}{\omega_c}$ is the Larmor radius. From Eq. <span class="eqref">(ch2 c2 vysol)</span>, we have
+$$\begin{aligned}
+    v_y &amp;= \pm i v_\perp e^{i\omega_c t} - \frac{E_x}{B_0} \\
+    \implies \frac{dy}{dt} &amp;= \pm i v_\perp e^{i\omega_c t} - \frac{E_x}{B_0} \\
+    \implies y - y_0' &amp;= \pm r_L \cos(\omega_c t), 
+\end{aligned}$$
+where
+$$
+    y_0' = y_0 - \frac{E_x}{B_0}\,t.
+$$
+Equations <span class="eqref">(ch2 c2 xorb)</span> and <span class="eqref">(ch2 c2 yorb)</span> show that the particle's motion under constant electric and magnetic fields also describes a circle of radius $r_L$, with its guiding centre located at
+$$
+    (x_0, y_0') = \left(x_0,\, y_0 - \frac{E_x}{B_0}\,t\right).
+$$
+That is, for $E_x &gt; 0$, the guiding centre shifts along the negative $y$-direction with constant drift velocity $v_{gc} = \frac{E_x}{B_0}$ due to the applied electric field.</p>
+        </section><section id="important-vec-e" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">[Important] $\vec{E</span><a class="sec-link" href="#important-vec-e" aria-label="Link to this section">#</a></h3>
+          <p>\times \vec{B}$ Drift Velocity</p>
+<p>Consider the equation of motion <span class="eqref">(ch2 c2 lorentz)</span> for the guiding centre, dropping the inertial term $m\frac{d\vec{v}}{dt}$ (since it only produces circular gyration about the magnetic field):
+$$
+    \vec{E} + (\vec{v} \times \vec{B}) = \vec{0}.
+$$
+Taking the cross product with $\vec{B}$ and applying the vector triple product identity:
+$$\begin{aligned}
+    \vec{E} \times \vec{B} &amp;= -(\vec{v} \times \vec{B}) \times \vec{B} \\
+    &amp;= \vec{B} \times (\vec{v} \times \vec{B}) \\
+    &amp;= (\vec{B}\cdot\vec{B})\vec{v} - (\vec{B}\cdot\vec{v})\vec{B} \\
+    &amp;= B^2\vec{v} - (\vec{B}\cdot\vec{v})\vec{B}.
+\end{aligned}$$
+Considering the component perpendicular to $\vec{B}$, we have $(\vec{E}\times\vec{B})_\perp = B^2\vec{v}_\perp$, and therefore the guiding centre drift velocity is
+$$
+    \vec{v}_{gc} = \frac{\vec{E} \times \vec{B}}{B^2} \equiv \vec{v}_E.
+$$
+This is called the $\vec{E} \times \vec{B}$ <strong>drift velocity</strong>. It is independent of the charge $q$, the mass $m$, and the perpendicular velocity $v_\perp$.</p>
+        </section><section id="important-conservation-of-energy-under-magnetic-and-electric-fields" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">[Important] Conservation of Energy under Magnetic and Electric Fields</span><a class="sec-link" href="#important-conservation-of-energy-under-magnetic-and-electric-fields" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 04/09/25</p>
+<p><strong class="para-h">1. Constant Magnetic Field Only:</strong>
+From the equation of motion $m\frac{d\vec{v}}{dt} = q\,(\vec{v}\times\vec{B})$, taking the dot product with $\vec{v}$ yields:
+$$
+    m\vec{v}\cdot\frac{d\vec{v}}{dt} = q\,\vec{v}\cdot(\vec{v}\times\vec{B}) = 0 \implies \frac{d}{dt}\!\left(\frac{1}{2}mv^2\right) = 0,
+$$
+since $\vec{v}\cdot(\vec{v}\times\vec{B}) = 0$. Hence, the kinetic energy and speed of the particle remain constant. A constant (static) magnetic field does not alter the kinetic energy of a charged particle.</p>
+<div class="thm-box"><strong>Remark (Time-Varying Magnetic Field).</strong> If $\vec{B}$ changes with time $t$, then by Faraday's law,
+$$
+    \nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}
+$$
+[note: the handwritten lecture notes omit the minus sign in Faraday's law here; the standard sign is shown], the induced electric field does work on the particle and changes its kinetic energy.</div>
+<p><strong class="para-h">2. Static Electric and Magnetic Fields:</strong>
+With both $\vec{E}$ and $\vec{B}$ present,
+$$
+    m\frac{d\vec{v}}{dt} = q\,(\vec{E} + \vec{v}\times\vec{B}).
+$$
+In electrostatics, $\nabla \times \vec{E} = \vec{0}$, so the electric field can be expressed as the negative gradient of a scalar potential $\phi$:
+$$
+    \vec{E} = -\nabla \phi.
+$$
+Substituting this into the equation of motion gives $m\frac{d\vec{v}}{dt} = q\,(-\nabla\phi + \vec{v}\times\vec{B})$. Taking the dot product with $\vec{v} = \frac{d\vec{r}}{dt}$:
+$$\begin{aligned}
+    \frac{d}{dt}\!\left(\frac{1}{2}mv^2\right) &amp;= -q\left(\nabla\phi \cdot \frac{d\vec{r}}{dt}\right) \\
+    &amp;= -q\left(\frac{\partial\phi}{\partial x}\frac{dx}{dt} + \frac{\partial\phi}{\partial y}\frac{dy}{dt} + \frac{\partial\phi}{\partial z}\frac{dz}{dt}\right) \\
+    &amp;= -q\frac{d\phi}{dt}.
+\end{aligned}$$
+Therefore,
+$$
+    \frac{d}{dt}\!\left(\frac{1}{2}mv^2 + q\phi\right) = 0,
+$$
+which shows that the sum of the kinetic energy and the electrostatic potential energy is conserved.</p>
+<div class="thm-box"><strong>Remark (Time-Varying Electric and Magnetic Fields).</strong> In the case of time-varying electric and magnetic fields, by Faraday's law $\nabla\times\vec{E} \neq \vec{0}$ [the handwritten notes briefly write “$=0$” by slip, while immediately stating that $\vec{E}$ cannot be expressed as the gradient of a scalar potential]. However, since $\nabla\cdot\vec{B} = 0$, there exists a vector potential $\vec{A}$ such that $\vec{B} = \nabla\times\vec{A}$. Substituting into Faraday's law:
+$$
+    \nabla\times\vec{E} + \frac{\partial\vec{B}}{\partial t} = \nabla\times\vec{E} + \frac{\partial}{\partial t}(\nabla\times\vec{A}) = \nabla\times\!\left(\vec{E} + \frac{\partial\vec{A}}{\partial t}\right) = \vec{0}.
+$$
+Hence, for some scalar potential $\phi$,
+$$
+    \vec{E} + \frac{\partial\vec{A}}{\partial t} = -\nabla\phi \implies \vec{E} = -\frac{\partial\vec{A}}{\partial t} - \nabla\phi.
+$$
+Using this in $\frac{d}{dt}\!\left(\frac{1}{2}mv^2\right) = q(\vec{E}\cdot\vec{v})$, we find
+$$
+    \frac{d}{dt}\!\left(\frac{1}{2}mv^2 + q\phi\right) \neq 0,
+$$
+i.e., the total energy (kinetic plus electrostatic potential energy) is in general not conserved in the presence of a time-varying magnetic field.</div>
+        </section><section id="magnetic-moment-of-a-charged-particle-and-magnetic-mirror" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Magnetic Moment of a Charged Particle and Magnetic Mirror</span><a class="sec-link" href="#magnetic-moment-of-a-charged-particle-and-magnetic-mirror" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Dates:</strong> 08/09/2025, 10/09/2025</p>
+<p>Consider the circular motion of a charged particle in a magnetic field directed along the $z$-axis (which may vary slowly along $z$). Due to this circular motion there is a circulating electric current $I$ (clockwise or anti-clockwise depending on the sign of the charge).</p>
+<p>By the Right-Hand-Thumb rule, the magnetic field produced by the circular motion is opposite to the externally applied magnetic field inside the particle's orbit, but in the same direction outside the orbit. Thus a charged particle in a plasma exhibits diamagnetic properties.</p>
+<p>The magnetic moment $\mu$ associated with the circulating current $I$ is normal to the area $A$ bounded by the orbit and points opposite to the direction of the external magnetic field. Its magnitude is given by:
+$$
+    \mu = (\text{current}) \cdot (\text{orbital area}) = I \cdot A.
+$$
+Now,
+$$
+    I = \frac{|q|\omega_c}{2\pi}, \qquad \omega_c = \frac{|q|B}{m}, \qquad A = \pi r_L^2, \qquad r_L = \frac{v_\perp}{\omega_c}.
+$$
+Substituting these expressions:
+$$\begin{aligned}
+    \mu &amp;= \frac{|q|\omega_c}{2\pi} \cdot \pi r_L^2 = \frac{1}{2}\frac{|q|v_\perp^2}{\omega_c} \\
+    &amp;= \frac{1}{2}\frac{|q| m v_\perp^2}{|q| B} = \frac{\frac{1}{2}m v_\perp^2}{B} = \frac{W_\perp}{B},
+\end{aligned}$$
+where $W_\perp = \frac{1}{2}mv_\perp^2$ is the perpendicular kinetic energy of the particle [denoted by $\omega_\perp$ in the handwritten notes; written as $W_\perp$ here to avoid confusion with frequency]. In vector form, since $\vec{\mu}$ opposes $\vec{B}$,
+$$
+    \vec{\mu} = -\frac{W_\perp \vec{B}}{B^2}
+$$
+[note: the boxed formula in the handwritten notes omits the minus sign, though the preceding text explicitly states that $\vec{\mu}$ points opposite to the external magnetic field].</p>
+<p> <strong>Lecture Date:</strong> 11/09/25</p>
+<div class="thm-box"><strong>Proposition (Adiabatic Invariance of the Magnetic Moment).</strong> The magnetic moment $\mu$ of a charged particle moving in a slowly varying magnetic field is a constant of motion (an adiabatic invariant), i.e., $\frac{d\mu}{dt} = 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The equation of motion along the external magnetic field in the presence of a magnetic field gradient is
+$$
+    m\frac{dv_\parallel}{dt} = -\mu\frac{\partial B}{\partial s}, 
+$$
+where $ds$ is a line element along the magnetic field line, and the negative sign arises because the particle is diamagnetic (its magnetic dipole field opposes the external field). Taking the dot product (multiplying) of Eq. <span class="eqref">(ch2 mirror force)</span> with $v_\parallel = \frac{ds}{dt}$ gives:
+$$
+    \frac{d}{dt}\!\left(\frac{1}{2}mv_\parallel^2\right) = -\mu\frac{\partial B}{\partial s}\frac{ds}{dt} = -\mu\frac{dB}{dt}. 
+$$
+Now compute the time derivative of the total kinetic energy using $\frac{1}{2}mv_\perp^2 = \mu B$ and Eq. <span class="eqref">(ch2 mirror wpar)</span>:
+$$\begin{aligned}
+    \frac{d}{dt}\!\left(\frac{1}{2}mv_\parallel^2 + \frac{1}{2}mv_\perp^2\right) &amp;= \frac{d}{dt}\!\left(\frac{1}{2}mv_\parallel^2 + \mu B\right) \\
+    &amp;= \frac{d}{dt}\!\left(\frac{1}{2}mv_\parallel^2\right) + \frac{d}{dt}(\mu B) \\
+    &amp;= -\mu\frac{dB}{dt} + \mu\frac{dB}{dt} + B\frac{d\mu}{dt} \\
+    &amp;= B\frac{d\mu}{dt}.
+\end{aligned}$$
+Since the total kinetic energy is conserved in a static magnetic field,
+$$
+    \frac{d}{dt}\!\left(\frac{1}{2}mv_\parallel^2 + \frac{1}{2}mv_\perp^2\right) = 0 \implies B\frac{d\mu}{dt} = 0 \implies \frac{d\mu}{dt} = 0.
+$$
+Therefore, $\mu$ is constant and is called an <strong>adiabatic invariant</strong>. <span class="qed">□</span></div>
+<h4 class="note-h4">Magnetic Mirror</h4>
+<figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig3.svg" alt="A plasma trap between two magnetic mirrors. Coils produce strong magnetic fields B_m at the necks and a weaker field B_0 in the central region." width="398" height="143" loading="lazy" decoding="async"><figcaption>A plasma trap between two magnetic mirrors. Coils produce strong magnetic fields $B_m$ at the necks and a weaker field $B_0$ in the central region.</figcaption></figure>
+    
+<p>In Fig. §2.5., $B_0$ denotes the minimum value of the magnetic field (in the center) and $B_m$ denotes the maximum value (at the necks). As a charged particle moves along the field lines from the weaker field region ($B_0$) to the stronger field region ($B_m$) due to its thermal velocity, $v_\perp$ increases in order to keep $\mu = \frac{mv_\perp^2}{2B}$ constant.</p>
+<p>However, since the total kinetic energy of the particle is preserved, $v_\parallel$ must decrease. If the magnetic field $B$ becomes sufficiently high ($B_m$) in the neck of the mirror so that $v_\parallel$ drops to zero, then the particle is reflected back into the weaker field region ($B_0$).</p>
+        </section><section id="chapter-3-plasmas-as-fluids" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Chapter 3: Plasmas as Fluids</span><a class="sec-link" href="#chapter-3-plasmas-as-fluids" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Lecture Date:</strong> 22/09/25</p>
+        </section><section id="equation-of-continuity-conservation-of-mass" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Equation of Continuity (Conservation of Mass)</span><a class="sec-link" href="#equation-of-continuity-conservation-of-mass" aria-label="Link to this section">#</a></h3>
+          <p>The total number of particles $N$ in a given volume $V$ can change only if there is a net particle flux across the closed surface $S$ bounding $V$. The particle flux density is $n\vec{v}$, where $n$ is the number density per unit volume and $\vec{v}$ is the fluid velocity.</p>
+<p>Since $N = \int_V n\,dV$, conservation of particle number requires:
+$$
+    \frac{\partial}{\partial t}\int_V n\,dV + \oint_S n\vec{v}\cdot d\vec{s} = 0.
+$$
+Applying the divergence theorem to the surface integral:
+$$
+    \int_V \frac{\partial n}{\partial t}\,dV + \int_V \nabla\cdot(n\vec{v})\,dV = 0. 
+$$
+Since the volume $V$ is arbitrary, the integrand must vanish identically:
+$$
+    \frac{\partial n}{\partial t} + \nabla\cdot(n\vec{v}) = 0.
+$$</p>
+<div class="thm-box"><strong>Remark.</strong> If there is any source or sink for the fluid particles, it is to be added to the right-hand side of the equation of continuity.</div>
+        </section><section id="equation-of-state" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Equation of State</span><a class="sec-link" href="#equation-of-state" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 27/10/25</p>
+<p>For thermodynamic equilibrium with pressure $P$ and mass density $\rho$:
+$$
+    P = C\rho^\gamma,
+$$
+where $C$ is an adiabatic constant and $\gamma = \frac{C_p}{C_v} = \frac{2+D}{D}$ is the adiabatic index, with $D = 1, 2, 3$ denoting the degrees of freedom for 1D, 2D, and 3D flows, respectively.</p>
+<p>At initial equilibrium, $P_0 = C\rho_0^\gamma$, which yields
+$$
+    \frac{P}{P_0} = \left(\frac{\rho}{\rho_0}\right)^\gamma.
+$$
+Differentiating with respect to $\rho$:
+$$
+    \frac{dP}{d\rho} = \gamma C\rho^{\gamma-1} = \gamma\frac{P}{\rho} \implies \frac{dP}{P} = \gamma\frac{d\rho}{\rho}. 
+$$
+For isothermal compression, $\gamma = 1$. Setting $\rho = nm$, $\rho_0 = n_0 m$, and $P_0 = n_0 k_B T$, we obtain the ideal gas law:
+$$
+    P = P_0\frac{\rho}{\rho_0} = \frac{n_0 k_B T}{n_0 m}\,nm = n k_B T.
+$$</p>
+        </section><section id="equation-of-motion-conservation-of-momentum" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Equation of Motion (Conservation of Momentum)</span><a class="sec-link" href="#equation-of-motion-conservation-of-momentum" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 28/10/25</p>
+<p>Fluid particles obey the Navier–Stokes equation:
+$$
+    \rho\left(\frac{\partial\vec{v}}{\partial t} + \vec{v}\cdot\nabla\vec{v}\right) = -\nabla P + q\,(\vec{E} + \vec{v}\times\vec{B}) + \rho\mu\nabla^2\vec{v}, 
+$$
+where $\rho$ is the fluid density, $\vec{v}$ is the fluid velocity, $\mu$ is the coefficient of kinematic viscosity, $P$ is the fluid pressure, $q\vec{E}$ is the electric field force, and $q(\vec{v}\times\vec{B})$ is the magnetic Lorentz force (per unit volume, with $q$ denoting charge density here).</p>
+<p>For <strong>electrostatic waves</strong> in plasmas, the necessary equations are the equation of continuity, the equation of motion, the equation of state, and Gauss's law / Poisson's equation:
+$$\begin{aligned}
+    \nabla\cdot\vec{E} &amp;= \frac{\rho}{\varepsilon_0} \qquad \text{(Gauss's law)},  \\
+    \nabla^2\phi &amp;= -\frac{\rho}{\varepsilon_0} \qquad \text{(Poisson's equation)}, 
+\end{aligned}$$
+where $\rho$ in Eqs. <span class="eqref">(ch3 gauss)</span>–<span class="eqref">(ch3 poisson)</span> denotes the electric charge density (distinct from mass density above).</p>
+<p>For <strong>electromagnetic waves</strong>, the fluid equations and Gauss's law are supplemented by Maxwell's equations:
+$$\begin{aligned}
+    \nabla\times\vec{E} &amp;= -\frac{\partial\vec{B}}{\partial t} \qquad \text{(Faraday's law)}, \\
+    \nabla\times\vec{B} &amp;= \mu_0\vec{J} + \frac{1}{c^2}\frac{\partial\vec{E}}{\partial t} \qquad \text{(Ampere--Maxwell law)}, \\
+    \nabla\cdot\vec{B} &amp;= 0 \qquad \text{(absence of magnetic monopoles)}.
+\end{aligned}$$</p>
+        </section><section id="approximate-distribution-for-electrons-boltzmann-distribution" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Approximate Distribution for Electrons: Boltzmann Distribution</span><a class="sec-link" href="#approximate-distribution-for-electrons-boltzmann-distribution" aria-label="Link to this section">#</a></h3>
+          <p>Consider the motion of mobile electrons under an electric field force in a plasma with stationary ions. Neglecting viscosity and magnetic fields, the fluid equation of motion for electrons ($q = -e$) is:
+$$
+    \frac{d\vec{v}}{dt} = \left(\frac{\partial}{\partial t} + \vec{v}\cdot\nabla\right)\vec{v} = \frac{q}{m}\vec{E} - \frac{1}{mn}\nabla P = -\frac{e}{m}\vec{E} - \frac{1}{mn}\nabla P.
+$$
+In one dimension, using the electrostatic relation $\vec{E} = -\nabla\phi = -\frac{\partial\phi}{\partial x}\hat{x}$ [note: a margin slip in the handwritten notes writes $\vec{E} = -\nabla P$]:
+$$
+    \frac{\partial v}{\partial t} + v\frac{\partial v}{\partial x} = \frac{e}{m}\frac{\partial\phi}{\partial x} - \frac{1}{mn}\frac{\partial P}{\partial x}. 
+$$
+Assuming the isothermal pressure law $P = n k_B T$ (with constant temperature $T$), multiplying Eq. <span class="eqref">(ch3 boltz 1d)</span> by $m$ gives:
+$$
+    m\frac{dv}{dt} = m\left(\frac{\partial v}{\partial t} + v\frac{\partial v}{\partial x}\right) = e\frac{\partial\phi}{\partial x} - k_B T\frac{1}{n}\frac{\partial n}{\partial x} 
+$$
+[note: the handwritten notes erroneously retain a factor of $1/m$ on the right-hand side after multiplying the left-hand side by $m$; the algebraically consistent form is shown above].</p>
+<p>If fluid convection is small compared to fluid acceleration, the term $v\frac{\partial v}{\partial x}$ is neglected compared to $\frac{\partial v}{\partial t}$. Moreover, if electron inertia is negligible (such as in ion plasma oscillations in electron-ion plasmas), the entire left-hand side of Eq. <span class="eqref">(ch3 boltz m)</span> is neglected to yield:
+$$\begin{aligned}
+    e\frac{\partial\phi}{\partial x} - k_B T\frac{\partial}{\partial x}(\ln n) &amp;= 0 \\
+    \implies \frac{\partial\Phi}{\partial x} &amp;= \frac{\partial}{\partial x}(\ln n),
+\end{aligned}$$
+where $\Phi = \frac{e\phi}{k_B T}$ is the dimensionless electrostatic potential. Integrating with respect to $x$:
+$$
+    \Phi = \ln n - \ln C_1 \implies \frac{n}{C_1} = e^\Phi \implies n = C_1 e^\Phi.
+$$
+Setting the integration constant $C_1 = n_0$ (the equilibrium number density where $\phi = 0$), we obtain:
+$$
+    n = n_0 \exp(\Phi) = n_0 \exp\!\left(\frac{e\phi}{k_B T}\right).
+$$
+This form of the electron number density is known as <strong>Boltzmann's distribution</strong>.</p>
+        </section><section id="chapter-4-waves-in-plasmas" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Chapter 4: Waves in Plasmas</span><a class="sec-link" href="#chapter-4-waves-in-plasmas" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Lecture Date:</strong> 29/10/25</p>
+        </section><section id="important-phase-velocity-of-a-wave" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">[Important] Phase Velocity of a Wave</span><a class="sec-link" href="#important-phase-velocity-of-a-wave" aria-label="Link to this section">#</a></h3>
+          <p>Any sinusoidally oscillating physical quantity (for example, electron number density) can be represented in complex exponential form as
+$$
+    n(\vec{r}, t) = \tilde{n}\exp(i\vec{k}\cdot\vec{r} - i\omega t),
+$$
+where $\tilde{n}$ is the constant amplitude, $\vec{k}$ is the wave number (wave vector), and $\omega = \omega(k)$ is the angular frequency of the wave.</p>
+<p>In one dimension:
+$$
+    n(x, t) = \tilde{n}\exp(ikx - i\omega t),
+$$
+whose real part is
+$$
+    \operatorname{Re}\,n(x, t) = \tilde{n}\cos(kx - \omega t).
+$$
+For a point of constant phase, the phase $kx - \omega t$ remains constant in time:
+$$
+    \frac{d}{dt}(kx - \omega t) = 0 \implies k\frac{dx}{dt} - \omega = 0 \implies v_{\mathrm{ph}} \equiv \frac{dx}{dt} = \frac{\omega}{k},
+$$
+which is called the <strong>phase velocity</strong> of the wave.</p>
+<p>The phase velocity can be positive or negative depending on whether the wave travels from left to right or from right to left along the $x$-axis. It can exceed the speed of light $c$ in vacuum without violating the theory of relativity, because an infinitely long wave train of constant amplitude cannot carry any information.</p>
+        </section><section id="important-group-velocity-of-a-wave" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">[Important] Group Velocity of a Wave</span><a class="sec-link" href="#important-group-velocity-of-a-wave" aria-label="Link to this section">#</a></h3>
+          <p> <strong>Lecture Date:</strong> 30/10/25</p>
+<p>To carry information, one must modulate the amplitude and frequency of a wave (for example, a radio carrier wave carries no information unless it is modulated). The modulated wave packet travels at the <strong>group velocity</strong>, which is always smaller than $c$.</p>
+<p>We illustrate this by adding (beating) two waves of equal amplitude and nearly equal frequencies and wave numbers:
+$$\begin{aligned}
+    E_1 &amp;= E_0\cos\bigl[(k + \Delta k)x - (\omega + \Delta\omega)t\bigr],  \\
+    E_2 &amp;= E_0\cos\bigl[(k - \Delta k)x - (\omega - \Delta\omega)t\bigr]. 
+\end{aligned}$$
+Here $E_1$ and $E_2$ differ in frequency by $2\Delta\omega$ and in wave number by $2\Delta k$. Superposing the two waves and applying the trigonometric identity $\cos(a + b) + \cos(a - b) = 2\cos a\cos b$:
+$$\begin{aligned}
+    E &amp;= E_1 + E_2 \\
+    &amp;= E_0\Bigl[\cos\bigl\{(kx - \omega t) + (\Delta kx - \Delta\omega t)\bigr\} + \cos\bigl\{(kx - \omega t) - (\Delta kx - \Delta\omega t)\bigr\}\Bigr] \\
+    &amp;= 2E_0\cos(kx - \omega t)\cos(\Delta kx - \Delta\omega t) \\
+    &amp;= 2E_0\cos(\Delta kx - \Delta\omega t)\cos(kx - \omega t) \\
+    &amp;= E'\cos(kx - \omega t), 
+\end{aligned}$$
+where
+$$
+    E' = 2E_0\cos(\Delta kx - \Delta\omega t).
+$$
+Equation <span class="eqref">(ch4 beat)</span> represents a sinusoidally modulated wave whose amplitude $E'$ is modulated by a slowly varying plane-wave envelope with frequency $\Delta\omega$ and wave number $\Delta k$.</p>
+<p>The envelope $E' = 2E_0\cos(\Delta kx - \Delta\omega t)$ carries information and travels at the velocity $\frac{\Delta\omega}{\Delta k}$. In the limit $\Delta k \to 0$, we define the <strong>group velocity</strong> as
+$$
+    v_g = \lim_{\Delta k \to 0}\frac{\Delta\omega}{\Delta k} = \frac{d\omega}{dk} \qquad (v_g &lt; c).
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig4.svg" alt="A beating (modulated) wave produced by the superposition of two plane waves with nearly equal frequencies and wave numbers. The rapid carrier oscillation is bou" width="546" height="220" loading="lazy" decoding="async"><figcaption>A beating (modulated) wave produced by the superposition of two plane waves with nearly equal frequencies and wave numbers. The rapid carrier oscillation is bounded symmetrically by the slowly varying envelope.</figcaption></figure>
+    
+        </section><section id="waves-in-plasmas-continued" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Waves in Plasmas (Continued)</span><a class="sec-link" href="#waves-in-plasmas-continued" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="langmuir-waves-electron-plasma-waves" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Langmuir Waves (Electron Plasma Waves)</span><a class="sec-link" href="#langmuir-waves-electron-plasma-waves" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 06/11/25</em></p>
+<p>We consider electron plasma oscillations in an electron–ion plasma with the ions treated as immobile (forming a neutralizing background). The fluid equations describing electron plasma oscillations in one dimension are:
+$$\begin{aligned}
+\frac{\partial n}{\partial t} + \frac{\partial}{\partial x}(n v) &amp;= 0,  \\
+\left(\frac{\partial}{\partial t} + v \frac{\partial}{\partial x}\right) v &amp;= -\frac{e}{m} E - \frac{1}{m n}\frac{\partial P}{\partial x} = \frac{e}{m}\frac{\partial \phi}{\partial x} - \frac{k_B T}{m n}\frac{\partial n}{\partial x},  \\
+\nabla \cdot \vec{E} &amp;= \frac{\rho}{\varepsilon_0} = -\frac{e}{\varepsilon_0}(n - n_0) \implies \frac{\partial^2 \phi}{\partial x^2} = \frac{e}{\varepsilon_0}(n - n_0), 
+\end{aligned}$$
+where we have assumed the isothermal equation of state $P = k_B T n$ and the electrostatic relation $\vec{E} = -\frac{\partial \phi}{\partial x}$ (in 1D). Here:</p>
+<ul class="note-list"><li>$n$ and $v$ denote the number density and velocity of electrons, respectively,</li><li>$E$ is the electric field and $\phi$ is the electrostatic potential,</li><li>$m$ is the electron mass and $e$ is the elementary charge,</li><li>$T$ is the thermodynamic temperature of electrons,</li><li>$k_B$ is Boltzmann's constant,</li><li>$\varepsilon_0$ is the permittivity of free space, and</li><li>$n_0$ is the equilibrium (background) plasma number density of electrons and ions.</li></ul>
+<h4 class="note-h4">Linearization</h4><p>
+We linearize equations <span class="eqref">(lang cont)</span>–<span class="eqref">(lang pois)</span> by splitting the physical quantities into their equilibrium and small-amplitude perturbation parts:
+\[
+n = n_0 + n_1(x,t), \qquad v = 0 + v_1(x,t), \qquad \phi = 0 + \phi_1(x,t),
+\]
+with $n_0 \gg |n_1|$, etc. Retaining only first-order perturbation terms:
+$$\begin{aligned}
+n v &amp;= (n_0 + n_1)(0 + v_1) = n_0 v_1 + n_1 v_1 \approx n_0 v_1, \\
+\frac{1}{n}\frac{\partial n}{\partial x} &amp;= \frac{1}{n_0 + n_1}\frac{\partial}{\partial x}(n_0 + n_1) = \frac{1}{n_0}\left(1 + \frac{n_1}{n_0}\right)^{-1}\frac{\partial n_1}{\partial x} = \frac{1}{n_0}\left(1 - \frac{n_1}{n_0} + \cdots\right)\frac{\partial n_1}{\partial x} \approx \frac{1}{n_0}\frac{\partial n_1}{\partial x}.
+\end{aligned}$$
+Thus equations <span class="eqref">(lang cont)</span>–<span class="eqref">(lang pois)</span> reduce to the linearized system:
+$$\begin{aligned}
+\frac{\partial n_1}{\partial t} + n_0 \frac{\partial v_1}{\partial x} &amp;= 0,  \\
+\frac{\partial v_1}{\partial t} &amp;= \frac{e}{m}\frac{\partial \phi_1}{\partial x} - \frac{v_t^2}{n_0}\frac{\partial n_1}{\partial x},  \\
+\frac{\partial^2 \phi_1}{\partial x^2} &amp;= \frac{e}{\varepsilon_0} n_1, 
+\end{aligned}$$
+where $v_t = \sqrt{\frac{k_B T}{m}}$ is the electron thermal velocity. (Note: the manuscript slips and writes $\sqrt{k_B T / n}$ in the denominator; the dimensionally consistent form from <span class="eqref">(lang mom)</span> is $\sqrt{k_B T / m}$.)</p>
+<h4 class="note-h4">Plane-Wave Analysis and Dispersion Relation</h4><p>
+ <em>Lecture Date: 07/11/25</em></p>
+<p>We assume that the perturbations vary as plane waves with angular frequency $\omega$ and wave number $k$:
+\[
+f(x,t) \sim \tilde{f} \exp(i k x - i \omega t), \qquad f \in \{n_1, v_1, \phi_1\}, \quad \tilde{f} = \text{constant}.
+\]
+Under this ansatz, the differential operators transform as:
+$$\begin{aligned}
+\frac{\partial}{\partial t}\left[\tilde{n}_1 \exp(ikx - i\omega t)\right] &amp;= \tilde{n}_1 (-i\omega) \exp(ikx - i\omega t) &amp;&amp;\left(\frac{\partial}{\partial t} \to -i\omega\right), \\
+\frac{\partial}{\partial x}\left[\tilde{n}_1 \exp(ikx - i\omega t)\right] &amp;= \tilde{n}_1 (ik) \exp(ikx - i\omega t) &amp;&amp;\left(\frac{\partial}{\partial x} \to ik\right), \\
+\frac{\partial^2}{\partial x^2}\left[\tilde{n}_1 \exp(ikx - i\omega t)\right] &amp;= \tilde{n}_1 (ik)(ik) \exp(ikx - i\omega t) &amp;&amp;\left(\frac{\partial^2}{\partial x^2} \to i^2 k^2 = -k^2\right).
+\end{aligned}$$
+Substituting into <span class="eqref">(lang lin1)</span>–<span class="eqref">(lang lin3)</span> yields the homogeneous linear algebraic system:
+$$\begin{aligned}
+\tilde{n}_1 (-i\omega) + n_0 (ik) \tilde{v}_1 &amp;= 0,  \\
+\tilde{v}_1 (-i\omega) &amp;= \frac{e}{m}\tilde{\phi}_1 (ik) - \frac{v_t^2}{n_0}(ik)\tilde{n}_1,  \\
+\tilde{\phi}_1 (i^2 k^2) &amp;= \frac{e}{\varepsilon_0}\tilde{n}_1. 
+\end{aligned}$$
+For non-trivial (non-zero) solutions of $(\tilde{n}_1, \tilde{v}_1, \tilde{\phi}_1)$, the coefficient determinant must vanish:
+\[
+\begin{vmatrix}
+-i\omega &amp; n_0 i k &amp; 0 \\
+\dfrac{v_t^2 i k}{n_0} &amp; -i\omega &amp; -\dfrac{e}{m} i k \\
+-\dfrac{e}{\varepsilon_0} &amp; 0 &amp; i^2 k^2
+\end{vmatrix} = 0.
+\]
+Expanding along the first row:
+$$\begin{aligned}
+-i\omega\left(-i^3 k^2 \omega\right) - n_0 i k \left(\frac{v_t^2 i^3 k^3}{n_0} - \frac{e^2}{m \varepsilon_0} i k\right) &amp;= 0, \\
+i^4 k^2 \omega^2 - v_t^2 i^4 k^4 + \frac{e^2 n_0}{m \varepsilon_0} i^2 k^2 &amp;= 0, \\
+k^2 \omega^2 - k^4 v_t^2 - \frac{e^2 n_0}{m \varepsilon_0} k^2 &amp;= 0, \\
+\omega^2 = \frac{1}{k^2}\left(k^4 v_t^2 + \frac{e^2 n_0}{m \varepsilon_0} k^2\right) &amp;= k^2 v_t^2 + \frac{e^2 n_0}{m \varepsilon_0}.
+\end{aligned}$$
+Defining the electron plasma frequency $\omega_p$ via $\omega_p^2 = \frac{n_0 e^2}{m \varepsilon_0}$, we obtain:
+$$
+\omega^2 = k^2 v_t^2 + \omega_p^2. 
+$$
+This is the <em>dispersion relation</em> for Langmuir waves in an electron–ion plasma in which the ions form a stationary background.</p>
+<h4 class="note-h4">Properties and Dispersion Curve</h4><p>
+ <em>Lecture Date: 10/11/25</em></p>
+<p>From the dispersion relation <span class="eqref">(lang disp)</span>, we observe the following properties:</p>
+<ol class="note-list"><li>The Langmuir wave is a <em>high-frequency</em> wave since $\omega &gt; \omega_p$ for all real $k \neq 0$.</li><li>In the absence of thermal motion of electrons ($v_t = 0$), we have $\omega = \omega_p$, which gives rise to Langmuir oscillations at the constant frequency $\omega_p$. Thus, it is due to the thermal motion of electrons that the Langmuir wave becomes dispersive.</li><li>The <em>phase velocity</em> of the wave is given by
+\[
+v_p^2 = \frac{\omega^2}{k^2} = \frac{\omega_p^2}{k^2} + v_t^2 &gt; v_t^2 \implies v_p &gt; v_t.
+\]
+Hence the phase velocity of Langmuir waves is always larger than the thermal velocity of electrons.</li><li>The <em>group velocity</em> of the wave is obtained by differentiating <span class="eqref">(lang disp)</span> with respect to $k$:
+\[
+2\omega \frac{d\omega}{dk} = 2k v_t^2 \implies v_g = \frac{d\omega}{dk} = \frac{v_t^2}{\omega/k} &lt; v_t \qquad \text{(since } v_t &lt; \omega/k\text{)}.
+\]
+Thus $v_g &lt; v_t$: the group velocity of Langmuir waves is always smaller than the thermal velocity of electrons.</li></ol>
+<div class="thm-box"><strong>Remark.</strong> When the phase velocity and group velocity of a wave become equal, or when the phase velocity becomes a constant, the wave is said to be <em>dispersionless</em>.</div>
+<p>To visualize the dispersion curve graphically, we first render <span class="eqref">(lang disp)</span> dimensionless by dividing by $\omega_p^2$:
+\[
+\frac{\omega^2}{\omega_p^2} = 1 + \frac{k^2 v_t^2}{\omega_p^2} \implies \Omega^2 = 1 + k^2 \lambda_D^2 = 1 + K^2 \implies \Omega = \sqrt{1 + K^2},
+\]
+where $\Omega = \frac{\omega}{\omega_p}$, $K = k \lambda_D$, and $\lambda_D = \frac{v_t}{\omega_p} = \sqrt{\frac{\varepsilon_0 k_B T}{n_0 e^2}}$ is the electron Debye length. (Note: the manuscript omits $\varepsilon_0$ inside the final square root.)</p>
+<figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig5.svg" alt="Normalized dispersion curve  = {1 + K^2} for Langmuir (electron plasma) waves showing the cutoff at  = 1 ( = _p)." width="400" height="236" loading="lazy" decoding="async"><figcaption>Normalized dispersion curve $\Omega = \sqrt{1 + K^2}$ for Langmuir (electron plasma) waves showing the cutoff at $\Omega = 1$ ($\omega = \omega_p$).</figcaption></figure>
+
+<ol class="note-list"><li>The wave frequency $\omega$ increases monotonically with increasing wave number $k$. Also, the frequency is enhanced with an increase in the equilibrium number density $n_0$ and thermodynamic temperature $T$ of the electrons.</li></ol>
+        </section><section id="ion-acoustic-wave-ion-sound-wave" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Ion-Acoustic Wave (Ion-Sound Wave)</span><a class="sec-link" href="#ion-acoustic-wave-ion-sound-wave" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 12/11/25</em>   <em>[Important]</em></p>
+<p>We consider ion plasma oscillations in an electron–ion plasma, where the electrons are assumed <em>inertialess</em> and the ions have thermal motion. Since the electrons are inertialess, their number density is described by the Boltzmann distribution:
+$$
+n_e = n_0 \exp\left(\frac{e \phi}{k_B T_e}\right), 
+$$
+where $n_0$ is the background (equilibrium) number density of electrons and ions, $e$ is the elementary charge, $k_B$ is Boltzmann's constant, $T_e$ is the electron temperature, and $\phi$ is the electrostatic potential.</p>
+<p>The fluid equations for the ions, Poisson's equation, and the isothermal equation of state for the ions are:
+$$\begin{aligned}
+\frac{\partial n_i}{\partial t} + \frac{\partial}{\partial x}(n_i v_i) &amp;= 0,  \\
+\left(\frac{\partial}{\partial t} + v_i \frac{\partial}{\partial x}\right) v_i &amp;= -\frac{e}{m_i}\frac{\partial \phi}{\partial x} - \frac{1}{m_i n_i}\frac{\partial P_i}{\partial x},  \\
+\frac{\partial^2 \phi}{\partial x^2} &amp;= \frac{e}{\varepsilon_0}(n_e - n_i),  \\
+P_i &amp;= k_B T_i n_i. 
+\end{aligned}$$</p>
+<h4 class="note-h4">Linearization and Normalization</h4><p>
+Splitting the physical quantities into equilibrium and perturbation parts,
+\[
+n_e = n_0 + n_{e_1}, \qquad n_i = n_0 + n_{i_1}, \qquad v_i = 0 + v_1, \qquad \phi = 0 + \phi_1,
+\]
+equations <span class="eqref">(ia bolt)</span>–<span class="eqref">(ia eos)</span> linearize to:
+$$\begin{aligned}
+n_{e_1} &amp;= n_0 \frac{e \phi_1}{k_B T_e},  \\
+\frac{\partial n_{i_1}}{\partial t} + n_0 \frac{\partial v_1}{\partial x} &amp;= 0,  \\
+\frac{\partial v_1}{\partial t} &amp;= -\frac{e}{m_i}\frac{\partial \phi_1}{\partial x} - \frac{k_B T_i}{m_i n_0}\frac{\partial n_{i_1}}{\partial x},  \\
+\frac{\partial^2 \phi_1}{\partial x^2} &amp;= \frac{e}{\varepsilon_0}\left(n_0 \frac{e \phi_1}{k_B T_e} - n_{i_1}\right). 
+\end{aligned}$$
+(Note: in <span class="eqref">(ia lin3)</span>, the manuscript writes $n_0$ in the numerator by a slip; from <span class="eqref">(ia mom)</span> it sits in the denominator.)</p>
+<p>We introduce the normalization:
+\[
+n_{e_1} \to \frac{n_{e_1}}{n_0}, \qquad n_{i_1} \to \frac{n_{i_1}}{n_0}, \qquad \phi \to \frac{e \phi}{k_B T_e}, \qquad v_1 \to \frac{v_1}{c_s}, \qquad t \to t \omega_{p_i}, \qquad x \to \frac{x}{\lambda_{De}},
+\]
+where the ion-acoustic speed, ion thermal velocity, ion plasma frequency, and electron Debye length are defined by:
+\[
+c_s = \sqrt{\frac{k_B T_e}{m_i}}, \qquad v_{t_i} = \sqrt{\frac{k_B T_i}{m_i}}, \qquad \omega_{p_i} = \sqrt{\frac{n_0 e^2}{\varepsilon_0 m_i}}, \qquad \frac{c_s}{\omega_{p_i}} = \sqrt{\frac{k_B T_e}{m_i} \cdot \frac{\varepsilon_0 m_i}{n_0 e^2}} = \sqrt{\frac{\varepsilon_0 k_B T_e}{n_0 e^2}} = \lambda_{De}.
+\]
+Applying this normalization to <span class="eqref">(ia lin1)</span>–<span class="eqref">(ia lin4)</span>, for instance
+\[
+\frac{\partial (n_{i_1}/n_0)}{\partial (t \omega_{p_i})} + \frac{\partial (v_1/c_s)}{\partial (x/\lambda_{De})} = 0 \implies \frac{\partial n_{i_1}}{\partial t} + \frac{\partial v_1}{\partial x} = 0,
+\]
+we obtain the dimensionless linearized system:
+$$\begin{aligned}
+n_{e_1} &amp;= \phi_1,  \\
+\frac{\partial n_{i_1}}{\partial t} + \frac{\partial v_1}{\partial x} &amp;= 0,  \\
+\frac{\partial v_1}{\partial t} &amp;= -\frac{\partial \phi_1}{\partial x} - \sigma_i \frac{\partial n_{i_1}}{\partial x},  \\
+\frac{\partial^2 \phi_1}{\partial x^2} &amp;= \phi_1 - n_{i_1}, 
+\end{aligned}$$
+where $\sigma_i = \frac{T_i}{T_e}$.</p>
+<h4 class="note-h4">Plane-Wave Analysis and Dispersion Relation</h4><p>
+Assuming perturbations of the form $f \sim \tilde{f} \exp(i k x - i \omega t)$ with $\omega(k)$ the frequency and $k$ the wave number, the derivatives act as:
+$$\begin{aligned}
+\frac{\partial}{\partial t}\left[\tilde{n}_{i_1} \exp(ikx - i\omega t)\right] &amp;= \tilde{n}_{i_1}(-i\omega)\exp(ikx - i\omega t), \\
+\frac{\partial}{\partial x}\left[\tilde{v}_1 \exp(ikx - i\omega t)\right] &amp;= \tilde{v}_1(ik)\exp(ikx - i\omega t), \\
+\frac{\partial}{\partial t}\left[\tilde{v}_1 \exp(ikx - i\omega t)\right] &amp;= \tilde{v}_1(-i\omega)\exp(ikx - i\omega t), \\
+\frac{\partial^2}{\partial x^2}\left[\tilde{\phi}_1 \exp(ikx - i\omega t)\right] &amp;= \tilde{\phi}_1(ik)(ik)\exp(ikx - i\omega t).
+\end{aligned}$$
+Thus equations <span class="eqref">(ia norm1)</span>–<span class="eqref">(ia norm4)</span> yield:
+$$\begin{aligned}
+\tilde{n}_{e_1} &amp;= \tilde{\phi}_1, \\
+\tilde{n}_{i_1}(-i\omega) + \tilde{v}_1(ik) &amp;= 0, \\
+\tilde{v}_1(-i\omega) &amp;= -\tilde{\phi}_1(ik) - \sigma_i \tilde{n}_{i_1}(ik), \\
+\tilde{\phi}_1 i^2 k^2 &amp;= \tilde{\phi}_1 - \tilde{n}_{i_1}.
+\end{aligned}$$
+Setting the coefficient determinant for $(\tilde{n}_{i_1}, \tilde{v}_1, \tilde{\phi}_1)$ to zero:
+\[
+\begin{vmatrix}
+-i\omega &amp; i k &amp; 0 \\
+\sigma_i (i k) &amp; -i\omega &amp; i k \\
+1 &amp; 0 &amp; i^2 k^2 - 1
+\end{vmatrix} = 0.
+\]
+Expanding along the first row:
+$$\begin{aligned}
+-i\omega\left[-i\omega(i^2 k^2 - 1)\right] - ik\left[\sigma_i(ik)(i^2 k^2 - 1) - ik\right] &amp;= 0, \\
+i^4 \omega^2 k^2 + i^2 \omega^2 - \sigma_i i^4 k^4 + \sigma_i i^2 k^2 - i^2 k^2 &amp;= 0, \\
+\omega^2 k^2 + \omega^2 - k^2 - \sigma_i k^4 - \sigma_i k^2 &amp;= 0, \\
+\omega^2 (k^2 + 1) &amp;= k^2\left(1 + \sigma_i k^2 + \sigma_i\right), \\
+\omega^2 = \frac{k^2\left(1 + \sigma_i k^2 + \sigma_i\right)}{k^2 + 1} &amp;= \frac{k^2\left(1 + \sigma_i(1 + k^2)\right)}{1 + k^2}.
+\end{aligned}$$
+Hence the dimensionless linear dispersion relation is:
+$$
+\omega^2 = \sigma_i k^2 + \frac{k^2}{1 + k^2}. 
+$$
+Restoring dimensions using $\omega \to \omega/\omega_{p_i}$, $k \to k\lambda_{De}$, $\lambda_{De}^2 = c_s^2/\omega_{p_i}^2$, and $\sigma_i c_s^2 = \frac{T_i}{T_e} \cdot \frac{k_B T_e}{m_i} = \frac{k_B T_i}{m_i} = v_{t_i}^2$:
+\[
+\omega^2 = \sigma_i \omega_{p_i}^2 \frac{c_s^2}{\omega_{p_i}^2} k^2 + \frac{\omega_{p_i}^2 k^2 c_s^2}{\omega_{p_i}^2\left(1 + k^2 \dfrac{c_s^2}{\omega_{p_i}^2}\right)},
+\]
+giving the dimensional linear dispersion relation:
+$$
+\omega^2 = k^2 v_{t_i}^2 + \frac{c_s^2 k^2}{1 + \lambda_{De}^2 k^2}. 
+$$
+Equations <span class="eqref">(ia disp dimless)</span> and <span class="eqref">(ia disp dim)</span> represent the linear dispersion relation for ion-acoustic waves in a warm electron–ion plasma.</p>
+<h4 class="note-h4">Properties of Ion-Acoustic Waves</h4><p>
+ <em>Lecture Date: 13/11/25</em></p>
+<p>From equation <span class="eqref">(ia disp dimless)</span>, we find:</p>
+<ol class="note-list"><li>In the absence of thermal motion of ions ($\sigma_i = 0$), the dispersion relation reduces to
+\[
+\omega^2 = \frac{k^2}{1 + k^2} &lt; 1 \implies \omega &lt; \omega_{p_i} \quad \text{(in dimensional form)}.
+\]
+Thus the ion-acoustic wave is a <em>low-frequency</em> wave propagating at a frequency lower than the ion-plasma oscillation frequency.</li><li>The phase velocity of the wave is given by
+\[
+\frac{\omega^2}{k^2} = \sigma_i + \frac{1}{1 + k^2} \approx \sigma_i + 1 \qquad \text{for } k^2 \ll 1.
+\]
+Hence the ion-acoustic phase velocity assumes a constant value in the long-wavelength limit ($k^2 \ll 1$). Therefore, long-wavelength, low-frequency ion-acoustic waves are <em>dispersionless</em>.</li><li>We also note that $\frac{\omega^2}{k^2} &gt; \sigma_i \implies \frac{\omega}{k} &gt; v_{t_i}$ (in dimensional form). Furthermore, in cold-ion plasmas ($\sigma_i = 0$) with $k^2 \ll 1$, $\frac{\omega^2}{k^2} \approx 1 + \sigma_i = 1$, i.e., in dimensional form for $k^2 \lambda_{De}^2 \ll 1$:
+\[
+\frac{\omega^2}{k^2} = c_s^2 = \frac{k_B T_e}{m_e}\left(\frac{m_e}{m_i}\right) = v_{t_e}^2 \left(\frac{m_e}{m_i}\right) \ll v_{t_e}^2 \qquad (\because m_e \ll m_i).
+\]
+Combining both inequalities gives the characteristic ordering:
+\[
+v_{t_i} &lt; \frac{\omega}{k} \ll v_{t_e}.
+\]</li><li>Differentiating <span class="eqref">(ia disp dimless)</span> (noting $\frac{k^2}{1+k^2} = 1 - \frac{1}{1+k^2}$), the lecture writes:
+\[
+2\omega \frac{d\omega}{dk} = 2k\sigma_i + \frac{1}{(1+k^2)^2} \implies \frac{d\omega}{dk} = \frac{\sigma_i}{\omega/k} + \frac{1}{2\omega(1+k^2)^2} \approx \frac{1}{2k(1+k^2)^2} \quad (\sigma_i = 0),
+\]
+concluding for $k^2 \ll 1$ that $\frac{d\omega}{dk} \approx \frac{1}{2k} \gg \frac{1}{2}$ and hence $v_g &gt; c_s$.
+
+ <em>(Editorial note: in the exact derivative of $\frac{k^2}{1+k^2} = 1 - \frac{1}{1+k^2}$, the numerator contains a factor $2k$, giving $2\omega\frac{d\omega}{dk} = 2k\sigma_i + \frac{2k}{(1+k^2)^2}$. For cold ions $\sigma_i = 0$, this yields $v_g = \frac{d\omega}{dk} = \frac{1}{(1+k^2)^{3/2}} \le 1$, i.e., $v_g \le c_s$, approaching $c_s$ as $k \to 0$.)</em></li></ol>
+        </section><section id="waves-in-magnetized-plasmas" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Waves in Magnetized Plasmas</span><a class="sec-link" href="#waves-in-magnetized-plasmas" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="electron-plasma-oscillation-in-a-magnetized-plasma-upper-hybrid-frequency" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Electron Plasma Oscillation in a Magnetized Plasma: Upper Hybrid Frequency</span><a class="sec-link" href="#electron-plasma-oscillation-in-a-magnetized-plasma-upper-hybrid-frequency" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 14/11/25</em>   <em>[Important]</em></p>
+<p>We consider electron plasma oscillations in the presence of a constant external magnetic field $\vec{B}_0$ in an electron–ion plasma, with the ions forming a stationary background only. The basic fluid equations are:
+$$\begin{aligned}
+\frac{\partial n}{\partial t} + \nabla \cdot (n \vec{v}) &amp;= 0,  \\
+\frac{\partial \vec{v}}{\partial t} + (\vec{v} \cdot \nabla)\vec{v} &amp;= -\frac{e}{m}\left(\vec{E} + \vec{v} \times \vec{B}\right),  \\
+\nabla \cdot \vec{E} &amp;= -\frac{e}{\varepsilon_0}(n - n_0), 
+\end{aligned}$$
+where all symbols have their usual meanings. Linearizing <span class="eqref">(uh cont)</span>–<span class="eqref">(uh pois)</span> yields:
+$$\begin{aligned}
+\frac{\partial n_1}{\partial t} + n_0 \nabla \cdot \vec{v}_1 &amp;= 0,  \\
+\frac{\partial \vec{v}_1}{\partial t} &amp;= -\frac{e}{m}\left(\vec{E}_1 + \vec{v}_1 \times \vec{B}_0\right),  \\
+\nabla \cdot \vec{E}_1 &amp;= -\frac{e}{\varepsilon_0} n_1. 
+\end{aligned}$$</p>
+<p>We assume perturbations vary as $\sim \exp(i\vec{k}\cdot\vec{r} - i\omega t)$ and consider longitudinal propagation, i.e., $\vec{k} \parallel \vec{E}_1$, perpendicular to the external magnetic field. We take:
+\[
+\vec{k} = k \hat{x}, \qquad \vec{E}_1 = E_1 \hat{x}, \qquad \vec{B}_0 = B_0 \hat{z}, \qquad \vec{v}_1 = (v_{1x}, v_{1y}, v_{1z}), \qquad \frac{\partial}{\partial y} = \frac{\partial}{\partial z} = 0.
+\]
+(Note: the manuscript inadvertently writes $\vec{B} = B_0 \hat{x}$ here, while immediately computing $\vec{v}_1 \times \vec{B}_0$ on the next page with $\vec{B}_0 = (0, 0, B_0) = B_0\hat{z}$ as required for perpendicular propagation.)</p>
+<p> <em>Lecture Date: 17/11/2025</em></p>
+<p>From <span class="eqref">(uh lin1)</span>, we obtain:
+$$
+(-i\omega)\tilde{n}_1 + (ik)n_0 \tilde{v}_{1x} = 0 \implies \tilde{n}_1 = \frac{k}{\omega} n_0 \tilde{v}_{1x}. 
+$$
+Using
+\[
+\vec{v}_1 \times \vec{B}_0 = \begin{vmatrix} \hat{i} &amp; \hat{j} &amp; \hat{k} \\ v_{1x} &amp; v_{1y} &amp; v_{1z} \\ 0 &amp; 0 &amp; B_0 \end{vmatrix} = (v_{1y} B_0,\; -v_{1x} B_0,\; 0),
+\]
+the $x$-, $y$-, and $z$-components of <span class="eqref">(uh lin2)</span> are:
+$$\begin{aligned}
+(-i\omega)\tilde{v}_{1x} &amp;= -\frac{e}{m}\left(\tilde{E}_{1x} + \tilde{v}_{1y} B_0\right),  \\
+(-i\omega)\tilde{v}_{1y} &amp;= \frac{e}{m}\left(\tilde{v}_{1x} B_0\right),  \\
+(-i\omega)\tilde{v}_{1z} &amp;= -\frac{e}{m}(0 + 0) \implies \tilde{v}_{1z} = 0. 
+\end{aligned}$$
+From <span class="eqref">(uh vy)</span>, we get $\tilde{v}_{1y} = -\frac{e}{m i\omega}\tilde{v}_{1x} B_0$. Substituting into <span class="eqref">(uh vx)</span>:
+$$\begin{aligned}
+(-i\omega)\tilde{v}_{1x} &amp;= -\frac{e}{m}\tilde{E}_{1x} + \frac{e^2 B_0^2}{m^2 i\omega}\tilde{v}_{1x}, \\
+\tilde{v}_{1x}\left(i\omega + \frac{e^2 B_0^2}{m^2 i\omega}\right) &amp;= \frac{e}{m}\tilde{E}_{1x}, \\
+\tilde{v}_{1x} &amp;= \frac{1}{i\omega}\left[\frac{e\tilde{E}_{1x}/m}{1 + \dfrac{e^2 B_0^2}{m^2 i^2 \omega^2}}\right] = -\frac{i e}{m \omega}\left[\frac{\tilde{E}_{1x}}{1 - \dfrac{e^2 B_0^2}{m^2 \omega^2}}\right].
+\end{aligned}$$
+Defining the electron cyclotron frequency $\omega_c = \frac{e B_0}{m}$, the velocity components become:
+$$\begin{aligned}
+\tilde{v}_{1x} &amp;= -\frac{i e}{m \omega}\tilde{E}_{1x}\left(1 - \frac{\omega_c^2}{\omega^2}\right)^{-1},  \\
+\tilde{v}_{1y} &amp;= -\frac{e}{m i \omega}\left[-\frac{i e}{m \omega}\tilde{E}_{1x}\left(1 - \frac{\omega_c^2}{\omega^2}\right)^{-1} B_0\right] = \frac{e^2 B_0 \tilde{E}_{1x}}{m^2 \omega^2}\left(1 - \frac{\omega_c^2}{\omega^2}\right)^{-1} = \frac{e \tilde{E}_{1x} \omega_c}{m \omega^2}\left(1 - \frac{\omega_c^2}{\omega^2}\right)^{-1}. 
+\end{aligned}$$
+From <span class="eqref">(uh lin3)</span>, we have:
+$$
+i k \tilde{E}_{1x} = -\frac{e}{\varepsilon_0}\tilde{n}_1. 
+$$
+Substituting <span class="eqref">(uh vx sol)</span> and <span class="eqref">(uh E1)</span> into <span class="eqref">(uh n1)</span>:
+\[
+\tilde{n}_1 = \frac{k}{\omega} n_0 \left(-\frac{i e}{m \omega}\right)\left(-\frac{e}{i k \varepsilon_0}\tilde{n}_1\right)\left(1 - \frac{\omega_c^2}{\omega^2}\right)^{-1}.
+\]
+For non-trivial oscillations ($\tilde{n}_1 \neq 0$):
+$$
+1 - \frac{\omega_c^2}{\omega^2} = \frac{\omega_p^2}{\omega^2} \implies \omega^2 = \omega_c^2 + \omega_p^2 \equiv \omega_h^2 \implies \omega_h = \sqrt{\omega_c^2 + \omega_p^2}, 
+$$
+where $\omega_p^2 = \frac{n_0 e^2}{\varepsilon_0 m}$. The frequency $\omega_h$ is called the <em>upper hybrid frequency</em> of electron plasma oscillations under the combined action of the electric field and the Lorentz force.</p>
+<p>Thus, electrostatic electron plasma oscillations <em>across</em> the magnetic field $\vec{B}_0$ have frequency $\omega_h$, while those <em>along</em> the magnetic field have the usual plasma oscillation frequency $\omega_p$.</p>
+<p>If the thermal motion of electrons is included, the dispersion relation <span class="eqref">(uh freq)</span> generalizes to:
+$$
+\omega^2 = \omega_h^2 + k^2 v_t^2. 
+$$
+Equation <span class="eqref">(uh disp warm)</span> is the dispersion relation for electron plasma waves in an external magnetic field. When $v_t = 0$, the frequency $\omega_h$ is hybridized between the plasma frequency $\omega_p$ and the cyclotron frequency $\omega_c$, giving rise to the name <em>upper hybrid frequency</em>.</p>
+        </section><section id="propagation-of-electrostatic-ion-waves-perpendicular-to-the-external-magnetic-field" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Propagation of Electrostatic Ion Waves Perpendicular to the External Magnetic Field</span><a class="sec-link" href="#propagation-of-electrostatic-ion-waves-perpendicular-to-the-external-magnetic-field" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 19/11/25</em>   <em>[Important]</em></p>
+<p>We consider electrostatic ion plasma oscillations propagating perpendicular to an external magnetic field $\vec{B}_0$. The plasma is assumed to consist of inertialess electrons, inertial cold ions, and to satisfy quasineutrality. The linearized equations are:
+$$\begin{aligned}
+\frac{\partial n_{i_1}}{\partial t} + n_0 \frac{\partial v_{i1x}}{\partial x} &amp;= 0,  \\
+\frac{\partial \vec{v}_{i_1}}{\partial t} &amp;= \frac{e}{m_i}\left(\vec{E}_1 + \vec{v}_{i_1} \times \vec{B}_0\right) = \frac{e}{m_i}\left(-\nabla \phi_1 + \vec{v}_{i_1} \times \vec{B}_0\right),  \\
+n_{e_1} &amp;= n_0 \frac{e \phi_1}{k_B T_e},  \\
+n_{e_1} &amp;\approx n_{i_1}. 
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Remark (Justification of Quasineutrality).</strong> From Poisson's equation,
+\[
+\frac{\partial^2 \phi}{\partial x^2} = \frac{e}{\varepsilon_0}(n_{e_1} - n_{i_1}) = \frac{n_0 e}{\varepsilon_0}\left(\frac{n_{e_1}}{n_0} - \frac{n_{i_1}}{n_0}\right) \implies \frac{\partial^2(\phi e / k_B T_e)}{\partial (x^2/\lambda_{De}^2)} = \frac{n_{e_1}}{n_0} - \frac{n_{i_1}}{n_0}.
+\]
+Scaling $x$ by the system scale size $L$ (setting $X = x/L$), $\Phi = \frac{e\phi}{k_B T_e}$, $N_{e_1} = \frac{n_{e_1}}{n_0}$, and $N_{i_1} = \frac{n_{i_1}}{n_0}$, we obtain
+\[
+\left(\frac{\lambda_{De}^2}{L^2}\right)\frac{\partial^2 \Phi}{\partial X^2} = N_{e_1} - N_{i_1}.
+\]
+If $L \gg \lambda_{De}$, the left-hand side is negligible and hence $n_{e_1} \approx n_{i_1}$ (quasineutrality).</div>
+<p>Assuming plane-wave perturbations $f \sim \tilde{f}\exp(ikx - i\omega t)$ in <span class="eqref">(eic cont)</span>–<span class="eqref">(eic qn)</span> (with $\vec{B}_0 = B_0 \hat{z}$):
+$$\begin{aligned}
+(-i\omega)\tilde{n}_{i_1} + (ik)n_0 \tilde{v}_{i1x} = 0 &amp;\implies \tilde{n}_{i_1} = \frac{n_0 k}{\omega}\tilde{v}_{i1x},  \\
+(-i\omega)\tilde{v}_{i1x} &amp;= \frac{e}{m_i}\left(-\tilde{\phi}_1(ik) + \tilde{v}_{i1y} B_0\right),  \\
+(-i\omega)\tilde{v}_{i1y} &amp;= \frac{e}{m_i}\left(0 - \tilde{v}_{i1x} B_0\right),  \\
+\tilde{v}_{i1z} &amp;= 0,  \\
+\tilde{n}_{i_1} = \tilde{n}_{e_1} &amp;= \frac{n_0 e \tilde{\phi}_1}{k_B T_e}. 
+\end{aligned}$$
+Solving <span class="eqref">(eic vx)</span> and <span class="eqref">(eic vy)</span> for $\tilde{v}_{i1x}$ gives:
+$$
+\tilde{v}_{i1x} = \frac{e k}{m_i \omega}\left(1 - \frac{\omega_{c_i}^2}{\omega^2}\right)^{-1}\tilde{\phi}_1, \qquad \text{where } \omega_{c_i} = \frac{e B_0}{m_i}. 
+$$
+Combining <span class="eqref">(eic n1)</span>, <span class="eqref">(eic ne)</span>, and <span class="eqref">(eic vx sol)</span>:
+$$\begin{aligned}
+\frac{n_0 e \tilde{\phi}_1}{k_B T_e} &amp;= \frac{n_0 k}{\omega} \cdot \frac{e k}{m_i \omega}\left(1 - \frac{\omega_{c_i}^2}{\omega^2}\right)^{-1}\tilde{\phi}_1, \\
+1 &amp;= \frac{k^2 c_s^2}{\omega^2}\left(1 - \frac{\omega_{c_i}^2}{\omega^2}\right)^{-1}, \qquad \text{where } c_s^2 = \frac{k_B T_e}{m_i}, \\
+\omega^2 - \omega_{c_i}^2 &amp;= k^2 c_s^2,
+\end{aligned}$$
+which gives the dispersion relation:
+$$
+\omega^2 = \omega_{c_i}^2 + k^2 c_s^2. 
+$$
+This is the dispersion relation for <em>electrostatic ion-cyclotron waves</em>, which propagate at frequencies higher than the ion cyclotron frequency ($\omega &gt; \omega_{c_i}$). In this mode, ions undergo acoustic-like oscillations in which the ions provide the inertia while the Lorentz force acts as a new restoring force, giving rise to the term $\omega_{c_i}^2$.</p>
+<div class="thm-box"><strong>Remark.</strong> If the ion thermal motion is included and the quasineutrality condition is relaxed (using Poisson's equation instead), the dispersion relation for electrostatic ion-cyclotron waves generalizes to:
+$$
+\omega^2 = \omega_{c_i}^2 + k^2 v_{t_i}^2 + \frac{k^2 c_s^2}{1 + k^2 \lambda_{De}^2}. 
+$$
+From <span class="eqref">(eic disp warm)</span>, it is evident that if the cyclotron motion of the ions is disregarded/neglected ($\omega_{c_i} \to 0$), the relation reduces to the dispersion relation <span class="eqref">(ia disp dim)</span> for ion-acoustic waves.</div>
+        </section><section id="lower-hybrid-frequency" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Lower Hybrid Frequency</span><a class="sec-link" href="#lower-hybrid-frequency" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 20/11/25</em>   <em>[Important]</em></p>
+<p>We consider oscillations in a magnetized, cold electron–ion plasma. The linearized equations of motion and continuity for electrons and ions are:
+$$\begin{aligned}
+\frac{\partial \vec{v}_{e_1}}{\partial t} &amp;= \frac{e}{m_e}\left(\nabla \phi_1 + \vec{v}_{e_1} \times \vec{B}_0\right),  \\
+\frac{\partial \vec{v}_{i_1}}{\partial t} &amp;= -\frac{e}{m_i}\left(\nabla \phi_1 + \vec{v}_{i_1} \times \vec{B}_0\right),  \\
+\frac{\partial n_{e_1}}{\partial t} + n_0 \nabla \cdot \vec{v}_{e_1} &amp;= 0,  \\
+\frac{\partial n_{i_1}}{\partial t} + n_0 \nabla \cdot \vec{v}_{i_1} &amp;= 0. 
+\end{aligned}$$
+Under the quasineutrality assumption $n_{e_1} \approx n_{i_1}$, equations <span class="eqref">(lh econt)</span> and <span class="eqref">(lh icont)</span> imply $\nabla \cdot \vec{v}_{e_1} = \nabla \cdot \vec{v}_{i_1}$ (written in the notes as $\vec{v}_{e_1} = \vec{v}_{i_1}$; for 1D wave propagation along $\hat{x}$ this gives $v_{ex} = v_{ix}$).</p>
+<p>Assuming perturbations vary as $\sim \exp(ikx - i\omega t)$ (with $\vec{B}_0 = B_0 \hat{z}$), the $x$- and $y$-components of <span class="eqref">(lh emom)</span> are:
+$$\begin{aligned}
+(-i\omega) v_{ex} &amp;= \frac{e}{m_e}\left(i k \phi_1 + v_{ey} B_0\right), \\
+(-i\omega) v_{ey} &amp;= \frac{e}{m_e}\left(0 - v_{ex} B_0\right).
+\end{aligned}$$
+(Note: the manuscript accidentally writes $ik\phi_1$ inside the $y$-component equation, though the subsequent solution uses $0$ as required since $\partial/\partial y = 0$.)</p>
+<p>Solving for $v_{ex}$ yields:
+\[
+v_{ex} = -\frac{e k}{m_e \omega}\left(1 - \frac{\omega_{c_e}^2}{\omega^2}\right)^{-1}\phi_1, \qquad \omega_{c_e} = \frac{e B_0}{m_e}.
+\]
+Similarly, from <span class="eqref">(lh imom)</span> for ions:
+\[
+v_{ix} = \frac{e k}{m_i \omega}\left(1 - \frac{\omega_{c_i}^2}{\omega^2}\right)^{-1}\phi_1, \qquad \omega_{c_i} = \frac{e B_0}{m_i}.
+\]
+Applying the quasineutrality condition $v_{ex} = v_{ix}$:
+$$\begin{aligned}
+-\frac{e k}{m_e \omega}\left(1 - \frac{\omega_{c_e}^2}{\omega^2}\right)^{-1}\phi_1 &amp;= \frac{e k}{m_i \omega}\left(1 - \frac{\omega_{c_i}^2}{\omega^2}\right)^{-1}\phi_1, \\
+m_e\left(1 - \frac{\omega_{c_e}^2}{\omega^2}\right) &amp;= -m_i\left(1 - \frac{\omega_{c_i}^2}{\omega^2}\right), \\
+m_e(\omega^2 - \omega_{c_e}^2) &amp;= -m_i(\omega^2 - \omega_{c_i}^2), \\
+\omega^2 &amp;= \frac{m_i \omega_{c_i}^2 + m_e \omega_{c_e}^2}{m_e + m_i} = \frac{e^2 B_0^2}{m_e + m_i}\left(\frac{1}{m_e} + \frac{1}{m_i}\right) = \frac{e^2 B_0^2}{m_e m_i} = \frac{e B_0}{m_e} \cdot \frac{e B_0}{m_i}.
+\end{aligned}$$
+Hence:
+$$
+\omega = \sqrt{\omega_{c_e}\,\omega_{c_i}}. 
+$$
+This oscillation frequency is called the <em>lower hybrid frequency</em>. Comparing it to the cyclotron frequencies (using $m_e \ll m_i$):
+$$\begin{aligned}
+\omega^2 &amp;= \omega_{c_e} \cdot \omega_{c_i} = \omega_{c_e} \cdot \frac{m_e}{m_i}\omega_{c_e} = \frac{m_e}{m_i}\omega_{c_e}^2 \ll \omega_{c_e}^2, \\
+\omega^2 &amp;= \frac{m_i}{m_e}\omega_{c_i} \cdot \omega_{c_i} = \left(\frac{m_i}{m_e}\right)\omega_{c_i}^2 \gg \omega_{c_i}^2.
+\end{aligned}$$
+Thus the lower hybrid frequency is much lower than the electron cyclotron frequency, but much higher than the ion cyclotron frequency: $\omega_{c_i} \ll \omega \ll \omega_{c_e}$.</p>
+<div class="thm-box"><strong>Remark.</strong>  <em>Lecture Date: 21/11/2025</em>
+
+If the quasineutrality assumption is relaxed and Poisson's equation is used instead, the lower hybrid dispersion relation takes the form:
+$$
+\frac{1}{\omega^2} = \frac{1}{\omega_{c_e}\,\omega_{c_i}} + \frac{1}{\omega_{p_i}^2}, 
+$$
+where $\omega_{p_i} = \sqrt{\frac{n_0 e^2}{\varepsilon_0 m_i}}$ is the ion plasma oscillation frequency.</div>
+        </section><section id="nonlinear-theory-of-ion-acoustic-waves-the-korteweg-de-vries-kdv-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Nonlinear Theory of Ion-Acoustic Waves: The Korteweg–de Vries (KdV) Equation</span><a class="sec-link" href="#nonlinear-theory-of-ion-acoustic-waves-the-korteweg-de-vries-kdv-equation" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 01/12/2025</em>   <em>[Important]</em></p>
+<p>We consider the nonlinear propagation of an ion-acoustic wave in a plasma consisting of inertialess Boltzmann-distributed electrons and inertial cold ions. The basic governing equations for the dynamics of ions and electrons are:
+$$\begin{aligned}
+\frac{\partial n}{\partial t} + \frac{\partial}{\partial x}(n v) &amp;= 0,  \\
+\frac{\partial v}{\partial t} + v \frac{\partial v}{\partial x} &amp;= -\frac{e}{m_i}\frac{\partial \phi}{\partial x},  \\
+\frac{\partial^2 \phi}{\partial x^2} &amp;= \frac{e}{\varepsilon_0}(n_e - n_i) = \frac{e}{\varepsilon_0}\left[n_0 \exp\left(\frac{e \phi}{k_B T}\right) - n_i\right]. 
+\end{aligned}$$</p>
+<p>From linear theory, the dispersion relation for the ion-acoustic wave is
+\[
+\omega^2 = \frac{c_s^2 k^2}{1 + k^2 \lambda_{De}^2} \quad \text{(dimensional form)}, \qquad \Omega^2 \equiv \frac{\omega^2}{\omega_{p_i}^2} = \frac{K^2}{1 + K^2} \quad \text{(dimensionless form)},
+\]
+where $K = k \lambda_{De}$, $c_s^2 = \lambda_{De}^2 \omega_{p_i}^2$, and $c_s^2 k^2 = k^2 \lambda_{De}^2 \omega_{p_i}^2$.</p>
+        </section><section id="derivation-of-stretched-coordinates" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Derivation of Stretched Coordinates</span><a class="sec-link" href="#derivation-of-stretched-coordinates" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 04/12/25</em></p>
+<p>If $K$ is small, i.e., $K \ll 1$ (long-wavelength perturbation), we expand:
+\[
+\Omega^2 = K^2(1 + K^2)^{-1} \implies \Omega = K(1 + K^2)^{-1/2} \approx K\left(1 - \frac{1}{2}K^2\right) = K - \frac{1}{2}K^3 \qquad (K^2 \ll 1).
+\]
+Setting $K = \varepsilon^{1/2}$ with $0 &lt; \varepsilon &lt; 1$, and writing the normalized coordinates as $X = x/\lambda_{De}$ and $T = t\omega_{p_i}$, the phase factor $(KX - \Omega T)$ becomes:
+\[
+K X - \Omega T = K X - \left(K - \frac{1}{2}K^3\right)T = K(X - T) + \frac{1}{2}K^3 T = \varepsilon^{1/2}(X - T) + \frac{1}{2}\varepsilon^{3/2} T.
+\]
+This motivates defining the new (stretched) coordinate system:
+\[
+\xi = \varepsilon^{1/2}(X - T), \qquad \tau = \varepsilon^{3/2} T,
+\]
+to study the evolution of weakly nonlinear (slowly varying amplitude) ion-acoustic waves via the <em>reductive perturbation technique (RPT)</em>.</p>
+        </section><section id="reductive-perturbation-technique-rpt" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Reductive Perturbation Technique (RPT)</span><a class="sec-link" href="#reductive-perturbation-technique-rpt" aria-label="Link to this section">#</a></h3>
+          <p>First we normalize equations <span class="eqref">(kdv cont0)</span>–<span class="eqref">(kdv pois0)</span> according to:
+\[
+x \to \frac{x}{\lambda_{De}}, \qquad t \to t\omega_{p_i}, \qquad n \to \frac{n}{n_0}, \qquad v \to \frac{v}{c_s}, \qquad \phi \to \frac{e \phi}{k_B T}, \qquad c_s = \sqrt{\frac{k_B T_e}{m_i}}.
+\]
+Equations <span class="eqref">(kdv cont0)</span>–<span class="eqref">(kdv pois0)</span> then take the dimensionless form:
+$$\begin{aligned}
+\frac{\partial n}{\partial t} + \frac{\partial}{\partial x}(n v) &amp;= 0,  \\
+\frac{\partial v}{\partial t} + v \frac{\partial v}{\partial x} &amp;= -\frac{\partial \phi}{\partial x},  \\
+\frac{\partial^2 \phi}{\partial x^2} &amp;= \exp(\phi) - n. 
+\end{aligned}$$</p>
+<p>In the RPT, we introduce the stretched independent coordinates:
+$$
+\xi = \varepsilon^{1/2}(x - t), \qquad \tau = \varepsilon^{3/2} t, 
+$$
+(Note: the manuscript has a typo $\tau = \varepsilon^{1/2} t$ here, while the preceding page and the derivative transformation on the following page both correctly use $\tau = \varepsilon^{3/2} t$.) We expand the dependent physical quantities in convergent power series of $\varepsilon$:
+$$
+\begin{aligned}
+n &amp;= 1 + \varepsilon n_1 + \varepsilon^2 n_2 + \cdots, \\
+v &amp;= 0 + \varepsilon v_1 + \varepsilon^2 v_2 + \cdots, \\
+\phi &amp;= 0 + \varepsilon \phi_1 + \varepsilon^2 \phi_2 + \cdots.
+\end{aligned}
+
+$$</p>
+<p>By the chain rule, the partial derivatives transform as:
+$$\begin{aligned}
+\frac{\partial}{\partial x} &amp;= \frac{\partial}{\partial \xi}\frac{\partial \xi}{\partial x} = \varepsilon^{1/2}\frac{\partial}{\partial \xi}, \\
+\frac{\partial}{\partial t} &amp;= \frac{\partial}{\partial \xi}\frac{\partial \xi}{\partial t} + \frac{\partial}{\partial \tau}\frac{\partial \tau}{\partial t} = -\varepsilon^{1/2}\frac{\partial}{\partial \xi} + \varepsilon^{3/2}\frac{\partial}{\partial \tau}.
+\end{aligned}$$
+We substitute <span class="eqref">(kdv stretch)</span> and <span class="eqref">(kdv expand)</span> into <span class="eqref">(kdv cont)</span>–<span class="eqref">(kdv pois)</span> and equate coefficients of like powers of $\varepsilon$.</p>
+<p><strong class="para-h">Continuity Equation <span class="eqref">(kdv cont)</span>:</strong>
+\[
+\left(-\varepsilon^{1/2}\frac{\partial}{\partial \xi} + \varepsilon^{3/2}\frac{\partial}{\partial \tau}\right)(1 + \varepsilon n_1 + \varepsilon^2 n_2 + \cdots) + \varepsilon^{1/2}\frac{\partial}{\partial \xi}\left[(1 + \varepsilon n_1 + \varepsilon^2 n_2 + \cdots)(\varepsilon v_1 + \varepsilon^2 v_2 + \cdots)\right] = 0.
+\]</p>
+<ul class="note-list"><li>At lowest order $O(\varepsilon^{3/2})$:
+\[
+-\frac{\partial n_1}{\partial \xi} + \frac{\partial v_1}{\partial \xi} = 0.
+\]
+Integrating with respect to $\xi$ and using the boundary conditions $n_1, v_1 \to 0$ as $\xi \to \pm\infty$:
+$$
+n_1 = v_1. 
+$$</li><li>At next order $O(\varepsilon^{5/2})$:
+ <em>Lecture Date: 05/12/25</em>
+$$
+\frac{\partial n_1}{\partial \tau} - \frac{\partial n_2}{\partial \xi} + \frac{\partial}{\partial \xi}(n_1 v_1) + \frac{\partial v_2}{\partial \xi} = 0. 
+$$</li></ul>
+<p><strong class="para-h">Momentum Equation <span class="eqref">(kdv mom)</span>:</strong>
+\[
+\left(-\varepsilon^{1/2}\frac{\partial}{\partial \xi} + \varepsilon^{3/2}\frac{\partial}{\partial \tau}\right)(\varepsilon v_1 + \varepsilon^2 v_2 + \cdots) + (\varepsilon v_1 + \varepsilon^2 v_2 + \cdots)\varepsilon^{1/2}\frac{\partial}{\partial \xi}(\varepsilon v_1 + \varepsilon^2 v_2 + \cdots) = -\varepsilon^{1/2}\frac{\partial}{\partial \xi}(\varepsilon \phi_1 + \varepsilon^2 \phi_2 + \cdots).
+\]</p>
+<ul class="note-list"><li>At lowest order $O(\varepsilon^{3/2})$:
+\[
+-\frac{\partial v_1}{\partial \xi} = -\frac{\partial \phi_1}{\partial \xi}.
+\]
+Integrating with respect to $\xi$ and using the boundary conditions $v_1, \phi_1 \to 0$ as $\xi \to \pm\infty$:
+$$
+v_1 = \phi_1. 
+$$</li><li>At next order $O(\varepsilon^{5/2})$:
+$$
+\frac{\partial v_1}{\partial \tau} - \frac{\partial v_2}{\partial \xi} + v_1 \frac{\partial v_1}{\partial \xi} = -\frac{\partial \phi_2}{\partial \xi}. 
+$$</li></ul>
+<p><strong class="para-h">Poisson's Equation <span class="eqref">(kdv pois)</span>:</strong>
+Expanding $\exp(\phi) = 1 + \phi + \frac{1}{2}\phi^2 + \cdots$:
+\[
+\varepsilon \frac{\partial^2}{\partial \xi^2}(\varepsilon \phi_1 + \varepsilon^2 \phi_2 + \cdots) = \left[1 + (\varepsilon \phi_1 + \varepsilon^2 \phi_2 + \cdots) + \frac{1}{2}(\varepsilon \phi_1 + \varepsilon^2 \phi_2 + \cdots)^2 + \cdots\right] - (1 + \varepsilon n_1 + \varepsilon^2 n_2 + \cdots).
+\]</p>
+<ul class="note-list"><li>At lowest order $O(\varepsilon)$:
+$$
+0 = \phi_1 - n_1 \implies \phi_1 = n_1. 
+$$</li><li>At next order $O(\varepsilon^2)$:
+$$
+\frac{\partial^2 \phi_1}{\partial \xi^2} = \phi_2 + \frac{1}{2}\phi_1^2 - n_2. 
+$$</li></ul>
+<p><strong class="para-h">Elimination to Obtain the KdV Equation:</strong>
+From <span class="eqref">(kdv rel1)</span>, <span class="eqref">(kdv rel2)</span>, and <span class="eqref">(kdv rel3)</span>, we have the first-order equivalence:
+\[
+n_1 = v_1 = \phi_1.
+\]
+Eliminating $\frac{\partial v_2}{\partial \xi}$ by adding <span class="eqref">(kdv o2 cont)</span> and <span class="eqref">(kdv o2 mom)</span> (using $n_1 = v_1 = \phi_1$ and $\frac{\partial}{\partial \xi}(\phi_1^2) + \phi_1\frac{\partial \phi_1}{\partial \xi} = \frac{3}{2}\frac{\partial}{\partial \xi}(\phi_1^2)$):
+$$
+2\frac{\partial \phi_1}{\partial \tau} + \frac{3}{2}\frac{\partial}{\partial \xi}(\phi_1^2) - \frac{\partial n_2}{\partial \xi} + \frac{\partial \phi_2}{\partial \xi} = 0. 
+$$
+Differentiating <span class="eqref">(kdv o2 pois)</span> with respect to $\xi$ gives $\frac{\partial^3 \phi_1}{\partial \xi^3} = \frac{\partial \phi_2}{\partial \xi} + \frac{1}{2}\frac{\partial}{\partial \xi}(\phi_1^2) - \frac{\partial n_2}{\partial \xi}$. Subtracting this from <span class="eqref">(kdv elim1)</span> eliminates the second-order quantities $n_2$ and $\phi_2$:
+\[
+2\frac{\partial \phi_1}{\partial \tau} + \frac{\partial}{\partial \xi}(\phi_1^2) + \frac{\partial^3 \phi_1}{\partial \xi^3} = 0 \implies 2\frac{\partial \phi_1}{\partial \tau} + 2\phi_1 \frac{\partial \phi_1}{\partial \xi} + \frac{\partial^3 \phi_1}{\partial \xi^3} = 0.
+\]
+Dividing by $2$ yields the evolution equation for the first-order potential perturbation:
+$$
+\frac{\partial \phi_1}{\partial \tau} + \phi_1 \frac{\partial \phi_1}{\partial \xi} + \frac{1}{2}\frac{\partial^3 \phi_1}{\partial \xi^3} = 0. 
+$$
+(Note: the manuscript has a minor exponent slip writing $\phi_1 \frac{\partial \phi_1^2}{\partial \xi}$ in the final boxed equation; the exact nonlinear term is $\phi_1 \frac{\partial \phi_1}{\partial \xi} = \frac{1}{2}\frac{\partial \phi_1^2}{\partial \xi}$, as used on the very next page.) Equation <span class="eqref">(kdv)</span> is the <em>Korteweg–de Vries (KdV) equation</em>.</p>
+        </section><section id="travelling-wave-solution-soliton-of-the-kdv-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Travelling-Wave Solution (Soliton) of the KdV Equation</span><a class="sec-link" href="#travelling-wave-solution-soliton-of-the-kdv-equation" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 12/12/25</em></p>
+<p>To find a travelling-wave solution of the KdV equation <span class="eqref">(kdv)</span>, we introduce the moving-frame coordinate:
+\[
+\eta = \xi - M \tau,
+\]
+where $M$ is the wave speed in the moving frame. The derivatives transform as:
+\[
+\frac{\partial}{\partial \tau} = \frac{\partial}{\partial \eta}\frac{\partial \eta}{\partial \tau} = -M\frac{d}{d\eta}, \qquad \frac{\partial}{\partial \xi} = \frac{\partial}{\partial \eta}\frac{\partial \eta}{\partial \xi} = \frac{d}{d\eta}.
+\]
+Setting $\phi \equiv \phi_1$, equation <span class="eqref">(kdv)</span> reduces to the ordinary differential equation:
+\[
+-M \frac{d\phi}{d\eta} + \frac{1}{2}\frac{d\phi^2}{d\eta} + \frac{1}{2}\frac{d^3 \phi}{d\eta^3} = 0.
+\]
+Integrating once with respect to $\eta$ and applying the vanishing boundary conditions $\phi, \frac{d\phi}{d\eta}, \frac{d^2\phi}{d\eta^2} \to 0$ as $\eta \to \pm\infty$ (so the constant of integration is zero):
+\[
+-M\phi + \frac{1}{2}\phi^2 + \frac{1}{2}\frac{d^2\phi}{d\eta^2} = 0 \implies \frac{1}{2}\frac{d^2\phi}{d\eta^2} = M\phi - \frac{1}{2}\phi^2.
+\]
+Multiplying both sides by $2\frac{d\phi}{d\eta}$ and integrating again with respect to $\eta$ (using the same vanishing boundary conditions):
+\[
+\left(\frac{d\phi}{d\eta}\right)^2 = 2M\phi^2 - \frac{2}{3}\phi^3.
+\]
+Separating variables and setting $a = 3M$:
+$$\begin{aligned}
+\int \frac{d\phi}{\phi\sqrt{2M - \frac{2}{3}\phi}} &amp;= \pm \int d\eta, \\
+\sqrt{\frac{3}{2}} \int \frac{d\phi}{\phi\sqrt{a - \phi}} &amp;= \pm \int d\eta.
+\end{aligned}$$
+Making the trigonometric substitution $\phi = a \sin^2 \theta$, so that $d\phi = 2a \sin\theta \cos\theta\,d\theta$ and $\sqrt{a - \phi} = \sqrt{a}\cos\theta$:
+$$\begin{aligned}
+\sqrt{\frac{3}{2}} \int \frac{2a\sin\theta\cos\theta\,d\theta}{a\sin^2\theta \cdot \sqrt{a}\cos\theta} &amp;= \pm \eta, \\
+\sqrt{\frac{6}{a}} \int \csc\theta\,d\theta &amp;= \pm \eta, \\
+\sqrt{\frac{6}{a}} \tanh^{-1}(\cos\theta) &amp;= \pm \eta \qquad (\text{taking integration constant } \eta_0 = 0), \\
+\cos\theta &amp;= \tanh\left(\pm \frac{\sqrt{a}\,\eta}{\sqrt{6}}\right), \\
+\cos^2\theta = 1 - \frac{\phi}{a} &amp;= \tanh^2\left(\pm \frac{\sqrt{a}\,\eta}{\sqrt{6}}\right), \\
+\frac{\phi}{a} &amp;= \operatorname{sech}^2\left(\pm \frac{\sqrt{a}\,\eta}{\sqrt{6}}\right).
+\end{aligned}$$
+Since $\operatorname{sech}$ is an even function, we obtain the single-soliton solution:
+$$
+\phi(\eta) = \underbrace{a}_{\text{amplitude}}\,\operatorname{sech}^2\Big[\underbrace{\sqrt{\frac{a}{6}}(\xi - M\tau)}_{\text{phase}}\Big], \qquad \text{where } a = 3M. 
+$$
+The soliton parameters are:
+\[
+\text{Soliton amplitude} = a = 3M, \qquad \text{Soliton width} = W = \sqrt{\frac{6}{a}} = \sqrt{\frac{2}{M}}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig6.svg" alt="Bell-shaped (hump-type) single-soliton profile () = a\,{sech}^2(/W) peaking at  = 0 and vanishing as   ." width="399" height="173" loading="lazy" decoding="async"><figcaption>Bell-shaped (hump-type) single-soliton profile $\phi(\eta) = a\,\operatorname{sech}^2(\eta/W)$ peaking at $\eta = 0$ and vanishing as $\eta \to \pm\infty$.</figcaption></figure>
+
+        </section><section id="soliton-properties-energy-and-n-soliton-generation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Soliton Properties, Energy, and $n$-Soliton Generation</span><a class="sec-link" href="#soliton-properties-energy-and-n-soliton-generation" aria-label="Link to this section">#</a></h3>
+          <p> <em>Lecture Date: 15/12/25</em></p>
+<p>Equation <span class="eqref">(kdv soliton)</span> describes a nonlinear structure resembling a hump-type or bell-shaped pulse having a peak at $\eta = 0$ and vanishing as $\eta \to \pm\infty$.</p>
+<p>The soliton speed $M$, amplitude $3M$, and half-width $\sqrt{2/M}$ are all mutually related so that $M$ alone specifies the energy of the soliton. The larger the energy, the higher the speed and amplitude, and the narrower the width.</p>
+<p>The <em>soliton energy</em> is given by:
+$$\begin{aligned}
+\mathcal{E} = \int_{-\infty}^{\infty} |\phi(\eta)|^2\,d\eta &amp;= \frac{4}{3} a^2 W \qquad (\text{where } W = \sqrt{2/M} \text{ is the width})  \\
+&amp;= \frac{4}{3} (3M)^2 \sqrt{\frac{2}{M}} = 12\sqrt{2}\,M^{3/2}. 
+\end{aligned}$$</p>
+<p>The occurrence of a soliton depends on the initial condition. If the initial disturbance possesses enough energy and the phases are right, a soliton can be generated; otherwise, a large-amplitude dispersive wave will propagate. Furthermore, if the initial disturbance has the energy of several solitons and the phases are right, an <em>$n$-soliton solution</em> can be generated, in which taller solitons travel faster than shorter ones, as illustrated in Figure §7.4..</p>
+<figure class="note-fig"><img src="/notes/svg/plasma-physics-mhd-apm-msc-sem-iii_fig7.svg" alt="Qualitative n-soliton train (four pulses shown) illustrating increasing amplitude and propagation speed dx/dt ordered from left to right." width="516" height="162" loading="lazy" decoding="async"><figcaption>Qualitative $n$-soliton train (four pulses shown) illustrating increasing amplitude and propagation speed $dx/dt$ ordered from left to right.</figcaption></figure>
+
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

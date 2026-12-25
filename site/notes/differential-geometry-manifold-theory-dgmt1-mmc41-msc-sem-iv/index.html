@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Differential Geometry Manifold Theory · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Differential Geometry Manifold Theory: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Introduction, Charts, Atlases, and Manifolds, Reference Books, Overlapping Coordinate Patches and Transition Maps, Diffeomorphism and Jacobian, Charts, Compatibility, Atlas, Maxim">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv/">
+<meta property="og:title" content="Differential Geometry Manifold Theory · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Differential Geometry Manifold Theory: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers Introduction, Charts, Atlases, and Manifolds, Reference Books, Overlapping Coordinate Patches and Transition Maps, Diffeomorphism and Jacobian, Charts, Compatibility, Atlas, Maxim">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Differential Geometry Manifold Theory · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Differential Geometry Manifold Theory", "url": "https://vbmath.pages.dev/notes/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Geometry, vectors & tensors", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=4">M.Sc. · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(44)</span></summary><ol><li class="toc-l2"><a href="#introduction-charts-atlases-and-manifolds"><span class="toc-num">1</span><span>Introduction, Charts, Atlases, and Manifolds</span></a></li><li class="toc-l3"><a href="#reference-books"><span class="toc-num">1.1</span><span>Reference Books</span></a></li><li class="toc-l3"><a href="#overlapping-coordinate-patches-and-transition-maps"><span class="toc-num">1.2</span><span>Overlapping Coordinate Patches and Transition Maps</span></a></li><li class="toc-l3"><a href="#diffeomorphism-and-jacobian"><span class="toc-num">1.3</span><span>Diffeomorphism and Jacobian</span></a></li><li class="toc-l3"><a href="#charts-compatibility-atlas-maximal-atlas-and-manifold"><span class="toc-num">1.4</span><span>Charts, Compatibility, Atlas, Maximal Atlas, and Manifold</span></a></li><li class="toc-l2"><a href="#curves-tangent-space-tangent-bundle-and-derivations"><span class="toc-num">2</span><span>Curves, Tangent Space, Tangent Bundle, and Derivations</span></a></li><li class="toc-l3"><a href="#curves-on-a-manifold"><span class="toc-num">2.1</span><span>Curves on a Manifold</span></a></li><li class="toc-l3"><a href="#tangent-space-texorpdfstring-tpm"><span class="toc-num">2.2</span><span>Tangent Space $T_p M$</span></a></li><li class="toc-l3"><a href="#functions-on-texorpdfstring-m"><span class="toc-num">2.3</span><span>Functions on $M$</span></a></li><li class="toc-l3"><a href="#derivations-on-texorpdfstring-cinftym"><span class="toc-num">2.4</span><span>Derivations on $C^{\infty}(M)$</span></a></li><li class="toc-l2"><a href="#1-forms-cotangent-space-tensor-product-and-coordinate-transformations"><span class="toc-num">3</span><span>1-Forms, Cotangent Space, Tensor Product, and Coordinate Transformations</span></a></li><li class="toc-l3"><a href="#1-forms-and-the-cotangent-space-texorpdfstring-tpm"><span class="toc-num">3.1</span><span>1-Forms and the Cotangent Space $T_p^* M$</span></a></li><li class="toc-l3"><a href="#tensor-product-and-higher-order-forms"><span class="toc-num">3.2</span><span>Tensor Product and Higher-Order Forms</span></a></li><li class="toc-l3"><a href="#contravariant-and-covariant-transformation-laws"><span class="toc-num">3.3</span><span>Contravariant and Covariant Transformation Laws</span></a></li><li class="toc-l2"><a href="#inner-product-metric-tensor-and-musical-isomorphisms"><span class="toc-num">4</span><span>Inner Product, Metric Tensor, and Musical Isomorphisms</span></a></li><li class="toc-l3"><a href="#inner-product-and-ingredients-of-differential-geometry"><span class="toc-num">4.1</span><span>Inner Product and Ingredients of Differential Geometry</span></a></li><li class="toc-l3"><a href="#transformation-law-of-the-metric-tensor"><span class="toc-num">4.2</span><span>Transformation Law of the Metric Tensor</span></a></li><li class="toc-l3"><a href="#metric-tensor-in-standard-coordinate-systems"><span class="toc-num">4.3</span><span>Metric Tensor in Standard Coordinate Systems</span></a></li><li class="toc-l3"><a href="#musical-isomorphisms-texorpdfstring-gtmleftrightarrowtm"><span class="toc-num">4.4</span><span>Musical Isomorphisms $g : TM \leftrightarrow T^*M$</span></a></li><li class="toc-l2"><a href="#wedge-product-texorpdfstring-k"><span class="toc-num">5</span><span>Wedge Product, $k$</span></a></li><li class="toc-l3"><a href="#tensor-product-and-wedge-product"><span class="toc-num">5.1</span><span>Tensor Product and Wedge Product</span></a></li><li class="toc-l3"><a href="#the-space-of-texorpdfstring-k"><span class="toc-num">5.2</span><span>The Space of $k$</span></a></li><li class="toc-l3"><a href="#exterior-derivative-texorpdfstring-d-lambda-k-to-lambda-k-1"><span class="toc-num">5.3</span><span>Exterior Derivative $d : \Lambda^k \to \Lambda^{k+1</span></a></li><li class="toc-l3"><a href="#closed-forms-exact-forms-and-poincar-e-lemma"><span class="toc-num">5.4</span><span>Closed Forms, Exact Forms, and Poincar\'e Lemma</span></a></li><li class="toc-l3"><a href="#vector-calculus-via-texorpdfstring-d"><span class="toc-num">5.5</span><span>Vector Calculus via $d$</span></a></li><li class="toc-l2"><a href="#levi-civita-tensor-hodge-star-and-minkowski-space"><span class="toc-num">6</span><span>Levi-Civita Tensor, Hodge Star, and Minkowski Space</span></a></li><li class="toc-l3"><a href="#levi-civita-tensor"><span class="toc-num">6.1</span><span>Levi-Civita Tensor</span></a></li><li class="toc-l3"><a href="#the-hodge-star-map-texorpdfstring-lambda-m-to-lambda-n-m"><span class="toc-num">6.2</span><span>The Hodge Star Map $* : \Lambda^m \to \Lambda^{n-m</span></a></li><li class="toc-l2"><a href="#maxwell-s-equations-in-differential-forms"><span class="toc-num">7</span><span>Maxwell's Equations in Differential Forms</span></a></li><li class="toc-l2"><a href="#pullback-pushforward-and-vector-bundle-notation"><span class="toc-num">8</span><span>Pullback, Pushforward, and Vector Bundle Notation</span></a></li><li class="toc-l3"><a href="#pullback-map-texorpdfstring-f"><span class="toc-num">8.1</span><span>Pullback Map $f^*$</span></a></li><li class="toc-l3"><a href="#pushforward-map-texorpdfstring-f"><span class="toc-num">8.2</span><span>Pushforward Map $f_*$</span></a></li><li class="toc-l3"><a href="#vector-bundle-preview"><span class="toc-num">8.3</span><span>Vector Bundle Preview</span></a></li><li class="toc-l2"><a href="#orthogonal-curvilinear-coordinates-and-hodge-calculus"><span class="toc-num">9</span><span>Orthogonal Curvilinear Coordinates and Hodge Calculus</span></a></li><li class="toc-l3"><a href="#line-element-and-scale-factors"><span class="toc-num">9.1</span><span>Line Element and Scale Factors</span></a></li><li class="toc-l3"><a href="#gradient-curl-divergence-and-laplacian"><span class="toc-num">9.2</span><span>Gradient, Curl, Divergence, and Laplacian</span></a></li><li class="toc-l2"><a href="#integral-curves-lie-groups-and-lie-algebras"><span class="toc-num">10</span><span>Integral Curves, Lie Groups, and Lie Algebras</span></a></li><li class="toc-l3"><a href="#integral-curves"><span class="toc-num">10.1</span><span>Integral Curves</span></a></li><li class="toc-l3"><a href="#lie-groups"><span class="toc-num">10.2</span><span>Lie Groups</span></a></li><li class="toc-l3"><a href="#lie-group-of-transformations"><span class="toc-num">10.3</span><span>Lie Group of Transformations</span></a></li><li class="toc-l3"><a href="#infinitesimal-form-and-infinitesimal-generators"><span class="toc-num">10.4</span><span>Infinitesimal Form and Infinitesimal Generators</span></a></li><li class="toc-l3"><a href="#lie-algebra-and-structure-constants"><span class="toc-num">10.5</span><span>Lie Algebra and Structure Constants</span></a></li><li class="toc-l2"><a href="#vector-and-tensor-bundles"><span class="toc-num">11</span><span>Vector and Tensor Bundles</span></a></li><li class="toc-l3"><a href="#section-of-a-bundle"><span class="toc-num">11.1</span><span>Section of a Bundle</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester IV · Geometry, vectors &amp; tensors</div>
+<h1>Differential Geometry Manifold Theory</h1>
+<p class="note-meta">44 sections · 18 figures · about 25 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1N9bQ0pwAPUfJDhQP7RA8FQmzMKVjGWdp/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mmc41">MMC41 · Differential Geometry and Manifold Theory</a></div></div>
+</header>
+<div class="note-body">
+<section id="introduction-charts-atlases-and-manifolds" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Introduction, Charts, Atlases, and Manifolds</span><a class="sec-link" href="#introduction-charts-atlases-and-manifolds" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 18/02/2025</em></p>
+        </section><section id="reference-books" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Reference Books</span><a class="sec-link" href="#reference-books" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>A. M. Vinogradov: <em>Geometry I</em>.</li><li>N. H. Ibragimov: <em>Tensor and Riemannian Geometry</em>.</li><li>S. Kumaresan: <em>A Course in Differential Geometry and Lie Groups</em>.</li><li>J. Stewart: <em>Advanced General Theory of Relativity</em>.</li></ol>
+        </section><section id="overlapping-coordinate-patches-and-transition-maps" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Overlapping Coordinate Patches and Transition Maps</span><a class="sec-link" href="#overlapping-coordinate-patches-and-transition-maps" aria-label="Link to this section">#</a></h3>
+          <p>Let a space $X$ be covered by open subsets:
+\[
+  X = \bigcup_{i=1}^{n} U_i.
+\]
+Consider two overlapping subsets $U_1 \subset X$ and $U_2 \subset X$ with coordinate maps $\Phi_1 : U_1 \to \mathbb{R}^n$ and $\Phi_2 : U_2 \to \mathbb{R}^n$ such that $\Phi_1(U_1) \subset \mathbb{R}^n$ and $\Phi_2(U_2) \subset \mathbb{R}^n$.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig1.svg" alt="Figure 1 in Differential Geometry Manifold Theory" width="398" height="301" loading="lazy" decoding="async"></figure><p>Now, if $p \in U_1 \cap U_2$ is represented in the two charts by $(x^1,\dots,x^n)$ and $(y^1,\dots,y^n)$, then
+\[
+  p = \Phi_1^{-1}(x^1,\dots,x^n) = \Phi_2^{-1}(y^1,\dots,y^n).
+\]
+Hence
+\[
+  (x^1,\dots,x^n) = (\Phi_1 \circ \Phi_2^{-1})(y^1,\dots,y^n) = \Phi_{12}(y^1,\dots,y^n),
+\]
+where $\Phi_{12} : \Phi_2(U_1\cap U_2) \to \Phi_1(U_1\cap U_2)$ (mapping between open subsets of $\mathbb{R}^n$). In components:
+\[
+  x^1 = \Phi_{12}^1(y^1,\dots,y^n), \quad \dots, \quad x^n = \Phi_{12}^n(y^1,\dots,y^n).
+\]</p>
+<p> <strong>Core definitions to be introduced:</strong>
+(1) Chart, (2) Atlas, (3) Maximal Atlas, (4) Manifold, (5) Differentiable Manifold.</p>
+        </section><section id="diffeomorphism-and-jacobian" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Diffeomorphism and Jacobian</span><a class="sec-link" href="#diffeomorphism-and-jacobian" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Smooth Map).</strong> Let $U$ and $V$ be two open subsets of $\mathbb{R}^n$. A map $F : U \to V$ is called <em>smooth</em> if it is infinitely differentiable. The collection of all smooth functions from $U$ to $V$ is denoted by $C^{\infty}(U,V)$.</div>
+<div class="thm-box"><strong>Definition (Diffeomorphism).</strong> A function $F : U \to V$ is said to be a <em>diffeomorphism</em> if:
+
+
+<ol class="note-list"><li>$F$ is invertible (bijective),</li><li>$F \in C^{\infty}(U,V)$ and $F^{-1} \in C^{\infty}(V,U)$.</li></ol></div>
+<div class="thm-box"><strong>Definition (Jacobian).</strong> Let $F \in C^{\infty}(U,V)$ where $U, V \subset \mathbb{R}^n$. For $\tilde{x} = (x^1,\dots,x^n) \in U$, we define the <em>Jacobian</em> (determinant) $DF|_{\tilde{x}}$ at $\tilde{x}$ as
+\[
+  DF|_{\tilde{x}} =
+  \begin{vmatrix}
+    \dfrac{\partial F^1}{\partial x^1} &amp; \cdots &amp; \dfrac{\partial F^1}{\partial x^n} \\[8pt]
+    \dfrac{\partial F^2}{\partial x^1} &amp; \cdots &amp; \dfrac{\partial F^2}{\partial x^n} \\[8pt]
+    \vdots &amp; \ddots &amp; \vdots \\[6pt]
+    \dfrac{\partial F^n}{\partial x^1} &amp; \cdots &amp; \dfrac{\partial F^n}{\partial x^n}
+  \end{vmatrix}.
+\]</div>
+        </section><section id="charts-compatibility-atlas-maximal-atlas-and-manifold" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Charts, Compatibility, Atlas, Maximal Atlas, and Manifold</span><a class="sec-link" href="#charts-compatibility-atlas-maximal-atlas-and-manifold" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Chart).</strong> Let $M$ be a Hausdorff topological space which is second countable. Let $U \subset M$ together with a map $\phi : U \to \mathbb{R}^n$ such that:
+
+
+<ol class="note-list"><li>$\phi(U) \subset \mathbb{R}^n$ is open,</li><li>$\phi$ is a bijection (and homeomorphism).</li></ol>
+
+
+Then $U$ is called the <em>chart domain</em> and $\phi$ is called the <em>coordinate map</em>. The pair $(U,\phi)$ is a <em>chart</em>.</div>
+<div class="thm-box"><strong>Definition (Compatible Charts).</strong> Two charts $(U,\phi)$ and $(V,\psi)$ are called <em>compatible</em> if $\phi(U\cap V)$ and $\psi(U\cap V)$ are open in $\mathbb{R}^n$ and the <em>transition map</em>
+\[
+  \psi \circ \phi^{-1} : \phi(U\cap V) \longrightarrow \psi(U\cap V)
+\]
+is a diffeomorphism.</div>
+<div class="thm-box"><strong>Definition (Atlas).</strong> Let $M$ be a set. An <em>$n$-dimensional atlas</em> is a collection of charts $\mathcal{A} = \{(U_i,\phi_i) : i \in \Lambda\}$ such that:
+
+
+<ol class="note-list"><li>$\displaystyle\bigcup_{i\in\Lambda} U_i = M$,</li><li>$(U_i,\phi_i)$ and $(U_j,\phi_j)$ are compatible for all $i,j \in \Lambda$.</li></ol></div>
+<div class="thm-box"><strong>Definition (Chart Compatible with an Atlas).</strong> Let $\mathcal{A} = \{(U_i,\phi_i) : i \in \Lambda\}$ be an atlas, and let $(U,\phi) \notin \mathcal{A}$ be another chart. Then $(U,\phi)$ is called <em>compatible with the atlas $\mathcal{A}$</em> if $(U,\phi)$ is compatible with each $(U_i,\phi_i) \in \mathcal{A}$.</div>
+<div class="thm-box"><strong>Proposition.</strong> Let $\mathcal{A} = \{(U_i,\phi_i) : i \in \Lambda\}$ be an atlas and let $(U,\phi), (V,\psi)$ be two charts of $M$. If $(U,\phi)$ and $(V,\psi)$ are each compatible with $\mathcal{A}$, then they are compatible with each other.</div>
+<div class="thm-box"><strong>Definition (Maximal Atlas).</strong> An atlas $\mathcal{A}$ is called <em>maximal</em> if it is not properly contained in any other atlas.</div>
+<div class="thm-box"><strong>Definition (Manifold).</strong> An <em>$n$-dimensional manifold</em> is a set $M$ equipped with a maximal atlas $\mathcal{A} = \{(U_\alpha, \phi_\alpha) : \alpha \in \Lambda\}$ satisfying the following properties:
+
+
+<ol class="note-list"><li><strong>Countability property:</strong> The set $M$ is covered by countably many coordinate charts, i.e., $M = \bigcup_{i\in\Lambda} U_i$ where $\Lambda$ is countable.</li><li><strong>Hausdorff condition:</strong> For any two distinct points $p, q \in M$, there exist two coordinate charts $(U,\phi)$ and $(V,\psi)$ in $\mathcal{A}$ such that $p \in U$, $q \in V$, and $U \cap V = \varnothing$.</li></ol>
+
+
+The charts $(U_i,\phi_i) \in \mathcal{A}$ are called <em>coordinates</em> of the manifold $M$.</div>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig2.svg" alt="Figure 2 in Differential Geometry Manifold Theory" width="427" height="107" loading="lazy" decoding="async"></figure></section><section id="curves-tangent-space-tangent-bundle-and-derivations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Curves, Tangent Space, Tangent Bundle, and Derivations</span><a class="sec-link" href="#curves-tangent-space-tangent-bundle-and-derivations" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 20/02/2025</em></p>
+        </section><section id="curves-on-a-manifold" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Curves on a Manifold</span><a class="sec-link" href="#curves-on-a-manifold" aria-label="Link to this section">#</a></h3>
+          <p>A curve $\lambda$ on a manifold $M$ is a smooth map $\lambda : I \to M$, where $I = [a,b] \subseteq \mathbb{R}$.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig3.svg" alt="Figure 3 in Differential Geometry Manifold Theory" width="538" height="135" loading="lazy" decoding="async"></figure><p>The coordinate representation of the curve $\lambda$ may be regarded as $\phi_1 \circ \lambda : I \to \mathbb{R}^n$:
+\[
+  t \longmapsto p = \lambda(t) \longmapsto \phi_1(p) = (x^1(t),\dots,x^n(t)).
+\]</p>
+        </section><section id="tangent-space-texorpdfstring-tpm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Tangent Space $T_p M$</span><a class="sec-link" href="#tangent-space-texorpdfstring-tpm" aria-label="Link to this section">#</a></h3>
+          <p>TpM and Tangent Bundle $TM$
+The rate of change of a curve $\lambda$ is
+\[
+  \dot{\lambda}(t) = \frac{d\lambda}{dt} = (\dot{x}^1(t),\dots,\dot{x}^n(t)) \in \mathbb{R}^n
+  \equiv (\bar{\lambda}^1(t),\dots,\bar{\lambda}^n(t)).
+\]
+Similarly, for another curve $\mu$,
+\[
+  \dot{\mu}(t) = \frac{d\mu}{dt} = (\bar{\mu}^1(t),\dots,\bar{\mu}^n(t)).
+\]
+The collection of tangent vectors to all smooth curves through $p \in M$ is denoted $T_p M$.</p>
+<div class="thm-box"><strong>Proposition.</strong> If $M$ is an $n$-dimensional manifold, then $T_p M$ is a vector space of dimension $n$.</div>
+<p>The <em>tangent bundle</em> is the disjoint union of all tangent spaces:
+\[
+  TM = \bigsqcup_{p\in M} T_p M \qquad \text{(written } \bigoplus_{p\in M} T_p M \text{ or } \bigcup_{p\in M} T_p M \text{ in class notes)}.
+\]
+A smooth assignment $p \mapsto (\dot{x}^1(t),\dots,\dot{x}^n(t))$ (i.e. $\bigl(\frac{d}{dt}(x^1\circ\lambda),\dots,\frac{d}{dt}(x^n\circ\lambda)\bigr)$) defines a <em>section of the bundle $TM$</em>.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig4.svg" alt="Figure 4 in Differential Geometry Manifold Theory" width="280" height="82" loading="lazy" decoding="async"></figure></section><section id="functions-on-texorpdfstring-m" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Functions on $M$</span><a class="sec-link" href="#functions-on-texorpdfstring-m" aria-label="Link to this section">#</a></h3>
+          <p>M and Directional Derivatives
+Let $f : M \to \mathbb{R}$. Its coordinate description is $f \circ \phi^{-1} : \phi(U) \to \mathbb{R}$. Along a curve $\lambda : I \to M$, the composite $f \circ \lambda : I \to \mathbb{R}$ represents the variation of $f$ along $\lambda$:
+\[
+  f(x^1(t),\dots,x^n(t)) \quad \text{(image of $f$ along $\lambda(t)$)}.
+\]
+The rate of change of $f$ along $\lambda$ at $p = \lambda(t)$ is
+$$\begin{aligned}
+  \frac{df}{dt} &amp;= \frac{d}{dt} f(x^1(t),\dots,x^n(t))
+  = \frac{\partial f}{\partial x^1}\frac{dx^1}{dt} + \cdots + \frac{\partial f}{\partial x^n}\frac{dx^n}{dt} \\
+  &amp;= \left(\frac{dx^1}{dt},\dots,\frac{dx^n}{dt}\right) \cdot \left(\frac{\partial f}{\partial x^1},\dots,\frac{\partial f}{\partial x^n}\right)
+  = (\tilde{v}_p \cdot \tilde{\nabla})(f),
+\end{aligned}$$
+where $\tilde{\nabla} = \bigl(\frac{\partial}{\partial x^1},\dots,\frac{\partial}{\partial x^n}\bigr)$. We define the operator
+\[
+  X_p \equiv \tilde{v}_p \cdot \tilde{\nabla} : C^{\infty}(M) \longrightarrow \mathbb{R},
+  \qquad X_p(f) = v^i(\tilde{x})\frac{\partial f}{\partial x^i}\Big|_p
+\]
+(and globally $X : C^{\infty}(M) \to C^{\infty}(M)$). This is the <em>foundation of differential geometry</em>.</p>
+<p> 
+ <em>Lecture Date: 25/02/2025</em></p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig5.svg" alt="Figure 5 in Differential Geometry Manifold Theory" width="403" height="129" loading="lazy" decoding="async"></figure><p>For the two curves $\lambda$ and $\mu$ through $p$:
+$$\begin{aligned}
+  \dot{\lambda} &amp;= (\dot{x}^1(t),\dots,\dot{x}^n(t)) = (v^1(t),\dots,v^n(t)) = (v^1,\dots,v^n)_p = (v^1(x^1,\dots,x^n),\dots,v^n(x^1,\dots,x^n)), \\
+  \dot{\mu} &amp;= (\dot{\bar{x}}^1(t),\dots,\dot{\bar{x}}^n(t)) = (\bar{v}^1(t),\dots,\bar{v}^n(t)) = (\bar{v}^1,\dots,\bar{v}^n)_p.
+\end{aligned}$$
+We have $T_p U = T_p M$ (the tangent space at $p$), and $TM = \bigcup_{p\in M} T_p M$ is the tangent bundle on $M$. For $f : M \to \mathbb{R}$, the directional derivative of $f$ along $\lambda$ at $p$ is
+\[
+  \left.\frac{df}{dt}\right|_{\lambda,\,p}
+  = \left.\frac{d}{dt} f(x^1(t),\dots,x^n(t))\right|_p
+  = \left.\tilde{\nabla} f\right|_p \cdot \left.\frac{d\tilde{x}}{dt}\right|_p
+  = \tilde{v} \cdot \left.\tilde{\nabla} f\right|_p.
+\]
+At $p \in U \subseteq M$, there are two collections: (a) curves through $p$, and (b) $C^{\infty}$ functions on $M$. A vector field (section of $TM$) is described locally by $(v^1(x^1,\dots,x^n),\dots,v^n(x^1,\dots,x^n))$, corresponding to the operator $X \equiv \tilde{v}\cdot\tilde{\nabla}$.</p>
+        </section><section id="derivations-on-texorpdfstring-cinftym" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Derivations on $C^{\infty}(M)$</span><a class="sec-link" href="#derivations-on-texorpdfstring-cinftym" aria-label="Link to this section">#</a></h3>
+          <p>C-infty(M) and Modules</p>
+<div class="thm-box"><strong>Definition (Derivation).</strong> An operator $\Theta : C^{\infty}(M) \to C^{\infty}(M)$ is said to be a <em>derivation</em> if for all $f, g \in C^{\infty}(M)$:
+
+
+<ol class="note-list"><li>$\Theta(f+g) = \Theta(f) + \Theta(g)$ (linearity),</li><li>$\Theta(fg) = \Theta(f)\,g + f\,\Theta(g)$ (Leibniz rule).</li></ol></div>
+<div class="thm-box"><strong>Proposition.</strong> Prove that the operator $X = v^i\frac{\partial}{\partial x^i}$ introduced above is a derivation on $C^{\infty}(M)$.</div>
+<div class="thm-box"><strong>Remark.</strong> The collection of all vector fields $X$ is a <em>module</em> over the ring $C^{\infty}(M)$ (analogous to a vector space, but with scalars coming from a ring rather than a field).</div>
+<p>Writing $X = \tilde{v}\cdot\tilde{\nabla} = v^1\frac{\partial}{\partial x^1} + \cdots + v^n\frac{\partial}{\partial x^n}$, each coefficient is a smooth function $v^i : M \to \mathbb{R}$, and for $f, g \in C^{\infty}(M)$:</p>
+<ol class="note-list"><li>$X(f+g) = X(f) + X(g)$,</li><li>$X(fg) = X(f)g + fX(g)$.</li></ol>
+        </section><section id="1-forms-cotangent-space-tensor-product-and-coordinate-transformations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">1-Forms, Cotangent Space, Tensor Product, and Coordinate Transformations</span><a class="sec-link" href="#1-forms-cotangent-space-tensor-product-and-coordinate-transformations" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 25/02/2025</em></p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig6.svg" alt="Figure 6 in Differential Geometry Manifold Theory" width="582" height="94" loading="lazy" decoding="async"></figure></section><section id="1-forms-and-the-cotangent-space-texorpdfstring-tpm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">1-Forms and the Cotangent Space $T_p^* M$</span><a class="sec-link" href="#1-forms-and-the-cotangent-space-texorpdfstring-tpm" aria-label="Link to this section">#</a></h3>
+          <p>Tp*M
+Introduce a linear map (functional) $\phi : T_p M \to \mathbb{R}$ such that:</p>
+<ol class="note-list"><li>$\phi(X) \in \mathbb{R}$ for all $X \in T_p M$,</li><li>$\phi(aX + bY) = a\phi(X) + b\phi(Y)$ for all $a,b \in \mathbb{R}$ and $X,Y \in T_p M$.</li></ol>
+<p>Such a functional $\phi : T_p M \to \mathbb{R}$ is called a <em>1-form</em> on $T_p M$.</p>
+<p>For any $f \in C^{\infty}(M)$, its differential
+\[
+  df = \sum_{i=1}^{n} \frac{\partial f}{\partial x^i}\,dx^i
+\]
+is a 1-form, acting on $X \in T_p M$ by
+\[
+  \boxed{df(X) = X(f).}
+\]
+The bases for $T_p M$ and its dual (cotangent) space $T_p^* M$ are:
+\[
+  \text{Basis for } T_p M = \left\{\frac{\partial}{\partial x^1},\dots,\frac{\partial}{\partial x^n}\right\},
+  \qquad
+  \text{Basis for } T_p^* M = \{dx^1,\dots,dx^n\},
+\]
+satisfying the duality relation (taking $f(\tilde{x}) = x^i$):
+\[
+  dx^i\!\left(\frac{\partial}{\partial x^j}\right) = \frac{\partial x^i}{\partial x^j} = \delta^i_j.
+\]
+Hence any 1-form $\alpha \in T_p^* M$ is written as
+\[
+  \alpha|_p = \alpha_1(x^1,\dots,x^n)\,dx^1 + \cdots + \alpha_n(x^1,\dots,x^n)\,dx^n.
+\]</p>
+        </section><section id="tensor-product-and-higher-order-forms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Tensor Product and Higher-Order Forms</span><a class="sec-link" href="#tensor-product-and-higher-order-forms" aria-label="Link to this section">#</a></h3>
+          <p>If $v \in T_p M$, then
+\[
+  v = v^i(\tilde{x})\frac{\partial}{\partial x^i} \equiv (v^1(\tilde{x}),\dots,v^n(\tilde{x})).
+\]
+If $\alpha \in T_p^* M$, then
+\[
+  \alpha = \alpha_i(\tilde{x})\,dx^i \equiv (\alpha_1(\tilde{x}),\dots,\alpha_n(\tilde{x})).
+\]</p>
+<p>For $\alpha, \beta \in T_p^* M$, their <em>tensor product</em> $\alpha \otimes \beta$ is defined by
+\[
+  (\alpha \otimes \beta)(X, Y) = \alpha(X)\,\beta(Y).
+\]</p>
+<div class="thm-box"><strong>Exercise.</strong> Prove that $\{dx^i \otimes dx^j : i,j = 1,\dots,n\}$ forms a basis for $T_p^* M \otimes T_p^* M$.</div>
+<p>A covariant 2-tensor $\gamma$ is written $\gamma|_p = \gamma_{ij}(x^1,\dots,x^n)\,dx^i \otimes dx^j$, and a general $k$-tensor is $\gamma = \gamma_{i_1\cdots i_k}\,dx^{i_1} \otimes \cdots \otimes dx^{i_k}$.</p>
+        </section><section id="contravariant-and-covariant-transformation-laws" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Contravariant and Covariant Transformation Laws</span><a class="sec-link" href="#contravariant-and-covariant-transformation-laws" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig7.svg" alt="Figure 7 in Differential Geometry Manifold Theory" width="276" height="126" loading="lazy" decoding="async"></figure><p>Let $v \in T_p M$ have components $(v^1(\tilde{x}),\dots,v^n(\tilde{x}))$ in chart $\phi$ and $(\bar{v}^1(\tilde{y}),\dots,\bar{v}^n(\tilde{y}))$ in chart $\psi$. Using the transition maps $\phi\circ\psi^{-1} : x^k = x^k(y^1,\dots,y^n)$ and $\psi\circ\phi^{-1} : y^l = y^l(x^1,\dots,x^n)$, the chain rule gives
+\[
+  \frac{\partial}{\partial x^i} = \frac{\partial y^l}{\partial x^i}\frac{\partial}{\partial y^l}.
+\]
+Therefore,
+\[
+  v = v^i(\tilde{x})\frac{\partial}{\partial x^i}
+  = v^i(\tilde{x})\frac{\partial y^l}{\partial x^i}\frac{\partial}{\partial y^l}
+  = \bar{v}^l(\tilde{y})\frac{\partial}{\partial y^l}.
+\]
+Hence the <strong>contravariant transformation law</strong> (rank-1 contravariant tensor) is
+\[
+  \boxed{\bar{v}^l(\tilde{y}) = \frac{\partial y^l}{\partial x^i}\,v^i(\tilde{x}).}
+\]
+For a 1-form $\alpha = \alpha_i(\tilde{x})\,dx^i = \bar{\alpha}_l(\tilde{y})\,dy^l$, using $dx^i = \frac{\partial x^i}{\partial y^l}\,dy^l$, we obtain the <strong>covariant transformation law</strong> (rank-1 covariant tensor):
+\[
+  \boxed{\bar{\alpha}_l(\tilde{y}) = \frac{\partial x^i}{\partial y^l}\,\alpha_i(\tilde{x}).}
+\]</p>
+        </section><section id="inner-product-metric-tensor-and-musical-isomorphisms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Inner Product, Metric Tensor, and Musical Isomorphisms</span><a class="sec-link" href="#inner-product-metric-tensor-and-musical-isomorphisms" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 04/03/2025</em></p>
+        </section><section id="inner-product-and-ingredients-of-differential-geometry" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Inner Product and Ingredients of Differential Geometry</span><a class="sec-link" href="#inner-product-and-ingredients-of-differential-geometry" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Inner Product / Riemannian Metric).</strong> An <em>inner product</em> at $p \in M$ is a map $g_p : T_p M \times T_p M \to \mathbb{R}$ (equivalently $g_p : T_p M \otimes T_p M \to \mathbb{R}$) such that for all $X, Y \in T_p M$:
+
+
+<ol class="note-list"><li>$g_p(X,X) \ge 0$ (positive semi-definite),</li><li>$g_p(X,X) = 0 \iff X \equiv 0$ (positive definite),</li><li>$g_p$ is bilinear,</li><li>$g_p(X,Y) = g_p(Y,X)$ (symmetry).</li></ol></div>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig8.svg" alt="Figure 8 in Differential Geometry Manifold Theory" width="521" height="274" loading="lazy" decoding="async"></figure><p>For $g : \mathfrak{X}(M) \times \mathfrak{X}(M) \to \mathbb{R}$, we write
+\[
+  g(X,Y) = g_{ij}(\tilde{x})\,dx^i \otimes dx^j,
+\]
+which defines the <em>metric</em> on the manifold $M$. The basis of $\mathfrak{X}(M)$ is $\bigl\{\frac{\partial}{\partial x^1},\dots,\frac{\partial}{\partial x^n}\bigr\}$ and the dual basis is $\{dx^1,\dots,dx^n\}$.</p>
+<p><strong>Geometric interpretation of $g$:</strong> $g(X,Y)$ encodes lengths and angles between curves represented by $X$ and $Y$. In Cartesian coordinates,
+\[
+  g\!\left(\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}\right) =
+  \begin{cases}
+    1, &amp; i = j, \\
+    0, &amp; i \ne j.
+  \end{cases}
+\]</p>
+        </section><section id="transformation-law-of-the-metric-tensor" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Transformation Law of the Metric Tensor</span><a class="sec-link" href="#transformation-law-of-the-metric-tensor" aria-label="Link to this section">#</a></h3>
+          <p>Under a coordinate change $\tilde{x} \leftrightarrow \tilde{y}$ on an overlap $U_1 \cap U_2$:</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig9.svg" alt="Figure 9 in Differential Geometry Manifold Theory" width="326" height="106" loading="lazy" decoding="async"></figure><p>Since $g_{pq}(\tilde{y})\,dy^p \otimes dy^q = g_{pq}(\tilde{y})\frac{\partial y^p}{\partial x^i}\frac{\partial y^q}{\partial x^j}\,dx^i \otimes dx^j$, we have
+\[
+  g_{ij}(\tilde{x}) = \frac{\partial y^p}{\partial x^i}\frac{\partial y^q}{\partial x^j}\,g_{pq}(\tilde{y}),
+  \qquad\text{and inversely}\qquad
+  \boxed{g_{pq}(\tilde{y}) = \frac{\partial x^i}{\partial y^p}\frac{\partial x^j}{\partial y^q}\,g_{ij}(\tilde{x}).}
+\]</p>
+        </section><section id="metric-tensor-in-standard-coordinate-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Metric Tensor in Standard Coordinate Systems</span><a class="sec-link" href="#metric-tensor-in-standard-coordinate-systems" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Cartesian coordinates</strong> $(x^1,x^2,x^3)$:
+  \[
+    g_{ij}(\tilde{x}) = \delta_{ij} = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.
+  \]</li><li><strong>Cylindrical polar coordinates</strong> $(r,\phi,z)$, with $x^1 = r\cos\phi$, $x^2 = r\sin\phi$, $x^3 = z$:
+  \[
+    \bar{g}_{\phi\phi} = \sum_{i,j=1}^3 \frac{\partial x^i}{\partial\phi}\frac{\partial x^j}{\partial\phi} g_{ij}
+    = (-r\sin\phi)^2 + (r\cos\phi)^2 + 0 = r^2, \qquad \bar{g}_{rz} = 0.
+  \]
+  Hence
+  \[
+    \bar{g}_{ij}(r,\phi,z) = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; r^2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.
+  \]</li><li><strong>Spherical polar coordinates</strong> $(r,\theta,\phi)$, with $x^1 = r\sin\theta\cos\phi$, $x^2 = r\sin\theta\sin\phi$, $x^3 = r\cos\theta$:
+  \[
+    g_{\theta\theta} = \sum_{i=1}^3 \left(\frac{\partial x^i}{\partial\theta}\right)^2
+    = r^2\cos^2\theta\cos^2\phi + r^2\cos^2\theta\sin^2\phi + r^2\sin^2\theta = r^2.
+  \]
+  Similarly $g_{rr}=1$ and $g_{\phi\phi}=r^2\sin^2\theta$, so
+  \[
+    \tilde{g}_{ij}(r,\theta,\phi) = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; r^2 &amp; 0 \\ 0 &amp; 0 &amp; r^2\sin^2\theta \end{pmatrix}.
+  \]</li></ol>
+        </section><section id="musical-isomorphisms-texorpdfstring-gtmleftrightarrowtm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Musical Isomorphisms $g : TM \leftrightarrow T^*M$</span><a class="sec-link" href="#musical-isomorphisms-texorpdfstring-gtmleftrightarrowtm" aria-label="Link to this section">#</a></h3>
+          <p>g: TM &lt;-&gt; T*M
+In addition to $g : TM \otimes TM \to \mathbb{R}$, the metric induces index-raising and index-lowering isomorphisms between $TM$ and $T^*M$:
+\[
+  g : TM \longrightarrow T^*M \quad \bigl(\alpha_p = \sum_{i=1}^n g_{pi} v^i\bigr),
+  \qquad
+  g^{-1} : T^*M \longrightarrow TM \quad \bigl(v^i = \sum_{p=1}^n g^{ip} \alpha_p\bigr).
+\]
+Here $v = v^i(\tilde{x})\frac{\partial}{\partial x^i} \in TM$ and $\alpha = \alpha_p(\tilde{x})\,dx^p \in T^*M$.</p>
+        </section><section id="wedge-product-texorpdfstring-k" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Wedge Product, $k$</span><a class="sec-link" href="#wedge-product-texorpdfstring-k" aria-label="Link to this section">#</a></h2>
+          <p>k-Forms, and Exterior Derivative</p>
+<p> <em>Lecture Dates: 04/03/2025, 06/03/2025, 07/03/2025</em></p>
+        </section><section id="tensor-product-and-wedge-product" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Tensor Product and Wedge Product</span><a class="sec-link" href="#tensor-product-and-wedge-product" aria-label="Link to this section">#</a></h3>
+          <p>For $X, Y \in TM$, $X \otimes Y = C^{ij}\frac{\partial}{\partial x^i}\otimes\frac{\partial}{\partial x^j}$. For $\alpha, \beta \in T^*M$:
+\[
+  (\alpha \otimes \beta)(X,Y) = \alpha(X)\,\beta(Y).
+\]
+The <em>wedge product</em> $\alpha \wedge \beta : TM \otimes TM \to \mathbb{R}$ is defined by
+\[
+  (\alpha \wedge \beta)(X,Y) = \alpha(X)\,\beta(Y) - \alpha(Y)\,\beta(X).
+\]
+A map $\phi : TM \times TM \to \mathbb{R}$ is called <em>alternating</em> if $\phi(X,Y) = -\phi(Y,X)$ for all $X, Y \in TM$. An alternating bilinear map from $TM \otimes TM \to \mathbb{R}$ is called a <em>2-form</em>.</p>
+<div class="thm-box"><strong>Exercise.</strong> For $\alpha = a_i(\tilde{x})\,dx^i$ and $\beta = b_j(\tilde{x})\,dx^j$ in $n=3$, compute $\alpha \wedge \beta$.</div>
+<p> <strong>Solution:</strong> Since $dx^i \wedge dx^i = 0$ and $dx^2 \wedge dx^1 = -dx^1 \wedge dx^2$,
+\[
+  \alpha \wedge \beta
+  = (a_1 b_2 - a_2 b_1)\,dx^1\wedge dx^2 + (a_1 b_3 - a_3 b_1)\,dx^1\wedge dx^3 + (a_2 b_3 - a_3 b_2)\,dx^2\wedge dx^3.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 16):</span>In standard 3D cross-product ordering, the basis of $\Lambda^2(\mathbb{R}^3)$ is $\{dx^2\wedge dx^3,\, dx^3\wedge dx^1,\, dx^1\wedge dx^2\}$, giving components $(a_2 b_3 - a_3 b_2,\; a_3 b_1 - a_1 b_3,\; a_1 b_2 - a_2 b_1) = \vec{a}\times\vec{b}$.</p>
+        </section><section id="the-space-of-texorpdfstring-k" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">The Space of $k$</span><a class="sec-link" href="#the-space-of-texorpdfstring-k" aria-label="Link to this section">#</a></h3>
+          <p>k-Forms $\Lambda^k$
+A $k$-fold wedge product of 1-forms is a <em>$k$-form</em>. The collection of all $k$-forms is denoted $\Lambda^k$ (with $\Lambda^0 \equiv C^{\infty}(M)$).</p>
+<div class="thm-box"><strong>Proposition.</strong> $\Lambda^k$ is a vector space spanned by $\{dx^{i_1}\wedge\cdots\wedge dx^{i_k} : 1 \le i_1 &lt; i_2 &lt; \cdots &lt; i_k \le n\}$, and for an $n$-dimensional manifold,
+\[
+  \dim \Lambda^k = \binom{n}{k} = {}^n C_k.
+\]</div>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$k$</th><th>Basis for $\Lambda^k$ in 3D ($n=3$)</th><th>Number of elements</th></tr><tr><td>$0$</td><td>$\{1\}$</td><td>$1$</td></tr><tr><td>$1$</td><td>$\{dx^1,\, dx^2,\, dx^3\}$</td><td>$3$</td></tr><tr><td>$2$</td><td>$\{dx^1\wedge dx^2,\, dx^2\wedge dx^3,\, dx^1\wedge dx^3\}$</td><td>$3$</td></tr><tr><td>$3$</td><td>$\{dx^1\wedge dx^2\wedge dx^3\}$</td><td>$1$</td></tr><tr><td>$4$</td><td>$\varnothing$</td><td>$0$</td></tr></table></div>
+        </section><section id="exterior-derivative-texorpdfstring-d-lambda-k-to-lambda-k-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Exterior Derivative $d : \Lambda^k \to \Lambda^{k+1</span><a class="sec-link" href="#exterior-derivative-texorpdfstring-d-lambda-k-to-lambda-k-1" aria-label="Link to this section">#</a></h3>
+          <p>$
+For a $k$-form $\alpha = \alpha_{i_1\cdots i_k}(\tilde{x}) dx^{i_1}\wedge\cdots\wedge dx^{i_k}$ with $\alpha_{i_1\cdots i_k} \in C^{\infty}(M) = \Lambda^0$, its <em>exterior derivative</em> is
+\[
+  d\alpha = d\alpha_{i_1\cdots i_k} \wedge dx^{i_1}\wedge\cdots\wedge dx^{i_k}
+  = \frac{\partial \alpha_{i_1\cdots i_k}}{\partial x^l}\,dx^l \wedge dx^{i_1}\wedge\cdots\wedge dx^{i_k}.
+\]</p>
+<div class="thm-box"><strong>Proposition.</strong> <ol class="note-list"><li>$d^2 = d \circ d = 0$.</li><li><strong>Graded Leibniz rule:</strong> If $\alpha \in \Lambda^p$ and $\beta \in \Lambda^q$, then $\alpha \wedge \beta \in \Lambda^{p+q}$ and
+  \[
+    d(\alpha \wedge \beta) = d\alpha \wedge \beta + (-1)^p\,\alpha \wedge d\beta.
+  \]</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (1) For a 1-form $\alpha = \alpha_i\,dx^i$, we have $d\alpha = \frac{\partial\alpha_i}{\partial x^j}\,dx^j\wedge dx^i$ and
+$$\begin{aligned}
+  d^2\alpha &amp;= \frac{\partial^2\alpha_i}{\partial x^k\partial x^j}\,dx^k\wedge dx^j\wedge dx^i \\
+  &amp;= \left(\sum_{1\le k&lt;j\le n}\frac{\partial^2\alpha_i}{\partial x^k\partial x^j}\,dx^k\wedge dx^j
+   + \sum_{1\le j&lt;k\le n}\frac{\partial^2\alpha_i}{\partial x^k\partial x^j}\,dx^k\wedge dx^j\right)\wedge dx^i \\
+  &amp;= \sum_{1\le k&lt;j\le n}\left(\frac{\partial^2\alpha_i}{\partial x^k\partial x^j} - \frac{\partial^2\alpha_i}{\partial x^j\partial x^k}\right) dx^k\wedge dx^j\wedge dx^i = 0,
+\end{aligned}$$
+by symmetry of mixed partial derivatives and antisymmetry of $dx^k\wedge dx^j$.
+
+(2) Let $\alpha = \alpha_{i_1\cdots i_p}\,dx^{i_1}\wedge\cdots\wedge dx^{i_p}$ and $\beta = \beta_{j_1\cdots j_q}\,dx^{j_1}\wedge\cdots\wedge dx^{j_q}$. Then
+$$\begin{aligned}
+  d(\alpha\wedge\beta)
+  &amp;= \left(\frac{\partial\alpha_{i_1\cdots i_p}}{\partial x^k}\beta_{j_1\cdots j_q}
+   + \alpha_{i_1\cdots i_p}\frac{\partial\beta_{j_1\cdots j_q}}{\partial x^k}\right)
+     dx^k \wedge (dx^{i_1}\wedge\cdots\wedge dx^{i_p}) \wedge (dx^{j_1}\wedge\cdots\wedge dx^{j_q}) \\
+  &amp;= d\alpha \wedge \beta + (-1)^p\,\alpha \wedge d\beta,
+\end{aligned}$$
+since moving $dx^k$ past the $p$ one-forms $dx^{i_1},\dots,dx^{i_p}$ introduces a factor of $(-1)^p$. <span class="qed">□</span></div>
+        </section><section id="closed-forms-exact-forms-and-poincar-e-lemma" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Closed Forms, Exact Forms, and Poincar\'e Lemma</span><a class="sec-link" href="#closed-forms-exact-forms-and-poincar-e-lemma" aria-label="Link to this section">#</a></h3>
+          <p>On an $n$-dimensional manifold $M$, we have the sequence (de Rham complex):
+\[
+  \Lambda^0 \xrightarrow[\text{grad}]{d} \Lambda^1 \xrightarrow[\text{curl}]{d} \Lambda^2 \xrightarrow[\text{div}]{d} \Lambda^3 \xrightarrow{d} \cdots \xrightarrow{d} \Lambda^k \xrightarrow{d} \cdots \xrightarrow{d} \Lambda^n.
+\]</p>
+<div class="thm-box"><strong>Definition (Closed and Exact Forms).</strong> A form $\alpha$ is <em>closed</em> if $d\alpha = 0$. A form $\beta \in \Lambda^k$ is <em>exact</em> if there exists $\alpha \in \Lambda^{k-1}$ such that $\beta = d\alpha$.</div>
+<div class="thm-box"><strong>Proposition.</strong> Every exact form is closed.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\beta = d\alpha$, then $d\beta = d^2\alpha = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma (Poincar\'e Lemma).</strong> In every simply connected (contractible) domain in $M$, if a differential form is closed, then it is exact.</div>
+        </section><section id="vector-calculus-via-texorpdfstring-d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">Vector Calculus via $d$</span><a class="sec-link" href="#vector-calculus-via-texorpdfstring-d" aria-label="Link to this section">#</a></h3>
+          <p>d in $\mathbb{R}^3$</p>
+<ul class="note-list"><li><strong>Gradient</strong> ($\alpha = f \in \Lambda^0$):
+  \[
+    df = \frac{\partial f}{\partial x^i}\,dx^i \equiv \left(\frac{\partial f}{\partial x^1},\,\frac{\partial f}{\partial x^2},\,\frac{\partial f}{\partial x^3}\right) \approx \tilde{\nabla} f.
+  \]</li><li><strong>Curl</strong> ($\alpha = \alpha_i\,dx^i \in \Lambda^1$):
+  \[
+    d\alpha = \left(\frac{\partial\alpha_2}{\partial x^1}-\frac{\partial\alpha_1}{\partial x^2}\right)dx^1\wedge dx^2
+    + \left(\frac{\partial\alpha_3}{\partial x^2}-\frac{\partial\alpha_2}{\partial x^3}\right)dx^2\wedge dx^3
+    + \left(\frac{\partial\alpha_1}{\partial x^3}-\frac{\partial\alpha_3}{\partial x^1}\right)dx^3\wedge dx^1.
+  \]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 20):</span>The class notes write $\frac{\partial\alpha_3}{\partial x^1}-\frac{\partial\alpha_1}{\partial x^3}$ for the second component in the tuple; the correct coefficient of $dx^3\wedge dx^1$ is $\frac{\partial\alpha_1}{\partial x^3}-\frac{\partial\alpha_3}{\partial x^1}$, matching $\nabla\times\vec{\alpha}$.</li><li><strong>Divergence</strong> ($\alpha = \alpha_1\,dx^2\wedge dx^3 + \alpha_2\,dx^3\wedge dx^1 + \alpha_3\,dx^1\wedge dx^2 \in \Lambda^2$):
+  \[
+    d\alpha = \left(\frac{\partial\alpha_1}{\partial x^1} + \frac{\partial\alpha_2}{\partial x^2} + \frac{\partial\alpha_3}{\partial x^3}\right) dx^1\wedge dx^2\wedge dx^3 = (\nabla\cdot\vec{\alpha})\,dx^1\wedge dx^2\wedge dx^3.
+  \]</li></ul>
+        </section><section id="levi-civita-tensor-hodge-star-and-minkowski-space" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Levi-Civita Tensor, Hodge Star, and Minkowski Space</span><a class="sec-link" href="#levi-civita-tensor-hodge-star-and-minkowski-space" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Dates: 07/03/2025, 18/03/2025</em></p>
+        </section><section id="levi-civita-tensor" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Levi-Civita Tensor</span><a class="sec-link" href="#levi-civita-tensor" aria-label="Link to this section">#</a></h3>
+          <p>\[
+  \epsilon_{i_1\cdots i_n} =
+  \begin{cases}
+    +1, &amp; \text{if } \begin{pmatrix}1 &amp; 2 &amp; \cdots &amp; n\\ i_1 &amp; i_2 &amp; \cdots &amp; i_n\end{pmatrix} \text{ is an even permutation}, \\[6pt]
+    -1, &amp; \text{if } \begin{pmatrix}1 &amp; 2 &amp; \cdots &amp; n\\ i_1 &amp; i_2 &amp; \cdots &amp; i_n\end{pmatrix} \text{ is an odd permutation}, \\[4pt]
+    0, &amp; \text{otherwise (repeated indices)}.
+  \end{cases}
+\]
+Index raising uses the inverse metric: $\epsilon^{i_1\cdots i_p}{}_{i_{p+1}\cdots i_n} = g^{i_1 j_1}\cdots g^{i_p j_p}\epsilon_{j_1\cdots j_p i_{p+1}\cdots i_n}$.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig10.svg" alt="Figure 10 in Differential Geometry Manifold Theory" width="248" height="130" loading="lazy" decoding="async"></figure></section><section id="the-hodge-star-map-texorpdfstring-lambda-m-to-lambda-n-m" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">The Hodge Star Map $* : \Lambda^m \to \Lambda^{n-m</span><a class="sec-link" href="#the-hodge-star-map-texorpdfstring-lambda-m-to-lambda-n-m" aria-label="Link to this section">#</a></h3>
+          <p>$
+On an $n$-dimensional manifold $M$, the Hodge map $* : \Lambda^m \to \Lambda^{n-m}$ ($m \le n$) is defined by
+\[
+  *(dx^{i_1}\wedge\cdots\wedge dx^{i_m})
+  = \frac{1}{(n-m)!}\,\epsilon^{i_1\cdots i_m}{}_{i_{m+1}\cdots i_n}\,dx^{i_{m+1}}\wedge\cdots\wedge dx^{i_n}.
+\]</p>
+<p><strong class="para-h">In Euclidean $\mathbb{R}^3$ ($g_{ij} = g^{ij} = \operatorname{diag}(1,1,1)$):</strong>
+$$\begin{aligned}
+  *(1) &amp;= \frac{1}{3!}\,\epsilon_{i_1 i_2 i_3}\,dx^{i_1}\wedge dx^{i_2}\wedge dx^{i_3} = dx^1\wedge dx^2\wedge dx^3, \\
+  *(dx^1) &amp;= \frac{1}{2!}\,\epsilon^1{}_{i_2 i_3}\,dx^{i_2}\wedge dx^{i_3} = \frac{1}{2}\bigl(dx^2\wedge dx^3 + dx^2\wedge dx^3\bigr) = dx^2\wedge dx^3, \\
+  *(dx^2) &amp;= -dx^1\wedge dx^3 = dx^3\wedge dx^1, \\
+  *(dx^3) &amp;= dx^1\wedge dx^2, \\
+  *(dx^2\wedge dx^3) &amp;= \epsilon^{23}{}_1\,dx^1 = dx^1, \\
+  *(dx^1\wedge dx^3) &amp;= \epsilon^{13}{}_2\,dx^2 = -dx^2, \\
+  *(dx^1\wedge dx^2) &amp;= \epsilon^{12}{}_3\,dx^3 = dx^3, \\
+  *(dx^1\wedge dx^2\wedge dx^3) &amp;= 1.
+\end{aligned}$$</p>
+<p><strong class="para-h">In Minkowski space $M^4$:</strong>
+With coordinates $(x^0,x^1,x^2,x^3) = (t,x^1,x^2,x^3)$ and signature $(-,+,+,+)$:
+\[
+  g_{ij}^{\text{Minkowski}} = \begin{pmatrix} -1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix}
+  \qquad\bigl(\text{or }\operatorname{diag}(1,1,1,-1)\text{ for }(x^1,x^2,x^3,t)\bigr).
+\]
+Bases:
+$$\begin{aligned}
+  \Lambda^1 &amp;= \{dx^0,\,dx^1,\,dx^2,\,dx^3\}, \\
+  \Lambda^2 &amp;= \{dx^0\wedge dx^1,\,dx^0\wedge dx^2,\,dx^0\wedge dx^3,\,dx^1\wedge dx^2,\,dx^1\wedge dx^3,\,dx^2\wedge dx^3\}, \\
+  \Lambda^3 &amp;= \{dx^0\wedge dx^1\wedge dx^2,\,dx^0\wedge dx^1\wedge dx^3,\,dx^0\wedge dx^2\wedge dx^3,\,dx^1\wedge dx^2\wedge dx^3\}, \\
+  \Lambda^4 &amp;= \{dx^0\wedge dx^1\wedge dx^2\wedge dx^3\}.
+\end{aligned}$$
+Examples:
+$$\begin{aligned}
+  *(dx^0) &amp;= \frac{1}{(4-1)!}\,\epsilon^0{}_{i_1 i_2 i_3}\,dx^{i_1}\wedge dx^{i_2}\wedge dx^{i_3} = dx^1\wedge dx^2\wedge dx^3, \\
+  *(dx^1\wedge dx^2\wedge dx^3) &amp;= \epsilon^{123}{}_0\,dx^0 = g_{00}\epsilon^{0123}\,dx^0 = -dx^0.
+\end{aligned}$$</p>
+        </section><section id="maxwell-s-equations-in-differential-forms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Maxwell's Equations in Differential Forms</span><a class="sec-link" href="#maxwell-s-equations-in-differential-forms" aria-label="Link to this section">#</a></h2>
+          <figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig11.svg" alt="Figure 11 in Differential Geometry Manifold Theory" width="490" height="134" loading="lazy" decoding="async"></figure><p>In Gaussian units (with $\vec{E} = -\nabla\phi$, $\nabla^2\phi = -4\pi\rho \implies \nabla\cdot\vec{E} = 4\pi\rho$), Maxwell's equations are:
+\[
+  \boxed{
+  \begin{aligned}
+    \nabla\cdot\vec{E} &amp;= 4\pi\rho, &amp; \nabla\times\vec{B} &amp;= 4\pi\vec{J} + \frac{\partial\vec{E}}{\partial t}, \\
+    \nabla\cdot\vec{B} &amp;= 0, &amp; \nabla\times\vec{E} &amp;= -\frac{\partial\vec{B}}{\partial t}.
+  \end{aligned}}
+\]</p>
+<p>In Minkowski space $M^4 \equiv (t,x,y,z)$ with $g_{\alpha\beta} = \operatorname{diag}(-1,1,1,1)$, introduce <strong>Maxwell's 2-form</strong> $F = \frac{1}{2} F_{\alpha\beta}\,dx^\alpha\wedge dx^\beta$ and the <strong>source 1-form</strong> $J = \rho\,dt + J_x\,dx + J_y\,dy + J_z\,dz$, where
+\[
+  F_{\alpha\beta} = \begin{pmatrix}
+    0 &amp; -E_x &amp; -E_y &amp; -E_z \\
+    E_x &amp; 0 &amp; B_z &amp; -B_y \\
+    E_y &amp; -B_z &amp; 0 &amp; B_x \\
+    E_z &amp; B_y &amp; -B_x &amp; 0
+  \end{pmatrix}, \qquad F_{\alpha\beta} = -F_{\beta\alpha}.
+\]
+Thus
+\[
+  F = -E_x\,dt\wedge dx - E_y\,dt\wedge dy - E_z\,dt\wedge dz
+      + B_x\,dx\wedge dy - B_y\,dx\wedge dz + B_z\,dy\wedge dz.
+\]
+Taking the exterior derivative yields:
+$$\begin{aligned}
+  dF &amp;= \left(\frac{\partial B_x}{\partial x}+\frac{\partial B_y}{\partial y}+\frac{\partial B_z}{\partial z}\right)dx\wedge dy\wedge dz
+      - \left(\frac{\partial E_y}{\partial z}-\frac{\partial E_z}{\partial y}-\frac{\partial B_x}{\partial t}\right)dt\wedge dy\wedge dz \\
+     &amp;\quad + \left(\frac{\partial E_z}{\partial x}-\frac{\partial E_x}{\partial z}-\frac{\partial B_y}{\partial t}\right)dt\wedge dx\wedge dz
+      - \left(\frac{\partial E_x}{\partial y}-\frac{\partial E_y}{\partial x}-\frac{\partial B_z}{\partial t}\right)dt\wedge dx\wedge dy.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 27):</span>The last basis 3-form in the handwritten notes says $dt\wedge dx\wedge dz$ instead of $dt\wedge dx\wedge dy$. Also check the relative signs of the $\partial\vec{E}/\partial t$ and $\nabla\times\vec{B}$ terms under $F_{12} = B_z$, etc.
+By Gauss's law for magnetism ($\nabla\cdot\vec{B}=0$) and Faraday's law ($\nabla\times\vec{E}=-\partial\vec{B}/\partial t$), we obtain the homogeneous Maxwell equation:
+\[
+  \boxed{dF = 0.}
+\]
+Computing the Hodge dual $*F$ and $*J = \rho\,dx\wedge dy\wedge dz + J_x\,{*dx} + J_y\,{*dy} + J_z\,{*dz}$ yields the inhomogeneous Maxwell equation:
+\[
+  \boxed{d{*}F = 4\pi\,{*}J.}
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 28):</span>The handwritten notes repeat $J_y\,{*dy}$ in place of $J_x\,{*dx}$ when expanding $*J$.</p>
+        </section><section id="pullback-pushforward-and-vector-bundle-notation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Pullback, Pushforward, and Vector Bundle Notation</span><a class="sec-link" href="#pullback-pushforward-and-vector-bundle-notation" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 20/03/2025</em></p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig12.svg" alt="Figure 12 in Differential Geometry Manifold Theory" width="443" height="236" loading="lazy" decoding="async"></figure></section><section id="pullback-map-texorpdfstring-f" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Pullback Map $f^*$</span><a class="sec-link" href="#pullback-map-texorpdfstring-f" aria-label="Link to this section">#</a></h3>
+          <p>f*
+Let $f : M \to N$ be a smooth map and let $g : N \to \mathbb{R}$. The <em>pullback</em> $f^* g : M \to \mathbb{R}$ is defined by
+\[
+  (f^* g)(p) = (g \circ f)(p).
+\]
+For a 1-form $\alpha = \alpha_i\,dy^i \in T^*N$, the pullback $f^*\alpha \in T^*M$ is
+\[
+  f^*\alpha = \sum_{i=1}^n (f^*\alpha_i)\,f^*(dy^i)
+  = \sum_{i=1}^n (\alpha_i \circ f)\,d(f^* y^i)
+  = \sum_{i=1}^n (\alpha_i \circ f)\,df^i
+  = \sum_{j=1}^m \left\{\sum_{i=1}^n (\alpha_i\circ f)\frac{\partial f^i}{\partial x^j}\right\} dx^j,
+\]
+where $f^i = f^* y^i = y^i \circ f$. Properties of the pullback:</p>
+<ol class="note-list"><li>$f^*(\lambda + \mu) = f^*\lambda + f^*\mu$,</li><li>$f^*(\lambda \wedge \mu) = f^*\lambda \wedge f^*\mu$,</li><li>$d(f^*\lambda) = f^*(d\lambda)$ (commutes with $d$).</li></ol>
+        </section><section id="pushforward-map-texorpdfstring-f" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Pushforward Map $f_*$</span><a class="sec-link" href="#pushforward-map-texorpdfstring-f" aria-label="Link to this section">#</a></h3>
+          <p>f*
+For $v \in TM$ and $g : N \to \mathbb{R}$, the <em>pushforward</em> $f_* v \in TN$ is defined by
+\[
+  (f_* v)(g) = v(f^* g).
+\]</p>
+        </section><section id="vector-bundle-preview" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.3</span> <span class="sec-title">Vector Bundle Preview</span><a class="sec-link" href="#vector-bundle-preview" aria-label="Link to this section">#</a></h3>
+          <p>For an $m$-dimensional manifold $M$, the tangent bundle $TM = \bigcup_{p\in M} T_p M$ forms a manifold $E$ of dimension $2m$ with local coordinates $(v^1,\dots,v^m;\,x^1,\dots,x^m)$. A bundle is written $(E, M, Y, \pi)$, where $E, M$ are manifolds, $\pi : E \to M$ is the projection, and $Y$ is the fiber vector space.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig13.svg" alt="Figure 13 in Differential Geometry Manifold Theory" width="55" height="82" loading="lazy" decoding="async"></figure></section><section id="orthogonal-curvilinear-coordinates-and-hodge-calculus" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Orthogonal Curvilinear Coordinates and Hodge Calculus</span><a class="sec-link" href="#orthogonal-curvilinear-coordinates-and-hodge-calculus" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 21/03/2025</em></p>
+        </section><section id="line-element-and-scale-factors" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Line Element and Scale Factors</span><a class="sec-link" href="#line-element-and-scale-factors" aria-label="Link to this section">#</a></h3>
+          <p>The geometric property of any manifold is carried by the squared infinitesimal length (line element):
+\[
+  ds^2 = g_{ij}\,\theta^i\theta^j,
+\]
+where $\{\theta^i : i=1,\dots,n\}$ is an orthonormal coframe basis of $\Lambda^1(M)$. For an orthogonal coordinate system ($g_{ij}=0$ for $i\ne j$),
+\[
+  ds^2 = \sum_{i=1}^3 (\theta^i)^2 = \sum_{i=1}^3 g_{ii}(du^i)^2 = \sum_{i=1}^3 h_i^2(du^i)^2,
+\]
+with coframe $\theta^i = h_i\,du^i$ (no sum).</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>Coordinate System</th><th>Line Element $ds^2$</th><th>Scale Factors $(h_1,h_2,h_3)$</th></tr><tr><td>Cartesian $(x,y,z)$</td><td>$dx^2 + dy^2 + dz^2$</td><td>$h_1=h_2=h_3=1$</td></tr><tr><td>Cylindrical $(\rho,\phi,z)$</td><td>$d\rho^2 + \rho^2 d\phi^2 + dz^2$</td><td>$h_\rho=1,\; h_\phi=\rho,\; h_z=1$</td></tr><tr><td>Spherical $(\rho,\theta,\phi)$</td><td>$d\rho^2 + \rho^2 d\theta^2 + \rho^2\sin^2\theta\,d\phi^2$</td><td>$h_\rho=1,\; h_\theta=\rho,\; h_\phi=\rho\sin\theta$</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 31):</span>In the cylindrical line element, the notes briefly write $(\rho\sin\phi)^2$ before writing the correct coframe $\theta^1=d\rho$, $\theta^2=\rho\,d\phi$, $\theta^3=dx^3$.</p>
+        </section><section id="gradient-curl-divergence-and-laplacian" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.2</span> <span class="sec-title">Gradient, Curl, Divergence, and Laplacian</span><a class="sec-link" href="#gradient-curl-divergence-and-laplacian" aria-label="Link to this section">#</a></h3>
+          <ul class="note-list"><li><strong>Gradient:</strong> For $f : \mathbb{R}^3 \to \mathbb{R}$,
+  \[
+    df = \sum_{j=1}^3 \frac{\partial f}{\partial u^j}\,du^j = \sum_{j=1}^3 \frac{1}{h_j}\frac{\partial f}{\partial u^j}\,(h_j\,du^j)
+    \implies \nabla f \equiv \left(\frac{1}{h_1}\frac{\partial f}{\partial u^1},\,\frac{1}{h_2}\frac{\partial f}{\partial u^2},\,\frac{1}{h_3}\frac{\partial f}{\partial u^3}\right).
+  \]</li><li><strong>Curl:</strong> For $\alpha = \sum_{i=1}^3 \alpha_i\theta^i = \sum_{i=1}^3 (h_i\alpha_i)\,du^i \in \Lambda^1(M)$, we have $\nabla\times\vec{\alpha} \equiv *d\alpha$:
+  \[
+    *d\alpha = \left(
+      \frac{1}{h_2 h_3}\!\left[\frac{\partial(h_3\alpha_3)}{\partial u^2}-\frac{\partial(h_2\alpha_2)}{\partial u^3}\right],\;
+      \frac{1}{h_1 h_3}\!\left[\frac{\partial(h_1\alpha_1)}{\partial u^3}-\frac{\partial(h_3\alpha_3)}{\partial u^1}\right],\;
+      \frac{1}{h_1 h_2}\!\left[\frac{\partial(h_2\alpha_2)}{\partial u^1}-\frac{\partial(h_1\alpha_1)}{\partial u^2}\right]
+    \right).
+  \]
+  <span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 33):</span>The notes omit the third component of $*d\alpha$ and swap the signs in the first component; the exact formula is shown above.</li><li><strong>Divergence:</strong> For $\alpha \in \Lambda^1(M)$,
+  \[
+    *\alpha = h_2 h_3\alpha_1\,du^2\wedge du^3 - h_1 h_3\alpha_2\,du^1\wedge du^3 + h_1 h_2\alpha_3\,du^1\wedge du^2,
+  \]
+  so
+  \[
+    d{*}\alpha = \left\{\frac{\partial}{\partial u^1}(h_2 h_3\alpha_1) + \frac{\partial}{\partial u^2}(h_1 h_3\alpha_2) + \frac{\partial}{\partial u^3}(h_1 h_2\alpha_3)\right\} du^1\wedge du^2\wedge du^3,
+  \]
+  yielding
+  \[
+    \nabla\cdot\vec{\alpha} \equiv {*d{*}\alpha} = \frac{1}{h_1 h_2 h_3}\left\{\frac{\partial}{\partial u^1}(h_2 h_3\alpha_1) + \frac{\partial}{\partial u^2}(h_1 h_3\alpha_2) + \frac{\partial}{\partial u^3}(h_1 h_2\alpha_3)\right\}.
+  \]</li></ul>
+<div class="thm-box thm-homework"><strong>Homework (p. 33).</strong> 
+Compute $*d{*}d f$ in terms of $h_1, h_2, h_3$ and derivatives with respect to $u^1, u^2, u^3$ (following the chain $f\in\Lambda^0 \to df\in\Lambda^1 \to *df\in\Lambda^2 \to d{*}df\in\Lambda^3 \to *d{*}df\in\Lambda^0$).
+</div>
+        </section><section id="integral-curves-lie-groups-and-lie-algebras" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Integral Curves, Lie Groups, and Lie Algebras</span><a class="sec-link" href="#integral-curves-lie-groups-and-lie-algebras" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Dates: 25/03/2025, 27/03/2025, 28/03/2025, 01/04/2025</em></p>
+        </section><section id="integral-curves" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.1</span> <span class="sec-title">Integral Curves</span><a class="sec-link" href="#integral-curves" aria-label="Link to this section">#</a></h3>
+          <p>Given a vector field $X = (v^1(\tilde{x}),\dots,v^n(\tilde{x}))$ on $M$, there exists a unique maximal curve $\gamma(t)|_{t\in I}$ through each point $p \in M$ such that:</p>
+<ol class="note-list"><li>$\gamma(0) = p$,</li><li>the tangent vector to $\gamma(t)$ is precisely $X_{\gamma(t)}$.</li></ol>
+<p>In local coordinates $(x^1,\dots,x^n)$, $\gamma(t) = (x^1(t),\dots,x^n(t))$ satisfies
+\[
+  \boxed{\frac{dx^i}{dt} = v^i\bigl(x^1(t),\dots,x^n(t)\bigr), \qquad (x^1(0),\dots,x^n(0)) = p.}
+\]</p>
+        </section><section id="lie-groups" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.2</span> <span class="sec-title">Lie Groups</span><a class="sec-link" href="#lie-groups" aria-label="Link to this section">#</a></h3>
+          <p>A <em>Lie group</em> $(G,\phi,\psi)$ with parameter set $S \subseteq \mathbb{R}^r$ has composition $\phi : S\times S \to S$ and inversion $\psi : S \to S$ satisfying:</p>
+<ol class="note-list"><li><strong>Closure:</strong> $\phi(a,b) \in S$ for all $a,b \in S$.</li><li><strong>Associativity:</strong> $\phi(a,\phi(b,c)) = \phi(\phi(a,b),c)$.</li><li><strong>Identity:</strong> $\exists e \in S$ such that $\phi(a,e) = a = \phi(e,a)$.</li><li><strong>Inverse:</strong> For each $a \in S$, $\exists \psi(a) = a^{-1} \in S$ such that $\phi(a,\psi(a)) = e = \phi(\psi(a),a)$.</li><li><strong>Analyticity:</strong> Both $\phi$ and $\psi$ are analytic on $S$.</li></ol>
+<div class="thm-box"><strong>Example (Heisenberg-type $3\times 3$ Upper Triangular Group).</strong> \[
+  G = \left\{ g_{(a,b,c)} = \begin{pmatrix} 1 &amp; a &amp; b \\ 0 &amp; 1 &amp; c \\ 0 &amp; 0 &amp; 1 \end{pmatrix} : a,b,c \in \mathbb{R} \right\}.
+\]
+Multiplying two elements gives
+\[
+  g_{(a_1,b_1,c_1)}\,g_{(a_2,b_2,c_2)}
+  = \begin{pmatrix} 1 &amp; a_1+a_2 &amp; b_1+b_2+a_1 c_2 \\ 0 &amp; 1 &amp; c_1+c_2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.
+\]
+Thus $\phi_1 = a_1+a_2$, $\phi_2 = b_1+b_2+a_1 c_2$, $\phi_3 = c_1+c_2$. The identity is $(0,0,0)$. Solving $g_{(a,b,c)}\,g_{(\psi_1,\psi_2,\psi_3)} = I$ gives the inverse:
+\[
+  \psi_1(a,b,c) = -a, \qquad \psi_2(a,b,c) = ac - b, \qquad \psi_3(a,b,c) = -c.
+\]
+All component functions are polynomials (hence analytic). <strong>HW:</strong> Check associativity.</div>
+        </section><section id="lie-group-of-transformations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.3</span> <span class="sec-title">Lie Group of Transformations</span><a class="sec-link" href="#lie-group-of-transformations" aria-label="Link to this section">#</a></h3>
+          <p>Let $(S,\phi,\psi)$ be an $r$-parameter Lie group acting on a geometric space/manifold $G$ via $T_{(\alpha^1,\dots,\alpha^r)} : G \to G$ such that:</p>
+<ol class="note-list"><li>$T_{(\alpha^1,\dots,\alpha^r)} : G \to G$ is bijective.</li><li>$T_{(\alpha^{10},\dots,\alpha^{r0})} : G \to G$ is the identity transformation.</li><li>$T_{(\psi^1(\tilde{\alpha}),\dots,\psi^r(\tilde{\alpha}))} = T^{-1}_{(\alpha^1,\dots,\alpha^r)}$.</li></ol>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig14.svg" alt="Figure 14 in Differential Geometry Manifold Theory" width="383" height="118" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Example (1D Affine Group $x \mapsto ax+b$).</strong> For $x \to x^* = T_{(a,b)}x = ax+b$ and $x^* \to x^{**} = T_{(c,d)}x^* = cx^*+d = (ac)x + (bc+d)$:
+
+
+<ul class="note-list"><li>Composition: $\phi_1(a,b,c,d) = ac$, $\phi_2(a,b,c,d) = bc+d$.</li><li>Identity: $(a,b) = (1,0)$.</li><li>Inverse: $ac=1$, $bc+d=0 \implies \psi_1(a,b) = \frac{1}{a}$ ($a\ne 0$), $\psi_2(a,b) = -\frac{b}{a}$.</li></ul>
+
+
+Hence $S = \{(a,b) \in \mathbb{R}^2 : a \ne 0\}$ is a Lie group acting on $G = \mathbb{R}$.</div>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig15.svg" alt="Figure 15 in Differential Geometry Manifold Theory" width="333" height="92" loading="lazy" decoding="async"></figure></section><section id="infinitesimal-form-and-infinitesimal-generators" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.4</span> <span class="sec-title">Infinitesimal Form and Infinitesimal Generators</span><a class="sec-link" href="#infinitesimal-form-and-infinitesimal-generators" aria-label="Link to this section">#</a></h3>
+          <p>Around the identity $(1,0)$, $T_{(1+\delta a, \delta b)}x = x + \delta a\,x + \delta b$. For the one-parameter subgroup $x^* = T_{(1+\delta a, 0)}x = x + \xi(x)\,\delta a$ with $\xi(x)=x$, the <em>infinitesimal generator</em> is
+\[
+  \hat{X} = \xi(x)\frac{\partial}{\partial x}.
+\]
+The finite transformation is recovered by solving the ODE:
+\[
+  \frac{dx^*}{d\varepsilon} = \xi(x^*), \qquad x^*\big|_{\varepsilon=\text{Id}} = x.
+\]
+For $x^* = e^\varepsilon x + b$ (with identity $\varepsilon=0, b=0$):
+\[
+  \xi_\varepsilon = \left.\frac{\partial x^*}{\partial\varepsilon}\right|_{0,0} = x \implies \hat{X}_\varepsilon = x\frac{\partial}{\partial x},
+  \qquad
+  \xi_b = \left.\frac{\partial x^*}{\partial b}\right|_{0,0} = 1 \implies \hat{X}_b = \frac{\partial}{\partial x}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig16.svg" alt="Figure 16 in Differential Geometry Manifold Theory" width="498" height="88" loading="lazy" decoding="async"></figure><div class="thm-box thm-homework"><strong>Homework (pp. 40–41).</strong> 
+For the 3-parameter transformation $x^{1*} = e^{\varepsilon_1}x^1 + \varepsilon_2$, $x^{2*} = e^{2\varepsilon_1}x^2 + \varepsilon_3$:
+(1) Prove this is a Lie group of transformations.
+(2) Find its infinitesimal form.
+(3) Obtain the infinitesimal generators $\hat{X}_1, \hat{X}_2, \hat{X}_3$ corresponding to $\varepsilon_1, \varepsilon_2, \varepsilon_3$.
+</div>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig17.svg" alt="Figure 17 in Differential Geometry Manifold Theory" width="247" height="70" loading="lazy" decoding="async"></figure><p>In general, for an $r$-parameter group,
+\[
+  \xi^i(\tilde{x}) = \left.\frac{\partial x^{i*}}{\partial\varepsilon}\right|_{\varepsilon=0}, \qquad
+  \hat{X} = \sum_{i=1}^n \xi^i(\tilde{x})\frac{\partial}{\partial x^i}, \qquad
+  \frac{dx^{i*}}{d\varepsilon} = \xi^i(x^{1*},\dots,x^{n*}),\; x^{i*}(0)=x^i.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 42):</span>The exercise writes $\frac{dx^{2*}}{d\varepsilon} = 2x^{1*}$; the intended ODE matching $x^2 = e^{2\varepsilon}x^2$ is $\frac{dx^{2*}}{d\varepsilon} = 2x^{2*}$.</p>
+        </section><section id="lie-algebra-and-structure-constants" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">10.5</span> <span class="sec-title">Lie Algebra and Structure Constants</span><a class="sec-link" href="#lie-algebra-and-structure-constants" aria-label="Link to this section">#</a></h3>
+          <p>The linear span of the infinitesimal generators of an $r$-parameter Lie group of transformations is an $r$-dimensional vector space $\mathfrak{g}_r$. Equipped with the bilinear bracket $[\,,\,] : \mathfrak{g}_r \times \mathfrak{g}_r \to \mathfrak{g}_r$ satisfying:</p>
+<ol class="note-list"><li><strong>Bilinearity</strong>,</li><li><strong>Anti-commutativity:</strong> $[X,Y] = -[Y,X]$ for all $X,Y \in \mathfrak{g}_r$,</li><li><strong>Jacobi identity:</strong> $[X,[Y,Z]] + [Y,[Z,X]] + [Z,[X,Y]] = 0$,</li></ol>
+<p>it forms a <em>Lie algebra</em>. For $\hat{X}_i = \xi_i^k(\tilde{x})\frac{\partial}{\partial x^k}$ and $\hat{X}_j = \xi_j^k(\tilde{x})\frac{\partial}{\partial x^k}$,
+\[
+  [\hat{X}_i, \hat{X}_j](f) = \hat{X}_i\bigl[\hat{X}_j(f)\bigr] - \hat{X}_j\bigl[\hat{X}_i(f)\bigr]
+  = \bigl(\hat{X}_i(\xi_j^r) - \hat{X}_j(\xi_i^r)\bigr)\frac{\partial f}{\partial x^r}
+  = \sum_k C_{ij}^k \hat{X}_k(f),
+\]
+where $C_{ij}^k$ are the <em>structure constants</em> of the Lie algebra (<em>Lie's Third Fundamental Theorem</em>).</p>
+<p>For the 3-parameter example $\hat{X}_1 = x^1\frac{\partial}{\partial x^1} + 2x^2\frac{\partial}{\partial x^2}$, $\hat{X}_2 = \frac{\partial}{\partial x^1}$, $\hat{X}_3 = \frac{\partial}{\partial x^2}$, we get $[\hat{X}_1,\hat{X}_2] = -\hat{X}_2$, $[\hat{X}_1,\hat{X}_3] = -2\hat{X}_3$ (note: table below reproduces p. 43 verbatim), $[\hat{X}_2,\hat{X}_3] = 0$:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$[\,,\,]$</th><th>$\hat{X}_1$</th><th>$\hat{X}_2$</th><th>$\hat{X}_3$</th></tr><tr><td>$\hat{X}_1$</td><td>$0$</td><td>$-1$</td><td>$0$</td></tr><tr><td>$\hat{X}_2$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr><tr><td>$\hat{X}_3$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> Clerical Note (p. 43):</span>In the notes, the table lists $-1, 1$ in the $(1,2),(2,1)$ entries as coefficients of $\hat{X}_2$, and omits the $\partial/\partial x^2$ contribution to $[\hat{X}_1,\hat{X}_3] = -2\hat{X}_3$.</p>
+        </section><section id="vector-and-tensor-bundles" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">11</span> <span class="sec-title">Vector and Tensor Bundles</span><a class="sec-link" href="#vector-and-tensor-bundles" aria-label="Link to this section">#</a></h2>
+          <p> <em>Lecture Date: 11/04/2025</em></p>
+<p>Let $E$ and $M$ be manifolds, $Y$ a vector space (or tensor space), and $\pi : E \to M$ a smooth projection map.</p>
+<figure class="note-fig"><img src="/notes/svg/differential-geometry-manifold-theory-dgmt1-mmc41-msc-sem-iv_fig18.svg" alt="Figure 18 in Differential Geometry Manifold Theory" width="305" height="99" loading="lazy" decoding="async"></figure><ul class="note-list"><li>$E$ is called the <em>total space</em> or <em>bundle space</em>.</li><li>$M$ is called the <em>base space</em>.</li><li>$\pi : E \to M$ is called the <em>bundle projection</em>.</li><li>$Y$ is called the <em>fiber space</em>, with $\pi^{-1}(p) \cong Y$ for each $p \in M$.</li><li><strong>Local trivialization:</strong> For every chart domain $U \subset M$ containing $p$, $\pi^{-1}(U) \cong U \times Y$ locally (and similarly $\pi^{-1}(V) \cong V \times Y$).</li><li>If $Y$ is a vector space, $(E, M, Y, \pi)$ is a <em>vector bundle</em>; if $Y$ is a tensor space, $(E, M, Y, \pi)$ is a <em>tensor bundle</em>.</li></ul>
+        </section><section id="section-of-a-bundle" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">11.1</span> <span class="sec-title">Section of a Bundle</span><a class="sec-link" href="#section-of-a-bundle" aria-label="Link to this section">#</a></h3>
+          <p>A <em>section</em> $s : M \to E$ assigns to each $p \in M$ a particular element $s(p) \in \pi^{-1}(p) \cong Y$ such that
+\[
+  \pi \circ s = \mathrm{id}_M.
+\]
+For $p, q \in U$, $\pi^{-1}(p) \to (p,Y)$ and $\pi^{-1}(q) \to (q,Y)$ pick out elements $s(p), s(q) \in Y$ smoothly.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

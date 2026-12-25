@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Clustering, Dimension Reduction and Metrics (Note 3) · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Clustering, Dimension Reduction and Metrics (Note 3): typed notes for Visva-Bharati B.Sc. NEP · Semester II, with maths and figures. Covers Clustering, K-Means Clustering, The K-Means, Choosing k, Limitations, Other Clustering Algorithms.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/sec02a-note3-clustering-dimred-metrics/">
+<meta property="og:title" content="Clustering, Dimension Reduction and Metrics (Note 3) · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Clustering, Dimension Reduction and Metrics (Note 3): typed notes for Visva-Bharati B.Sc. NEP · Semester II, with maths and figures. Covers Clustering, K-Means Clustering, The K-Means, Choosing k, Limitations, Other Clustering Algorithms.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/sec02a-note3-clustering-dimred-metrics/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clustering, Dimension Reduction and Metrics (Note 3) · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Clustering, Dimension Reduction and Metrics (Note 3)", "url": "https://vbmath.pages.dev/notes/sec02a-note3-clustering-dimred-metrics/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Programming", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="sec02a-note3-clustering-dimred-metrics">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=2">B.Sc. NEP · Semester II</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(14)</span></summary><ol><li class="toc-l2"><a href="#clustering"><span class="toc-num">1</span><span>Clustering</span></a></li><li class="toc-l3"><a href="#k-means-clustering"><span class="toc-num">1.1</span><span>K-Means Clustering</span></a></li><li class="toc-l3"><a href="#the-k-means"><span class="toc-num">1.2</span><span>The K-Means</span></a></li><li class="toc-l3"><a href="#choosing-texorpdfstring-k"><span class="toc-num">1.3</span><span>Choosing $k$</span></a></li><li class="toc-l3"><a href="#limitations"><span class="toc-num">1.4</span><span>Limitations</span></a></li><li class="toc-l3"><a href="#other-clustering-algorithms"><span class="toc-num">1.5</span><span>Other Clustering Algorithms</span></a></li><li class="toc-l2"><a href="#dimensionality-reduction"><span class="toc-num">2</span><span>Dimensionality Reduction</span></a></li><li class="toc-l3"><a href="#principal-component-analysis-pca"><span class="toc-num">2.1</span><span>Principal Component Analysis (PCA)</span></a></li><li class="toc-l3"><a href="#variance-ratio"><span class="toc-num">2.2</span><span>Variance Ratio</span></a></li><li class="toc-l3"><a href="#t-sne"><span class="toc-num">2.3</span><span>t-SNE</span></a></li><li class="toc-l3"><a href="#umap"><span class="toc-num">2.4</span><span>UMAP</span></a></li><li class="toc-l2"><a href="#evaluation-metrics"><span class="toc-num">3</span><span>Evaluation Metrics</span></a></li><li class="toc-l3"><a href="#the-confusion-matrix"><span class="toc-num">3.1</span><span>The Confusion Matrix</span></a></li><li class="toc-l3"><a href="#metrics-for-regression"><span class="toc-num">3.2</span><span>Metrics for Regression</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. NEP · Semester II · Programming</div>
+<h1>Clustering, Dimension Reduction and Metrics (Note 3)</h1>
+<p class="note-meta">14 sections · 2 figures · about 18 min read</p>
+<div class="note-tools"><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+
+</header>
+<div class="note-body">
+<section id="clustering" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Clustering</span><a class="sec-link" href="#clustering" aria-label="Link to this section">#</a></h2>
+          <p> Clustering, Dimensionality Reduction and<br> Evaluation Metrics 
+  
+   Note No: SEC02A_Note3 
+  
+   Department of Mathematics, Visva-Bharati, Santiniketan </p><p>Imagine a biology researcher studying a group of birds. He measures features like wing length, beak depth, beak width, and tail length for 500 birds. He does not know how many species are present. When he applies a clustering method to this data, it reveals a few clear groups, each with different measurement patterns. These groups may correspond to different species. He can then compare these groups with known species descriptions. If one group does not match any known species, it may point to a new or previously unrecognized species. This kind of analysis has been used in studies of Darwin's finches, where differences in physical features helped scientists understand how populations evolved differently on separate islands.</p>
+<p>Clustering is a type of unsupervised learning where data points are grouped so that points in the same group (cluster) are more similar to each other than to those in other groups. Unlike classification, there are no labels given beforehand. The groups are discovered directly from the data. Clustering is used whenever the motivation is to</p>
+<ul class="note-list"><li>Understand the natural structure of a dataset</li><li>Compress or summarize data</li><li>Detect anomalies (points that do not fit any cluster)</li><li>Preprocess data before applying supervised learning</li><li>Discover customer segments, gene expression patterns, topic structures in text</li></ul>
+        </section><section id="k-means-clustering" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">K-Means Clustering</span><a class="sec-link" href="#k-means-clustering" aria-label="Link to this section">#</a></h3>
+          <p>K-Means is the most widely used and most intuitive clustering algorithm. Its goal is to partition $n$ data points into $k$ clusters, where each point belongs to the cluster with the nearest centroid (center point). The K-Means algorithm is elegantly simple and the algorithm is</p>
+<ul class="note-list"><li>Choose $k$ initial centroids and is often done randomly by selecting $k$ data points.</li><li>Assign each data point to the nearest centroid. Each point's cluster is determined by which centroid it is closest to.</li><li>Recompute each centroid as the mean of all points assigned to it.</li><li>Repeat steps 2 and 3 until the assignments stop changing (convergence).</li></ul>
+<p>The algorithm is guaranteed to converge, but it might converge to a local minimum rather than the global minimum. The final result depends on the initial centroid placement.</p>
+<div class="thm-box thm-notebox"><strong>Note.</strong> 
+Run K-Means multiple times with different random initializations and keep the solution with the lowest total within-cluster variance (the sum of squared distances from each point to its cluster centroid). This reduces the risk of a bad local minimum. The scikit-learn module in Python does this automatically with the parameter <code>n_init</code>.
+</div>
+        </section><section id="the-k-means" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">The K-Means</span><a class="sec-link" href="#the-k-means" aria-label="Link to this section">#</a></h3>
+          <p>A smarter initialization strategy called K-Means++, proposed by Arthur and Vassilvitskii in 2007, significantly improves results. Instead of choosing initial centroids uniformly at random, K-Means++ chooses them with a probability proportional to their squared distance from the already-chosen centroids. This ensures the initial centroids are spread out across the data, dramatically improving convergence and final quality.</p>
+<div class="thm-box thm-histbox"><strong>History.</strong> 
+K-Means was independently invented at least four times by Hugo Steinhaus in 1957, by Stuart Lloyd in 1957 (published in 1982), by E.W. Forgy in 1965, and by James MacQueen in 1967. MacQueen's 1967 paper is the one that popularized the name ‘k-means’.
+</div>
+        </section><section id="choosing-texorpdfstring-k" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Choosing $k$</span><a class="sec-link" href="#choosing-texorpdfstring-k" aria-label="Link to this section">#</a></h3>
+          <p>k</p>
+<p>The single hardest problem in clustering is choosing $k$, the number of clusters. Unlike supervised learning, clustering does not have labeled data to check performance. And thus, evaluation is less direct and often relies on measures of how well the groups are formed. One of the widely used technique is the Elbow method. It works by plotting the within-cluster sum of squares (WCSS) as a function of $k$. WCSS measures the total variance within all clusters. As $k$ increases, WCSS always decreases as more clusters corresponds to less variation within each cluster. However, after a certain point, the rate of decrease slows down at some point. The <em>elbow</em> in this plot is where the rate of decrease changes dramatically suggesting the optimal $k$.</p>
+<p>Another technique is to use the Silhouette Score. The silhouette score measures how well each point fits within its assigned cluster compared to other clusters. For each point, it computes:</p>
+<ul class="note-list"><li>$a$– The average distance from the point to all other points in its cluster (cohesion).</li><li>$b$– The average distance from the point to all points in the nearest neighboring cluster (separation).</li><li>Silhouette score for one point using the formula $\mathcal{S} = \dfrac{(b - a)}{\max(a, b)}$.</li></ul>
+<p>The value of $\mathcal{S}$ varies from $-1$ to $1$. A value close to $1$ means the point fits well within its cluster and is far from other clusters. A value close to $0$ means the point lies near the boundary between clusters. A negative value suggests the point may have been placed in the wrong cluster. The average silhouette score over all points gives an overall measure of clustering quality. By checking this score for different values of ($k$), a good choice of ($k$) is the one that gives the highest average score.</p>
+        </section><section id="limitations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Limitations</span><a class="sec-link" href="#limitations" aria-label="Link to this section">#</a></h3>
+          <p>K-Means is powerful but has well-known limitations:</p>
+<ul class="note-list"><li>K-Means groups points by minimizing their distance to cluster centers. Because of this, it works best when clusters are roughly round in shape. It does not perform well for stretched, ring-shaped, or other complex cluster shapes.</li><li>A few extreme points can pull the cluster centers away from the centroids. Methods like K-Medoids, which use medians instead of means, are more robust.</li><li>The number of clusters must be specified in advance.</li><li>The result can change between runs because the starting points are chosen randomly, unless a fixed random seed is used.</li></ul>
+        </section><section id="other-clustering-algorithms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Other Clustering Algorithms</span><a class="sec-link" href="#other-clustering-algorithms" aria-label="Link to this section">#</a></h3>
+          <p>Some other clustering algorithms are</p>
+<ul class="note-list"><li>DBSCAN (Density-Based Spatial Clustering of Applications with Noise) which groups together points that are closely packed (high density) and marks outlier points<span class="ednote"><span class="ednote-lbl">Note:</span> Outlier points are data points that are very different from the rest of the data. They lie far away from the main groups or patterns and do not fit well into any cluster.</span> in low-density regions as noise. Does not require specifying $k$ in advance and can find clusters of arbitrary shapes. Great for geospatial data.
+
+  <div class="thm-box thm-examplebox"><strong>Example.</strong> 
+  In a city map with GPS data of user locations, DBSCAN would naturally cluster users around dense areas like shopping malls, train stations, and parks, without requiring to specify how many such areas there are. Points in sparse areas (highways, industrial zones) would be labeled as noise.
+  </div></li><li>Hierarchical Clustering builds a tree (dendrogram) of clusters, either top-down (divisive) or bottom-up (agglomerative). The tree can be cut at any level to get any number of clusters. This method is particularly useful when we want to see the hierarchical structure of the data (e.g., similar products grouped into categories, which are grouped into departments).</li><li>Gaussian Mixture Models (GMM) assumes the data was generated from a mixture of Gaussian distributions. This method is more flexible than K-Means because clusters can be elliptical not just spherical and can overlap with probabilistic membership.</li></ul>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+For an excellent in-depth treatment of clustering algorithms, see Chapter 9 of ‘Pattern Recognition and Machine Learning’ by Christopher Bishop (2006). It is a beautiful textbook for ML and is available free as a PDF.
+</div>
+        </section><section id="dimensionality-reduction" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Dimensionality Reduction</span><a class="sec-link" href="#dimensionality-reduction" aria-label="Link to this section">#</a></h2>
+          <p>As the number of features (dimensions) in the data increases, the data becomes increasingly sparse. Algorithms that rely on distance (like KNN) break down because in high dimensions, all points become roughly equally distant from each other. The neighborhood concept loses its meaning. To understand why, consider this thought experiment. In 1 dimension, suppose you have sampled 10 points uniformly between 0 and 1, so by simple mathematics the average gap between points is 0.1. In 2 dimensions with the same 10 points, your average area per point is 0.1 (same density - the unit square). But in 100 dimensions (a unit hypercube), 10 points are vanishingly sparse. The volume of a 100-dimensional unit hypercube is enormous, and 10 points barely scratch its surface. More concretely, in 2 dimensions you might need around 100 data points to get reasonable coverage of the space. But in 10 dimensions, the number of required points grows extremely fast, roughly like $100^5 = 10$ billion. In 100 dimensions, the data requirements become astronomical. This is the curse of dimensionality. And, this issue appears in real applications all the time. In genomics, a single patient can have measurements for more than 20,000 genes, but most studies only have a few hundred or a few thousand patients. This makes the data extremely high-dimensional and sparse, and standard machine learning methods often struggle unless dimensionality reduction techniques are used. We next move into discovering elegant mathematical techniques that find the hidden structure in high-dimensional data by projecting it into lower dimensions without losing what actually matters.</p>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note3-clustering-dimred-metrics_fig1.svg" alt="Dimensionality reduction schematic: a curved 3D point cloud (Swiss roll) is unrolled onto a 2D representation and further mapped onto a 1D line while preserving" width="562" height="194" loading="lazy" decoding="async"><figcaption>Dimensionality reduction schematic: a curved 3D point cloud (Swiss roll) is unrolled onto a 2D representation and further mapped onto a 1D line while preserving neighborhood order.</figcaption></figure>
+        </section><section id="principal-component-analysis-pca" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Principal Component Analysis (PCA)</span><a class="sec-link" href="#principal-component-analysis-pca" aria-label="Link to this section">#</a></h3>
+          <p>PCA is the most widely used dimensionality reduction technique. It finds a new set of axes called principal components that capture the maximum variation in the data. The first principal component points in the direction where the data varies the most. The second principal component points in the direction of the next highest variation, and it is always perpendicular to the first. This continues for all remaining components, each one orthogonal to the previous ones.</p>
+<h4 class="note-h4">The Intuition Behind PCA</h4>
+<p>Imagine the data as a cloud of points in 3D space shaped like a very thin cake. Most of the variation lies along two directions (within the flat surface), while the third direction (the thickness) has very little variation. PCA identifies the two main directions that capture most of the variation and projects the data onto them. This allows the data to be represented in 2D instead of 3D with very little loss of information, since the discarded direction mainly contains negligible variation.</p>
+<h4 class="note-h4">Mathematics behind PCA</h4>
+<p>PCA is based on an operation called eigen decomposition of the covariance matrix of the data. The eigenvectors of the covariance matrix are the principal components (the new axes). The corresponding eigenvalues depict how much variance is captured by each component. To apply PCA, the algorithm is</p>
+<ul class="note-list"><li>Standardize the features (subtract mean, divide by standard deviation).</li><li>Compute the covariance matrix.</li><li>Find the eigenvectors and eigenvalues of the covariance matrix and sort eigenvectors by decreasing eigenvalue (most important component first).</li><li>Project the data onto the top $k$ eigenvectors to get the reduced representation.</li></ul>
+        </section><section id="variance-ratio" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Variance Ratio</span><a class="sec-link" href="#variance-ratio" aria-label="Link to this section">#</a></h3>
+          <p>After running PCA, it is important to know how much information we lost by reducing to $k$ components. The explained variance ratio tells how much of the total variation in the data is captured by each principal component. To understand this we take an example of a dataset with 50 features for face recognition and run PCA on it. The first component explains 38% of variance, the second 21%, the third 9%, and so on. After 20 components, 95% of the total variance have been explained. This means each face can be represented using just 20 numbers instead of thousands of pixel values, with only about 5% loss of information. This also makes later computations much faster and more efficient. A common approach is to choose $k$ such that the cumulative explained variance reaches 95% or 99%, instead of fixing $k$ directly.</p>
+<h4 class="note-h4">Applications of PCA</h4>
+<ul class="note-list"><li>One of the most well-known applications of PCA is in facial images, where it produces what are called <em>eigenfaces</em>. These are the main patterns of variation in facial appearance. Any face can then be represented as a combination of these eigenfaces, each with a different weight. This idea was widely used in early face recognition systems in the 1990s.</li><li>Project data into a lower-dimensional space that captures the main signal, then reconstruct it back. The discarded low-variance components mostly contain noise, so the reconstructed data becomes smoother.</li><li>Reduce high-dimensional data to 2 or 3 dimensions for visualization. This allows structure present in hundreds of dimensions to be observed through projections onto the top principal components.</li><li>Use PCA as a preprocessing step to remove correlations between features and reduce dimensionality before applying other machine learning models. Uncorrelated components often improve the performance of models like logistic regression.</li></ul>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+The original ‘Eigenfaces’ paper by Turk and Pentland (1991), ‘Eigenfaces for Recognition’, is a very interesting paper to read. It is one of the most important early works in computer vision and presents how a simple mathematical idea like PCA can be used to build a real working face recognition system.
+</div>
+        </section><section id="t-sne" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">t-SNE</span><a class="sec-link" href="#t-sne" aria-label="Link to this section">#</a></h3>
+          <p>PCA is useful in many cases, but it has an important limitation that it is a linear method. It can only find straight-line projections in the data. If the true structure of the data lies on a curved space (manifold) in high-dimensional space, PCA may not represent it well. t-SNE (t-distributed Stochastic Neighbor Embedding) is a non-linear dimensionality reduction technique specifically designed for visualization. It tries to represent high-dimensional points on a 2D map such that points that were close together in high-dimensional space remain close together in 2D.</p>
+<p>Imagine you have images of handwritten digits (0-9), each represented as a 784-dimensional feature vector ($28 \times 28$ pixels). Reducing to 2D with PCA gives a somewhat blurry picture. Reducing to 2D with t-SNE produces a striking visualization: the 10 digit classes form 10 distinct, well-separated clusters in 2D, with each cluster showing the smooth variations within that digit class (different handwriting styles). This makes the structure of the data visually obvious.</p>
+<div class="thm-box thm-insightbox"><strong>Insight.</strong> 
+t-SNE is only for visualization, not for preprocessing before other ML models. The 2D coordinates produced by t-SNE are not meaningful in isolation. Only the relative distances between nearby points are useful. Also, t-SNE is stochastic, so different runs can give different results, and it can be slow &amp; computationally expensive for large datasets.
+</div>
+        </section><section id="umap" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">UMAP</span><a class="sec-link" href="#umap" aria-label="Link to this section">#</a></h3>
+          <p>UMAP (Uniform Manifold Approximation and Projection), developed in 2018, has largely replaced t-SNE in many applications. It is faster, scales to larger datasets, preserves global structure better, and produces more stable results. It is now the standard tool for visualizing high-dimensional data in genomics, single-cell biology, and computer vision.</p>
+        </section><section id="evaluation-metrics" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Evaluation Metrics</span><a class="sec-link" href="#evaluation-metrics" aria-label="Link to this section">#</a></h2>
+          <p>The most natural question to begin with is why do we need evaluation metrics at all? Let us understand that first. Imagine a model that predicts whether a patient has cancer. The dataset has 990 patients without cancer and 10 with cancer. A model that simply always predicts ‘no cancer’ would be correct 99% of the time. Impressive accuracy! But catastrophically useless. All 10 cancer patients would be missed. This example illustrates why accuracy alone is insufficient as an evaluation metric, especially when classes are imbalanced (different classes have very different frequencies). We require a richer set of metrics to truly understand model performance.</p>
+        </section><section id="the-confusion-matrix" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">The Confusion Matrix</span><a class="sec-link" href="#the-confusion-matrix" aria-label="Link to this section">#</a></h3>
+          <p>For a binary assessment problems, all possible outcomes can be organized in a 2x2 table called the confusion matrix.</p>
+<figure class="note-fig"><img src="/notes/svg/sec02a-note3-clustering-dimred-metrics_fig2.svg" alt="Confusion matrix" width="711" height="306" loading="lazy" decoding="async"><figcaption>Confusion matrix</figcaption></figure>
+
+<p>Let's try to understand figure (§3.1.) with an example. Consider a spam classifier</p>
+<ul class="note-list"><li>True Positive (TP): The email IS spam, and the model correctly predicted spam. Good outcome.</li><li>True Negative (TN): The email is NOT spam, and the model correctly predicted not spam. Good outcome.</li><li>False Positive (FP): The email is NOT spam, but the model incorrectly predicted spam. A legitimate email was filtered as spam. Also called a Type I error.</li><li>False Negative (FN): The email IS spam, but the model incorrectly predicted not spam. A spam email got through. Also called a Type II error.</li></ul>
+<p>A spam filter evaluated on 1000 emails (200 spam, 800 legitimate): $\mathrm{TP} = 180$ (correctly flagged spam), $\mathrm{TN} = 790$ (correctly passed legitimate), $\mathrm{FP} = 10$ (legitimate emails wrongly flagged), $\mathrm{FN} = 20$ (spam emails that slipped through). This $2 \times 2$ table tells us everything we need to know about the classifier's behavior.</p>
+<h4 class="note-h4">Accuracy</h4>
+<p>Accuracy is the simplest evaluation metric. It measures the fraction of predictions that are correct out of all predictions made.
+\[\mathrm{Accuracy} = \frac{(TP + TN)}{(TP + TN + FP + FN)}\]
+For our spam filter problem, $\mathrm{Accuracy} = \frac{(180 + 790)}{1000} = \frac{970}{1000} = 97\%$. This may sound impressive, but there is a problem. If the model predicts “not spam” for every email, it would still achieve $800/1000 = 80\%$ accuracy. So even a very naive strategy can look good under accuracy alone. This shows that accuracy does not always capture the full picture.</p>
+<p><strong>When accuracy works well:</strong> It is appropriate when classes are roughly balanced and all types of errors have similar cost. For example, predicting a fair coin flip (heads or tails) is a case where accuracy is meaningful.</p>
+<p><strong>When accuracy fails:</strong> It becomes misleading when classes are highly imbalanced (such as disease detection or fraud detection), or when different types of mistakes have very different consequences.</p>
+<h4 class="note-h4">Precision</h4>
+<p>Precision answers the question when the model predicts a positive result, how often is that prediction actually correct?
+\[\mathrm{Precision} = \frac{TP}{(TP + FP)}.\]
+For the spam filter problem, $\mathrm{Precision} = \frac{180}{(180 + 10)} = \frac{180}{190} = 94.7\%$. High precision means that when the model predicts something as positive, it is usually correct. In other words, it rarely makes false alarms. Precision is particularly important when it matters most in situations where false positives are costly. For example, in legal decisions (such as predicting guilt), high precision is important to avoid wrongly accusing innocent people. In spam filtering, high precision ensures that important emails are not mistakenly marked as spam.</p>
+<h4 class="note-h4">Recall (Sensitivity)</h4>
+<p>Recall measures how many of the actual positive cases are correctly identified by the model.
+\[\mathrm{Recall} = \frac{TP}{(TP + FN)}.\]
+For the spam filter problem, we calculate $\mathrm{Recall} = \frac{180}{(180 + 20)} = \frac{180}{200} = 90\%$. High recall means the model identifies most of the actual positive cases. Very few positive cases are missed. Recall is particularly important when false negatives are costly. In cancer screening, high recall is crucial because missing a cancer case is much more serious than a false case, which can be checked later with further tests. In fraud detection, it is often better to flag some legitimate transactions for review than to miss actual fraud cases.</p>
+<div class="thm-box thm-histbox"><strong>History.</strong> 
+There is a fundamental tradeoff between precision and recall. If the model is made more aggressive in predicting positives (by lowering the decision threshold), it will catch more actual positive cases, so recall increases. However, it will also produce more false alarms, so precision decreases. If the model is made more conservative (by raising the threshold), it will make fewer positive predictions, so precision increases, but more true positive cases are missed, so recall decreases. This balance between precision and recall is known as the precision-recall tradeoff.
+</div>
+<h4 class="note-h4">F1 Score</h4>
+<p>The F1 score is the harmonic mean of precision and recall
+\[F1 = 2 \cdot \frac{(\mathrm{Precision} \cdot \mathrm{Recall})}{(\mathrm{Precision} + \mathrm{Recall})}.\]
+For our spam filter problem $F1 = 2 \cdot \frac{(0.947 \cdot 0.90)}{(0.947 + 0.90)} = 2 \cdot \frac{0.852}{1.847} = 0.923$. The F1 score becomes 0 if either precision or recall is 0, and it becomes 1 only when both are 1. It combines precision and recall into a single value, making it useful when both are equally important, especially in imbalanced datasets where accuracy can be misleading. The reason it uses the harmonic mean instead of the arithmetic mean is that the harmonic mean is strongly influenced by the smaller of the two values. For example, a model with $\mathrm{precision} = 0.99$ and $\mathrm{recall} = 0.01$ would have an arithmetic mean of $0.50$, which looks misleadingly good. In contrast, the F1 score (harmonic mean) is about $0.02$, correctly showing that the model performs poorly overall.</p>
+<div class="thm-box thm-examplebox"><strong>Example.</strong> 
+A model detects fraudulent credit card transactions. It has $\mathrm{precision} = 0.95$ (95% of flagged transactions are actually fraud) and $\mathrm{recall} = 0.60$ (it catches 60% of all fraud). $F1 = 2 \cdot \frac{(0.95 \cdot 0.60)}{(0.95 + 0.60)} = 2 \cdot \frac{0.57}{1.55} = 0.736$. This shows that the model is reasonably good overall, but the low recall is a concern. Around 40% of fraud cases are still being missed, which is a serious issue in practice.
+</div>
+<h4 class="note-h4">Specificity and False Positive Rate</h4>
+<p>What fraction of actual negative cases did the model correctly identify as negative? Specificity measures how well it identifies negative cases and in contrast Recall measures how well the model identifies positive cases
+\[\mathrm{Specificity\ (True\ Negative\ Rate)} = \frac{TN}{(TN + FP)}.\]
+How often does the model raise a false alarm, meaning it predicts positive when the actual case is negative?
+\[\mathrm{False\ Positive\ Rate} = \frac{FP}{(FP + TN)} = 1 - \mathrm{Specificity}.\]</p>
+        </section><section id="metrics-for-regression" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Metrics for Regression</span><a class="sec-link" href="#metrics-for-regression" aria-label="Link to this section">#</a></h3>
+          <p>So far we have focused on classification metrics. For regression (predicting continuous values), the key metrics are:</p>
+<p><strong>Mean Squared Error (MSE)</strong> is the average of the squared differences between the actual values and the predicted values. It gives higher penalty to large errors, since the differences are squared. The result is measured in squared units of the original output.
+\[\mathrm{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2\]</p>
+<p><strong>Root Mean Squared Error (RMSE)</strong> is the square root of the Mean Squared Error (MSE). It brings the error back to the same units as the original output, which makes it easier to interpret.
+\[\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}.\]</p>
+<p><strong>Mean Absolute Error (MAE)</strong> is the average of the absolute differences between the actual and predicted values. It is less sensitive to outliers compared to RMSE because it does not square the errors.
+\[\mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i|\]</p>
+<p><strong>Coefficient of Determination ($R^2$)</strong> measures how much of the variation in the output is explained by the model. It is one of the most intuitive regression metrics because it answers what fraction of the variation in the target variable is captured by the model.
+\[R^2 = 1 - (SS_{\mathrm{Residual}} / SS_{\mathrm{Total}})\]
+where $SS_{\mathrm{Residual}} = \sum_{i=1}^{n}((y_i - \hat{y}_i)^2)$ is the sum of squared residuals (prediction errors) and $SS_{\mathrm{Total}} = \sum_{i=1}^{n}((y_i - \bar{y})^2)$ is the total variance in the output (how different the $y$ values are from each other). A score of $R^2 = 1$ means the model perfectly predicts the output, with zero residual error. $R^2 = 0$ means the model is no better than simply predicting the mean value of $y$ for every input. If $R^2 &lt; 0$, it means the model performs worse than the mean predictor, which can happen when a poorly fitted model is evaluated on a test set.</p>
+<div class="thm-box thm-examplebox"><strong>Example.</strong> 
+A model predicting house prices has $R^2 = 0.87$. This means the model explains 87% of the variation in house prices across the test set. The remaining 13% of variation is due to factors not captured by the model.
+</div>
+<p>$R^2$ is widely reported in science and business as a measure of how well a regression model fits the data. However, $R^2$ has important limitations. A high $R^2$ does not necessarily mean the model makes small prediction errors in absolute terms. Also, $R^2$ never decreases when new features are added, even if those features are not useful. Because of this, <strong>adjusted $R^2$</strong> is often used instead as it penalizes unnecessary features and gives a more reliable measure of model quality.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

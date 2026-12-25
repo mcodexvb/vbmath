@@ -1,0 +1,377 @@
+<section id="logical-and-relational-expressions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Logical and Relational Expressions</span><a class="sec-link" href="#logical-and-relational-expressions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Example (Evaluating Logical Expressions).</strong> Assume <code>I</code> and <code>J</code> are integer variables with values $-5$ and $8$ respectively, and <code>A</code>, <code>B</code>, <code>C</code> are real variables with values $-3.56$, $10.0$, and $44.7$ respectively. Find the value of each expression:
+
+
+<ol class="note-list"><li><code>2*ABS(I).LE.8</code>
+  \[
+  = 2*5\text{ \texttt{.LE.} }8 = 10\text{ \texttt{.LE.} }8 = \texttt{.FALSE.}
+  \]</li><li><code>A*A.GT.SQRT(B)</code>
+  \[
+  = (-3.56)*(-3.56)\text{ \texttt{.GT.} }\text{\texttt{SQRT(10.0)}} = 12.6736\text{ \texttt{.GT.} }3.1623 = \texttt{.TRUE.}
+  \]</li><li><code>NINT(C).EQ.(6*J-3)</code> <br>
+  Recall: $\texttt{ANINT}(1.8) = 2.0$, $\texttt{NINT}(1.8) = 2$, and
+  \[
+  \texttt{NINT}(R) =
+  \begin{cases}
+  \texttt{INT}(R + 0.5), &amp; R \ge 0, \\
+  \texttt{INT}(R - 0.5), &amp; R &lt; 0.
+  \end{cases}
+  \]
+  Thus $\texttt{NINT(44.7).EQ.45} \implies 45\text{ \texttt{.EQ.} }45 = \texttt{.TRUE.}$</li><li><code>.NOT.((I.GT.J).OR.(A.LT.C)).EQV.((I.LE.J).AND.(A.GE.C))</code>
+  \[
+  = \texttt{.NOT.(F.OR.T).EQV.(T.AND.F)} = \texttt{.NOT.T.EQV.F} = \texttt{F.EQV.F} = \texttt{.TRUE.}
+  \]</li><li><code>.NOT.((I.GT.J).AND.(A.LT.C)).NEQV.((I.LE.J).OR.(A.GE.C))</code>
+  \[
+  = \texttt{.NOT.(F.AND.T).NEQV.(T.OR.F)} = \texttt{.NOT.F.NEQV.T} = \texttt{T.NEQV.T} = \texttt{.FALSE.}
+  \]</li></ol></div>
+<div class="thm-box"><strong>Example (Writing Logical Expressions).</strong> Write Fortran logical expressions for:
+
+
+<ol class="note-list"><li>$A$ is less than $6$ or greater than $10$:   <code>(A.LT.6).OR.(A.GT.10)</code></li><li>$A$ and $B$ are both positive:   <code>(A.GT.0).AND.(B.GT.0)</code></li><li>$-5 &lt; A &lt; 5$:   <code>(-5.LT.A).AND.(A.LT.5)</code></li></ol></div>
+<div class="thm-box"><strong>Example (Pointing Out Errors).</strong> Identify the errors in the following Fortran statements:
+
+
+<ol class="note-list"><li><code>Y = 2X + A</code>   $\to$ Multiplication operator <code>*</code> is missing (should be <code>2*X + A</code>).</li><li><code>3.4 = X - A</code>   $\to$ Left-hand side (<code>3.4</code>) is a constant, not a variable name (must be <code>variable = expression</code>).</li><li><code>SQRT(4.0) = 2.0</code>   $\to$ <code>SQRT(4.0)</code> is not a variable name.</li><li><code>SIN = SIN(X)*X**0.5</code>   $\to$ <code>SIN</code> is an intrinsic function name, not a variable name (or clashes with intrinsic <code>SIN(X)</code>).</li></ol></div>
+        </section><section id="arithmetic-complex-and-type-conversion-expressions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Arithmetic, Complex, and Type-Conversion Expressions</span><a class="sec-link" href="#arithmetic-complex-and-type-conversion-expressions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Example (Mixed-Mode and Complex Arithmetic).</strong> Given $A = 3.45$, $B = 6.29$, $C = 5.2 + 17.5i$, $D = 0.8 - 1.5i$, $I = 4$, $K = 2$, find the values stored in <code>F, G, M, N</code> (using Fortran implicit typing: <code>F, G</code> are <code>REAL</code>; <code>M, N</code> are <code>INTEGER</code>):
+
+
+<ol class="note-list"><li><code>F = A + B + C/I</code>:
+  \[
+  A + B + C/I = 3.45 + 6.29 + \frac{5.2 + 17.5i}{4} = 11.04 + 4.375i \implies \texttt{F = 11.04} \text{ (real part retained)}.
+  \]</li><li><code>G = (C + D)/K * B</code>:
+  \[
+  \frac{6.0 + 16.0i}{2}\times 6.29 = (3.0 + 8.0i)\times 6.29 = 18.87 + 50.32i \implies \texttt{G = 18.87}.
+  \]</li><li><code>M = REAL(C*D + B/K)</code>:
+  \[
+  C\cdot D + B/K = (5.2 + 17.5i)(0.8 - 1.5i) + 3.145 = (30.41 + 6.2i) + 3.145 = 33.555 + 6.2i.
+  \]
+  Thus <code>REAL(C*D + B/K) = 33.555</code> $\implies \texttt{M = 33}$ (truncated to integer).</li><li><code>N = REAL(A*I/B/K + B*C*D)</code>:
+  $$\begin{aligned}
+  A*I/B/K &amp;= (3.45\times 4)/6.29/2 = 13.8/6.29/2 \approx 2.194/2 = 1.097, \\
+  B*C*D &amp;= 6.29\times(30.41 + 6.2i) = 191.2789 + 38.998i.
+  \end{aligned}$$
+  Hence $\texttt{REAL}(A*I/B/K + B*C*D) = 192.3759 \implies \texttt{N = 192}$.</li></ol></div>
+<div class="thm-box"><strong>Example (Tracing Variable Values).</strong> Find the values of <code>A, B, C, D</code> after executing:
+
+
+<pre class="code-block"><code>      INTEGER A
+      REAL B
+      COMPLEX C
+      X = 5.0
+      Y = 3.0
+      Z = -2.0
+      X = X + Y
+      A = X
+      B = X**Y - X*Z
+      C = X + Y + Z
+      D = SQRT(X*X + Y*Y + Z*Z)</code></pre>
+
+
+<strong>Trace:</strong>
+
+
+<ul class="note-list"><li>$X = 5.0 + 3.0 = 8.0$,   $A = 8$.</li><li>$B = 8.0^{3.0} - 8.0(-2.0) = 512.0 + 16.0 = 528.0$.</li><li>$X + Y + Z = 8.0 + 3.0 - 2.0 = 9.0 \implies C = (9.0,\, 0.0) = 9.0 + 0.0i$.</li><li>$D = \sqrt{64.0 + 9.0 + 4.0} = \sqrt{77.0} \approx 8.774964$.</li></ul></div>
+        </section><section id="input-output-and-data-statements" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Input, Output, and DATA Statements</span><a class="sec-link" href="#input-output-and-data-statements" aria-label="Link to this section">#</a></h2>
+          <p><strong>Input Statements:</strong></p>
+<pre class="code-block"><code>      READ *, list_of_variables
+      READ (*,*) list_of_variables</code></pre>
+<p><strong>Output Statements:</strong></p>
+<pre class="code-block"><code>      PRINT *, list
+      WRITE (*,*) list</code></pre>
+<p><strong>DATA Statement:</strong></p>
+<pre class="code-block"><code>      DATA v1/value_list_1/, v2/value_list_2/, v3/value_list_3/</code></pre>
+<p><em>Example:</em></p>
+<pre class="code-block"><code>      COMPLEX A
+      DATA X, Y, A / 2*5.2, (3.1, 4.8) /</code></pre>
+<p>This initializes $X = 5.2$, $Y = 5.2$, and $A = (3.1,\, 4.8)$.</p>
+        </section><section id="introductory-fortran-77-programs" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Introductory Fortran 77 Programs</span><a class="sec-link" href="#introductory-fortran-77-programs" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Example (Roots of a Quadratic Equation (Real Roots)).</strong> <pre class="code-block"><code>      READ *, A, B, C
+      DISC = SQRT(B*B - 4*A*C)
+      DEN = 2.0*A
+      ROOT1 = (-B + DISC)/DEN
+      ROOT2 = (-B - DISC)/DEN
+      PRINT *, 'A=', A, 'B=', B, 'C=', C
+      PRINT *, 'ROOT1=', ROOT1, 'ROOT2=', ROOT2
+      STOP
+      END</code></pre></div>
+<div class="thm-box"><strong>Example (Decimal 13 to Binary Conversion).</strong> Repeated division by $2$: $13 \div 2 = 6$ rem $1$; $6 \div 2 = 3$ rem $0$; $3 \div 2 = 1$ rem $1$; $1 \div 2 = 0$ rem $1 \implies (13)_{10} = (1101)_2$.
+
+<strong>Method 1 (Integer Division):</strong>
+
+
+<pre class="code-block"><code>      INTEGER B0, B1, B2, B3
+      DATA N /13/
+      N1 = N/2
+      B0 = N - N1*2
+      N = N1
+      N1 = N/2
+      B1 = N - N1*2
+      N = N1
+      N1 = N/2
+      B2 = N - N1*2
+      N = N1
+      N1 = N/2
+      B3 = N - N1*2
+      PRINT *, B3, B2, B1, B0
+      STOP
+      END</code></pre>
+
+
+
+<strong>Method 2 (Using <code>MOD</code></strong> Function):
+
+
+<pre class="code-block"><code>      INTEGER B0, B1, B2, B3
+      N = 13
+      B0 = MOD(N, 2)
+      N = N/2
+      B1 = MOD(N, 2)
+      N = N/2
+      B2 = MOD(N, 2)
+      N = N/2
+      B3 = MOD(N, 2)
+      PRINT *, B3, B2, B1, B0
+      STOP
+      END</code></pre></div>
+<div class="thm-box"><strong>Example (System of Two Linear Equations with Complex Coefficients).</strong> Solve $A_1 x + B_1 y = C_1$, $A_2 x + B_2 y = C_2$ where $A_1 = 1+i$, $B_1 = 2-3i$, $C_1 = 3+6i$, $A_2 = 1-i$, $B_2 = -2+3i$, $C_2 = -3-6i$.
+
+Using $D = A_1 B_2 - A_2 B_1$:
+\[
+\begin{pmatrix} x \\ y \end{pmatrix} = \frac{1}{A_1 B_2 - A_2 B_1}\begin{pmatrix} B_2 &amp; -B_1 \\ -A_2 &amp; A_1 \end{pmatrix}\begin{pmatrix} C_1 \\ C_2 \end{pmatrix} \implies x = \frac{B_2 C_1 - B_1 C_2}{A_1 B_2 - A_2 B_1}, \quad y = \frac{A_1 C_2 - A_2 C_1}{A_1 B_2 - A_2 B_1}.
+\]
+
+
+<pre class="code-block"><code>      COMPLEX A1, A2, B1, B2, C1, C2, X, Y, D
+      READ *, A1, A2, B1, B2, C1, C2
+      D = A1*B2 - A2*B1
+      X = (C1*B2 - C2*B1)/D
+      Y = (C2*A1 - A2*C1)/D
+      PRINT *, 'X=', X, 'Y=', Y
+      STOP
+      END</code></pre></div>
+<div class="thm-box"><strong>Example (Tracing Output of a Program).</strong> What values will be printed after executing the following program (for inputs $X=2.0, Y=3.0, Z=5.0$, and $A(1), A(2), A(3)$ with real parts $-1$)?
+
+
+<pre class="code-block"><code>      INTEGER D
+      LOGICAL B
+      COMPLEX A(3)
+      CHARACTER*6 C
+      READ *, X, Y, Z, A, B
+      Y = Y*Y
+      Z = X + Y + Z
+      X = Y + Z
+      B = .FALSE.
+      C = 'SAMPLE'
+      D = A(1) + A(2) + A(3)
+      PRINT *, X, Y, Z, B, C, D
+      STOP
+      END</code></pre>
+
+
+<strong>Printed values:</strong> $Y = 9.0$, $Z = 16.0$, $X = 25.0$, $B = \texttt{F}$, $C = \texttt{'SAMPLE'}$, $D = -3$.</div>
+<div class="thm-box"><strong>Example (Mean and Variance).</strong> Given 5 numbers $x_1, \dots, x_5$, compute $\bar{x} = \frac{1}{5}\sum_{i=1}^5 x_i$ and $\mathrm{Var} = \frac{1}{5}\sum_{i=1}^5 (x_i - \bar{x})^2 = \frac{1}{5}\sum_{i=1}^5 x_i^2 - \bar{x}^2$:
+
+
+<pre class="code-block"><code>      READ *, X1, X2, X3, X4, X5
+      SUM = X1 + X2 + X3 + X4 + X5
+      AMEAN = SUM/5.0
+      A = X1**2 + X2**2 + X3**2 + X4**2 + X5**2
+      VAR = A/5.0 - AMEAN**2
+      PRINT *, AMEAN, VAR
+      STOP
+      END</code></pre>
+
+
+<strong>Using a Dimensioned Array (for 50 numbers, with implicit DO loop):</strong>
+
+
+<pre class="code-block"><code>      DIMENSION X(1000)
+      READ (*,*) (X(I), I=1,50)
+      SUM = 0.0
+      I = 1
+    3 SUM = SUM + X(I)
+      I = I + 1
+      IF (I.LE.50) GO TO 3
+      AMEAN = SUM/50.0
+      I = 1
+      SS = 0.0
+    2 SS = SS + X(I)**2
+      I = I + 1
+      IF (I.LE.50) GO TO 2
+      VAR = SS/50.0 - AMEAN**2
+      PRINT *, AMEAN, VAR
+      STOP
+      END</code></pre>
+
+
+<em>(Note: The handwritten notes write <code>AMEAN**2/50</code></em> on the variance line; the standard variance formula is \texttt{SS/50.0 - AMEAN**2.)</div>
+<div class="thm-box"><strong>Example (Evaluating $\sin x$ via Series and Horner's Rule).</strong> Compute $\sin x \approx x - \frac{x^3}{3!} + \frac{x^5}{120} - \frac{x^7}{5040}$ for $x$ given in degrees, using Horner's rule (which reduces $ax^2 + bx + c = c + x(b + ax)$ from 3 to 2 multiplications):
+\[
+\sin x \approx x\left(1 - \frac{x^2}{6}\left(1 - \frac{x^2}{20}\left(1 - \frac{x^2}{42}\right)\right)\right).
+\]
+
+
+<pre class="code-block"><code>      PARAMETER (PI = 3.1415927)
+      READ (*,*) X
+      X = PI*X/180.0
+      XX = X*X
+      SINX = X*(1.0 - XX/6.0*(1.0 - XX/20.0*(1.0 - XX/42.0)))
+      WRITE (*,*) X, SINX
+      STOP
+      END</code></pre></div>
+        </section><section id="control-transfer-statements" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Control Transfer Statements</span><a class="sec-link" href="#control-transfer-statements" aria-label="Link to this section">#</a></h2>
+          <p>Control structures in Fortran 77 fall into two categories:</p>
+<ul class="note-list"><li><strong>Selection Structures:</strong> Unconditional <code>GOTO</code>, Computed <code>GOTO</code>, Assigned <code>GOTO</code>, Arithmetic <code>IF</code>, Logical <code>IF</code>, Block <code>IF</code>.</li><li><strong>Repetitive Structures:</strong> <code>DO</code>, <code>CONTINUE</code>, <code>WHILE(e) DO</code>.</li></ul>
+        </section><section id="unconditional-goto-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Unconditional GOTO Statement</span><a class="sec-link" href="#unconditional-goto-statement" aria-label="Link to this section">#</a></h3>
+          <p><strong>General form:</strong> <code>GO TO n</code>, where <code>n</code> is the statement number of an executable statement present in the program unit. Execution transfers unconditionally to statement <code>n</code>. The statement immediately following <code>GO TO</code> should carry a label referenced elsewhere; otherwise it is unreachable. Note that <code>23 GO TO 23</code> is syntactically valid but forms an infinite loop.</p>
+        </section><section id="computed-goto-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Computed GOTO Statement</span><a class="sec-link" href="#computed-goto-statement" aria-label="Link to this section">#</a></h3>
+          <p><strong>General form:</strong> <code>GO TO (n1, n2, ..., nm), I</code>, where $n_1, \dots, n_m$ (not necessarily distinct) are executable statement labels and <code>I</code> is an integer variable or expression. Control transfers to $n_1, n_2, \dots, n_m$ according as $I = 1, 2, \dots, m$. (If $I &lt; 1$ or $I &gt; m$, control falls through to the next statement.)</p>
+<p><em>Example:</em> <code>GO TO (23, 14, 23), N</code> transfers to 23 if $N=1$ or $3$, and to 14 if $N=2$.</p>
+<div class="thm-box"><strong>Example (Piecewise Function Using Computed GOTO).</strong> Compute $F$ for $N = -2, -1, 0, 1$ where $F = e^x\sin x$ ($N=-2$), $\tan x + x$ ($N=-1$), $0.0$ ($N=0$), $\log_{10} x$ ($N=1$):
+
+
+<pre class="code-block"><code>      READ (*,*) X
+      N = -2
+   50 GO TO (15, 25, 35, 45), N + 3
+      STOP 'N OUTSIDE THE RANGE'
+   15 F = EXP(X)*SIN(X)
+      GO TO 60
+   25 F = TAN(X) + X
+      GO TO 60
+   35 F = 0.0
+      GO TO 60
+   45 F = ALOG10(X)
+   60 WRITE (*,*) 'N=', N, 'X=', X, 'F=', F
+      N = N + 1
+      GO TO 50
+      STOP
+      END</code></pre></div>
+        </section><section id="assigned-goto-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Assigned GOTO Statement</span><a class="sec-link" href="#assigned-goto-statement" aria-label="Link to this section">#</a></h3>
+          <p><strong>General form:</strong> <code>GO TO I (n1, n2, ..., nm)</code>. Prior to execution, the integer variable <code>I</code> must be assigned one of the labels $n_1, \dots, n_m$ via <code>ASSIGN n TO I</code>.</p>
+<pre class="code-block"><code>      ASSIGN 20 TO INDEX
+      ...
+      GO TO INDEX (10, 20, 25, 30)</code></pre>
+        </section><section id="arithmetic-if-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Arithmetic IF Statement</span><a class="sec-link" href="#arithmetic-if-statement" aria-label="Link to this section">#</a></h3>
+          <p><strong>General form:</strong> <code>IF (e) n1, n2, n3</code>, where <code>e</code> is a valid arithmetic expression (integer, real, or double precision). Control transfers to <code>n1</code> if $e &lt; 0$, <code>n2</code> if $e = 0$, and <code>n3</code> if $e &gt; 0$.</p>
+<figure class="note-fig"><img src="/notes/svg/fortran-ii-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Fortran II" width="118" height="81" loading="lazy" decoding="async"></figure><p><em>Example:</em> <code>IF (B*B - 4*A*C) 500, 501, 502</code>.</p>
+        </section><section id="logical-if-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.5</span> <span class="sec-title">Logical IF Statement</span><a class="sec-link" href="#logical-if-statement" aria-label="Link to this section">#</a></h3>
+          <p><strong>General form:</strong> <code>IF (e) S</code>, where <code>e</code> is a logical expression and <code>S</code> is any executable statement except <code>DO</code>, <code>BLOCK IF</code>, <code>ELSE IF</code>, or another logical <code>IF</code>.</p>
+<figure class="note-fig"><img src="/notes/svg/fortran-ii-sem-vi-cbcs_fig2.svg" alt="Figure 2 in Fortran II" width="190" height="96" loading="lazy" decoding="async"></figure><p><em>Examples:</em> <code>IF (A.LT.B) X = 5.0</code>. To set $X = 16.9$ if $A &lt; B$ and $X = 56.5$ if $A \ge B$:</p>
+<pre class="code-block"><code>      X = 56.5
+      IF (A.LT.B) X = 16.9</code></pre>
+<div class="thm-box"><strong>Example (Double Sum $K = \sum_{I=1}^M \sum_{J=1}^N I \cdot J$).</strong> <pre class="code-block"><code>      READ (*,*) N, M
+      K = 0
+      I = 0
+   20 I = I + 1
+      J = 0
+   10 J = J + 1
+      K = K + I*J
+      IF (J - N) 10, 30, 30
+   30 IF (I - M) 20, 40, 40
+   40 WRITE (*,*) N, M, K
+      STOP
+      END</code></pre></div>
+<div class="thm-box"><strong>Example (Largest of Three Numbers).</strong> <pre class="code-block"><code>      READ (*,*) A, B, C
+      BIG = A
+      IF (B.GT.BIG) BIG = B
+      IF (C.GT.BIG) BIG = C
+      WRITE (*,*) BIG
+      STOP
+      END</code></pre></div>
+        </section><section id="block-if-statement" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.6</span> <span class="sec-title">Block IF Statement</span><a class="sec-link" href="#block-if-statement" aria-label="Link to this section">#</a></h3>
+          <p><strong>Forms:</strong></p>
+<pre class="code-block"><code>      IF (e) THEN                 IF (e) THEN              IF (e1) THEN
+         STATEMENT-1                 S-1                      S-1 ... S-n
+         ...                         ...                   ELSE IF (e2) THEN
+         STATEMENT-N                 S-n                      S-1 ... S-m
+      ENDIF                       ELSE                     ELSE
+                                     S-1 ... S-m              S-1 ... S-k
+                                  ENDIF                    ENDIF</code></pre>
+<figure class="note-fig"><img src="/notes/svg/fortran-ii-sem-vi-cbcs_fig3.svg" alt="Figure 3 in Fortran II" width="250" height="180" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Example (Quadratic Roots for Multiple Datasets (Terminate When $a &lt; 0$)).</strong> <pre class="code-block"><code>      COMPLEX CR1, CR2
+      I = 1
+   10 READ (*,*) A, B, C
+      IF (A.EQ.0.0) THEN
+         WRITE (*,*) I, A, B, C, 'WRONG DATA'
+         GO TO 20
+      ENDIF
+      IF (A.LT.0.0) GO TO 20
+      D = B*B - 4.0*A*C
+      D1 = 2.0*A
+      IF (D.EQ.0.0) THEN
+         XR1 = -B/D1
+         WRITE (*,*) I, A, B, C, 'EQUAL ROOTS', XR1
+      ELSE
+         IF (D.LT.0.0) THEN
+            R = SQRT(-D)
+            XR1 = -B/D1
+            XI1 = R/D1
+            CR1 = CMPLX(XR1, XI1)
+            CR2 = CMPLX(XR1, -XI1)
+            WRITE (*,*) I, A, B, C, 'COMPLEX ROOTS', CR1, CR2
+         ELSE
+            R = SQRT(D)
+            XR1 = (-B + R)/D1
+            XR2 = (-B - R)/D1
+            WRITE (*,*) I, A, B, C, 'DISTINCT ROOTS', XR1, XR2
+         ENDIF
+      ENDIF
+      I = I + 1
+      GO TO 10
+   20 STOP
+      END</code></pre></div>
+<div class="thm-box"><strong>Example (Square Root $\sqrt{A}$ via Newton–Raphson Method).</strong> For $f(x) = x^2 - A$, $f'(x) = 2x$, Newton–Raphson gives
+\[
+x_{n+1} = x_n - \frac{x_n^2 - A}{2x_n} = \frac{x_n^2 + A}{2x_n}.
+\]
+Stop after 10 iterations or when $|x_{\text{new}} - x_{\text{old}}| &lt; 10^{-4}$, whichever is earlier:
+
+
+<pre class="code-block"><code>      READ (*,*) A, X
+      I = 1
+      XOLD = X
+   20 XNEW = (XOLD**2 + A)/(2.0*XOLD)
+      IF (ABS(XNEW - XOLD).LT.1.0E-04) GO TO 10
+      I = I + 1
+      XOLD = XNEW
+      IF (I.LE.10) GO TO 20
+   10 WRITE (*,*) A, XNEW
+      STOP
+      END</code></pre></div>
+        </section><section id="the-do-statement" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">The DO Statement</span><a class="sec-link" href="#the-do-statement" aria-label="Link to this section">#</a></h2>
+          <p><strong>General form:</strong></p>
+<pre class="code-block"><code>      DO n v = m1, m2, m3
+         STATEMENT-1
+         ...
+         STATEMENT-m
+    n CONTINUE</code></pre>
+<div class="thm-box"><strong>Example (Sum of 100 Array Elements).</strong> <pre class="code-block"><code>      DIMENSION A(100)
+      READ (*,*) (A(I), I=1,100)
+      SUM = 0.0
+      DO 13 J = 1, 100, 1
+         SUM = SUM + A(J)
+   13 CONTINUE
+      WRITE (*,*) SUM
+      STOP
+      END</code></pre></div>
+<p><strong>Components and Rules:</strong></p>
+<ol class="note-list"><li><code>n</code> is the statement number of the <em>DO terminal statement</em>, which must appear after the <code>DO</code> statement in the same program unit. All statements following <code>DO</code> up to and including statement <code>n</code> form the <em>DO range</em> (or <em>DO loop</em>).</li><li><code>v</code> is the <em>DO variable</em> (control/index variable), of type integer, real, or double precision. It may be used in computations inside the loop but must not be redefined within the DO range.</li><li><code>m1, m2, m3</code> are the <em>initial</em>, <em>terminal</em>, and <em>incremental/decremental</em> parameter values (integer, real, or double precision; positive or negative). <code>m3</code> cannot be zero; if omitted, it defaults to $1$.</li></ol>
+<p><strong>Execution of a DO Statement:</strong>
+The parameters $m_1, m_2, m_3$ are evaluated (and converted to the type of $v$ if needed), and the <em>iteration count</em> is computed as:
+\[
+I = \max\!\left(\operatorname{INT}\!\left(\frac{m_2 - m_1 + m_3}{m_3}\right),\, 0\right).
+\]
+Then $v$ is set to $m_1$ and $I$ is tested. If $I = 0$, the DO range is skipped and control passes to the first executable statement after the terminal statement (with $v$ retaining its value). Otherwise, the DO range executes, $v$ is updated by $v = v + m_3$, and $I$ is decremented by $1$. This repeats until $I = 0$, at which point the DO loop is <em>naturally satisfied</em> and $v$ retains its last assigned value.</p>
+<figure class="note-fig"><img src="/notes/svg/fortran-ii-sem-vi-cbcs_fig4.svg" alt="Figure 4 in Fortran II" width="362" height="297" loading="lazy" decoding="async"></figure></section>

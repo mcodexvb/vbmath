@@ -1,0 +1,90 @@
+<section id="definition-and-radius-of-convergence" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Definition and Radius of Convergence</span><a class="sec-link" href="#definition-and-radius-of-convergence" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Power Series).</strong> Let $x_0 \in \mathbb{R}$. A series of the form $\sum_{n=0}^{\infty} a_n(x - x_0)^n$, where $a_0, a_1, \dots, a_n, \dots$ are constants, is called a <strong>power series about $x_0$</strong>. Setting $t = x - x_0$ transforms it to $\sum_{n=0}^{\infty} a_n t^n$, a power series about $0$.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$\sum_{n=0}^{\infty} n!\,x^n$ diverges for all $x \in \mathbb{R}$ except $x = 0$.</li><li>$\sum_{n=0}^{\infty}\dfrac{x^n}{n!}$ converges for $x = 0$; for $x \neq 0$, setting $b_n = \frac{x^n}{n!}$, $\left|\dfrac{b_n}{b_{n+1}}\right| = \dfrac{n+1}{|x|} \to \infty &gt; 1$ as $n \to \infty$, so by D'Alembert's ratio test it converges for all $x \in \mathbb{R}$.</li></ol></div>
+<div class="thm-box"><strong>Theorem.</strong> <ol class="note-list"><li>If $\sum_{n=0}^{\infty} a_n x^n$ converges for $x = x_0 \neq 0$, then it converges absolutely for all $x$ with $|x| &lt; |x_0|$.</li><li>If $\sum_{n=0}^{\infty} a_n x^n$ does not converge for $x = y_0 \neq 0$, then it cannot converge for any $x$ with $|x| &gt; |y_0|$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> Since $\sum a_n x_0^n$ converges, $a_n x_0^n \to 0$, so $\{a_n x_0^n\}$ is bounded: $|a_n x_0^n| \le M$ for all $n$. For $|x| &lt; |x_0|$:
+\[
+  |a_n x^n| = |a_n x_0^n|\left|\frac{x}{x_0}\right|^n \le M\left|\frac{x}{x_0}\right|^n.
+\]
+Since $\sum \left|\frac{x}{x_0}\right|^n$ is a convergent geometric series, $\sum a_n x^n$ converges absolutely by the comparison test.
+
+<strong>(ii)</strong> If $\sum a_n x^n$ converged for some $|x| &gt; |y_0|$, then by (i) $\sum a_n y_0^n$ would also converge, a contradiction. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Existence and Uniqueness of Radius of Convergence).</strong> For any power series $\sum_{n=0}^{\infty} a_n x^n$, there exists a unique extended real number $\rho \in [0, \infty]$ such that:
+
+
+<ol class="note-list"><li>If $\rho = 0$, the series converges only at $x = 0$.</li><li>If $\rho = \infty$, the series converges absolutely for every $x \in \mathbb{R}$.</li><li>If $0 &lt; \rho &lt; \infty$, the series converges absolutely for $|x| &lt; \rho$ and diverges for $|x| &gt; \rho$.</li><li>Convergence is uniform on $(-r, r)$ for every $0 &lt; r &lt; \rho$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $E = \{|x| : \sum_{n=0}^{\infty} a_n x^n \text{ converges}\}$. Since $0 \in E$, $E \neq \emptyset$. Set $\rho = \sup E \in [0, \infty]$.
+
+
+<ul class="note-list"><li><strong>(i)</strong> If $\rho = 0$, then $E = \{0\}$, so the series converges only for $x = 0$.</li><li><strong>(ii)</strong> If $\rho = \infty$, for any $x \in \mathbb{R}$ there exists $x_0 \in E$ with $|x| &lt; x_0$, so $\sum a_n x^n$ converges absolutely.</li><li><strong>(iii)</strong> If $0 &lt; \rho &lt; \infty$: for $|x| &lt; \rho$, there exists $x_0 \in E$ with $|x| &lt; x_0$, so $\sum a_n x^n$ converges absolutely; for $|x| &gt; \rho$, $|x| \notin E$, so the series diverges.</li><li><strong>(iv)</strong> For $0 &lt; r &lt; \rho$, $|a_n x^n| &lt; |a_n r^n|$ for all $x \in (-r, r)$, and $\sum |a_n r^n|$ converges; by the Weierstrass M-test, $\sum a_n x^n$ converges uniformly on $(-r, r)$.</li></ul>
+
+
+<em>Uniqueness:</em> If $\rho' \neq \rho$ also satisfied these conditions (say $\rho &lt; \rho'$), then for any point in $(\rho, \rho')$ the series would simultaneously converge and diverge, which is absurd. Thus $\rho$ is unique. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Radius of Convergence).</strong> The unique extended real number $\rho$ is called the <strong>radius of convergence</strong> of $\sum_{n=0}^{\infty} a_n x^n$.</div>
+        </section><section id="cauchy-hadamard-and-ratio-formulas" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Cauchy–Hadamard and Ratio Formulas</span><a class="sec-link" href="#cauchy-hadamard-and-ratio-formulas" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Cauchy–Hadamard Theorem).</strong> The radius of convergence $\rho$ of $\sum_{n=0}^{\infty} a_n x^n$ is given by
+\[
+  \rho = \frac{1}{\limsup_{n\to\infty} |a_n|^{1/n}},
+\]
+with the conventions $\rho = \infty$ if $\limsup_{n\to\infty} |a_n|^{1/n} = 0$, and $\rho = 0$ if $\limsup_{n\to\infty} |a_n|^{1/n} = \infty$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Case 1:</strong> $\limsup |a_n|^{1/n} = 0$. For $x = 0$, the series converges. For any $x_0 \neq 0$, let $\varepsilon = \frac{1}{2|x_0|} &gt; 0$. There exists $N$ such that $|a_n|^{1/n} &lt; \frac{1}{2|x_0|}$ for all $n \ge N$, i.e., $|a_n x_0^n| &lt; \frac{1}{2^n}$. By comparison with $\sum 2^{-n}$, $\sum a_n x_0^n$ converges for all $x_0$, so $\rho = \infty$.
+
+<strong>Case 2:</strong> $0 &lt; \limsup |a_n|^{1/n} &lt; \infty$. Then $\limsup |a_n x^n|^{1/n} = |x|\limsup |a_n|^{1/n} = \dfrac{|x|}{\rho}$. By Cauchy's root test, the series converges if $|x| &lt; \rho$ and diverges if $|x| &gt; \rho$.
+
+<strong>Case 3:</strong> $\limsup |a_n|^{1/n} = \infty$. If $\sum a_n x_0^n$ converged for some $x_0 \neq 0$, then $|a_n x_0^n| \le K$ for all $n$, giving $|a_n|^{1/n} \le K^{1/n}/|x_0|$ and hence $\infty = \limsup |a_n|^{1/n} \le 1/|x_0|$, a contradiction. Thus $\rho = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Ratio Formula).</strong> If $a_n \neq 0$ for all $n \ge N$ and $\lim_{n\to\infty}\left|\dfrac{a_n}{a_{n+1}}\right|$ exists (in $[0, \infty]$), then $\rho = \lim_{n\to\infty}\left|\dfrac{a_n}{a_{n+1}}\right|$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For $x \neq 0$, $\lim_{n\to\infty}\left|\dfrac{a_n x^n}{a_{n+1}x^{n+1}}\right| = \dfrac{1}{|x|}\lim_{n\to\infty}\left|\dfrac{a_n}{a_{n+1}}\right| = \dfrac{\rho}{|x|}$. By the ratio test, the series converges if $\frac{\rho}{|x|} &gt; 1$ ($|x| &lt; \rho$) and diverges if $|x| &gt; \rho$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> For $\sum_{n=1}^{\infty}\dfrac{x^n}{n^2}$: $a_n = \frac{1}{n^2}$, $\rho = \lim_{n\to\infty}\dfrac{(n+1)^2}{n^2} = 1$. It converges for $|x| &lt; 1$, diverges for $|x| &gt; 1$, and converges at $x = \pm 1$ since $\sum \frac{1}{n^2}$ converges.</div>
+        </section><section id="analytic-properties-continuity-integration-differentiation-and-abel-s-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Analytic Properties: Continuity, Integration, Differentiation, and Abel's Theorem</span><a class="sec-link" href="#analytic-properties-continuity-integration-differentiation-and-abel-s-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Continuity and Term-by-Term Integration).</strong> If $\sum_{n=0}^{\infty} a_n x^n$ has radius of convergence $\rho &gt; 0$, then its sum function $f(x)$ is continuous on $(-\rho, \rho)$, and for any $a, b \in (-\rho, \rho)$:
+\[
+  \int_{a}^{b}\left(\sum_{n=0}^{\infty} a_n x^n\right)dx = \sum_{n=0}^{\infty} a_n\frac{b^{n+1} - a^{n+1}}{n + 1}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For any $y \in (-\rho, \rho)$, choose $0 &lt; r &lt; \rho$ with $y \in (-r, r)$. Since the series converges uniformly on $(-r, r)$ and each $a_n x^n$ is continuous, $f$ is continuous at $y$. Similarly, for $a, b \in (-\rho, \rho)$, the series converges uniformly on $[a, b]$, justifying term-by-term integration:
+\[
+  \int_{a}^{b} f(x)\,dx = \sum_{n=0}^{\infty} a_n\int_{a}^{b} x^n\,dx = \sum_{n=0}^{\infty} a_n\frac{b^{n+1} - a^{n+1}}{n + 1}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Term-by-Term Differentiation).</strong> If $\sum_{n=0}^{\infty} a_n x^n$ has radius of convergence $\rho &gt; 0$, it can be differentiated term by term any number of times within $(-\rho, \rho)$:
+\[
+  \frac{d^k}{dx^k}\left(\sum_{n=0}^{\infty} a_n x^n\right) = \sum_{n=k}^{\infty} n(n-1)\cdots(n-k+1)a_n x^{n-k}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\lim_{n\to\infty} n^{1/n} = 1$, $\limsup_{n\to\infty} |n a_n|^{1/n} = \limsup_{n\to\infty} |a_n|^{1/n}$, so $\sum_{n=1}^{\infty} n a_n x^{n-1}$ has the same radius of convergence $\rho$ and converges uniformly on compact subintervals of $(-\rho, \rho)$. By the term-by-term differentiation theorem, $\frac{d}{dx}\sum_{n=0}^{\infty} a_n x^n = \sum_{n=1}^{\infty} n a_n x^{n-1}$. Repeating inductively yields all higher derivatives. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Uniqueness of Power Series Representation).</strong> If $f(x) = \sum_{n=0}^{\infty} a_n x^n = \sum_{n=0}^{\infty} b_n x^n$ on $(-\rho, \rho)$ ($\rho &gt; 0$), then $a_n = b_n$ for all $n \ge 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Taking $x \to 0$ (using continuity) gives $a_0 = b_0$. Canceling $a_0, b_0$ and dividing by $x$ gives $\sum_{n=1}^{\infty} a_n x^{n-1} = \sum_{n=1}^{\infty} b_n x^{n-1}$; taking $x \to 0$ gives $a_1 = b_1$. Proceeding inductively, $a_n = b_n$ for all $n$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Uniform Convergence up to the Endpoint).</strong> If $\sum_{n=0}^{\infty} a_n x^n$ has radius of convergence $\rho \in (0, \infty)$ and converges at $x = \rho$, then it converges uniformly on $[0, \rho]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Write $a_n x^n = f_n(x)g_n(x)$ with $f_n(x) = a_n \rho^n$ and $g_n(x) = (x/\rho)^n$ on $[0, \rho]$. Since $\sum a_n\rho^n$ converges, $\sum f_n$ converges uniformly on $[0, \rho]$. Also $\{g_n(x)\}$ is monotone decreasing and $0 \le g_n(x) \le 1$ on $[0, \rho]$. By Abel's test, $\sum a_n x^n$ converges uniformly on $[0, \rho]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Abel's Limit Theorem).</strong> If $\sum_{n=0}^{\infty} a_n x^n$ has radius of convergence $\rho \in (0, \infty)$ and converges at $x = \rho$, then
+\[
+  \lim_{x\to\rho^-}\sum_{n=0}^{\infty} a_n x^n = \sum_{n=0}^{\infty} a_n \rho^n.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the previous theorem, $\sum_{n=0}^{\infty} a_n x^n$ converges uniformly on $[0, \rho]$, so its sum function is continuous on $[0, \rho]$, yielding the left-hand limit at $\rho$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> Similarly, if the series converges at $-\rho$, it converges uniformly on $[-\rho, 0]$ and $\lim_{x\to -\rho^+}\sum_{n=0}^{\infty} a_n x^n = \sum_{n=0}^{\infty} a_n(-\rho)^n$.</div>
+<div class="thm-box"><strong>Theorem (Coincidence with Maclaurin's Series).</strong> If $f(x) = \sum_{n=0}^{\infty} a_n x^n$ on $(-\rho, \rho)$, then its Maclaurin series $\sum_{n=0}^{\infty}\dfrac{f^{(n)}(0)}{n!}x^n$ coincides with $\sum_{n=0}^{\infty} a_n x^n$ on $(-\rho, \rho)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Differentiating $r$ times and setting $x = 0$ gives $f^{(r)}(0) = r!\,a_r \implies a_r = \dfrac{f^{(r)}(0)}{r!}$. By Maclaurin's theorem with Lagrange remainder, $f(x) = \sum_{k=0}^{r}\frac{f^{(k)}(0)}{k!}x^k + \frac{x^{r+1}}{(r+1)!}f^{(r+1)}(\theta x)$ ($0 &lt; \theta &lt; 1$). Comparing with $f(x) = \sum_{k=0}^{r} a_k x^k + \sum_{k=r+1}^{\infty} a_k x^k$ gives $\frac{x^{r+1}}{(r+1)!}f^{(r+1)}(\theta x) = \sum_{k=r+1}^{\infty} a_k x^k \to 0$ as $r \to \infty$, completing the proof. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Identity Theorem for Power Series).</strong> <ol class="note-list"><li>Let $f(x) = \sum_{n=0}^{\infty} a_n x^n$ have radius of convergence $\rho &gt; 0$ and let $0 &lt; a &lt; \rho$. If $f(b_k) = 0$ for a sequence $b_k \neq 0$ in $(-a, a)$ with $b_k \to 0$, then $f(x) = 0$ for all $x \in (-a, a)$.</li><li>If two power series $\sum a_n x^n$ and $\sum b_n x^n$ have positive radii of convergence and equal sums at points $c_k \neq 0$ with $c_k \to 0$, then $a_n = b_n$ for all $n$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(a)</strong> By continuity, $a_0 = f(0) = \lim_{k\to\infty} f(b_k) = 0$. Setting $f_1(x) = \sum_{n=1}^{\infty} a_n x^{n-1}$ (radius $\rho$), $f_1(b_k) = f(b_k)/b_k = 0 \implies a_1 = f_1(0) = 0$. By induction, $a_n = 0$ for all $n$, so $f(x) \equiv 0$.
+<strong>(b)</strong> Apply (a) to $f(x) = \sum_{n=0}^{\infty}(a_n - b_n)x^n$ on a common interval $(-a, a)$ to obtain $a_n - b_n = 0$ for all $n$. <span class="qed">□</span></div>
+        </section><section id="worked-examples" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Worked Examples</span><a class="sec-link" href="#worked-examples" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="radius-and-interval-of-convergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Radius and Interval of Convergence</span><a class="sec-link" href="#radius-and-interval-of-convergence" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>$\sum_{n=0}^{\infty} (-1)^n n^2 x^n$: $\rho = \lim_{n\to\infty}\dfrac{n^2}{(n+1)^2} = 1$. Diverges at $x = \pm 1$. Interval of convergence: $(-1, 1)$.</li><li>$\sum_{n=1}^{\infty}\dfrac{2^n}{n^2}(x - 3)^n$: $\limsup |a_n|^{1/n} = \lim \dfrac{2}{n^{2/n}} = 2 \implies \rho = \dfrac{1}{2}$, so $|x - 3| &lt; \frac{1}{2} \iff \frac{5}{2} &lt; x &lt; \frac{7}{2}$. At $x = \frac{5}{2}$: $\sum \frac{(-1)^n}{n^2}$ converges (Leibniz test). At $x = \frac{7}{2}$: $\sum \frac{1}{n^2}$ converges. Interval: $\left[\dfrac{5}{2}, \dfrac{7}{2}\right]$.</li><li>$\sum_{n=1}^{\infty}\dfrac{n^3}{3^n}(x + 1)^n$: $\limsup \left(\frac{n^3}{3^n}\right)^{1/n} = \frac{1}{3} \implies \rho = 3$, so $|x + 1| &lt; 3 \iff -4 &lt; x &lt; 2$. Diverges at $x = -4$ ($\sum (-1)^n n^3$) and $x = 2$ ($\sum n^3$). Interval: $(-4, 2)$.</li><li>$\sum_{n=1}^{\infty}(-1)^n\dfrac{10^n}{n!}(x - 10)^n$: $\rho = \lim_{n\to\infty}\dfrac{10^n}{n!}\cdot\dfrac{(n+1)!}{10^{n+1}} = \infty$. Interval: $(-\infty, \infty)$.</li><li>$\sum_{n=1}^{\infty}(-1)^n\dfrac{1}{n\cdot 10^n}(x - 2)^n$: $\limsup |a_n|^{1/n} = \frac{1}{10} \implies \rho = 10$, so $|x - 2| &lt; 10 \iff -8 &lt; x &lt; 12$. At $x = -8$: $\sum \frac{1}{n}$ diverges. At $x = 12$: $\sum \frac{(-1)^n}{n}$ converges (Leibniz test). Interval: $(-8, 12]$.</li></ol>
+        </section><section id="power-series-expansions-of-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Power Series Expansions of Functions</span><a class="sec-link" href="#power-series-expansions-of-functions" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>$x\sin(x^3)$: Since $\sin x = \sum_{n=0}^{\infty}(-1)^n\dfrac{x^{2n+1}}{(2n+1)!}$ ($x \in \mathbb{R}$),
+  \[
+    \sin(x^3) = \sum_{n=0}^{\infty}(-1)^n\frac{x^{6n+3}}{(2n+1)!}
+    \implies x\sin(x^3) = \sum_{n=0}^{\infty}(-1)^n\frac{x^{6n+4}}{(2n+1)!}.
+  \]</li><li>$\dfrac{\log(1 + x)}{x}$: Since $\log(1 + x) = \sum_{n=0}^{\infty}(-1)^n\dfrac{x^{n+1}}{n+1}$ ($-1 &lt; x \le 1$),
+  \[
+    \frac{\log(1 + x)}{x} = \sum_{n=0}^{\infty}\frac{(-1)^n x^n}{n + 1} \qquad (-1 &lt; x \le 1).
+  \]</li><li>$\dfrac{x - \tan^{-1} x}{x^3}$: Since $\tan^{-1} x = \sum_{n=0}^{\infty}(-1)^n\dfrac{x^{2n+1}}{2n+1}$ ($-1 \le x \le 1$),
+  \[
+    x - \tan^{-1} x = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+3}}{2n+3}
+    \implies \frac{x - \tan^{-1} x}{x^3} = \sum_{n=0}^{\infty}(-1)^n\frac{x^{2n}}{2n+3} \qquad (-1 \le x \le 1).
+  \]</li></ol>
+        </section>

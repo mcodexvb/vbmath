@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Bifurcations Dynamical Systems · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Bifurcations Dynamical Systems: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers One-Dimensional Bifurcations, Introduction and Basic Definitions (p. 1), Saddle–Node Bifurcation (pp. 1–5), Transcritical Bifurcation (pp. 6–8), Conceptual Explanation of Bifurcation Nam">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv/">
+<meta property="og:title" content="Bifurcations Dynamical Systems · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Bifurcations Dynamical Systems: typed notes for Visva-Bharati M.Sc. · Semester IV, with maths and figures. Covers One-Dimensional Bifurcations, Introduction and Basic Definitions (p. 1), Saddle–Node Bifurcation (pp. 1–5), Transcritical Bifurcation (pp. 6–8), Conceptual Explanation of Bifurcation Nam">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bifurcations Dynamical Systems · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bifurcations Dynamical Systems", "url": "https://vbmath.pages.dev/notes/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Differential equations", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=4">M.Sc. · Semester IV</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(25)</span></summary><ol><li class="toc-l2"><a href="#one-dimensional-bifurcations"><span class="toc-num">1</span><span>One-Dimensional Bifurcations</span></a></li><li class="toc-l3"><a href="#introduction-and-basic-definitions-hfill-normalfont-small-p-1"><span class="toc-num">1.1</span><span>Introduction and Basic Definitions    (p. 1)</span></a></li><li class="toc-l3"><a href="#saddle-node-bifurcation-hfill-normalfont-small-pp-1-5"><span class="toc-num">1.2</span><span>Saddle–Node Bifurcation    (pp. 1–5)</span></a></li><li class="toc-l3"><a href="#transcritical-bifurcation-hfill-normalfont-small-pp-6-8"><span class="toc-num">1.3</span><span>Transcritical Bifurcation    (pp. 6–8)</span></a></li><li class="toc-l3"><a href="#conceptual-explanation-of-bifurcation-names-hfill-normalfont-small-p-9"><span class="toc-num">1.4</span><span>Conceptual Explanation of Bifurcation Names    (p. 9)</span></a></li><li class="toc-l3"><a href="#pitchfork-bifurcation-hfill-normalfont-small-pp-10-13"><span class="toc-num">1.5</span><span>Pitchfork Bifurcation    (pp. 10–13)</span></a></li><li class="toc-l2"><a href="#bifurcations-in-two-dimensional-systems"><span class="toc-num">2</span><span>Bifurcations in Two-Dimensional Systems</span></a></li><li class="toc-l3"><a href="#2d-saddle-node-bifurcation-hfill-normalfont-small-pp-14-15"><span class="toc-num">2.1</span><span>2D Saddle–Node Bifurcation    (pp. 14–15)</span></a></li><li class="toc-l3"><a href="#2d-transcritical-bifurcation-hfill-normalfont-small-pp-15-16"><span class="toc-num">2.2</span><span>2D Transcritical Bifurcation    (pp. 15–16)</span></a></li><li class="toc-l3"><a href="#2d-pitchfork-bifurcation-hfill-normalfont-small-pp-16-17"><span class="toc-num">2.3</span><span>2D Pitchfork Bifurcation    (pp. 16–17)</span></a></li><li class="toc-l3"><a href="#hopf-bifurcation-hfill-normalfont-small-pp-18-22"><span class="toc-num">2.4</span><span>Hopf Bifurcation    (pp. 18–22)</span></a></li><li class="toc-l3"><a href="#homoclinic-and-heteroclinic-bifurcations-hfill-normalfont-small-p-23"><span class="toc-num">2.5</span><span>Homoclinic and Heteroclinic Bifurcations    (p. 23)</span></a></li><li class="toc-l3"><a href="#summary-comparison-of-bifurcation-characteristics-hfill-normalfont-small-pp-24-25"><span class="toc-num">2.6</span><span>Summary Comparison of Bifurcation Characteristics    (pp. 24–25)</span></a></li><li class="toc-l2"><a href="#lorenz-system-and-its-properties"><span class="toc-num">3</span><span>Lorenz System and Its Properties</span></a></li><li class="toc-l3"><a href="#derivation-of-the-lorenz-system-rayleigh-b-enard-convection-hfill-normalfont-small-pp-26-32"><span class="toc-num">3.1</span><span>Derivation of the Lorenz System (Rayleigh–B\'enard Convection)    (pp. 26–32)</span></a></li><li class="toc-l3"><a href="#properties-of-the-lorenz-system-hfill-normalfont-small-pp-33-36"><span class="toc-num">3.2</span><span>Properties of the Lorenz System    (pp. 33–36)</span></a></li><li class="toc-l2"><a href="#convection-of-a-couple-stress-fluid-layer"><span class="toc-num">4</span><span>Convection of a Couple-Stress Fluid Layer</span></a></li><li class="toc-l3"><a href="#governing-equations-and-perturbation-hfill-normalfont-small-pp-37-38"><span class="toc-num">4.1</span><span>Governing Equations and Perturbation    (pp. 37–38)</span></a></li><li class="toc-l3"><a href="#non-dimensionalization-and-stream-function-vorticity-hfill-normalfont-small-pp-39-40"><span class="toc-num">4.2</span><span>Non-Dimensionalization and Stream-Function Vorticity    (pp. 39–40)</span></a></li><li class="toc-l3"><a href="#galerkin-expansion-and-lorenz-like-couple-stress-system-hfill-normalfont-small-pp-41-42"><span class="toc-num">4.3</span><span>Galerkin Expansion and Lorenz-Like Couple-Stress System    (pp. 41–42)</span></a></li><li class="toc-l2"><a href="#poincar-e-index-of-a-point"><span class="toc-num">5</span><span>Poincar\'e Index of a Point</span></a></li><li class="toc-l3"><a href="#definition-and-angle-variation-hfill-normalfont-small-pp-43-44"><span class="toc-num">5.1</span><span>Definition and Angle Variation    (pp. 43–44)</span></a></li><li class="toc-l3"><a href="#integral-formula-for-the-poincar-e-index-hfill-normalfont-small-pp-45-46"><span class="toc-num">5.2</span><span>Integral Formula for the Poincar\'e Index    (pp. 45–46)</span></a></li><li class="toc-l3"><a href="#index-theorem-corollary-and-index-of-equilibrium-points-hfill-normalfont-small-pp-47-49"><span class="toc-num">5.3</span><span>Index Theorem, Corollary, and Index of Equilibrium Points    (pp. 47–49)</span></a></li><li class="toc-l2"><a href="#structural-stability-structural-bifurcation-of-2d-incompressible-flows"><span class="toc-num">6</span><span>Structural Stability &amp; Structural Bifurcation of 2D Incompressible Flows</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester IV · Differential equations</div>
+<h1>Bifurcations Dynamical Systems</h1>
+<p class="note-meta">25 sections · 21 figures · about 45 min read · Source: SB</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1KsnODCd4yMWVVSJcaTPDsTINhFgxIMZi/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mmo41_a14">MMO41 (A14) · Critical Point Theory / Bifurcations &amp; Dynamical Systems (SB)</a></div></div>
+</header>
+<div class="note-body">
+<section id="one-dimensional-bifurcations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">One-Dimensional Bifurcations</span><a class="sec-link" href="#one-dimensional-bifurcations" aria-label="Link to this section">#</a></h2>
+          <p>
+
+<strong>Contents Overview:</strong> Complete page-by-page transcription of <em>MMO-41(A14) (SB Sir).pdf</em> (pp. 1–72):
+(1) One-dimensional bifurcations (pp. 1–13);
+(2) Two-dimensional bifurcations, Hopf, homoclinic &amp; heteroclinic paths, and summary (pp. 14–25);
+(3) Lorenz system &amp; Rayleigh–B\'enard convection with properties (i)–(viii) (pp. 26–36);
+(4) Convection of a couple-stress fluid layer (pp. 37–42);
+(5) Poincar\'e index of a point (pp. 43–49);
+(6) Structural stability &amp; structural bifurcation of 2D incompressible flows, Q1–Q24 (pp. 50–72).
+Obvious handwritten clerical slips are corrected with brief inline remarks.
+</p>
+        </section><section id="introduction-and-basic-definitions-hfill-normalfont-small-p-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Introduction and Basic Definitions    (p. 1)</span><a class="sec-link" href="#introduction-and-basic-definitions-hfill-normalfont-small-p-1" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Bifurcation).</strong> The qualitative structure of the flow of a dynamical system can change as parameters are varied. In particular, fixed points can be created or destroyed, or their stability can change. These qualitative changes in the dynamics are called <strong>bifurcations</strong>, and the parameter values at which they occur are called <strong>bifurcation points</strong>.</div>
+<ul class="note-list"><li>Bifurcation in flow topology refers to a qualitative change in the streamline patterns or overall structure of a fluid flow as system parameters vary.</li><li>Bifurcation depends on control parameters and represents a structural change or a positional change.</li></ul>
+<p> <strong>Bifurcations in 1D Systems.</strong>
+Consider a general one-dimensional system
+\[
+  \dot{x}(t) = f(x,\mu), \qquad x,\mu \in \mathbb{R},
+\]
+where $f : \mathbb{R}\times\mathbb{R} \to \mathbb{R}$ is a smooth function. If $\mu_0$ is the bifurcation point and $x_0$ is the corresponding equilibrium point of the system, then $x_0$ is <strong>non-hyperbolic</strong> if
+\[
+  \frac{\partial f}{\partial x}(x_0,\mu_0) = 0.
+\]</p>
+        </section><section id="saddle-node-bifurcation-hfill-normalfont-small-pp-1-5" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Saddle–Node Bifurcation    (pp. 1–5)</span><a class="sec-link" href="#saddle-node-bifurcation-hfill-normalfont-small-pp-1-5" aria-label="Link to this section">#</a></h3>
+          <p>In the saddle–node bifurcation mechanism, fixed points are created and destroyed. As a parameter is varied, two fixed points move toward each other, collide, and mutually annihilate.</p>
+<p>Consider the 1D system
+\[
+  \dot{x}(t) = \mu + x^2, \qquad x \in \mathbb{R},
+\]
+with $\mu$ as the parameter. Let $f(x,\mu) = \mu + x^2$. For fixed points, $f(x,\mu)=0 \implies x^2 + \mu = 0 \implies x = \pm\sqrt{-\mu}$. The parameter $\mu$ may be positive, negative, or zero.</p>
+<ul class="note-list"><li><strong>Case I ($\mu &lt; 0$):</strong> The system has two fixed points $x^* = \pm\sqrt{-\mu}$. Since $f_x(x,\mu)=2x$, $x^* = -\sqrt{-\mu}$ is <em>stable</em> and $x^* = +\sqrt{-\mu}$ is <em>unstable</em> (Fig. a).</li><li><strong>Case II ($\mu = 0$):</strong> The two fixed points coalesce at $x^* = 0$, which is <em>half-stable</em> (semi-stable) (Fig. b).</li><li><strong>Case III ($\mu &gt; 0$):</strong> The fixed points disappear; no real fixed point exists (Fig. c).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig1.svg" alt="Figure 1 in Bifurcations Dynamical Systems" width="574" height="164" loading="lazy" decoding="async"></figure><p>As $\mu$ approaches $0$ from below, the parabola moves up and the two fixed points move toward each other. When $\mu=0$, they coalesce into a half-stable fixed point at $x^*=0$ (Fig. b). When $\mu&gt;0$, there are no fixed points at all (Fig. c). Thus a bifurcation occurs at $\mu=0$, since the vector fields for $\mu&lt;0$ and $\mu&gt;0$ are qualitatively different.</p>
+<p> 
+ <strong>Graphical Conventions &amp; Saddle–Node Bifurcation Diagram.</strong>
+The diagram of the parameter $\mu$ versus the fixed point $x^*$ is known as the <strong>saddle–node bifurcation diagram</strong>, and $\mu=0$ is called the <em>bifurcation point</em> or the <em>turning point</em> of the curve.</p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig2.svg" alt="Figure 2 in Bifurcations Dynamical Systems" width="250" height="191" loading="lazy" decoding="async"></figure><p> <strong>Terminology.</strong>
+Bifurcation theory is rife with conflicting terminology. The saddle–node bifurcation is sometimes called a <em>fold bifurcation</em> or a <em>turning-point bifurcation</em> (because the curve in Fig. d has a fold and $(x,\mu)=(0,0)$ is a turning point). The name derives from the analogous bifurcation in higher-dimensional contexts (e.g. vector fields on the plane), where fixed points known as saddles and nodes collide and annihilate. “Bifurcation” literally means “splitting into two branches.”</p>
+<p> 
+ <strong>Blue-Sky Bifurcation   (p. 3).</strong>
+A bifurcation means the system suddenly changes its long-term behaviour (like going from steady to oscillating). In a <strong>blue-sky bifurcation</strong>, a periodic orbit suddenly appears or disappears “out of nowhere” as a parameter is changed—not by shrinking to a point or colliding locally, but by growing infinitely large and vanishing at infinity (or, in the 1D fixed-point analogue below, a pair of equilibria appearing out of nowhere).</p>
+<div class="thm-box"><strong>Example.</strong> Consider $f(x,\mu) = \mu - x^2$. For fixed points, $x^2 = \mu \implies x = \pm\sqrt{\mu}$. There is no fixed point for $\mu&lt;0$; one materializes at $\mu=0$ (half-stable) and splits into two (unstable $-\sqrt{\mu}$ and stable $+\sqrt{\mu}$) for $\mu&gt;0$:
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig3.svg" alt="Figure 3 in Bifurcations Dynamical Systems" width="529" height="37" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Theorem (Saddle–Node Bifurcation  (pp. 3–4)).</strong> Suppose the system $\dot{x}(t) = f(x,\mu)$, $x,\mu\in\mathbb{R}$, has an equilibrium point $x=x_0$ at $\mu=\mu_0$ satisfying
+\[
+  f(x_0,\mu_0) = 0, \qquad \frac{\partial f}{\partial x}(x_0,\mu_0) = 0.
+\]
+If $\dfrac{\partial f}{\partial \mu}(x_0,\mu_0) \neq 0$ and $\dfrac{\partial^2 f}{\partial x^2}(x_0,\mu_0) \neq 0$, then the system undergoes a <strong>saddle–node bifurcation</strong> at $(x_0,\mu_0)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Assume $\frac{\partial f}{\partial \mu}(x_0,\mu_0) \neq 0$. By the implicit function theorem, there exists a unique smooth function $\mu = \mu(x)$ with $\mu(x_0) = \mu_0$ in a neighbourhood of $(x_0,\mu_0)$ such that $f(x,\mu(x)) = 0$.
+
+Differentiating $f(x,\mu(x)) = 0$ with respect to $x$, we obtain
+\[
+  0 = \frac{d f}{dx}(x,\mu(x)) = \frac{\partial f}{\partial x}(x,\mu(x)) + \frac{\partial f}{\partial \mu}(x,\mu(x))\frac{d\mu}{dx}(x).
+\]
+At $(x_0,\mu_0)$, this yields
+\[
+  \frac{\partial f}{\partial x}(x_0,\mu_0) + \frac{\partial f}{\partial \mu}(x_0,\mu_0)\frac{d\mu}{dx}(x_0) = 0
+  \implies \frac{d\mu}{dx}(x_0) = -\frac{\frac{\partial f}{\partial x}(x_0,\mu_0)}{\frac{\partial f}{\partial \mu}(x_0,\mu_0)} = 0,
+\]
+since $\frac{\partial f}{\partial x}(x_0,\mu_0) = 0$.
+
+Differentiating $f(x,\mu(x))=0$ a second time with respect to $x$, we get
+$$\begin{aligned}
+  0 = \frac{d^2 f}{dx^2}(x,\mu(x))
+  &amp;= \frac{\partial^2 f}{\partial x^2}(x,\mu(x)) + 2\frac{\partial^2 f}{\partial x\,\partial\mu}(x,\mu(x))\frac{d\mu}{dx}(x) \\
+  &amp;\quad + \frac{\partial^2 f}{\partial \mu^2}(x,\mu(x))\!\left(\frac{d\mu}{dx}(x)\right)^2
+  + \frac{\partial f}{\partial \mu}(x,\mu(x))\frac{d^2\mu}{dx^2}(x).
+\end{aligned}$$
+Evaluating at $(x_0,\mu_0)$ and using $\frac{d\mu}{dx}(x_0)=0$:
+\[
+  \frac{\partial^2 f}{\partial x^2}(x_0,\mu_0) + \frac{\partial f}{\partial \mu}(x_0,\mu_0)\frac{d^2\mu}{dx^2}(x_0) = 0
+  \implies \frac{d^2\mu}{dx^2}(x_0) = -\frac{\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)}{\frac{\partial f}{\partial \mu}(x_0,\mu_0)}. \tag{$*$}
+\]
+In the saddle–node bifurcation diagram of $\dot{x} = \mu + x^2$, the unique curve $\mu = -x^2$ of fixed points passing through $(0,0)$ lies entirely on one side of the bifurcation point $\mu=0$. This is possible only if $\frac{d^2\mu}{dx^2}(x_0) \neq 0$, which by $(*)$ holds iff $\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0) \neq 0$. Hence the system undergoes a saddle–node bifurcation at $(x_0,\mu_0)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> The handwritten notes on p. 4 write “the unique curve $x = \mu^2$”; for $\dot{x} = \mu + x^2$, the fixed-point curve is $\mu = -x^2$ (as correctly drawn in the accompanying figure).</div>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig4.svg" alt="Figure 4 in Bifurcations Dynamical Systems" width="177" height="129" loading="lazy" decoding="async"></figure><p> 
+ <strong>Normal Form of Saddle–Node Bifurcation   (p. 5).</strong>
+Suppose $\dot{x}(t)=f(x,\mu)$ satisfies the saddle–node conditions at $(x_0,\mu_0)$:
+\[
+  \text{(i) } f(x_0,\mu_0)=0, \quad
+  \text{(ii) } \frac{\partial f}{\partial x}(x_0,\mu_0)=0, \quad
+  \text{(iii) } \frac{\partial f}{\partial \mu}(x_0,\mu_0)\neq 0, \quad
+  \text{(iv) } \frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)\neq 0.
+\]
+Expanding $f(x,\mu)$ in a Taylor series around $(x_0,\mu_0)$:
+\begin{align*}
+  \dot{x} = f(x,\mu)
+  &amp;= f(x_0,\mu_0) + (x-x_0)\frac{\partial f}{\partial x}(x_0,\mu_0) + (\mu-\mu_0)\frac{\partial f}{\partial \mu}(x_0,\mu_0) \\
+  &amp;\quad + \frac{1}{2!}(x-x_0)^2\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)
+  + \frac{1}{2!}(\mu-\mu_0)^2\frac{\partial^2 f}{\partial \mu^2}(x_0,\mu_0) \\
+  &amp;\quad + (x-x_0)(\mu-\mu_0)\frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0) + \cdots \\
+  &amp;= (\mu-\mu_0)\frac{\partial f}{\partial \mu}(x_0,\mu_0) + \frac{1}{2!}(x-x_0)^2\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0) + \cdots \\
+  &amp;= \alpha(\mu-\mu_0) + \beta(x-x_0)^2 + \cdots, \tag{$**$}
+\end{align*}
+where $\alpha = \frac{\partial f}{\partial\mu}(x_0,\mu_0)$ and $\beta = \frac{1}{2!}\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)$ are nonzero real constants. Equation $(**)$ is the <strong>normal form</strong> of the saddle–node bifurcation.</p>
+<ul class="note-list"><li>Bifurcations associated with a single parameter are called <strong>codimension-1 bifurcations</strong>.</li><li>Bifurcations connected with two parameters are called <strong>codimension-2 bifurcations</strong>.</li></ul>
+        </section><section id="transcritical-bifurcation-hfill-normalfont-small-pp-6-8" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Transcritical Bifurcation    (pp. 6–8)</span><a class="sec-link" href="#transcritical-bifurcation-hfill-normalfont-small-pp-6-8" aria-label="Link to this section">#</a></h3>
+          <p>In this mechanism, fixed points are never destroyed; rather, the stability characters of the fixed points are exchanged as the parameter passes through the critical value.</p>
+<p>Consider the 1D system
+\[
+  \dot{x}(t) = f(x,\mu) = \mu x - x^2, \qquad x,\mu\in\mathbb{R}.
+\]
+Equilibria satisfy $f(x,\mu) = x(\mu-x) = 0 \implies x^* = 0, \mu$. Now $\frac{\partial f}{\partial x}(x,\mu) = \mu - 2x$, so:
+\[
+  \frac{\partial f}{\partial x}(0,\mu) = \mu, \qquad \frac{\partial f}{\partial x}(\mu,\mu) = -\mu.
+\]</p>
+<ul class="note-list"><li><strong>Case I ($\mu = 0$):</strong> Only one equilibrium point $x^*=0$, which is non-hyperbolic (half-stable).</li><li><strong>Case II ($\mu &gt; 0$):</strong> At $x^*=0$, $f_x(0,\mu)=\mu&gt;0$ (unstable); at $x^*=\mu$, $f_x(\mu,\mu)=-\mu&lt;0$ (stable).</li><li><strong>Case III ($\mu &lt; 0$):</strong> At $x^*=0$, $f_x(0,\mu)=\mu&lt;0$ (stable); at $x^*=\mu$, $f_x(\mu,\mu)=-\mu&gt;0$ (unstable).</li></ul>
+<div class="thm-box"><strong>Remark.</strong> In Case III on p. 6, the handwritten notes evaluate $f_x(-\mu,\mu)=\mu+2\mu=3\mu$ (a clerical slip for $x^*=\mu$, where $f_x(\mu,\mu)=-\mu&gt;0$ for $\mu&lt;0$).</div>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig5.svg" alt="Figure 5 in Bifurcations Dynamical Systems" width="674" height="145" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Theorem (Transcritical Bifurcation  (p. 7)).</strong> Suppose the system $\dot{x}(t)=f(x,\mu)$, $x,\mu\in\mathbb{R}$, has an equilibrium point $x=x_0$ at $\mu=\mu_0$ satisfying
+\[
+  f(x_0,\mu_0)=0, \qquad \frac{\partial f}{\partial x}(x_0,\mu_0)=0.
+\]
+If $\dfrac{\partial f}{\partial\mu}(x_0,\mu_0)=0$, $\dfrac{\partial^2 f}{\partial x^2}(x_0,\mu_0)\neq 0$, and $\dfrac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)\neq 0$, then the system undergoes a <strong>transcritical bifurcation</strong> at $(x_0,\mu_0)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $(x_0,\mu_0)$ be a non-hyperbolic equilibrium point, so $f(x_0,\mu_0)=0$ and $\frac{\partial f}{\partial x}(x_0,\mu_0)=0$. Also $\frac{\partial f}{\partial\mu}(x_0,\mu_0)=0$, because if $\frac{\partial f}{\partial\mu}\neq 0$ then by the implicit function theorem the equilibrium curve through $(x_0,\mu_0)$ would be unique, whereas a transcritical bifurcation has two intersecting curves.
+
+Factor out $(x-x_0)$ by writing $f(x,\mu) = (x-x_0)F(x,\mu)$, where
+\[
+  F(x,\mu) = \begin{cases}
+    \dfrac{f(x,\mu)}{x-x_0}, &amp; x \neq x_0, \\[6pt]
+    \dfrac{\partial f}{\partial x}(x_0,\mu), &amp; x = x_0.
+  \end{cases}
+\]
+(Note: the handwritten notes take $x_0=0$ implicitly and omit the Taylor factor $\frac{1}{2}$ in $F_x$.) Then $F(x_0,\mu_0) = \frac{\partial f}{\partial x}(x_0,\mu_0) = 0$, $\frac{\partial F}{\partial x}(x_0,\mu_0) = \frac{1}{2}\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)$, and $\frac{\partial F}{\partial\mu}(x_0,\mu_0) = \frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)$.
+
+Assuming $\frac{\partial F}{\partial\mu}(x_0,\mu_0)\neq 0$, the implicit function theorem gives a unique smooth curve $\mu=\mu(x)$ with $\mu(x_0)=\mu_0$ near $(x_0,\mu_0)$ such that $F(x,\mu(x))=0$. Differentiating with respect to $x$ at $(x_0,\mu_0)$:
+\[
+  \frac{\partial F}{\partial x}(x_0,\mu_0) + \frac{\partial F}{\partial\mu}(x_0,\mu_0)\frac{d\mu}{dx}(x_0) = 0
+  \implies \frac{d\mu}{dx}(x_0) = -\frac{\frac{\partial F}{\partial x}(x_0,\mu_0)}{\frac{\partial F}{\partial\mu}(x_0,\mu_0)} \neq 0.
+\]
+Hence the curve $\mu=\mu(x)$ intersects $x=x_0$ transversely at $(x_0,\mu_0)$ iff $\frac{\partial F}{\partial\mu}(x_0,\mu_0)\neq 0$ (i.e. $\frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)\neq 0$) and $\frac{\partial F}{\partial x}(x_0,\mu_0)\neq 0$ (i.e. $\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)\neq 0$). Thus the system has a transcritical bifurcation at $(x_0,\mu_0)$. <span class="qed">□</span></div>
+<p> <strong>Normal Form of Transcritical Bifurcation   (p. 8).</strong>
+Expanding $f(x,\mu)$ in a Taylor series around $(x_0,\mu_0)$ and applying the transcritical conditions $f=f_x=f_\mu=0$:
+$$\begin{aligned}
+  \dot{x} = f(x,\mu)
+  &amp;= (x-x_0)(\mu-\mu_0)\frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)
+  + \frac{1}{2!}(x-x_0)^2\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0) + \cdots \\
+  &amp;= \alpha(x-x_0)(\mu-\mu_0) + \beta(x-x_0)^2 + \cdots,
+\end{aligned}$$
+where $\alpha = \frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)$ and $\beta = \frac{1}{2!}\frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)$ are nonzero real constants.</p>
+        </section><section id="conceptual-explanation-of-bifurcation-names-hfill-normalfont-small-p-9" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Conceptual Explanation of Bifurcation Names    (p. 9)</span><a class="sec-link" href="#conceptual-explanation-of-bifurcation-names-hfill-normalfont-small-p-9" aria-label="Link to this section">#</a></h3>
+          <p>The names come from the geometry of equilibria (fixed points) and how they change when a parameter varies—they are descriptive, not arbitrary.</p>
+<ul class="note-list"><li><strong>Saddle–node bifurcation:</strong> Two equilibrium points are created or destroyed as a parameter changes. One is stable (behaving like a node, with trajectories approaching it) and the other is unstable (behaving like a saddle, with trajectories moving away in some direction). At the bifurcation value they collide, merge, and disappear.</li><li><strong>Transcritical bifurcation:</strong> Two equilibrium points exist for all parameter values, but they intersect and exchange stability at the critical parameter value. “Trans” means across/through, and “critical” refers to the critical parameter value where the stability exchange occurs.</li><li><strong>Pitchfork bifurcation:</strong> As a parameter changes, one equilibrium splits into three branches: either one becomes unstable and two new stable equilibria appear (supercritical), or one remains stable while two unstable ones merge into it (subcritical). In the $(x,\mu)$ plane, one central branch and two symmetric branches resemble the three prongs of a pitchfork (trident).</li></ul>
+        </section><section id="pitchfork-bifurcation-hfill-normalfont-small-pp-10-13" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Pitchfork Bifurcation    (pp. 10–13)</span><a class="sec-link" href="#pitchfork-bifurcation-hfill-normalfont-small-pp-10-13" aria-label="Link to this section">#</a></h3>
+          <p>Pitchfork bifurcations are common in physical problems with left–right spatial symmetry, where fixed points appear and disappear in symmetric pairs. There are two types: (i) <em>supercritical</em> and (ii) <em>subcritical</em>.</p>
+<h4 class="note-h4">Supercritical Pitchfork Bifurcation    (pp. 10–12)</h4><p>
+The normal form is
+\[
+  \dot{x} = f(x,\mu) = \mu x - x^3, \qquad x,\mu\in\mathbb{R}. \tag{1}
+\]
+Replacing $x$ by $-x$ in (1) gives $-\dot{x} = -\mu x + x^3 \implies \dot{x} = \mu x - x^3$; hence the system is invariant under $x \mapsto -x$.</p>
+<p>Equilibria: $\mu x - x^3 = x(\mu - x^2) = 0 \implies x^* = 0, \pm\sqrt{\mu}$.
+Stability: $f'(x,\mu) = \mu - 3x^2$, so
+\[
+  f'(0,\mu) = \mu, \qquad f'(\pm\sqrt{\mu},\mu) = \mu - 3\mu = -2\mu.
+\]</p>
+<ul class="note-list"><li><strong>Case I ($\mu &lt; 0$):</strong> Only one equilibrium $x^*=0$, which is <em>stable</em>.</li><li><strong>Case II ($\mu = 0$):</strong> Only one equilibrium $x^*=0$, which is <em>stable</em> (weakly attracting).</li><li><strong>Case III ($\mu &gt; 0$):</strong> Three equilibria: $x^*=0$ (<em>unstable</em>) and $x^*=\pm\sqrt{\mu}$ (<em>stable</em>).</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig6.svg" alt="Figure 6 in Bifurcations Dynamical Systems" width="688" height="153" loading="lazy" decoding="async"></figure><p> <em>Remark:</em> On p. 11 of the handwritten notes, the lower branch is labelled $x=\sqrt{\mu}$ instead of $x=-\sqrt{\mu}$.</p>
+<div class="thm-box"><strong>Theorem (Pitchfork Bifurcation  (pp. 11–12)).</strong> Suppose the system $\dot{x}(t)=f(x,\mu)$, $x,\mu\in\mathbb{R}$, has an equilibrium point $x=x_0$ at $\mu=\mu_0$ satisfying $f(x_0,\mu_0)=0$ and $\frac{\partial f}{\partial x}(x_0,\mu_0)=0$. If
+\[
+  \frac{\partial f}{\partial\mu}(x_0,\mu_0)=0, \quad
+  \frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)=0, \quad
+  \frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)\neq 0, \quad
+  \frac{\partial^3 f}{\partial x^3}(x_0,\mu_0)\neq 0,
+\]
+then the system undergoes a <strong>pitchfork bifurcation</strong> at $(x_0,\mu_0)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $(x_0,\mu_0)$ is a non-hyperbolic equilibrium, $f(x_0,\mu_0)=0$ and $\frac{\partial f}{\partial x}(x_0,\mu_0)=0$. Moreover $\frac{\partial f}{\partial\mu}(x_0,\mu_0)=0$, because if it were nonzero the equilibrium curve would be unique.
+
+Write $f(x,\mu) = (x-x_0)F(x,\mu)$, where $F(x,\mu) = f(x,\mu)/(x-x_0)$ for $x\neq x_0$ and $F(x_0,\mu) = \frac{\partial f}{\partial x}(x_0,\mu)$. Then at $(x_0,\mu_0)$:
+\[
+  F = \frac{\partial f}{\partial x} = 0, \qquad
+  \frac{\partial F}{\partial x} = \frac{1}{2}\frac{\partial^2 f}{\partial x^2}, \qquad
+  \frac{\partial^2 F}{\partial x^2} = \frac{1}{3}\frac{\partial^3 f}{\partial x^3}, \qquad
+  \frac{\partial F}{\partial\mu} = \frac{\partial^2 f}{\partial x\,\partial\mu}.
+\]
+(Note: the handwritten notes omit the nonzero constants $\frac{1}{2}$ and $\frac{1}{3}$, which do not affect the non-vanishing conditions.)
+
+Assuming $\frac{\partial F}{\partial\mu}(x_0,\mu_0)\neq 0$, the implicit function theorem guarantees a unique curve $\mu=\mu(x)$ near $(x_0,\mu_0)$ with $F(x,\mu(x))=0$. Differentiating once and twice with respect to $x$ at $(x_0,\mu_0)$:
+\[
+  \frac{d\mu}{dx}(x_0) = -\frac{\frac{\partial F}{\partial x}(x_0,\mu_0)}{\frac{\partial F}{\partial\mu}(x_0,\mu_0)} = 0
+  \iff \frac{\partial F}{\partial x}(x_0,\mu_0) = 0 \iff \frac{\partial^2 f}{\partial x^2}(x_0,\mu_0)=0,
+\]
+since the line $\mu=\mu_0$ is tangent to the parabolic branch at $(x_0,\mu_0)$ (written “$\mu=x_0$” in the notes). Differentiating again gives
+\[
+  \frac{\partial^2 F}{\partial x^2}(x_0,\mu_0) + \frac{\partial F}{\partial\mu}(x_0,\mu_0)\frac{d^2\mu}{dx^2}(x_0) = 0
+  \implies \frac{d^2\mu}{dx^2}(x_0) = -\frac{\frac{\partial^2 F}{\partial x^2}(x_0,\mu_0)}{\frac{\partial F}{\partial\mu}(x_0,\mu_0)} \neq 0,
+\]
+which yields $\frac{\partial^2 F}{\partial x^2}(x_0,\mu_0)\neq 0 \iff \frac{\partial^3 f}{\partial x^3}(x_0,\mu_0)\neq 0$. Thus all four conditions follow, and the system undergoes a pitchfork bifurcation at $(x_0,\mu_0)$. <span class="qed">□</span></div>
+<p> <strong>Normal Form of Pitchfork Bifurcation   (p. 12).</strong>
+Expanding $f(x,\mu)$ in a Taylor series around $(x_0,\mu_0)$ and using $f=f_x=f_\mu=f_{xx}=0$:
+$$\begin{aligned}
+  \dot{x} = f(x,\mu)
+  &amp;= (x-x_0)(\mu-\mu_0)\frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)
+  + \frac{1}{3!}(x-x_0)^3\frac{\partial^3 f}{\partial x^3}(x_0,\mu_0) + \cdots \\
+  &amp;= \alpha(x-x_0)(\mu-\mu_0) + \beta(x-x_0)^3 + \cdots,
+\end{aligned}$$
+where $\alpha = \frac{\partial^2 f}{\partial x\,\partial\mu}(x_0,\mu_0)$ and $\beta = \frac{1}{3!}\frac{\partial^3 f}{\partial x^3}(x_0,\mu_0)$ are nonzero real constants.</p>
+<h4 class="note-h4">Subcritical Pitchfork Bifurcation    (p. 13)</h4><p>
+In the supercritical case $\dot{x} = \mu x - x^3$, the cubic term is <em>stabilizing</em>. If instead the cubic term is <em>destabilizing</em>, we obtain the <strong>subcritical pitchfork bifurcation</strong>:
+\[
+  \dot{x} = f(x,\mu) = \mu x + x^3, \qquad x,\mu\in\mathbb{R}.
+\]
+Equilibria: $x(\mu + x^2) = 0 \implies x^* = 0, \pm\sqrt{-\mu}$. The system is invariant under $x\mapsto -x$. Here $f'(x,\mu) = \mu + 3x^2$, so
+\[
+  f'(0,\mu) = \mu, \qquad f'(\pm\sqrt{-\mu},\mu) = \mu + 3(-\mu) = -2\mu.
+\]</p>
+<ul class="note-list"><li><strong>Case I ($\mu &lt; 0$):</strong> Stable fixed point at $x^*=0$ and two <em>unstable</em> fixed points at $x^*=\pm\sqrt{-\mu}$ (since $-2\mu&gt;0$).</li><li><strong>Case II ($\mu = 0$):</strong> The two unstable branches merge with the origin.</li><li><strong>Case III ($\mu &gt; 0$):</strong> The origin $x^*=0$ becomes <em>unstable</em> and no stable fixed points remain near the origin, often leading to a sudden, large jump in the system state.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig7.svg" alt="Figure 7 in Bifurcations Dynamical Systems" width="294" height="167" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>Supercritical:</strong> $\dot{x} = \mu x - x^3$ (stabilizing) — stable fixed points are created <em>after</em> the bifurcation ($\mu&gt;0$).</li><li><strong>Subcritical:</strong> $\dot{x} = \mu x + x^3$ (destabilizing) — unstable fixed points exist <em>before</em> the bifurcation ($\mu&lt;0$).</li></ul>
+        </section><section id="bifurcations-in-two-dimensional-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Bifurcations in Two-Dimensional Systems</span><a class="sec-link" href="#bifurcations-in-two-dimensional-systems" aria-label="Link to this section">#</a></h2>
+          <p>The five common bifurcations in 2D systems (p. 14) are: (i) Saddle–node, (ii) Transcritical, (iii) Pitchfork, (iv) Hopf, and (v) Homoclinic &amp; Heteroclinic bifurcations.</p>
+        </section><section id="2d-saddle-node-bifurcation-hfill-normalfont-small-pp-14-15" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">2D Saddle–Node Bifurcation    (pp. 14–15)</span><a class="sec-link" href="#2d-saddle-node-bifurcation-hfill-normalfont-small-pp-14-15" aria-label="Link to this section">#</a></h3>
+          <p>Consider the parameter-dependent 2D system
+\[
+  \dot{x} = \mu - x^2, \qquad \dot{y} = -y, \qquad \mu\in\mathbb{R}. \tag{1}
+\]
+Fixed points satisfy $\mu - x^2 = 0$, $-y=0 \implies (\pm\sqrt{\mu},0)$ for $\mu&gt;0$, $(0,0)$ for $\mu=0$, and none for $\mu&lt;0$.</p>
+<p>The Jacobian matrix is
+\[
+  J(x,y) = \begin{pmatrix} -2x &amp; 0 \\ 0 &amp; -1 \end{pmatrix}.
+\]</p>
+<ul class="note-list"><li>For $\mu &gt; 0$: $J_1(\sqrt{\mu},0) = \operatorname{diag}(-2\sqrt{\mu}, -1)$ has two negative real eigenvalues $\implies$ <strong>stable node</strong>. $J_2(-\sqrt{\mu},0) = \operatorname{diag}(2\sqrt{\mu}, -1)$ has real eigenvalues of opposite sign $\implies$ <strong>saddle point</strong>.</li><li>For $\mu = 0$: $J(0,0) = \operatorname{diag}(0,-1)$ has eigenvalues $0$ and $-1$ $\implies$ <strong>semi-stable</strong> (saddle–node).</li><li>For $\mu &lt; 0$: no fixed points exist.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig8.svg" alt="Figure 8 in Bifurcations Dynamical Systems" width="557" height="150" loading="lazy" decoding="async"></figure></section><section id="2d-transcritical-bifurcation-hfill-normalfont-small-pp-15-16" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">2D Transcritical Bifurcation    (pp. 15–16)</span><a class="sec-link" href="#2d-transcritical-bifurcation-hfill-normalfont-small-pp-15-16" aria-label="Link to this section">#</a></h3>
+          <p>Consider
+\[
+  \dot{x} = \mu x - x^2, \qquad \dot{y} = -y, \qquad \mu\in\mathbb{R}. \tag{2}
+\]
+Fixed points: $(0,0)$ and $(\mu,0)$ (distinct for $\mu\neq 0$). The Jacobian is
+\[
+  J(x,y) = \begin{pmatrix} \mu - 2x &amp; 0 \\ 0 &amp; -1 \end{pmatrix}.
+\]</p>
+<ul class="note-list"><li>At $(0,0)$: $J_1(0,0) = \operatorname{diag}(\mu,-1)$ $\implies$ <em>stable node</em> for $\mu&lt;0$, <em>semi-stable</em> for $\mu=0$, <em>saddle</em> for $\mu&gt;0$.</li><li>At $(\mu,0)$: $J_2(\mu,0) = \operatorname{diag}(-\mu,-1)$ $\implies$ <em>saddle</em> for $\mu&lt;0$, <em>stable node</em> for $\mu&gt;0$.</li></ul>
+<p>As $\mu$ crosses $0$, the two fixed points exchange stability without disappearing.</p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig9.svg" alt="Figure 9 in Bifurcations Dynamical Systems" width="565" height="150" loading="lazy" decoding="async"></figure></section><section id="2d-pitchfork-bifurcation-hfill-normalfont-small-pp-16-17" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">2D Pitchfork Bifurcation    (pp. 16–17)</span><a class="sec-link" href="#2d-pitchfork-bifurcation-hfill-normalfont-small-pp-16-17" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">2D Supercritical Pitchfork Bifurcation</h4><p>
+Consider
+\[
+  \dot{x} = \mu x - x^3, \qquad \dot{y} = -y, \qquad \mu\in\mathbb{R}. \tag{3}
+\]
+Fixed points: $(0,0)$ for all $\mu$, plus $(\pm\sqrt{\mu},0)$ for $\mu&gt;0$. The Jacobian is
+\[
+  J(x,y) = \begin{pmatrix} \mu - 3x^2 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}.
+\]</p>
+<ul class="note-list"><li>At $(0,0)$: $J(0,0) = \operatorname{diag}(\mu,-1)$ $\implies$ <em>stable node</em> for $\mu&lt;0$, <em>saddle</em> for $\mu&gt;0$.</li><li>At $(\pm\sqrt{\mu},0)$ (for $\mu&gt;0$): $J(\pm\sqrt{\mu},0) = \operatorname{diag}(-2\mu,-1)$ $\implies$ two <em>stable nodes</em>.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig10.svg" alt="Figure 10 in Bifurcations Dynamical Systems" width="555" height="150" loading="lazy" decoding="async"></figure><h4 class="note-h4">2D Subcritical Pitchfork Bifurcation    (p. 17)</h4><p>
+Consider
+\[
+  \dot{x} = \mu x + x^3, \qquad \dot{y} = -y, \qquad \mu\in\mathbb{R}. \tag{4}
+\]
+For $\mu&lt;0$, there are three distinct fixed points: $(0,0)$ and $(\pm\sqrt{-\mu},0)$. The Jacobian matrix is
+\[
+  J(x,y) = \begin{pmatrix} \mu + 3x^2 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}.
+\]</p>
+<ul class="note-list"><li>At $(0,0)$: $J(0,0) = \operatorname{diag}(\mu,-1)$, with eigenvalues $\mu, -1$. Thus $(0,0)$ is a <em>stable node</em> for $\mu&lt;0$ and a <em>saddle</em> for $\mu&gt;0$.</li><li>At $(\pm\sqrt{-\mu},0)$ (existing only for $\mu&lt;0$): $J(\pm\sqrt{-\mu},0) = \operatorname{diag}(-2\mu,-1)$, with eigenvalues $-2\mu&gt;0$ and $-1&lt;0$. Hence $(\pm\sqrt{-\mu},0)$ are <strong>saddle points</strong> for $\mu&lt;0$.</li></ul>
+<div class="thm-box"><strong>Remark.</strong> In the handwritten notes on p. 17, $J(\pm\sqrt{\mu},0)$ is written as $\operatorname{diag}(4\mu,-1)$ and $(\pm\sqrt{\mu},0)$ are called “stable nodes” for $\mu&lt;0$. Correcting the substitution $x^2 = -\mu$ gives $\mu + 3(-\mu) = -2\mu &gt; 0$, so they are saddle points that collide with the stable origin at $\mu=0$, leaving a single saddle at $(0,0)$ for $\mu&gt;0$.</div>
+        </section><section id="hopf-bifurcation-hfill-normalfont-small-pp-18-22" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Hopf Bifurcation    (pp. 18–22)</span><a class="sec-link" href="#hopf-bifurcation-hfill-normalfont-small-pp-18-22" aria-label="Link to this section">#</a></h3>
+          <p>Hopf bifurcation is a periodic bifurcation phenomenon for a 2D (or higher-dimensional) system where a pair of complex conjugate eigenvalues crosses the imaginary axis. Studied by the German scientist Eberhard Hopf (1902–1983), it occurs when a stable equilibrium point loses stability and gives birth to a limit cycle (or vice versa).</p>
+<ul class="note-list"><li><strong>Supercritical Hopf Bifurcation (soft/safe):</strong> A <em>stable</em> limit cycle is created around an <em>unstable</em> equilibrium point.</li><li><strong>Subcritical Hopf Bifurcation (hard):</strong> An <em>unstable</em> limit cycle exists around a <em>stable</em> equilibrium point.</li></ul>
+<div class="thm-box"><strong>Definition (Equilibrium Point &amp; Limit Cycle  (pp. 18–19)).</strong> An <strong>equilibrium point</strong> (fixed point) is a point where the system does not change with time (constant solution). A <strong>limit cycle</strong> is an isolated closed periodic trajectory in the phase plane: nearby trajectories spiral either toward or away from it (periodic solution). Both can act as attractors; a limit cycle frequently forms around an unstable equilibrium point via Hopf bifurcation.</div>
+<h4 class="note-h4">Supercritical Hopf Bifurcation    (pp. 20–21)</h4><p>
+Consider the 2D system with parameter $\mu\in\mathbb{R}$:
+\[
+  \dot{x} = \mu x - y - (x^2+y^2)x, \qquad
+  \dot{y} = x + \mu y - (x^2+y^2)y. \tag{1}
+\]
+Converting to polar coordinates ($r^2=x^2+y^2$, $r\dot{r} = x\dot{x}+y\dot{y}$, $r^2\dot{\theta} = x\dot{y}-\dot{x}y$):
+$$\begin{aligned}
+  r\dot{r} &amp;= \mu(x^2+y^2) - (x^2+y^2)^2 = \mu r^2 - r^4 \implies \dot{r} = \mu r - r^3, \\
+  r^2\dot{\theta} &amp;= x^2 + y^2 = r^2 \implies \dot{\theta} = 1.
+\end{aligned}$$
+Setting $\dot{r}=0 \implies r(\mu-r^2)=0 \implies r=0, \pm\sqrt{\mu}$. Setting $\dot{x}=\dot{y}=0$ gives $x^2+y^2=0$, so $(0,0)$ is the unique fixed point.</p>
+<ul class="note-list"><li>$\mu &lt; 0$: $(0,0)$ is a <em>stable spiral</em> (trajectories spiral inward anticlockwise).</li><li>$\mu = 0$: $(0,0)$ is still a <em>stable spiral</em>, though very weak (algebraic decay).</li><li>$\mu &gt; 0$: $(0,0)$ is an <em>unstable spiral</em>, surrounded by a <em>stable limit cycle</em> at $r = \sqrt{\mu}$.</li></ul>
+<p>The Jacobian matrix is
+\[
+  J(x,y) = \begin{pmatrix} \mu - 3x^2 - y^2 &amp; -1 - 2xy \\ 1 - 2xy &amp; \mu - x^2 - 3y^2 \end{pmatrix}, \qquad
+  J(0,0) = \begin{pmatrix} \mu &amp; -1 \\ 1 &amp; \mu \end{pmatrix}.
+\]
+(Note: the handwritten notes on p. 21 omit $-y^2,-x^2$ and reverse the sign of $\pm 1$, which does not change the eigenvalues at $(0,0)$.) The characteristic equation is $(\mu-\lambda)^2 + 1 = 0$, giving
+\[
+  \lambda = \mu \pm i.
+\]
+Hence $(0,0)$ is a stable spiral for $\mu&lt;0$, has purely imaginary eigenvalues $\lambda=\pm i$ at $\mu=0$, and becomes an unstable spiral surrounded by a stable limit cycle for $\mu&gt;0$.</p>
+<h4 class="note-h4">Subcritical Hopf Bifurcation    (pp. 21–22)</h4><p>
+Consider
+\[
+  \dot{x} = \mu x - y + x(x^2+y^2) - x(x^2+y^2)^2, \qquad
+  \dot{y} = x + \mu y + y(x^2+y^2) - y(x^2+y^2)^2.
+\]
+In polar coordinates:
+\[
+  \dot{r} = \mu r + r^3 - r^5, \qquad \dot{\theta} = 1.
+\]
+Setting $\dot{r}=0$ gives $r=0$ or $r^4 - r^2 - \mu = 0$, so
+\[
+  r^2 = \frac{1 \pm \sqrt{1+4\mu}}{2}.
+\]
+Again, $(0,0)$ is the unique fixed point, with linearization eigenvalues $\lambda = \mu \pm i$:</p>
+<ul class="note-list"><li>$\mu &lt; -\tfrac{1}{4}$: $(0,0)$ is a <em>stable spiral</em>; no limit cycles exist.</li><li>$-\tfrac{1}{4} &lt; \mu &lt; 0$: $(0,0)$ is a <em>stable spiral</em>; <strong>two limit cycles</strong> exist—an inner <em>unstable</em> limit cycle at $r_-^2 = \frac{1-\sqrt{1+4\mu}}{2}$ and an outer <em>stable</em> limit cycle at $r_+^2 = \frac{1+\sqrt{1+4\mu}}{2}$.</li><li>$\mu &gt; 0$: $(0,0)$ is an <em>unstable spiral</em>; only the outer <em>stable</em> limit cycle at $r_+^2 = \frac{1+\sqrt{1+4\mu}}{2}$ remains.</li></ul>
+<div class="thm-box"><strong>Remark.</strong> On p. 22 of the handwritten notes, the stability of the origin for $\mu&lt;0$ and $\mu&gt;0$ is inadvertently swapped; the classification above reflects the exact signs of $\operatorname{Re}\lambda = \mu$ and $\dot{r} = \mu r + r^3 - r^5$.</div>
+        </section><section id="homoclinic-and-heteroclinic-bifurcations-hfill-normalfont-small-p-23" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Homoclinic and Heteroclinic Bifurcations    (p. 23)</span><a class="sec-link" href="#homoclinic-and-heteroclinic-bifurcations-hfill-normalfont-small-p-23" aria-label="Link to this section">#</a></h3>
+          <p>A <strong>separatrix</strong> is a phase path which separates distinct regions in the phase plane (for example, paths entering or leaving a saddle point, a limit cycle, or paths joining two equilibrium points).</p>
+<ul class="note-list"><li><strong>Homoclinic path:</strong> A phase path that joins an equilibrium point to <em>itself</em>.</li><li><strong>Heteroclinic path:</strong> A phase path that joins one equilibrium point to <em>another</em> distinct equilibrium point.</li></ul>
+<p>In $\mathbb{R}^2$, homoclinic paths are associated with saddles, while heteroclinic paths connect hyperbolic equilibrium points (saddle–saddle, node–saddle, spiral–saddle). Phase paths joining one saddle to itself or two distinct saddles are called <strong>saddle connections</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig11.svg" alt="Figure 11 in Bifurcations Dynamical Systems" width="589" height="106" loading="lazy" decoding="async"></figure></section><section id="summary-comparison-of-bifurcation-characteristics-hfill-normalfont-small-pp-24-25" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.6</span> <span class="sec-title">Summary Comparison of Bifurcation Characteristics    (pp. 24–25)</span><a class="sec-link" href="#summary-comparison-of-bifurcation-characteristics-hfill-normalfont-small-pp-24-25" aria-label="Link to this section">#</a></h3>
+          <div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Bifurcation</strong></th><th><strong>Normal Form</strong></th><th><strong>Equilibria / Orbits</strong></th><th><strong>Key Features</strong></th></tr><tr><td>Saddle–Node</td><td>$\dot{x} = \mu + x^2$</td><td>0 ($\mu&gt;0$) $\leftrightarrow$ 2 ($\mu&lt;0$)</td><td>Sudden creation/destruction; no symmetry; $\lambda=0$ at $\mu=0$.</td></tr><tr><td>Transcritical</td><td>$\dot{x} = \mu x - x^2$</td><td>2 exist for all $\mu$</td><td>Intersect and exchange stability at $\mu=0$; $\lambda=0$ at $\mu=0$.</td></tr><tr><td>Supercritical Pitchfork</td><td>$\dot{x} = \mu x - x^3$</td><td>1 stable $\to$ 1 unstable + 2 stable</td><td>$x\mapsto -x$ symmetry essential; smooth branching.</td></tr><tr><td>Subcritical Pitchfork</td><td>$\dot{x} = \mu x + x^3$</td><td>1 stable + 2 unstable $\to$ 1 unstable</td><td>Symmetry essential; sudden jump / instability.</td></tr><tr><td>Supercritical Hopf</td><td>$\dot{r} = \mu r - r^3,\; \dot{\theta}=\omega$</td><td>Stable focus $\to$ unstable focus + stable limit cycle</td><td>Occurs in $\ge 2$D; $\lambda = \mu \pm i\omega$ crosses imaginary axis; stable oscillation.</td></tr><tr><td>Subcritical Hopf</td><td>$\dot{r} = \mu r + r^3 - r^5,\; \dot{\theta}=\omega$</td><td>Unstable limit cycle around stable focus</td><td>Can cause sudden large-amplitude oscillation (hard bifurcation).</td></tr></table></div>
+        </section><section id="lorenz-system-and-its-properties" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Lorenz System and Its Properties</span><a class="sec-link" href="#lorenz-system-and-its-properties" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="derivation-of-the-lorenz-system-rayleigh-b-enard-convection-hfill-normalfont-small-pp-26-32" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Derivation of the Lorenz System (Rayleigh–B\'enard Convection)    (pp. 26–32)</span><a class="sec-link" href="#derivation-of-the-lorenz-system-rayleigh-b-enard-convection-hfill-normalfont-small-pp-26-32" aria-label="Link to this section">#</a></h3>
+          <p>Consider a horizontal fluid layer of depth $h$, bounded by a lower plate at temperature $T_0$ ($z=0$) and an upper plate at temperature $T_1$ ($z=h$) with $T_0 &gt; T_1$. Let $\Delta T = T_0 - T_1$. Take the $x$-axis horizontal, the $z$-axis vertically upward, and assume velocity in the $y$-direction is zero: $\vec{V} = (u, 0, w)$.</p>
+<p>Under the Boussinesq approximation, the governing equations for incompressible fluid flow are:
+\begin{align*}
+  \nabla\cdot\vec{V} &amp;= 0 &amp;&amp; \text{(Continuity equation)}, \tag{1} \\
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} &amp;= -\frac{1}{\rho_0}\nabla p + \nu\nabla^2\vec{V} - \frac{\rho}{\rho_0}g\hat{z} &amp;&amp; \text{(Momentum equation)}, \tag{2} \\
+  \frac{\partial T}{\partial t} + (\vec{V}\cdot\nabla)T &amp;= \kappa\nabla^2 T &amp;&amp; \text{(Thermal convection)}, \tag{3}
+\end{align*}
+where $\rho(T) = \rho_0\{1 - \alpha(T - T_0)\}$, $\rho_0 = \rho(T_0)$, $\nu = \mu/\rho_0$ is kinematic viscosity, $\alpha$ is the coefficient of thermal expansion, $\kappa$ is thermal diffusivity, $g$ is gravitational acceleration acting downward, and $\hat{z}$ is the upward unit vector. (Remark: the handwritten notes write $+\frac{\rho}{\rho_0}g\hat{z}$ in (2), with a sign adjustment when substituting $\rho'=-\rho_0\alpha T'$ to obtain the upward buoyancy term $+\alpha g T'\hat{z}$.)</p>
+<p> 
+ <strong>Perturbation about the Conduction State (pp. 26–28).</strong>
+Write
+\[
+  T = T_b(z) + T'(x,z,t), \qquad
+  p = p_b(z) + p'(x,z,t), \qquad
+  \rho = \rho_b(z) + \rho'(x,z,t),
+\]
+where the steady conduction state is
+\[
+  T_b(z) = T_0 - (T_0 - T_1)\frac{z}{h}, \qquad
+  \rho_b(z) = \rho_0\{1 - \alpha(T_b(z) - T_0)\}, \qquad
+  \frac{dp_b}{dz} = -g\rho_b(z).
+\]
+Subtracting the base state gives:
+\[
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} = -\frac{1}{\rho_0}\nabla p' + \nu\nabla^2\vec{V} - \frac{\rho'}{\rho_0}g\hat{z}. \tag{4}
+\]
+From (3):
+\begin{align*}
+  \frac{\partial T'}{\partial t} + \left(u\frac{\partial}{\partial x} + w\frac{\partial}{\partial z}\right)\!\left\{T_0 - (T_0-T_1)\frac{z}{h} + T'\right\} &amp;= \kappa\nabla^2 T' \\
+  \implies \frac{\partial T'}{\partial t} + (\vec{V}\cdot\nabla)T' - \frac{T_0-T_1}{h}w &amp;= \kappa\nabla^2 T'. \tag{5}
+\end{align*}
+For the density perturbation:
+\[
+  \rho' = \rho - \rho_b(z) = \rho_0\{1 - \alpha(T-T_0)\} - \rho_0\{1 - \alpha(T_b-T_0)\} = -\rho_0\alpha T'. \tag{6}
+\]
+Substituting (6) into (4):
+\[
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} = -\frac{1}{\rho_0}\nabla p' + \nu\nabla^2\vec{V} + \alpha g T'\hat{z}, \tag{7}
+\]
+with boundary conditions $T' = 0$ at $z = 0, h$.</p>
+<p> 
+ <strong>Non-Dimensionalization (pp. 28–29).</strong>
+Introduce dimensionless variables:
+\[
+  x^* = \frac{x}{h}, \quad z^* = \frac{z}{h}, \quad \vec{V}^* = \frac{h}{\kappa}\vec{V}, \quad
+  t^* = \frac{\kappa}{h^2}t, \quad p^* = \frac{h^2}{\rho_0\kappa^2}p', \quad \theta^* = \frac{T'}{T_0 - T_1}.
+\]
+Defining the <strong>Prandtl number</strong> $\sigma$ and <strong>Rayleigh number</strong> $R$ by
+\[
+  \sigma = \frac{\nu}{\kappa}, \qquad R = \frac{\alpha g (T_0 - T_1) h^3}{\nu\kappa},
+\]
+and dropping asterisks yields the dimensionless <strong>Rayleigh–B\'enard convection</strong> equations:
+\begin{align*}
+  \nabla\cdot\vec{V} &amp;= 0 &amp;&amp; \text{(Continuity)}, \tag{8} \\
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} &amp;= -\nabla p + \sigma\nabla^2\vec{V} + \sigma R\,\theta\,\hat{z} &amp;&amp; \text{(Momentum)}, \tag{9} \\
+  \frac{\partial\theta}{\partial t} + (\vec{V}\cdot\nabla)\theta - w &amp;= \nabla^2\theta &amp;&amp; \text{(Heat)}, \tag{10}
+\end{align*}
+with boundary conditions $\theta = 0$ at $z = 0, 1$.</p>
+<p> 
+ <strong>Stream-Function Vorticity Formulation (p. 30).</strong>
+Introduce the stream function $\psi(x,z,t)$ with
+\[
+  u = -\frac{\partial\psi}{\partial z}, \qquad w = \frac{\partial\psi}{\partial x}.
+\]
+The vorticity has only one nonzero component (along $y$):
+\[
+  \omega = \frac{\partial u}{\partial z} - \frac{\partial w}{\partial x} = -\frac{\partial^2\psi}{\partial z^2} - \frac{\partial^2\psi}{\partial x^2} = -\nabla^2\psi.
+\]
+Taking the curl of (9) (noting $\nabla\times\nabla p = 0$) and projecting onto the $y$-direction gives:
+\[
+  \frac{\partial\omega}{\partial t} + (\vec{V}\cdot\nabla)\omega = \sigma\nabla^2\omega - \sigma R\frac{\partial\theta}{\partial x}. \tag{11}
+\]
+Using the Jacobian $J(f,g) = \frac{\partial(f,g)}{\partial(z,x)}$, we have $(\vec{V}\cdot\nabla)\omega = J(\omega,\psi)$ and $(\vec{V}\cdot\nabla)\theta = J(\theta,\psi)$. Thus (10) and (11) become:
+\begin{align*}
+  \frac{\partial\theta}{\partial t} + J(\theta,\psi) - w &amp;= \nabla^2\theta, \tag{12} \\
+  \frac{\partial\omega}{\partial t} + J(\omega,\psi) &amp;= \sigma\nabla^2\omega - \sigma R\frac{\partial\theta}{\partial x}, \tag{13}
+\end{align*}
+with $\omega = -\nabla^2\psi$ and stress-free boundary conditions $\psi = \frac{\partial^2\psi}{\partial z^2} = 0$, $\theta=0$ at $z=0,1$.   (14)</p>
+<p> 
+ <strong>Galerkin Truncation (pp. 30–32).</strong>
+Truncate $\psi$ and $\theta$ using the lowest Fourier modes satisfying (14):
+\begin{align*}
+  \psi(x,z,t) &amp;= A(t)\sin(\pi z)\sin(kx), \tag{15} \\
+  \theta(x,z,t) &amp;= B(t)\sin(\pi z)\cos(kx) - C(t)\sin(2\pi z), \tag{16}
+\end{align*}
+where $k$ is the wave number. Then:
+\[
+  \omega = -\nabla^2\psi = (k^2 + \pi^2)\psi, \qquad
+  \nabla^2\omega = -(k^2+\pi^2)^2\psi, \qquad
+  J(\omega,\psi) = 0.
+\]
+Computing $J(\theta,\psi)$:
+$$\begin{aligned}
+  J(\theta,\psi) &amp;=
+  \begin{vmatrix}
+    \partial\theta/\partial x &amp; \partial\theta/\partial z \\
+    \partial\psi/\partial x &amp; \partial\psi/\partial z
+  \end{vmatrix}
+  = -k\pi A B \sin(\pi z)\cos(\pi z) - 2\pi k A C \sin(\pi z)\cos(2\pi z)\cos(kx) \\
+  &amp;= -\frac{k\pi}{2} A B \sin(2\pi z) - k\pi A C \cos(kx)\{\sin(3\pi z) - \sin(\pi z)\} \\
+  &amp;\approx -\frac{k\pi}{2} A B \sin(2\pi z) + k\pi A C \sin(\pi z)\cos(kx)
+\end{aligned}$$
+(neglecting the higher harmonic $\sin(3\pi z)$; note the sign of $\frac{\partial(\theta,\psi)}{\partial(z,x)} = -\frac{\partial(\theta,\psi)}{\partial(x,z)}$ is used in the notes to get $+\frac{k\pi}{2}AB\sin(2\pi z) + k\pi AC\sin(\pi z)\cos(kx)$).</p>
+<p>Substituting into (12) and equating coefficients of $\sin(\pi z)\cos(kx)$ and $\sin(2\pi z)$:
+\begin{align*}
+  \frac{dB}{dt} &amp;= kA(t) - k\pi A(t)C(t) - (k^2+\pi^2)B(t), \tag{17} \\
+  \frac{dC}{dt} &amp;= \frac{k\pi}{2} A(t)B(t) - 4\pi^2 C(t). \tag{18}
+\end{align*}
+Substituting into (13) and equating coefficients of $\sin(\pi z)\sin(kx)$:
+$$
+  \frac{dA}{dt} = -\sigma(k^2+\pi^2)A(t) + \frac{\sigma R k}{k^2+\pi^2} B(t). \tag{19}
+$$</p>
+<p> 
+ <strong>Rescaling to the Lorenz Equations (p. 32).</strong>
+Let $k_c = \pi/\sqrt{2}$ be the critical wave number, and define $R_k = k/k_c$. Rescale time and amplitudes by
+\[
+  \tau = (\pi^2 + k^2)t, \qquad
+  X(\tau) = \frac{R_k}{2 + R_k^2} A(t), \qquad
+  Y(\tau) = \frac{R_k^2 R}{k_c^3(2+R_k^2)^3} B(t), \qquad
+  Z(\tau) = \frac{\sqrt{2}\,R_k^2 R}{k_c^3(2+R_k^2)^3} C(t).
+\]
+Substituting into (17)–(19) produces the autonomous 3D <strong>Lorenz equations</strong>:
+$$
+  \left\{
+  \begin{aligned}
+    \frac{dX}{d\tau} &amp;= \sigma(Y - X), \\
+    \frac{dY}{d\tau} &amp;= rX - Y - XZ, \\
+    \frac{dZ}{d\tau} &amp;= XY - bZ,
+  \end{aligned}
+  \right. \tag{20}
+$$
+where the reduced Rayleigh number $r$, critical Rayleigh number $R_c$, and geometric parameter $b$ are
+\[
+  r = \frac{R}{R_c}, \qquad
+  R_c = \frac{(\pi^2 + k^2)^3}{k^2}, \qquad
+  b = \frac{8}{2 + (k/k_c)^2} \quad \left(=\frac{8}{3} \text{ at } k = k_c\right).
+\]</p>
+        </section><section id="properties-of-the-lorenz-system-hfill-normalfont-small-pp-33-36" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Properties of the Lorenz System    (pp. 33–36)</span><a class="sec-link" href="#properties-of-the-lorenz-system-hfill-normalfont-small-pp-33-36" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Symmetry w.r.t. $x$ and $y$ axes (p. 33):</strong> Replacing $(x,y,z)$ by $(-x,-y,z)$ leaves the Lorenz equations invariant. Thus if $(x(t),y(t),z(t))$ is a solution, so is $(-x(t),-y(t),z(t))$. All solutions are either self-symmetric or come in symmetric pairs.</li><li><strong>Invariance of the $z$-axis (p. 33):</strong> If initially $x=y=0$, then $\dot{x}=\dot{y}=0$ for all time, so $x=y=0$ for all $t$, and $\dot{z} = -bz \implies z(t) = z(0)e^{-bt} \to 0$ as $t\to\infty$. Thus the $z$-axis is an invariant set and all trajectories starting on it tend to the origin $(0,0,0)$.</li><li><strong>Dissipativity (pp. 33–34):</strong> Let $V(t)$ be the volume enclosed by a closed surface $S(t)$ evolving under the flow $\vec{f} = (\dot{x},\dot{y},\dot{z})$. By the divergence theorem,
+  \[
+    \frac{dV}{dt} = \iint_S (\vec{f}\cdot\hat{n})\,\mathrm{d} A = \iiint_V (\nabla\cdot\vec{f})\,\mathrm{d} V.
+  \]
+  For the Lorenz system,
+  \[
+    \nabla\cdot\vec{f} = \frac{\partial}{\partial x}(\sigma(y-x)) + \frac{\partial}{\partial y}(rx - y - xz) + \frac{\partial}{\partial z}(xy - bz) = -(\sigma + 1 + b) &lt; 0.
+  \]
+  Therefore $\dot{V} = -(\sigma+1+b)V$, which integrates to
+  \[
+    V(t) = V(0)\,e^{-(\sigma+1+b)t}.
+  \]
+  Hence phase-space volume contracts exponentially fast toward an attracting set of zero volume; the Lorenz system is dissipative.</li><li><strong>Pitchfork bifurcation at $r=1$ (p. 34):</strong> Fixed points satisfy
+  \[
+    \sigma(y-x)=0 \implies x=y, \qquad
+    rx - y - xz = 0 \implies x(r - 1 - z)=0, \qquad
+    xy - bz = 0 \implies x^2 = bz.
+  \]
+  For all $r$, $(0,0,0)$ is a fixed point. For $r &gt; 1$, two additional symmetric fixed points appear:
+  \[
+    C^+ = \bigl(\sqrt{b(r-1)},\, \sqrt{b(r-1)},\, r-1\bigr), \qquad
+    C^- = \bigl(-\sqrt{b(r-1)},\, -\sqrt{b(r-1)},\, r-1\bigr).
+  \]
+  As $r \to 1^+$, $C^\pm$ merge with the origin, producing a pitchfork bifurcation.</li><li><strong>Linear stability at the origin (p. 35):</strong> Linearizing around $(0,0,0)$ gives $\dot{x}=\sigma(y-x)$, $\dot{y}=rx-y$, and the decoupled equation $\dot{z}=-bz$ (so $z(t)=z(0)e^{-bt}\to 0$). For the $(x,y)$ subsystem,
+  \[
+    \begin{pmatrix}\dot{x}\\\dot{y}\end{pmatrix} = \begin{pmatrix}-\sigma &amp; \sigma \\ r &amp; -1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix},
+  \]
+  with trace $\tau = -(\sigma+1) &lt; 0$ and determinant $\Delta = \sigma(1-r)$.
+  
+
+<ul class="note-list"><li>If $r &gt; 1$: $\Delta &lt; 0$, so $(0,0,0)$ is a <em>saddle</em> (one outgoing and two incoming directions in $\mathbb{R}^3$).</li><li>If $r &lt; 1$: $\Delta &gt; 0$ and $\tau &lt; 0$, so all directions are incoming; $(0,0,0)$ is a <em>sink</em> (stable node).</li></ul></li><li><strong>Global stability of the origin for $0 &lt; r &lt; 1$ (pp. 35–36):</strong> Consider the Lyapunov function
+  \[
+    V(x,y,z) = \frac{x^2}{\sigma} + y^2 + z^2.
+  \]
+  Its orbital derivative is
+  $$\begin{aligned}
+    \frac{\dot{V}}{2} &amp;= \frac{x\dot{x}}{\sigma} + y\dot{y} + z\dot{z}
+    = x(y-x) + y(rx - y - xz) + z(xy - bz) \\
+    &amp;= -x^2 + (1+r)xy - y^2 - bz^2 \\
+    &amp;= -\left[x - \frac{1+r}{2}y\right]^2 - \left[1 - \left(\frac{1+r}{2}\right)^2\right]y^2 - bz^2.
+  \end{aligned}$$
+  For $0 &lt; r &lt; 1$, we have $0 &lt; \frac{1+r}{2} &lt; 1$, so $1 - \left(\frac{1+r}{2}\right)^2 &gt; 0$. Thus $\dot{V} &lt; 0$ for all $(x,y,z) \neq (0,0,0)$ and $\dot{V}=0$ iff $(x,y,z)=(0,0,0)$. By Lyapunov's stability theorem, the origin is globally asymptotically stable for $0 &lt; r &lt; 1$.</li><li><strong>Linear stability at the fixed points $C^\pm$ (p. 36):</strong> <em>Listed as a topic heading in the lecture notes (no derivation provided).</em></li><li><strong>Boundedness of solutions in the Lorenz system (p. 36):</strong> <em>Listed as a topic heading in the lecture notes (no derivation provided).</em></li></ol>
+        </section><section id="convection-of-a-couple-stress-fluid-layer" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Convection of a Couple-Stress Fluid Layer</span><a class="sec-link" href="#convection-of-a-couple-stress-fluid-layer" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="governing-equations-and-perturbation-hfill-normalfont-small-pp-37-38" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Governing Equations and Perturbation    (pp. 37–38)</span><a class="sec-link" href="#governing-equations-and-perturbation-hfill-normalfont-small-pp-37-38" aria-label="Link to this section">#</a></h3>
+          <p>Consider convection in a rectangular layer of couple-stress fluid of depth $h$, confined between two stress-free boundaries heated from below ($T=T_0$ at $z=0$, $T=T_1$ at $z=h$, $T_0 &gt; T_1$, $\Delta T = T_0 - T_1$). In the absence of body couple, the governing equations are:
+\begin{align*}
+  \nabla\cdot\vec{V} &amp;= 0, \tag{1} \\
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} &amp;= -\frac{1}{\rho_0}\nabla p + \frac{1}{\rho_0}(\mu - \mu_c\nabla^2)\nabla^2\vec{V} - \frac{\rho}{\rho_0}g\hat{z}, \tag{2} \\
+  \frac{\partial T}{\partial t} + (\vec{V}\cdot\nabla)T &amp;= \kappa\nabla^2 T, \tag{3}
+\end{align*}
+where $\mu$ is the dynamic viscosity, $\mu_c$ is the <strong>couple-stress viscosity</strong>, $\rho(T) = \rho_0\{1-\alpha(T-T_0)\}$, and all other symbols are as in Section 3.</p>
+<p>Introducing perturbations $T = T_b(z)+T'$, $p = p_b(z)+p'$, $\rho = \rho_b(z)+\rho'$ around $T_b(z) = T_0 - (T_0-T_1)z/h$ with $dp_b/dz = -g\rho_b(z)$ and $\rho' = -\rho_0\alpha T'$ gives:
+\begin{align*}
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} &amp;= -\frac{1}{\rho_0}\nabla p' + \frac{1}{\rho_0}(\mu - \mu_c\nabla^2)\nabla^2\vec{V} + \alpha g T'\hat{z}, \tag{4,7} \\
+  \frac{\partial T'}{\partial t} + (\vec{V}\cdot\nabla)T' - \frac{T_0-T_1}{h}w &amp;= \kappa\nabla^2 T', \tag{5}
+\end{align*}
+with $T'=0$ at $z=0,h$.</p>
+        </section><section id="non-dimensionalization-and-stream-function-vorticity-hfill-normalfont-small-pp-39-40" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Non-Dimensionalization and Stream-Function Vorticity    (pp. 39–40)</span><a class="sec-link" href="#non-dimensionalization-and-stream-function-vorticity-hfill-normalfont-small-pp-39-40" aria-label="Link to this section">#</a></h3>
+          <p>Using the same scaling $x^*=x/h$, $z^*=z/h$, $\vec{V}^* = (h/\kappa)\vec{V}$, $t^*=(\kappa/h^2)t$, $p^* = \frac{h^2}{\rho_0\kappa^2}p'$, $\theta^* = T'/(T_0-T_1)$, and defining the <strong>couple-stress parameter</strong>
+\[
+  C = \frac{\mu_c}{\mu} \qquad (\text{dimensionless form absorbs } h^{-2}),
+\]
+together with $\sigma = \nu/\kappa$ and $R = \alpha g(T_0-T_1)h^3/(\nu\kappa)$, we obtain (omitting asterisks):
+\begin{align*}
+  \nabla\cdot\vec{V} &amp;= 0, \tag{8} \\
+  \frac{\partial\vec{V}}{\partial t} + (\vec{V}\cdot\nabla)\vec{V} &amp;= -\nabla p + \sigma(1 - C\nabla^2)\nabla^2\vec{V} + \sigma R\,\theta\,\hat{z}, \tag{9} \\
+  \frac{\partial\theta}{\partial t} + (\vec{V}\cdot\nabla)\theta - w &amp;= \nabla^2\theta. \tag{10}
+\end{align*}
+With stream function $u = -\psi_z$, $w = \psi_x$, vorticity $\omega = -\nabla^2\psi$, and Jacobian $J(\psi,f) = \frac{\partial(\psi,f)}{\partial(x,z)}$, taking the curl of (9) and projecting along $y$ yields:
+\begin{align*}
+  \frac{\partial\theta}{\partial t} + J(\psi,\theta) - w &amp;= \nabla^2\theta, \tag{12} \\
+  \frac{\partial\omega}{\partial t} + J(\psi,\omega) &amp;= \sigma(1 - C\nabla^2)\nabla^2\omega - \sigma R\frac{\partial\theta}{\partial x}. \tag{13}
+\end{align*}</p>
+        </section><section id="galerkin-expansion-and-lorenz-like-couple-stress-system-hfill-normalfont-small-pp-41-42" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Galerkin Expansion and Lorenz-Like Couple-Stress System    (pp. 41–42)</span><a class="sec-link" href="#galerkin-expansion-and-lorenz-like-couple-stress-system-hfill-normalfont-small-pp-41-42" aria-label="Link to this section">#</a></h3>
+          <p>For stress-free boundaries $\psi = \psi_{zz} = 0$ and $\theta = 0$ at $z=0,1$, expand:
+\[
+  \psi(x,z,t) = A(t)\sin(\pi z)\sin(kx), \qquad
+  \theta(x,z,t) = B(t)\sin(\pi z)\cos(kx) - D(t)\sin(2\pi z).
+\]
+Then $\omega = (\pi^2+k^2)\psi$, $\nabla^2\omega = -(\pi^2+k^2)^2\psi$, $J(\psi,\omega)=0$, and
+\[
+  J(\psi,\theta) \approx \frac{k\pi}{2}A(t)B(t)\sin(2\pi z) + \pi k A(t)D(t)\sin(\pi z)\cos(kx)
+\]
+(neglecting $\sin(3\pi z)$). Substituting into (12) and (13):
+\begin{align*}
+  \frac{dB}{dt} &amp;= kA(t) - k\pi A(t)D(t) - (\pi^2+k^2)B(t), \tag{14} \\
+  \frac{dD}{dt} &amp;= \frac{k\pi}{2}A(t)B(t) - 4\pi^2 D(t), \tag{15} \\
+  \frac{dA}{dt} &amp;= -\sigma\bigl(1 + C(\pi^2+k^2)\bigr)(\pi^2+k^2)A(t) + \frac{\sigma R k}{\pi^2+k^2} B(t). \tag{16}
+\end{align*}
+(Remark: since $\nabla^2\omega = -(\pi^2+k^2)\omega$, the operator $(1 - C\nabla^2)$ acts on this mode as multiplication by $1 + C(\pi^2+k^2) = 1 + C_1$.)</p>
+<p>Rescaling with $\tau = (\pi^2+k^2)t$, $k_c = \pi/\sqrt{2}$, $R_k = k/k_c$:
+\[
+  X(\tau) = \frac{R_k}{2+R_k^2}A(t), \qquad
+  Y(\tau) = \frac{R_k^2 R}{k_c^3(2+R_k^2)^3}B(t), \qquad
+  Z(\tau) = \frac{\sqrt{2}\,R_k^2 R}{k_c^3(2+R_k^2)^3}D(t),
+\]
+we obtain the <strong>Lorenz-like couple-stress system</strong>:
+$$
+  \left\{
+  \begin{aligned}
+    \frac{dX}{d\tau} &amp;= \sigma\bigl\{Y - (1+C_1)X\bigr\}, \\
+    \frac{dY}{d\tau} &amp;= rX - Y - XZ, \\
+    \frac{dZ}{d\tau} &amp;= XY - bZ,
+  \end{aligned}
+  \right. \tag{17}
+$$
+where
+\[
+  r = \frac{R}{R_c}, \qquad
+  R_c = \frac{(\pi^2+k^2)^3}{k^2}, \qquad
+  b = \frac{8}{2+(k/k_c)^2}, \qquad
+  C_1 = \frac{\pi^2\{2+(k/k_c)^2\}}{2}\,C.
+\]
+When $C=0$ ($C_1=0$), system (17) reduces to the classical Lorenz system for a Newtonian incompressible fluid.</p>
+        </section><section id="poincar-e-index-of-a-point" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Poincar\'e Index of a Point</span><a class="sec-link" href="#poincar-e-index-of-a-point" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="definition-and-angle-variation-hfill-normalfont-small-pp-43-44" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Definition and Angle Variation    (pp. 43–44)</span><a class="sec-link" href="#definition-and-angle-variation-hfill-normalfont-small-pp-43-44" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Poincar\'e Index).</strong> The <strong>index of a point</strong> (or <strong>Poincar\'e index</strong>) is an integer that represents how the direction of a vector field “winds” around that point as one traverses a small closed curve enclosing it once in the counter-clockwise direction:
+
+
+<ul class="note-list"><li>Counter-clockwise rotation of the field vector by $2\pi$ $\longrightarrow$ Index $+1$.</li><li>Clockwise rotation of the field vector by $2\pi$ $\longrightarrow$ Index $-1$.</li></ul>
+
+
+For a non-degenerate (simple) equilibrium point, $\text{Index} = \operatorname{sgn}(\det J)$.</div>
+<p>Consider the planar system $\dot{x} = X(x,y)$, $\dot{y} = Y(x,y)$. Let $\Gamma$ be a smooth simple closed curve, traversed counter-clockwise, consisting only of ordinary points. At any point $Q\in\Gamma$, the phase-path slope is $dy/dx = Y/X$. In time $\delta t&gt;0$, $\delta x \approx X(x_Q,y_Q)\delta t$ and $\delta y \approx Y(x_Q,y_Q)\delta t$. Thus the vector $\vec{S} = (X,Y)$ is tangent to the phase path and points in the direction of increasing $t$. Its inclination angle $\phi$ (measured anticlockwise from the positive $x$-axis) satisfies
+\[
+  \tan\phi = \frac{Y}{X}.
+\]
+As $Q$ traverses $\Gamma$ once anticlockwise, $\phi$ varies continuously and returns to its initial value modulo $2\pi$. Writing $[\phi]_\Gamma = 2\pi I_\Gamma$, the integer $I_\Gamma$ is the <strong>index of $\Gamma$</strong>.</p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig12.svg" alt="Figure 12 in Bifurcations Dynamical Systems" width="431" height="172" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Example (p. 44).</strong> Trace $\vec{S}$ and $\phi$ for $X(x,y) = 2x^2 - 1$, $Y(x,y) = 2xy$ on the unit circle $\Gamma : x^2+y^2=1$.
+Equilibria inside $\Gamma$: $2x^2-1=0$ and $2xy=0 \implies (\pm 1/\sqrt{2}, 0)$.
+On $\Gamma$, write $x=\cos\theta$, $y=\sin\theta$ ($0\le\theta\le 2\pi$). Then
+\[
+  (X,Y) = (2\cos^2\theta - 1,\, 2\sin\theta\cos\theta) = (\cos 2\theta,\, \sin 2\theta),
+\]
+so $\phi = 2\theta$. As $\theta$ increases from $0$ to $2\pi$ (points $A \to B \to C \to A'$), $\phi$ increases through $0 \to \pi \to 2\pi \to 4\pi$ (remark: p. 44 writes $\pi/2$ at $B$, a clerical slip for $\pi$). In one complete counter-clockwise revolution, $[\phi]_\Gamma = 4\pi$, so $I_\Gamma = 2$.</div>
+        </section><section id="integral-formula-for-the-poincar-e-index-hfill-normalfont-small-pp-45-46" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Integral Formula for the Poincar\'e Index    (pp. 45–46)</span><a class="sec-link" href="#integral-formula-for-the-poincar-e-index-hfill-normalfont-small-pp-45-46" aria-label="Link to this section">#</a></h3>
+          <p>Parametrize $\Gamma$ counter-clockwise by $r(s) = (x(s), y(s))$, $s_0 \le s \le s_1$, with $r(s_0) = r(s_1)$. Differentiating $\tan\phi = Y/X$ with respect to $s$:
+\[
+  \sec^2\phi\,\frac{d\phi}{ds} = \frac{XY' - YX'}{X^2}
+  \implies \frac{d\phi}{ds} = \frac{XY' - YX'}{(1+\tan^2\phi)X^2} = \frac{XY' - YX'}{X^2 + Y^2}.
+\]
+Therefore,
+\[
+  I_\Gamma = \frac{1}{2\pi}[\phi]_\Gamma = \frac{1}{2\pi}\int_{s_0}^{s_1}\frac{XY' - YX'}{X^2 + Y^2}\,\mathrm{d} s. \tag{2}
+\]
+Regarding $R(s)=(X,Y)$ as a position vector tracing a closed curve $\Gamma_R$ in the $(X,Y)$ plane, $\Gamma_R$ encircles the origin $I_\Gamma$ times (positive if counter-clockwise, negative if clockwise), so (2) becomes the line integral
+\[
+  I_\Gamma = \frac{1}{2\pi}\oint_{\Gamma_R}\frac{X\,\mathrm{d} Y - Y\,\mathrm{d} X}{X^2 + Y^2}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig13.svg" alt="Figure 13 in Bifurcations Dynamical Systems" width="379" height="152" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Example (p. 46).</strong> For $\dot{x}=2x^2-1$, $\dot{y}=2xy$, and $\Gamma$ the unit circle, $(X,Y)=(\cos 2\theta,\sin 2\theta)$ gives
+\[
+  I_\Gamma = \frac{1}{2\pi}\int_0^{2\pi}\frac{2\cos^2 2\theta + 2\sin^2 2\theta}{\cos^2 2\theta + \sin^2 2\theta}\,\mathrm{d}\theta
+  = \frac{1}{2\pi}\int_0^{2\pi} 2\,\mathrm{d}\theta = \frac{2}{2\pi}(2\pi) = 2.
+\]</div>
+        </section><section id="index-theorem-corollary-and-index-of-equilibrium-points-hfill-normalfont-small-pp-47-49" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Index Theorem, Corollary, and Index of Equilibrium Points    (pp. 47–49)</span><a class="sec-link" href="#index-theorem-corollary-and-index-of-equilibrium-points-hfill-normalfont-small-pp-47-49" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Zero Index Theorem  (p. 47)).</strong> Suppose $\Gamma$ lies in a simply connected region on which $X,Y$ and their first partial derivatives are continuous, and $X,Y$ are not simultaneously zero (i.e. no critical point lies on or inside $\Gamma$). Then $I_\Gamma = 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the chain rule, $X' = X_x x' + X_y y'$ and $Y' = Y_x x' + Y_y y'$, so (2) becomes the line integral
+\[
+  I_\Gamma = \frac{1}{2\pi}\oint_\Gamma (P\,\mathrm{d} x + Q\,\mathrm{d} y), \qquad
+  P = \frac{XY_x - YX_x}{X^2+Y^2}, \quad Q = \frac{XY_y - YX_y}{X^2+Y^2}.
+\]
+(Note: the handwritten notes on p. 47 write $x^2+y^2$ in the denominator as a clerical slip for $X^2+Y^2$.) Since $X^2+Y^2\neq 0$ on $\Gamma$ and its interior $D_\Gamma$, Green's theorem applies:
+\[
+  I_\Gamma = \frac{1}{2\pi}\iint_{D_\Gamma}\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,\mathrm{d} x\,\mathrm{d} y.
+\]
+Direct differentiation shows $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \equiv 0$ on $D_\Gamma$. Therefore $I_\Gamma = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Homotopy Invariance  (p. 48)).</strong> Let $\Gamma$ be a simple closed curve and $\Gamma'$ a simple closed curve inside $\Gamma$. If there is no equilibrium point on $\Gamma$, $\Gamma'$, or in the annular region between them, and if $X,Y$ and their first partial derivatives are continuous there, then $I_\Gamma = I_{\Gamma'}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Connect $\Gamma$ and $\Gamma'$ by a narrow bridge $AA'$ (with twin return edge $B'B$) to form a composite simply connected closed contour $C = ABAA'B'A'A$ traversed anticlockwise (interior on the left), excluding all equilibrium points inside $\Gamma'$. By the Zero Index Theorem, $I_C = 0$:
+\[
+  0 = I_C = \frac{1}{2\pi}\oint_C \,\mathrm{d}\phi
+  = \frac{1}{2\pi}\left(\oint_\Gamma\,\mathrm{d}\phi + \int_{AA'}\,\mathrm{d}\phi - \oint_{\Gamma'}\,\mathrm{d}\phi + \int_{A'A}\,\mathrm{d}\phi\right).
+\]
+Since the bridge integrals cancel ($\int_{A'A}\,\mathrm{d}\phi = -\int_{AA'}\,\mathrm{d}\phi$), we obtain $\oint_\Gamma\,\mathrm{d}\phi = \oint_{\Gamma'}\,\mathrm{d}\phi$, hence $I_\Gamma = I_{\Gamma'}$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig14.svg" alt="Figure 14 in Bifurcations Dynamical Systems" width="254" height="175" loading="lazy" decoding="async"></figure><p> 
+ <strong>Index of Equilibrium Points   (p. 49).</strong>
+(i) <strong>Saddle point:</strong> $(-2\pi) \to -1$.  
+(ii) <strong>Centre:</strong> $(+2\pi) \to +1$.  
+(iii) <strong>Spiral</strong> (stable/unstable): $+1$.  
+(iv) <strong>Node</strong> (stable/unstable): $+1$.</p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig15.svg" alt="Figure 15 in Bifurcations Dynamical Systems" width="565" height="117" loading="lazy" decoding="async"></figure></section><section id="structural-stability-structural-bifurcation-of-2d-incompressible-flows" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Structural Stability &amp; Structural Bifurcation of 2D Incompressible Flows</span><a class="sec-link" href="#structural-stability-structural-bifurcation-of-2d-incompressible-flows" aria-label="Link to this section">#</a></h2>
+          <p> <strong>Q1. Define topological mapping. Which properties remain invariant? When do two phase portraits have the same topological structure?   (pp. 50–51)</strong></p>
+<div class="thm-box"><strong>Definition (Topological Mapping / Homeomorphism).</strong> A mapping $h : X \to Y$ is a <strong>topological mapping</strong> (homeomorphism) if: (i) $h$ is bijective (one-to-one and onto), (ii) $h$ is continuous, and (iii) $h^{-1}$ exists and is continuous.</div>
+<p>Although a homeomorphism can drastically change the metric shape of trajectories, topological properties are preserved: singular points map to singular points, and closed curves remain closed curves.</p>
+<p>Two dynamical systems $\dot{x}=f_1(x)$ and $\dot{y}=f_2(y)$ in a region $G\subset\mathbb{R}^2$ have the <strong>same topological structure</strong> if there exists a homeomorphism $T : G\to G$ mapping paths of system (1) onto paths of system (2) such that $x_1,x_2$ lie on the same path of (1) iff $T(x_1),T(x_2)$ lie on the same path of (2) (and analogously for $T^{-1}$).</p>
+<p> 
+ <strong>Q2. Distinguish between structurally stable and structurally unstable dynamical systems with examples.   (pp. 52–53)</strong></p>
+<p>A system $\dot{x}=f(x)$ in $G\subset\mathbb{R}^n$ is <strong>structurally stable</strong> (with respect to an admitted class of perturbations) if an infinitesimal change of $f(x)$ leaves the topological structure unaffected in $G$; otherwise it is <strong>structurally unstable</strong>. Structural stability depends on <em>both</em> $f(x)$ and the class of perturbations allowed.</p>
+<p>Consider the linear system in $\mathbb{R}^2$:
+\[
+  \dot{x} = -x, \qquad \dot{y} = -2y, \tag{1--2}
+\]
+which has a stable node at $(0,0)$.</p>
+<ul class="note-list"><li><strong>Analytic perturbation:</strong> Add $\mu x$ to $\dot{y}$:
+  \[
+    \dot{x} = -x, \qquad \dot{y} = -2y + \mu x. \tag{3--4}
+  \]
+  The eigenvalues remain $-1$ and $-2$ for all $\mu$; the origin remains a stable node for both $\mu=0$ and $\mu\neq 0$. Thus (1–2) is <em>structurally stable</em> under this analytic perturbation.</li><li><strong>Non-analytic perturbation:</strong> Add $\mu\sqrt{|x|}$ to $\dot{x}$:
+  \[
+    \dot{x} = \mu\sqrt{|x|} - x, \qquad \dot{y} = -2y. \tag{5--6}
+  \]
+  If $\mu &gt; 0$, there are <em>two</em> singular points on the $x$-axis: $(0,0)$ (partially like a stable node and partially like a saddle) and $(\mu^2,0)$ (a stable node). For $\mu &lt; 0$, symmetrically, the singularities are $(0,0)$ and $(-\mu^2,0)$. Hence (1–2) is <em>structurally unstable</em> under this non-analytic perturbation.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig16.svg" alt="Figure 16 in Bifurcations Dynamical Systems" width="534" height="109" loading="lazy" decoding="async"></figure><p> 
+ <strong>Q3. What is meant by structural bifurcation of a system?   (p. 51)</strong></p>
+<p>Phase portraits near hyperbolic points are structurally stable with respect to $C^1$-perturbations, whereas phase portraits near non-hyperbolic points may lose their topological structure under $C^1$-perturbations. The phenomenon where a small variation of the system causes a change in its topological structure is called <strong>structural bifurcation</strong>, and the parameters responsible are called <strong>structural bifurcation parameters</strong>.</p>
+<p> 
+ <strong>Q4. State the classical Prandtl condition for flow separation.   (p. 54)</strong></p>
+<p><em>Statement:</em> Flow separation can only occur at a boundary point $x$ where the normal derivative of the tangential velocity field vanishes:
+\[
+  \frac{\partial u(x)}{\partial n} = 0.
+\]</p>
+<p> 
+ <strong>Q5 &amp; Q6. Define the spaces $C^r_n(TM)$, $D^r(TM)$, and $B_0^r(TM)$, and prove $B_0^r(TM) \subset D^r(TM) \subset C^r_n(TM) \subset C^r(TM)$.   (pp. 54, 63)</strong></p>
+<p>Let $M \subset \mathbb{R}^2$ be a closed and bounded domain with boundary $\partial M$, unit tangent vector $\tau$, unit normal vector $n$, tangent bundle $TM$, and integer $r \ge 1$. Let $C^r(TM)$ be the space of all $r$-times continuously differentiable vector fields $u$ on $M$, with $u_n = u\cdot n$ and $u_\tau = u\cdot\tau$. Define:
+$$\begin{aligned}
+  C_n^r(TM) &amp;= \{u \in C^r(TM) : u_n|_{\partial M} = 0\}, \\
+  D^r(TM)   &amp;= \{u \in C^r(TM) : u_n|_{\partial M} = 0,\; \nabla\cdot u = 0\}, \\
+  B_0^r(TM) &amp;= \{u \in D^r(TM) : u|_{\partial M} = 0\}.
+\end{aligned}$$
+<em>Proof of inclusions (p. 63):</em></p>
+<ul class="note-list"><li>$B_0^r(TM) \subset D^r(TM)$: Fields in $B_0^r(TM)$ are divergence-free and satisfy $u|_{\partial M}=0$ (both $u_n=0$ and $u_\tau=0$), which is strictly stronger than $u_n|_{\partial M}=0$.</li><li>$D^r(TM) \subset C_n^r(TM)$: Fields in $D^r(TM)$ satisfy both $u_n|_{\partial M}=0$ and $\nabla\cdot u=0$, whereas $C_n^r(TM)$ only requires $u_n|_{\partial M}=0$.</li><li>$C_n^r(TM) \subset C^r(TM)$: $C_n^r(TM)$ is the subspace of $C^r(TM)$ obeying the additional boundary condition $u_n|_{\partial M}=0$.</li></ul>
+<p>Combining the three inclusions gives $B_0^r(TM) \subset D^r(TM) \subset C_n^r(TM) \subset C^r(TM)$.</p>
+<p> 
+ <strong>Q7. Define topological equivalence of two divergence-free vector fields.   (p. 55)</strong></p>
+<p>Two divergence-free vector fields $\vec{u},\vec{v}\in D^r(TM)$ on $M$ (or $D\subset\mathbb{R}^n$) are <strong>topologically equivalent</strong> if there exists a homeomorphism $h : M \to M$ that maps the orbits (streamlines/integral curves) of $\vec{u}$ onto those of $\vec{v}$ while preserving their orientation (direction of motion).</p>
+<p> 
+ <strong>Q8. Distinguish between bifurcation in local structure and global structure.   (p. 56)</strong></p>
+<p>Let $\vec{u} \in C^1([0,T], X)$ and $0 &lt; t_0 &lt; T$.</p>
+<ul class="note-list"><li><strong>Global structural bifurcation:</strong> $\vec{u}$ has a bifurcation at $t=t_0$ in its <em>global</em> structure if for all $t^- &lt; t_0 &lt; t^+$ sufficiently close to $t_0$, $\vec{u}(\cdot; t^-)$ is not topologically equivalent to $\vec{u}(\cdot; t^+)$ on $M$.</li><li><strong>Local structural bifurcation:</strong> $\vec{u}$ has a bifurcation at $t=t_0$ in its <em>local</em> structure in a neighbourhood $U\subset M$ of $x_0$ if for all $t^- &lt; t_0 &lt; t^+$ sufficiently close to $t_0$, $\vec{u}(\cdot; t^-)$ and $\vec{u}(\cdot; t^+)$ are not topologically equivalent locally in $U$.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig17.svg" alt="Figure 17 in Bifurcations Dynamical Systems" width="419" height="140" loading="lazy" decoding="async"></figure><p>Bifurcation in local structure occurs at $t=t_0$ near both $p$ and $q$, even though there is no global structural bifurcation when passing directly from (a) to (c).</p>
+<p> 
+ <strong>Q9. Define structurally stable vector field.   (p. 57)</strong></p>
+<p>A vector field $\vec{v} \in X$ (where $X = D^r(TM)$ or $B_0^r(TM)$) is <strong>structurally stable</strong> in $X$ if there exists a neighbourhood $O \subset X$ of $\vec{v}$ such that for every $\vec{u}\in O$, $\vec{u}$ and $\vec{v}$ are topologically equivalent.</p>
+<p> 
+ <strong>Q10–Q15. Singularities, Regularity, Boundary Saddles, and $D$-Regular Fields.   (pp. 58–59)</strong></p>
+<ul class="note-list"><li><strong>Q10 (Singular point &amp; non-degeneracy):</strong> $p\in M$ is a <em>singular point</em> of a divergence-free field $\vec{v}$ if $\vec{v}(p)=0$. It is <em>non-degenerate</em> if the Jacobian matrix $D\vec{v}(p)$ is invertible.</li><li><strong>Q11 (Regular field):</strong> $\vec{v}$ is <em>regular</em> if all singular points of $\vec{v}$ are non-degenerate.</li><li><strong>Q12 (Nature of non-degenerate singularities):</strong> An interior non-degenerate singular point of $\vec{v}$ is either a <em>centre</em> or a <em>saddle</em>; a non-degenerate boundary singularity must be a <em>saddle</em>.</li><li><strong>Q13 (Self-connected interior saddle):</strong> Saddles of $\vec{v}$ must be connected to saddles. An interior saddle $p\in M$ is <em>self-connected</em> if it is connected only to itself, forming a graph with the topology of the figure 8 or $\infty$.</li><li><strong>Q14 ($\partial$-regular, $\partial$-singular, $\partial$-saddle):</strong> For $\vec{v}\in B_0^r(TM)$ (or $D^r(TM)$), $p\in\partial M$ is <em>$\partial$-regular</em> if $\frac{\partial v_\tau}{\partial n}(p)\neq 0$; otherwise $p$ is <em>$\partial$-singular</em>. A $\partial$-singular point is <em>non-degenerate</em> (a <em>$\partial$-saddle point</em>) if
+  \[
+    \det\begin{pmatrix}
+      \dfrac{\partial^2 v_\tau}{\partial\tau^2}(p) &amp; \dfrac{\partial^2 v_\tau}{\partial\tau\,\partial n}(p) \\[8pt]
+      \dfrac{\partial^2 v_n}{\partial\tau\,\partial n}(p) &amp; \dfrac{\partial^2 v_n}{\partial n^2}(p)
+    \end{pmatrix} \neq 0.
+  \]</li><li><strong>Q15 ($D$-regular vector field):</strong> $\vec{v}\in B_0^r(TM)$ ($r\ge 2$) is <strong>$D$-regular</strong> if $\vec{v}$ is regular in the interior $M^\circ$ and all <em>$\partial$-singular</em> points of $\vec{v}$ on $\partial M$ are non-degenerate. <em>(Note: the handwritten notes write “$\partial$-regular” here, a clerical slip for “$\partial$-singular”.)</em></li></ul>
+<p> 
+ <strong>Q16. Necessary and sufficient conditions for structural stability of an incompressible vector field on a compact 2D manifold.   (p. 60)</strong></p>
+<div class="thm-box"><strong>Theorem (Peixoto-type Theorem for Incompressible 2D Flows).</strong> An incompressible vector field $\vec{v}$ on a compact 2D manifold $M\subset S^2$ (with or without boundary) is structurally stable <em>if and only if</em>:
+
+
+<ol class="note-list"><li>$\vec{v}$ is regular;</li><li>all interior saddle points of $\vec{v}$ are self-connected; and</li><li>each boundary saddle point is connected to boundary saddles on the <em>same</em> connected component of $\partial M$.</li></ol></div>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig18.svg" alt="Figure 18 in Bifurcations Dynamical Systems" width="375" height="148" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Remark.</strong> In prototype (a), boundary saddles $p, s$ on the outer boundary are connected to boundary saddles $q, r$ on the inner boundary component, violating condition (c), so (a) is structurally unstable. (The handwritten notes at the bottom of p. 60 remark “does not have any saddle points on the boundary,” which conflicts with the caption above it.)</div>
+<p> 
+ <strong>Q17–Q19. Orbits, $\omega$- and $\alpha$-Limit Sets, and Limit Cycles.   (p. 61)</strong></p>
+<ul class="note-list"><li><strong>Q17 (Orbit &amp; closed/periodic orbit):</strong> For $\vec{v}\in C_n^r(TM)$, $\gamma = \{\phi(x,t)\}_{t\in\mathbb{R}}$ is the orbit through $x\in M$ at $t=0$. It is <em>closed/periodic</em> if $\exists\, T_0&gt;0$ such that $\phi(x,t)=\phi(x,t+T_0)$ for all $t\in\mathbb{R}$.</li><li><strong>Q18 ($\omega$- and $\alpha$-limit sets):</strong>
+  \[
+    \omega(x) = \{y\in M : \exists\, t_n\to\infty \text{ s.t.\ } \phi(x,t_n)\to y\}, \qquad
+    \alpha(x) = \{y\in M : \exists\, t_n\to -\infty \text{ s.t.\ } \phi(x,t_n)\to y\}.
+  \]</li><li><strong>Q19 (Limit cycle):</strong> An isolated closed trajectory whose existence, number, or stability can change under small perturbations, leading to a structural bifurcation.</li></ul>
+<p> 
+ <strong>Q20. State the Singularity Classification Theorem.   (p. 62)</strong></p>
+<div class="thm-box"><strong>Theorem (Singularity Classification Theorem).</strong> Let $M$ be a 2D compact manifold (with or without boundary) and $p\in M$ an isolated singular point of $\vec{v}\in D^r(TM)$, $r\ge 1$. Then $p$ is connected only to a finite number of orbits, and the stable and unstable orbits connected to $p$ alternate when tracing a closed curve around $p$. Furthermore:
+
+
+<ol class="note-list"><li>If $p\in M^\circ$, then $p$ is connected by $2n$ ($n\ge 0$) orbits ($n$ stable, $n$ unstable), and $\operatorname{ind}(\vec{v},p) = 1 - n$.</li><li>If $p\in\partial M$, then $p$ is connected by $n+2$ ($n\ge 0$) orbits (two on $\partial M$), and $\operatorname{ind}(\vec{v},p) = -\dfrac{1}{2}n$.</li></ol></div>
+<p> 
+ <strong>Q21. State the Structural Bifurcation Theorem and illustrate with prototype examples.   (pp. 64–65)</strong></p>
+<p>Let $\vec{u}\in C^1([0,T], B_0^r(TM))$ ($r\ge 2$) and its normal derivative $\vec{v} = \partial\vec{u}/\partial n$ be Taylor-expanded around $t=t_0$:
+\[
+  \vec{u}(x,t) = u^0(x) + (t-t_0)u^1(x) + o(|t-t_0|), \qquad
+  \vec{v}(x,t) = v^0(x) + (t-t_0)v^1(x) + o(|t-t_0|),
+\]
+where $u^0(x)=u(x,t_0)$, $u^1(x)=\frac{\partial\vec{u}}{\partial t}(x,t_0)$, $v^0(x)=\frac{\partial u^0}{\partial n}$, and $v^1(x)=\frac{\partial u^1}{\partial n}$.</p>
+<p><strong>Assumption:</strong> There exists an isolated $\partial$-singular point $x_0\in\partial M$ of $v^0$ and an integer $k\ge 2$ such that $v^0, v^1 \in C^{k+1}$ near $x_0$ and:
+$$\begin{aligned}
+  v^0(x_0) &amp;= 0 &amp;&amp; \text{(Prandtl condition)}, \\
+  \operatorname{ind}(v^0, x_0) &amp;\neq -\tfrac{1}{2} &amp;&amp; \text{(First necessary condition)}, \\
+  v^1(x_0) &amp;\neq 0 &amp;&amp; \text{(Second necessary condition)}, \\
+  \frac{\partial^k}{\partial\tau^k}\bigl(v^0_\tau(x_0)\bigr) &amp;\neq 0 &amp;&amp; \text{(Technical condition)}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Theorem (Structural Bifurcation Theorem).</strong> Under the above Assumption:
+
+
+<ol class="note-list"><li>$\vec{u}(x,t)$ undergoes a bifurcation in its <em>local</em> structure at $(x_0,t_0)$; and</li><li>if $x_0\in\partial M$ is the unique singular point on $\partial M$ with index $\operatorname{ind}(v^0,x_0)$, then $\vec{u}(x,t)$ undergoes a bifurcation in its <em>global</em> structure at $t=t_0$.</li></ol></div>
+<p> <strong>Prototype Boundary Separation Schematics (p. 65):</strong></p>
+<figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig19.svg" alt="Figure 19 in Bifurcations Dynamical Systems" width="455" height="98" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig20.svg" alt="Figure 20 in Bifurcations Dynamical Systems" width="455" height="102" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/bifurcations-dynamical-systems-mmo41-a14-sb-msc-sem-iv_fig21.svg" alt="Figure 21 in Bifurcations Dynamical Systems" width="474" height="102" loading="lazy" decoding="async"></figure><p> 
+ <strong>Q22. Physical interpretation of the four conditions of the Structural Bifurcation Theorem.   (pp. 66–67)</strong></p>
+<ol class="note-list"><li><strong>First condition</strong> ($\vec{v}^0(\vec{x}_0)=0$): Equivalent to $\frac{\partial\vec{u}^0}{\partial n}(\vec{x}_0)=0$. In 2D incompressible Euler or Navier–Stokes flow, this means the leading-order vorticity vanishes at $\vec{x}_0$ (the Prandtl separation condition).</li><li><strong>Second condition</strong> ($\operatorname{ind}(\vec{v}^0,\vec{x}_0)\neq -\frac{1}{2}$): There are $m\neq 1$ interior orbits of $\vec{v}^0$ (and hence of $\vec{u}^0 = x_2\vec{v}^0$) connected to $\vec{x}_0\in\Gamma$, showing that $\vec{x}_0$ is a <em>degenerate</em> $\partial$-singular point of $\vec{u}^0$.</li><li><strong>Third condition</strong> ($\vec{v}^1(\vec{x}_0)\neq 0$): Equivalently $\frac{\partial\vec{u}^1}{\partial n}(\vec{x}_0)\neq 0$, meaning the first-order term in the Taylor expansion of the boundary vorticity does not vanish.</li><li><strong>Fourth condition</strong> ($\frac{\partial^k}{\partial\tau^k}(\vec{v}^0_\tau(\vec{x}_0))\neq 0$): A technical condition ensuring that the tangential component $u^0_\tau$ has a nontrivial Taylor expansion. Writing
+  \[
+    u^0(x) = \bigl(c x_2 + 2a x_1 x_2 + b x_2^2 + x_2 h_1(x),\; -a x_2^2 + x_2 h_2(x)\bigr), \qquad h_i(x)=o(|x|),
+  \]
+  degeneracy of $\vec{x}_0$ forces $c=0$ and $a=0$, so the smallest integer $k$ satisfying this condition must obey $k\ge 2$.</li></ol>
+<p> 
+ <strong>Q23. Equivalence of the four velocity-field conditions with the vorticity conditions.   (pp. 68–70)</strong></p>
+<p>Show that for $\vec{u}^0,\vec{u}^1\in C^3$ near $\vec{x}_0\in\partial M$ ($k=2$), the four conditions
+\[
+  \vec{v}^0(\vec{x}_0)=0, \qquad \operatorname{ind}(\vec{v}^0,\vec{x}_0)\neq -\tfrac{1}{2}, \qquad
+  \frac{\partial^2\vec{v}^0_\tau(\vec{x}_0)}{\partial\tau^2}\neq 0, \qquad \vec{v}^1(\vec{x}_0)\neq 0
+\]
+are equivalent to
+\[
+  \omega(P^*,T^*)=0, \qquad \frac{\partial\omega}{\partial\tau}(P^*,T^*)=0, \qquad
+  \frac{\partial^2\omega}{\partial\tau^2}(P^*,T^*)\neq 0, \qquad \frac{\partial\omega}{\partial t}(P^*,T^*)\neq 0.
+\]</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Locally flatten the boundary section $\Gamma^0 \subset \partial M$ to the vertical line $x=1$ with unit normal $n=(1,0)$ and unit tangent $\tau=(0,1)$, so $\frac{\partial}{\partial n}=\partial_x$ and $\frac{\partial}{\partial\tau}=\partial_y$. Then $\vec{v}^0 = \partial_x\vec{u} = (u_x, v_x)$.
+
+
+<ol class="note-list"><li>By incompressibility $u_x + v_y = 0$ and no-slip $v=0$ on $\Gamma^0$, we have $v_y=0 \implies u_x=0$ on $\Gamma^0$. By no-penetration $u=0$ on $\Gamma^0$, we have $u_y=0$, so $\omega = v_x - u_y = v_x$. Hence $\vec{v}^0 = (0,\omega)$, and therefore $\vec{v}^0(\vec{x}_0)=0 \iff \omega(P^*,T^*)=0$.</li><li>$\operatorname{ind}(\vec{v}^0,\vec{x}_0)\neq -\frac{1}{2}$ holds iff the Jacobian of $\vec{v}^0 = \partial\vec{u}/\partial n$ is degenerate:
+  \[
+    \begin{vmatrix} u_{xx} &amp; u_{xy} \\ v_{xx} &amp; v_{xy} \end{vmatrix} = 0.
+  \]
+  Since $u_x=0$ identically on $\Gamma^0$, $u_{xy}=0$; differentiating $u_x+v_y=0$ in $x$ gives $u_{xx}=-v_{xy}$. Thus the determinant becomes $-v_{xy}^2 = 0 \iff v_{xy}=0$. Since $u=0$ on $\Gamma^0 \implies u_{yy}=0$, we have $\frac{\partial\omega}{\partial\tau} = v_{xy} - u_{yy} = v_{xy}$, so $\frac{\partial\omega}{\partial\tau}(P^*,T^*)=0$.</li><li>Since $\omega = v_x - u_y$, $\frac{\partial^2\omega}{\partial\tau^2} = \frac{\partial^2 v_x}{\partial\tau^2} - \frac{\partial^3 u}{\partial\tau^3} = \frac{\partial^2 v_x}{\partial\tau^2}$ (as $u=0$ on $\Gamma^0$). Because $v_x = v^0_\tau$, $\frac{\partial^2 v^0_\tau(\vec{x}_0)}{\partial\tau^2}\neq 0 \iff \frac{\partial^2\omega}{\partial\tau^2}(P^*,T^*)\neq 0$.</li><li>Since $\vec{v}^1 = \frac{\partial\vec{u}^1}{\partial n} = \frac{\partial}{\partial t}\!\left(\frac{\partial\vec{u}^0}{\partial n}\right) = \frac{\partial}{\partial t}(0,\omega) = \bigl(0, \frac{\partial\omega}{\partial t}\bigr)$, we have $\vec{v}^1(\vec{x}_0)\neq 0 \iff \frac{\partial\omega}{\partial t}(P^*,T^*)\neq 0$. </li></ol> <span class="qed">□</span></div>
+<p> 
+ <strong>Q24. Prove structural bifurcation and the presence of an adverse pressure gradient via the strong maximum principle and Hopf Lemma.   (pp. 71–72)</strong></p>
+<p>Let $(\vec{u},p)$ solve the 2D incompressible Navier–Stokes equations with no-slip boundary conditions. Assume at $P^*\in\partial M$ and critical time $T^*$:</p>
+<ol class="note-list"><li>$\omega \ge 0$ in a neighbourhood $U_1$ of $P^*$ when $t &lt; T^*$;</li><li>$\omega(P^*,T^*)=0$, $\frac{\partial\omega}{\partial\tau}(P^*,T^*)=0$, $\frac{\partial^2\omega}{\partial\tau^2}(P^*,T^*)&gt;0$, and $\frac{\partial\omega}{\partial t}(P^*,T^*)&lt;0$.</li></ol>
+<p><strong>(a)</strong> By Q23 and the Structural Bifurcation Theorem (Q21), the conditions in (ii) immediately imply that $\vec{u}$ undergoes a <em>local structural bifurcation</em> at $(P^*,T^*)$.</p>
+<p><strong>(b)</strong> Consider the 2D Navier–Stokes equations:
+\[
+  \frac{\partial\vec{u}}{\partial t} + (\vec{u}\cdot\nabla)\vec{u} - \frac{1}{R}\Delta\vec{u} + \nabla p = 0, \qquad
+  \nabla\cdot\vec{u} = 0, \qquad \vec{u}|_{\partial M} = 0. \tag{1--2}
+\]
+In vorticity form ($\omega = -\frac{\partial u_1}{\partial x_2} + \frac{\partial u_2}{\partial x_1}$),
+\[
+  \frac{\partial\omega}{\partial t} + (\vec{u}\cdot\nabla)\omega - \frac{1}{R}\Delta\omega = 0
+  \implies \Delta\omega = R\!\left[\frac{\partial\omega}{\partial t} + (\vec{u}\cdot\nabla)\omega\right].
+\]
+At $(P^*,T^*)$, since $\vec{u}|_{\partial M}=0$ and $\frac{\partial\omega}{\partial t}(P^*,T^*)&lt;0$, we have $\Delta\omega(P^*,T^*) = R\frac{\partial\omega}{\partial t}(P^*,T^*) &lt; 0$. By continuity, there exists a neighbourhood $U_2$ of $P^*$ such that
+\[
+  \Delta\omega(\cdot,\cdot,T^*) &lt; 0 \quad \text{in } U_2.
+\]
+Let $U^* = U_1 \cap U_2$ (which contains a portion of $\Gamma^0$ in its boundary). By (i), $\omega(\cdot,\cdot,T^*)\ge 0$ in $U_1$, so $\Delta\omega &lt; 0$ in $U^*$ and $\omega \ge 0$ on $\partial U^*$. Thus $\omega$ is strictly <em>superharmonic</em> in $U^*$. (Note: the handwritten notes write “subharmonic”, a terminology slip.)</p>
+<p>By the <strong>strong minimum principle</strong> (i.e. strong maximum principle applied to $-\omega$), $\omega &gt; 0$ in $U^*$. Since $\omega(P^*,T^*)=0$ is a strict boundary minimum, the <strong>Hopf Lemma</strong> implies that the outward normal derivative satisfies
+\[
+  \frac{\partial\omega}{\partial n}(P^*,T^*) &lt; 0.
+\]
+Finally, on $\Gamma^0$ where $\vec{u}=0$, taking the inner product of the momentum equation (1) with the unit tangent $\tau$ and using $\tau\cdot\Delta\vec{u} = \frac{\partial\omega}{\partial n}$ yields
+\[
+  \frac{\partial p}{\partial\tau} = \frac{\partial p}{\partial y} = \frac{1}{R}\frac{\partial\omega}{\partial n} &lt; 0 \quad \text{at } (P^*,T^*).
+\]
+(Note: the handwritten notes write $R\frac{\partial\omega}{\partial n}$, which has the same sign since $R&gt;0$.) Hence an <strong>adverse pressure gradient</strong> is present at $(P^*,T^*)$.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

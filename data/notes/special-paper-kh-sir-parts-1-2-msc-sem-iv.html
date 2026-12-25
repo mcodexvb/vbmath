@@ -1,0 +1,523 @@
+<section id="color-primary" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§1.</span> 
+
+        <section id="section-7-2-generator-polynomials-hfill-normalfont-small-source-p-1-book-p-137" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Section 7.2: Generator Polynomials   [Source p. 1 / Book p. 137]</span><a class="sec-link" href="#section-7-2-generator-polynomials-hfill-normalfont-small-source-p-1-book-p-137" aria-label="Link to this section">#</a></h3>
+          
+<p> <em>(Continuation of the proof that if $C$ is a cyclic code, then $\pi(C)$ is an ideal of $\mathbb{F}_q[x]/(x^n-1)$.)</em></p>
+<p> 
+  of $\pi(C)$ with $(f_0, f_1, \dots, f_{n-1}) \in C$, the polynomial
+\[
+  xf(x) = f_{n-1} + f_0 x + f_1 x^2 + \dots + f_{n-2} x^{n-1}
+\]
+is also an element of $\pi(C)$ since $C$ is cyclic. Thus, $x^2 f(x) = x(xf(x))$ is an element of $\pi(C)$. By induction, we know that $x^i f(x)$ belongs to $\pi(C)$ for all $i \ge 0$. Since $C$ is a linear code and $\pi$ is a linear transformation, $\pi(C)$ is a linear space over $\mathbb{F}_q$. Hence, for any $g(x) = g_0 + g_1 x + \dots + g_{n-1} x^{n-1} \in \mathbb{F}_q[x]/(x^n-1)$, the polynomial
+\[
+  g(x)f(x) = \sum_{i=0}^{n-1} g_i \bigl(x^i f(x)\bigr)
+\]
+is an element of $\pi(C)$. Therefore, $\pi(C)$ is an ideal of $\mathbb{F}_q[x]/(x^n-1)$ since (ii) of Definition 7.1.5 is also satisfied.   $\square$</p>
+<p> 
+ <strong>Example 7.2.2.</strong></p>
+<ol class="note-list"><li>The code $C = \{(0,0,0), (1,1,1), (2,2,2)\}$ is a ternary cyclic code. The corresponding ideal in $\mathbb{F}_3[x]/(x^3-1)$ is $\pi(C) = \{0,\; 1+x+x^2,\; 2+2x+2x^2\}$.</li><li>The set $I = \{0,\; 1+x^2,\; x+x^3,\; 1+x+x^2+x^3\}$ is an ideal in $\mathbb{F}_2[x]/(x^4-1)$. The corresponding cyclic code is $\pi^{-1}(I) = \{0000,\; 1010,\; 0101,\; 1111\}$.</li><li>The trivial cyclic codes $\{\mathbf{0}\}$ and $\mathbb{F}_q^n$ correspond to the trivial ideals $\{0\}$ and $\mathbb{F}_q[x]/(x^n-1)$, respectively.</li></ol>
+<p> 
+ <strong>Theorem 7.2.3.</strong> <em>Let $I$ be a nonzero ideal in $\mathbb{F}_q[x]/(x^n-1)$ and let $g(x)$ be a nonzero monic polynomial of the least degree in $I$. Then $g(x)$ is a generator of $I$ and divides $x^n-1$.</em></p>
+<p> 
+ <em>Proof.</em> For the first part, we refer to the proof of Theorem 7.1.10. Consider the division algorithm
+\[
+  x^n - 1 = s(x)g(x) + r(x)
+\]
+with $\deg(r(x)) &lt; \deg(g(x))$. Hence,
+\[
+  r(x) = (x^n - 1) - s(x)g(x)
+\]
+is an element of $I$ (note that $x^n-1$ is the zero element of $\mathbb{F}_q[x]/(x^n-1)$). This implies that $r(x) = 0$ since $g(x)$ has the lowest degree. Hence, $g(x)$ is a divisor of $x^n-1$.   $\square$</p>
+<p> 
+ <strong>Example 7.2.4.</strong> In Example 7.2.2(i), the polynomial $1+x+x^2$ is of the least degree. It divides $x^3-1$. In Example 7.2.2(ii), the polynomial $1+x^2$ is of the least degree. It divides $x^4-1$. For the code $\mathbb{F}_q^n$, the polynomial $1$ is of the least degree.</p>
+<p>
+ <strong>   [Source p. 2 / Book p. 139]</strong></p>
+<p> 
+ <strong>Example 7.2.11.</strong> In order to find all binary cyclic codes of length $6$, we factorize the polynomial $x^6-1 \in \mathbb{F}_2[x]$:
+\[
+  x^6 - 1 = (1+x)^2 (1+x+x^2)^2.
+\]
+List all the monic divisors of $x^6-1$:
+$$\begin{aligned}
+  &amp;1, &amp;&amp; 1+x, &amp;&amp; 1+x+x^2, \\
+  &amp;(1+x)^2, &amp;&amp; (1+x)(1+x+x^2), &amp;&amp; (1+x)^2(1+x+x^2), \\
+  &amp;(1+x+x^2)^2, &amp;&amp; (1+x)(1+x+x^2)^2, &amp;&amp; 1+x^6.
+\end{aligned}$$
+Thus, there are nine binary cyclic codes of length $6$ altogether. Based on the map $\pi$, we can easily write down all these cyclic codes. For instance, the cyclic code corresponding to the polynomial $(1+x+x^2)^2$ is
+\[
+  \{000000,\; 101010,\; 010101,\; 111111\}.
+\]</p>
+<p>  From the above example, we find that the number of cyclic codes of length $n$ can be determined if we know the factorization of $x^n-1$. We have the following result.</p>
+<p> 
+ <strong>Theorem 7.2.12.</strong> <em>Let $x^n - 1 \in \mathbb{F}_q[x]$ have the factorization
+\[
+  x^n - 1 = \prod_{i=1}^{r} p_i^{e_i}(x),
+\]
+where $p_1(x), p_2(x), \dots, p_r(x)$ are distinct monic irreducible polynomials and $e_i \ge 1$ for all $i = 1, 2, \dots, r$. Then there are $\prod_{i=1}^{r}(e_i+1)$ cyclic codes of length $n$ over $\mathbb{F}_q$.</em></p>
+<p> 
+ <span class="ednote"><span class="ednote-lbl">Note:</span> no. of cyclic codes of length $30$ over $\mathbb{F}_{32}$.</span></p>
+<p> 
+  The proof of Theorem 7.2.12 follows from Corollary 7.2.9 by counting the number of monic divisors of $x^n-1$.</p>
+<p> 
+ <strong>Example 7.2.13.</strong> Using Theorem 3.4.11, we can factorize the polynomial $x^n-1$, and thus the number of cyclic codes of length $n$ can be determined by Theorem 7.2.12. Tables 7.1 and 7.2 show the factorization of $x^n-1$ and the number of $q$-ary cyclic codes of length $n$, for $1 \le n \le 10$ and $q = 2, 3$.</p>
+<p> 
+  Since a cyclic code is totally determined by its generator polynomial, all the parameters of the code are also determined by the generator polynomial. The following result gives the dimension in terms of the generator polynomial.</p>
+<p>
+ <strong>   [Source p. 3 / Book p. 140]</strong></p>
+<div class="env-table">
+   
+  <div class="fig-cap">Table 7.1: Binary cyclic codes of length up to $10$.</div>
+  
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$n$</th><th>Factorization of $x^n - 1$ in $\mathbb{F}_2[x]$</th><th>No. of cyclic codes</th></tr><tr><td>$1$</td><td>$1+x$</td><td>$2$</td></tr><tr><td>$2$</td><td>$(1+x)^2$</td><td>$3$</td></tr><tr><td>$3$</td><td>$(1+x)(1+x+x^2)$</td><td>$4$</td></tr><tr><td>$4$</td><td>$(1+x)^4$</td><td>$5$</td></tr><tr><td>$5$</td><td>$(1+x)(1+x+x^2+x^3+x^4)$</td><td>$4$</td></tr><tr><td>$6$</td><td>$(1+x)^2(1+x+x^2)^2$</td><td>$9$</td></tr><tr><td>$7$</td><td>$(1+x)(1+x^2+x^3)(1+x+x^3)$</td><td>$8$</td></tr><tr><td>$8$</td><td>$(1+x)^8$</td><td>$9$</td></tr><tr><td>$9$</td><td>$(1+x)(1+x+x^2)(1+x^3+x^6)$</td><td>$8$</td></tr><tr><td>$10$</td><td>$(1+x)^2(1+x+x^2+x^3+x^4)^2$</td><td>$9$</td></tr></table></div>
+</div>
+<p> <strong>Theorem 7.2.14.</strong> <em>Let $g(x)$ be the generator polynomial of an ideal of $\mathbb{F}_q[x]/(x^n-1)$. Then the corresponding cyclic code has dimension $k$ if the degree of $g(x)$ is $n-k$.</em></p>
+<p> 
+ <em>Proof.</em> For two polynomials $c_1(x) \neq c_2(x)$ with $\deg(c_i(x)) \le k-1$ ($i=1,2$), we have clearly that $g(x)c_1(x) \not\equiv g(x)c_2(x) \pmod{x^n-1}$. Hence, the set
+\[
+  A := \{g(x)c(x) : c(x) \in \mathbb{F}_q[x]/(x^n-1),\; \deg(c(x)) \le k-1\}
+\]
+has $q^k$ elements and is a subset of the ideal $\langle g(x) \rangle$. On the other hand, for any codeword $g(x)a(x)$ with $a(x) \in \mathbb{F}_q[x]/(x^n-1)$, we write
+$$\tag{7.3}
+  a(x)g(x) = u(x)(x^n - 1) + v(x)
+$$
+with $\deg(v(x)) &lt; n$. By (7.3), we have that $v(x) = a(x)g(x) - u(x)(x^n-1)$. Hence, $g(x)$ divides $v(x)$. Write $v(x) = g(x)b(x)$ for some polynomial $b(x)$. Then $\deg(b(x)) &lt; k$, so $v(x)$ is in $A$. This shows that $A$ is the same as $\langle g(x) \rangle$. Hence, the dimension of the code is $\log_q |A| = k$.   $\square$</p>
+<p> 
+ <strong>Example 7.2.15(i).</strong> Based on the factorization $x^7 - 1 = (1+x)(1+x^2+x^3)(1+x+x^3) \in \mathbb{F}_2[x]$, we know that there are only two binary $[7,3]$-cyclic codes:
+$$\begin{aligned}
+  \langle (1+x)(1+x^2+x^3) \rangle = \{&amp;0000000,\; 1110100,\; 0111010,\; 0011101,\\
+  &amp;1001110,\; 0100111,\; 1010011,\; 1101001\}.
+\end{aligned}$$</p>
+        </section><section id="section-8-1-bch-codes-hfill-normalfont-small-source-p-4-book-p-161" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Section 8.1: BCH Codes   [Source p. 4 / Book p. 161]</span><a class="sec-link" href="#section-8-1-bch-codes-hfill-normalfont-small-source-p-4-book-p-161" aria-label="Link to this section">#</a></h3>
+          
+<p>  $\beta$ of $M^{(i)}(x)$ is an element of $\mathbb{F}_{q^m}$, and therefore $\beta$ satisfies $\beta^{q^m-1} - 1 = 0$; i.e., $x - \beta$ is a linear divisor of $x^{q^m-1} - 1$. By Theorem 3.4.8 again, $M^{(i)}(x)$ has no multiple roots. Hence, $M^{(i)}(x)$ is a divisor of $x^{q^m-1} - 1$. For a subset $I$ of $\mathbb{Z}_{q^m-1}$, the least common multiple $\operatorname{lcm}\bigl(M^{(i)}(x)\bigr)_{i\in I}$ is a divisor of $x^{q^m-1} - 1$ as well by Lemma 8.1.3.</p>
+<p> 
+  The above example provides a method to find some divisors of $x^{q^m-1} - 1$. These divisors can be chosen as generator polynomials of cyclic codes of length $q^m - 1$.</p>
+<p> 
+ <strong>Definition 8.1.6.</strong> Let $\alpha$ be a primitive element of $\mathbb{F}_{q^m}$ and denote by $M^{(i)}(x)$ the minimal polynomial of $\alpha^i$ with respect to $\mathbb{F}_q$. A <em>(primitive) BCH code</em> over $\mathbb{F}_q$ of length $n = q^m - 1$ with <em>designed distance</em> $\delta$ is a $q$-ary cyclic code generated by
+\[
+  g(x) := \operatorname{lcm}\!\bigl(M^{(a)}(x),\, M^{(a+1)}(x),\, \dots,\, M^{(a+\delta-2)}(x)\bigr)
+\]
+for some integer $a$. Furthermore, the code is called <em>narrow-sense</em> if $a = 1$.</p>
+<p> 
+ <strong>Example 8.1.7.</strong></p>
+<ol class="note-list"><li>Let $\alpha$ be a primitive element of $\mathbb{F}_{2^m}$. Then a narrow-sense binary BCH code with designed distance $2$ is a cyclic code generated by $M^{(1)}(x)$. It is in fact a Hamming code (see Exercise 7.20).</li><li>Let $\alpha \in \mathbb{F}_8$ be a root of $1+x+x^3$. Then it is a primitive element of $\mathbb{F}_8$. The polynomials $M^{(1)}(x)$ and $M^{(2)}(x)$ are both equal to $1+x+x^3$. Hence, a narrow-sense binary BCH code of length $7$ generated by $\operatorname{lcm}(M^{(1)}(x), M^{(2)}(x)) = 1+x+x^3$ is a $[7,4]$-code. In fact, it is a binary $[7,4,3]$-Hamming code (see Exercise 7.20).</li><li>With $\alpha$ as in (ii), a binary BCH code of length $7$ generated by $\operatorname{lcm}(M^{(0)}(x), M^{(1)}(x), M^{(2)}(x)) = \operatorname{lcm}(1+x,\, 1+x+x^3) = (1+x)(1+x+x^3)$ is a $[7,3]$-cyclic code. It is easy to verify that this code is the dual code of the Hamming code of (ii).</li></ol>
+<p> 
+ <strong>Example 8.1.8.</strong> Let $\beta$ be a root of $1+x+x^2 \in \mathbb{F}_2[x]$, then $\mathbb{F}_4 = \mathbb{F}_2[\beta]$. Let $\alpha$ be a root of $\beta + x + x^2 \in \mathbb{F}_4[x]$. Then $\alpha$ is a primitive element of $\mathbb{F}_{16}$. Consider the narrow-sense $4$-ary BCH code of length $15$ with designed distance $4$. Then the generator polynomial is
+\[
+  g(x) = \operatorname{lcm}\!\bigl(M^{(1)}(x),\, M^{(2)}(x),\, M^{(3)}(x)\bigr) = 1 + \beta x + \beta x^2 + x^3 + x^4 + \beta^2 x^5 + x^6.
+\]</p>
+<p> 
+ <strong>8.1.2 Parameters of BCH codes.</strong> The length of a BCH code is clearly $q^m - 1$. We consider the dimension of BCH codes first.</p>
+<p>
+ <strong>   [Source p. 5 / Book p. 164]</strong></p>
+<div class="env-table">
+   
+  <div class="fig-cap">Table 8.2: Generator polynomials of narrow-sense binary BCH codes of length $15$.</div>
+  
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$n$</th><th>$k$</th><th>$t$</th><th>Generator polynomial</th></tr><tr><td>$15$</td><td>$11$</td><td>$1$</td><td>$1+x+x^4$</td></tr><tr><td>$15$</td><td>$7$</td><td>$2$</td><td>$(1+x+x^4)(1+x+x^2+x^3+x^4)$</td></tr><tr><td>$15$</td><td>$5$</td><td>$3$</td><td>$(1+x+x^4)(1+x+x^2+x^3+x^4)(1+x+x^2)$</td></tr></table></div>
+</div>
+<p>  Minimal polynomials:
+$$\begin{aligned}
+  M^{(0)}(x) &amp;= 1+x, \\
+  M^{(1)}(x) = M^{(2)}(x) = M^{(4)}(x) = M^{(8)}(x) &amp;= 1+x+x^4, \\
+  M^{(3)}(x) = M^{(6)}(x) = M^{(12)}(x) = M^{(9)}(x) &amp;= 1+x+x^2+x^3+x^4, \\
+  M^{(5)}(x) = M^{(10)}(x) &amp;= 1+x+x^2, \\
+  M^{(7)}(x) = M^{(14)}(x) = M^{(13)}(x) = M^{(11)}(x) &amp;= 1+x^3+x^4.
+\end{aligned}$$
+The generator polynomials of the narrow-sense binary BCH codes of length $15$ in Table 8.1 are given in Table 8.2.</p>
+<p> 
+  Example 8.1.10(ii) shows that the lower bound in Theorem 8.1.9(ii) can be improved in some cases. The following result gives a sufficient condition under which the lower bound in Theorem 8.1.9(ii) can be achieved.</p>
+<p> 
+ <strong>Proposition 8.1.12.</strong> <em>A narrow-sense $q$-ary BCH code of length $q^m - 1$ with designed distance $\delta$ has dimension exactly $q^m - 1 - m(\delta - 1)$ if $q \neq 2$ and $\gcd(q^m - 1, e) = 1$ for all $1 \le e \le \delta - 1$.</em></p>
+<p> 
+ <em>Proof.</em> From the proof of Theorem 8.1.9, we know that the dimension is equal to
+\[
+  q^m - 1 - \left|\bigcup_{i=1}^{\delta-1} C_i\right|,
+\]
+where $C_i$ stands for the cyclotomic coset of $q$ modulo $q^m - 1$ containing $i$. Hence, it is sufficient to prove that $|C_i| = m$ for all $1 \le i \le \delta - 1$, and that $C_i$ and $C_j$ are disjoint for all $1 \le i &lt; j \le \delta - 1$.</p>
+<p> 
+  For any integer $1 \le t \le m-1$, we claim that $i \not\equiv q^t i \pmod{q^m-1}$ for $1 \le i \le \delta - 1$. Otherwise, we would have $(q^t - 1)i \equiv 0 \pmod{q^m - 1}$. This forces $(q^t - 1) \equiv 0 \pmod{q^m - 1}$ as $\gcd(i, q^m - 1) = 1$. This is a contradiction. This implies that $|C_i| = m$ for all $1 \le i \le \delta - 1$.</p>
+<p> 
+  For any integers $1 \le i &lt; j \le \delta - 1$, we claim that $j \not\equiv q^s i \pmod{q^m - 1}$ for any integer $s \ge 0$. Otherwise, we would have $j - i \equiv (q^s - 1)i \pmod{q^m - 1}$.</p>
+<p>
+ <strong>   [Source p. 6 / Book p. 166]</strong></p>
+<p> 
+ <em>Proof.</em> If $c(x)$ is a codeword of $C$, then there exists a polynomial $f(x)$ such that $c(x) = g(x)f(x)$. Thus, we have $c(\alpha_i) = g(\alpha_i)f(\alpha_i) = 0$ for all $i = 1, \dots, r$. Conversely, if $c(\alpha_i) = 0$ for all $i = 1, \dots, r$, then $c(x)$ is divisible by $g(x)$ since $g(x)$ has no multiple roots. This means that $c(x)$ is a codeword of $C$.   $\square$</p>
+<p> 
+ <strong>Example 8.1.17.</strong> Consider the binary $[7,4]$-Hamming code with generator polynomial $g(x) = 1+x+x^3$. As all the elements of $\mathbb{F}_8 \setminus \{0,1\}$ are roots of $c(x) = 1+x+x^2+x^3+x^4+x^5+x^6 = (x^7-1)/(x-1)$, all the roots of $g(x)$ are roots of $c(x)$ as well. Thus, $1111111$ is a codeword.</p>
+<p> 
+ <span class="ednote"><span class="ednote-lbl">Note:</span> — find p.c. matrix of it</span></p>
+<p> 
+  The following theorem explains the term ‘designed distance’.</p>
+<p> 
+ <strong>Theorem 8.1.18.</strong> <em>A BCH code with designed distance $\delta$ has minimum distance at least $\delta$.</em></p>
+<p> 
+ <em>Proof.</em> Let $\alpha$ be a primitive element of $\mathbb{F}_{q^m}$ and let $C$ be a BCH code generated by $g(x) := \operatorname{lcm}(M^{(a)}(x), M^{(a+1)}(x), \dots, M^{(a+\delta-2)}(x))$. It is clear that the elements $\alpha^a, \dots, \alpha^{a+\delta-2}$ are roots of $g(x)$.</p>
+<p> 
+  Suppose that the minimum distance $d$ of $C$ is less than $\delta$. Then there exists a nonzero codeword $c(x) = c_0 + c_1 x + \dots + c_{n-1} x^{n-1}$ such that $\operatorname{wt}(c(x)) = d &lt; \delta$. By Lemma 8.1.16, we have $c(\alpha^i) = 0$ for all $i = a, \dots, a+\delta-2$; i.e.,
+$$\tag{8.1}
+  \begin{pmatrix}
+    1 &amp; \alpha^a &amp; (\alpha^a)^2 &amp; \cdots &amp; (\alpha^a)^{n-1} \\
+    1 &amp; \alpha^{a+1} &amp; (\alpha^{a+1})^2 &amp; \cdots &amp; (\alpha^{a+1})^{n-1} \\
+    1 &amp; \alpha^{a+2} &amp; (\alpha^{a+2})^2 &amp; \cdots &amp; (\alpha^{a+2})^{n-1} \\
+    \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    1 &amp; \alpha^{a+\delta-2} &amp; (\alpha^{a+\delta-2})^2 &amp; \cdots &amp; (\alpha^{a+\delta-2})^{n-1}
+  \end{pmatrix}
+  \begin{pmatrix}
+    c_0 \\ c_1 \\ c_2 \\ \vdots \\ c_{n-1}
+  \end{pmatrix}
+  = \mathbf{0}.
+$$
+Assume that the support of $c(x)$ is $R = \{i_1, \dots, i_d\}$, i.e., $c_j \neq 0$ if and only if $j \in R$. Then (8.1) becomes
+$$\tag{8.2}
+  \begin{pmatrix}
+    (\alpha^a)^{i_1} &amp; (\alpha^a)^{i_2} &amp; (\alpha^a)^{i_3} &amp; \cdots &amp; (\alpha^a)^{i_d} \\
+    (\alpha^{a+1})^{i_1} &amp; (\alpha^{a+1})^{i_2} &amp; (\alpha^{a+1})^{i_3} &amp; \cdots &amp; (\alpha^{a+1})^{i_d} \\
+    (\alpha^{a+2})^{i_1} &amp; (\alpha^{a+2})^{i_2} &amp; (\alpha^{a+2})^{i_3} &amp; \cdots &amp; (\alpha^{a+2})^{i_d} \\
+    \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    (\alpha^{a+\delta-2})^{i_1} &amp; (\alpha^{a+\delta-2})^{i_2} &amp; (\alpha^{a+\delta-2})^{i_3} &amp; \cdots &amp; (\alpha^{a+\delta-2})^{i_d}
+  \end{pmatrix}
+  \begin{pmatrix}
+    c_{i_1} \\ c_{i_2} \\ c_{i_3} \\ \vdots \\ c_{i_d}
+  \end{pmatrix}
+  = \mathbf{0}.
+$$</p>
+        </section><section id="chapter-6-constructions-of-linear-codes-reed-muller-codes-hfill-normalfont-small-source-pp-7-9-book-pp-116-118-119" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Chapter 6: Constructions of Linear Codes &amp; Reed–Muller Codes   [Source pp. 7–9 / Book pp. 116, 118–119]</span><a class="sec-link" href="#chapter-6-constructions-of-linear-codes-reed-muller-codes-hfill-normalfont-small-source-pp-7-9-book-pp-116-118-119" aria-label="Link to this section">#</a></h3>
+          
+<p> <em>(Continuation: block-diagonal matrix $\mathrm{diag}(G_1, G_2)$)</em> is a generator matrix of $C_1 \oplus C_2$, where $O$ stands for the zero matrix (note that the two zero matrices have different sizes).</p>
+<p> 
+ <strong>Example 6.1.7.</strong> Let $C_1 = \{000,\; 110,\; 101,\; 011\}$ be a binary $[3,2,2]$-linear code, and let $C_2 = \{0000,\; 1111\}$ be a binary $[4,1,4]$-linear code. Then,
+\[
+  C_1 \oplus C_2 = \{0000000,\; 1100000,\; 1010000,\; 0110000,\; 0001111,\; 1101111,\; 1011111,\; 0111111\}
+\]
+is a binary $[7,3,2]$-linear code.</p>
+<p> 
+ <strong>Theorem 6.1.8 ($(\mathbf{u},\mathbf{u}+\mathbf{v})$-construction).</strong> <em>Let $C_i$ be an $[n, k_i, d_i]$-linear code over $\mathbb{F}_q$, for $i = 1, 2$. Then the code $C$ defined by
+\[
+  C = \{(\mathbf{u}, \mathbf{u}+\mathbf{v}) : \mathbf{u} \in C_1,\; \mathbf{v} \in C_2\}
+\]
+is a $[2n, k_1 + k_2, \min\{2d_1, d_2\}]$-linear code over $\mathbb{F}_q$.</em></p>
+<p> 
+ <em>Proof.</em> It is easy to verify that $C$ is a linear code over $\mathbb{F}_q$. The length of $C$ is clear. It is easy to show that the map
+\[
+  C_1 \oplus C_2 \longrightarrow C, \qquad (\mathbf{c}_1, \mathbf{c}_2) \longmapsto (\mathbf{c}_1, \mathbf{c}_1 + \mathbf{c}_2)
+\]
+is a bijection. Thus, the size of $C$ is equal to the product of the size of $C_1$ and that of $C_2$; i.e., $k := \dim C = k_1 + k_2$.</p>
+<p> 
+  For any nonzero codeword $(\mathbf{c}_1, \mathbf{c}_1 + \mathbf{c}_2) \in C$ with $\mathbf{c}_1 \in C_1$ and $\mathbf{c}_2 \in C_2$, we have either $\mathbf{c}_1 \neq \mathbf{0}$ or $\mathbf{c}_2 \neq \mathbf{0}$.</p>
+<ul class="note-list"><li><em>Case (1): $\mathbf{c}_2 = \mathbf{0}$.</em> In this case, we have $\mathbf{c}_1 \neq \mathbf{0}$. Thus,
+  \[
+    \operatorname{wt}\bigl((\mathbf{c}_1, \mathbf{c}_1 + \mathbf{c}_2)\bigr) = \operatorname{wt}\bigl((\mathbf{c}_1, \mathbf{c}_1)\bigr) = 2\operatorname{wt}(\mathbf{c}_1) \ge 2d_1 \ge \min\{2d_1, d_2\}.
+  \]</li><li><em>Case (2): $\mathbf{c}_2 \neq \mathbf{0}$.</em> Then
+  $$\begin{aligned}
+    \operatorname{wt}\bigl((\mathbf{c}_1, \mathbf{c}_1 + \mathbf{c}_2)\bigr)
+      &amp;= \operatorname{wt}(\mathbf{c}_1) + \operatorname{wt}(\mathbf{c}_1 + \mathbf{c}_2) \\
+      &amp;\ge \operatorname{wt}(\mathbf{c}_1) + \bigl(\operatorname{wt}(\mathbf{c}_2) - \operatorname{wt}(\mathbf{c}_1)\bigr)
+       = \operatorname{wt}(\mathbf{c}_2) \ge d_2 \ge \min\{2d_1, d_2\},
+  \end{aligned}$$
+  using the triangle inequality (see Lemma 4.3.6).   $\square$</li></ul>
+<figure class="note-fig"><img src="/notes/svg/special-paper-kh-sir-parts-1-2-msc-sem-iv_fig1.svg" alt="Schematic of the ({u}, {u}+{v})-construction (Theorem&amp;nbsp;6.1.8)." width="436" height="115" loading="lazy" decoding="async"><figcaption>Schematic of the $(\mathbf{u}, \mathbf{u}+\mathbf{v})$-construction (Theorem 6.1.8).</figcaption></figure>
+<p>
+ <strong>   [Source p. 8 / Book p. 118]</strong></p>
+<p> 
+ <strong>Example 6.1.12.</strong> Let $A = \{00,\; 01,\; 10,\; 11\}$ be a binary $[2,2,1]$-linear code. Put
+\[
+  C = \{(\mathbf{c}, \mathbf{c}) : \mathbf{c} \in A\} \cup \{(\mathbf{c}, \mathbf{1}+\mathbf{c}) : \mathbf{c} \in A\} = \{0000,\; 0101,\; 1010,\; 1111,\; 0011,\; 0110,\; 1001,\; 1100\}.
+\]
+Then $C$ is a binary $[4,3,2]$-linear code.</p>
+<p> 
+ <strong>6.2 Reed–Muller codes.</strong> Reed–Muller codes are among the oldest known codes and have found widespread applications. For each positive integer $m$ and each integer $r$ satisfying $0 \le r \le m$, there is an $r$th order Reed–Muller code $\operatorname{RM}(r,m)$, which is a binary linear code of parameters $\bigl[2^m,\; \binom{m}{0}+\binom{m}{1}+\dots+\binom{m}{r},\; 2^{m-r}\bigr]$. In fact, $\operatorname{RM}(1,5)$ was used by Mariner 9 to transmit black and white pictures of Mars back to the Earth in 1972. Reed–Muller codes also admit a special decoding called the Reed decoding. There are also generalizations to nonbinary fields. We concentrate mainly on the first order binary Reed–Muller codes.</p>
+<p> 
+  There are many ways to define the Reed–Muller codes. We choose an inductive definition. Remember that we are in the binary setting.</p>
+<p> 
+ <strong>Definition 6.2.1.</strong> The (<em>first order</em>) Reed–Muller codes $\operatorname{RM}(1,m)$ are binary codes defined, for all integers $m \ge 1$, recursively as follows:</p>
+<ol class="note-list"><li>$\operatorname{RM}(1,1) = \mathbb{F}_2^2 = \{00,\; 01,\; 10,\; 11\}$;</li><li>for $m \ge 1$,
+  \[
+    \operatorname{RM}(1,m+1) = \{(\mathbf{u}, \mathbf{u}) : \mathbf{u} \in \operatorname{RM}(1,m)\} \cup \{(\mathbf{u}, \mathbf{u}+\mathbf{1}) : \mathbf{u} \in \operatorname{RM}(1,m)\}.
+  \]</li></ol>
+<p> <strong>Example 6.2.2.</strong> $\operatorname{RM}(1,2) = \{0000,\; 0101,\; 1010,\; 1111,\; 0011,\; 0110,\; 1001,\; 1100\}$. A generator matrix of $\operatorname{RM}(1,2)$ is
+\[
+  \begin{pmatrix}
+    1 &amp; 1 &amp; 1 &amp; 1 \\
+    0 &amp; 1 &amp; 0 &amp; 1 \\
+    0 &amp; 0 &amp; 1 &amp; 1
+  \end{pmatrix}.
+\]</p>
+<p> <strong>Proposition 6.2.3.</strong> <em>For $m \ge 1$, the Reed–Muller code $\operatorname{RM}(1,m)$ is a binary $[2^m, m+1, 2^{m-1}]$-linear code, in which every codeword except $\mathbf{0}$ and $\mathbf{1}$ has weight $2^{m-1}$.</em></p>
+<p>
+ <strong>   [Source p. 9 / Book p. 119]</strong></p>
+<p> 
+ <em>Proof.</em> It is clear that $\operatorname{RM}(1,1)$ is a binary $[2,2,1]$-linear code. We note that $\operatorname{RM}(1,m)$ is obtained from $\operatorname{RM}(1,m-1)$ by the construction in Corollary 6.1.11. Using mathematical induction, we assume that $\operatorname{RM}(1,m-1)$ is a binary $[2^{m-1}, m, 2^{m-2}]$-linear code. By Corollary 6.1.11, $\operatorname{RM}(1,m)$ is a binary $[2 \cdot 2^{m-1}, m+1, \min\{2 \cdot 2^{m-2}, 2^{m-1}\}] = [2^m, m+1, 2^{m-1}]$-linear code.</p>
+<p> 
+  Now we prove that, except for $\mathbf{0}$ and $\mathbf{1}$, every codeword of $\operatorname{RM}(1,m+1)$ has weight $2^{(m+1)-1}$. A word in $\operatorname{RM}(1,m+1)$ is either of the type $(\mathbf{u}, \mathbf{u})$ or $(\mathbf{u}, \mathbf{u}+\mathbf{1})$, where $\mathbf{u}$ is a word in $\operatorname{RM}(1,m)$.</p>
+<ul class="note-list"><li><em>Case (1): $(\mathbf{u}, \mathbf{u})$, where $\mathbf{u} \in \operatorname{RM}(1,m)$.</em> $\mathbf{u}$ can be neither $\mathbf{0}$ nor $\mathbf{1}$, since otherwise $(\mathbf{u}, \mathbf{u})$ is again the zero or the all-one vector. Hence, by the inductive hypothesis, $\mathbf{u}$ has weight $2^{m-1}$. Therefore, $(\mathbf{u}, \mathbf{u})$ has weight $2 \cdot 2^{m-1} = 2^m$.</li><li><em>Case (2): $(\mathbf{u}, \mathbf{u}+\mathbf{1})$, where $\mathbf{u} \in \operatorname{RM}(1,m)$.</em>
+  
+
+<ol class="note-list"><li>If $\mathbf{u}$ is neither $\mathbf{0}$ nor $\mathbf{1}$, then it has weight $2^{m-1}$; i.e., exactly half its coordinates are $1$. Hence, half of the coordinates of $\mathbf{u}+\mathbf{1}$ are $1$; i.e., the weight of $\mathbf{u}+\mathbf{1}$ is also $2^{m-1}$. Therefore, the weight of $(\mathbf{u}, \mathbf{u}+\mathbf{1})$ is exactly $2^m$.</li><li>If $\mathbf{u} = \mathbf{0}$, then $\mathbf{u}+\mathbf{1} = \mathbf{1}$, so again the weight of $(\mathbf{0}, \mathbf{0}+\mathbf{1})$ is $2^m$.</li><li>If $\mathbf{u} = \mathbf{1}$, then $\mathbf{u}+\mathbf{1} = \mathbf{0}$, so the weight of $(\mathbf{1}, \mathbf{1}+\mathbf{1})$ is again $2^m$.   $\square$</li></ol></li></ul>
+<p> <strong>Proposition 6.2.4.</strong></p>
+<ol class="note-list"><li>A generator matrix of $\operatorname{RM}(1,1)$ is $\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$.</li><li>If $G_m$ is a generator matrix for $\operatorname{RM}(1,m)$, then a generator matrix for $\operatorname{RM}(1,m+1)$ is
+  \[
+    G_{m+1} = \begin{pmatrix} G_m &amp; G_m \\ 0 \cdots 0 &amp; 1 \cdots 1 \end{pmatrix}.
+  \]</li></ol>
+<p><em>Proof.</em> (i) is obvious, while (ii) is an immediate result of Corollary 6.1.11 and Remark 6.1.9.   $\square$</p>
+<p> 
+ <strong>Example 6.2.5.</strong> Using the generator matrix
+\[
+  G_2 = \begin{pmatrix}
+    1 &amp; 1 &amp; 1 &amp; 1 \\
+    0 &amp; 1 &amp; 0 &amp; 1 \\
+    0 &amp; 0 &amp; 1 &amp; 1
+  \end{pmatrix},
+\]
+<em>(excerpt ends on p. 119).</em></p>
+<figure class="note-fig"><img src="/notes/svg/special-paper-kh-sir-parts-1-2-msc-sem-iv_fig2.svg" alt="Recursive block structure of the generator matrix G_{m+1} for {RM}(1,m+1) (Proposition&amp;nbsp;6.2.4)." width="302" height="95" loading="lazy" decoding="async"><figcaption>Recursive block structure of the generator matrix $G_{m+1}$ for $\operatorname{RM}(1,m+1)$ (Proposition 6.2.4).</figcaption></figure>
+        </section><section id="color-primary-2" class="note-sec">
+          <div class="sec-head">
+            <h2 class="serif"><span class="sec-num">§2.</span> 
+
+        <section id="cyclic-codes-and-dual-codes-hfill-normalfont-small-source-p-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Cyclic Codes and Dual Codes   [Source p. 1]</span><a class="sec-link" href="#cyclic-codes-and-dual-codes-hfill-normalfont-small-source-p-1" aria-label="Link to this section">#</a></h3>
+          
+<p> <strong>Definition.</strong> Let $C$ be a linear code $[n,k,d]$. It is <em>cyclic</em> if
+\[
+  (a_0, a_1, \dots, a_{n-1}) \in C \implies (a_{n-1}, a_0, \dots, a_{n-2}) \in C.
+\]</p>
+<p> <strong>Examples.</strong></p>
+<ol class="note-list"><li>$C = \{(1,0,0),\, (0,1,0),\, (0,0,1)\} \subseteq \mathbb{F}_2^3$. <span class="ed-fix" title="Corrected in transcription">This set is invariant under cyclic shifts, but it is not a linear code because it lacks $(0,0,0)$ and sums such as $(1,1,0)$.</span></li><li>$C = \{000\cdots 0,\, 11\cdots 1\}$ (repetition code, both cyclic and linear).</li></ol>
+<p> 
+ <strong>Proposition.</strong> <em>If $C$ is a cyclic code, then $C^\perp$ is a cyclic code.</em></p>
+<p> 
+ <em>Proof.</em> We have to show that if $(x_1, x_2, \dots, x_n) \in C^\perp$, then $(x_n, x_1, \dots, x_{n-1}) \in C^\perp$.</p>
+<p> 
+  Let $(y_1, y_2, \dots, y_n) \in C$ be arbitrary. Then
+\[
+  x_1 y_1 + x_2 y_2 + \dots + x_n y_n = 0.
+\]
+Since $(y_1, y_2, \dots, y_n) \in C$ and $C$ is cyclic, we have $(y_n, y_1, \dots, y_{n-1}) \in C$. Also, for any $(y_1, \dots, y_n) \in C$, applying the cyclic shift in the reverse direction (or iterating $n-1$ right shifts) shows that $(y_2, \dots, y_n, y_1) \in C$. In the handwritten proof, the dot product is rearranged as:
+\[
+  x_n y_n + x_1 y_1 + \dots + x_{n-1} y_{n-1} = 0
+  \implies (x_n, x_1, \dots, x_{n-1}) \cdot (y_n, y_1, \dots, y_{n-1}) = 0.
+\]
+Since the map $(y_1, \dots, y_n) \mapsto (y_n, y_1, \dots, y_{n-1})$ is a bijection from $C$ onto $C$, the vector $(x_n, x_1, \dots, x_{n-1})$ is orthogonal to every codeword in $C$. Hence $(x_n, x_1, \dots, x_{n-1}) \in C^\perp$. Therefore, $C^\perp$ is cyclic.   $\square$</p>
+<p>
+ <strong>   [Source p. 2]</strong></p>
+<p> 
+  Consider $x^n - 1$ over $\mathbb{F}_q[x]$. The quotient ring is
+\[
+  \mathbb{F}_q[x]/\langle x^n - 1 \rangle = \{f(x) \bmod (x^n - 1) : f(x) \in \mathbb{F}_q[x]\},
+\]
+with side note:
+\[
+  f(x) + \langle x^n - 1 \rangle = \bigl(a_0 + a_1 x + \dots + a_{n-1} x^{n-1}\bigr) + \langle x^n - 1 \rangle,
+\]
+and $f(x) - \ell(x) \in \langle x^n - 1 \rangle \iff \ell(x) \equiv f(x) \pmod{x^n - 1}$. <span class="ed-fix" title="Corrected in transcription">Source side box wrote $f(x)-\ell(x)=(x^n-1)$, meaning a multiple of $(x^n-1)$, i.e., in $\langle x^n-1\rangle$.</span></p>
+<p> 
+  Define the $\mathbb{F}_q$-linear isomorphism (homomorphism):
+\[
+  \pi : \mathbb{F}_q^n \longrightarrow \mathbb{F}_q[x]/\langle x^n - 1 \rangle, \qquad
+  \pi(a_0, a_1, \dots, a_{n-1}) = \bigl(a_0 + a_1 x + \dots + a_{n-1} x^{n-1}\bigr) \pmod{x^n - 1}.
+\]
+<span class="ed-fix" title="Corrected in transcription">Source omitted the factor $x^{n-1}$ on the last term $a_{n-1}$.</span></p>
+<p> 
+ <strong>Theorem.</strong> <em>$C \subseteq \mathbb{F}_q^n$ is a cyclic code if and only if $\pi(C)$ is an ideal of $\mathbb{F}_q[x]/\langle x^n - 1 \rangle$.</em></p>
+<p> 
+ <em>Proof ($\Leftarrow$).</em> Assume $\pi(C)$ is an ideal of $\mathbb{F}_q[x]/\langle x^n-1\rangle$. We have to show first that $C$ is a linear code, i.e., $C$ is a subspace of $\mathbb{F}_q^n$. That is, we must show $d\alpha + \beta \in C$ for all $\alpha, \beta \in C$ and $d \in \mathbb{F}_q$.</p>
+<figure class="note-fig"><img src="/notes/svg/special-paper-kh-sir-parts-1-2-msc-sem-iv_fig3.svg" alt="The {F}_q-vector space isomorphism  : {F}_q^n  {F}_q[x]/ x^n-1 mapping C to (C) (Part&amp;nbsp;2, p.&amp;nbsp;2)." width="323" height="125" loading="lazy" decoding="async"><figcaption>The $\mathbb{F}_q$-vector space isomorphism $\pi : \mathbb{F}_q^n \to \mathbb{F}_q[x]/\langle x^n-1\rangle$ mapping $C$ to $\pi(C)$ (Part 2, p. 2).</figcaption></figure>
+<p>  Since $\pi(\alpha), \pi(\beta) \in \pi(C)$ and $\pi(C)$ is an ideal, $d\pi(\alpha) + \pi(\beta) \in \pi(C)$. By linearity of $\pi$, $d\pi(\alpha)+\pi(\beta) = \pi(d\alpha+\beta) \in \pi(C)$, so $d\alpha+\beta \in C$. Thus $C$ is a linear code.</p>
+<p>
+ <strong>   [Source p. 3]</strong></p>
+<p> 
+  Now we show that $C$ is cyclic. Let $\alpha \in C$, $\alpha = (a_0, a_1, \dots, a_{n-1})$. Then
+\[
+  \pi(\alpha) = a_0 + a_1 x + \dots + a_{n-1} x^{n-1} \pmod{x^n - 1} \in \pi(C).
+\]
+Multiplying by $x$ (since $\pi(C)$ is an ideal):
+$$\begin{aligned}
+  x\pi(\alpha) &amp;= a_0 x + a_1 x^2 + \dots + a_{n-1} x^n \pmod{x^n - 1} \\
+  &amp;= a_{n-1} + a_0 x + a_1 x^2 + \dots + a_{n-1} x^n - a_{n-1} \pmod{x^n - 1} \\
+  &amp;= a_{n-1} + a_0 x + a_1 x^2 + \dots + a_{n-2} x^{n-1} \pmod{x^n - 1}.
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">Source wrote $a_n$ instead of $a_{n-1}$ in the first term of the second line.</span></p>
+<p>  Hence $(a_{n-1}, a_0, a_1, \dots, a_{n-2}) \in C$. Therefore, $C$ is cyclic.</p>
+<p> 
+ <em>Conversely ($\Rightarrow$).</em> Let $C$ be a cyclic code. We have to show $\pi(C)$ is an ideal of $\mathbb{F}_q[x]/\langle x^n - 1 \rangle$. Let $\alpha \in \pi(C)$ and $g(x) \in \mathbb{F}_q[x]/\langle x^n - 1 \rangle$. 
+<span class="ed-fix" title="Corrected in transcription">Source wrote $g(x) \pmod{n}$ instead of $g(x) \pmod{x^n-1}$.</span>
+Write
+\[
+  \alpha = a_0 + a_1 x + \dots + a_{n-1} x^{n-1} \in \pi(C),
+\]
+so $(a_0, a_1, \dots, a_{n-1}) \in C \implies (a_{n-1}, a_0, \dots, a_{n-2}) \in C$. Thus
+\[
+  x\alpha = a_{n-1} + a_0 x + \dots + a_{n-2} x^{n-1} \pmod{x^n - 1} \in \pi(C).
+\]
+By induction, $\alpha, x\alpha, x^2\alpha, \dots, x^{n-1}\alpha \in \pi(C)$. Writing $g(x) = b_0 + b_1 x + \dots + b_{n-1} x^{n-1}$, we get
+\[
+  \alpha g(x) = b_0 \alpha + b_1 x\alpha + \dots + b_{n-1} x^{n-1} \alpha \in \pi(C),
+\]
+since $C$ is a linear code over $\mathbb{F}_q$ (as noted on the side: $b_0(a_0, \dots, a_{n-1}) \in C \implies b_0\alpha = b_0 a_0 + b_0 a_1 x + \dots + b_0 a_{n-1} x^{n-1} \in \pi(C)$; <span class="ed-fix" title="Corrected in transcription">Source wrote $b_1 a_1 x$ in the side note.</span>).   $\square$</p>
+<p>
+ <strong>   [Source p. 4]</strong></p>
+<p> 
+  Let $R = \mathbb{F}_q[x]/\langle x^n - 1 \rangle$, $I$ be a nonzero ideal of $R$, and $g(x)$ be a monic polynomial of minimal degree in $I$, so $I = \langle g(x) \rangle$. Writing $x^n - 1 = g(x)h(x) + r(x)$ with either $r(x) = 0$ or $\deg r(x) &lt; \deg g(x)$, we have $g(x)h(x) \equiv -r(x) \pmod{x^n - 1}$ (in characteristic $2$, $-r(x) = r(x)$). Since $r(x) \in I$ and $g(x)$ has minimal degree in $I$, we cannot have $0 \le \deg r(x) &lt; \deg g(x)$; hence $r(x) = 0$, i.e., $g(x) \mid x^n - 1$. <span class="ed-fix" title="Corrected in transcription">Source wrote $\deg g(x) &lt; \deg r(x)$, which is reversed from the division algorithm condition $\deg r(x) &lt; \deg g(x)$.</span></p>
+<p> 
+ <strong>Notes on ideals in $\mathbb{F}_q[x]/\langle x^n - 1 \rangle$.</strong></p>
+<ul class="note-list"><li>Over $\mathbb{F}_3$: $x^3 - 1 = (x-1)(1+x+x^2)$ (in fact $(x-1)^3$ in $\mathbb{F}_3[x]$). Since $R$ is a commutative ring with unity (CRU), $\langle a \rangle = \{ra : r \in R\}$. In particular, $\langle x-1 \rangle = \{(x-1)g(x) : g(x) \in R\} \subset \mathbb{F}_3[x]/\langle x^3 - 1 \rangle$. <span class="ed-fix" title="Corrected in transcription">Source listed only $\{(x-1), (x^2-2x+1)\}$, which omits $0$ and the other $6$ multiples; $\langle x-1 \rangle$ has $3^2 = 9$ elements.</span></li><li>Over $\mathbb{F}_2$: $\mathbb{F}_2[x]/\langle x^3 - 1 \rangle = \{0,\, 1,\, 1+x,\, 1+x+x^2,\, x+x^2,\, x,\, x^2,\, 1+x^2\}$. The ideal generated by $1+x+x^2$ is
+  \[
+    \langle 1+x+x^2 \rangle = \bigl\{(1+x+x^2)g(x) \bmod (x^3-1) : g(x) \in \mathbb{F}_2[x]\bigr\} = \{0,\, 1+x+x^2\}.
+  \]
+  <span class="ed-fix" title="Corrected in transcription">Source omitted the exponent $2$ on the last term, writing $1+x+x$.</span> The corresponding cyclic code is $\{000,\, 111\}$.</li><li>Every ideal in $\mathbb{F}_q[x]/\langle x^n - 1 \rangle$ is principal, generated by a polynomial $g(x)$. Thus every cyclic code is generated by a polynomial.</li></ul>
+<figure class="note-fig"><img src="/notes/svg/special-paper-kh-sir-parts-1-2-msc-sem-iv_fig4.svg" alt="One-to-one correspondence between cyclic codes in {F}_q^n and ideals in {F}_q[x]/ x^n-1 (Part&amp;nbsp;2, p.&amp;nbsp;4)." width="305" height="116" loading="lazy" decoding="async"><figcaption>One-to-one correspondence between cyclic codes in $\mathbb{F}_q^n$ and ideals in $\mathbb{F}_q[x]/\langle x^n-1\rangle$ (Part 2, p. 4).</figcaption></figure>
+<p>
+ <strong>   [Source p. 5]</strong></p>
+<ul class="note-list"><li>In $\mathbb{F}_3[x]/\langle x^3 - 1 \rangle$: $\langle 1+x+x^2 \rangle$ gives $C = \{000,\, 111,\, 222\}$.</li><li>In $\mathbb{F}_2[x]/\langle x^7 - 1 \rangle$: $x^7 - 1 = (1+x)(1+x^2+x^3)(1+x+x^3)$. Then
+  \[
+    \langle (1+x)(1+x^2+x^3) \rangle = \langle 1 + x^2 + x^3 + x + x^3 + x^4 \rangle = \langle 1 + x + x^2 + x^4 \rangle.
+  \]
+  <span class="ed-fix" title="Corrected in transcription">Source dropped the $+x$ term in the last step, writing $\langle 1+x^2+x^4 \rangle$. The codeword list below matches $1+x+x^2+x^4$ (and Book Example 7.2.15(i)).</span>
+  Corresponding cyclic code:
+  \[
+    C = \{0000000,\; 1110100,\; 0111010,\; 0011101,\; 1001110,\; 0100111,\; 1010011,\; 1101001\}.
+  \]
+  <span class="ed-fix" title="Corrected in transcription">Source omitted the trailing $1$ in the last codeword, writing $110100$.</span></li></ul>
+<p> <strong>Generator Polynomial (g.p.).</strong> The unique monic polynomial of minimal degree generating the ideal $I$ of $\mathbb{F}_q[x]/\langle x^n - 1 \rangle$ is called the <em>generator polynomial</em> corresponding to the cyclic code.</p>
+<p> 
+ <strong>Theorem (7.2.8).</strong> <em>Each monic divisor of $x^n - 1$ is the generator polynomial of some cyclic code in $\mathbb{F}_q^n$.</em> <em>(Proof omitted in source page.)</em></p>
+        </section><section id="reciprocal-polynomial-dual-code-parity-check-matrix-hfill-normalfont-small-source-pp-6-10" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Reciprocal Polynomial, Dual Code &amp; Parity-Check Matrix   [Source pp. 6–10]</span><a class="sec-link" href="#reciprocal-polynomial-dual-code-parity-check-matrix-hfill-normalfont-small-source-pp-6-10" aria-label="Link to this section">#</a></h3>
+          
+<p> <strong>Example 7.3.2 (Reciprocal polynomial).</strong> Let $h(x) = a_0 + a_1 x + \dots + a_k x^k$ ($a_k \neq 0$) over $\mathbb{F}_q$. Its <em>reciprocal polynomial</em> is $h_R(x) = x^k h(1/x)$.</p>
+<p> 
+  If $h(x) \mid (x^n - 1)$, then $x^n - 1 = h(x)g(x)$. Replacing $x$ by $1/x$ gives $(1/x)^n - 1 = h(1/x)g(1/x)$. Multiplying both sides by $-x^n$:
+\[
+  x^n - 1 = -x^n h(1/x)g(1/x) = -\bigl(x^k h(1/x)\bigr)\bigl(x^{n-k} g(1/x)\bigr).
+\]
+Hence $h_R(x) \mid (x^n - 1)$.</p>
+<ul class="note-list"><li>For $x^6 - 1 = (1+x)^2(1+x+x^2)^2$ over $\mathbb{F}_2$: taking $h(x) = 1+x+x^2$, we have
+  \[
+    h_R(x) = x^2 h(1/x) = x^2\bigl(1 + 1/x + 1/x^2\bigr) = x^2 + x + 1.
+  \]</li><li>For $1+x+x^3 \mid (x^7 - 1)$ over $\mathbb{F}_2$: taking $h(x) = 1+x+x^3$, we have
+  \[
+    h_R(x) = x^3\bigl(1 + 1/x + 1/x^3\bigr) = x^3 + x^2 + 1.
+  \]
+  By polynomial long division in $\mathbb{F}_2[x]$, $(x^7 + 1) \div (x^3 + x + 1) = x^4 + x^2 + x + 1$ with remainder $0$:
+  $$\begin{aligned}
+    x^7 - 1 &amp;= (x^3 + x + 1)(x^4 + x^2 + x + 1) \\
+            &amp;= -x^7\left(\frac{1}{x^3}+\frac{1}{x}+1\right)\left(\frac{1}{x^4}+\frac{1}{x^2}+\frac{1}{x}+1\right)
+             = (x^3 + x^2 + 1)(x^4 + x^3 + x^2 + 1).
+  \end{aligned}$$</li></ul>
+<p>
+ <strong>   [Source pp. 7–8]</strong></p>
+<p> 
+  Let $g(x) = g_0 + g_1 x + g_2 x^2 + g_3 x^3$ be the generator polynomial of a cyclic code $C$ over $\mathbb{F}_q$ of length $4$, and let $h(x) = (x^4 - 1)/g(x) = h_0 + h_1 x + h_2 x^2 + h_3 x^3$ (padding with zero coefficients for degrees above $\deg h$). Then $h_R(x) = x^3 h(1/x) = h_3 + h_2 x + h_1 x^2 + h_0 x^3$. Since $g(x)h(x) \equiv 0 \pmod{x^4 - 1}$:
+$$\begin{aligned}
+  0 &amp;\equiv (g_0 + g_1 x + g_2 x^2 + g_3 x^3)(h_0 + h_1 x + h_2 x^2 + h_3 x^3) \pmod{x^4 - 1} \\
+    &amp;= g_0 h_0 + (g_0 h_1 + g_1 h_0)x + (g_0 h_2 + g_1 h_1 + g_2 h_0)x^2 + (g_0 h_3 + g_1 h_2 + g_2 h_1 + g_3 h_0)x^3 \\
+    &amp;\quad + (g_1 h_3 + g_2 h_2 + g_3 h_1)x^4 + (g_2 h_3 + g_3 h_2)x^5 + g_3 h_3 x^6 \\
+    &amp;\equiv (g_0 h_0 + g_1 h_3 + g_2 h_2 + g_3 h_1) + (g_0 h_1 + g_1 h_0 + g_2 h_3 + g_3 h_2)x \\
+    &amp;\quad + (g_0 h_2 + g_1 h_1 + g_2 h_0 + g_3 h_3)x^2 + (g_0 h_3 + g_1 h_2 + g_2 h_1 + g_3 h_0)x^3 \pmod{x^4 - 1}.
+\end{aligned}$$
+Equating each coefficient to $0$ yields the orthogonality relations:
+$$\begin{aligned}
+  (g_0, g_1, g_2, g_3) \cdot (h_0, h_3, h_2, h_1) &amp;= 0, \\
+  (g_0, g_1, g_2, g_3) \cdot (h_1, h_0, h_3, h_2) &amp;= 0, \\
+  (g_0, g_1, g_2, g_3) \cdot (h_3, h_2, h_1, h_0) &amp;= 0.
+\end{aligned}$$
+Thus $(g_0, g_1, g_2, g_3) \in C$ is orthogonal to $(h_3, h_2, h_1, h_0) \in C^\perp$ and all its cyclic shifts.</p>
+<p> 
+ <strong>Theorem.</strong> <em>Let $g(x)$ be the generator polynomial of a $q$-ary $[n,k]$ cyclic code $C$. Put $h(x) = (x^n - 1)/g(x)$. Then $h_0^{-1} h_R(x)$ is the generator polynomial of $C^\perp$, where $h_0$ is the constant term of $h(x)$.</em> <span class="ed-fix" title="Corrected in transcription">Source wrote $h_0^{-1} h_2(x)$, a clerical slip for $h_0^{-1} h_R(x)$.</span></p>
+<p> 
+ <em>Proof.</em> Since $\deg g(x) = n - k$, the parity-check polynomial $h(x) = (x^n - 1)/g(x) = h_0 + h_1 x + \dots + h_{n-1} x^{n-1}$ has degree $\deg h(x) = k$ (so $h_{k+1} = \dots = h_{n-1} = 0$). Its reciprocal polynomial is
+\[
+  h_R(x) = x^k h(1/x) = h_k + h_{k-1} x + \dots + h_0 x^k
+  = \frac{1}{x^{n-k-1}}\bigl(h_{n-1} + h_{n-2} x + \dots + h_0 x^{n-1}\bigr).
+\]
+<span class="ed-fix" title="Corrected in transcription">Source's factor $1/x^{n-k-1}$ matches the padded form when dividing out the trailing $x^{n-k-1}$; strictly $\deg h(x) = k$ gives $h_R(x) = h_k + \dots + h_0 x^k$ of degree $k$ (since $h_0 \neq 0$).</span></p>
+<p>  The congruence $g(x)h(x) \equiv 0 \pmod{x^n - 1}$ gives $(g_0, g_1, \dots, g_{n-1}) \cdot (h_{n-1}, h_{n-2}, \dots, h_0) = 0$ (and its cyclic shifts). Moreover, $\deg h_R(x) = \deg h(x) = k$ and $h_R(x) \mid (x^n - 1)$, so $\dim \langle h_R(x) \rangle = n - k$.</p>
+<p>
+ <strong>   [Source p. 9]</strong></p>
+<p> 
+  Also, $\langle h_R(x) \rangle \subseteq C^\perp$. Since both have dimension $n-k$, we conclude
+\[
+  C^\perp = \langle h_R(x) \rangle = L\bigl\{h_R(x),\; x h_R(x),\; \dots,\; x^{n-k-1} h_R(x)\bigr\}.
+\]
+A generator matrix of $C^\perp$ (equivalently, a parity-check matrix $H$ of $C$) is therefore
+\[
+  H = \begin{pmatrix} h_R(x) \\ x h_R(x) \\ \vdots \\ x^{n-k-1} h_R(x) \end{pmatrix}
+  = \begin{pmatrix}
+    h_k &amp; h_{k-1} &amp; \cdots &amp; h_0 &amp; 0 &amp; \cdots &amp; 0 \\
+    0 &amp; h_k &amp; \cdots &amp; h_1 &amp; h_0 &amp; \cdots &amp; 0 \\
+    \vdots &amp; &amp; \ddots &amp; &amp; &amp; \ddots &amp; \vdots \\
+    0 &amp; \cdots &amp; 0 &amp; h_k &amp; h_{k-1} &amp; \cdots &amp; h_0
+  \end{pmatrix}_{(n-k) \times n}.
+\]
+<span class="ed-fix" title="Corrected in transcription">Source wrote the leftmost entry as $h_{n-1}$ matching the padded vector of length $n$; using $\deg h = k$, the leading nonzero entry is $h_k$.</span></p>
+<p> 
+ <strong>Corollary 7.3.9 / Example 7.3.10.</strong> Let $C$ be a $[7,4]$ binary cyclic code with generator polynomial $g(x) = 1 + x^2 + x^3$. <span class="ed-fix" title="Corrected in transcription">Source wrote $g(x) = 1+x^2+x^5$, which does not divide $x^7-1$ (the handwritten division on p. 9 leaves a nonzero remainder $-x^4-x^2+x$). The correct generator matching the parity-check matrix on p. 10 is $g(x) = 1+x^2+x^3$.</span></p>
+<p> 
+  Computing $h(x) = (x^7 - 1)/g(x)$ over $\mathbb{F}_2$:
+\[
+  h(x) = \frac{x^7 + 1}{x^3 + x^2 + 1} = x^4 + x^3 + x^2 + 1.
+\]
+(Indeed, $(x^3+x^2+1)(x^4+x^3+x^2+1) = x^7 + 1$ over $\mathbb{F}_2$.)</p>
+<p>
+ <strong>   [Source p. 10]</strong></p>
+<p> 
+  The reciprocal polynomial is
+\[
+  h_R(x) = x^4 h(1/x) = x^4\left(\frac{1}{x^4} + \frac{1}{x^3} + \frac{1}{x^2} + 1\right) = 1 + x + x^2 + x^4.
+\]
+Hence the $3 \times 7$ parity-check matrix of $C$ is
+\[
+  H = \begin{pmatrix}
+    1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\
+    0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1
+  \end{pmatrix}_{3 \times 7}.
+\]</p>
+        </section><section id="cyclotomic-cosets-bch-codes-hfill-normalfont-small-source-pp-10-11" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Cyclotomic Cosets &amp; BCH Codes   [Source pp. 10–11]</span><a class="sec-link" href="#cyclotomic-cosets-bch-codes-hfill-normalfont-small-source-pp-10-11" aria-label="Link to this section">#</a></h3>
+          
+<p>  Let $\alpha$ be a primitive element of $\mathbb{F}_{q^m}$. The <em>cyclotomic coset</em> of $q$ modulo $n$ ($= q^m - 1$) containing $i$ is
+\[
+  C_i = \bigl\{i q^j \pmod{n} : j \ge 0\bigr\}.
+\]
+The <em>minimal polynomial</em> of $\alpha^i$ over $\mathbb{F}_q$ is
+\[
+  M^{(i)}(x) = \prod_{k \in C_i} (x - \alpha^k) \in \mathbb{F}_q[x].
+\]
+For a primitive element $\alpha \in \mathbb{F}_{q^m}$, the cyclic code $\langle g(x) \rangle$ generated by
+\[
+  g(x) = \operatorname{lcm}\!\bigl\{M^{(a)}(x),\, M^{(a+1)}(x),\, \dots,\, M^{(a+\delta-2)}(x)\bigr\}
+\]
+is a <em>BCH code</em> with designed distance $\delta$.</p>
+<p> 
+ <strong>Example.</strong> Consider $1 + x + x^3 \in \mathbb{Z}_2[x]$. Let $\alpha$ be a root of $1+x+x^3$, so $1 + \alpha + \alpha^3 = 0$. Then
+\[
+  \mathbb{Z}_2[x]/\langle 1+x+x^3 \rangle \cong \mathbb{Z}_2(\alpha) = \mathbb{F}_8, \qquad |\mathbb{Z}_2(\alpha)| = 2^3 = 8.
+\]
+Here $\alpha$ is a primitive element of $\mathbb{F}_8 = \{0, 1, \alpha, \alpha^2, \dots, \alpha^6\}$ with $\alpha^7 = 1$.</p>
+<p>
+ <strong>   [Source p. 11]</strong></p>
+<p> 
+  The minimal polynomial of $\alpha$ is $M^{(1)}(x) = 1 + x + x^3$, and since $C_1 = \{1, 2, 4\} = C_2$, we also have
+\[
+  M^{(2)}(x) = \prod_{i \in C_2} (x - \alpha^i) = 1 + x + x^3.
+\]
+Taking $a = 1$ and designed distance $\delta = 3$, the generator polynomial is
+\[
+  g(x) = \operatorname{lcm}\{1+x+x^3,\; 1+x+x^3\} = 1 + x + x^3.
+\]
+The length of the code is $n = 2^3 - 1 = 7$, and its dimension is $k = 7 - \deg g(x) = 4$. The handwritten notes list the zero codeword and the $7$ cyclic shifts of $g(x)$:
+\[
+  \{0000000,\; 1101000,\; 0110100,\; 0011010,\; 0001101,\; 1000110,\; 0100011,\; 1010001\} \subseteq \langle g(x) \rangle.
+\]
+<span class="ed-fix" title="Corrected in transcription">Since this is a $[7,4]$ code, $|\langle g(x) \rangle| = 2^4 = 16$; the handwritten list shows $\mathbf{0}$ and the $7$ cyclic shifts of $g(x)$ (weight $3$) and omits the remaining $8$ codewords (the $7$ weight-$4$ codewords and $\mathbf{1111111}$).</span></p>
+<p> 
+  Thus $\langle g(x) \rangle$ is a binary narrow-sense BCH code of length $7$ and designed distance $\delta = 3$ (the binary $[7,4,3]$-Hamming code).</p>
+        </section>
+      </h2></div></section></h2></div></section>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Biological System III · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Biological System III: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers Single-Species Population Models, Malthusian Growth Model, Logistic (Pearl–Verhulst) Population Model, Generalized Verhulst Model, Lotka–Volterra Prey–Predator (Host–Parasite) Model, Equilib">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/biological-system-iii-sem-vi-cbcs/">
+<meta property="og:title" content="Biological System III · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Biological System III: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers Single-Species Population Models, Malthusian Growth Model, Logistic (Pearl–Verhulst) Population Model, Generalized Verhulst Model, Lotka–Volterra Prey–Predator (Host–Parasite) Model, Equilib">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/biological-system-iii-sem-vi-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biological System III · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Biological System III", "url": "https://vbmath.pages.dev/notes/biological-system-iii-sem-vi-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Modelling & biology", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="biological-system-iii-sem-vi-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=6">B.Sc. CBCS · Semester VI</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(18)</span></summary><ol><li class="toc-l2"><a href="#single-species-population-models"><span class="toc-num">1</span><span>Single-Species Population Models</span></a></li><li class="toc-l3"><a href="#malthusian-growth-model"><span class="toc-num">1.1</span><span>Malthusian Growth Model</span></a></li><li class="toc-l3"><a href="#logistic-pearl-verhulst-population-model"><span class="toc-num">1.2</span><span>Logistic (Pearl–Verhulst) Population Model</span></a></li><li class="toc-l3"><a href="#generalized-verhulst-model"><span class="toc-num">1.3</span><span>Generalized Verhulst Model</span></a></li><li class="toc-l2"><a href="#lotka-volterra-prey-predator-host-parasite-model"><span class="toc-num">2</span><span>Lotka–Volterra Prey–Predator (Host–Parasite) Model</span></a></li><li class="toc-l3"><a href="#equilibria-and-linearized-stability"><span class="toc-num">2.1</span><span>Equilibria and Linearized Stability</span></a></li><li class="toc-l3"><a href="#linearized-closed-orbits-and-harmonic-solutions"><span class="toc-num">2.2</span><span>Linearized Closed Orbits and Harmonic Solutions</span></a></li><li class="toc-l3"><a href="#phase-portrait-and-nullcline-quadrants"><span class="toc-num">2.3</span><span>Phase Portrait and Nullcline Quadrants</span></a></li><li class="toc-l2"><a href="#competing-species-model"><span class="toc-num">3</span><span>Competing Species Model</span></a></li><li class="toc-l3"><a href="#equilibria-and-existence-conditions"><span class="toc-num">3.1</span><span>Equilibria and Existence Conditions</span></a></li><li class="toc-l3"><a href="#stability-of-the-coexistence-equilibrium"><span class="toc-num">3.2</span><span>Stability of the Coexistence Equilibrium</span></a></li><li class="toc-l2"><a href="#symbiotic-mutualistic-model"><span class="toc-num">4</span><span>Symbiotic (Mutualistic) Model</span></a></li><li class="toc-l2"><a href="#worked-problems-on-two-species-systems"><span class="toc-num">5</span><span>Worked Problems on Two-Species Systems</span></a></li><li class="toc-l2"><a href="#functional-responses"><span class="toc-num">6</span><span>Functional Responses</span></a></li><li class="toc-l3"><a href="#holling-types-i-ii-iii-and-iv"><span class="toc-num">6.1</span><span>Holling Types I, II, III, and IV</span></a></li><li class="toc-l3"><a href="#derivation-of-holling-type-ii-functional-response"><span class="toc-num">6.2</span><span>Derivation of Holling Type II Functional Response</span></a></li><li class="toc-l2"><a href="#reaction-diffusion-systems"><span class="toc-num">7</span><span>Reaction–Diffusion Systems</span></a></li><li class="toc-l3"><a href="#linear-stability-of-a-homogeneous-steady-state-in-1d"><span class="toc-num">7.1</span><span>Linear Stability of a Homogeneous Steady State in 1D</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester VI · Modelling &amp; biology</div>
+<h1>Biological System III</h1>
+<p class="note-meta">18 sections · 5 figures · about 10 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1ui1I_bO49WC5XFpzFXwo_0RLwnUt_47L/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=5#nep.mjma13.u1">MJMA13 (Unit I) · Mathematical Modelling</a></div></div>
+</header>
+<div class="note-body">
+<section id="single-species-population-models" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Single-Species Population Models</span><a class="sec-link" href="#single-species-population-models" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="malthusian-growth-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Malthusian Growth Model</span><a class="sec-link" href="#malthusian-growth-model" aria-label="Link to this section">#</a></h3>
+          <p>Let $N(t)$ be the population size at time $t$, with constant per-capita birth rate $b$ and death rate $d$. Setting the net growth rate $r = b - d$:
+\[
+\frac{dN}{dt} = rN, \qquad N(0) = N_0 \implies N(t) = N_0 e^{rt}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Biological System III" width="251" height="165" loading="lazy" decoding="async"></figure><ul class="note-list"><li>$r &gt; 0$: exponential growth ($N \to \infty$ as $t \to \infty$).</li><li>$r = 0$: constant population $N(t) = N_0$.</li><li>$r &lt; 0$: exponential decay ($N \to 0$ as $t \to \infty$).</li></ul>
+        </section><section id="logistic-pearl-verhulst-population-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Logistic (Pearl–Verhulst) Population Model</span><a class="sec-link" href="#logistic-pearl-verhulst-population-model" aria-label="Link to this section">#</a></h3>
+          <p>To account for limited resources and intraspecific competition, the growth rate decreases linearly with $N$:
+\[
+\frac{dN}{dt} = (a - bN)N = aN\left(1 - \frac{N}{K}\right), \qquad K = \frac{a}{b} &gt; 0, \quad N(0) = N_0,
+\]
+where $K = \frac{a}{b}$ is the <em>carrying capacity</em>. This is a Bernoulli equation:
+\[
+\frac{dN}{dt} - aN = -bN^2 \implies -\frac{1}{N^2}\frac{dN}{dt} + \frac{a}{N} = b.
+\]
+Substitute $z = -\dfrac{1}{N}$ so that $\dfrac{dz}{dt} = \dfrac{1}{N^2}\dfrac{dN}{dt}$:
+\[
+-\frac{dz}{dt} - az = b \implies \frac{dz}{dt} + az = -b.
+\]
+Using $\mathrm{I.F.} = e^{at}$:
+\[
+z e^{at} = -\frac{b}{a}e^{at} + C \implies -\frac{1}{N} = -\frac{1}{K} + C e^{-at} \implies \frac{1}{N} = \frac{1}{K} - C e^{-at}.
+\]
+At $t = 0$, $N = N_0 \implies -C = \dfrac{1}{N_0} - \dfrac{1}{K}$. Hence
+\[
+N(t) = \frac{K}{1 + \left(\dfrac{K}{N_0} - 1\right)e^{-at}}.
+\]</p>
+<p><strong class="para-h">Point of Inflection.</strong>
+Differentiating $\frac{dN}{dt} = aN - bN^2$:
+\[
+\frac{d^2 N}{dt^2} = (a - 2bN)\frac{dN}{dt} = 0 \implies N = \frac{a}{2b} = \frac{K}{2}.
+\]
+Substituting $N = \frac{K}{2}$ into the solution gives the inflection time:
+\[
+1 + \left(\frac{K}{N_0} - 1\right)e^{-at} = 2 \implies t_{\text{inf}} = \frac{1}{a}\ln\!\left|\frac{K}{N_0} - 1\right|.
+\]
+Thus if $N_0 &lt; \frac{K}{2}$, the curve is S-shaped (sigmoidal), convex for $N &lt; \frac{K}{2}$ and concave for $\frac{K}{2} &lt; N &lt; K$; if $N_0 &gt; K$, $N(t)$ decreases monotonically toward $K$.</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig2.svg" alt="Figure 2 in Biological System III" width="301" height="177" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Problem (Practice Exercise).</strong> Formulate the logistic growth model for a single species, solve it explicitly with initial population $N(0) = N_0$, and discuss the qualitative behaviour of $N(t)$ for $0 &lt; N_0 &lt; \frac{K}{2}$, $\frac{K}{2} &lt; N_0 &lt; K$, and $N_0 &gt; K$.</div>
+        </section><section id="generalized-verhulst-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Generalized Verhulst Model</span><a class="sec-link" href="#generalized-verhulst-model" aria-label="Link to this section">#</a></h3>
+          <p>Consider the generalized logistic (Verhulst) equation
+\[
+\frac{dN}{dt} = rN - \beta N^\alpha = f(N), \qquad r, \beta &gt; 0, \quad \alpha &gt; 1.
+\]
+<strong class="para-h">Steady States and Linear Stability.</strong>
+Setting $f(N) = 0$ yields two non-negative equilibria: $N_1^* = 0$ and $N_2^* = \left(\dfrac{r}{\beta}\right)^{\frac{1}{\alpha-1}}$.
+Since $f'(N) = r - \alpha\beta N^{\alpha-1}$:</p>
+<ul class="note-list"><li>At $N_1^* = 0$: $f'(0) = r &gt; 0 \implies$ <strong>unstable</strong>.</li><li>At $N_2^* = (r/\beta)^{1/(\alpha-1)}$: $f'(N_2^*) = r - \alpha r = r(1 - \alpha) &lt; 0$ (since $\alpha &gt; 1$) $\implies$ <strong>asymptotically stable</strong>.</li></ul>
+<p><strong class="para-h">Exact Solution.</strong>
+Dividing by $N^\alpha$ gives $N^{-\alpha}\frac{dN}{dt} - rN^{1-\alpha} = -\beta$. Let $u = N^{1-\alpha}$, so $\frac{du}{dt} = (1-\alpha)N^{-\alpha}\frac{dN}{dt}$:
+\[
+\frac{du}{dt} - r(1-\alpha)u = -\beta(1-\alpha).
+\]
+Solving this linear first-order ODE with $\mathrm{I.F.} = e^{-r(1-\alpha)t}$:
+\[
+u(t) = N^{1-\alpha} = \frac{\beta}{r} + C_1 e^{r(1-\alpha)t}.
+\]
+Since $r(1-\alpha) &lt; 0$, $e^{r(1-\alpha)t} \to 0$ as $t \to \infty$, so $N^{1-\alpha} \to \frac{\beta}{r}$, i.e., $N(t) \to \left(\dfrac{r}{\beta}\right)^{\frac{1}{\alpha-1}}$.</p>
+<div class="thm-box"><strong>Problem (Seasonal Growth Model).</strong> Solve the seasonal growth equation $\dfrac{dS}{dt} = \alpha S\cos(\beta t)$ with $S(0) = S_0$ and discuss its periodic behaviour.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Separating variables: $\frac{dS}{S} = \alpha\cos(\beta t)\,dt \implies \ln\frac{S}{S_0} = \frac{\alpha}{\beta}\sin(\beta t)$, giving $S(t) = S_0 \exp\!\left(\frac{\alpha}{\beta}\sin(\beta t)\right)$, which oscillates periodically with period $\frac{2\pi}{\beta}$ between $S_0 e^{-\alpha/\beta}$ and $S_0 e^{\alpha/\beta}$. <span class="qed">□</span></div>
+        </section><section id="lotka-volterra-prey-predator-host-parasite-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Lotka–Volterra Prey–Predator (Host–Parasite) Model</span><a class="sec-link" href="#lotka-volterra-prey-predator-host-parasite-model" aria-label="Link to this section">#</a></h2>
+          <p>Let $H(t)$ be the prey (host) population and $P(t)$ the predator (parasite) population:
+\[
+\frac{dH}{dt} = aH - bHP, \qquad \frac{dP}{dt} = cHP - dP, \qquad (a, b, c, d &gt; 0),
+\]
+where $c = eb$ with conversion efficiency $0 &lt; e &lt; 1$.</p>
+        </section><section id="equilibria-and-linearized-stability" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Equilibria and Linearized Stability</span><a class="sec-link" href="#equilibria-and-linearized-stability" aria-label="Link to this section">#</a></h3>
+          <p>Setting $\dot{H} = 0$ and $\dot{P} = 0$ gives two equilibria:
+\[
+E_0 = (0, 0), \qquad E^* = \left(\frac{d}{c}, \frac{a}{b}\right).
+\]
+The Jacobian matrix is
+\[
+J(H, P) = \begin{pmatrix} a - bP &amp; -bH \\ cP &amp; cH - d \end{pmatrix}.
+\]</p>
+<ul class="note-list"><li><strong>At $E_0 = (0,0)$:</strong> $J(0,0) = \begin{pmatrix} a &amp; 0 \\ 0 &amp; -d \end{pmatrix}$, with eigenvalues $\lambda_1 = a &gt; 0$ and $\lambda_2 = -d &lt; 0 \implies$ <strong>saddle point (unstable)</strong>.</li><li><strong>At $E^* = \left(\frac{d}{c}, \frac{a}{b}\right)$:</strong>
+  \[
+  J(E^*) = \begin{pmatrix} 0 &amp; -\frac{bd}{c} \\ \frac{ac}{b} &amp; 0 \end{pmatrix}.
+  \]
+  The characteristic equation is $\lambda^2 + ad = 0 \implies \lambda = \pm i\sqrt{ad}$ (purely imaginary) $\implies$ <strong>neutrally stable centre</strong>.</li></ul>
+        </section><section id="linearized-closed-orbits-and-harmonic-solutions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Linearized Closed Orbits and Harmonic Solutions</span><a class="sec-link" href="#linearized-closed-orbits-and-harmonic-solutions" aria-label="Link to this section">#</a></h3>
+          <p>Let $h = H - \frac{d}{c}$ and $p = P - \frac{a}{b}$. The linearized system is
+\[
+\frac{dh}{dt} = -\frac{bd}{c}\,p, \qquad \frac{dp}{dt} = \frac{ac}{b}\,h.
+\]
+Dividing the two equations:
+\[
+\frac{dp}{dh} = -\frac{ac^2 h}{b^2 d p} \implies b^2 d\,p\,dp + ac^2 h\,dh = 0 \implies b^2 d\left(P - \frac{a}{b}\right)^2 + ac^2\left(H - \frac{d}{c}\right)^2 = C',
+\]
+a family of concentric ellipses centred at $(\frac{d}{c}, \frac{a}{b})$.</p>
+<p>Eliminating $p$ yields $\dfrac{d^2 h}{dt^2} + ad\,h = 0$, whose general solution is
+\[
+H(t) - \frac{d}{c} = c_1\cos(\sqrt{ad}\,t) + c_2\sin(\sqrt{ad}\,t),
+\]
+and from $p = -\frac{c}{bd}\frac{dh}{dt}$:
+\[
+P(t) - \frac{a}{b} = \frac{c c_1}{b}\sqrt{\frac{a}{d}}\sin(\sqrt{ad}\,t) - \frac{c c_2}{b}\sqrt{\frac{a}{d}}\cos(\sqrt{ad}\,t).
+\]</p>
+        </section><section id="phase-portrait-and-nullcline-quadrants" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Phase Portrait and Nullcline Quadrants</span><a class="sec-link" href="#phase-portrait-and-nullcline-quadrants" aria-label="Link to this section">#</a></h3>
+          <p>The nullclines are $P = \frac{a}{b}$ ($\dot{H}=0$) and $H = \frac{d}{c}$ ($\dot{P}=0$), dividing the first quadrant into four regions with anti-clockwise trajectories around $E^*$:</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig3.svg" alt="Figure 3 in Biological System III" width="316" height="237" loading="lazy" decoding="async"></figure></section><section id="competing-species-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Competing Species Model</span><a class="sec-link" href="#competing-species-model" aria-label="Link to this section">#</a></h2>
+          <p>Two species competing for the same limited resource are modelled by
+\[
+\frac{dN_1}{dt} = r_1 N_1\left(1 - \frac{N_1}{K_1} - b_{12}\frac{N_2}{K_1}\right), \qquad \frac{dN_2}{dt} = r_2 N_2\left(1 - \frac{N_2}{K_2} - b_{21}\frac{N_1}{K_2}\right),
+\]
+where $r_1, r_2, K_1, K_2, b_{12}, b_{21} &gt; 0$. This illustrates <em>Gause's competitive exclusion principle</em> versus stable coexistence.</p>
+        </section><section id="equilibria-and-existence-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Equilibria and Existence Conditions</span><a class="sec-link" href="#equilibria-and-existence-conditions" aria-label="Link to this section">#</a></h3>
+          <p>The four equilibrium points are:
+\[
+(0, 0), \qquad (K_1, 0), \qquad (0, K_2), \qquad E^* = (N_1^*, N_2^*),
+\]
+where the interior coexistence equilibrium satisfies $N_1 + b_{12}N_2 = K_1$ and $b_{21}N_1 + N_2 = K_2$:
+\[
+N_1^* = \frac{K_1 - b_{12}K_2}{1 - b_{12}b_{21}}, \qquad N_2^* = \frac{K_2 - b_{21}K_1}{1 - b_{12}b_{21}}.
+\]
+For $E^*$ to lie strictly in the first quadrant ($N_1^* &gt; 0, N_2^* &gt; 0$), either:</p>
+<ol class="note-list"><li>$1 - b_{12}b_{21} &gt; 0$, $K_1 &gt; b_{12}K_2$, and $K_2 &gt; b_{21}K_1$ (weak interspecific competition), or</li><li>$1 - b_{12}b_{21} &lt; 0$, $K_1 &lt; b_{12}K_2$, and $K_2 &lt; b_{21}K_1$ (strong interspecific competition).</li></ol>
+        </section><section id="stability-of-the-coexistence-equilibrium" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Stability of the Coexistence Equilibrium</span><a class="sec-link" href="#stability-of-the-coexistence-equilibrium" aria-label="Link to this section">#</a></h3>
+          <p>Evaluating the Jacobian at $E^* = (N_1^*, N_2^*)$:
+\[
+J^* = \begin{pmatrix} -\dfrac{r_1 N_1^*}{K_1} &amp; -\dfrac{r_1 b_{12} N_1^*}{K_1} \\[8pt] -\dfrac{r_2 b_{21} N_2^*}{K_2} &amp; -\dfrac{r_2 N_2^*}{K_2} \end{pmatrix}.
+\]
+Thus:
+\[
+\operatorname{tr}(J^*) = -\left(\frac{r_1 N_1^*}{K_1} + \frac{r_2 N_2^*}{K_2}\right) &lt; 0, \qquad \det(J^*) = \frac{r_1 r_2 N_1^* N_2^*}{K_1 K_2}(1 - b_{12}b_{21}).
+\]
+By the Routh–Hurwitz criterion (eigenvalues have negative real parts iff $\operatorname{tr}(J^*) &lt; 0$ and $\det(J^*) &gt; 0$):</p>
+<ul class="note-list"><li>If $1 - b_{12}b_{21} &gt; 0$, then $\det(J^*) &gt; 0$ and $E^*$ is <strong>asymptotically stable</strong> (coexistence).</li><li>If $1 - b_{12}b_{21} &lt; 0$, then $\det(J^*) &lt; 0$ and $E^*$ is an <strong>unstable saddle point</strong> (competitive exclusion depending on initial conditions).</li></ul>
+        </section><section id="symbiotic-mutualistic-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Symbiotic (Mutualistic) Model</span><a class="sec-link" href="#symbiotic-mutualistic-model" aria-label="Link to this section">#</a></h2>
+          <p>When two species mutually benefit each other, the interaction terms have positive signs:
+\[
+\frac{dN_1}{dt} = r_1 N_1\left(1 - \frac{N_1}{K_1} + b_{12}\frac{N_2}{K_1}\right), \qquad \frac{dN_2}{dt} = r_2 N_2\left(1 - \frac{N_2}{K_2} + b_{21}\frac{N_1}{K_2}\right).
+\]
+The interior equilibrium is
+\[
+N_1^* = \frac{K_1 + b_{12}K_2}{1 - b_{12}b_{21}}, \qquad N_2^* = \frac{K_2 + b_{21}K_1}{1 - b_{12}b_{21}},
+\]
+which exists in the positive quadrant if and only if $1 - b_{12}b_{21} &gt; 0$. At $(N_1^*, N_2^*)$:
+\[
+\operatorname{tr}(J^*) = -\left(\frac{r_1 N_1^*}{K_1} + \frac{r_2 N_2^*}{K_2}\right) &lt; 0, \qquad \det(J^*) = \frac{r_1 r_2 N_1^* N_2^*}{K_1 K_2}(1 - b_{12}b_{21}) &gt; 0.
+\]
+Hence by the Routh–Hurwitz criterion, whenever the positive mutualistic equilibrium exists, it is <strong>asymptotically stable</strong>.</p>
+        </section><section id="worked-problems-on-two-species-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Worked Problems on Two-Species Systems</span><a class="sec-link" href="#worked-problems-on-two-species-systems" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem (Competing Species Phase Portrait).</strong> Find the equilibria, determine the stability of the interior equilibrium, and sketch the nullcline phase portrait for
+\[
+\frac{du}{dt} = u(2 - v - 3u), \qquad \frac{dv}{dt} = v(1 - u - v).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Setting $\dot{u} = 0$ and $\dot{v} = 0$ yields four equilibria:
+\[
+(0, 0), \qquad \left(\frac{2}{3}, 0\right), \qquad (0, 1), \qquad \left(\frac{1}{2}, \frac{1}{2}\right),
+\]
+where $(\frac{1}{2}, \frac{1}{2})$ solves $3u + v = 2$ and $u + v = 1$.
+
+The Jacobian matrix is
+\[
+J(u, v) = \begin{pmatrix} 2 - v - 6u &amp; -u \\ -v &amp; 1 - u - 2v \end{pmatrix} \implies J\!\left(\frac{1}{2}, \frac{1}{2}\right) = \begin{pmatrix} -\frac{3}{2} &amp; -\frac{1}{2} \\ -\frac{1}{2} &amp; -\frac{1}{2} \end{pmatrix}.
+\]
+The characteristic equation is
+\[
+\left(-\frac{3}{2} - \lambda\right)\left(-\frac{1}{2} - \lambda\right) - \frac{1}{4} = 0 \implies \lambda^2 + 2\lambda + \frac{1}{2} = 0 \implies \lambda = -1 \pm \frac{1}{\sqrt{2}}.
+\]
+Since both eigenvalues are real and strictly negative ($\lambda_1 \approx -0.293 &lt; 0$, $\lambda_2 \approx -1.707 &lt; 0$), $\left(\frac{1}{2}, \frac{1}{2}\right)$ is a <strong>stable node</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig4.svg" alt="Figure 4 in Biological System III" width="189" height="252" loading="lazy" decoding="async"></figure><span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem (Predator–Prey with Logistic Prey).</strong> Find the non-trivial equilibrium and analyze its stability for
+\[
+\frac{dx}{dt} = x(1 - x - y), \qquad \frac{dy}{dt} = \beta y(x - \alpha), \qquad (\alpha, \beta &gt; 0).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Setting $1 - x - y = 0$ and $x - \alpha = 0$ gives the non-trivial equilibrium $E^* = (\alpha, 1 - \alpha)$ (which lies in the positive quadrant when $0 &lt; \alpha &lt; 1$). The Jacobian is
+\[
+J(x, y) = \begin{pmatrix} 1 - 2x - y &amp; -x \\ \beta y &amp; \beta(x - \alpha) \end{pmatrix} \implies J(\alpha, 1 - \alpha) = \begin{pmatrix} -\alpha &amp; -\alpha \\ \beta(1 - \alpha) &amp; 0 \end{pmatrix}.
+\]
+Hence $\operatorname{tr}(J^*) = -\alpha &lt; 0$ and $\det(J^*) = \alpha\beta(1 - \alpha)$.
+
+
+<ul class="note-list"><li>If $\alpha &lt; 1$, then $\det(J^*) &gt; 0$ and $\operatorname{tr}(J^*) &lt; 0$, so $E^*$ is <strong>asymptotically stable</strong>.</li><li>If $\alpha &gt; 1$, then $\det(J^*) &lt; 0$, so $E^*$ is a <strong>saddle point (unstable)</strong>.</li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Key Definitions Prompted in Notes).</strong> <ul class="note-list"><li><strong>Phase plane:</strong> The 2D state space $(x, y)$ in which solution trajectories $(x(t), y(t))$ are plotted parametrically without an explicit time axis.</li><li><strong>Time-series plot:</strong> A graph of state variables $x(t)$ and $y(t)$ plotted directly against time $t$.</li><li><strong>Almost linear system:</strong> A nonlinear autonomous system $\dot{\mathbf{x}} = A\mathbf{x} + \mathbf{g}(\mathbf{x})$ near $\mathbf{x} = \mathbf{0}$ such that $\det A \neq 0$ and $\|\mathbf{g}(\mathbf{x})\|/\|\mathbf{x}\| \to 0$ as $\|\mathbf{x}\| \to 0$.</li></ul></div>
+        </section><section id="functional-responses" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Functional Responses</span><a class="sec-link" href="#functional-responses" aria-label="Link to this section">#</a></h2>
+          <p>A <em>functional response</em> $p(x)$ describes the prey consumption rate per predator as a function of prey density $x$.</p>
+        </section><section id="holling-types-i-ii-iii-and-iv" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Holling Types I, II, III, and IV</span><a class="sec-link" href="#holling-types-i-ii-iii-and-iv" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig5.svg" alt="Figure 5 in Biological System III" width="397" height="287" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>Holling Type I:</strong> Linear increase up to saturation, $p(x) = ax$ (or capped at $c$ for $x \ge 2a$).</li><li><strong>Holling Type II (Hyperbolic):</strong> $p(x) = \dfrac{cx}{x + a}$ (concave, saturating at $c$).</li><li><strong>Holling Type III (Sigmoidal):</strong> $p(x) = \dfrac{cx^2}{a + x^2}$ (S-shaped, predator learning/switching).</li><li><strong>Holling Type IV (Asymmetric / Inhibitory):</strong> Captures prey group defence or toxicity at high density:
+  \[
+  p(x) = \frac{cx}{\frac{x^2}{i} + x + a} \quad (\text{Monod--Haldane}), \qquad p(x) = \frac{cx}{\frac{x^2}{i} + a} \quad (\text{Sokol--Howell}).
+  \]</li></ul>
+        </section><section id="derivation-of-holling-type-ii-functional-response" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Derivation of Holling Type II Functional Response</span><a class="sec-link" href="#derivation-of-holling-type-ii-functional-response" aria-label="Link to this section">#</a></h3>
+          <p>Let $T$ be the total time available to a predator, $T_s$ the searching time, and $T_h$ the handling time per prey item. If $V$ prey are captured at prey density $X$, then $T_s = T - T_h V$. Assuming captures are proportional to searching time and prey density with attack rate $\beta$:
+\[
+V = \beta T_s X = \beta(T - T_h V)X \implies V(1 + \beta T_h X) = \beta T X \implies V = \frac{\beta T X}{1 + \beta T_h X}.
+\]
+Dividing numerator and denominator by $\beta T_h$ and setting $c = \dfrac{T}{T_h}$ and $a = \dfrac{1}{\beta T_h}$ yields
+\[
+V = \frac{cX}{a + X}.
+\]</p>
+        </section><section id="reaction-diffusion-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Reaction–Diffusion Systems</span><a class="sec-link" href="#reaction-diffusion-systems" aria-label="Link to this section">#</a></h2>
+          <p>In spatially extended biological populations, individuals both react (birth, death, interaction) and disperse via diffusion. The general single-species reaction–diffusion PDE is
+\[
+\frac{\partial u}{\partial t} = D\nabla^2 u + f(u) \qquad \left(\text{or more generally } f\!\left(x, u, \frac{\partial u}{\partial x}\right)\right),
+\]
+where $D &gt; 0$ is the diffusion coefficient.</p>
+        </section><section id="linear-stability-of-a-homogeneous-steady-state-in-1d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Linear Stability of a Homogeneous Steady State in 1D</span><a class="sec-link" href="#linear-stability-of-a-homogeneous-steady-state-in-1d" aria-label="Link to this section">#</a></h3>
+          <p>Consider the 1D reaction–diffusion equation
+\[
+\frac{\partial u}{\partial t} = D\frac{\partial^2 u}{\partial x^2} + f(u).
+\]
+A <em>homogeneous steady state</em> $u^*$ satisfies $f(u^*) = 0$. Introduce a small spatio-temporal perturbation
+\[
+u(x, t) = u^* + v(x, t), \qquad |v| \ll 1.
+\]
+Expanding $f(u^* + v) \approx f(u^*) + f'(u^*)v = f'(u^*)v$ yields the linearized PDE:
+\[
+\frac{\partial v}{\partial t} = D\frac{\partial^2 v}{\partial x^2} + f'(u^*)v.
+\]
+Try a Fourier spatial mode $v(x, t) = A e^{\lambda t}\cos(qx)$ with wavenumber $q \in \mathbb{R}$. Substituting into the linearized equation:
+\[
+\lambda A e^{\lambda t}\cos(qx) = -Dq^2 A e^{\lambda t}\cos(qx) + f'(u^*) A e^{\lambda t}\cos(qx) \implies \lambda = f'(u^*) - Dq^2.
+\]
+For the mode of wavenumber $q$ to decay ($\lambda &lt; 0$), we require
+\[
+f'(u^*) - Dq^2 &lt; 0.
+\]</p>
+<ul class="note-list"><li>If the non-spatial steady state is stable ($f'(u^*) &lt; 0$), then $\lambda = f'(u^*) - Dq^2 &lt; 0$ for all $q$: diffusion preserves stability and accelerates decay of spatial heterogeneity.</li><li>If $f'(u^*) &gt; 0$, sufficiently high-wavenumber modes ($q^2 &gt; f'(u^*)/D$) are stabilized by diffusion.</li></ul>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

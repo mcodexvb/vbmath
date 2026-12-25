@@ -1,0 +1,873 @@
+<section id="revised-simplex-method-product-form-of-matrices" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Revised Simplex Method (Product Form of Matrices)</span><a class="sec-link" href="#revised-simplex-method-product-form-of-matrices" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">17/02/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 1–2</span></p>
+        </section><section id="algorithm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Algorithm</span><a class="sec-link" href="#algorithm" aria-label="Link to this section">#</a></h3>
+          <p>Consider the Linear Programming Problem (LPP):
+\[\max z = \bar{c}\bar{x} \quad \text{subject to} \quad A\bar{x} = \bar{b}, \quad \bar{x} \ge 0,\ \bar{b} \ge 0.\]
+<strong>Input:</strong> An LPP.<br>
+<strong>Output:</strong> Optimal value / detection of abrupt end (unboundedness or infeasibility).</p>
+<ol class="note-list"><li>Standardize the problem and find an Initial Basic Feasible Solution (IBFS). Let:
+  
+
+<ul class="note-list"><li>$B$ = basis matrix,</li><li>$x_B$ = vector of basic variables corresponding to $B$,</li><li>$b$ = requirement vector ($\ge 0$),</li><li>$c_B$ = cost vector corresponding to the basis $B$.</li></ul></li><li>Initialize $B^{-1} = I_m$, $x_B = B^{-1}b$, and identify $c_B$. Compute
+  \[z_j - c_j = c_B B^{-1} a_j - c_j \qquad \forall\, j \text{ (for which } a_j \text{ is non-basic).}\]
+  
+
+<ul class="note-list"><li>If $z_j - c_j \ge 0$ for all $j$, then $x_B$ is the optimal solution.</li><li>Otherwise, find the most negative value of $z_j - c_j$. Let $a_j$ be the corresponding column vector; mark $a_j$ as the <strong>entering vector</strong>.</li></ul></li><li>Compute
+  \[\alpha^j = B^{-1} a_j \quad \text{and} \quad \theta = \min_k \left\{ \frac{(B^{-1}b)_k}{\alpha_k^j} : \alpha_k^j &gt; 0 \right\}.\]
+  Let $a_r$ be the <strong>leaving vector</strong> (corresponding to row index $r$ attaining the minimum).</li><li><strong>Determination of basis inverse:</strong>
+  \[(B_{\text{next}})^{-1} = E B^{-1},\]
+  where $E = (e_1, e_2, \dots, e_{r-1}, \xi, e_{r+1}, \dots, e_m)$ is the elementary matrix obtained by replacing the $r$-th column of $I_m$ with
+  \[\xi = \begin{pmatrix} -\alpha_1^j / \alpha_r^j \\ -\alpha_2^j / \alpha_r^j \\ \vdots \\ +1 / \alpha_r^j \\ \vdots \\ -\alpha_m^j / \alpha_r^j \end{pmatrix}.\]
+  Go to Step II.</li></ol>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On PDF p. 2, the handwritten formula for $\xi$ mixes $r$ and $p$ as the leaving-row subscript; we standardize to $r$ throughout.</span></p>
+        </section><section id="worked-problem-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Worked Problem 1</span><a class="sec-link" href="#worked-problem-1" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">18/02/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 2–4</span></p>
+<div class="thm-box"><strong>Problem.</strong> Maximize $Z = 6x_1 - 2x_2 + 3x_3$ subject to
+$$\begin{aligned}
+  2x_1 - x_2 + 2x_3 &amp;\le 2,\\
+  x_1 + 4x_3 &amp;\le 4,\\
+  x_1, x_2, x_3 &amp;\ge 0.
+\end{aligned}$$</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Step I.</strong> Rewriting the problem by introducing slack variables $x_4, x_5 \ge 0$:
+$$\begin{aligned}
+  \max Z &amp;= 6x_1 - 2x_2 + 3x_3 + 0x_4 + 0x_5,\\
+  \text{subject to}\quad 2x_1 - x_2 + 2x_3 + x_4 &amp;= 2,\\
+  x_1 + 4x_3 + x_5 &amp;= 4,\\
+  x_1, x_2, x_3, x_4, x_5 &amp;\ge 0.
+\end{aligned}$$
+In matrix form $Ax = b$:
+\[A = \begin{pmatrix} 2 &amp; -1 &amp; 2 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 4 &amp; 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} a_1 &amp; a_2 &amp; a_3 &amp; a_4 &amp; a_5 \end{pmatrix}, \qquad b = \begin{pmatrix} 2 \\ 4 \end{pmatrix}.\]</p>
+<p><strong>Iteration I.</strong> Choose $B = (a_4, a_5) = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = I_2$, so $B^{-1} = I_2$, $x_B = (x_4, x_5)^T$, $c_B = (0, 0)$, and
+\[x_B = B^{-1}b = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \end{pmatrix}, \qquad Z_B = c_B x_B = (0,0)\begin{pmatrix} 2 \\ 4 \end{pmatrix} = 0.\]</p>
+<p><strong>Step II (Optimality check).</strong> For non-basic vectors $a_1, a_2, a_3$:
+$$\begin{aligned}
+  z_j - c_j &amp;= c_B B^{-1} a_j - c_j \\
+  &amp;= \begin{pmatrix} 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 2 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 4 \end{pmatrix} - \begin{pmatrix} 6 &amp; -2 &amp; 3 \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 0 &amp; 0 &amp; 0 \end{pmatrix} - \begin{pmatrix} 6 &amp; -2 &amp; 3 \end{pmatrix} = \begin{pmatrix} -6 &amp; +2 &amp; -3 \end{pmatrix}.
+\end{aligned}$$
+Optimality has not yet been reached. Since $z_1 - c_1 = -6$ is most negative, $a_1$ is the <strong>entering vector</strong>.</p>
+<p><strong>Step III (Leaving vector).</strong>
+\[\alpha^1 = B^{-1} a_1 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} \boxed{2} \\ 1 \end{pmatrix}.\]
+\[\theta = \min\left\{\frac{(B^{-1}b)_k}{\alpha_k^1} : \alpha_k^1 &gt; 0\right\} = \min\left\{\frac{2}{2}, \frac{4}{1}\right\} = \min(1, 4) = 1,\]
+indicating $a_4$ as the <strong>leaving vector</strong>. Hence $B_{\text{next}} = (a_1, a_5)$.</p>
+<p><strong>Step IV (Update basis inverse).</strong> With key element $\alpha_r^1 = 2$ (row $1$):
+\[\xi = \begin{pmatrix} +1/2 \\ -1/2 \end{pmatrix}, \qquad E = \begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}.\]
+\[(B_{\text{next}})^{-1} = E B^{-1} = \begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}.\]
+Therefore,
+\[x_B = (B_{\text{next}})^{-1} b = \begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}, \qquad Z_B = c_B x_B = \begin{pmatrix} 6 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 \\ 3 \end{pmatrix} = 6.\]</p>
+<p><strong>Step V (Iteration II optimality check).</strong> For non-basic vectors $a_2, a_3, a_4$:
+$$\begin{aligned}
+  c_B B^{-1} a_j - c_j &amp;= \begin{pmatrix} 6 &amp; 0 \end{pmatrix}\begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} -1 &amp; 2 &amp; 1 \\ 0 &amp; 4 &amp; 0 \end{pmatrix} - \begin{pmatrix} -2 &amp; 3 &amp; 0 \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 3 &amp; 0 \end{pmatrix}\begin{pmatrix} -1 &amp; 2 &amp; 1 \\ 0 &amp; 4 &amp; 0 \end{pmatrix} - \begin{pmatrix} -2 &amp; 3 &amp; 0 \end{pmatrix} \\
+  &amp;= \begin{pmatrix} -3 &amp; 6 &amp; 3 \end{pmatrix} - \begin{pmatrix} -2 &amp; 3 &amp; 0 \end{pmatrix} = \begin{pmatrix} -1 &amp; 3 &amp; 3 \end{pmatrix}.
+\end{aligned}$$
+Optimality has not yet been reached; $a_2$ is the <strong>entering vector</strong>.</p>
+<p><strong>Step VI.</strong> Compute
+\[\alpha^2 = B^{-1} a_2 = \begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} -1 \\ 0 \end{pmatrix} = \begin{pmatrix} -1/2 \\ +1/2 \end{pmatrix} \begin{array}{l} a_1 \\ a_5 \end{array}.\]
+Only the row corresponding to $a_5$ has $\alpha_k^2 &gt; 0$, so $a_5$ is the <strong>leaving vector</strong> and $B_{\text{next}} = (a_1, a_2)$. With key element $1/2$:
+\[\xi = \begin{pmatrix} -\frac{-1/2}{1/2} \\[4pt] +\frac{1}{1/2} \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad E = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 2 \end{pmatrix}.\]
+\[(B_{\text{next}})^{-1} = E B^{-1} = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 2 \end{pmatrix}\begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix} = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 2 \end{pmatrix}.\]
+\[x_B = (B_{\text{next}})^{-1} b = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 2 \end{pmatrix}\begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 4 \\ 6 \end{pmatrix}.\]
+Thus the optimal solution is
+\[x_1 = 4,\quad x_2 = 6,\quad x_3 = 0,\quad x_4 = x_5 = 0,\]
+and
+\[Z_{\max} = 6(4) - 2(6) = 24 - 12 = 12.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On PDF p. 4, the ratio formula in Step VI is written with $(B^{-1}a_2)_k$ instead of $(B^{-1}b)_k$. Since only $a_5$ has $\alpha_k^2 &gt; 0$, $a_5$ leaves unambiguously. Also $z_j-c_j$ for the final basis $(a_1,a_2)$ is omitted in the notes but can be verified as $(z_3-c_3, z_4-c_4, z_5-c_5) = (25, 2, 4) \ge 0$.</span></p>
+        </section><section id="worked-problem-2-texorpdfstring-big-m" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Worked Problem 2 (Big-$M$</span><a class="sec-link" href="#worked-problem-2-texorpdfstring-big-m" aria-label="Link to this section">#</a></h3>
+          <p>Big-M Method)
+<span class="note-date">19/02/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 5–7</span></p>
+<div class="thm-box"><strong>Problem.</strong> Minimize $Z = x_1 + x_2$ subject to
+$$\begin{aligned}
+  x_1 + 2x_2 &amp;\ge 7,\\
+  4x_1 + x_2 &amp;\ge 6,\\
+  x_1, x_2 &amp;\ge 0.
+\end{aligned}$$</div>
+<p><strong>Solution.</strong> Introducing surplus variables $x_3, x_4 \ge 0$ and artificial variables $x_5, x_6 \ge 0$:
+$$\begin{aligned}
+  \max(-Z) &amp;= -x_1 - x_2 + 0x_3 + 0x_4 - M x_5 - M x_6,\\
+  \text{subject to}\quad x_1 + 2x_2 - x_3 + x_5 &amp;= 7,\\
+  4x_1 + x_2 - x_4 + x_6 &amp;= 6,\\
+  x_1, \dots, x_6 &amp;\ge 0.
+\end{aligned}$$
+Initial basis: $B = (a_5, a_6) = I_2$, $B^{-1} = I_2$, $c_B = (-M, -M)$, $x_B = (x_5, x_6)^T = (7, 6)^T$.</p>
+<p><strong>Step I.</strong> $Z_B = c_B x_B = (-M, -M)(7, 6)^T$. For non-basic $a_1, a_2, a_3, a_4$:
+$$\begin{aligned}
+  z_j - c_j &amp;= c_B B^{-1} a_j - c_j \\
+  &amp;= \begin{pmatrix} -M &amp; -M \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 2 &amp; -1 &amp; 0 \\ 4 &amp; 1 &amp; 0 &amp; -1 \end{pmatrix} - \begin{pmatrix} -1 &amp; -1 &amp; 0 &amp; 0 \end{pmatrix} \\
+  &amp;= \begin{pmatrix} -5M+1 &amp; -3M+1 &amp; M &amp; M \end{pmatrix}.
+\end{aligned}$$
+The most negative value is $-5M+1$; hence $a_1$ is the <strong>entering vector</strong>.</p>
+<p><strong>Step II.</strong>
+\[\alpha^1 = B^{-1} a_1 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 \\ \boxed{4} \end{pmatrix} = \begin{pmatrix} 1 \\ 4 \end{pmatrix} \qquad (\alpha_5^1 = 1,\ \alpha_6^1 = 4).\]
+\[\theta = \min_k \left\{\frac{(B^{-1}b)_k}{\alpha_k^1} : \alpha_k^1 &gt; 0\right\} = \min\left\{\frac{7}{1}, \frac{6}{4}\right\} = \frac{6}{4},\]
+which corresponds to $a_6$. Thus $a_6$ is the <strong>leaving vector</strong>.</p>
+<p><strong>Step III.</strong>
+\[\xi = \begin{pmatrix} -1/4 \\ +1/4 \end{pmatrix}, \qquad E = \begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; +1/4 \end{pmatrix},\]
+\[(B_{\text{next}})^{-1} = E B^{-1} = \begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; 1/4 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; 1/4 \end{pmatrix}.\]
+New basis: $(a_5, a_1)$, $c_B = (-M, -1)$,
+\[x_B = (B_{\text{next}})^{-1} b = \begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; 1/4 \end{pmatrix}\begin{pmatrix} 7 \\ 6 \end{pmatrix} = \begin{pmatrix} 11/2 \\ 3/2 \end{pmatrix},\]
+\[Z_B = c_B x_B = \begin{pmatrix} -M &amp; -1 \end{pmatrix}\begin{pmatrix} 11/2 \\ 3/2 \end{pmatrix} = -\frac{1}{2}(11M + 3).\]</p>
+<p><strong>Step IV.</strong> For non-basic $a_2, a_3, a_4, a_6$:
+$$\begin{aligned}
+  z_j - c_j &amp;= \begin{pmatrix} -M &amp; -1 \end{pmatrix}\begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; 1/4 \end{pmatrix}\begin{pmatrix} 2 &amp; -1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; -1 &amp; 1 \end{pmatrix} - \begin{pmatrix} -1 &amp; 0 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} -M &amp; \tfrac{1}{4}(M-1) \end{pmatrix}\begin{pmatrix} 2 &amp; -1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; -1 &amp; 1 \end{pmatrix} - \begin{pmatrix} -1 &amp; 0 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} -2M + \tfrac{M}{4} - \tfrac{1}{4} &amp; M &amp; \tfrac{1}{4}(1-M) &amp; -\tfrac{1}{4}(1-M) \end{pmatrix} - \begin{pmatrix} -1 &amp; 0 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} -\tfrac{7M}{4} + \tfrac{3}{4} &amp; M &amp; \tfrac{1}{4} - \tfrac{M}{4} &amp; \tfrac{5M+1}{4} \end{pmatrix}.
+\end{aligned}$$
+The most negative value is $-\frac{7M}{4} + \frac{3}{4}$, so $a_2$ is the <strong>entering vector</strong>.</p>
+<p><strong>Step V.</strong>
+\[\alpha^2 = B^{-1} a_2 = \begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; 1/4 \end{pmatrix}\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 7/4 \\ 1/4 \end{pmatrix}, \qquad \text{key element} = \frac{7}{4}.\]
+\[\theta = \min\left\{\frac{11/2}{7/4}, \frac{3/2}{1/4}\right\} = \min\left\{\frac{22}{7}, \frac{6}{1}\right\} = \frac{22}{7},\]
+corresponding to $a_5$ as the <strong>leaving vector</strong>.
+\[\xi = \begin{pmatrix} +1/(7/4) \\ -\frac{1/4}{7/4} \end{pmatrix} = \begin{pmatrix} +4/7 \\ -1/7 \end{pmatrix}, \qquad E = \begin{pmatrix} 4/7 &amp; 0 \\ -1/7 &amp; 1 \end{pmatrix}.\]
+\[(B_{\text{next}})^{-1} = E B^{-1} = \begin{pmatrix} 4/7 &amp; 0 \\ -1/7 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; -1/4 \\ 0 &amp; 1/4 \end{pmatrix} = \begin{pmatrix} 4/7 &amp; -1/7 \\ -1/7 &amp; 2/7 \end{pmatrix}.\]
+New basis: $(a_2, a_1)$, $c_B = (-1, -1)$,
+\[x_B = (B_{\text{next}})^{-1} b = \begin{pmatrix} 4/7 &amp; -1/7 \\ -1/7 &amp; 2/7 \end{pmatrix}\begin{pmatrix} 7 \\ 6 \end{pmatrix} = \begin{pmatrix} 22/7 \\ 5/7 \end{pmatrix}, \qquad Z_B = \begin{pmatrix} -1 &amp; -1 \end{pmatrix}\begin{pmatrix} 22/7 \\ 5/7 \end{pmatrix} = -\frac{27}{7}.\]
+Checking optimality for $j = 3, 4, 5, 6$:
+$$\begin{aligned}
+  z_j - c_j &amp;= \begin{pmatrix} -1 &amp; -1 \end{pmatrix}\begin{pmatrix} 4/7 &amp; -1/7 \\ -1/7 &amp; 2/7 \end{pmatrix}\begin{pmatrix} -1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 0 &amp; 1 \end{pmatrix} - \begin{pmatrix} 0 &amp; 0 &amp; -M &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} -3/7 &amp; -1/7 \end{pmatrix}\begin{pmatrix} -1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 0 &amp; 1 \end{pmatrix} - \begin{pmatrix} 0 &amp; 0 &amp; -M &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 3/7 &amp; 1/7 &amp; -3/7 &amp; -1/7 \end{pmatrix} - \begin{pmatrix} 0 &amp; 0 &amp; -M &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 3/7 &amp; 1/7 &amp; M - 3/7 &amp; M - 1/7 \end{pmatrix} \ge 0.
+\end{aligned}$$
+Hence the optimal solution is
+\[x_1 = \frac{5}{7},\quad x_2 = \frac{22}{7}, \qquad \max(-Z) = -\frac{27}{7} \implies Z_{\min} = \frac{27}{7}.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On PDF p. 6, the handwritten note writes $8/28$ for the bottom-right entry of $(B_{\text{next}})^{-1}$, which equals $2/7$ (used on p. 7). On p. 7, the product $(-1,-1)\begin{pmatrix} 4/7 &amp; -1/7 \\ -1/7 &amp; 2/7 \end{pmatrix}$ is $(-3/7, -1/7)$, not $(-5/7, -1/7)$ as written once before the correct result $(3/7, 1/7, M-3/7, M-1/7)$ (notes write $M-5/7$).</span></p>
+        </section><section id="worked-problem-3" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Worked Problem 3</span><a class="sec-link" href="#worked-problem-3" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 7–9</span></p>
+<div class="thm-box"><strong>Problem.</strong> Maximize $Z = x_1 + x_2$ subject to
+$$\begin{aligned}
+  2x_1 + 5x_2 &amp;\le 6,\\
+  x_1 + x_2 &amp;\ge 2,\\
+  x_1, x_2 &amp;\ge 0.
+\end{aligned}$$</div>
+<p><strong>Solution.</strong> Introducing slack $x_3$, surplus $x_4$, and artificial variable $x_5$:
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2 + 0x_3 + 0x_4 - M x_5,\\
+  2x_1 + 5x_2 + x_3 &amp;= 6,\\
+  x_1 + x_2 - x_4 + x_5 &amp;= 2.
+\end{aligned}$$
+Here $A = \begin{pmatrix} 2 &amp; 5 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; -1 &amp; 1 \end{pmatrix}$, $C = (1, 1, 0, 0, -M)$, initial basis $(a_3, a_5)$, $B = B^{-1} = I_2$, $x_B = (6, 2)^T$, $c_B = (0, -M)$.</p>
+<p><strong>Step I.</strong> For $j = 1, 2, 4$:
+\[z_j - c_j = \begin{pmatrix} 0 &amp; -M \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 2 &amp; 5 &amp; 0 \\ 1 &amp; 1 &amp; -1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} -M-1 &amp; -M-1 &amp; M \end{pmatrix}.\]
+Entering vector: $a_1$. Then $\alpha^1 = B^{-1}a_1 = \begin{pmatrix} 2 \\ \boxed{1} \end{pmatrix}$, and
+\[\theta = \min\left\{\frac{6}{2}, \frac{2}{1}\right\} = 2 \implies a_5 \text{ is the leaving vector.}\]
+\[\xi = \begin{pmatrix} -2/1 \\ +1/1 \end{pmatrix} = \begin{pmatrix} -2 \\ 1 \end{pmatrix}, \qquad B_{\text{next}}^{-1} = \begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 1 \end{pmatrix}.\]
+\[x_B = B_{\text{next}}^{-1} b = \begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 6 \\ 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 2 \end{pmatrix} \begin{array}{l} a_3 \\ a_1 \end{array}.\]</p>
+<p><strong>Step II.</strong> For $j = 2, 4, 5$, with $c_B = (0, 1)$:
+$$\begin{aligned}
+  z_j - c_j &amp;= \begin{pmatrix} 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 5 &amp; 0 &amp; 0 \\ 1 &amp; -1 &amp; 1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 5 &amp; 0 &amp; 0 \\ 1 &amp; -1 &amp; 1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 1 &amp; -1 &amp; 1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -M \end{pmatrix} = \begin{pmatrix} 0 &amp; -1 &amp; 1+M \end{pmatrix}.
+\end{aligned}$$
+Entering vector: $a_4$. Then
+\[\alpha^4 = B_{\text{next}}^{-1} a_4 = \begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 0 \\ -1 \end{pmatrix} = \begin{pmatrix} \boxed{2} \\ -1 \end{pmatrix}.\]
+\[\theta = \min\left\{\frac{2}{2}\right\} = 1 \implies a_3 \text{ is the leaving vector.}\]
+\[\xi = \begin{pmatrix} +1/2 \\ -(-1)/2 \end{pmatrix} = \begin{pmatrix} 1/2 \\ 1/2 \end{pmatrix}, \qquad B_{\text{next}}^{-1} = \begin{pmatrix} 1/2 &amp; 0 \\ 1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; -2 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1/2 &amp; -1 \\ 1/2 &amp; 0 \end{pmatrix}.\]
+\[x_B = B_{\text{next}}^{-1} b = \begin{pmatrix} 1/2 &amp; -1 \\ 1/2 &amp; 0 \end{pmatrix}\begin{pmatrix} 6 \\ 2 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix} \begin{array}{l} a_4 \\ a_1 \end{array}.\]</p>
+<p><strong>Step III.</strong> For $j = 2, 3, 5$, with $c_B = (0, 1)$:
+$$\begin{aligned}
+  z_j - c_j &amp;= \begin{pmatrix} 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 1/2 &amp; -1 \\ 1/2 &amp; 0 \end{pmatrix}\begin{pmatrix} 5 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 1/2 &amp; 0 \end{pmatrix}\begin{pmatrix} 5 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -M \end{pmatrix} \\
+  &amp;= \begin{pmatrix} 5/2 &amp; 1/2 &amp; 0 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -M \end{pmatrix} = \begin{pmatrix} 3/2 &amp; 1/2 &amp; M \end{pmatrix}.
+\end{aligned}$$
+Since all $z_j - c_j \ge 0$, the optimal solution is
+\[x_1 = 3,\quad x_2 = 0, \qquad \max Z = 3.\]</p>
+        </section><section id="worked-problem-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Worked Problem 4</span><a class="sec-link" href="#worked-problem-4" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 10–12</span></p>
+<div class="thm-box"><strong>Problem.</strong> Maximize $Z = 2x_1 + x_2$ subject to
+$$\begin{aligned}
+  3x_1 + 4x_2 &amp;\le 6,\\
+  6x_1 + x_2 &amp;\le 3, \qquad x_1, x_2 \ge 0.
+\end{aligned}$$</div>
+<p><strong>Solution.</strong> Introducing slack variables $x_3, x_4 \ge 0$:
+$$\begin{aligned}
+  \max Z &amp;= 2x_1 + x_2 + 0x_3 + 0x_4,\\
+  3x_1 + 4x_2 + x_3 &amp;= 6,\\
+  6x_1 + x_2 + x_4 &amp;= 3.
+\end{aligned}$$
+Thus $C = (2, 1, 0, 0)$, $A = \begin{pmatrix} 3 &amp; 4 &amp; 1 &amp; 0 \\ 6 &amp; 1 &amp; 0 &amp; 1 \end{pmatrix}$, $b = \begin{pmatrix} 6 \\ 3 \end{pmatrix}$, initial basis $(a_3, a_4)$, $B = B^{-1} = I_2$, $c_B = (0, 0)$.</p>
+<p><strong>1st Iteration.</strong></p>
+<ul class="note-list"><li>For $j = 1, 2$:
+  \[z_j - c_j = (z_1 - c_1, z_2 - c_2) = \begin{pmatrix} 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 3 &amp; 4 \\ 6 &amp; 1 \end{pmatrix} - \begin{pmatrix} 2 &amp; 1 \end{pmatrix} = \begin{pmatrix} -2 &amp; -1 \end{pmatrix}.\]
+  Entering vector: $a_1$.</li><li>$\alpha^1 = B^{-1}a_1 = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 3 \\ \boxed{6} \end{pmatrix} = \begin{pmatrix} 3 \\ 6 \end{pmatrix}$. Ratios: $\min\left\{\frac{6}{3}, \frac{3}{6}\right\} = \frac{1}{2}$, so $a_4$ is the <strong>leaving vector</strong>.</li><li>$\xi = \begin{pmatrix} -3/6 \\ +1/6 \end{pmatrix} = \begin{pmatrix} -1/2 \\ +1/6 \end{pmatrix}$, so
+  \[B_{\text{next},1}^{-1} = E B^{-1} = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}.\]
+  Basis: $(a_3, a_1)$, $x_B = (x_3, x_1)^T$, $c_B = (0, 2)$,
+  \[x_B = B_{\text{next},1}^{-1} b = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}\begin{pmatrix} 6 \\ 3 \end{pmatrix} = \begin{pmatrix} 9/2 \\ 1/2 \end{pmatrix}.\]</li></ul>
+<p><strong>2nd Iteration.</strong></p>
+<ul class="note-list"><li>For $j = 2, 4$:
+  $$\begin{aligned}
+    z_j - c_j &amp;= \begin{pmatrix} 0 &amp; 2 \end{pmatrix}\begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}\begin{pmatrix} 4 &amp; 0 \\ 1 &amp; 1 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 \end{pmatrix} \\
+    &amp;= \begin{pmatrix} 0 &amp; 2 \end{pmatrix}\begin{pmatrix} 7/2 &amp; -1/2 \\ 1/6 &amp; 1/6 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 \end{pmatrix} \\
+    &amp;= \begin{pmatrix} 1/3 &amp; 1/3 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} -2/3 &amp; 1/3 \end{pmatrix}.
+  \end{aligned}$$
+  Entering vector: $a_2$.</li><li>$\alpha^2 = B_{\text{next},1}^{-1} a_2 = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}\begin{pmatrix} 4 \\ 1 \end{pmatrix} = \begin{pmatrix} \boxed{7/2} \\ 1/6 \end{pmatrix}$. Ratios: $\min\left\{\frac{9/2}{7/2}, \frac{1/2}{1/6}\right\} = \min\left\{\frac{9}{7}, 3\right\} = \frac{9}{7}$, so $a_3$ is the <strong>leaving vector</strong>.</li><li>$\xi = \begin{pmatrix} \frac{1}{7/2} \\text{[formula in PDF]}
+  Basis: $(a_2, a_1)$, $x_B = (x_2, x_1)^T$, $c_B = (1, 2)$,
+  \[x_B = B_{\text{next},2}^{-1} b = \begin{pmatrix} 2/7 &amp; -1/7 \\ -1/21 &amp; 4/21 \end{pmatrix}\begin{pmatrix} 6 \\ 3 \end{pmatrix} = \begin{pmatrix} 9/7 \\ 2/7 \end{pmatrix}.\]</li></ul>
+<p><strong>3rd Iteration.</strong> For $j = 3, 4$:
+\[z_j - c_j = \begin{pmatrix} 1 &amp; 2 \end{pmatrix}\begin{pmatrix} 2/7 &amp; -1/7 \\ -1/21 &amp; 4/21 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} - \begin{pmatrix} 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 4/21 &amp; 5/21 \end{pmatrix} \ge 0.\]
+As $z_j - c_j ≥ 0$ for all $j$, optimality has been reached. The optimal solution is
+\[x_1 = \frac{2}{7},\quad x_2 = \frac{9}{7}, \qquad Z_{\max} = 2\cdot\frac{2}{7} + \frac{9}{7} = \frac{13}{7}.\]</p>
+        </section><section id="integer-linear-programming" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Integer Linear Programming</span><a class="sec-link" href="#integer-linear-programming" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">20/02/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 9–10, 12–19</span></p>
+<p><strong>Sample Integer LPP Statement (p. 9, posed without solution):</strong>
+$$\begin{aligned}
+  \max Z &amp;= 3x_1 + 4x_2 \quad \text{s.t.}\quad 2x_1 + 4x_2 \le 13,\ -2x_1 + x_2 \le 2,\\
+  &amp;\quad 2x_1 + 2x_2 \ge 1,\ 6x_1 - 4x_2 \le 15,\ x_1, x_2 \ge 0,\ x_1, x_2 \in \mathbb{Z}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig1.svg" alt="Figure 1 in Operations Research Swapan Raha" width="358" height="99" loading="lazy" decoding="async"></figure><p><em>Classification diagram from PDF p. 14 (25/02/2025).</em></p>
+        </section><section id="branch-and-bound-technique" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Branch and Bound Technique</span><a class="sec-link" href="#branch-and-bound-technique" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">20/02/2025 &amp; 24/02/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 9–10, 12–14</span></p>
+<div class="thm-box"><strong>Problem (Root Problem $P$).</strong> Use the Branch and Bound technique to solve:
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{subject to}\quad 3x_1 + 2x_2 &amp;\le 12,\\
+  x_2 &amp;\le 2,\\
+  x_1, x_2 &amp;\ge 0 \text{ and are integers.}
+\end{aligned}$$</div>
+<p><strong>LP Relaxation of $P$.</strong> Writing $3x_1 + 2x_2 = 12$ in intercept form gives $\frac{x_1}{4} + \frac{x_2}{6} = 1$. At $x_2 = 2$:
+\[3x_1 + 2(2) = 12 \implies 3x_1 = 8 \implies x_1 = \frac{8}{3}.\]
+Thus the LP optimum is $(x_1, x_2) = (8/3, 2)$ with
+\[\max Z = \frac{8}{3} + 2 = \frac{8+6}{3} = \frac{14}{3} = 4\frac{2}{3}.\]</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig2.svg" alt="Figure 2 in Operations Research Swapan Raha" width="231" height="259" loading="lazy" decoding="async"></figure><p>Since $x_1 = \frac{8}{3}$ is not an integer and $2 &lt; x_1 &lt; 3$, we branch on $x_1$ into two subproblems: $x_1 \ge 3$ ($P_1$) and $x_1 \le 2$ ($P_2$).</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig3.svg" alt="Figure 3 in Operations Research Swapan Raha" width="347" height="103" loading="lazy" decoding="async"></figure><p><strong>Level 1 Subproblems (PDF pp. 10, 12–13):</strong></p>
+<p><strong>Subproblem $P_1$:</strong>
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{s.t.}\quad x_1 &amp;\ge 3,\\
+  3x_1 + 2x_2 &amp;\le 12,\\
+  x_2 &amp;\le 2,\\
+  x_1, x_2 &amp;\ge 0,\ x_1, x_2 \in \mathbb{Z}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig4.svg" alt="Figure 4 in Operations Research Swapan Raha" width="173" height="180" loading="lazy" decoding="async"></figure><p>$\max Z = 3 + \frac{3}{2} = \frac{9}{2} = 4\frac{1}{2}$ at $(3, 3/2)$.<br>
+Not an integer solution; further branching is needed on $1 &lt; x_2 = \frac{3}{2} &lt; 2$: $x_2 \ge 2$ and $x_2 \le 1$.</p>
+<p><strong>Subproblem $P_2$:</strong>
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{s.t.}\quad x_1 &amp;\le 2,\\
+  3x_1 + 2x_2 &amp;\le 12,\\
+  x_2 &amp;\le 2,\\
+  x_1, x_2 &amp;\ge 0,\ x_1, x_2 \in \mathbb{Z}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig5.svg" alt="Figure 5 in Operations Research Swapan Raha" width="197" height="217" loading="lazy" decoding="async"></figure><p>$\max Z = 2 + 2 = 4$ at $(x_1, x_2) = (2, 2)$.<br>
+<strong>Integer solution attained!</strong> No further branching is needed for $P_2$.</p>
+<p> 
+<strong>Branching on Subproblem $P_1$ (PDF p. 13):</strong></p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig6.svg" alt="Figure 6 in Operations Research Swapan Raha" width="260" height="98" loading="lazy" decoding="async"></figure><p><strong>Subproblem $P_{1.1}$:</strong>
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{s.t.}\quad 3x_1 + 2x_2 &amp;\le 12,\quad x_2 \le 2,\\
+  x_1 &amp;\ge 3,\quad x_2 \ge 2,\\
+  x_1, x_2 &amp;\ge 0,\ x_1, x_2 \in \mathbb{Z}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig7.svg" alt="Figure 7 in Operations Research Swapan Raha" width="188" height="205" loading="lazy" decoding="async"></figure><p>There does not exist any common feasible region (i.e., <strong>no feasible solution</strong>). No further branching is needed.</p>
+<p><strong>Subproblem $P_{1.2}$:</strong>
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{s.t.}\quad 3x_1 + 2x_2 &amp;\le 12,\quad x_2 \le 2,\\
+  x_1 &amp;\ge 3,\quad x_2 \le 1,\\
+  x_1, x_2 &amp;\ge 0,\ x_1, x_2 \in \mathbb{Z}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig8.svg" alt="Figure 8 in Operations Research Swapan Raha" width="193" height="171" loading="lazy" decoding="async"></figure><p>$x_1 = \frac{10}{3},\ x_2 = 1,\ Z_{\max} = \frac{10}{3} + 1 = \frac{13}{3} \approx 4.33$.<br>
+Since $x_1$ is not an integer and $3 &lt; x_1 &lt; 4$, branch into $x_1 \le 3$ ($P_{1.2.1}$) and $x_1 \ge 4$ ($P_{1.2.2}$).</p>
+<p> 
+<strong>Branching on Subproblem $P_{1.2}$ (PDF p. 14):</strong></p>
+<p><strong>Subproblem $P_{1.2.1}$:</strong>
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{s.t.}\quad 3x_1 + 2x_2 &amp;\le 12,\\
+  x_2 \le 1,\quad x_1 &amp;\ge 3,\quad x_2 \le 2,\quad x_1 \le 3.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig9.svg" alt="Figure 9 in Operations Research Swapan Raha" width="173" height="137" loading="lazy" decoding="async"></figure><p>$x_1 = 3$ ($0 \le x_2 \le 1$) is the feasible region. Extreme points $(3,1)$ and $(3,0)$; $Z$ attains maximum at $(3,1)$:
+\[Z|_{(3,1)} = 3 + 1 = 4.\]</p>
+<p><strong>Subproblem $P_{1.2.2}$:</strong>
+$$\begin{aligned}
+  \max Z &amp;= x_1 + x_2,\\
+  \text{s.t.}\quad 3x_1 + 2x_2 &amp;\le 12,\\
+  x_2 \le 1,\quad x_1 &amp;\ge 3,\quad x_2 \le 2,\quad x_1 \ge 4.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig10.svg" alt="Figure 10 in Operations Research Swapan Raha" width="206" height="137" loading="lazy" decoding="async"></figure><p>There does not exist any common region except the single point $(4,0)$:
+\[Z|_{(4,0)} = 4 + 0 = 4.\]</p>
+<p> 
+ <strong>Final Optimal Integer Solutions:</strong> $Z_{\max} = 4$ attained at the three alternate integer optima:
+\[\boxed{(x_1, x_2) \in \{(2,2),\ (4,0),\ (3,1)\}, \qquad Z_{\max} = 4.}\]</p>
+        </section><section id="gomory-s-cutting-plane-technique" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Gomory's Cutting Plane Technique</span><a class="sec-link" href="#gomory-s-cutting-plane-technique" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">25/02/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 15–19</span></p>
+<h4 class="note-h4">Derivation of the Fractional Cut</h4><p>
+Suppose the optimal simplex row corresponding to a non-integer basic variable $x_i$ is:
+\[x_i + \sum_{j=1}^n \alpha_{ij} \omega_j = \beta_i,\]
+where $\omega_j$ are the non-basic variables. Decompose each coefficient into its integer part (floor) and fractional part:
+\[\beta_i = [\beta_i] + f_i \quad (0 &lt; f_i &lt; 1), \qquad \alpha_{ij} = [\alpha_{ij}] + f_{ij} \quad (0 \le f_{ij} &lt; 1).\]
+Substituting gives:
+\[x_i + \sum_{j=1}^n [\alpha_{ij}]\omega_j + \sum_{j=1}^n f_{ij}\omega_j = [\beta_i] + f_i,\]
+or equivalently,
+\[x_i + \sum_{j=1}^n [\alpha_{ij}]\omega_j - [\beta_i] = f_i - \sum_{j=1}^n f_{ij}\omega_j.\]
+Since $f_{ij} \ge 0$ and $\omega_j \ge 0$, we have $\sum_{j=1}^n f_{ij}\omega_j \ge 0$, so the right-hand side is $\le f_i &lt; 1$. Because the left-hand side must be an integer, it must be $\le 0$:
+\[f_i - \sum_{j=1}^n f_{ij}\omega_j \le 0 \implies \boxed{-\sum_{j=1}^n f_{ij}\omega_j + s = -f_i}\]
+where $s \ge 0$ is the Gomory slack variable. (Note: for negative coefficients, take the fractional part carefully so $0 \le f_{ij} &lt; 1$; e.g., $-\frac{2}{3} = -1 + \frac{1}{3}$, so $f_{ij} = \frac{1}{3}$.)</p>
+<div class="thm-box"><strong>Problem (Cutting Plane Example 1, pp. 15–17).</strong> Maximize $Z = x_1 + x_2$ subject to
+$$\begin{aligned}
+  3x_1 + 2x_2 &amp;\le 5,\\
+  x_2 &amp;\le 2,\\
+  x_1, x_2 &amp;\ge 0 \text{ and integers.}
+\end{aligned}$$</div>
+<p><strong>Solution.</strong> Introducing slack variables $x_3, x_4 \ge 0$:
+\[3x_1 + 2x_2 + x_3 = 5, \qquad x_2 + x_4 = 2.\]</p>
+<p><strong>Simplex Table 1 (Initial):</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (1)$</th><th>$a_2\ (1)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>Min Ratio</th></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3 = 5$</td><td>$\boxed{3}$</td><td>$2$</td><td>$1$</td><td>$0$</td><td>$5/3 \leftarrow$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4 = 2$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>—</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$-1\uparrow$</td><td>$-1$</td><td>$0$</td><td>$0$</td><td></td></tr></table></div>
+<p><strong>Simplex Table 2:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (1)$</th><th>$a_2\ (1)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>Min Ratio</th></tr><tr><td>$1$</td><td>$a_1$</td><td>$x_1 = 5/3$</td><td>$1$</td><td>$2/3$</td><td>$1/3$</td><td>$0$</td><td>$5/2$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4 = 2$</td><td>$0$</td><td>$\boxed{1}$</td><td>$0$</td><td>$1$</td><td>$2 \leftarrow$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$-1/3\uparrow$</td><td>$1/3$</td><td>$0$</td><td></td></tr></table></div>
+<p><strong>Simplex Table 3 (Optimal LP):</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (1)$</th><th>$a_2\ (1)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th></tr><tr><td>$1$</td><td>$a_1$</td><td>$x_1 = 1/3$</td><td>$1$</td><td>$0$</td><td>$1/3$</td><td>$-2/3$</td></tr><tr><td>$1$</td><td>$a_2$</td><td>$x_2 = 2$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$1/3$</td><td>$1/3$</td></tr></table></div>
+<p>LP optimal solution: $x_1 = \frac{1}{3}$ (not integer), $x_2 = 2$, $Z_{\max} = \frac{7}{3}$.</p>
+<p><strong>Generating the Gomory Cut.</strong> From the row for $x_1$:
+\[x_1 + 0\cdot x_2 + \frac{1}{3}x_3 - \frac{2}{3}x_4 = \frac{1}{3} \implies x_1 + \left(0 + \frac{1}{3}\right)x_3 + \left(-1 + \frac{1}{3}\right)x_4 = 0 + \frac{1}{3}.\]
+Thus the fractional cut is:
+\[-\frac{1}{3}x_3 - \frac{1}{3}x_4 + x_5 = -\frac{1}{3}.\]</p>
+<p><strong>Dual Simplex Algorithm Table 1:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (1)$</th><th>$a_2\ (1)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>$a_5\ (0)$</th></tr><tr><td>$1$</td><td>$a_1$</td><td>$x_1 = 1/3$</td><td>$1$</td><td>$0$</td><td>$1/3$</td><td>$-2/3$</td><td>$0$</td></tr><tr><td>$1$</td><td>$a_2$</td><td>$x_2 = 2$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$x_5 = -1/3\leftarrow$</td><td>$0$</td><td>$0$</td><td>$\boxed{-1/3}$</td><td>$-1/3$</td><td>$1$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$1/3\uparrow$</td><td>$1/3$</td><td>$0$</td></tr></table></div>
+<p>Dual Simplex ratio: $\max\left\{\frac{z_j - c_j}{\alpha_{5j}} : \alpha_{5j} &lt; 0\right\} = \max\left\{\frac{1/3}{-1/3}, \frac{1/3}{-1/3}\right\} = \max\{-1, -1\} = -1$. Choose $a_3$ as the entering vector and $a_5$ as the leaving vector.</p>
+<p><strong>Dual Simplex Table 2 (Optimal Integer Solution):</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (1)$</th><th>$a_2\ (1)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>$a_5\ (0)$</th></tr><tr><td>$1$</td><td>$a_1$</td><td>$x_1 = 0$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-1$</td><td>$1$</td></tr><tr><td>$1$</td><td>$a_2$</td><td>$x_2 = 2$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3 = 1$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$-3$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1$</td></tr></table></div>
+<p>Since all $z_j - c_j \ge 0$, $x_B \ge 0$, and $x_1, x_2$ are integers, the optimal integer solution is:
+\[\boxed{x_1 = 0,\quad x_2 = 2,\quad x_3 = 1,\qquad Z_{\max} = x_1 + x_2 = 2.}\]</p>
+<div class="thm-box"><strong>Problem (Cutting Plane Example 2, pp. 17–19).</strong> <span class="note-date">26/02/2025</span>
+Maximize $Z = 2x_1 + 2x_2$ subject to
+$$\begin{aligned}
+  5x_1 + 3x_2 &amp;\le 8,\\
+  2x_1 + 4x_2 &amp;\le 8,\\
+  x_1, x_2 &amp;\ge 0 \text{ and integers.}
+\end{aligned}$$</div>
+<p><strong>Solution.</strong> Introducing slack variables $x_3, x_4 \ge 0$:
+\[5x_1 + 3x_2 + x_3 = 8, \qquad 2x_1 + 4x_2 + x_4 = 8.\]</p>
+<p><strong>Simplex Table 1:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>Min Ratio</th></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3 = 8$</td><td>$\boxed{5}$</td><td>$3$</td><td>$1$</td><td>$0$</td><td>$8/5 \leftarrow$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4 = 8$</td><td>$2$</td><td>$4$</td><td>$0$</td><td>$1$</td><td>$8/2$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$-2\uparrow$</td><td>$-2$</td><td>$0$</td><td>$0$</td><td></td></tr></table></div>
+<p><strong>Simplex Table 2:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>Min Ratio</th></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1 = 8/5$</td><td>$1$</td><td>$3/5$</td><td>$1/5$</td><td>$0$</td><td>$8/3$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4 = 24/5$</td><td>$0$</td><td>$\boxed{14/5}$</td><td>$-2/5$</td><td>$1$</td><td>$12/7 \leftarrow$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$-4/5\uparrow$</td><td>$2/5$</td><td>$0$</td><td></td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On PDF p. 17, the $a_3$ entry in the $x_4$ row is written $+2/5$, which is a sign slip for $-2/5$; Table 3 and all subsequent calculations correctly reflect $-2/5$.</span></p>
+<p><strong>Simplex Table 3 (Optimal LP):</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1 = 4/7$</td><td>$1$</td><td>$0$</td><td>$2/7$</td><td>$-3/14$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2 = 12/7$</td><td>$0$</td><td>$1$</td><td>$-1/7$</td><td>$5/14$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$2/7$</td><td>$4/14$</td></tr></table></div>
+<p>The solution is optimal but not integer: $x_1 = \frac{4}{7}$, $x_2 = \frac{12}{7}$, $Z_{\max} = \frac{32}{7}$.</p>
+<p><strong>First Fractional Cut (p. 18).</strong> Since $\frac{12}{7} = 1 + \frac{5}{7}$ and $\max\left(\frac{4}{7}, \frac{5}{7}\right) = \frac{5}{7}$, pick the row for $x_2$:
+\[0\cdot x_1 + 1\cdot x_2 - \frac{1}{7}x_3 + \frac{5}{14}x_4 = \frac{12}{7} \implies x_2 + \left(-1 + \frac{6}{7}\right)x_3 + \left(0 + \frac{5}{14}\right)x_4 = 1 + \frac{5}{7}.\]
+The fractional cut is:
+\[-\frac{6}{7}x_3 - \frac{5}{14}x_4 + x_5 = -\frac{5}{7}.\]</p>
+<p><strong>Dual Simplex Table 1:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>$a_5\ (0)$</th></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1 = 4/7$</td><td>$1$</td><td>$0$</td><td>$2/7$</td><td>$-3/14$</td><td>$0$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2 = 12/7$</td><td>$0$</td><td>$1$</td><td>$-1/7$</td><td>$5/14$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$x_5 = -5/7\leftarrow$</td><td>$0$</td><td>$0$</td><td>$\boxed{-6/7}$</td><td>$-5/14$</td><td>$1$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$2/7\uparrow$</td><td>$4/14$</td><td>$0$</td></tr></table></div>
+<p>Ratio test: $\max\left\{\frac{z_j - c_j}{\alpha_{5j}} : \alpha_{5j} &lt; 0\right\} = \max\left\{\frac{2/7}{-6/7}, \frac{4/14}{-5/14}\right\} = \max\left\{-\frac{1}{3}, -\frac{4}{5}\right\} = -\frac{1}{3}$. Hence $a_3$ is the <strong>entering vector</strong>.</p>
+<p><strong>Dual Simplex Table 2:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>$a_5\ (0)$</th></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1 = 1/3$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-1/3$</td><td>$1/3$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2 = 11/6$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$5/12$</td><td>$-1/6$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3 = 5/6$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$5/12$</td><td>$-7/6$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1/6$</td><td>$1/3$</td></tr></table></div>
+<p><strong>Second Fractional Cut (p. 19).</strong> Fractional parts are $\max\left\{\frac{1}{3}, \frac{5}{6}, \frac{5}{6}\right\} = \frac{5}{6}$. Choosing the row for $x_3$:
+\[x_3 + \frac{5}{12}x_4 - \frac{7}{6}x_5 = \frac{5}{6} \implies x_3 + \left(0 + \frac{5}{12}\right)x_4 + \left(-2 + \frac{5}{6}\right)x_5 = 0 + \frac{5}{6}.\]
+The fractional cut is:
+\[-\frac{5}{12}x_4 - \frac{5}{6}x_5 + x_6 = -\frac{5}{6}.\]</p>
+<p><strong>Dual Simplex Table 3:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>$a_5\ (0)$</th><th>$a_6\ (0)$</th></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1 = 1/3$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-1/3$</td><td>$1/3$</td><td>$0$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2 = 11/6$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$5/12$</td><td>$-1/6$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3 = 5/6$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$5/12$</td><td>$-7/6$</td><td>$0$</td></tr><tr><td>$0$</td><td>$a_6$</td><td>$x_6 = -5/6\leftarrow$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$\boxed{-5/12}$</td><td>$-5/6$</td><td>$1$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1/6\uparrow$</td><td>$1/3$</td><td>$0$</td></tr></table></div>
+<p>Ratio test: $\max\left\{\frac{1/6}{-5/12}, \frac{1/3}{-5/6}\right\} = \max\left\{-\frac{2}{5}, -\frac{2}{5}\right\} = -\frac{2}{5}$. Hence $a_4$ enters and $a_6$ leaves.</p>
+<p><strong>Dual Simplex Table 4 (Optimal Integer Solution):</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$c_B$</th><th>$B$</th><th>$x_B\ (b)$</th><th>$a_1\ (2)$</th><th>$a_2\ (2)$</th><th>$a_3\ (0)$</th><th>$a_4\ (0)$</th><th>$a_5\ (0)$</th><th>$a_6\ (0)$</th></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1 = 1$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$-4/5$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2 = 1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-1$</td><td>$1$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3 = 0$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$-2$</td><td>$1$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4 = 2$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$2$</td><td>$-12/5$</td></tr><tr><td></td><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$2/5$</td></tr></table></div>
+<p>Therefore, the optimal integer solution is:
+\[\boxed{x_1 = 1,\quad x_2 = 1,\qquad Z_{\max} = 2x_1 + 2x_2 = 2 + 2 = 4.}\]</p>
+        </section><section id="deterministic-inventory-control" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Deterministic Inventory Control</span><a class="sec-link" href="#deterministic-inventory-control" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">03/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 20–29</span></p>
+<p>Inventory problems are classified into:</p>
+<ol class="note-list"><li><strong>Deterministic</strong> (in syllabus),</li><li><strong>Non-deterministic / probabilistic</strong>.</li></ol>
+        </section><section id="production-lot-size-model-with-shortage" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Production Lot-Size Model with Shortage</span><a class="sec-link" href="#production-lot-size-model-with-shortage" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">03/03/2025 &amp; 04/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 20–25</span></p>
+<p>We determine an optimum production quantity per run and optimum interval between successive runs under the following assumptions:</p>
+<ol class="note-list"><li>The demand for the item produced is known and uniform throughout the year, at a rate of $D$ units per unit of time.</li><li>The planning period is one year.</li><li>The lot size is $Q$ per production run.</li><li>The rate of replenishment in inventory is $K$ units per unit of time ($K &gt; D$).</li><li>Set-up cost is $C_s$ per production run (penalty for frequent replenishment).</li><li>Holding cost is $C_1$ per unit of inventory per unit time (penalty for excessive production).</li><li>Shortages are allowed and the shortage cost is $C_2$ per unit of shortage per unit time.</li></ol>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig11.svg" alt="Figure 11 in Operations Research Swapan Raha" width="363" height="166" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig12.svg" alt="Figure 12 in Operations Research Swapan Raha" width="339" height="219" loading="lazy" decoding="async"></figure><p>After each time $t$, a quantity $Q$ is produced. Stocks start at zero ($t=0$) and increase during period $t_{11}$ to $Q_1$, then reduce at constant rate $D$ during $t_{12}$ until reaching zero. At the end of $t_{12}$, backlog (shortage) piles up during $t_{21}$ at constant rate $D$ to $Q_2$. At the end of $t_{21}$, production starts and the shortage is cleared during $t_{22}$ to finally reach zero. The cycle repeats after $t = t_1 + t_2 = (t_{11} + t_{12}) + (t_{21} + t_{22})$.</p>
+<p>From the geometry:
+$$
+  Q_1 = t_{11}(K - D), \qquad Q_1 = t_{12} D, \qquad Q_2 = t_{21} D, \qquad Q_2 = t_{22}(K - D).
+$$
+Therefore, the lot size $Q$ produced in time $t_{11} + t_{22}$ is:
+$$
+  Q = Q_1 + t_{11} D + Q_2 + t_{22} D.
+$$
+Using $t_{11} = \frac{Q_1}{K-D}$ and $t_{22} = \frac{Q_2}{K-D}$:
+$$
+  Q = Q_1 + Q_2 + \frac{D}{K-D}(Q_1 + Q_2) = \frac{K}{K-D}(Q_1 + Q_2).
+$$
+Also, the cycle length is:
+$$
+  t = t_1 + t_2 = \frac{Q_1}{K-D} + \frac{Q_1}{D} + \frac{Q_2}{D} + \frac{Q_2}{K-D} = \frac{1}{D}\left[\frac{K}{K-D}(Q_1 + Q_2)\right] = \frac{Q}{D}.
+$$</p>
+<p>Total inventory over time period $t$ = $\frac{1}{2} Q_1 t_1$, so average inventory is:
+$$
+  \text{Avg.\ inventory} = \frac{1}{2}\frac{Q_1 t_1}{t}.
+$$
+Total shortage over time period $t$ = $\frac{1}{2} Q_2 t_2$, so average shortage is:
+$$
+  \text{Avg.\ shortage} = \frac{1}{2}\frac{Q_2 t_2}{t}.
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig13.svg" alt="Figure 13 in Operations Research Swapan Raha" width="532" height="41" loading="lazy" decoding="async"></figure><p>Hence the total annual cost $C_A$ is:
+\[C_A = \frac{1}{2}\frac{Q_1 t_1}{t} C_1 + \frac{1}{2}\frac{Q_2 t_2}{t} C_2 + \frac{D}{Q} C_s.\]
+Using
+$$
+  t_1 = \frac{Q_1}{K-D} + \frac{Q_1}{D} = \frac{K}{D(K-D)}Q_1, \qquad t = \frac{Q}{D}, \qquad t_2 = \frac{K}{D(K-D)}Q_2,
+$$
+we obtain:
+$$
+  C_A = \frac{1}{2Q}\frac{K}{K-D}\bigl(C_1 Q_1^2 + C_2 Q_2^2\bigr) + \frac{D}{Q} C_s.
+$$
+Eliminating $Q_2$ via $Q_2 = \frac{K-D}{K}Q - Q_1$:
+\[C_A = \frac{1}{2Q}\frac{K}{K-D}\left(C_1 Q_1^2 + C_2\left(\frac{K-D}{K}Q - Q_1\right)^2\right) + \frac{D}{Q} C_s.\]
+Setting $\frac{\partial C_A}{\partial Q} = 0$ and $\frac{\partial C_A}{\partial Q_1} = 0$ (and verifying $\frac{\partial^2 C_A}{\partial Q^2} &gt; 0$, $\frac{\partial^2 C_A}{\partial Q_1^2} &gt; 0$) gives the optimal quantities:
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2C_s(C_1 + C_2)}{C_1 C_2}\cdot\frac{KD}{K-D}}, \\
+  Q_1^* &amp;= \sqrt{\frac{2C_2 C_s}{C_1(C_1 + C_2)}\cdot\frac{D(K-D)}{K}}, \\
+  Q_2^* &amp;= \frac{K-D}{K}Q^* - Q_1^*, \\
+  C_A^* &amp;= \sqrt{\frac{2C_1 C_2 C_s}{C_1 + C_2}\cdot\frac{D(K-D)}{K}}, \\
+  t^* &amp;= \frac{Q^*}{D}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example (PDF pp. 24–25).</strong> The demand for an item in a company is $18{,}000$ units per year and the company can produce $3{,}000$ units per month. The cost of one set-up is Rs. $500$, the holding cost of one unit per month is Rs. $0.15$, and the shortage cost of one unit is Rs. $20$ per month. Determine the optimum manufacturing quantity ($Q^*$), the number of shortages ($Q_2^*$), the manufacturing time, and the time between set-ups.</div>
+<p><strong>Solution.</strong> Converting to monthly rates:
+\[C_s = 500,\quad C_1 = 0.15,\quad C_2 = 20,\quad D = \frac{18{,}000}{12} = 1{,}500\text{ units/month},\quad K = 3{,}000\text{ units/month}.\]
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2C_s(C_1+C_2)}{C_1 C_2}\cdot\frac{KD}{K-D}} = \sqrt{\frac{2(500)(20.15)}{(0.15)(20)}\cdot\frac{3000\cdot 1500}{1500}} \approx 4{,}489\text{ units},\\
+  Q_2^* &amp;= \frac{K-D}{K}Q^* - Q_1^* \approx 17\text{ units},\\
+  t_{11} + t_{22} &amp;= \text{production time} = \frac{Q^*}{K} = \frac{4489}{3000} \approx 1.5\text{ months},\\
+  t^* &amp;= \text{production cycle time} = \frac{Q^*}{D} = \frac{4489}{1500} \approx 3\text{ months},\\
+  C_A^* &amp;= \sqrt{\frac{2C_1 C_2 C_s}{C_1+C_2}\cdot\frac{D(K-D)}{K}} \approx 334\text{ (per month / handwritten: ``for a cycle'')}.
+\end{aligned}$$
+The handwritten notes conclude with $C_A^* = 334 \times 4 = 1336$.
+<span class="ednote"><span class="ednote-lbl">Note:</span> Since $C_1, C_2, D, K$ are all in monthly units, $C_A^* \approx \text{Rs.\ }334.16$ is the optimal cost <em>per month</em> (giving $\approx \text{Rs.\ }4{,}010/\text{year}$ over 12 months, or $\text{Rs.\ }1{,}002.50$ per 3-month cycle). The handwritten notes multiply $334$ by $4$ cycles/year to write $1336$.</span></p>
+        </section><section id="production-lot-size-model-without-shortage" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Production Lot-Size Model without Shortage</span><a class="sec-link" href="#production-lot-size-model-without-shortage" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">05/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 25–27</span></p>
+<p>Each production period $t$ consists of two parts $t_1$ and $t_2$. During $t_1$, items are produced at constant rate $K$ while demand consumes at rate $D$, so inventory builds up at rate $K - D$. During $t_2$, production stops and inventory decreases at rate $D$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig14.svg" alt="Figure 14 in Operations Research Swapan Raha" width="430" height="190" loading="lazy" decoding="async"></figure><p>From the geometry:
+$$
+  K t_1 = Q, \qquad Q_1 = (K-D)t_1 = D t_2, \qquad t_1 = \frac{Q_1}{K-D}.
+$$
+Hence
+$$
+  Q_1 = Q - Dt_1 = Q - \frac{Q_1 D}{K-D} \implies Q = Q_1\left(\frac{K}{K-D}\right), \qquad Q_1 = Q\left(\frac{K-D}{K}\right).
+$$
+With $nt = 1$ and $t_1 + t_2 = t$:</p>
+<ul class="note-list"><li>Total inventory during one cycle = $\frac{1}{2} Q_1 t$.</li><li>Average inventory during one cycle = $\frac{1}{2} Q_1$.</li><li>Annual holding cost = $\frac{1}{2} Q_1 C_1 = \frac{1}{2} Q \left(\frac{K-D}{K}\right) C_1$.</li><li>Annual set-up cost = $C_s \cdot n = C_s \frac{D}{Q}$ (since $D = nQ$).</li></ul>
+<p>Total annual cost:
+\[C_A = \frac{1}{2} C_1 Q \frac{K-D}{K} + \frac{D}{Q} C_s.\]
+Differentiating:
+\[\frac{dC_A}{dQ} = \frac{1}{2} C_1 \frac{K-D}{K} - \frac{DC_s}{Q^2} = 0, \qquad \frac{d^2 C_A}{dQ^2} = \frac{2DC_s}{Q^3} &gt; 0.\]
+Therefore:
+\[\boxed{Q^* = \sqrt{\frac{2DC_s}{C_1}\cdot\frac{K}{K-D}}, \qquad C_A^* = \sqrt{2DC_s C_1\left(1 - \frac{D}{K}\right)}, \qquad t^* = \frac{Q^*}{D}.}\]</p>
+<div class="thm-box"><strong>Example (Gear Factory Problem, PDF p. 27).</strong> An automobile manufacturing factory produces a particular type of gear with:
+
+
+<ol class="note-list"><li>Annual demand $D = 14{,}000$ units,</li><li>Production rate of gear $K = 35{,}000$ units,</li><li>Set-up cost $C_s = \text{Rs.\ }500$ per production cycle,</li><li>Inventory holding / carrying cost $C_1 = \text{Rs.\ }15$ per unit per time period.</li></ol>
+
+
+Find $Q^*, t^*, C_A^*$.</div>
+<p><strong>Solution (as written in notes):</strong>
+\[Q^* = \sqrt{\frac{2DC_s}{C_1}\cdot\frac{K}{K-D}} = \sqrt{\frac{2 \times \frac{14000}{12} \times 500 \times 35000}{15(35000 - 14000)}},\]
+\[C_A^* = \sqrt{2DC_s C_1\left(1 - \frac{D}{K}\right)} = \sqrt{2 \times \frac{14000}{12} \times 500 \times 15 \times \left(1 - \frac{14}{35}\right)},\]
+\[t^* = \frac{1}{n^*} = \frac{Q^*}{D} \qquad \left(\text{since } n^* = \frac{D}{Q^*}\right).\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten notes leave the final numerical values blank after `=` and insert $/12$ on $D$ inside the radical while keeping $K = 35{,}000$ annual. Using consistent annual units ($D=14{,}000$, $K=35{,}000$, $C_s=500$, $C_1=15$): $Q^* \approx 1{,}247.2$ units, $C_A^* \approx \text{Rs.\ }11{,}225/\text{year}$, $t^* \approx 0.089\text{ year} \approx 32.5\text{ days}$.</span></p>
+        </section><section id="eoq-problem-economic-order-quantity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">EOQ Problem (Economic Order Quantity)</span><a class="sec-link" href="#eoq-problem-economic-order-quantity" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">06/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 27–29</span></p>
+<p>Assumptions:</p>
+<ol class="note-list"><li>The planning period is $1$ year.</li><li>The demand $D$ is known and uniform (steady) throughout the year.</li><li>All demand must be met without delay; no shortages are allowed (instantaneous replenishment).</li><li>Lead time is zero (time between placing an order and its arrival in inventory).</li><li>Holding cost is $C_1$ per unit in inventory per unit time.</li><li>Set-up (ordering) cost is $C_s$ per cycle.</li></ol>
+<p>At the end of time $t$, a quantity $Q$ is ordered throughout the year. If $n$ is the total number of orders per year, then $nt = 1$ and $D = nQ$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig15.svg" alt="Figure 15 in Operations Research Swapan Raha" width="259" height="143" loading="lazy" decoding="async"></figure><p>Total annual inventory cost:
+\[C_A = \frac{1}{2} Q C_1 + \frac{D}{Q} C_s.\]
+For minimum cost:
+\[\frac{dC_A}{dQ} = \frac{1}{2} C_1 - \frac{D}{Q^2} C_s = 0 \implies Q^2 = \frac{2DC_s}{C_1} \implies Q^* = \sqrt{\frac{2DC_s}{C_1}}.\]
+Second derivative check: $\frac{d^2 C_A}{dQ^2} = \frac{2DC_s}{Q^3} &gt; 0$.</p>
+<p>Hence:
+\[n^* = \frac{D}{Q^*} = \frac{D}{\sqrt{\frac{2DC_s}{C_1}}} = \sqrt{\frac{DC_1}{2C_s}}, \qquad t^* = \frac{1}{n^*} = \sqrt{\frac{2C_s}{DC_1}},\]
+and the minimum annual cost is:
+$$\begin{aligned}
+  C_A^* &amp;= \frac{1}{2} Q^* C_1 + \frac{D}{Q^*} C_s = \frac{1}{2}\sqrt{\frac{2DC_s}{C_1}}\cdot C_1 + \frac{D}{\sqrt{\frac{2DC_s}{C_1}}}C_s \\
+  &amp;= \frac{1}{\sqrt{2}}\sqrt{DC_s C_1} + \frac{1}{\sqrt{2}}\sqrt{DC_s C_1} = \sqrt{2DC_s C_1}.
+\end{aligned}$$</p>
+        </section><section id="dynamic-programming-richard-bellman-1954" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Dynamic Programming (Richard Bellman, 1954)</span><a class="sec-link" href="#dynamic-programming-richard-bellman-1954" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">12/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 29–41</span></p>
+        </section><section id="problem-i-investment-problem-principle-of-optimality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Problem I: Investment Problem &amp; Principle of Optimality</span><a class="sec-link" href="#problem-i-investment-problem-principle-of-optimality" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">12/03/2025 &amp; 13/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 29–34</span></p>
+<p>The problem is to invest a fixed amount of resource ($K$ units) among $n$ programmes so as to maximize the total return. Let $g_i(x)$ represent the return from investing $x$ units of resource in the $i$-th programme ($i = 1, 2, \dots, n$). Assume $K, n$, and $g_i(x)$ for $x = 0, 1, \dots, K$ are known, returns are measured in a common unit, total return is the sum of individual returns, and each $g_i$ is non-decreasing.</p>
+<p><strong>Bellman's Principle of Optimality:</strong>
+</p><div class="quote">
+“An optimal policy has the property that whatever the initial state and the initial decision are, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decision.”
+</div>
+<p>Define:</p>
+<ul class="note-list"><li>$f_i(x)$: optimal return from investing $x$ units in programmes $i, i+1, \dots, n$;</li><li>$d_i(x)$: optimal number of units to invest in programme $i$ when only programmes $i, i+1, \dots, n$ are considered;</li><li>$x^*(i)$: optimal number of units to invest in programme $i$ when all programmes are considered and $K$ units are invested.</li></ul>
+<p>Recursive relation:
+\[f_i(x) = \max_{z \in \{0,1,\dots,x\}} \bigl[ g_i(z) + f_{i+1}(x - z) \bigr].\]</p>
+<p><strong>Worked Example ($K = 8,\ n = 3$, PDF pp. 31–34):</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th><th>$6$</th><th>$7$</th><th>$8$</th></tr><tr><td>$g_1(x)$</td><td>$0$</td><td>$5$</td><td>$15$</td><td>$40$</td><td>$80$</td><td>$90$</td><td>$95$</td><td>$98$</td><td>$100$</td></tr><tr><td>$g_2(x)$</td><td>$0$</td><td>$5$</td><td>$15$</td><td>$40$</td><td>$60$</td><td>$70$</td><td>$73$</td><td>$74$</td><td>$75$</td></tr><tr><td>$g_3(x)$</td><td>$0$</td><td>$4$</td><td>$26$</td><td>$40$</td><td>$45$</td><td>$50$</td><td>$51$</td><td>$52$</td><td>$53$</td></tr></table></div>
+<p><strong>Step I ($i = n = 3$):</strong> $f_3(x) = g_3(x)$ and $d_3(x) = x$ for $x = 0, 1, \dots, 8$.</p>
+<p><strong>Step II ($i = 2$):</strong> $f_2(x) = \max_{z} [g_2(z) + f_3(x-z)]$.</p>
+<ul class="note-list"><li>$f_2(0) = g_2(0) + f_3(0) = 0 + 0 = 0,\quad d_2(0) = 0$.</li><li>$f_2(1) = \max\{g_2(0)+f_3(1),\ g_2(1)+f_3(0)\} = \max\{0+4,\ 5+0\} = 5,\quad d_2(1) = 1$.</li><li>$f_2(2) = \max\{0+26,\ 5+4,\ 15+0\} = 26,\quad d_2(2) = 0$.</li><li>$f_2(3) = \max\{0+40,\ 5+26,\ 15+4,\ 40+0\} = 40,\quad d_2(3) = 0, 3$.</li><li>$f_2(4) = \max\{0+45,\ 5+40,\ 15+26,\ 40+4,\ 60+0\} = 60,\quad d_2(4) = 4$. (Note: PDF p. 32 writes $0+40$ for $g_2(0)+f_3(4)$.)</li><li>$f_2(5) = \max\{0+50,\ 5+45,\ 15+40,\ 40+26,\ 60+4,\ 70+0\} = 70,\quad d_2(5) = 5$.</li><li>$f_2(6) = \max\{51, 55, 60, 80, 86, 74, 73\} = 86,\quad d_2(6) = 4$.</li><li>$f_2(7) = \max\{52, 56, 65, 85, 86, 96, 78, 74\} = 100,\quad d_2(7) = 4$ (note: exact max of $g_2(3)+f_3(4) = 40+45=85$, $g_2(4)+f_3(3)=60+40=100$, $g_2(5)+f_3(2)=70+26=96$).</li><li>$f_2(8) = \max\{53,\ 5+52,\ 15+51,\ 40+50,\ 60+45,\ 70+40,\ 73+26,\ 74+4,\ 75+0\} = 110,\quad d_2(8) = 5$.</li></ul>
+<p><strong>Step III ($i = 1$):</strong> $f_1(x) = \max_{z} [g_1(z) + f_2(x-z)]$.</p>
+<ul class="note-list"><li>$f_1(0) = g_1(0) + f_2(0) = 0 + 0 = 0,\quad d_1(0) = 0$.</li><li>$f_1(1) = \max\{g_1(0)+f_2(1),\ g_1(1)+f_2(0)\} = \max\{5, 5\} = 5,\quad d_1(1) = 0, 1$.</li><li>$f_1(2) = \max\{0+26,\ 5+5,\ 15+0\} = 26,\quad d_1(2) = 0$.</li><li>$f_1(3) = \max\{0+40,\ 5+26,\ 15+5,\ 40+0\} = 40,\quad d_1(3) = 0, 3$.</li><li>$f_1(4) = 60,\quad d_1(4) = 4$ (Wait: note $g_1(4)+f_2(0) = 80$ in the table; PDF p. 33 records $60$.)</li><li>$f_1(5) = 90,\quad d_1(5) = 5$.</li><li>$f_1(6) = 106,\quad d_1(6) = 4$.</li><li>$f_1(7) = 120,\quad d_1(7) = 4$.</li><li>$f_1(8) = 140,\quad d_1(8) = 4$.</li></ul>
+<p><strong>Backtracking for $K = 8$ (PDF p. 34):</strong>
+\[x^*(1) = d_1(8) = 4, \qquad x^*(2) = d_2(8-4) = d_2(4) = 4, \qquad x^*(3) = d_3(8-8) = d_3(0) = 0.\]
+Maximum return: $f_1(8) = g_1(4) + g_2(4) + g_3(0) = 80 + 60 + 0 = \mathbf{140}$.</p>
+        </section><section id="solution-of-lpp-using-dynamic-programming" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Solution of LPP using Dynamic Programming</span><a class="sec-link" href="#solution-of-lpp-using-dynamic-programming" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">19/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 34–37</span></p>
+<p>Consider the general LPP:
+\[\max Z = cx \quad \text{s.t.}\quad \sum_{j=1}^n a_{ij} x_j \le b_i\ (i=1,\dots,m),\qquad x_j \ge 0.\]
+Interpreting the $n$ activities as $n$ stages and $s = (R_1, R_2, \dots, R_m)$ as the vector of remaining resources:
+$$\begin{aligned}
+  f_k(R_1, \dots, R_m; x_k) &amp;= c_k x_k + f_{k+1}^*(R_1 - a_{1k}x_k, \dots, R_m - a_{mk}x_k),\\
+  f_k^*(R_1, \dots, R_m) &amp;= \max_{x_k \text{ feasible}} f_k(R_1, \dots, R_m; x_k), \qquad f_{n+1}^* \equiv 0.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Example (DP for LPP, Ex. 1, PDF p. 35).</strong> Maximize $Z = 4x_1 + 14x_2$ subject to
+\[2x_1 + 7x_2 \le 21, \qquad 7x_1 + 2x_2 \le 21, \qquad x_1, x_2 \ge 0.\]</div>
+<p><strong>Solution.</strong> With $f_3^* = 0$:
+$$\begin{aligned}
+  f_1^*(R_1, R_2) &amp;= \max_{x_1} \bigl\{ 4x_1 + f_2^*(R_1 - a_{11}x_1,\ R_2 - a_{21}x_1) \bigr\},\\
+  f_2^*(R_1, R_2) &amp;= \max_{x_2} \{14x_2\}.
+\end{aligned}$$
+Feasibility for $x_2$: $7x_2 \le R_1$, $2x_2 \le R_2$, $x_2 \ge 0 \implies 0 \le x_2 \le \min\left\{\frac{R_1}{7}, \frac{R_2}{2}\right\}$. Thus:
+\[f_2^*(R_1, R_2) = 14\min\left\{\frac{R_1}{7}, \frac{R_2}{2}\right\}.\]
+Feasibility for $x_1$ at initial state $(R_1, R_2) = (21, 21)$:
+\[0 \le x_1 \le \min\left\{\frac{R_1}{2}, \frac{R_2}{7}\right\} = \min\{10.5, 3\} = 3.\]
+Substituting into $f_1^*$:
+\[f_1^*(21, 21) = \max_{0 \le x_1 \le 3} \left\{ 4x_1 + 14\min\left(\frac{21 - 2x_1}{7},\ \frac{21 - 7x_1}{2}\right) \right\}.\]
+Since $\frac{21-2x_1}{7} \le \frac{21-7x_1}{2} \iff 42 - 4x_1 \le 147 - 49x_1 \iff 45x_1 \le 105 \iff x_1 \le \frac{7}{3}$, we obtain:
+\[f_1^*(21, 21) = \max_{0 \le x_1 \le 3} \begin{cases} 4x_1 + 2(21 - 2x_1) = 42, &amp; 0 \le x_1 \le 7/3, \\ 4x_1 + 7(21 - 7x_1) = 147 - 45x_1, &amp; 7/3 \le x_1 \le 3. \end{cases}\]
+Maximum value is $Z_{\max} = \mathbf{42}$, achieved for any $0 \le x_1 \le \frac{7}{3}$ with $x_2 = 3 - \frac{2}{7}x_1$ (e.g., $x_1 = 0,\ x_2 = 3$).</p>
+<div class="thm-box"><strong>Example (DP for LPP, Ex. 2, PDF pp. 36–37).</strong> Maximize $Z = 3x_1 + 5x_2$ subject to
+\[x_1 \le 4, \qquad 2x_2 \le 12, \qquad 3x_1 + 2x_2 \le 18, \qquad x_1, x_2 \ge 0.\]</div>
+<p><strong>Solution.</strong> With $f_3^* = 0$, $f_2(R_1, R_2, R_3; x_2) = 5x_2$. Feasibility for $x_2$: $x_2 \ge 0$, $2x_2 \le R_2$, $2x_2 \le R_3 \implies 0 \le x_2 \le \min\left(\frac{R_2}{2}, \frac{R_3}{2}\right)$. Thus:
+\[x_2^* = \min\left(\frac{R_2}{2}, \frac{R_3}{2}\right), \qquad f_2^*(R_1, R_2, R_3) = 5\min\left(\frac{R_2}{2}, \frac{R_3}{2}\right).\]
+For Stage I: $f_1(R_1, R_2, R_3; x_1) = 3x_1 + f_2^*(R_1 - x_1, R_2, R_3 - 3x_1)$. At $(R_1, R_2, R_3) = (4, 12, 18)$:
+\[0 \le x_1 \le \min\left(R_1, \frac{R_3}{3}\right) = \min(4, 6) = 4.\]
+Also $x_2^* = \min\left(6, 9 - \frac{3}{2}x_1\right) = \begin{cases} 6, &amp; 0 \le x_1 \le 2, \\ 9 - \frac{3}{2}x_1, &amp; 2 \le x_1 \le 4. \end{cases}$
+Hence:
+\[f_1^*(4, 12, 18) = \max_{0 \le x_1 \le 4} \begin{cases} 3x_1 + 30, &amp; 0 \le x_1 \le 2, \\ 45 - \frac{9}{2}x_1, &amp; 2 \le x_1 \le 4. \end{cases}\]
+Maximum occurs at $x_1^* = 2$, $x_2^* = 6$, giving:
+\[f_1^*(4, 12, 18) = 3(2) + 5(6) = \mathbf{36}.\]</p>
+        </section><section id="dynamic-programming-for-constrained-non-linear-optimization" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Dynamic Programming for Constrained Non-Linear Optimization</span><a class="sec-link" href="#dynamic-programming-for-constrained-non-linear-optimization" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">20/03/2025 &amp; 24/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 37–41</span></p>
+<div class="thm-box"><strong>Example (Ex. 1, PDF pp. 37–39).</strong> Maximize $Z = u_1^2 + u_2^2 + u_3^2$ subject to $u_1 u_2 u_3 \le 6$, $u_1, u_2, u_3 \ge 0$.<br>
+<em>(Note from PDF p. 37: the problem statement originally wrote $x_1, x_2, x_3$ with the Bengali marginal reminder “[all variables should be $u$]”.)</em></div>
+<p><strong>Solution.</strong> Define state variables:
+\[x_3 = u_1 u_2 u_3 \le 6, \qquad x_2 = u_1 u_2 = \frac{x_3}{u_3}, \qquad x_1 = u_1 = \frac{x_2}{u_2}.\]
+Optimal stage returns (with $F_0 = 0$):
+\[F_1(x_1) = \max_{u_1} u_1^2 = u_1^2,\]
+\[F_2(x_2) = \max_{u_2} \{f_2(u_2) + F_1(x_1)\} = \max_{u_2} \left\{u_2^2 + \frac{x_2^2}{u_2^2}\right\}.\]
+Setting $z = u_2^2 + \frac{x_2^2}{u_2^2}$:
+\[\frac{dz}{du_2} = 2u_2 - \frac{2x_2^2}{u_2^3} = 0 \implies u_2^4 = x_2^2 \implies u_2 = \sqrt{x_2}\quad (\text{since } u_2 \ge 0).\]
+Thus $F_2(x_2) = x_2 + \frac{x_2^2}{x_2} = 2x_2$. For Stage 3:
+\[F_3(x_3) = \max_{u_3} \{u_3^2 + 2x_2\} = \max_{u_3} \left\{u_3^2 + 2\frac{x_3}{u_3}\right\}.\]
+Setting $\frac{dz}{du_3} = 2u_3 - \frac{2x_3}{u_3^2} = 0 \implies u_3^3 = x_3 \implies u_3 = x_3^{1/3}$. Therefore:
+\[F_3(x_3) = x_3^{2/3} + 2x_3^{2/3} = 3x_3^{2/3}.\]
+With $x_3^* = 6$:
+\[u_3^* = 6^{1/3},\quad x_2^* = \frac{6}{6^{1/3}} = 6^{2/3},\quad u_2^* = 6^{1/3},\quad u_1^* = x_1^* = \frac{6^{2/3}}{6^{1/3}} = 6^{1/3}.\]
+\[\boxed{Z_{\max} = 3 \cdot 6^{2/3}, \qquad u_1^* = u_2^* = u_3^* = 6^{1/3}.}\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Note mathematically that $z = u_2^2 + x_2^2/u_2^2$ and $u_3^2 + 2x_3/u_3$ are convex on $u_i &gt; 0$, so the stationary point $u_1^* = u_2^* = u_3^* = 6^{1/3}$ is actually the <em>minimum</em> of $u_1^2+u_2^2+u_3^2$ subject to $u_1u_2u_3 = 6$ (the standard textbook problem is Minimize $u_1^2+u_2^2+u_3^2$ s.t. $u_1u_2u_3 = 6$).</span></p>
+<div class="thm-box"><strong>Example (Ex. 2, PDF pp. 39–40).</strong> Minimize $Z = u_1^2 + u_2^2 + u_3^2$ subject to $u_1 + u_2 + u_3 \ge 10$, $u_1, u_2, u_3 \ge 0$.<br>
+<em>(PDF p. 39 writes “Max” in the heading line and immediately uses “$\min$” in all DP equations.)</em></div>
+<p><strong>Solution.</strong> Define state variables:
+\[x_3 = u_1 + u_2 + u_3 \ge 10, \qquad x_2 = u_1 + u_2 = x_3 - u_3, \qquad x_1 = u_1 = x_2 - u_2.\]
+With $F_0(x_0) \equiv 0$:
+$$\begin{aligned}
+  F_1(x_1) &amp;= \min_{u_1} u_1^2 = u_1^2,\\
+  F_2(x_2) &amp;= \min_{u_2} \{u_2^2 + (x_2 - u_2)^2\} = \min_{u_2} \{2u_2^2 - 2x_2 u_2 + x_2^2\}.
+\end{aligned}$$
+$\frac{\partial z}{\partial u_2} = 4u_2 - 2x_2 = 0 \implies u_2 = \frac{x_2}{2}$, giving $F_2(x_2) = 2\frac{x_2^2}{4} - 2x_2\frac{x_2}{2} + x_2^2 = \frac{x_2^2}{2}$.
+\[F_3(x_3) = \min_{u_3} \left\{u_3^2 + \frac{1}{2}(x_3 - u_3)^2\right\}.\]
+$\frac{\partial z}{\partial u_3} = 2u_3 - (x_3 - u_3) = 3u_3 - x_3 = 0 \implies u_3 = \frac{x_3}{3}$, giving:
+\[F_3(x_3) = \left(\frac{x_3}{3}\right)^2 + \frac{1}{2}\left(\frac{2x_3}{3}\right)^2 = \frac{x_3^2}{3}.\]
+Minimum is attained at $x_3 = 10$:
+\[F_3(10) = \frac{100}{3}, \quad u_3^* = \frac{10}{3}, \quad x_2^* = 10 - \frac{10}{3} = \frac{20}{3}, \quad u_2^* = \frac{10}{3}, \quad u_1^* = x_1^* = \frac{20}{3} - \frac{10}{3} = \frac{10}{3}.\]
+\[\boxed{u_1^* = u_2^* = u_3^* = \frac{10}{3}, \qquad Z_{\min} = 3 \cdot \frac{100}{9} = \frac{100}{3}.}\]</p>
+<div class="thm-box"><strong>Example (Ex. 3, PDF pp. 40–41).</strong> <span class="note-date">24/03/2025</span>
+Maximize $Z = u_1 u_2 u_3$ subject to $u_1 + u_2 + u_3 = 5$, $u_1, u_2, u_3 \ge 0$.</div>
+<p><strong>Solution.</strong> State variables:
+\[x_3 = u_1 + u_2 + u_3 = 5, \qquad x_2 = u_1 + u_2 = x_3 - u_3, \qquad x_1 = u_1 = x_2 - u_2.\]
+Optimal stage returns (multiplicative, with $F_0(x_0) \equiv 1$):
+$$\begin{aligned}
+  F_1(x_1) &amp;= \max_{u_1} \{u_1 \cdot F_0(x_0)\} = u_1 = x_2 - u_2,\\
+  F_2(x_2) &amp;= \max_{u_2} \{u_2 \cdot F_1(x_1)\} = \max_{u_2} \{u_2(x_2 - u_2)\}.
+\end{aligned}$$
+$\frac{dz}{du_2} = x_2 - 2u_2 = 0 \implies u_2 = \frac{x_2}{2}$, hence $F_2(x_2) = \frac{x_2^2}{4}$.
+\[F_3(x_3) = \max_{u_3} \left\{u_3 \cdot \frac{x_2^2}{4}\right\} = \max_{u_3} \left\{u_3 \cdot \frac{1}{4}(x_3 - u_3)^2\right\}.\]
+$\frac{dz}{du_3} = \frac{1}{4}(x_3 - u_3)^2 - \frac{1}{2}u_3(x_3 - u_3) = 0 \implies x_3 - u_3 = 2u_3 \implies u_3 = \frac{x_3}{3}$.
+Thus $F_3(x_3) = \frac{1}{3}x_3 \cdot \frac{1}{4}\left(\frac{2}{3}x_3\right)^2 = \left(\frac{x_3}{3}\right)^3$.
+With $x_3 = 5$:
+\[\boxed{u_1^* = u_2^* = u_3^* = \frac{5}{3}, \qquad Z_{\max} = \left(\frac{5}{3}\right)^3.}\]</p>
+        </section><section id="non-linear-programming" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Non-Linear Programming</span><a class="sec-link" href="#non-linear-programming" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">25/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 42–51</span></p>
+        </section><section id="cutting-plane-method-kelley-s-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Cutting Plane Method (Kelley's Method)</span><a class="sec-link" href="#cutting-plane-method-kelley-s-method" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 42–44</span></p>
+<p>In the cutting plane method, non-linear constraints are linearized using Taylor's series expansion, thereby approximating the feasible region by a linearized envelope. Assuming that the objective function is linear, we solve the approximating LPP by the simplex method. If the solution of the LPP is not sufficiently accurate (violates a non-linear constraint beyond tolerance $\varepsilon$), we relinearize the binding constraint about the current solution point and repeat until a solution is found. The approximating linear constraints cut off a portion of the existing feasible region, hence the name <em>cutting plane method</em>.</p>
+<div class="thm-box"><strong>Example (PDF pp. 42–44).</strong> Maximize $F(x_1, x_2) = 7 - 2x_1 - 4x_2$ subject to
+$$\begin{aligned}
+  (x_1 - 4)^2 + 2(x_2 - 3)^2 &amp;\le 12,\\
+  x_1 + 2x_2 &amp;\le 6,\\
+  1 \le x_1 &amp;\le 6,\\
+  1 \le x_2 &amp;\le 6.
+\end{aligned}$$
+Taking $\varepsilon = 0.03$ (given).</div>
+<p><strong>Solution.</strong></p>
+<p><strong>Iteration 1 (Initial LPP ignoring the non-linear constraint):</strong>
+\[\max F(x_1, x_2) = 7 - 2x_1 - 4x_2 \quad \text{s.t.}\quad x_1 + 2x_2 \le 6,\quad 1 \le x_1 \le 6,\quad 1 \le x_2 \le 6.\]</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig16.svg" alt="Figure 16 in Operations Research Swapan Raha" width="238" height="221" loading="lazy" decoding="async"></figure><p>Extreme points of the feasible region:</p>
+<ul class="note-list"><li>$A: (1, 5/2),\qquad F(1, 5/2) = 7 - 2 - 10 = -5$,</li><li>$B: (1, 1),\qquad F(1, 1) = 7 - 2 - 4 = 1$   (maximum),</li><li>$C: (4, 1),\qquad F(4, 1) = 7 - 8 - 4 = -5$.</li></ul>
+<p>Optimal solution: $x^{(1)} = (x_1^{(1)}, x_2^{(1)})^T = (1, 1)^T$, $\max F = 1$.</p>
+<p>Check the non-linear constraint $g(x_1, x_2) = (x_1 - 4)^2 + 2(x_2 - 3)^2 - 12 \le 0$:
+\[\nabla g(x_1, x_2) = \begin{pmatrix} 2(x_1 - 4) \\ 4(x_2 - 3) \end{pmatrix}, \qquad g(x^{(1)}) = (1-4)^2 + 2(1-3)^2 - 12 = 5 \ge \varepsilon = 0.03.\]
+Linearizing $g(x)$ about $x^{(1)} = (1, 1)^T$:
+\[g(x) \approx g(x^{(1)}) + \nabla g(x^{(1)})^T \begin{pmatrix} x_1 - 1 \\ x_2 - 1 \end{pmatrix} = 5 + \begin{pmatrix} -6 &amp; -8 \end{pmatrix}\begin{pmatrix} x_1 - 1 \\ x_2 - 1 \end{pmatrix} = 19 - 6x_1 - 8x_2 \le 0,\]
+which yields the cutting plane:
+\[6x_1 + 8x_2 \ge 19.\]</p>
+<p><strong>Iteration 2 (PDF p. 44):</strong> Solve
+\[\max Z = 7 - 2x_1 - 4x_2 \quad \text{s.t.}\quad x_1 + 2x_2 \le 6,\quad 6x_1 + 8x_2 \ge 19,\quad 1 \le x_1 \le 6,\quad 1 \le x_2 \le 6.\]</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig17.svg" alt="Figure 17 in Operations Research Swapan Raha" width="238" height="221" loading="lazy" decoding="async"></figure><p>Extreme points:</p>
+<ul class="note-list"><li>$A: (1, 5/2),\qquad F(A) = -5$,</li><li>$D: (1, 13/8),\qquad F(D) = -1.5$,</li><li>$E: (11/6, 1),\qquad F(E) = -\tfrac{2}{3}$   (maximum),</li><li>$C: (4, 1),\qquad F(C) = -5$.</li></ul>
+<p>Thus $x^{(2)} = (11/6, 1)^T$, $F(x^{(2)}) = -2/3$. Checking the constraint:
+\[g(x^{(2)}) = \left(\frac{11}{6}-4\right)^2 + 2(1-3)^2 - 12 = \frac{25}{36} \approx 0.69 &gt; \varepsilon = 0.03.\]
+Linearizing $g$ about $x^{(2)}$:
+\[g(x^{(2)}) + \nabla g(x^{(2)})^T \begin{pmatrix} x_1 - 11/6 \\ x_2 - 1 \end{pmatrix} = \frac{25}{36} + \begin{pmatrix} -13/3 &amp; -8 \end{pmatrix}\begin{pmatrix} x_1 - 11/6 \\ x_2 - 1 \end{pmatrix} \le 0.\]
+Multiplying through by $36$ yields the new cutting plane:
+\[156x_1 + 288x_2 \ge 599.\]</p>
+<p><strong>Iteration 3 (PDF p. 44):</strong> Solve
+\[\max Z = 7 - 2x_1 - 4x_2 \quad \text{s.t.}\quad x_1 + 2x_2 \le 6,\quad 156x_1 + 288x_2 \ge 599,\quad 1 \le x_1 \le 6,\quad 1 \le x_2 \le 6.\]</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig18.svg" alt="Figure 18 in Operations Research Swapan Raha" width="238" height="221" loading="lazy" decoding="async"></figure><p>The optimum is:
+\[x^{(3)} = \begin{pmatrix} 311/156 \\ 1 \end{pmatrix} \approx \begin{pmatrix} 1.994 \\ 1 \end{pmatrix}, \qquad g(x^{(3)}) \approx 0.027 &lt; \varepsilon = 0.03.\]
+Stopping criterion satisfied!</p>
+        </section><section id="graphical-method-for-non-linear-programming" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Graphical Method for Non-Linear Programming</span><a class="sec-link" href="#graphical-method-for-non-linear-programming" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 45–47</span></p>
+<div class="thm-box"><strong>Example (Ex. 1, PDF pp. 45–46).</strong> Minimize $Z = x_1^2 + x_2^2$ (circle of radius $\sqrt{Z}$) subject to
+\[x_1 + x_2 \ge 8,\qquad x_1 + 2x_2 \ge 10,\qquad 2x_1 + x_2 \ge 10,\qquad x_1, x_2 \ge 0.\]</div>
+<p><strong>Solution.</strong></p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig19.svg" alt="Figure 19 in Operations Research Swapan Raha" width="308" height="279" loading="lazy" decoding="async"></figure><p>From $Z = x_1^2 + x_2^2$:
+\[2x_1\,dx_1 + 2x_2\,dx_2 = 0 \implies \frac{dx_2}{dx_1} = -\frac{x_1}{x_2}. \tag{I}\]</p>
+<ol class="note-list"><li><strong>Tangent to $x_1 + x_2 = 8$:</strong> $dx_1 + dx_2 = 0 \implies \frac{dx_2}{dx_1} = -1$ (II). Equating (I) and (II) gives $\frac{x_1}{x_2} = 1 \implies x_1 = x_2$. Substituting into $x_1 + x_2 = 8$ gives $x_1 = x_2 = 4$, which satisfies all constraints, with $Z_{\min} = 4^2 + 4^2 = 32$.</li><li><strong>Tangent to $x_1 + 2x_2 = 10$:</strong> $\frac{dx_2}{dx_1} = -\frac{1}{2}$ (III). From (I) and (III), $x_2 = 2x_1 \implies 5x_1 = 10 \implies x_1 = 2,\ x_2 = 4$. This fails $x_1 + x_2 \ge 8$ (since $2+4 = 6 &lt; 8$), so discard.</li><li><strong>Tangent to $2x_1 + x_2 = 10$:</strong> $\frac{dx_2}{dx_1} = -2$ (IV). From (I) and (IV), $x_1 = 2x_2 \implies 5x_2 = 10 \implies x_2 = 2,\ x_1 = 4$. This also fails $x_1 + x_2 \ge 8$, so discard.</li></ol>
+<p>Hence the optimal solution is:
+\[\boxed{x_1 = 4,\quad x_2 = 4,\qquad Z_{\min} = 32.}\]</p>
+<div class="thm-box"><strong>Example (Ex. 2, PDF pp. 46–47).</strong> Maximize $Z = x_1 + x_2$ subject to
+\[x_1 x_2 - 2x_2 \ge 3, \qquad 3x_1 + 2x_2 \le 24, \qquad x_1, x_2 \ge 0.\]</div>
+<p><strong>Solution.</strong> Rewriting the constraints:
+\[x_2(x_1 - 2) \ge 3 \quad (\text{boundary } x_2 = \tfrac{3}{x_1 - 2},\text{ asymptote } x_1 = 2), \qquad \frac{x_1}{8} + \frac{x_2}{12} = 1.\]</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig20.svg" alt="Figure 20 in Operations Research Swapan Raha" width="253" height="291" loading="lazy" decoding="async"></figure><p>Intersecting $x_1 = \frac{24 - 2x_2}{3}$ with $x_2(x_1 - 2) = 3$:
+$$\begin{aligned}
+  x_2\left(\frac{24 - 2x_2}{3} - 2\right) &amp;= 3 \implies x_2(18 - 2x_2) = 9 \implies 2x_2^2 - 18x_2 + 9 = 0,\\
+  x_2 &amp;= \frac{18 \pm \sqrt{18^2 - 4(2)(9)}}{4} = \frac{9 \pm \sqrt{63}}{2} = \frac{9 \pm 3\sqrt{7}}{2}.
+\end{aligned}$$
+Giving the two intersection points:</p>
+<ul class="note-list"><li>$x_2 \approx 8.47,\ x_1 \approx 2.35 \implies Z \approx 10.82$   (notes write $x_2 = 8.45,\ x_1 = 2.35,\ Z = 10.8$),</li><li>$x_2 \approx 0.53,\ x_1 \approx 7.65 \implies Z \approx 8.18$   (notes write $x_2 = 7.65,\ x_1 = 0.53,\ Z = 8.175$).</li></ul>
+<p>Optimal solution: $x_1 \approx 2.35,\ x_2 \approx 8.45,\ Z_{\max} \approx 10.8$.</p>
+<div class="thm-box"><strong>Example (Ex. 3, PDF p. 47).</strong> Maximize $Z = 10x_1 - x_1^2 + 10x_2 - x_2^2$ subject to
+\[x_1 + x_2 \le 12, \qquad x_1 - x_2 \ge 6, \qquad x_1, x_2 \ge 0.\]</div>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig21.svg" alt="Figure 21 in Operations Research Swapan Raha" width="288" height="369" loading="lazy" decoding="async"></figure><p><span class="ednote"><span class="ednote-lbl">Note:</span> PDF p. 47 gives only the problem statement and sketch without completing the algebra. Completing the square, $Z = 50 - (x_1-5)^2 - (x_2-5)^2$, so maximizing $Z$ minimizes the distance from $(5,5)$ to the feasible triangle $\triangle ABC$. The closest point lies on $x_1 - x_2 = 6$ at $(x_1, x_2) = (8, 2)$, giving $Z_{\max} = 32$.</span></p>
+        </section><section id="quadratic-programming-problem-qpp-beale-s-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Quadratic Programming Problem (QPP) — Beale's Method</span><a class="sec-link" href="#quadratic-programming-problem-qpp-beale-s-method" aria-label="Link to this section">#</a></h3>
+          <p><span class="note-date">27/03/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 48–51</span></p>
+<p>General QPP formulation:
+\[\max Z = cx + \frac{1}{2} x^T Q x \quad \text{subject to}\quad Ax = b,\quad x \ge 0,\]
+where $A$ is an $m \times n$ matrix, $Q$ is an $n \times n$ symmetric matrix, $x = (x_1, \dots, x_n)^T$, and $c = (c_1, \dots, c_n)$.</p>
+<div class="thm-box"><strong>Example (Beale's Method — A Typical QPP, PDF pp. 48–51).</strong> Maximize
+\[Z = \underbrace{5 + 4x_1 + 6x_2}_{c x\text{ (plus const)}} \underbrace{- 2x_1^2 - 2x_1 x_2 - 2x_2^2}_{x^T Q x}\]
+subject to $x_1 + 2x_2 \le 2$, $x_1, x_2 \ge 0$.</div>
+<p><strong>Solution.</strong> Introducing slack variable $x_3 \ge 0$:
+\[x_1 + 2x_2 + x_3 - 2 = 0, \qquad x_1, x_2, x_3 \ge 0.\]</p>
+<p><strong>Iteration 1.</strong> Choose $x_1$ as basic variable and express it in terms of non-basic variables $x_2, x_3$:
+\[x_1 = 2 - 2x_2 - x_3.\]
+Expressing $Z$ in terms of non-basic variables $x_2, x_3$:
+$$\begin{aligned}
+  Z &amp;= 5 + 4(2 - 2x_2 - x_3) + 6x_2 - 2(2 - 2x_2 - x_3)^2 - 2(2 - 2x_2 - x_3)x_2 - 2x_2^2 \\
+  &amp;= 5 + 10x_2 + 4x_3 - 6x_2^2 - 6x_2 x_3 - 2x_3^2.
+\end{aligned}$$
+Partial derivatives at $x_2 = x_3 = 0$:
+\[\frac{\partial Z}{\partial x_2} = 10 - 12x_2 - 6x_3 \implies \left.\frac{\partial Z}{\partial x_2}\right|_{0,0} = 10 &gt; 0,\]
+\[\frac{\partial Z}{\partial x_3} = 4 - 6x_2 - 4x_3 \implies \left.\frac{\partial Z}{\partial x_3}\right|_{0,0} = 4 &gt; 0.\]
+Since $x_2$ gives the greater rate of increase in $Z$, we increase $x_2$ (holding $x_3 = 0$) up to the minimum of:</p>
+<ol class="note-list"><li>where $\left.\frac{\partial Z}{\partial x_2}\right|_{x_3=0} = 0$: $10 - 12x_2 = 0 \implies x_2 = \frac{10}{12} = \frac{5}{6}$;</li><li>the largest $x_2$ keeping basic variable $x_1 \ge 0$: $2 - 2x_2 \ge 0 \implies x_2 \le 1$.</li></ol>
+<p>Thus $x_2 = \min\left\{\frac{5}{6}, 1\right\} = \frac{5}{6}$, so $x_2$ becomes the new basic variable in place of $x_1$.</p>
+<p><strong>Iteration 2 (PDF pp. 50–51).</strong> From the constraint,
+\[x_2 = 1 - \frac{x_1}{2} - \frac{x_3}{2}.\]
+Substituting into $Z$ in terms of non-basic variables $x_1, x_3$:
+\[Z = 9 + x_1 - x_3 - \frac{3}{2}x_1^2 - \frac{1}{2}x_3^2.\]
+Partial derivatives at $x_1 = x_3 = 0$:
+\[\frac{\partial Z}{\partial x_1} = 1 - 3x_1 \implies \left.\frac{\partial Z}{\partial x_1}\right|_{0,0} = 1 &gt; 0,\]
+\[\frac{\partial Z}{\partial x_3} = -1 - x_3 \implies \left.\frac{\partial Z}{\partial x_3}\right|_{0,0} = -1 &lt; 0.\]
+Thus $Z$ increases as $x_1$ increases. Check the two bounds on $x_1$ (with $x_3 = 0$):</p>
+<ol class="note-list"><li>$\left.\frac{\partial Z}{\partial x_1}\right|_{x_3=0} = 1 - 3x_1 = 0 \implies x_1 = \frac{1}{3}$;</li><li>keeping $x_2 \ge 0$: $1 - \frac{1}{2}x_1 \ge 0 \implies x_1 \le 2$.</li></ol>
+<p>Hence $x_1 = \min\left\{\frac{1}{3}, 2\right\} = \frac{1}{3}$. Then $x_2 = 1 - \frac{1}{6} - 0 = \frac{5}{6}$, $x_3 = 0$, and optimality is attained:
+\[\boxed{x_1 = \frac{1}{3},\quad x_2 = \frac{5}{6},\quad x_3 = 0,\qquad Z_{\max} = \frac{55}{6}.}\]</p>
+        </section><section id="convex-programming-karush-kuhn-tucker-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Convex Programming &amp; Karush–Kuhn–Tucker Theorem</span><a class="sec-link" href="#convex-programming-karush-kuhn-tucker-theorem" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">01/04/2025 &amp; 02/04/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 51–57</span></p>
+<p>Let $F(x), g_1(x), \dots, g_m(x)$ be real-valued functions defined on a subset $C \subseteq \mathbb{R}^n$. Consider the mathematical program:
+$$
+  (P)\qquad \min F(x) \quad \text{subject to}\quad g_i(x) \le 0,\quad i = 1, \dots, m,\qquad x \in C \subseteq \mathbb{R}^n.
+$$</p>
+<div class="thm-box"><strong>Definition.</strong> <ul class="note-list"><li>A point $x \in C$ satisfying all constraints $g_i(x) \le 0$ is a <strong>feasible point</strong>; the set $\mathcal{F} = \bigcap_{i=1}^m G_i$ where $G_i = \{x \in C : g_i(x) \le 0\}$ is the <strong>feasible region</strong>.</li><li>If $\mathcal{F} \ne \emptyset$, then $(P)$ is called <strong>consistent</strong>.</li><li>If there exists $x \in C$ such that $g_i(x) &lt; 0$ for all $i = 1, \dots, m$, then $(P)$ is called <strong>super-consistent</strong>, and such a point $x$ is called a <strong>Slater point</strong> for $(P)$.</li><li>$(P)$ is a <strong>convex program</strong> if $F, g_1, \dots, g_m$ and the underlying set $C$ are all convex. In this case each $G_i$ is convex, and hence $\mathcal{F} = \bigcap_{i=1}^m G_i$ is convex.</li></ul></div>
+<div class="thm-box"><strong>Example (PDF pp. 52–53).</strong> Minimize $f(x, y) = x^4 + y^4$ subject to $x^2 - 1 \le 0$, $y^2 - 1 \le 0$, $e^{x+y} - 1 \le 0$, where $(x, y) \in \mathbb{R}^2$.</div>
+<p>The feasible region is $\mathcal{F} = \{(x,y) \in \mathbb{R}^2 : |x| \le 1,\ |y| \le 1,\ x+y \le 0\}$, so $(P)$ is consistent. Any point strictly interior to the triangle bounded by $y = -x$, $y = -1$, and $x = -1$ is a Slater point; hence $(P)$ is super-consistent. Since the objective and constraint functions are convex, $(P)$ is a convex program, and $(0, 0)$ is its unique optimal solution.</p>
+<p>Writing $MP = \inf_{x \in C}\{f(x) : g(x) \le 0\}$ where $g = (g_1, \dots, g_m)$:</p>
+<div class="thm-box"><strong>Theorem (KKT Theorem — Saddle-Point Form, PDF pp. 53–54).</strong> <span class="note-date">02/04/2025</span>
+Suppose $(P)$ is a super-consistent convex program. Define the Lagrangian of $(P)$:
+\[L(x, \lambda) = f(x) + \sum_{i=1}^m \lambda_i g_i(x).\]
+Then $x^* \in C$ is a solution of $(P)$ if and only if there exists $\lambda^* \in \mathbb{R}^m$ such that:
+
+
+<ol class="note-list"><li>$\lambda_i^* \ge 0$ for all $i = 1, 2, \dots, m$;</li><li>$L(x^*, \lambda) \le L(x^*, \lambda^*) \le L(x, \lambda^*)$ for all $x \in C$ and all $\lambda \ge 0$   <em>(saddle-point condition)</em>;</li><li>$\lambda_i^* g_i(x^*) = 0$ for all $i = 1, 2, \dots, m$   <em>(complementary slackness condition)</em>.</li></ol></div>
+<div class="thm-box"><strong>Theorem (KKT Theorem — Gradient Form, PDF p. 54).</strong> Suppose $(P)$ is a super-consistent convex program such that $f(x)$ and $g_1(x), \dots, g_m(x)$ have continuous first partial derivatives on $C$. If $x^* \in C$ is feasible and an interior point of $C$, then $x^*$ is a solution of $(P)$ if and only if there exists $\lambda^* \in \mathbb{R}^m$ such that:
+
+
+<ol class="note-list"><li>$\lambda_i^* \ge 0$, $i = 1, \dots, m$;</li><li>$\lambda_i^* g_i(x^*) = 0$, $i = 1, \dots, m$;</li><li>$\nabla f(x^*) + \sum_{i=1}^m \lambda_i^* \nabla g_i(x^*) = 0$.</li></ol></div>
+<div class="thm-box"><strong>Example (KKT Ex. 1, PDF pp. 55–56).</strong> <span class="note-date">08/04/2025</span>
+Minimize $F(x_1, x_2) = x_1^2 - 2x_1 + x_2^2 + 1$ subject to
+\[g_1(x_1, x_2) \equiv x_1 + x_2 = 0, \qquad g_2(x_1, x_2) \equiv x_1^2 - 4 \le 0.\]</div>
+<p><strong>Solution.</strong> KKT conditions for $x^* = (x_1^*, x_2^*)$ and $\lambda^* = (\lambda_1^*, \lambda_2^*)$:</p>
+<ol class="note-list"><li>$\lambda_1^* \ge 0,\ \lambda_2^* \ge 0$;</li><li>$\lambda_1^*(x_1^* + x_2^*) = 0$ and $\lambda_2^*\bigl((x_1^*)^2 - 4\bigr) = 0$;</li><li>$2x_1^* - 2 + \lambda_1^* + 2\lambda_2^* x_1^* = 0$ and $2x_2^* + \lambda_1^* = 0$.</li></ol>
+<p>Evaluating the four cases:</p>
+<ul class="note-list"><li><strong>Case I ($\lambda_1^* = 0,\ \lambda_2^* = 0$):</strong> Gives $x_1^* = 1,\ x_2^* = 0$ (note: does not satisfy equality $x_1 + x_2 = 0$).</li><li><strong>Case II ($\lambda_1^* = 0,\ \lambda_2^* &gt; 0$):</strong> Gives $x_1^* = \pm 2,\ x_2^* = 0$; from $2x_1^* - 2 + 2\lambda_2^* x_1^* = 0$, $x_1^* = 2$ gives $\lambda_2^* = -1/2 &lt; 0$, infeasible.</li><li><strong>Case III ($\lambda_1^* &gt; 0,\ \lambda_2^* = 0$):</strong> From $2x_1^* - 2 + \lambda_1^* = 0 \implies \lambda_1^* = 2 - 2x_1^*$, and $x_2^* = -\lambda_1^*/2 = x_1^* - 1$. Using $x_1^* + x_2^* = 0$: $2x_1^* - 1 = 0 \implies x_1^* = \frac{1}{2},\ x_2^* = -\frac{1}{2},\ \lambda_1^* = 1,\ \lambda_2^* = 0$. <strong>Optimal solution!</strong></li><li><strong>Case IV ($\lambda_1^* &gt; 0,\ \lambda_2^* &gt; 0$):</strong> $(x_1^*)^2 - 4 = 0 \implies x_1^* = \pm 2,\ x_2^* = \mp 2$.
+  For $x_1^* = 2,\ x_2^* = -2$: $2x_2^* + \lambda_1^* = 0 \implies \lambda_1^* = 4$ (notes write $\lambda_1^* = -4$, failing condition (1)), while $4 + \lambda_1^* + 4\lambda_2^* = 0$ gives $\lambda_2^* &lt; 0$ (fails).</li></ul>
+<p>Thus the feasible KKT optimum is:
+\[\boxed{x_1^* = \frac{1}{2},\quad x_2^* = -\frac{1}{2},\qquad \lambda_1^* = 1,\quad \lambda_2^* = 0.}\]</p>
+<div class="thm-box"><strong>Example (KKT Ex. 2, PDF pp. 56–57).</strong> Determine $x_1, x_2, x_3$ so as to maximize $Z = -x_1^2 - x_2^2 - x_3^2 + 4x_1 + 6x_2$ subject to
+\[x_1 + x_2 \le 2, \qquad 2x_1 + 3x_2 \le 12, \qquad x_1, x_2, x_3 \ge 0.\]</div>
+<p><strong>KKT setup (PDF pp. 56–57, stopped at Case I):</strong></p>
+<ol class="note-list"><li>$\lambda_1^* \ge 0,\ \lambda_2^* \ge 0$;</li><li>$\lambda_1^*(x_1^* + x_2^* - 2) = 0$ and $\lambda_2^*(2x_1^* + 3x_2^* - 12) = 0$;</li><li>$-2x_1^* + 4 + \lambda_1^* + 2\lambda_2^* = 0$ and $-2x_2^* + 6 + \lambda_1^* + 3\lambda_2^* = 0$ (plus $x_3^* = 0$).</li></ol>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On PDF p. 57, complementary slackness is written with $(x_1^* + x_2^*) = 0$ and $(x_1^* - 4) = 0$ as a slip, and Case I ($\lambda_1^* = \lambda_2^* = 0$) is left unfinished. From the corrected conditions, $x_1^* = 1/2,\ x_2^* = 3/2,\ x_3^* = 0,\ \lambda_1^* = 3,\ \lambda_2^* = 0$.</span></p>
+        </section><section id="queueing-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Queueing Systems</span><a class="sec-link" href="#queueing-systems" aria-label="Link to this section">#</a></h2>
+          <p><span class="note-date">15/04/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 57–73</span></p>
+        </section><section id="structure-markovian-assumptions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Structure &amp; Markovian Assumptions</span><a class="sec-link" href="#structure-markovian-assumptions" aria-label="Link to this section">#</a></h3>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 57–58</span></p>
+<p>A <strong>queue</strong> is a linear list where insertions occur at the <em>tail</em> and deletions (departures after service) occur at the <em>head</em>.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig22.svg" alt="Figure 22 in Operations Research Swapan Raha" width="404" height="126" loading="lazy" decoding="async"></figure><p><strong>Probability Distribution in Queueing Systems:</strong> Customers join a queueing system randomly according to a Poisson distribution (equivalently, exponential inter-arrival times). Service times are also assumed to be exponential, meaning the probability of service completion in a short interval is constant and independent of how long service has been in progress (memoryless property).</p>
+<p><strong>Assumptions governing arrivals and departures:</strong></p>
+<ol class="note-list"><li>The probability of an event (arrival or departure) occurring during a time interval $(t, t+\Delta t)$ depends only on the length $\Delta t$, not on the number of events prior to $t$ (independent increments).</li><li>The probability of more than one event occurring during $(t, t+\Delta t)$ is negligible, $o(\Delta t)$.</li></ol>
+        </section><section id="model-i-m-m-1-infty-text-fcfs" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Model I: $(M/M/1 : \infty / \text{FCFS</span><a class="sec-link" href="#model-i-m-m-1-infty-text-fcfs" aria-label="Link to this section">#</a></h3>
+          <p>)$
+<span class="note-date">16/04/2025 &amp; 17/04/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 58–64</span></p>
+<p><strong>Assumptions:</strong></p>
+<ol class="note-list"><li>Exponential inter-arrival time (Poisson arrival rate $\lambda$).</li><li>Single waiting line with unlimited capacity ($\infty$).</li><li>First-Come, First-Served (FCFS) queue discipline.</li><li>Single server with exponential service time (service rate $\mu$).</li></ol>
+<p><strong>Step 1: Differential–Difference Equations.</strong> Let $P_n(t)$ be the probability of $n$ customers in the system at time $t$. For $n &gt; 0$, during $(t, t+h)$:</p>
+<ol class="note-list"><li>State $n$ at $t$, no arrival and no departure;</li><li>State $n+1$ at $t$, no arrival and one departure;</li><li>State $n-1$ at $t$, one arrival and no departure.</li></ol>
+<p>Thus, for $n &gt; 0$:
+$$\begin{aligned}
+  P_n(t+h) &amp;= P_n(t)(1 - \lambda h + o(h))(1 - \mu h + o(h)) \\
+  &amp;\quad + P_{n+1}(t)(1 - \lambda h + o(h))(\mu h + o(h)) \\
+  &amp;\quad + P_{n-1}(t)(\lambda h + o(h))(1 - \mu h + o(h)) \\
+  &amp;= P_n(t) - (\lambda + \mu)h P_n(t) + \mu h P_{n+1}(t) + \lambda h P_{n-1}(t) + o(h).
+\end{aligned}$$
+Dividing by $h$ and taking $h \to 0$:
+$$
+  P_n'(t) = -(\lambda + \mu)P_n(t) + \mu P_{n+1}(t) + \lambda P_{n-1}(t), \qquad n &gt; 0.
+$$
+For $n = 0$:
+\[P_0(t+h) = P_0(t)(1 - \lambda h + o(h))\cdot 1 + P_1(t)(1 - \lambda h + o(h))(\mu h + o(h)),\]
+which yields:
+$$
+  P_0'(t) = -\lambda P_0(t) + \mu P_1(t).
+$$</p>
+<p><strong>Step 2: Steady-State Equations.</strong> As $t \to \infty$, let $P_n(t) \to P_n$ and $P_n'(t) \to 0$:
+\[P_{n+1} = \frac{\lambda + \mu}{\mu} P_n - \frac{\lambda}{\mu} P_{n-1}\quad (n &gt; 0), \qquad P_1 = \frac{\lambda}{\mu} P_0.\]
+For $n=1$: $P_2 = \frac{\lambda+\mu}{\mu}\frac{\lambda}{\mu}P_0 - \frac{\lambda}{\mu}P_0 = \left(\frac{\lambda}{\mu}\right)^2 P_0$. By induction:
+\[P_n = \left(\frac{\lambda}{\mu}\right)^n P_0 = \rho^n P_0, \qquad \rho = \frac{\lambda}{\mu} &lt; 1 \quad (\text{traffic intensity / utilization factor}).\]
+Using the normalization $\sum_{n=0}^\infty P_n = 1$:
+\[1 = P_0\left(1 + \rho + \rho^2 + \cdots\right) = \frac{P_0}{1 - \rho} \implies P_0 = 1 - \rho = 1 - \frac{\lambda}{\mu}.\]
+Hence:
+\[\boxed{P_n = (1 - \rho)\rho^n, \qquad n \ge 0.}\]</p>
+<h4 class="note-h4">Performance Measures for Model I</h4><p>
+<span class="note-date">21/04/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 61–63</span></p>
+<ol class="note-list"><li><strong>Expected number of customers in the system ($L_s$):</strong>
+  \[L_s = \sum_{n=0}^\infty n P_n = (1-\rho)\sum_{n=0}^\infty n \rho^n = (1-\rho)\frac{\rho}{(1-\rho)^2} = \frac{\rho}{1-\rho} = \frac{\lambda}{\mu - \lambda}.\]</li><li><strong>Expected number of customers waiting in the queue ($L_q$):</strong>
+  $$\begin{aligned}
+    L_q &amp;= \sum_{n=1}^\infty (n - 1) P_n = \sum_{n=1}^\infty n P_n - \sum_{n=1}^\infty P_n \\
+    &amp;= L_s - (1 - P_0) = \frac{\lambda}{\mu - \lambda} - \frac{\lambda}{\mu} = \frac{\lambda^2}{\mu(\mu - \lambda)}.
+  \end{aligned}$$</li><li><strong>Expected time a customer spends in the system ($W_s$):</strong>
+  \[W_s = \frac{L_s}{\lambda} = \frac{1}{\mu - \lambda}.\]</li><li><strong>Expected waiting time in the queue ($W_q$):</strong>
+  \[W_q = W_s - \frac{1}{\mu} = \frac{\lambda}{\mu(\mu - \lambda)}.\]</li><li><strong>Average length of a non-empty queue ($L_n$):</strong>
+  Probability of a non-empty queue is $1 - P_0 - P_1 = 1 - (1-\rho) - \rho(1-\rho) = \rho^2 = \left(\frac{\lambda}{\mu}\right)^2$. Thus:
+  \[L_n = \frac{L_q}{(\lambda/\mu)^2} = \frac{\mu}{\mu - \lambda}.\]</li><li><strong>Probability that queue/system size is $\ge k$:</strong>
+  \[P(Q \ge k) = 1 - \sum_{n=0}^{k-1} P_n = 1 - P_0 \frac{1 - \rho^k}{1 - \rho} = \rho^k = \left(\frac{\lambda}{\mu}\right)^k.\]</li><li><strong>Probability that queue is non-empty ($n \ge 2$):</strong> $P(n \ge 2) = \left(\frac{\lambda}{\mu}\right)^2$.</li></ol>
+<div class="thm-box"><strong>Example (Self-Service Store Cashier, PDF pp. 63–64).</strong> A self-service store employs one cashier at its counter. On average, $9$ customers arrive every $5$ minutes while the cashier can serve $10$ customers per $5$ minutes. Assuming Poisson arrivals and exponential service, find $L_s, L_q, W_s, W_q$.</div>
+<p><strong>Solution.</strong> Here $\lambda = \frac{9}{5}$ customers/min and $\mu = \frac{10}{5} = 2$ customers/min:
+$$\begin{aligned}
+  L_s &amp;= \frac{\lambda}{\mu - \lambda} = \frac{9/5}{2 - 9/5} = \mathbf{9\text{ customers}},\\
+  L_q &amp;= \frac{\lambda^2}{\mu(\mu - \lambda)} = \frac{(9/5)^2}{2(2 - 9/5)} = \mathbf{8.1\text{ customers}},\\
+  W_s &amp;= \frac{1}{\mu - \lambda} = \frac{1}{2 - 9/5} = \mathbf{5\text{ min}},\\
+  W_q &amp;= W_s - \frac{1}{\mu} = 5 - \frac{1}{2} = \mathbf{\frac{9}{2}\text{ min} = 4.5\text{ min}}.
+\end{aligned}$$</p>
+        </section><section id="model-ii-m-m-1-n-text-fcfs" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Model II: $(M/M/1 : N / \text{FCFS</span><a class="sec-link" href="#model-ii-m-m-1-n-text-fcfs" aria-label="Link to this section">#</a></h3>
+          <p>)$ (Finite Capacity)
+<span class="note-date">22/04/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 64–67</span></p>
+<p>Here the maximum number of customers allowed in the system is finite ($N$, e.g., a barber shop).</p>
+<p><strong>Differential–Difference Equations:</strong>
+$$\begin{aligned}
+  P_0'(t) &amp;= -\lambda P_0(t) + \mu P_1(t), &amp; n &amp;= 0,\\
+  P_n'(t) &amp;= -(\lambda + \mu)P_n(t) + \lambda P_{n-1}(t) + \mu P_{n+1}(t), &amp; 1 \le n &amp;&lt; N,\\
+  P_N'(t) &amp;= \lambda P_{N-1}(t) - \mu P_N(t), &amp; n &amp;= N.
+\end{aligned}$$</p>
+<p><strong>Steady-State Equations ($P_n'(t) = 0$):</strong>
+\[\mu P_1 = \lambda P_0, \qquad (\lambda + \mu)P_n = \lambda P_{n-1} + \mu P_{n+1}\ (1 \le n &lt; N), \qquad \mu P_N = \lambda P_{N-1}.\]
+Solving recursively gives:
+\[P_n = \left(\frac{\lambda}{\mu}\right)^n P_0 = \rho^n P_0, \qquad 0 \le n \le N.\]
+From $\sum_{n=0}^N P_n = 1$, for $\rho \ne 1$:
+\[P_0 = \frac{1 - \rho}{1 - \rho^{N+1}}.\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> PDF p. 64 writes $P_n = (1-\rho)\rho^n$ at the top of the section before deriving the finite-capacity equations; the correct finite-capacity normalization is $P_0 = \frac{1-\rho}{1-\rho^{N+1}}$ (or $\frac{1}{N+1}$ when $\rho = 1$).</span></p>
+<p><strong>Performance Measures (PDF p. 66):</strong></p>
+<ol class="note-list"><li>Expected number of customers in the system:
+  \[L_s = \frac{\rho}{1 - \rho} - \frac{(N+1)\rho^{N+1}}{1 - \rho^{N+1}} \qquad (\rho \ne 1).\]</li><li>Effective arrival rate: $\lambda' = \lambda(1 - P_N)$.</li><li>Expected number waiting in queue: $L_q = L_s - \frac{\lambda'}{\mu}$.</li><li>Expected waiting time in the system: $W_s = \frac{L_s}{\lambda'} = \frac{L_s}{\lambda(1 - P_N)}$.</li><li>Expected waiting time in the queue: $W_q = W_s - \frac{1}{\mu}$.</li><li>Fraction of potential customers lost: $P_N = \rho^N P_0$.</li></ol>
+<div class="thm-box"><strong>Example (Railway Yard Problem, PDF p. 67).</strong> In a railway station, only one train is handled at a time. The railway yard is sufficient for only two trains to wait ($N = 1 + 2 = 3$), while others are signaled to leave. Trains arrive at an average rate of $\lambda = 6$/hour and the station handles $\mu = 12$/hour. Assuming Poisson arrivals and exponential service, find the steady-state probabilities for the various numbers of trains in the system, the average number of trains at the station, and the average waiting time of a new train coming into the yard.</div>
+<p><strong>Notes' setup (p. 67):</strong> $\rho = \frac{\lambda}{\mu} = \frac{6}{12} = \frac{1}{2}$ (handwritten writes $P_0 = \frac{1}{1-\rho}$ and stops).
+<span class="ednote"><span class="ednote-lbl">Note:</span> Using the finite-capacity formulas with $N = 3$ and $\rho = 1/2$: $P_0 = \frac{1 - 1/2}{1 - (1/2)^4} = \frac{8}{15}$, $P_1 = \frac{4}{15}$, $P_2 = \frac{2}{15}$, $P_3 = \frac{1}{15}$; $L_s = \frac{1/2}{1/2} - \frac{4(1/16)}{15/16} = \frac{11}{15} \approx 0.733$ trains; $\lambda' = 6(1 - 1/15) = \frac{28}{5} = 5.6$/hr; $W_s = \frac{11/15}{28/5} = \frac{11}{84}$ hr $\approx 7.86$ min; $W_q = W_s - \frac{1}{12} = \frac{1}{21}$ hr $\approx 2.86$ min.</span></p>
+        </section><section id="model-iii-m-m-s-infty-text-fcfs" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.4</span> <span class="sec-title">Model III: $(M/M/s : \infty / \text{FCFS</span><a class="sec-link" href="#model-iii-m-m-s-infty-text-fcfs" aria-label="Link to this section">#</a></h3>
+          <p>)$ (Multi-Server Model)
+<span class="note-date">24/04/2025 &amp; 05/05/2025</span> <span class="src-page" title="Page in the handwritten or printed original">p. 68–73</span></p>
+<p>Here the number of parallel service channels is $s &gt; 1$, so the state-dependent service rate is:
+\[\mu_n = \begin{cases} n\mu, &amp; n &lt; s,\\ s\mu, &amp; n \ge s. \end{cases}\]</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-swapan-raha-mmc42-msc-sem-iv_fig23.svg" alt="Figure 23 in Operations Research Swapan Raha" width="288" height="103" loading="lazy" decoding="async"></figure><p><strong>Consolidated Differential–Difference Equations (pp. 68–70, 73):</strong></p>
+<ol class="note-list"><li>For $n = 0$:
+  \[P_0(t+h) = P_0(t)(1 - \lambda h + o(h)) + P_1(t)(1 - \lambda h + o(h))(\mu h + o(h)),\]
+  \[\implies P_0'(t) = -\lambda P_0(t) + \mu P_1(t).\]</li><li>For $1 \le n &lt; s$:
+  $$\begin{aligned}
+    P_n(t+h) &amp;= P_n(t)(1 - \lambda h + o(h))(1 - n\mu h + o(h)) \\
+    &amp;\quad + P_{n+1}(t)(1 - \lambda h + o(h))\bigl((n+1)\mu h + o(h)\bigr) \\
+    &amp;\quad + P_{n-1}(t)(\lambda h + o(h))\bigl(1 - (n-1)\mu h + o(h)\bigr),
+  \end{aligned}$$
+  \[\implies P_n'(t) = -(\lambda + n\mu)P_n(t) + (n+1)\mu P_{n+1}(t) + \lambda P_{n-1}(t).\]</li><li>For $n \ge s$:
+  $$\begin{aligned}
+    P_n(t+h) &amp;= P_n(t)(1 - \lambda h + o(h))(1 - s\mu h + o(h)) \\
+    &amp;\quad + P_{n+1}(t)(1 - \lambda h + o(h))(s\mu h + o(h)) \\
+    &amp;\quad + P_{n-1}(t)(\lambda h + o(h))(1 - s\mu h + o(h)),
+  \end{aligned}$$
+  \[\implies P_n'(t) = -(\lambda + s\mu)P_n(t) + s\mu P_{n+1}(t) + \lambda P_{n-1}(t).\]</li></ol>
+<p><strong>Steady-State Equations ($P_n'(t) = 0$, $P_n(t) = P_n$):</strong>
+$$\begin{aligned}
+  -\lambda P_0 + \mu P_1 &amp;= 0,\\
+  -(\lambda + n\mu)P_n + (n+1)\mu P_{n+1} + \lambda P_{n-1} &amp;= 0 \qquad (1 \le n &lt; s),\\
+  -(\lambda + s\mu)P_n + s\mu P_{n+1} + \lambda P_{n-1} &amp;= 0 \qquad (n \ge s).
+\end{aligned}$$</p>
+<p><strong>Recursive Solution (pp. 70–72):</strong></p>
+<ul class="note-list"><li>From $n = 0$: $P_1 = \frac{\lambda}{\mu} P_0$.</li><li>From $n = 1$: $-(\lambda + \mu)P_1 + 2\mu P_2 + \lambda P_0 = 0 \implies P_2 = \frac{1}{2!}\left(\frac{\lambda}{\mu}\right)^2 P_0$.</li><li>From $n = 2$: $-(\lambda + 2\mu)P_2 + 3\mu P_3 + \lambda P_1 = 0 \implies P_3 = \frac{1}{3!}\left(\frac{\lambda}{\mu}\right)^3 P_0$.</li><li>By induction, for $n &lt; s$:
+  \[P_n = \frac{1}{n!}\left(\frac{\lambda}{\mu}\right)^n P_0.\]</li><li>At $n = s - 1$: $s\mu P_s = (\lambda + (s-1)\mu)P_{s-1} - \lambda P_{s-2} = \frac{\lambda}{(s-1)!}\left(\frac{\lambda}{\mu}\right)^{s-1} P_0 \implies P_s = \frac{1}{s!}\left(\frac{\lambda}{\mu}\right)^s P_0$.</li><li>At $n = s$: $s\mu P_{s+1} = (\lambda + s\mu)P_s - \lambda P_{s-1} = \frac{\lambda}{s!}\left(\frac{\lambda}{\mu}\right)^s P_0 \implies P_{s+1} = \frac{1}{s!\,s}\left(\frac{\lambda}{\mu}\right)^{s+1} P_0$.</li></ul>
+<p>In general, the steady-state distribution is:
+\[\boxed{P_n = \begin{cases} \dfrac{1}{n!}\left(\dfrac{\lambda}{\mu}\right)^n P_0, &amp; 0 \le n &lt; s, \\[10pt] \dfrac{1}{s!\, s^{n-s}}\left(\dfrac{\lambda}{\mu}\right)^n P_0, &amp; n \ge s. \end{cases}}\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> PDF p. 68 is an earlier draft of Model III repeated cleanly on p. 69 and summarized on p. 73; we consolidate them without losing any equation. Minor typos corrected: on p. 70, $\lim_{n\to\infty}$ was written for $\lim_{h\to 0}$, and on pp. 70–71, $\mu h$ appeared in place of $n\mu$ during the algebraic steps for $P_2$ and $P_3$ (final results $\frac{1}{2!}(\lambda/\mu)^2 P_0$ and $\frac{1}{3!}(\lambda/\mu)^3 P_0$ are correct).</span></p>
+        </section>

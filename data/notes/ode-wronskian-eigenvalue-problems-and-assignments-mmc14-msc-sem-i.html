@@ -1,0 +1,558 @@
+<section id="wronskian-liouville-s-formula-and-abel-liouville-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Wronskian, Liouville's Formula and Abel–Liouville Theorem</span><a class="sec-link" href="#wronskian-liouville-s-formula-and-abel-liouville-theorem" aria-label="Link to this section">#</a></h2>
+          
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Compiled Source File</strong></th><th><strong>Extent</strong></th></tr><tr><td>1. <code>Wronskian.pdf</code></td><td>4 pages</td></tr><tr><td>2. <code>Eigen value problem.pdf</code> (Chapter 8)</td><td>11 pages</td></tr><tr><td>3. <code>_PROBLEM SET(EIGENFUNCTIONS).pdf</code></td><td>2 pages</td></tr><tr><td>4. <code>EIGENVALUE PROBLEM SOLUTIONS.pdf</code> (handwritten)</td><td>3 pages</td></tr><tr><td>5. <code>ASSIGNMENT 1.pdf</code> (M.A./M.Sc. Exam 2022)</td><td>8 pages</td></tr><tr><td>6. <code>AN IMPORTANT PROBLEM_.jpg</code> (Non-homogeneous system)</td><td>1 image</td></tr></table></div>
+<p>
+  Complete, faithfully transcribed study compendium with native TikZ diagrams and inline corrections of minor source typos.
+</p>
+<p>Transcribed from <code>Wronskian.pdf</code> (4 scanned textbook pages: pp. 394–395 and 406–407). 
+   </p>
+        </section><section id="fundamental-sets-of-solutions-and-liouville-s-formula" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Fundamental Sets of Solutions and Liouville's Formula</span><a class="sec-link" href="#fundamental-sets-of-solutions-and-liouville-s-formula" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Example 13, p. 394 — Gurunanak Dev U. M.Sc. Maths. 1991).</strong> Define a fundamental set of solutions of an $n$-th order homogeneous linear differential equation
+\[
+  a_0(t)\frac{d^n x}{dt^n} + a_1(t)\frac{d^{n-1} x}{dt^{n-1}} + \dots + a_n(t)x = 0 \quad \text{on } a \le t \le b.
+\]
+Show that there exists a fundamental set of solutions of the above equation.</div>
+<p> <strong>Solution.</strong> Let us take numbers $a_{ij}$ ($i = 1, \dots, n;\, j = 1, \dots, n$) in such a way that their determinant does not vanish. For each number $j$, we shall get a solution $f_j(t)$ such that the function $f_j(t)$ and its first $(n-1)$ derivatives at the point $t_0 \in ]a, b[$ will have values $a_{1j}, a_{2j}, \dots, a_{nj}$ respectively.</p>
+<p>Particularly, we may choose $a_{ij} = 1$ for $i = j$ and $a_{ij} = 0$ for $i \neq j$. Then
+$$\begin{aligned}
+  f_1(t_0) &amp;= 1, \quad f_2(t_0) = 0, \quad \dots, \quad f_n(t_0) = 0, \\
+  f_1'(t_0) &amp;= 0, \quad f_2'(t_0) = 1, \quad \dots, \quad f_n'(t_0) = 0, \\
+  &amp;\;\;\vdots \\
+  f_1^{(n-1)}(t_0) &amp;= 0, \quad f_2^{(n-1)}(t_0) = 0, \quad \dots, \quad f_n^{(n-1)}(t_0) = 1.
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">Source omits the comma between $f_1(t_0)=1$ and $f_2(t_0)=0$. Also, existence of these solutions requires $a_0(t)\neq 0$ and continuity of $a_k(t)/a_0(t)$ on $[a,b]$.</span></p>
+<p>This implies
+\[
+  W(f_1, f_2, \dots, f_n)(t_0) = 1, \quad \text{which is non-zero.}
+\]
+Therefore $f_1, f_2, \dots, f_n$ are linearly independent (L.I.) solutions on $a \le t \le b$ and hence form a fundamental set.</p>
+<div class="thm-box"><strong>Example (Example 14, pp. 394–395 — Liouville's Formula).</strong> Let $\phi_1(x), \dots, \phi_n(x)$ be $n$ solutions of
+\[
+  L(y) = y^{(n)} + a_1(x) y^{(n-1)} + \dots + a_n(x) y = 0,
+\]
+where $a_1, \dots, a_n$ are continuous real-valued functions on an interval $I$, and let $x_0$ <span class="ed-fix" title="Corrected in transcription">source prints $X_0$</span> be any point in $I$. Then prove that
+\[
+  W(\phi_1, \dots, \phi_n)(x) = \exp\!\left[-\int_{x_0}^{x} a_1(t)\,dt\right] \cdot W(\phi_1, \dots, \phi_n)(x_0),
+\]
+where $W(\phi_1, \dots, \phi_n)$ is the Wronskian of $\phi_1, \phi_2, \dots, \phi_n$ at any point $x \in I$. This is called <em>Liouville's formula</em>.
+<span class="ednote"><span class="ednote-lbl">Note:</span> Madurai M.Sc. 1994; Kurukshetra 1997; Delhi 1999, 2002, 04, 06; MKU 2001, 02, 04, 07; Kolkata 1998.</span></div>
+<p> <strong>Solution.</strong> We have
+\[
+  W(x) = W(\phi_1, \phi_2, \dots, \phi_n)(x) =
+  \begin{vmatrix}
+    \phi_1 &amp; \phi_2 &amp; \dots &amp; \phi_n \\
+    \phi_1' &amp; \phi_2' &amp; \dots &amp; \phi_n' \\
+    \phi_1'' &amp; \phi_2'' &amp; \dots &amp; \phi_n'' \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    \phi_1^{(n-1)} &amp; \phi_2^{(n-1)} &amp; \dots &amp; \phi_n^{(n-1)}
+  \end{vmatrix}.
+\]
+On differentiating this determinant, we get
+\[
+  W'(x) = \Delta_1 + \Delta_2 + \dots + \Delta_n \quad (\text{sum of } n \text{ determinants}),
+\]
+where $\Delta_r$ is the determinant obtained by differentiating only the $r$-th row in $W$ and leaving all other rows unchanged (for $r = 1, 2, \dots, n$). For instance,
+\[
+  \Delta_1 =
+  \begin{vmatrix}
+    \phi_1' &amp; \phi_2' &amp; \dots &amp; \phi_n' \\
+    \phi_1' &amp; \phi_2' &amp; \dots &amp; \phi_n' \\
+    \phi_1'' &amp; \phi_2'' &amp; \dots &amp; \phi_n'' \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    \phi_1^{(n-1)} &amp; \phi_2^{(n-1)} &amp; \dots &amp; \phi_n^{(n-1)}
+  \end{vmatrix} = 0,
+\]
+as the first two rows are identical. <span class="ed-fix" title="Corrected in transcription">Source prints $\phi_1'', \dots, \phi_n''$ as the second row of $\Delta_1$, inadvertently omitting the duplicate $\phi_1', \dots, \phi_n'$ row.</span> In a similar way all the $\Delta_r$ ($r = 1, 2, \dots, n-1$) vanish except $\Delta_n$. Thus
+\[
+  W'(x) = \Delta_n =
+  \begin{vmatrix}
+    \phi_1 &amp; \phi_2 &amp; \dots &amp; \phi_n \\
+    \phi_1' &amp; \phi_2' &amp; \dots &amp; \phi_n' \\
+    \phi_1'' &amp; \phi_2'' &amp; \dots &amp; \phi_n'' \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+    \phi_1^{(n-2)} &amp; \phi_2^{(n-2)} &amp; \dots &amp; \phi_n^{(n-2)} \\
+    \phi_1^{(n)} &amp; \phi_2^{(n)} &amp; \dots &amp; \phi_n^{(n)}
+  \end{vmatrix}.
+\]
+<span class="ed-fix" title="Corrected in transcription">Source prints $\phi_1^{(n-1)}, \dots, \phi_n^{(n-1)}$ directly above $\phi_1^{(n)}, \dots, \phi_n^{(n)}$, giving $(n+1)$ rows; the penultimate row should be order $(n-2)$.</span></p>
+<p>Since each $\phi_r$ is a solution of the given differential equation,
+\[
+  \phi_r^{(n)} + a_1(x)\phi_r^{(n-1)} + \dots + a_n(x)\phi_r = 0,
+\]
+and hence
+\[
+  \phi_r^{(n)} = -a_1(x)\phi_r^{(n-1)} - \dots - a_n(x)\phi_r, \quad r = 1, 2, \dots, n.
+\]
+Substituting these values of $\phi_r^{(n)}$ into the last row of $W'$ and expressing $W'$ as a sum of $n$ determinants, all determinants containing a multiple of an earlier row vanish, leaving only the $-a_1(x)\phi_r^{(n-1)}$ term:
+\[
+  \frac{dW}{dx} = W'(x) = -a_1(x)W(x) \implies \frac{dW}{W} = -a_1(x)\,dx.
+\]
+Integrating from $x_0$ to any point $x$, we get (assuming $W_0 \neq 0$; if $W_0 = 0$ both sides vanish trivially)
+\[
+  \int_{W_0}^{W} \frac{dW}{W} = -\int_{x_0}^{x} a_1(t)\,dt \implies \log W - \log W_0 = -\int_{x_0}^{x} a_1(t)\,dt
+\]
+\[
+  \implies W = W_0 \exp\!\left\{-\int_{x_0}^{x} a_1(t)\,dt\right\},
+\]
+where $W_0 = W(\phi_1, \dots, \phi_n)(x_0)$. Therefore,
+$$
+  W(\phi_1, \phi_2, \dots, \phi_n)(x) = \exp\!\left\{-\int_{x_0}^{x} a_1(t)\,dt\right\} \cdot W(\phi_1, \dots, \phi_n)(x_0).
+$$</p>
+        </section><section id="linear-systems-abel-liouville-formula-and-fundamental-matrix-criterion" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Linear Systems: Abel–Liouville Formula and Fundamental Matrix Criterion</span><a class="sec-link" href="#linear-systems-abel-liouville-formula-and-fundamental-matrix-criterion" aria-label="Link to this section">#</a></h3>
+          <p>The following result expresses a relation between the Wronskian $W(t) = \det \phi(t)$ and the matrix $A(t)$.</p>
+<div class="thm-box"><strong>Theorem (Theorem 3: Abel–Liouville Formula, pp. 406–407).</strong> Let $\phi(t)$ be a fundamental matrix of $x' = A(t)x$ and let $t_0 \in (r_1, r_2)$. Then
+\[
+  W(t) = W(t_0)\exp\!\left[\int_{t_0}^{t} \operatorname{Tr} A(s)\,ds\right] \quad \text{for } t \in (r_1, r_2).
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Gwalior 2007; Kurukshetra 1998, 2006; Kanpur 2005; M.D.U. Rohtak 2003, 04, 05; Rajasthan 2006.</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\phi(t)$ is a fundamental matrix of $x' = A(t)x$, it <span class="ed-fix" title="Corrected in transcription">source prints “if”</span> satisfies the matrix differential equation $\phi' = A(t)\phi$. Therefore,
+\[
+  \phi'_{ij} = \sum_{k=1}^{n} a_{ik}(t)\phi_{kj}(t), \quad j = 1, 2, \dots, n,
+\]
+where $\phi(t) = (\phi_{ij}(t))$ and $A(t) = (a_{ij}(t))$. Using the derivative formula for determinants,
+\[
+  W'(t) =
+  \begin{vmatrix}
+    \phi'_{11} &amp; \dots &amp; \phi'_{1j} &amp; \dots &amp; \phi'_{1n} \\
+    \phi_{21} &amp; \dots &amp; \phi_{2j} &amp; \dots &amp; \phi_{2n} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \phi_{n1} &amp; \dots &amp; \phi_{nj} &amp; \dots &amp; \phi_{nn}
+  \end{vmatrix}
+  +
+  \begin{vmatrix}
+    \phi_{11} &amp; \dots &amp; \phi_{1j} &amp; \dots &amp; \phi_{1n} \\
+    \phi'_{21} &amp; \dots &amp; \phi'_{2j} &amp; \dots &amp; \phi'_{2n} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \phi_{n1} &amp; \dots &amp; \phi_{nj} &amp; \dots &amp; \phi_{nn}
+  \end{vmatrix}
+  + \dots +
+  \begin{vmatrix}
+    \phi_{11} &amp; \dots &amp; \phi_{1j} &amp; \dots &amp; \phi_{1n} \\
+    \phi_{21} &amp; \dots &amp; \phi_{2j} &amp; \dots &amp; \phi_{2n} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \phi'_{n1} &amp; \dots &amp; \phi'_{nj} &amp; \dots &amp; \phi'_{nn}
+  \end{vmatrix}.
+\]
+Set
+\[
+  \psi_i(t) =
+  \begin{vmatrix}
+    \phi_{11} &amp; \dots &amp; \phi_{1j} &amp; \dots &amp; \phi_{1n} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \phi'_{i1} &amp; \dots &amp; \phi'_{ij} &amp; \dots &amp; \phi'_{in} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \phi_{n1} &amp; \dots &amp; \phi_{nj} &amp; \dots &amp; \phi_{nn}
+  \end{vmatrix}.
+\]
+Substituting $\phi'_{ij} = \sum_{k=1}^{n} a_{ik}\phi_{kj}$ gives
+\[
+  \psi_i(t) =
+  \begin{vmatrix}
+    \phi_{11} &amp; \dots &amp; \phi_{1j} &amp; \dots &amp; \phi_{1n} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \displaystyle\sum_{k=1}^{n} a_{ik}\phi_{k1} &amp; \dots &amp; \displaystyle\sum_{k=1}^{n} a_{ik}\phi_{kj} &amp; \dots &amp; \displaystyle\sum_{k=1}^{n} a_{ik}\phi_{kn} \\
+    \vdots &amp; &amp; \vdots &amp; &amp; \vdots \\
+    \phi_{n1} &amp; \dots &amp; \phi_{nj} &amp; \dots &amp; \phi_{nn}
+  \end{vmatrix}.
+\]
+In this determinant, multiplying the first row by $a_{i1}$, the second by $a_{i2}$, and so on (except the $i$-th row), and subtracting <span class="ed-fix" title="Corrected in transcription">source prints “subtractig”</span> their sum from the $i$-th row, we obtain
+\[
+  \psi_i(t) = a_{ii}(t) W(t).
+\]
+<span class="ed-fix" title="Corrected in transcription">Source prints $\psi_i(t) = a_{ij}(t)W(t)$ and $W'(t) = \sum_{j=1}^n a_{ij}(t)W(t)$; both indices should be the diagonal index $i$ (or both $j$).</span>
+
+This relation holds for $i = 1, \dots, n$. Therefore,
+\[
+  W'(t) = \sum_{i=1}^{n} a_{ii}(t) W(t) = \bigl(\operatorname{Tr} A(t)\bigr) W(t).
+\]
+Integrating this equation between $t_0$ and $t$, we have
+\[
+  W(t) = W(t_0)\exp\!\left[\int_{t_0}^{t} \operatorname{Tr} A(s)\,ds\right] \quad \text{for } t \in (r_1, r_2).
+\]
+In particular, if $A(t) = A$ is a constant matrix, then
+\[
+  W(t) = W(t_0)\exp\!\bigl[(t - t_0)\operatorname{Tr} A\bigr] \quad \text{for } t \in (r_1, r_2). 
+\] <span class="qed">□</span></div>
+<p> <strong>Problem.</strong> State and prove Abel–Liouville's formula <span class="ed-fix" title="Corrected in transcription">source prints “fromula”</span>.
+<span class="ednote"><span class="ednote-lbl">Note:</span> M.D.U. Rohtak 2003, 04, 05; Kanpur 2005; Rajasthan 2006.</span></p>
+<div class="thm-box"><strong>Theorem (Theorem 4, p. 407 — Kurukshetra 2006 (June)).</strong> A necessary and sufficient condition for a matrix solution $\Phi(t)$ of $\Phi'(t) = A(t)\Phi(t)$ to be a fundamental matrix of $x' = A(t)x$ is
+\[
+  W(t) \neq 0 \quad \text{for } t \in (r_1, r_2).
+\]
+<span class="ed-fix" title="Corrected in transcription">Source mixes lowercase $\phi(t)$ and uppercase $\Phi(t)$ for the matrix solution.</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $\Phi(t)$ is a fundamental matrix of $x' = A(t)x$ with column vectors $\phi_1(t), \dots, \phi_n(t)$, and let $\phi(t)$ be <span class="ed-fix" title="Corrected in transcription">source omits “be”</span> any solution of $x' = A(t)x$. Then there exist constants $c_j$ ($j = 1, 2, \dots, n$), not all zero (if $\phi \not\equiv 0$), such that
+\[
+  \phi(t) = \sum_{j=1}^{n} c_j \phi_j(t). \tag{1}
+\]
+By uniqueness of solutions of $x' = A(t)x$, all $c_j$ are unique. If $c = (c_1, \dots, c_n)^T$, then equation (1) may be written as
+\[
+  \phi(t) = \Phi(t) c.
+\]
+For any $t \in (r_1, r_2)$, this relation represents a system of $n$ linear algebraic equations in the $n$ unknowns <span class="ed-fix" title="Corrected in transcription">source prints “n-unknownsns”</span> $c_1, \dots, c_n$ and has a unique solution. This implies that $\det \Phi(t) \neq 0$, i.e., $W(t) \neq 0$.
+
+Conversely, if $W(t) \neq 0$ for $r_1 &lt; t &lt; r_2$, then the column vectors $\phi_1(t), \dots, \phi_n(t)$ of $\Phi(t)$ are linearly independent for $r_1 &lt; t &lt; r_2$. Since these are solutions of $x' = A(t)x$, they form a fundamental system of solutions. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark.</strong> The determinant of a matrix of column vectors may be identically zero on an interval $I = (r_1, r_2)$ even when these vectors are linearly independent on $I$. For example, suppose the matrix $\Phi(t)$ is defined by
+\[
+  \Phi(t) =
+  \begin{pmatrix}
+    1 &amp; t^2 &amp; t^4 \\
+    0 &amp; e^t &amp; e^{-t} \\
+    0 &amp; 0 &amp; 0
+  \end{pmatrix}
+  \quad \text{for } t \in I.
+\]
+Here it is clear that $\det \Phi(t) = 0$ on $I$; also, the columns of $\Phi(t)$ are linearly independent on $I$. Since this is not true of column vectors that are solutions of $x' = A(t)x$, the assertion of Theorem 4 is not contradicted.</div>
+<p> <strong>Illustrative Examples (bottom of p. 407, truncated in scan):</strong></p>
+<div class="thm-box"><strong>Example (Example 1 — Second-order differential equation, Indore 2009).</strong> Let $p(t)$ and $q(t)$ be continuous functions of $t$ in the interval $r_1 &lt; t &lt; r_2$. If $y_1(t)$ and $y_2(t)$ are the solutions of the differential equation …<span class="ed-fix" title="Corrected in transcription">remainder of statement and solution continue on p. 408, not included in <code>Wronskian.pdf</code>.</span></div>
+<h4 class="note-h4">Chapter 8: Simple Eigen-value Problems</h4><p>Transcribed from <code>Eigen value problem.pdf</code> (11 scanned pages: textbook pp. 307–326, <em>An Introduction to Differential Equations</em>). Note: In this chapter, the textbook frequently writes $y_1$ for $y' = dy/dx$.</p>
+        </section><section id="8-1-introduction" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">8.1 Introduction</span><a class="sec-link" href="#8-1-introduction" aria-label="Link to this section">#</a></h3>
+          <p>In this chapter we shall find the solution of ordinary differential equations containing a parameter and subject to certain boundary conditions. We shall start with very simple problems and then discuss briefly Sturm–Liouville systems. The presentation is intended to be rather more a collection of useful facts than a detailed introduction to the subject.</p>
+        </section><section id="8-2-eigen-functions-and-eigen-values" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">8.2 Eigen-functions and Eigen-values</span><a class="sec-link" href="#8-2-eigen-functions-and-eigen-values" aria-label="Link to this section">#</a></h3>
+          <p>Let us try to find a <strong>non-trivial</strong> solution (i.e., not identically zero) of the equation
+$$
+  \frac{d^2y}{dx^2} + \lambda y = 0 \tag{8.2.1}
+$$
+that satisfies the <strong>boundary conditions</strong>
+$$
+  y(0) = 0 \quad \text{and} \quad y(\pi) = 0. \tag{8.2.2}
+$$
+The parameter $\lambda$ in (8.2.1) is free to assume any real value whatsoever and our problem is to obtain the $\lambda$'s for which the problem can be solved.</p>
+<p>We have previously considered <strong>initial value problems</strong> in which the solution of a second-order differential equation is sought that satisfies two conditions at a single value of the independent variable. For instance, if we are to solve
+\[
+  \frac{d^2x}{dt^2} + n^2 x = 0, \qquad \text{given that when } t = 0,\; x = a,\; \frac{dx}{dt} = u,
+\]
+the solution becomes $x = a\cos nt + \frac{u}{n}\sin nt$. Also we have solved problems like
+\[
+  \frac{d^2y}{dx^2} + y = 0, \qquad \text{given } y = 2 \text{ when } x = 0 \text{ and } y = -2 \text{ when } x = \frac{\pi}{2},
+\]
+the solution of which is $y = 2(\cos x - \sin x)$.</p>
+<p>Here we have an entirely different situation: we wish to satisfy one condition at each of two distinct values of $x$ (for example, $y(0) = 0$ and $y(\pi) = 0$) such that the solution is non-trivial. Problems of this kind are called <strong>boundary value problems</strong>, and in general they are more difficult and far-reaching—in both theory and practice—than initial value problems.</p>
+<div class="thm-box"><strong>Example (Example 8.2.1, pp. 308–310 — C.H. 1992).</strong> Find the eigen-values $\lambda_n$ and the eigen-functions $y_n(x)$ for the differential equation
+$$
+  \frac{d^2y}{dx^2} + \lambda y = 0 \tag{8.2.3}
+$$
+satisfying the boundary conditions
+$$
+  y(0) = 0 \quad \text{and} \quad y(\pi) = 0. \tag{8.2.4}
+$$</div>
+<p> <strong>Solution.</strong> The auxiliary equation is $m^2 + \lambda = 0$, or $m^2 = -\lambda$.</p>
+<ul class="note-list"><li><strong>CASE I ($\lambda = 0$):</strong> Here $m = 0, 0$ and the solution is
+  \[
+    y = e^{0x}(c_1 + c_2 x) = c_1 + c_2 x.
+  \]
+  Applying $y(0) = 0$ and $y(\pi) = 0$ gives $0 = c_1$ and $0 = c_1 + c_2\pi$, hence $c_1 = 0 = c_2$. This results in the trivial solution $y = 0$.</li><li><strong>CASE II ($\lambda &lt; 0$):</strong> Here $m = \pm\sqrt{-\lambda}$ (real and distinct, since $-\lambda &gt; 0$), so the solution is
+  \[
+    y = c_1 e^{\sqrt{-\lambda}\,x} + c_2 e^{-\sqrt{-\lambda}\,x}.
+  \]
+  Applying $y(0) = 0, y(\pi) = 0$ yields $c_1 + c_2 = 0$ and $c_1 e^{\sqrt{-\lambda}\,\pi} + c_2 e^{-\sqrt{-\lambda}\,\pi} = 0$. The only solution is $c_1 = 0 = c_2$, giving the trivial solution $y = 0$.</li><li><strong>CASE III ($\lambda &gt; 0$):</strong> Here $m = \pm i\sqrt{\lambda}$, so the solution is
+  \[
+    y = c_1 \cos\sqrt{\lambda}\,x + c_2 \sin\sqrt{\lambda}\,x.
+  \]
+  Since $y(0) = 0$, we obtain $0 = c_1 \cos 0 + c_2 \sin 0 = c_1$, so $c_1 = 0$ and $y = c_2 \sin\sqrt{\lambda}\,x$. Next, $y(\pi) = 0$ gives
+  \[
+    0 = c_2 \sin\sqrt{\lambda}\,\pi.
+  \]
+  Choosing $c_2 = 0$ yields the trivial solution. For a non-trivial solution we must have $\sin\sqrt{\lambda}\,\pi = 0$, i.e., $\sqrt{\lambda}\,\pi = n\pi$, or $\sqrt{\lambda} = n$ ($n = 1, 2, 3, \dots$). Thus
+  \[
+    \lambda_n = n^2, \qquad y_n(x) = A_n \sin nx, \qquad n = 1, 2, 3, \dots
+  \]</li></ul>
+<p>Here $A_n$ signifies that the arbitrary constant can differ for different values of $n$.</p>
+<div class="thm-box thm-observation"><strong>Observation (p. 310).</strong> 
+<ol class="note-list"><li>A value of $\lambda$ for which problem (8.2.1)–(8.2.2) has a non-trivial solution is called an <strong>eigen-value</strong>, and the non-trivial solution is called an <strong>eigen-function</strong>. The set of eigen-values is called the <strong>spectrum</strong> of the problem.</li><li>The eigen-values form an increasing sequence of positive numbers that approaches $\infty$.</li><li>The $n$-th function, $\sin nx$, vanishes at the endpoints of $[0, \pi]$ and has exactly $(n - 1)$ zeros in the interior of this interval.</li></ol>
+</div>
+<figure class="note-fig"><img src="/notes/svg/ode-wronskian-eigenvalue-problems-and-assignments-mmc14-msc-sem-i_fig1.svg" alt="Figure 1 in ODE Wronskian Eigenvalue Problems and Assignments" width="372" height="162" loading="lazy" decoding="async"></figure><p> <strong>Figure 1:</strong> First three eigenfunctions $y_n(x) = \sin nx$ of Ex. 8.2.1 on $[0,\pi]$, showing $0$, $1$, and $2$ interior zeros respectively.</p>
+<div class="thm-box"><strong>Example (Example 8.2.2, pp. 310–311).</strong> Find the eigen-values and eigen-functions for $\frac{d^2y}{dx^2} + \lambda y = 0$ satisfying $y(0) = 0$ and $y(1) = 0$.</div>
+<p> <strong>Solution.</strong> Auxiliary equation: $m^2 + \lambda = 0$.</p>
+<ul class="note-list"><li><strong>CASE I ($\lambda = 0$):</strong> $y = c_1 + c_2 x$. From $y(0) = 0, y(1) = 0$, we get $c_1 = 0$ and $c_1 + c_2 = 0$, hence $c_1 = c_2 = 0$ (trivial).</li><li><strong>CASE II ($\lambda &lt; 0$):</strong> $y = c_1 e^{\sqrt{-\lambda}\,x} + c_2 e^{-\sqrt{-\lambda}\,x}$. From $y(0) = 0, y(1) = 0$: $c_1 + c_2 = 0$ and $c_1 e^{\sqrt{-\lambda}} + c_2 e^{-\sqrt{-\lambda}} = 0$, giving $c_1 = c_2 = 0$ (trivial).</li><li><strong>CASE III ($\lambda &gt; 0$):</strong> $y = c_1 \cos\sqrt{\lambda}\,x + c_2 \sin\sqrt{\lambda}\,x$. Applying $y(0) = 0$ and $y(1) = 0$ gives $c_1 = 0$ and $c_2 \sin\sqrt{\lambda} = 0$. For a non-trivial solution, $\sin\sqrt{\lambda} = 0 \implies \sqrt{\lambda} = n\pi$ ($n = 1, 2, 3, \dots$).</li></ul>
+<p>Thus the eigen-values are $\lambda_n = n^2\pi^2$ and the eigen-functions are $y_n(x) = A_n \sin n\pi x$ for $n = 1, 2, 3, \dots$</p>
+<div class="thm-box"><strong>Example (Example 8.2.3, pp. 311–312).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ where $y(0) = 0$ and $\frac{dy}{dx} = 0$ at $x = \pi$.</div>
+<p> <strong>Solution.</strong> Proceeding as in Ex. 8.2.1 and 8.2.2, only the trivial solution $y = 0$ is obtained when $\lambda = 0$ or $\lambda &lt; 0$. For $\lambda &gt; 0$,
+\[
+  y = c_1 \cos\sqrt{\lambda}\,x + c_2 \sin\sqrt{\lambda}\,x.
+\]
+From $y(0) = 0$ we get $c_1 = 0$, so $y = c_2 \sin\sqrt{\lambda}\,x$. Then $\frac{dy}{dx} = 0$ at $x = \pi$ gives $\sqrt{\lambda}\,c_2 \cos\sqrt{\lambda}\,\pi = 0$. For a non-trivial solution ($c_2 \neq 0$), $\cos\sqrt{\lambda}\,\pi = 0$, so $\sqrt{\lambda}\,\pi = (2n - 1)\frac{\pi}{2}$, i.e., $\sqrt{\lambda} = n - \frac{1}{2}$ for $n = 1, 2, 3, \dots$. Thus:
+\[
+  \lambda_n = \left(n - \tfrac{1}{2}\right)^2, \qquad y_n(x) = A_n \sin\!\left(n - \tfrac{1}{2}\right)x, \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.2.4, pp. 312–313 — C.H. 1993).</strong> Find the eigen-values and eigen-functions for $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$) satisfying $y'(0) = 0$ and $y'(1) = 0$ <span class="ed-fix" title="Corrected in transcription">source writes $y_1$ for $y'$</span>.</div>
+<p> <strong>Solution.</strong> Since $\lambda &gt; 0$, $y = c_1 \cos\sqrt{\lambda}\,x + c_2 \sin\sqrt{\lambda}\,x$, so
+\[
+  y'(x) = \sqrt{\lambda}\bigl(-c_1\sin\sqrt{\lambda}\,x + c_2\cos\sqrt{\lambda}\,x\bigr).
+\]
+Applying $y'(0) = 0$ and $y'(1) = 0$ gives $0 = c_2\sqrt{\lambda}$ (so $c_2 = 0$) and $0 = \sqrt{\lambda}(-c_1\sin\sqrt{\lambda})$. For a non-trivial solution, $\sin\sqrt{\lambda} = 0 \implies \sqrt{\lambda} = n\pi$. Therefore,
+\[
+  \lambda_n = n^2\pi^2, \qquad y_n(x) = A_n \cos n\pi x, \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.2.5, p. 313 — C.H. 1995).</strong> Find the eigen-values for $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$) satisfying $y(0) = 0$ and $y(\pi/2) = 0$.</div>
+<p> <strong>Solution.</strong> For $\lambda &gt; 0$, $y = c_1 \cos\sqrt{\lambda}\,x + c_2 \sin\sqrt{\lambda}\,x$. From $y(0) = 0$, $c_1 = 0$, so $y = c_2 \sin\sqrt{\lambda}\,x$. Next, $y(\pi/2) = 0$ gives $c_2 \sin(\sqrt{\lambda}\,\pi/2) = 0$. For a non-trivial solution, $\sqrt{\lambda}\,\pi/2 = n\pi \implies \sqrt{\lambda} = 2n$. Thus the eigen-values are $\lambda_n = 4n^2$ for $n = 1, 2, 3, \dots$ (with corresponding eigen-functions $y_n = A_n \sin 2nx$).</p>
+        </section><section id="8-3-regular-sturm-liouville-problems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">8.3 Regular Sturm–Liouville Problems</span><a class="sec-link" href="#8-3-regular-sturm-liouville-problems" aria-label="Link to this section">#</a></h3>
+          <p>A second-order <strong>Sturm–Liouville problem</strong> is a homogeneous boundary value problem of the form
+$$
+  \frac{d}{dx}\!\left\{p(x)\frac{dy}{dx}\right\} + \{q(x) + \lambda r(x)\}y = 0 \quad \text{or} \quad (py')' + (q + \lambda r)y = 0 \tag{8.3.1}
+$$
+that satisfies the boundary conditions
+$$
+  \alpha_1 y(a) + \beta_1 y'(a) = 0, \qquad \alpha_2 y(b) + \beta_2 y'(b) = 0, \tag{8.3.2}
+$$
+where $p(x), q(x), r(x)$, and $p'(x)$ are real-valued continuous functions on $[a, b]$, and both $p(x)$ and $r(x)$ are positive <span class="ed-fix" title="Corrected in transcription">source prints “are the positive”</span> on $[a, b]$, the constant $\lambda$ being an arbitrary parameter. The real-valued functions $p, q, r$ and real numbers $\alpha_1, \alpha_2, \beta_1, \beta_2$ are independent of $\lambda$; $\alpha_1, \beta_1$ are not both zero, and $\alpha_2, \beta_2$ are not both zero.</p>
+<div class="thm-box"><strong>Example (Example 8.3.1, p. 314).</strong> $\frac{d^2y}{dx^2} + \lambda y = 0$; $y(0) = 0, y(\pi) = 0$. Here $p(x) = 1$, $q(x) = 0$, $r(x) = 1$. On $[0, \pi]$, both $p(x)$ and $r(x)$ are positive and continuous. Hence it is a Sturm–Liouville problem.</div>
+<div class="thm-box"><strong>Example (Example 8.3.2, p. 314).</strong> $(xy')' + (x^2 + 1 + \lambda e^x)y = 0$; $y(1) + 2y'(1) = 0$, $y(2) - 3y'(2) = 0$. Here $p(x) = x$, $q(x) = x^2 + 1$, $r(x) = e^x$. On $[1, 2]$, both $p(x)$ and $r(x)$ are positive and continuous. Hence it is a Sturm–Liouville problem.</div>
+<div class="thm-box"><strong>Example (Example 8.3.3, p. 315).</strong> $\frac{d^2y}{dx^2} + \lambda(1 + x)y = 0$; $y'(0) = 0$, $y(1) + y'(1) = 0$. Here $p(x) = 1$, $q(x) = 0$, $r(x) = 1 + x$. On $[0, 1]$, both $p(x)$ and $r(x)$ are positive and continuous. Hence it is a Sturm–Liouville problem.</div>
+<div class="thm-box"><strong>Example (Example 8.3.4, p. 315).</strong> $\left(\frac{1}{x}y'\right)' + (x + \lambda)y = 0$; $y(0) + 3y'(0) = 0$, $y(2) = 0$. Here $p(x) = \frac{1}{x}$, $q(x) = x$, $r(x) = 1$. Since $p(x)$ is not continuous on $[0, 2]$ (in particular at $x = 0$), this is <strong>not</strong> a (regular) Sturm–Liouville problem.</div>
+        </section><section id="8-4-conversion-to-sturm-liouville-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">8.4 Conversion to Sturm–Liouville Form</span><a class="sec-link" href="#8-4-conversion-to-sturm-liouville-form" aria-label="Link to this section">#</a></h3>
+          <p>A second-order differential equation of the form
+$$
+  P_0(x)\frac{d^2y}{dx^2} + P_1(x)\frac{dy}{dx} + P_2(x)y + \lambda r(x)y = 0 \tag{8.4.1}
+$$
+can be changed to Sturm–Liouville form (where $P_0(x)$ and $r(x)$ are positive in the interval of interest) by multiplying by the integrating factor
+\[
+  I(x) = e^{\int \frac{P_1(x)}{P_0(x)}\,dx}.
+\]
+Then $P_0(x)\frac{d}{dx}\{I(x)y'\} + I(x)P_2(x)y + \lambda I(x)r(x)y = 0$. Dividing by $P_0(x)$ yields
+\[
+  \frac{d}{dx}\bigl\{I(x)y'\bigr\} + \left\{I(x)\frac{P_2(x)}{P_0(x)} + \lambda I(x)\frac{r(x)}{P_0(x)}\right\}y = 0,
+\]
+which is in Sturm–Liouville form. Since $I(x)$ is an exponential and $P_0(x)$ does not vanish, $I(x) &gt; 0$.</p>
+<div class="thm-box"><strong>Example (Example 8.4.1, p. 316).</strong> Convert $\frac{d^2y}{dx^2} + 2x\frac{dy}{dx} + (x + \lambda)y = 0$ into Sturm–Liouville form.</div>
+<p> <strong>Solution.</strong> Here $P_0(x) = 1$, $P_1(x) = 2x$, $P_2(x) = x$, $r(x) = 1$. Thus $I(x) = e^{\int 2x\,dx} = e^{x^2}$. Multiplying through by $e^{x^2}$ gives
+\[
+  e^{x^2}y'' + 2xe^{x^2}y' + xe^{x^2}y + \lambda e^{x^2}y = 0 \implies (e^{x^2}y')' + xe^{x^2}y + \lambda e^{x^2}y = 0,
+\]
+with $p(x) = e^{x^2}$, $q(x) = xe^{x^2}$, $r(x) = e^{x^2}$.</p>
+<div class="thm-box"><strong>Example (Example 8.4.2, pp. 316–318).</strong> Find all eigen-values and eigen-functions of the Sturm–Liouville problem
+\[
+  4(e^{-x}y')' + (1 + \lambda)e^{-x}y = 0, \qquad y(0) = 0,\quad y(1) = 0.
+\]</div>
+<p> <strong>Solution.</strong> Here $p(x) = 4e^{-x}$, $q(x) = e^{-x}$, $r(x) = e^{-x}$ on $[0, 1]$, where $p$ and $r$ are positive; thus it is a regular Sturm–Liouville problem. Expanding gives
+\[
+  4e^{-x}y'' - 4e^{-x}y' + (1 + \lambda)e^{-x}y = 0 \implies 4y'' - 4y' + (1 + \lambda)y = 0.
+\]</p>
+<ul class="note-list"><li><strong>CASE I ($\lambda = 0$):</strong> $(4D^2 - 4D + 1)y = 0 \implies (2m-1)^2 = 0 \implies m = \frac{1}{2}, \frac{1}{2}$. Thus $y = e^{x/2}(c_1 + c_2 x)$. Applying $y(0) = 0$ and $y(1) = 0$ gives $c_1 = c_2 = 0$ (trivial).</li><li><strong>CASE II ($\lambda &lt; 0$):</strong> Write $\lambda = -\mu^2$ ($\mu \neq 0$). Then $4m^2 - 4m + (1 - \mu^2) = 0 \implies m = \frac{1}{2} \pm \frac{\mu}{2}$, so $y = c_1 e^{(\frac{1}{2}+\frac{\mu}{2})x} + c_2 e^{(\frac{1}{2}-\frac{\mu}{2})x}$. Applying $y(0) = 0, y(1) = 0$ gives $c_1 = c_2 = 0$ (trivial).</li><li><strong>CASE III ($\lambda &gt; 0$):</strong> Write $\lambda = \mu^2$ ($\mu \neq 0$). Then $4m^2 - 4m + 1 + \mu^2 = 0 \implies m = \frac{1}{2} \pm i\frac{\mu}{2}$, so
+  \[
+    y = e^{x/2}\left(c_1\cos\frac{\mu x}{2} + c_2\sin\frac{\mu x}{2}\right).
+  \]
+  From $y(0) = 0$, $c_1 = 0$. From $y(1) = 0$, $e^{1/2} c_2 \sin(\mu/2) = 0$. For a non-trivial solution, $\sin(\mu/2) = 0 = \sin n\pi \implies \mu = 2n\pi$.</li></ul>
+<p>Therefore, $\lambda_n = 4n^2\pi^2$ and $y_n(x) = A_n e^{x/2}\sin n\pi x$ for $n = 1, 2, 3, \dots$</p>
+        </section><section id="8-5-reduction-to-cauchy-euler-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">8.5 Reduction to Cauchy–Euler Form</span><a class="sec-link" href="#8-5-reduction-to-cauchy-euler-form" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Example 8.5.1, pp. 318–319 — C.H. 1996, '99, 2001).</strong> Find the eigen-values and eigen-functions of
+\[
+  \frac{d}{dx}\!\left(x\frac{dy}{dx}\right) + \frac{\lambda}{x}y = 0 \quad (\lambda &gt; 0), \qquad y(1) = 0,\quad y(e^\pi) = 0.
+\]</div>
+<p> <strong>Solution.</strong> The equation becomes $x^2 y'' + x y' + \lambda y = 0$. Putting $z = \log x$ (i.e., $x = e^z$) and $D \equiv \frac{d}{dz}$, we obtain
+\[
+  \{D(D-1) + D + \lambda\}y = 0 \implies \frac{d^2y}{dz^2} + \lambda y = 0,
+\]
+with boundary conditions $y(0) = 0$ (at $x=1$) and $y(\pi) = 0$ (at $x=e^\pi$). By Ex. 8.2.1,
+\[
+  \lambda_n = n^2, \qquad y_n(x) = A_n \sin n z = A_n \sin(n\log x), \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.5.2, pp. 319–320 — C.H. 2000).</strong> Find the eigen-values and eigen-functions of
+\[
+  \frac{d}{dx}\!\left(x\frac{dy}{dx}\right) + \frac{\lambda}{x}y = 0 \quad (\lambda &gt; 0), \qquad y'(1) = 0,\quad y'(e^{2\pi}) = 0.
+\]</div>
+<p> <strong>Solution.</strong> As in Example 8.5.1 <span class="ed-fix" title="Corrected in transcription">source prints “example 8.4.3”</span>, putting $z = \log x$ gives $y''_{zz} + \lambda y = 0$, so
+\[
+  y = c_1\cos\bigl(\sqrt{\lambda}\log x\bigr) + c_2\sin\bigl(\sqrt{\lambda}\log x\bigr).
+\]
+Differentiating with respect to $x$,
+\[
+  y'(x) = -\frac{c_1}{x}\sqrt{\lambda}\sin\bigl(\sqrt{\lambda}\log x\bigr) + \frac{c_2}{x}\sqrt{\lambda}\cos\bigl(\sqrt{\lambda}\log x\bigr).
+\]
+From $y'(1) = 0$ we get $c_2 = 0$. From $y'(e^{2\pi}) = 0$ we get $-\frac{c_1}{e^{2\pi}}\sqrt{\lambda}\sin(2\sqrt{\lambda}\pi) = 0$. For a non-trivial solution,
+\[
+  \sin(2\sqrt{\lambda}\pi) = 0 = \sin n\pi \implies \sqrt{\lambda} = \frac{n}{2} \implies \lambda_n = \frac{n^2}{4},
+\]
+and the eigen-functions are $y_n(x) = A_n \cos\!\left(\frac{n}{2}\log x\right)$, $n = 1, 2, 3, \dots$</p>
+        </section><section id="8-6-related-problems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">8.6 Related Problems</span><a class="sec-link" href="#8-6-related-problems" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Example 8.6.1, pp. 320–321).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ satisfying $y'(0) = 0, y'(\pi) = 0$ <span class="ed-fix" title="Corrected in transcription">source writes $y_1$ for $y'$</span>.</div>
+<p> <strong>Solution.</strong></p>
+<ul class="note-list"><li><strong>Case I ($\lambda &lt; 0$):</strong> $y = c_1 e^{\sqrt{-\lambda}\,x} + c_2 e^{-\sqrt{-\lambda}\,x}$, $y' = \sqrt{-\lambda}(c_1 e^{\sqrt{-\lambda}\,x} - c_2 e^{-\sqrt{-\lambda}\,x})$. The conditions give $c_1 - c_2 = 0$ and $c_1 e^{\sqrt{-\lambda}\,\pi} - c_2 e^{-\sqrt{-\lambda}\,\pi} = 0$. Determinant: $-e^{-\sqrt{-\lambda}\,\pi} + e^{\sqrt{-\lambda}\,\pi} = 2\sinh\sqrt{-\lambda}\,\pi = 0$ <span class="ed-fix" title="Corrected in transcription">source prints $\cosh\sqrt{-\lambda}\,\pi = 0$</span>, which has no real positive root for $\sqrt{-\lambda}$; hence $c_1 = c_2 = 0$ (trivial).</li><li><strong>Case II ($\lambda = 0$):</strong> $y = c_1 + c_2 x$, $y' = c_2$. The boundary conditions yield $c_2 = 0$, giving the non-trivial constant eigen-function $y = c_1$ (corresponding to $\lambda_0 = 0$).</li><li><strong>Case III ($\lambda &gt; 0$):</strong> $y = c_1\cos\sqrt{\lambda}\,x + c_2\sin\sqrt{\lambda}\,x$. From $y'(0) = 0$, $c_2 = 0$. From $y'(\pi) = 0$, $-\sqrt{\lambda}\,c_1\sin\sqrt{\lambda}\,\pi = 0 \implies \sqrt{\lambda} = n$. Thus $\lambda_n = n^2$ and $y_n = A_n \cos nx$ for $n = 1, 2, 3, \dots$</li></ul>
+<div class="thm-box"><strong>Example (Example 8.6.2, pp. 321–322).</strong> Find the eigen-values and eigen-functions for $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$) where $y'(0) = 0$ and $y'(c) = 0$.</div>
+<p> <strong>Solution.</strong> For $\lambda &gt; 0$, $y = c_1\cos\sqrt{\lambda}\,x + c_2\sin\sqrt{\lambda}\,x$. Applying $y'(0) = 0$ gives $c_2 = 0$; applying $y'(c) = 0$ gives $c_1\sin\sqrt{\lambda}\,c = 0 \implies \sqrt{\lambda}\,c = n\pi$ ($n \in \mathbb{N}$). Thus
+\[
+  \lambda_n = \frac{n^2\pi^2}{c^2}, \qquad y_n(x) = A_n \cos\frac{n\pi x}{c}, \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.6.3, p. 322 — C.H. 2002).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$) with $y(0) + y'(0) = 0$ and $y(1) + y'(1) = 0$.</div>
+<p> <strong>Solution.</strong> $y = c_1\cos\sqrt{\lambda}\,x + c_2\sin\sqrt{\lambda}\,x$ and $y' = \sqrt{\lambda}(-c_1\sin\sqrt{\lambda}\,x + c_2\cos\sqrt{\lambda}\,x)$.
+From $y(0) + y'(0) = 0$: $c_1 + \sqrt{\lambda}\,c_2 = 0 \implies c_1 = -\sqrt{\lambda}\,c_2$.
+From $y(1) + y'(1) = 0$: $(c_1\cos\sqrt{\lambda} + c_2\sin\sqrt{\lambda}) + \sqrt{\lambda}(-c_1\sin\sqrt{\lambda} + c_2\cos\sqrt{\lambda}) = 0$.
+Substituting $c_1 = -\sqrt{\lambda}\,c_2$ simplifies to $c_2(1 + \lambda)\sin\sqrt{\lambda} = 0$. Since $1 + \lambda \neq 0$ and $c_2 \neq 0$, we obtain $\sin\sqrt{\lambda} = 0 \implies \sqrt{\lambda} = n\pi$, $n = 1, 2, 3, \dots$ <span class="ed-fix" title="Corrected in transcription">source prints $\lambda = 1,2,3,\dots$ instead of $n = 1,2,3,\dots$</span>. Hence
+\[
+  \lambda_n = n^2\pi^2, \qquad y_n(x) = A_n(\sin n\pi x - n\pi\cos n\pi x), \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.6.4, pp. 323–324).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ satisfying $y(0) = 0$ and $y'(l) = 0$.</div>
+<p> <strong>Solution.</strong> Cases I ($\lambda = 0$) and II ($\lambda &lt; 0$) yield only the trivial solution $y = 0$. For Case III ($\lambda &gt; 0$), $y(0) = 0 \implies c_1 = 0$, so $y = c_2\sin\sqrt{\lambda}\,x$. Then $y'(l) = \sqrt{\lambda}\,c_2\cos\sqrt{\lambda}\,l = 0 \implies \sqrt{\lambda}\,l = (2n-1)\frac{\pi}{2}$. Thus
+\[
+  \lambda_n = (2n - 1)^2 \frac{\pi^2}{4l^2}, \qquad y_n(x) = A_n \sin\!\left((2n - 1)\frac{\pi x}{2l}\right), \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.6.5, p. 324).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$) satisfying $y(0) = 0$ and $y(a) = 0$.</div>
+<p> <strong>Solution.</strong> $y(0) = 0 \implies c_1 = 0$; $y(a) = 0 \implies c_2\sin\sqrt{\lambda}\,a = 0 \implies \sqrt{\lambda} = \frac{n\pi}{a}$. Hence
+\[
+  \lambda_n = \frac{n^2\pi^2}{a^2}, \qquad y_n(x) = A_n \sin\frac{n\pi x}{a}, \qquad n = 1, 2, 3, \dots
+\]</p>
+<div class="thm-box"><strong>Example (Example 8.6.6, pp. 324–325).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$) for $0 &lt; x &lt; c$, satisfying $y'(0) = 0$ and $hy(c) + y'(c) = 0$, where $h &gt; 0$ is a constant.</div>
+<p> <strong>Solution.</strong> From $y'(0) = 0$, $c_2 = 0$, so $y = c_1\cos\sqrt{\lambda}\,x$ and $y' = -\sqrt{\lambda}\,c_1\sin\sqrt{\lambda}\,x$. From $hy(c) + y'(c) = 0$,
+\[
+  c_1\bigl(h\cos\sqrt{\lambda}\,c - \sqrt{\lambda}\sin\sqrt{\lambda}\,c\bigr) = 0 \implies h\cos\sqrt{\lambda}\,c = \sqrt{\lambda}\sin\sqrt{\lambda}\,c.
+\]
+Writing $\lambda = \alpha^2$ ($\alpha &gt; 0$), this becomes $\tan(\alpha c) = \frac{h}{\alpha}$. The eigen-values are $\lambda_n = \alpha_n^2$ ($n = 1, 2, 3, \dots$), where $\alpha_n &gt; 0$ are the positive roots of $\tan(\alpha c) = \frac{h}{\alpha}$, and the eigen-functions are $y_n(x) = A_n \cos(\alpha_n x)$.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-wronskian-eigenvalue-problems-and-assignments-mmc14-msc-sem-i_fig2.svg" alt="Figure 2 in ODE Wronskian Eigenvalue Problems and Assignments" width="310" height="272" loading="lazy" decoding="async"></figure><p> <strong>Figure 2:</strong> Positive roots $\alpha_n$ of $\tan(\alpha c) = h/\alpha$ in Ex. 8.6.6 (illustrated for $c = 1, h = 1.6$).</p>
+<div class="thm-box"><strong>Example (Example 8.6.7, pp. 325–326).</strong> Find the eigen-values and eigen-functions of $\frac{d^2y}{dx^2} + 2\frac{dy}{dx} + (1 + \lambda)y = 0$ ($\lambda &gt; 0$) satisfying $y(0) = 0$ and $y'(a) = 0$.</div>
+<p> <strong>Solution.</strong> Auxiliary equation: $m^2 + 2m + 1 + \lambda = 0 \implies m = -1 \pm i\sqrt{\lambda}$. Thus
+\[
+  y = e^{-x}(c_1\cos\sqrt{\lambda}\,x + c_2\sin\sqrt{\lambda}\,x).
+\]
+Applying $y(0) = 0$ gives $c_1 = 0$, so $y = c_2 e^{-x}\sin\sqrt{\lambda}\,x$ and
+\[
+  y'(x) = \sqrt{\lambda}\,c_2 e^{-x}\cos\sqrt{\lambda}\,x - c_2 e^{-x}\sin\sqrt{\lambda}\,x.
+\]
+From $y'(a) = 0$ (since $e^{-a} \neq 0$), $c_2(\sqrt{\lambda}\cos\sqrt{\lambda}\,a - \sin\sqrt{\lambda}\,a) = 0$. For $c_2 \neq 0$, $\tan(\sqrt{\lambda}\,a) = \sqrt{\lambda}$. Writing $\lambda = \alpha^2$ ($\alpha &gt; 0$), the eigen-values are $\lambda_n = \alpha_n^2$ ($n = 1, 2, 3, \dots$), where $\alpha_n &gt; 0$ are the positive roots of $\tan(\alpha a) = \alpha$, and the eigen-functions are $y_n(x) = A_n e^{-x}\sin(\alpha_n x)$.</p>
+<figure class="note-fig"><img src="/notes/svg/ode-wronskian-eigenvalue-problems-and-assignments-mmc14-msc-sem-i_fig3.svg" alt="Figure 3 in ODE Wronskian Eigenvalue Problems and Assignments" width="296" height="309" loading="lazy" decoding="async"></figure><p> <strong>Figure 3:</strong> Positive roots $\alpha_n$ of $\tan(\alpha a) = \alpha$ in Ex. 8.6.7 (illustrated for $a = 1$; first positive root $\alpha_1 \approx 4.493$).</p>
+<h4 class="note-h4">Problem Set: Simple Eigen-Value Problems</h4><p>Transcribed from <code>_PROBLEM SET(EIGENFUNCTIONS).pdf</code> (2 pages: printed pp. 8–9).</p>
+<ol class="note-list"><li>Find the eigen-values $\lambda_n$ and the eigen-functions $y_n(x)$ for the differential equation $\frac{d^2y}{dx^2} + \lambda y = 0$, satisfying the boundary conditions $y(0) = 0, y(\pi) = 0$.</li><li>Find the eigen-values and the eigen-functions for the differential equation $\frac{d^2y}{dx^2} + \lambda y = 0$, satisfying the boundary conditions $y(0) = 0, y(1) = 0$.</li><li>Find the eigen-values and the eigen-functions for the differential equation $\frac{d^2y}{dx^2} + \lambda y = 0$, satisfying the boundary conditions $y(0) = 0, \frac{dy}{dx} = 0$ at $x = \pi$.</li><li>Find the eigen-values and the eigen-functions for the differential equation $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$), satisfying the boundary conditions $y'(0) = 0, y'(1) = 0$ <span class="ed-fix" title="Corrected in transcription">source writes $y_1$ for $y'$</span>.</li><li>Find the eigen-values and the eigen-functions for the differential equation $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$), satisfying the boundary conditions $y(0) = 0, y(\frac{\pi}{2}) = 0$.</li><li>Determine whether the boundary value problem $\frac{d^2y}{dx^2} + \lambda y = 0$; $y(0) = 0, y(\pi) = 0$ is a Sturm–Liouville problem.</li><li>Determine whether the boundary value problem $(xy')' + (x^2 + 1 + \lambda e^x)y = 0$; $y(1) + 2y'(1) = 0$, $y(2) - 3y'(2) = 0$ is a Sturm–Liouville problem.</li><li>Determine whether the boundary value problem $\frac{d^2y}{dx^2} + \lambda(1 + x)y = 0$; $y'(0) = 0$, $y(1) + y'(1) = 0$ is a Sturm–Liouville problem.</li><li>Determine whether the boundary value problem $(\frac{1}{x}y')' + (x + \lambda)y = 0$; $y(0) + 3y'(0) = 0$, $y(2) = 0$ is a Sturm–Liouville problem.</li><li>Convert $\frac{d^2y}{dx^2} + 2x\frac{dy}{dx} + (x + \lambda)y = 0$ <span class="ed-fix" title="Corrected in transcription">source omits the $+$ sign before $(x+\lambda)y$</span> into the form required for a Sturm–Liouville problem.</li><li>Find all the eigen-values and eigen-functions of the Sturm–Liouville problem $4(e^{-x}y')' + (1 + \lambda)e^{-x}y = 0$; $y(0) = 0, y(1) = 0$.</li><li>Find the eigen-values and eigen-functions of $\frac{d}{dx}(x\frac{dy}{dx}) + \frac{\lambda}{x}y = 0$ ($\lambda &gt; 0$) under boundary conditions $y(1) = 0$ and $y(e^\pi) = 0$.</li><li>Find the eigen-values and eigen-functions of $\frac{d}{dx}(x\frac{dy}{dx}) + \frac{\lambda}{x}y = 0$ ($\lambda &gt; 0$) under boundary conditions $y'(1) = 0$ and $y'(e^{2\pi}) = 0$.</li><li>Find the eigen-values and the eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$, satisfying the boundary conditions $y'(0) = 0, y'(\pi) = 0$ <span class="ed-fix" title="Corrected in transcription">source writes $y_1$ for $y'$</span>.</li><li>Find the eigen-values and the eigen-functions for the differential equation $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$), satisfying the boundary conditions $y'(0) = 0, y'(c) = 0$ <span class="ed-fix" title="Corrected in transcription">source writes $y_1$ for $y'$</span>.</li><li>Find the eigen-values and the corresponding <span class="ed-fix" title="Corrected in transcription">source prints “correspoding”</span> eigen-functions of the following boundary problem $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$), with $y(0) + y'(0) = 0$ and $y(1) + y'(1) = 0$.</li><li>Find the eigen-values and the eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$, satisfying the boundary conditions $y(0) = 0$ and $y'(l) = 0$ <span class="ed-fix" title="Corrected in transcription">source prints “0and”</span>.</li><li>Find the eigen-values and the eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$), satisfying the boundary conditions $y(0) = 0$ and $y(a) = 0$.</li><li>Find the eigen-values and the eigen-functions of $\frac{d^2y}{dx^2} + \lambda y = 0$ ($\lambda &gt; 0$), for $0 &lt; x &lt; c$, satisfying the boundary conditions $y'(0) = 0$ and $hy(c) + y'(c) = 0$ where $h$ is a positive constant.</li><li>Find the eigen-values and the eigen-functions of $\frac{d^2y}{dx^2} + 2\frac{dy}{dx} + (1 + \lambda)y = 0$ ($\lambda &gt; 0$), satisfying the boundary conditions $y(0) = 0$ and $y'(a) = 0$.</li></ol>
+<h4 class="note-h4">Handwritten Solutions: Simple Eigenvalue Problems (Q6–Q10)</h4><p>Transcribed from <code>EIGENVALUE PROBLEM SOLUTIONS.pdf</code> (3 handwritten pages). Note: These solutions use the sign convention $-\frac{d}{dx}(p(x)y') + q(x)y = \lambda w(x)y$, so $q(x)$ has the opposite sign compared to Chapter 8's $(py')' + (q + \lambda r)y = 0$.</p>
+<div class="thm-box"><strong>Problem (Q6).</strong> Determine whether the boundary value problem $\frac{d^2y}{dx^2} + \lambda y = 0$, $y(0) = 0, y(\pi) = 0$ ($x \in [0, \pi]$) is a Sturm–Liouville problem.</div>
+<p> <strong>Solution.</strong>
+\[
+  \frac{d^2y}{dx^2} + \lambda y = 0 \implies \frac{d}{dx}(y') = -\lambda y \implies -\frac{d}{dx}(y') = \lambda y.
+\]
+Here $p(x) = 1$, $q(x) = 0$, $w(x) = 1$. This is a regular Sturm–Liouville system with homogeneous Dirichlet <span class="ed-fix" title="Corrected in transcription">source writes “mixed Dirichlet”; $y(0)=0, y(\pi)=0$ are unmixed (separated) Dirichlet</span> boundary conditions.</p>
+<div class="thm-box"><strong>Problem (Q7).</strong> Determine whether the boundary value problem $(xy')' + (x^2 + 1 + \lambda e^x)y = 0$, $y(1) + 2y'(1) = 0$, $y(2) - 3y'(2) = 0$ ($x \in [1, 2]$) is a Sturm–Liouville problem.</div>
+<p> <strong>Solution.</strong>
+\[
+  \frac{d}{dx}(xy') + (x^2 + 1)y = -\lambda e^x y \implies -\frac{d}{dx}(xy') - (x^2 + 1)y = \lambda e^x y.
+\]
+Here $p(x) = x$, $q(x) = -(x^2 + 1)$, $w(x) = e^x$. Hence this is a regular Sturm–Liouville problem with homogeneous mixed (Robin) boundary conditions.</p>
+<div class="thm-box"><strong>Problem (Q8).</strong> Determine whether the boundary value problem $\frac{d^2y}{dx^2} + \lambda(1 + x)y = 0$, $y'(0) = 0$, $y(1) + y'(1) = 0$ ($x \in [0, 1]$) is a Sturm–Liouville problem.</div>
+<p> <strong>Solution.</strong>
+\[
+  \frac{d^2y}{dx^2} + \lambda(1 + x)y = 0 \implies -\frac{d}{dx}(y') = \lambda(1 + x)y.
+\]
+Here $p(x) = 1$, $q(x) = 0$, $w(x) = 1 + x$. Hence this is a (regular) Sturm–Liouville problem with homogeneous mixed boundary conditions.</p>
+<div class="thm-box"><strong>Problem (Q9).</strong> Determine whether the boundary value problem $\left(\frac{1}{x}y'\right)' + (x + \lambda)y = 0$, $y(0) + 3y'(0) = 0$, $y(2) = 0$ ($x \in [0, 2]$) is a Sturm–Liouville problem.</div>
+<p> <strong>Solution.</strong>
+\[
+  \frac{d}{dx}\!\left(\frac{1}{x}y'\right) + xy = -\lambda y \implies -\frac{d}{dx}\!\left(\frac{1}{x}y'\right) - xy = \lambda y.
+\]
+Here $p(x) = \frac{1}{x}$, which is not continuous at $x = 0$, so $p(x)$ is not continuous on $[0, 2]$. Therefore, this is <strong>not</strong> a (regular) Sturm–Liouville problem.</p>
+<div class="thm-box"><strong>Problem (Q10).</strong> Convert $\frac{d^2y}{dx^2} + 2x\frac{dy}{dx} + (x + \lambda)y = 0$ into the form of a Sturm–Liouville problem.</div>
+<p> <strong>Solution.</strong> Compute the integrating factor $e^{\int 2x\,dx} = e^{x^2}$. Multiplying through by $e^{x^2}$ gives
+\[
+  \frac{d}{dx}(e^{x^2}y') = -(x + \lambda)e^{x^2}y \implies -\frac{d}{dx}(e^{x^2}y') - xe^{x^2}y = \lambda e^{x^2}y.
+\]
+This is in Sturm–Liouville form with $p(x) = e^{x^2}$, $q(x) = -xe^{x^2}$, $w(x) = e^{x^2}$.</p>
+<h4 class="note-h4">Assignment–I: M.A./M.Sc. Examination 2022 (ODE-I)</h4><p>Transcribed from <code>ASSIGNMENT 1.pdf</code> (8 pages). Header: <em>Semester-I, Mathematics (Ordinary Differential Equations-I), Time: Three Hours, Full Marks: 80.</em></p>
+        </section><section id="existence-and-uniqueness" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Existence and Uniqueness</span><a class="sec-link" href="#existence-and-uniqueness" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>State Existence and Uniqueness Theorem.</li><li>Discuss the existence and uniqueness of the solution for the following systems:
+  
+
+<ol class="note-list"><li>$y' = xy - \sin(y), \quad y(0) = 2$.</li><li>$y' = 1 + y^2, \quad y(0) = 0$.</li><li>$y' = x|y|, \quad y(1) = 0$.</li><li>$y' = y^{1/3} + x, \quad y(1) = 0$.</li><li>$y' = \frac{2y}{x}, \quad y(x_0) = y_0$.</li></ol></li><li>State Peano's Theorem for existence of first order IVP. Is the condition necessary? Justify your answer with a suitable example.   [10]</li><li>State Picard's Theorem for uniqueness of solutions of an IVP. Is the condition necessary? Justify your answer with a suitable example.</li><li>Explain Lipschitz criteria for uniqueness of solutions of an IVP. Is the condition necessary? Justify your answer with a suitable example.</li><li>State Picard's Theorem and Lipschitz <span class="ed-fix" title="Corrected in transcription">source prints “Lipchitz”</span> Condition for first order IVP. Which one is stronger? Justify your answer with a suitable example.</li><li>With a suitable example show that Lipschitz <span class="ed-fix" title="Corrected in transcription">source prints “Lipchitz”</span> Criteria is a weaker concept than Picard's Condition for uniqueness of solutions of a first order IVP.</li><li>Convert the following IVP into an Integral equation:
+  
+
+<ol class="note-list"><li>$y'' - y'\sin(x) + e^x y = x$ and the initial conditions $y(0) = 1, y'(0) = -1$.</li><li>$y''' - 2xy = 0, \quad y(0) = 1/2, \quad y'(0) = y''(0) = 1$.</li><li>$y'' + \lambda xy = f(x), \quad y(0) = 1, \quad y'(0) = 0$.</li><li>$y''(x) - 3y'(x) + 2y(x) = 4\sin(x), \quad y(0) = 1, \quad y'(0) = -2$.</li></ol></li><li>Explain Picard Iteration method for a first order IVP.</li><li>Apply Picard Iteration method to find first three approximations of the following IVP:
+  
+
+<ol class="note-list"><li>$y' = 2x(1 - y), \quad y(0) = 2$. Using Induction show that the solution tends to a unique solution.</li><li>$x' = \cos(x), \quad x(0) = 0$.</li><li>$y' = x + y^2, \quad y(0) = 0$.</li></ol></li><li>Find the maximal interval of existence for the unique solution of the following systems:
+  
+
+<ol class="note-list"><li>$x'(t) = x^2 + \cos^2(t), \; t &gt; 0, \; x(0) = 0$.</li><li>$x' = x^2, \; x(0) = 1$.</li></ol></li><li>State the condition for existence of unique solution of an $n$-th order linear O.D.E.</li><li>Show that the given IVP has a unique solution:
+  \[
+    (x^2 - x - 6)\frac{d^2y}{dx^2} + (x^2 + 4)\frac{dy}{dx} + \frac{1}{2x + 3}y = e^{-x}, \qquad y(2) = 0,\; y'(2) = 4.
+  \]</li><li>What is meant by Maximal and Global solution?</li><li>Under which condition does the given system have Global or Maximal solution: $x' = -2tx^2$ on $\mathbb{R}$.</li><li>What is meant by Interval of Definition for the solution of an IVP?</li><li>Find the Interval of Definition for the solution of the following IVP:
+  
+
+<ol class="note-list"><li>$\frac{d^3x}{dt^3} + \frac{1}{t^2 - 4}x = \cos(t), \quad x(1) = 3, x'(1) = 0, x''(1) = 0$.</li><li>$\frac{d^4y}{dt^4} + \frac{1}{t - 4}\frac{dy}{dt} = \frac{e^t}{2 + t}, \quad y(0) = y'(0) = y''(0) = y'''(0) = 0$.</li><li>$\frac{d^4y}{dt^4} + \frac{1}{t - 4}\frac{dy}{dt} = \frac{e^t}{2 + t}, \quad y(6) = y'(6) = y''(6) = y'''(6) = 0$.</li></ol></li><li>Apply Picard's Method to solve the following initial value problem up to third approximation of the solution: $\frac{dy}{dx} = 2y - 2x^2 - 3$ given that $y = 2$ when $x = 0$.</li><li>Use Picard's Method to obtain a solution of the differential equation $\frac{dy}{dx} = x^2 - y, y(0) = 0$. Find at least the fourth approximation to the solution <span class="ed-fix" title="Corrected in transcription">source prints “to each solution”</span>.</li><li>Apply Picard's Method to find the solution of the problem $\frac{dy}{dx} = y - x, y(0) = 2$. Show that the iterative solution approaches the exact solution.</li><li>Find the third approximation of the solution of the equation $\frac{dy}{dx} = z$, $\frac{dz}{dx} = x^3(y + z)$ by Picard's Method where $y = 1, z = \frac{1}{2}$ when $x = 0$.</li><li>Find the third approximation of the initial value problem $\frac{d^2y}{dx^2} = xy + 1$, where $(y)_0 = 1$ and $(dy/dx)_0 = 0$.</li><li>Show that the initial value problem $\left|\frac{dy}{dx}\right| + |y| = 0, y(0) = 1$ has no solution.</li><li>Show that the initial value problem $\frac{dy}{dx} = x, y(0) = 1$ has only one solution.</li><li>Show that the initial value problem $\frac{dy}{dx} = (y - 1)/x, y(0) = 1$ has infinite solutions.</li><li>Illustrate by an example that a continuous function may not satisfy a Lipschitz condition on a rectangle.</li><li>For the initial value problem $\frac{dy}{dx} = e^y, y(0) = 0$, find the largest interval $|x| \le a$ in which Picard's Theorem guarantees existence of a unique solution.</li><li>Show that $f(x, y) = xy^2$ satisfies the Lipschitz condition on the rectangle $R : |x| \le 1, |y| \le 1$ but does not satisfy a Lipschitz condition on the strip $S : |x| \le 1, |y| &lt; \infty$.</li><li>If $S$ is defined by the rectangle $|x| \le a, |y| \le b$, show that the function $f(x, y) = x^2 + y^2$ satisfies the Lipschitz condition. Find the Lipschitz constant.</li><li>Show that for the problem $\frac{dy}{dx} = y, y(0) = 1$, the constant $a$ in Picard's theorem must be smaller than unity.</li><li><ol class="note-list"><li>Give an example to show that there exist functions which do not satisfy the Lipschitz condition.</li><li>Give an example to show that the existence of partial derivative of $f(x, y)$ is not necessary for $f(x, y)$ to be a Lipschitz function.</li></ol></li><li>If $S$ is defined by the rectangle $|x| \le a, |y| \le b$, show that the function $f(x, y) = x\sin(y) + y\cos(x)$ satisfies the Lipschitz condition. Find the Lipschitz constant.</li><li>Show that the function $f(x, y) = y^{2/3}$ does not satisfy the Lipschitz condition on the rectangle $R : |x| \le 1, |y| \le 1$.</li><li>Show that the function $f(x, y) = 4x^2 + y^2$ on $R : |x| \le 1, |y| \le 1$ satisfies the Lipschitz condition.</li><li>For the initial value problem $\frac{dy}{dx} = y^2 + \cos^2(x), y(0) = 0$, determine the interval of existence of its solution given that $R$ is the rectangle containing origin.</li><li>Consider the initial value problem $\frac{dy}{dx} = y^2, y(0) = 2$. Let $R$ be the rectangle $R : \{(x, y) : |x| \le a, |y - 2| \le b, a &gt; 0, b &gt; 0\}$. Find the largest interval of existence of its solution. By explicitly solving the given initial value problem, show that there exists an interval of existence which is larger than that obtained by the application of Picard's Method.</li><li>Picard's theorem assumes Lipschitz condition. Can we drop this condition? If answer is no, give an example to illustrate this point.</li></ol>
+        </section><section id="wronskian-related-problems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Wronskian Related Problems</span><a class="sec-link" href="#wronskian-related-problems" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>What is a Wronskian <span class="ed-fix" title="Corrected in transcription">source prints “a Wronskians”</span>? State Abel's Theorem. Hence show that the Wronskian is either zero everywhere or zero nowhere.</li><li>When is a set of solutions said to be Fundamental? What do you mean by a Natural Fundamental Set of Solutions?</li><li>Find the Natural Fundamental set of solutions of the following Differential Equations:
+  
+
+<ol class="note-list"><li>$y'' - y' - 2y = 0$, with initial time $0$.</li><li>$y'' + 4y = 0$, with initial time $0$.</li><li>$(1 + t^2)y'' - 2ty' + 2y = 0$, with initial time $1$.</li><li>$y''' - 6y'' + 5y' + 12y = 0$, with initial time $0$.</li></ol></li><li>When is a set of functions said to be Linearly Dependent and Linearly Independent? Explain both cases with suitable examples.</li><li>With a suitable example show that a set of Linearly Independent functions can have a Wronskian that is zero everywhere.</li><li>Find a particular solution of each of the following equations:
+  
+
+<ol class="note-list"><li>$y'' + y = \operatorname{cosec}(x)$.</li><li>$y'' + 4y = \tan(2x)$.</li><li>$y'' + 2y' + 5y = e^{-x}\sec(2x)$.</li><li>$y'' - 2y' - 3y = 64xe^{-x}$.</li><li>$y'' + 2y' + y = e^{-x}\log(x)$.</li></ol></li><li>When is a set of functions of a Linear space called a basis for the Linear space? Find the General solution of $(x^2 - 1)y'' - 2xy' + 2y = (x^2 - 1)^2$, given that $y = x$ is a solution of the corresponding homogeneous equation.</li><li>If $A$ is a $2 \times 2$ matrix, then what is the General solution of the system $\dot{\vec{x}} = A\vec{x}$, whose eigen values are: (a) real and equal, (b) real and distinct, (c) complex conjugate.</li></ol>
+<p> <em>Homogeneous Linear Systems (numbered 1–2 in source):</em></p>
+<ol class="note-list"><li>Find the General solution of the following linear homogeneous system using eigen value–eigen vector method:
+  
+
+<ol class="note-list"><li>$\dot{x} = 6x - 3y,\; \dot{y} = 2x + y$.</li><li>$\dot{x} = 4x - y,\; \dot{y} = x + 2y$.</li><li>$\dot{x} = 5x + 4y,\; \dot{y} = x + 2y$.</li><li>$\dot{x} = 4x - 2y,\; \dot{y} = 5x + 2y$.</li></ol></li><li>Find the solution of the system $\dot{x} = x - 5y$, $\dot{y} = x - 3y$ satisfying the initial condition $x(0) = 1, y(0) = 1$. Describe the behaviour of the solution as $t \to \infty$.</li></ol>
+        </section><section id="fundamental-matrix-related-problems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.11</span> <span class="sec-title">Fundamental Matrix Related Problems</span><a class="sec-link" href="#fundamental-matrix-related-problems" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>What do you mean by a Matrix Exponential Function? State 8 properties of the Matrix Exponential Function.</li><li>If $N$ be a nilpotent matrix of order $k$, then show that $e^{Nt}$ is a series containing finite terms only. Under which condition can we write $e^{A+B} = e^A e^B$?</li><li>What do you mean by a Fundamental Set of solutions of a linear homogeneous system $\dot{\vec{x}} = A\vec{x}$? Define Fundamental Matrix of the system $\dot{\vec{x}} = A\vec{x}$.</li><li>Find the Fundamental Matrix of the system $\dot{\vec{x}} = A\vec{x}$, where $A = \begin{bmatrix} 1 &amp; -2 \\ -3 &amp; 2 \end{bmatrix}$. Hence find its solution.</li><li>How do you express the solution of a system of linear equations with initial condition in terms of Fundamental Matrix? Give an example.</li><li>Show that $e^{At} = \Phi(t)\Phi^{-1}(0)$, where $e^{At}$ is the Matrix Exponential Function of the system $\dot{\vec{x}} = A\vec{x}$ and $\Phi$ is the Fundamental Matrix of the system.</li><li>Is $\Phi(t) = \begin{bmatrix} 2e^t &amp; -e^{-3t} \\ -4e^t &amp; 2e^{-3t} \end{bmatrix}$ a Fundamental Matrix for the system $\dot{\vec{x}} = A\vec{x}$? Find $e^{At}$ for the system $\dot{\vec{x}} = A\vec{x}$, where $A = \begin{bmatrix} 1 &amp; 1 \\ 4 &amp; 1 \end{bmatrix}$. <span class="ed-fix" title="Corrected in transcription">Source phrasing: “Does $\Phi(t) = \dots$ is a Fundamental Matrix”.</span></li><li>Show that the coefficient matrix $A$ can be expressed in terms of the Fundamental Matrix $\Phi(t)$ of the system $\dot{\vec{x}} = A\vec{x}$.</li><li>Is $\Phi(t) = \begin{bmatrix} e^{2t} &amp; e^{4t} \\ -e^{2t} &amp; e^{4t} \end{bmatrix}$ a Fundamental Matrix for the system $\dot{\vec{x}} = A\vec{x}$? If so, then find the matrix $A$. Also find the solution of the system.</li><li>Find the solution of the non-homogeneous system $\dot{x} = x + y + t$, $\dot{y} = -y + 1$ with the initial conditions $x(0) = 1, y(0) = 0$, using Fundamental Matrix. <em>(Solved in Section <span class="eqref">imp prob</span></em>.)</li><li>Find the unique solution $\phi$ of the differential equation $\dot{\vec{x}} = A\vec{x}$, where
+  \[
+    A = \begin{bmatrix} 7 &amp; -1 &amp; 6 \\ -10 &amp; 4 &amp; -12 \\ -2 &amp; 1 &amp; -1 \end{bmatrix}, \quad
+    \vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix},
+  \]
+  that satisfies the initial condition $\phi(0) = \vec{x}_0$, where $\vec{x}_0 = \begin{bmatrix} -1 \\ 4 \\ 2 \end{bmatrix}$.</li></ol>
+        </section><section id="adjoint-differential-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.12</span> <span class="sec-title">Adjoint Differential Equations</span><a class="sec-link" href="#adjoint-differential-equations" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>Consider a second-order homogeneous linear differential equation and write its adjoint equation. When is a differential equation called self-adjoint? Find the necessary and sufficient condition that a second-order linear differential equation $a_0(t)\frac{d^2x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0$ be self-adjoint.</li><li>Suppose the second-order equation $a_0(t)\frac{d^2x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0$ is self-adjoint. Then show that the equation can be written in the form $\frac{d}{dt}\bigl[a_0(t)\frac{dx}{dt}\bigr] + a_2(t)x = 0$.</li><li>Show that the second-order homogeneous differential equation $a_0(t)\frac{d^2x}{dt^2} + a_1(t)\frac{dx}{dt} + a_2(t)x = 0$, where the coefficients $a_0, a_1, a_2$ are continuous on $a \le t \le b$ and $a_0(t) \neq 0$ on $a \le t \le b$, can be reduced <span class="ed-fix" title="Corrected in transcription">source prints “reduce”</span> to self-adjoint form by multiplying throughout by the factor $\frac{1}{a_0(t)}\exp\!\left[\int \frac{a_1(t)}{a_0(t)}\,dt\right]$.</li><li>Let $f$ be a solution of $\frac{d}{dt}\bigl[P(t)\frac{dx}{dt}\bigr] + Q(t)x = 0$, having first derivative $f'$ on $a \le t \le b$. Suppose $f$ has an infinite number of zeros on $a \le t \le b$. Then show that $f(t) = 0$ for all $t$ on $a \le t \le b$.</li><li>Let $f$ and $g$ be any two solutions of $\frac{d}{dt}\bigl[P(t)\frac{dx}{dt}\bigr] + Q(t)x = 0$ on the interval $a \le t \le b$. Then show that for all $t$ on $a \le t \le b$, $P(t)[f(t)g'(t) - f'(t)g(t)] = k$, where $k$ is a constant.</li><li>Let $f$ and $g$ be two solutions of $\frac{d}{dt}\bigl[P(t)\frac{dx}{dt}\bigr] + Q(t)x = 0$ such that $f$ and $g$ have a common zero on $a \le t \le b$. Then show that $f$ and $g$ are linearly dependent on $a \le t \le b$.</li><li>Let $f$ and $g$ be non-trivial linearly dependent solutions of the equation $\frac{d}{dt}\bigl[P(t)\frac{dx}{dt}\bigr] + Q(t)x = 0$ on $a \le t \le b$, and suppose $f(t_0) = 0$, where $a \le t_0 \le b$. Then show that $g(t_0) = 0$.</li><li>Obtain the adjoint equation of the following differential equations:
+  
+
+<ol class="note-list"><li>$(1 + x^2)\frac{d^2u}{dx^2} + x\frac{du}{dx} - 4u = 0$.</li><li>$x^3 y'' + 6xy' - y = 0$.</li></ol></li><li>Reduce the following equations to self-adjoint form:
+  
+
+<ol class="note-list"><li>$(1 - x^2)y'' - xy' + \lambda y = 0$.</li><li>$y'' + \frac{1}{x}y' + \left(1 - \frac{n^2}{x^2}\right)y = 0$.</li></ol></li><li>State and prove Sturm Separation Theorem.</li><li>State and prove Sturm's Comparison Theorem.</li><li>How do you estimate the distance between two successive zeros of a self-adjoint equation? Hence estimate the distance between two successive zeros of the equation $x'' + 2t^2 x' + t(2t^3 + 3)x = 0$ on the interval $[1, 2]$.</li><li>Transform Bessel's equation of order $n$ into the form $x'' + p(t)x = 0$. Show that if $0 \le n \le 1/2$ the distance between two successive zeros of $x(t)$ is less than $\pi$ and tends to $\pi$ when the number of oscillating solutions increases.</li></ol>
+        </section><section id="fixed-points-phase-portrait-stability" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.13</span> <span class="sec-title">Fixed Points, Phase Portrait, Stability</span><a class="sec-link" href="#fixed-points-phase-portrait-stability" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>What is an Autonomous System? Give an example of an Autonomous system. How do you linearise a non-linear Autonomous system?</li><li>Define the Fixed point of an Autonomous system. Classify the fixed points depending on eigen values of the coefficient matrix associated with the linear system $\dot{\vec{x}} = A\vec{x}$.</li><li><ol class="note-list"><li>Find the value(s) of $k \in \mathbb{R}$ such that the zero equilibrium will be a stable focus for the system $\dot{x} = y$, $\dot{y} = -x + ky$.</li><li>Determine the nature and stability property of the equilibrium point of the system $\dot{x} = x$, $\dot{y} = ky$ for $k &gt; 0$ and $k &lt; 0$.</li></ol></li><li><ol class="note-list"><li>Locate the critical point and find its nature for the system $\dot{x} = x + y$, $\dot{y} = x - y + 1$. Also find the phase path of the system.</li><li>Indicate the nature and stability of the fixed point of the linear system $\dot{x} = 10x - y$, $\dot{y} = 25x + 2y$.</li><li>Find the nature and stability of the fixed points of $\dot{x} = -ax + y$, $\dot{y} = -x - ay$, for different values of the parameter $a$.</li></ol></li><li><ol class="note-list"><li>Draw the phase diagrams for the linear harmonic undamped oscillators represented by:
+    
+
+<ol class="note-list"><li>$\ddot{x} + \omega^2 x = 0$</li><li>$\ddot{x} - \omega^2 x = 0$</li></ol></li><li>Show that the equilibrium point is a stable focus for the damped linear pendulum $\ddot{x} + \dot{x} + x = 0$. Draw the phase diagram of the system.</li></ol></li></ol>
+<figure class="note-fig"><img src="/notes/svg/ode-wronskian-eigenvalue-problems-and-assignments-mmc14-msc-sem-i_fig4.svg" alt="Figure 4 in ODE Wronskian Eigenvalue Problems and Assignments" width="172" height="177" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/ode-wronskian-eigenvalue-problems-and-assignments-mmc14-msc-sem-i_fig5.svg" alt="Figure 5 in ODE Wronskian Eigenvalue Problems and Assignments" width="172" height="177" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/ode-wronskian-eigenvalue-problems-and-assignments-mmc14-msc-sem-i_fig6.svg" alt="Figure 6 in ODE Wronskian Eigenvalue Problems and Assignments" width="183" height="175" loading="lazy" decoding="async"></figure><p> <strong>Figures 4–6:</strong> Illustrative phase portraits corresponding to Assignment–I, Fixed Points Q5 (drawn for $\omega = 1$).</p>
+        </section><section id="s-l-problem-green-s-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.14</span> <span class="sec-title">S–L Problem, Green's Function</span><a class="sec-link" href="#s-l-problem-green-s-function" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>Define a Sturm–Liouville Problem. Under which condition is a Sturm–Liouville problem called Regular and Singular? Find the non-trivial solutions of the Sturm–Liouville problem $\frac{d^2y}{dx^2} + \lambda y = 0$, $y(0) = 0, y(\pi) = 0$.</li><li><ol class="note-list"><li>What do you mean by Orthogonality of functions?</li><li>For the equation $y'' + \lambda y = 0$, find the eigen values and eigen functions which satisfy <span class="ed-fix" title="Corrected in transcription">source prints “which satisfying”</span> the condition $y(0) = 0, y(2\pi) = 0$. Also verify that these eigen functions corresponding to different eigen values are Orthogonal in $[0, 2\pi]$.</li></ol></li><li>Define Green's Function. State and explain the relation between Green's Function and Dirac delta function. Write down the condition that a Green's function satisfies <span class="ed-fix" title="Corrected in transcription">source prints “satisfied”</span> when it produces the solution of a non-homogeneous BVP.</li><li>How do you construct Green's function using Direct integration method?</li><li>Solve by constructing Green's function: $\frac{d^2y}{dx^2} - y = -1$, $0 &lt; x &lt; 1$, $y(0) = 0, y(1) = 0$.</li><li>Solve the following BVP using Green's function:
+  
+
+<ol class="note-list"><li>$\frac{d^2y}{dx^2} + y = x$, $y(0) = 0 = y(\pi/2)$.</li><li>$y''(x) = f(x)$, $y(0) = 0 = y(1)$.</li></ol></li><li><ol class="note-list"><li>Find the Green's function of the BVP $y'' = 0$, $y(0) = 0 = y(1)$.</li><li>Solve the following BVP by constructing Green's function: $y''(x) + f(x) = 0$, $y(0) = 0$, $y(1) + y'(1) = 0$.</li></ol></li></ol>
+<h4 class="note-h4">An Important Problem: Non-homogeneous Linear System</h4><p>Transcribed from <code>AN IMPORTANT PROBLEM_.jpg</code> (textbook pp. 73–74, Chapter 2: Linear Systems).</p>
+<p>Hence the general solution of the non-homogeneous system (2.17) subject to $\vec{x}(0) = \vec{x}_0$ is given by
+$$
+  \vec{x}(t) = \Phi(t)\Phi^{-1}(0)\vec{x}_0 + \Phi(t)\int_{0}^{t} \Phi^{-1}(\alpha)\vec{b}(\alpha)\,d\alpha. \tag{2.22}
+$$</p>
+<div class="thm-box"><strong>Example (Example 2.20, pp. 73–74).</strong> Find the solution of the non-homogeneous system $\dot{x} = x + y + t$, $\dot{y} = -y + 1$ with the initial conditions $x(0) = 1, y(0) = 0$.</div>
+<p> <strong>Solution.</strong> In matrix notation, the system takes the form $\dot{\vec{x}}(t) = A\vec{x}(t) + \vec{b}(t)$, where
+\[
+  A = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; -1 \end{pmatrix} \qquad \text{and} \qquad \vec{b}(t) = \begin{pmatrix} t \\ 1 \end{pmatrix}.
+\]
+The initial conditions become $\vec{x}(0) = \vec{x}_0$, where $\vec{x}_0 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$. Matrix $A$ has eigenvalues $\lambda_1 = 1$, $\lambda_2 = -1$ with corresponding eigenvectors $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ -2 \end{pmatrix}$. Therefore,
+\[
+  \Phi(t) = \begin{pmatrix} e^t &amp; e^{-t} \\ 0 &amp; -2e^{-t} \end{pmatrix}.
+\]
+This gives
+\[
+  \Phi^{-1}(t) = \frac{1}{2}\begin{pmatrix} 2e^{-t} &amp; e^{-t} \\ 0 &amp; -e^t \end{pmatrix}, \qquad
+  \Phi(0) = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; -2 \end{pmatrix}, \qquad
+  \Phi^{-1}(0) = \frac{1}{2}\begin{pmatrix} 2 &amp; 1 \\ 0 &amp; -1 \end{pmatrix}.
+\]
+Therefore, the required solution is
+$$\begin{aligned}
+  \vec{x}(t) &amp;= \Phi(t)\Phi^{-1}(0)\vec{x}_0 + \Phi(t)\int_{0}^{t} \Phi^{-1}(\alpha)\vec{b}(\alpha)\,d\alpha \\
+  &amp;= \frac{1}{2}\Phi(t)\left\{ \begin{pmatrix} 2 &amp; 1 \\ 0 &amp; -1 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix}
+     + \int_{0}^{t} \begin{pmatrix} 2e^{-\alpha} &amp; e^{-\alpha} \\ 0 &amp; -e^{\alpha} \end{pmatrix}\begin{pmatrix} \alpha \\ 1 \end{pmatrix} d\alpha \right\} \\
+  &amp;= \frac{1}{2}\Phi(t)\left\{ \begin{pmatrix} 2 \\ 0 \end{pmatrix}
+     + \begin{pmatrix} 3 - (2t + 3)e^{-t} \\ 1 - e^t \end{pmatrix} \right\} \\
+  &amp;= \frac{1}{2}\begin{pmatrix} e^t &amp; e^{-t} \\ 0 &amp; -2e^{-t} \end{pmatrix}
+     \begin{pmatrix} 5 - (2t + 3)e^{-t} \\ 1 - e^t \end{pmatrix}
+   = \frac{1}{2}\begin{pmatrix} 5e^t - 2t - 4 + e^{-t} \\ 2 - 2e^{-t} \end{pmatrix}.
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">The scanned image prints $2 - 2e^{-2t}$ in the bottom entry of the final vector. Since $-2e^{-t}(1 - e^t) = 2 - 2e^{-t}$, the corrected solution is $y(t) = 1 - e^{-t}$, which satisfies $\dot{y} = -y + 1$ and $y(0) = 0$.</span></p>
+<div class="thm-box"><strong>Example (Example 2.21, p. 74 — statement visible; solution cut off in scan).</strong> Prove that the flow evolution operator $\phi_t(\vec{x}) = e^{At}\vec{x}$ satisfies the following properties:
+
+
+<ol class="note-list"><li>$\phi_0(\vec{x}) = \vec{x}$,</li><li>$\phi_{-t} \circ \phi_t(\vec{x}) = \vec{x}$,</li><li>$\phi_t \circ \phi_s(\vec{x}) = \phi_{t+s}(\vec{x})$</li></ol>
+
+
+for all $s, t \in \mathbb{R}$ and $\vec{x} \in \mathbb{R}^n$. Is $\phi_t \circ \phi_s = \phi_s \circ \phi_t$?</div>
+        </section>

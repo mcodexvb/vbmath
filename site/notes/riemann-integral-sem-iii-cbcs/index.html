@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Riemann Integral · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Riemann Integral: typed notes for Visva-Bharati B.Sc. CBCS · Semester III, with maths and figures. Covers Riemann Integral, Norm of a Partition, Properties of Riemann Integrable Functions.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/riemann-integral-sem-iii-cbcs/">
+<meta property="og:title" content="Riemann Integral · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Riemann Integral: typed notes for Visva-Bharati B.Sc. CBCS · Semester III, with maths and figures. Covers Riemann Integral, Norm of a Partition, Properties of Riemann Integrable Functions.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/riemann-integral-sem-iii-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riemann Integral · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Riemann Integral", "url": "https://vbmath.pages.dev/notes/riemann-integral-sem-iii-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Real analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="riemann-integral-sem-iii-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=3">B.Sc. CBCS · Semester III</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(3)</span></summary><ol><li class="toc-l2"><a href="#riemann-integral"><span class="toc-num">1</span><span>Riemann Integral</span></a></li><li class="toc-l3"><a href="#norm-of-a-partition"><span class="toc-num">1.1</span><span>Norm of a Partition</span></a></li><li class="toc-l2"><a href="#properties-of-riemann-integrable-functions"><span class="toc-num">2</span><span>Properties of Riemann Integrable Functions</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester III · Real analysis</div>
+<h1>Riemann Integral</h1>
+<p class="note-meta">3 sections · about 41 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1IAJumFPSm5hiaoYugl6wvtjdaVpM7h9L/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=3#nep.mjma05.u1">MJMA05 (Unit I) · Analysis III (Continuity, Series, Riemann Integral, BV, Improper Integrals)</a></div></div>
+</header>
+<div class="note-body">
+<section id="riemann-integral" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Riemann Integral</span><a class="sec-link" href="#riemann-integral" aria-label="Link to this section">#</a></h2>
+          <p>Let $[a,b]$ be a closed and bounded interval and $f : [a,b] \to \mathbb{R}$ be a bounded function on $[a,b]$. Let $P = \{a = x_0, x_1, \dots, x_{n-1}, x_n = b\}$ be a partition of $[a,b]$. Then $f$ is bounded on $[x_{r-1}, x_r]$, for $r = 1, 2, \dots, n$.</p>
+<p>Let
+\[
+M_r = \sup_{x \in [x_{r-1}, x_r]} f(x), \qquad m_r = \inf_{x \in [x_{r-1}, x_r]} f(x),
+\]
+\[
+M = \sup_{x \in [a,b]} f(x), \qquad m = \inf_{x \in [a,b]} f(x).
+\]
+Then
+$$
+m \le m_r \le M_r \le M. \tag{1}
+$$</p>
+<p>The sum
+\[
+M_1(x_1 - x_0) + M_2(x_2 - x_1) + \dots + M_n(x_n - x_{n-1})
+\]
+is called the <em>upper Darboux sum</em> or the <em>upper sum</em> of $f$ corresponding to the partition $P$ and is denoted by $U(P, f)$.</p>
+<p>The sum
+\[
+m_1(x_1 - x_0) + m_2(x_2 - x_1) + \dots + m_n(x_n - x_{n-1})
+\]
+is called the <em>lower Darboux sum</em> or the <em>lower sum</em> of $f$ corresponding to the partition $P$ and is denoted by $L(P, f)$.</p>
+<p>From $(1)$,
+\[
+m(x_r - x_{r-1}) \le m_r(x_r - x_{r-1}) \le M_r(x_r - x_{r-1}) \le M(x_r - x_{r-1}) \quad \text{for } r = 1, \dots, n.
+\]
+Therefore,
+\[
+m \sum_{r=1}^{n} (x_r - x_{r-1}) \le \sum_{r=1}^{n} m_r(x_r - x_{r-1}) \le \sum_{r=1}^{n} M_r(x_r - x_{r-1}) \le M \sum_{r=1}^{n} (x_r - x_{r-1}),
+\]</p>
+<p>i.e.,
+$$
+m(b-a) \le L(P, f) \le U(P, f) \le M(b-a). \tag{2}
+$$</p>
+<p>Now consider the sets $\{L(P, f) : P \in \mathcal{P}[a,b]\}$ and $\{U(P, f) : P \in \mathcal{P}[a,b]\}$. Then these two sets are bounded since $M(b-a)$ is an upper bound and $m(b-a)$ is a lower bound.</p>
+<p>The supremum of the set $\{L(P, f) : P \in \mathcal{P}[a,b]\}$ is called the <em>lower integral</em> of $f$ on $[a,b]$ and is denoted by $\underline{\int_{a}^{b}} f(x)\,dx$, or by $\underline{\int_{a}^{b}} f\,dx$.</p>
+<p>The infimum of the set $\{U(P, f) : P \in \mathcal{P}[a,b]\}$ is called the <em>upper integral</em> of $f$ on $[a,b]$ and is denoted by $\overline{\int_{a}^{b}} f(x)\,dx$, or by $\overline{\int_{a}^{b}} f\,dx$.</p>
+<p>$f$ is said to be <em>Riemann integrable</em> on $[a,b]$ if
+\[
+\underline{\int_{a}^{b}} f\,dx = \overline{\int_{a}^{b}} f\,dx.
+\]
+The common value $\underline{\int_{a}^{b}} f\,dx$ or $\overline{\int_{a}^{b}} f\,dx$ is called the <em>Riemann integral</em> of $f$ on $[a,b]$ and it is denoted by $\int_{a}^{b} f\,dx$.</p>
+<p>In addition we define,
+\[
+\int_{a}^{a} f\,dx = 0 \qquad \text{and} \qquad \int_{a}^{b} f\,dx = \int_{b}^{a} f\,dx.
+\]
+<span class="ednote">[Ed.: Missing minus sign in the original handwritten notes: by standard convention $\int_{a}^{b} f\,dx = -\int_{b}^{a} f\,dx$.]</span></p>
+<div class="thm-box"><strong>Note.</strong> It follows from the definition of supremum and infimum of a bounded set that
+\[
+m(b-a) \le \underline{\int_{a}^{b}} f\,dx \le M(b-a), \qquad m(b-a) \le \overline{\int_{a}^{b}} f\,dx \le M(b-a).
+\]</div>
+<p>The class of all Riemann integrable functions on $[a,b]$ is denoted by $\mathcal{R}[a,b]$. The class of all bounded functions on $[a,b]$ is denoted by $\mathcal{B}[a,b]$. It follows that $\mathcal{R}[a,b]$ is a proper subset of $\mathcal{B}[a,b]$.</p>
+<div class="thm-box thm-examples"><strong>Examples.</strong> 
+<strong>(1)</strong> Let $[a,b]$ be a closed and bounded interval and $c \in \mathbb{R}$. A function $f : [a,b] \to \mathbb{R}$ is defined by $f(x) = c$, $x \in [a,b]$. Prove that $f \in \mathcal{R}[a,b]$.
+<p>Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$.
+\[
+f(x) = c \quad \forall x \in [a,b].
+\]
+Then
+\[
+\sup_{x \in [a,b]} f(x) = M = c, \qquad \inf_{x \in [a,b]} f(x) = m = c.
+\]
+\[
+\sup_{x \in [x_{r-1}, x_r]} f(x) = M_r = c, \qquad \inf_{x \in [x_{r-1}, x_r]} f(x) = m_r = c \quad \text{for } r = 1, 2, \dots, n.
+\]
+$$\begin{aligned}
+U(P, f) &amp;= M_1(x_1 - x_0) + M_2(x_2 - x_1) + \dots + M_n(x_n - x_{n-1}) \\
+&amp;= c(b - a), \\
+L(P, f) &amp;= m_1(x_1 - x_0) + m_2(x_2 - x_1) + \dots + m_n(x_n - x_{n-1}) \\
+&amp;= c(b - a).
+\end{aligned}$$
+So, $U(P, f) = c(b - a)$ and $L(P, f) = c(b - a)$, for all partitions $P$ of $[a,b]$.</p>
+<p>Then the supremum of the set $\{L(P, f) : P \in \mathcal{P}[a,b]\}$ is $c(b - a)$, i.e., $\underline{\int_{a}^{b}} f\,dx = c(b - a)$.</p>
+<p>Also the infimum of the set $\{U(P, f) : P \in \mathcal{P}[a,b]\}$ is $c(b - a)$, i.e., $\overline{\int_{a}^{b}} f\,dx = c(b - a)$.</p>
+<p>As $\underline{\int_{a}^{b}} f\,dx = \overline{\int_{a}^{b}} f\,dx = c(b - a)$, $f$ is integrable on $[a,b]$ and $\int_{a}^{b} f\,dx = c(b - a)$.</p>
+<p> 
+ <strong>(2)</strong> A function $f$ is defined on $[0,1]$ by
+\[
+f(x) = \begin{cases}
+1 &amp; \text{if } x \in \mathbb{Q}, \\
+0 &amp; \text{if } x \in \mathbb{Q}^c.
+\end{cases}
+\]
+Show that $f$ is not integrable on $[0,1]$.</p>
+<p>Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[0,1]$.</p>
+<p>Let
+\[
+M = \sup_{x \in [0,1]} f(x), \qquad m = \inf_{x \in [0,1]} f(x),
+\]
+\[
+M_r = \sup_{x \in [x_{r-1}, x_r]} f(x), \qquad m_r = \inf_{x \in [x_{r-1}, x_r]} f(x).
+\]
+Then $M = 1$, $m = 0$ and $M_r = 1$ &amp; $m_r = 0$ for $r = 1, 2, \dots, n$.
+$$\begin{aligned}
+U(P, f) &amp;= M_1(x_1 - x_0) + M_2(x_2 - x_1) + \dots + M_n(x_n - x_{n-1}) \\
+&amp;= (x_1 - x_0) + (x_2 - x_1) + \dots + (x_n - x_{n-1}) \\
+&amp;= 1 - 0 = 1. \\
+L(P, f) &amp;= m_1(x_1 - x_0) + m_2(x_2 - x_1) + \dots + m_n(x_n - x_{n-1}) \\
+&amp;= 0.
+\end{aligned}$$
+So, the supremum of the set $\{L(P, f) : P \in \mathcal{P}[a,b]\}$ <span class="ednote">[Ed.: Written as $[a,b]$ and limits $a,b$ instead of $[0,1]$ and $0,1$ in the original notes.]</span> is $0$, i.e., $\underline{\int_{a}^{b}} f\,dx = 0$.</p>
+<p>And the infimum of the set $\{U(P, f) : P \in \mathcal{P}[a,b]\}$ is $1$, i.e., $\overline{\int_{a}^{b}} f\,dx = 1$. But $\underline{\int_{a}^{b}} f\,dx \neq \overline{\int_{a}^{b}} f\,dx$. So $f$ is not integrable on $[0,1]$.
+</p></div>
+<div class="thm-box"><strong>Lemma.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be bounded on $[a,b]$ and $P$ be a partition of $[a,b]$ and $Q$ be a refinement of $P$. Then
+\[
+U(P, f) \ge U(Q, f) \qquad \text{and} \qquad L(P, f) \le L(Q, f).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $P_1$ be a refinement of $P$ which is obtained by adjoining one point $y$ to $P$.
+
+Let $P = \{x_0, \dots, x_n\}$ and $P_1 = \{x_0, \dots, x_{r-1}, y, x_r, \dots, x_n\}$.
+
+Let
+\[
+\sup_{x \in [x_{r-1}, x_r]} f(x) = M_r, \qquad \inf_{x \in [x_{r-1}, x_r]} f(x) = m_r,
+\]
+\[
+\sup_{x \in [x_{r-1}, y]} f(x) = M_r', \qquad \inf_{x \in [x_{r-1}, y]} f(x) = m_r',
+\]
+\[
+\sup_{x \in [y, x_r]} f(x) = M_r'', \qquad \inf_{x \in [y, x_r]} f(x) = m_r''.
+\]
+Then $M_r' \le M_r$ &amp; $M_r'' \le M_r$, and $m_r \le m_r'$ &amp; $m_r \le m_r''$.
+
+Now,
+$$\begin{aligned}
+M_r(x_r - x_{r-1}) &amp;= M_r(x_r - y + y - x_{r-1}) \\
+&amp;= M_r(x_r - y) + M_r(y - x_{r-1}) \\
+&amp;\ge M_r'(y - x_{r-1}) + M_r''(x_r - y),
+\end{aligned}$$
+and
+$$\begin{aligned}
+m_r(x_r - x_{r-1}) &amp;= m_r(x_r - y) + m_r(y - x_{r-1}) \\
+&amp;\le m_r'(y - x_{r-1}) + m_r''(x_r - y).
+\end{aligned}$$
+
+
+Now,
+$$\begin{aligned}
+U(P, f) - U(P_1, f) &amp;= M_r(x_r - x_{r-1}) - \bigl[M_r''(x_r - y) + M_r'(y - x_{r-1})\bigr] \\
+&amp;\ge 0,
+\end{aligned}$$
+i.e., $U(P, f) \ge U(P_1, f)$.
+$$\begin{aligned}
+L(P, f) - L(P_1, f) &amp;= m_r(x_r - x_{r-1}) - \bigl[m_r''(x_r - y) + m_r'(y - x_{r-1})\bigr] \\
+&amp;\le 0,
+\end{aligned}$$
+i.e., $L(P, f) \le L(P_1, f)$. <span class="ednote">[Ed.: Original writes $L(P, f) \le L(P, f)$, a typo for $L(P_1, f)$.]</span>
+
+Suppose $Q$ is a refinement of $P$ which is obtained by adjoining finitely many points to $P$. By applying this argument repeatedly, we get
+\[
+U(P, f) \ge U(Q, f) \quad \&amp; \quad L(P, f) \le L(Q, f). 
+\] <span class="qed">□</span></div>
+        </section><section id="norm-of-a-partition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Norm of a Partition</span><a class="sec-link" href="#norm-of-a-partition" aria-label="Link to this section">#</a></h3>
+          <p>Let $P$ be a partition of $[a,b]$, where $P = \{x_0, x_1, \dots, x_n\}$. For any subinterval $[x_{k-1}, x_k]$, the length of $[x_{k-1}, x_k]$ is $(x_k - x_{k-1})$.</p>
+<p>The interval $[a,b]$ is divided into $n$ subintervals $[a, x_1], [x_1, x_2], \dots, [x_{n-1}, x_n]$. The <em>norm</em> of the partition $P$, denoted by $\|P\|$, is defined by
+\[
+\|P\| = \max\{x_1 - x_0,\; x_2 - x_1,\; \dots,\; x_n - x_{n-1}\}.
+\]
+In other words, $\|P\|$ is the maximum length of the subintervals into which $[a,b]$ is divided by the partition $P$.</p>
+<p>If $Q$ be a refinement of $P$, then $\|Q\| \le \|P\|$.</p>
+<div class="thm-box"><strong>Lemma.</strong> Let $f : [a,b] \to \mathbb{R}$ be a bounded function on $[a,b]$ and $P$ be a partition of $[a,b]$ with $\|P\| = \delta$. If $P_k$ be a refinement of $P$ with $k$ additional points of partition, then
+$$\begin{aligned}
+0 \le U(P, f) - U(P_k, f) &amp;\le (M - m)k\delta, \\
+0 \le L(P_k, f) - L(P, f) &amp;\le (M - m)k\delta.
+\end{aligned}$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f : [a,b] \to \mathbb{R}$ is bounded on $[a,b]$.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$.
+\[
+M = \sup\{f(x) : x \in [a,b]\}, \qquad m = \inf\{f(x) : x \in [a,b]\},
+\]
+\[
+M_r = \sup\{f(x) : x \in [x_{r-1}, x_r]\}, \qquad m_r = \inf\{f(x) : x \in [x_{r-1}, x_r]\} \quad \text{for } r = 1, 2, \dots, n.
+\]
+<span class="ednote">[Ed.: Original notes write $m = \inf\{f(x) : x \in [x_{r-1}, x_r]\}$, a typo for $m_r$.]</span>
+
+Let $P_1$ be a refinement of $P$ by adjoining one additional point:
+\[
+P_1 = \{x_0, x_1, \dots, x_{r-1}, y, x_r, \dots, x_n\}.
+\]
+Let
+$$\begin{aligned}
+M_r' &amp;= \sup\{f(x) : x \in [x_{r-1}, y]\}, \\
+M_r'' &amp;= \sup\{f(x) : x \in [y, x_r]\}, \\
+m_r' &amp;= \inf\{f(x) : x \in [x_{r-1}, y]\}, \\
+m_r'' &amp;= \inf\{f(x) : x \in [y, x_r]\}.
+\end{aligned}$$
+Then clearly,
+\[
+m \le m_r \le m_r' \le M_r' \le M_r \le M \qquad \text{and} \qquad m \le m_r \le m_r'' \le M_r'' \le M_r \le M.
+\]
+Now, $U(P, f) - U(P_1, f)$
+
+
+$$\begin{aligned}
+&amp;= M_r(x_r - x_{r-1}) - \bigl[M_r'(y - x_{r-1}) + M_r''(x_r - y)\bigr] \\
+&amp;= M_r(x_r - y) + M_r(y - x_{r-1}) - M_r'(y - x_{r-1}) - M_r''(x_r - y) \\
+&amp;= (M_r - M_r'')(x_r - y) + (M_r - M_r')(y - x_{r-1}).
+\end{aligned}$$
+Since $0 \le M_r - M_r'' \le M - m$ and $0 \le M_r - M_r' \le M - m$ <span class="ednote">[Ed.: Original writes $M_r - M_r''$ twice; the second should be $M_r - M_r'$.]</span>, it follows that
+\[
+0 \le U(P, f) - U(P_1, f) \le (M - m)(x_r - x_{r-1}) \le (M - m)\delta \qquad \bigl[\because (x_r - x_{r-1}) \le \delta \text{ as } \|P\| = \delta\bigr].
+\]
+<span class="ednote">[Ed.: Original writes $U(P, f) - U(P, f)$, a typo for $U(P, f) - U(P_1, f)$.]</span>
+
+Now,
+$$\begin{aligned}
+L(P_1, f) - L(P, f) &amp;= \bigl[m_r'(y - x_{r-1}) + m_r''(x_r - y)\bigr] - m_r(x_r - x_{r-1}) \\
+&amp;= m_r'(y - x_{r-1}) + m_r''(x_r - y) - m_r(x_r - y) - m_r(y - x_{r-1}) \\
+&amp;= (m_r' - m_r)(y - x_{r-1}) + (m_r'' - m_r)(x_r - y).
+\end{aligned}$$
+Since $0 \le m_r' - m_r \le (M - m)$ and $0 \le m_r'' - m_r \le M - m$, it follows that
+\[
+0 \le L(P_1, f) - L(P, f) \le (M - m)(x_r - x_{r-1}) \le (M - m)\delta \qquad \bigl[\because (x_r - x_{r-1}) \le \delta \text{ as } \|P\| = \delta\bigr].
+\]
+
+
+By adjoining $k$ additional points to $P$ we obtain the partition $P_k$ and it follows from above that
+\[
+0 \le U(P, f) - U(P_k, f) \le (M - m)k\delta
+\]
+and
+\[
+0 \le L(P_k, f) - L(P, f) \le (M - m)k\delta. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Lemma.</strong> Let $f : [a,b] \to \mathbb{R}$ be a bounded function. Then for any two partitions $P, Q$ of $[a,b]$,
+\[
+L(P, f) \le U(Q, f) \quad \&amp; \quad L(Q, f) \le U(P, f).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $S = P \cup Q$. Then $S$ is a partition of $[a,b]$ and $S$ is a refinement of $P$ as well as $Q$. Then we have
+\[
+L(P, f) \le L(S, f) \le U(S, f) \le U(Q, f),
+\]
+\[
+\&amp; \quad L(Q, f) \le L(S, f) \le U(S, f) \le U(P, f).
+\]
+So, we get $L(P, f) \le U(Q, f)$ &amp; $L(Q, f) \le U(P, f)$ for all partitions $P, Q$ of $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $[a,b]$ be a closed and bounded interval and $f : [a,b] \to \mathbb{R}$ be a bounded function. Then
+\[
+\underline{\int_{a}^{b}} f\,dx \le \overline{\int_{a}^{b}} f\,dx.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $P, Q$ be any two partitions of $[a,b]$. Then $L(P, f) \le U(Q, f)$ for all partitions $P, Q$ of $[a,b]$.
+
+
+Keeping $Q$ fixed, this inequality holds for every partition $P \in \mathcal{P}[a,b]$.
+
+Therefore $U(Q, f)$ is an upper bound of the set $\{L(P, f) : P \in \mathcal{P}[a,b]\}$. Again $\underline{\int_{a}^{b}} f\,dx$ is the least upper bound of this set. Then $\underline{\int_{a}^{b}} f\,dx \le U(Q, f)$.
+
+This holds for every partition $Q \in \mathcal{P}[a,b]$. Therefore $\underline{\int_{a}^{b}} f\,dx$ is a lower bound of the set $\{U(Q, f) : Q \in \mathcal{P}[a,b]\}$.
+
+Again $\overline{\int_{a}^{b}} f\,dx$ is the greatest lower bound of this set. Therefore $\underline{\int_{a}^{b}} f\,dx \le \overline{\int_{a}^{b}} f\,dx$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> <span class="ednote">[Ed.: A crossed-out paragraph precedes this inequality in the original notes.]</span>
+\[
+m(b-a) \le L(P, f) \le \underline{\int_{a}^{b}} f\,dx \le \overline{\int_{a}^{b}} f\,dx \le U(Q, f) \le M(b-a)
+\]
+for any partitions $P, Q \in \mathcal{P}[a,b]$, where $M = \sup\{f(x) : x \in [a,b]\}$ and $m = \inf\{f(x) : x \in [a,b]\}$.</div>
+<div class="thm-box"><strong>Example.</strong> Prove that the function $f$ defined on $[a,b]$ by $f(x) = x$, $x \in [a,b]$, is integrable on $[a,b]$ by showing that $\underline{\int_{a}^{b}} f = \overline{\int_{a}^{b}} f$. Evaluate $\int_{a}^{b} f$.
+
+
+Let $P_n = \{a, a+h, a+2h, \dots, a+nh\}$ be a partition of $[a,b]$ which divides $[a,b]$ into $n$ subintervals of equal length $h$ where $nh = b - a$.
+$$\begin{aligned}
+M_r &amp;= \sup\{f(x) : x \in [a+(r-1)h, a+rh]\} = f(a+rh) \quad [\because f \text{ is monotone increasing}] \\
+&amp;= a + rh. \\
+m_r &amp;= \inf\{f(x) : x \in [a+(r-1)h, a+rh]\} = f(a+(r-1)h) \quad [\because f \text{ is monotone increasing}] \\
+&amp;= a + (r-1)h, \qquad \forall r = 1, 2, \dots, n.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+U(P_n, f) &amp;= M_1(x_1 - x_0) + M_2(x_2 - x_1) + \dots + M_n(x_n - x_{n-1}) \\
+&amp;= h\bigl[(a+h) + (a+2h) + \dots + (a+nh)\bigr] \\
+&amp;= h\bigl[na + h(1 + 2 + \dots + n)\bigr] \\
+&amp;= h\left[na + \frac{hn(n+1)}{2}\right] \\
+&amp;= nah + \frac{h^2 n(n+1)}{2} \\
+&amp;= na \times \frac{b-a}{n} + \frac{(b-a)^2}{2n^2} n(n+1) \\
+&amp;= a(b-a) + \frac{(b-a)^2}{2}\left(\frac{n+1}{n}\right).
+\end{aligned}$$
+\[
+\inf\{U(P_n, f) : n \in \mathbb{N}\} = a(b-a) + \frac{(b-a)^2}{2} = \frac{b^2 - a^2}{2}.
+\]
+And,
+\[
+L(P_n, f) = m_1(x_1 - x_0) + m_2(x_2 - x_1) + \dots + m_n(x_n - x_{n-1})
+\]
+
+
+$$\begin{aligned}
+&amp;= h\bigl[a + (a+h) + \dots + (a+(n-1)h)\bigr] \\
+&amp;= h\left[na + h\frac{n(n-1)}{2}\right] \\
+&amp;= nah + \frac{h^2 n(n-1)}{2} \\
+&amp;= na \cdot \frac{b-a}{n} + \frac{(b-a)^2}{n^2 \cdot 2} n(n-1) \\
+&amp;= (b-a)a + \frac{(b-a)^2}{2}\left(1 - \frac{1}{n}\right).
+\end{aligned}$$
+\[
+\sup\{L(P_n, f) : n \in \mathbb{N}\} = (b-a)a + \frac{(b-a)^2}{2} = \frac{b^2 - a^2}{2}.
+\]
+Since the set $\{P_n : n \in \mathbb{N}\}$ is a subset of the set of all partitions of $[a,b]$,
+\[
+\sup\{L(P_n, f) : n \in \mathbb{N}\} \le \sup\{L(P, f) : P \in \mathcal{P}[a,b]\}
+\]
+\[
+\Rightarrow \frac{b^2 - a^2}{2} \le \underline{\int_{a}^{b}} f.
+\]
+And,
+\[
+\inf\{U(P_n, f) : n \in \mathbb{N}\} \ge \inf\{U(P, f) : P \in \mathcal{P}[a,b]\}
+\]
+\[
+\Rightarrow \frac{b^2 - a^2}{2} \ge \overline{\int_{a}^{b}} f.
+\]
+Now,
+\[
+\frac{b^2 - a^2}{2} \le \underline{\int_{a}^{b}} f \le \overline{\int_{a}^{b}} f \le \frac{b^2 - a^2}{2} \qquad \left[\because \underline{\int_{a}^{b}} f \le \overline{\int_{a}^{b}} f\right].
+\]
+It follows that $\underline{\int_{a}^{b}} f = \overline{\int_{a}^{b}} f = \frac{b^2 - a^2}{2}$. So, $f$ is Riemann integrable and $\int_{a}^{b} f = \frac{b^2 - a^2}{2}$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : [a,b] \to \mathbb{R}$ be a bounded function. Then $f$ is Riemann integrable if and only if for every $\varepsilon &gt; 0$, $\exists$ a partition $P$ of $[a,b]$ such that
+\[
+U(P, f) - L(P, f) &lt; \varepsilon.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First suppose $f$ is Riemann integrable; then
+\[
+\underline{\int_{a}^{b}} f = \overline{\int_{a}^{b}} f.
+\]
+Let $\varepsilon &gt; 0$. Since $\underline{\int_{a}^{b}} f$ is the least upper bound of the set $\{L(P, f) : P \in \mathcal{P}[a,b]\}$, then $\exists$ a partition $P'$ of $[a,b]$ such that
+$$
+\underline{\int_{a}^{b}} f - \frac{\varepsilon}{2} &lt; L(P', f) \le \underline{\int_{a}^{b}} f. \tag{1}
+$$
+Again, $\overline{\int_{a}^{b}} f$ is the greatest lower bound of the set $\{U(P, f) : P \in \mathcal{P}[a,b]\}$, then $\exists$ a partition $P''$ of $[a,b]$ such that
+$$
+\overline{\int_{a}^{b}} f \le U(P'', f) &lt; \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2}. \tag{2}
+$$
+Let $P = P' \cup P''$. Then $P$ is a refinement of $P'$ as well as $P''$. Then
+$$
+U(P, f) \le U(P'', f) \tag{3}
+$$
+and
+$$
+L(P, f) \ge L(P', f). \tag{4}
+$$
+From $(1), (2), (3)$ and $(4)$ we get
+\[
+\underline{\int_{a}^{b}} f - \frac{\varepsilon}{2} &lt; L(P', f) \le L(P, f) \le U(P, f) \le U(P'', f) &lt; \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2}.
+\]
+
+
+Therefore,
+$$\begin{aligned}
+L(P, f) - U(P, f) &amp;&lt; \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2} - \underline{\int_{a}^{b}} f + \frac{\varepsilon}{2} \\
+&amp;= \varepsilon \qquad \left[\because \underline{\int_{a}^{b}} f = \overline{\int_{a}^{b}} f\right].
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $L(P, f) - U(P, f)$, a slip for $U(P, f) - L(P, f)$.]</span>
+
+Conversely, suppose the following condition holds.
+
+Now for any partition $P$ of $[a,b]$, we have
+$$
+\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f \le U(P, f) - L(P, f). \tag{5}
+$$
+Let for $\varepsilon &gt; 0$, $\exists\, P_\varepsilon \in \mathcal{P}[a,b]$ such that
+\[
+U(P_\varepsilon, f) - L(P_\varepsilon, f) &lt; \varepsilon.
+\]
+Now $(5)$ holds for $P_\varepsilon \in \mathcal{P}[a,b]$. So,
+\[
+\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f \le U(P_\varepsilon, f) - L(P_\varepsilon, f) &lt; \varepsilon.
+\]
+Again,
+\[
+\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f \ge 0.
+\]
+Therefore, $0 \le \overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f &lt; \varepsilon$. This holds for every $\varepsilon &gt; 0$.
+
+It follows that $\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f = 0$, i.e., $\overline{\int_{a}^{b}} f = \underline{\int_{a}^{b}} f$.
+
+Hence, $f \in \mathcal{R}[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Darboux).</strong> Let $f : [a,b] \to \mathbb{R}$ be a bounded function. Then
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> for every $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that $U(P, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon$ for all $P \in \mathcal{P}[a,b]$ with $\|P\| &lt; \delta$.</li><li><strong>(ii)</strong> for every $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that $L(P, f) &gt; \underline{\int_{a}^{b}} f - \varepsilon$ $\forall\, P \in \mathcal{P}[a,b]$ with $\|P\| &lt; \delta$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f$ is bounded on $[a,b]$. Then $|f(x)| \le B$ for some $B &gt; 0$.
+
+<strong>(i)</strong> Since $\overline{\int_{a}^{b}} f$ is the greatest lower bound of the set $\{U(P, f) : P \in \mathcal{P}[a,b]\}$, then for $\varepsilon &gt; 0$, $\exists\, Q \in \mathcal{P}[a,b]$ such that
+$$
+\overline{\int_{a}^{b}} f \le U(Q, f) &lt; \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2}. \tag{1}
+$$
+Let $Q = \{x_0, x_1, \dots, x_n\}$. Take $P \in \mathcal{P}[a,b]$ with $\|P\| &lt; \delta$ where
+\[
+\delta = \frac{\varepsilon}{4B(n-1)}.
+\]
+<span class="ednote">[Ed.: Implicitly assumes $n \ge 2$ (i.e., $Q$ has at least one interior point; if $n = 1$, $Q = \{a,b\}$ and one may adjoin an interior point or note $U(P,f) \le U(Q,f)$ directly).]</span>
+
+Let $P' = P \cup Q$; then $P'$ is a refinement of $P$ by adjoining $(n-1)$ points $x_1, \dots, x_{n-1}$ at most.
+
+So, $0 \le U(P, f) - U(P', f) \le 2B(n-1)\delta$.
+
+[We know that, if $P_k$ be a refinement of $P$ with $k$ additional points to $P$ and if $\|P\| = \delta$ then $0 \le U(P, f) - U(P_k, f) \le (M - m)k\delta$ where $M = \sup_{x \in [a,b]} f(x)$ &amp; $m = \inf_{x \in [a,b]} f(x)$.]
+
+So, $U(P, f) - U(P', f) \le 2B(n-1)\delta = \frac{\varepsilon}{2}$,
+$$
+\Rightarrow U(P, f) \le \frac{\varepsilon}{2} + U(P', f). \tag{2}
+$$
+
+
+Again, $P'$ is a refinement of $Q$, then
+\[
+U(P', f) \le U(Q, f).
+\]
+So, from $(2)$,
+$$\begin{aligned}
+U(P, f) &amp;\le \frac{\varepsilon}{2} + U(Q, f) &lt; \frac{\varepsilon}{2} + \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2} \qquad [\text{from } (1)] \\
+&amp;&lt; \overline{\int_{a}^{b}} f + \varepsilon.
+\end{aligned}$$
+i.e., $U(P, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon$ $\forall\, P \in \mathcal{P}[a,b]$ satisfying $\|P\| &lt; \delta$.
+
+ 
+ <strong>(ii)</strong> Since $\underline{\int_{a}^{b}} f$ is the least upper bound of the set $\{L(P, f) : P \in \mathcal{P}[a,b]\}$, then for $\varepsilon &gt; 0$, $\exists$ a partition $Q'$ of $[a,b]$ such that
+$$
+\underline{\int_{a}^{b}} f - \frac{\varepsilon}{2} &lt; L(Q', f) \le \underline{\int_{a}^{b}} f. \tag{3}
+$$
+Let $Q' = \{y_0, y_1, \dots, y_n\}$. Take $P \in \mathcal{P}[a,b]$ with $\|P\| &lt; \delta$ where
+\[
+\delta = \frac{\varepsilon}{4B(n-1)}.
+\]
+Let $P'' = P \cup Q'$. Then $P''$ is a refinement of $P$ by adjoining $(n-1)$ points $y_1, y_2, \dots, y_{n-1}$ at most.
+
+So, $0 \le L(P'', f) - L(P, f) \le 2B(n-1)\delta$.
+
+[We know that if $P_k$ be a refinement of $P$ with $k$ additional points to $P$ and $\|P\| = \delta$ then $0 \le L(P_k, f) - L(P, f) \le (M - m)k\delta$ where $M = \sup\{f(x) : x \in [a,b]\}$ &amp; $m = \inf\{f(x) : x \in [a,b]\}$.]
+
+
+So, $0 \le L(P'', f) - L(P, f) \le 2B(n-1)\delta = \frac{\varepsilon}{2}$,
+$$
+\Rightarrow L(P'', f) \le \frac{\varepsilon}{2} + L(P, f). \tag{4}
+$$
+Again, $P''$ is a refinement of $Q'$. Then
+$$
+L(P'', f) \ge L(Q', f). \tag{5}
+$$
+From $(4)$,
+$$\begin{aligned}
+L(P, f) + \frac{\varepsilon}{2} &amp;\ge L(P'', f) \ge L(Q', f) \\
+\Rightarrow L(P, f) &amp;\ge L(Q', f) - \frac{\varepsilon}{2} &gt; \underline{\int_{a}^{b}} f - \frac{\varepsilon}{2} - \frac{\varepsilon}{2} \qquad [\text{from } (3)]
+\end{aligned}$$
+i.e., $L(P, f) &gt; \underline{\int_{a}^{b}} f - \varepsilon$ $\forall\, P \in \mathcal{P}[a,b]$ with $\|P\| &lt; \delta$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be bounded on $[a,b]$. Let $\{P_n\}$ be a sequence of partitions of $[a,b]$ such that the sequence $\{\|P_n\|\}$ converges to $0$, then
+\[
+\textup{(i)}\; \lim_{n \to \infty} U(P_n, f) = \overline{\int_{a}^{b}} f \qquad \&amp; \qquad \textup{(ii)}\; \lim_{n \to \infty} L(P_n, f) = \underline{\int_{a}^{b}} f.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> $f : [a,b] \to \mathbb{R}$ is bounded on $[a,b]$, then by Darboux's theorem, for any $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+U(P, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon \qquad \forall\, P \in \mathcal{P}[a,b] \text{ with } \|P\| &lt; \delta.
+\]
+
+
+Again, $\|P_n\| \to 0$ as $n \to \infty$. Then for $\delta &gt; 0$, $\exists\, k \in \mathbb{N}$ such that $\|P_n\| &lt; \delta$ $\forall\, n \ge k$.
+
+Then, $\forall\, n \ge k$, we have
+\[
+U(P_n, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon.
+\]
+Again,
+$$\begin{aligned}
+\overline{\int_{a}^{b}} f \le U(P_n, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon &amp;\quad \forall\, n \ge k \\
+\Rightarrow \overline{\int_{a}^{b}} f - \varepsilon &lt; \overline{\int_{a}^{b}} f \le U(P_n, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon &amp;\quad \forall\, n \ge k \\
+\Rightarrow \overline{\int_{a}^{b}} f - \varepsilon &lt; U(P_n, f) &lt; \overline{\int_{a}^{b}} f + \varepsilon &amp;\quad \forall\, n \ge k \\
+\Rightarrow \left|U(P_n, f) - \overline{\int_{a}^{b}} f\right| &lt; \varepsilon &amp;\quad \forall\, n \ge k,
+\end{aligned}$$
+i.e., $\lim_{n \to \infty} U(P_n, f) = \overline{\int_{a}^{b}} f$.
+
+ 
+ <strong>(ii)</strong> $f : [a,b] \to \mathbb{R}$ is bounded on $[a,b]$. Then by Darboux's theorem, for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+L(P, f) &gt; \underline{\int_{a}^{b}} f - \varepsilon \qquad \forall\, P \in \mathcal{P}[a,b] \text{ with } \|P\| &lt; \delta.
+\]
+Again, $\|P_n\| \to 0$ as $n \to \infty$, then for $\delta &gt; 0$, $\exists\, k \in \mathbb{N}$ such that $\|P_n\| &lt; \delta$ $\forall\, n \ge k$.
+
+Then $\forall\, n \ge k$, we have
+\[
+L(P_n, f) &gt; \underline{\int_{a}^{b}} f - \varepsilon.
+\]
+Again, $\underline{\int_{a}^{b}} f - \varepsilon &lt; L(P_n, f) \le \underline{\int_{a}^{b}} f$ $\forall\, n \ge k$,
+
+
+i.e.,
+$$\begin{aligned}
+\underline{\int_{a}^{b}} f - \varepsilon &lt; L(P_n, f) \le \underline{\int_{a}^{b}} f &lt; \underline{\int_{a}^{b}} f + \varepsilon &amp;\quad \forall\, n \ge k, \\
+\text{i.e., } \left|L(P_n, f) - \underline{\int_{a}^{b}} f\right| &lt; \varepsilon &amp;\quad \forall\, n \ge k, \\
+\text{i.e., } \lim_{n \to \infty} L(P_n, f) = \underline{\int_{a}^{b}} f. &amp; 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box thm-examples"><strong>Examples.</strong> 
+<strong>(1)</strong> A function $f$ is defined on $[a,b]$ by $f(x) = e^x$. Find $\underline{\int_{a}^{b}} f$ &amp; $\overline{\int_{a}^{b}} f$. Deduce that $f$ is integrable on $[a,b]$.
+<p><em>Solution:</em> Let $P_n = \{a, a+h, a+2h, \dots, a+nh\}$ be a partition of $[a,b]$ which divides $[a,b]$ into $n$ subintervals of equal length $h$ where $h = \frac{b-a}{n}$.</p>
+<p>Then $\|P_n\| = \frac{b-a}{n} \to 0$ as $n \to \infty$.
+$$\begin{aligned}
+\sup\{f(x) : x \in [a+(r-1)h, a+rh]\} &amp;= f(a+rh) \quad [f \text{ is monotone increasing}] \\
+&amp;= e^{a+rh}. \\
+\inf\{f(x) : x \in [a+(r-1)h, a+rh]\} &amp;= f(a+(r+1)h) \quad [f \text{ is monotone increasing}] \\
+&amp;= e^{a+(r+1)h}.
+\end{aligned}$$
+<span class="ednote">[Ed.: Original notes write $\overline{r+1}$ instead of $(r-1)$ here; the true infimum is $f(a+(r-1)h) = e^{a+(r-1)h}$, which is correctly used in the sum below.]</span></p>
+<p>Now,
+$$\begin{aligned}
+L(P_n, f) &amp;= m_1(a+h-a) + m_2(a+2h-a-h) + \dots + m_n(a+nh-a-\overline{n+1}h) \\
+&amp;= e^a h + e^{a+h} h + \dots + e^{a+\overline{n-1}h} h
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $a - \overline{n+1}h$ in the last interval length; should be $a - (n-1)h$, giving length $h$.]</span></p>
+<p>$$\begin{aligned}
+&amp;= h e^a \bigl[1 + e^h + \dots + e^{(n-1)h}\bigr] \\
+&amp;= h e^a \cdot \frac{e^{nh} - 1}{e^h - 1} = h e^a \left[\frac{e^{b-a} - 1}{e^h - 1}\right] \\
+&amp;= h \frac{e^b - e^a}{e^h - 1}.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore\; \underline{\int_{a}^{b}} f = \lim_{n \to \infty} L(P_n, f) &amp;= \lim_{h \to 0} h \frac{e^b - e^a}{e^h - 1} \\
+&amp;= \lim_{h \to 0} \frac{e^b - e^a}{\frac{e^h - 1}{h}} \\
+&amp;= e^b - e^a.
+\end{aligned}$$
+And,
+$$\begin{aligned}
+U(P_n, f) &amp;= M_1 h + M_2 h + \dots + M_n h \\
+&amp;= h\bigl[e^{a+h} + e^{a+2h} + \dots + e^{a+nh}\bigr] \\
+&amp;= h e^{a+h} \times \frac{e^{nh} - 1}{e^h - 1} \\
+&amp;= h e^h \cdot e^a \cdot \frac{e^{b-a} - 1}{e^h - 1} \\
+&amp;= h e^h \cdot \frac{(e^b - e^a)}{e^h - 1}.
+\end{aligned}$$
+$$\begin{aligned}
+\therefore\; \overline{\int_{a}^{b}} f = \lim_{n \to \infty} U(P_n, f) &amp;= \lim_{h \to 0} \frac{h e^h (e^b - e^a)}{e^h - 1} \\
+&amp;= \lim_{h \to 0} \frac{e^h (e^b - e^a)}{\frac{e^h - 1}{e^h}} \\
+&amp;= e^b - e^a.
+\end{aligned}$$
+<span class="ednote">[Ed.: Denominator slip in original notes: $\frac{e^h - 1}{e^h}$ should be $\frac{e^h - 1}{h}$.]</span></p>
+<p>$\therefore\; \overline{\int_{a}^{b}} f = \underline{\int_{a}^{b}} f = e^b - e^a$.</p>
+<p>So, $f$ is Riemann integrable on $[a,b]$.</p>
+<p> 
+ <strong>(2)</strong> A function $f$ is defined on $[0,1]$ by
+\[
+f(x) = \begin{cases}
+x &amp; \text{if } x \in [0,1] \cap \mathbb{Q}, \\
+0 &amp; \text{if } x \in [0,1] - \mathbb{Q}.
+\end{cases}
+\]
+Find $\underline{\int_{0}^{1}} f$ &amp; $\overline{\int_{0}^{1}} f$. Deduce that $f$ is not Riemann integrable on $[0,1]$.</p>
+<p>Let $P_n = \left\{0, \frac{1}{n}, \frac{2}{n}, \dots, \frac{n}{n}\right\}$ be a partition of $[0,1]$ which divides $[0,1]$ into $n$ subintervals of equal length $\frac{1}{n}$. Then, $\|P_n\| = \frac{1}{n} \to 0$ as $n \to \infty$.
+$$\begin{aligned}
+M_r &amp;= \sup_{x \in \left[\frac{r-1}{n}, \frac{r}{n}\right]} f(x) = f\left(\frac{r}{n}\right) \qquad [\because f(x) = x \text{ is monotone increasing}] \\
+&amp;= \frac{r}{n}.
+\end{aligned}$$
+&amp; $m_r = \inf_{x \in \left[\frac{r-1}{n}, \frac{r}{n}\right]} f(x) = 0$.
+$$\begin{aligned}
+\therefore\; L(P_n, f) &amp;= m_1\left(\frac{1}{n} - 0\right) + m_2\left(\frac{2}{n} - \frac{1}{n}\right) + \dots + m_n\left(1 - \frac{n-1}{n}\right) \\
+&amp;= 0.
+\end{aligned}$$
+$\therefore\; \underline{\int_{0}^{1}} f = 0$.</p>
+<p>And,
+$$\begin{aligned}
+U(P_n, f) &amp;= M_1 \cdot \frac{1}{n} + M_2 \cdot \frac{1}{n} + \dots + M_n \cdot \frac{1}{n} \\
+&amp;= \frac{1}{n}\left[\frac{1}{n} + \frac{2}{n} + \dots + \frac{n}{n}\right] \\
+&amp;= \frac{1}{n^2} \cdot \frac{n(n+1)}{2} = \frac{n+1}{2n}.
+\end{aligned}$$</p>
+<p>$\therefore\; \overline{\int_{0}^{1}} f = \lim_{n \to \infty} U(P_n, f) = \frac{1}{2}$.</p>
+<p>So, $\overline{\int_{0}^{1}} f \neq \underline{\int_{0}^{1}} f$. Then $f$ is not integrable on $[0,1]$.
+</p></div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be bounded on $[a,b]$. Then $f$ is integrable on $[a,b]$ if and only if for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+U(P, f) - L(P, f) &lt; \varepsilon \qquad \forall\, P \in \mathcal{P}[a,b] \text{ with } \|P\| &lt; \delta.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $f$ is Riemann integrable on $[a,b]$, then
+\[
+\underline{\int_{a}^{b}} f = \overline{\int_{a}^{b}} f.
+\]
+By Darboux's theorem, for any $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+U(P, f) &lt; \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2} \quad \&amp; \quad L(P, f) &gt; \underline{\int_{a}^{b}} f - \frac{\varepsilon}{2} \qquad \forall\, P \in \mathcal{P}[a,b] \text{ with } \|P\| &lt; \delta.
+\]
+Now,
+$$\begin{aligned}
+U(P, f) - L(P, f) &amp;&lt; \overline{\int_{a}^{b}} f + \frac{\varepsilon}{2} - \underline{\int_{a}^{b}} f + \frac{\varepsilon}{2} \qquad [\because f \in \mathcal{R}[a,b]] \\
+&amp;= \varepsilon \qquad \forall\, P \in \mathcal{P}[a,b] \text{ with } \|P\| &lt; \delta.
+\end{aligned}$$
+
+Conversely, suppose the given condition holds.
+
+For any partition $P$ of $[a,b]$, $U(P, f) \ge \overline{\int_{a}^{b}} f \ge \underline{\int_{a}^{b}} f \ge L(P, f)$, i.e.,
+$$
+\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f \le U(P, f) - L(P, f). \tag{1}
+$$
+Choose $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+
+
+\[
+U(P, f) - L(P, f) &lt; \varepsilon \qquad \forall\, P \in \mathcal{P}[a,b] \text{ with } \|P\| &lt; \delta.
+\]
+Then, $\exists\, P_\varepsilon \in \mathcal{P}[a,b]$ with $\|P_\varepsilon\| &lt; \delta$ such that
+\[
+U(P_\varepsilon, f) - L(P_\varepsilon, f) &lt; \varepsilon.
+\]
+Now, $(1)$ holds for $P_\varepsilon$ also, then
+\[
+\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f \le U(P_\varepsilon, f) - L(P_\varepsilon, f) &lt; \varepsilon.
+\]
+Again, $\overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f \ge 0$. Therefore,
+\[
+0 \le \overline{\int_{a}^{b}} f - \underline{\int_{a}^{b}} f &lt; \varepsilon.
+\]
+This holds for every $\varepsilon &gt; 0$, then $\overline{\int_{a}^{b}} f = \underline{\int_{a}^{b}} f$. Hence $f$ is Riemann integrable on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be monotone on $[a,b]$. Then $f$ is Riemann integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Case I:</strong> Suppose $f$ is monotone increasing on $[a,b]$. Then $f$ is bounded on $[a,b]$.
+
+For $\varepsilon &gt; 0$, let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$ with $\|P\| &lt; \dfrac{\varepsilon}{f(b) - f(a) + 1}$.
+$$\begin{aligned}
+M_r &amp;= \sup\{f(x) : x \in [x_{r-1}, x_r]\} = f(x_r), \\
+m_r &amp;= \inf\{f(x) : x \in [x_{r-1}, x_r]\} = f(x_{r-1}).
+\end{aligned}$$
+
+
+$$\begin{aligned}
+U(P, f) - L(P, f) &amp;= \sum_{r=1}^{n} (M_r - m_r)(x_r - x_{r-1}) \\
+&amp;= \sum_{r=1}^{n} \{f(x_r) - f(x_{r-1})\}(x_r - x_{r-1}) \\
+&amp;\le \|P\| \sum_{r=1}^{n} \{f(x_r) - f(x_{r-1})\} \\
+&amp;= \|P\|\{f(b) - f(a)\} \\
+&amp;&lt; \varepsilon.
+\end{aligned}$$
+This is a sufficient condition for integrability of $f$. So, $f$ is Riemann integrable on $[a,b]$.
+
+ 
+ <strong>Case II:</strong> Suppose $f$ is monotone decreasing on $[a,b]$. Then $f$ is bounded on $[a,b]$.
+
+For $\varepsilon &gt; 0$, let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$ with $\|P\| &lt; \dfrac{\varepsilon}{f(a) - f(b) + 1}$.
+$$\begin{aligned}
+M_r &amp;= \sup\{f(x) : x \in [x_{r-1}, x_r]\} = f(x_{r-1}), \\
+m_r &amp;= \inf\{f(x) : x \in [x_{r-1}, x_r]\} = f(x_r).
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+U(P, f) - L(P, f) &amp;= \sum_{r=1}^{n} (M_r - m_r)(x_r - x_{r-1}) \\
+&amp;= \sum_{r=1}^{n} \{f(x_{r-1}) - f(x_r)\}(x_r - x_{r-1}) \\
+&amp;\le \|P\| (f(a) - f(b)) \\
+&amp;&lt; \varepsilon.
+\end{aligned}$$
+This is a sufficient condition for integrability of $f$. So, $f$ is Riemann integrable on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be continuous on $[a,b]$. Then $f$ is Riemann integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f$ is continuous on $[a,b]$. Then $f$ is bounded on $[a,b]$. Since $f$ is continuous on the closed and bounded interval $[a,b]$, then $f$ is uniformly continuous on $[a,b]$. Then for any $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+$$
+|f(x') - f(x'')| &lt; \frac{\varepsilon}{b - a} \qquad \forall\, x', x'' \in [a,b] \text{ with } |x' - x''| &lt; \delta. \tag{1}
+$$
+Let $P$ be a partition of $[a,b]$ with $\|P\| &lt; \delta$.
+
+Since $f$ is continuous on $[x_{r-1}, x_r]$ $\forall\, r = 1, 2, \dots, n$, then $\exists\, \xi_r, \eta_r \in [x_{r-1}, x_r]$ such that
+$$\begin{aligned}
+M_r &amp;= \sup\{f(x) : x \in [x_{r-1}, x_r]\} = f(\xi_r) \\
+\&amp; \quad m_r &amp;= \inf\{f(x) : x \in [x_{r-1}, x_r]\} = f(\eta_r).
+\end{aligned}$$
+Now, $|\xi_r - \eta_r| &lt; \delta$, then from $(1)$ it follows that
+\[
+|M_r - m_r| = |f(\xi_r) - f(\eta_r)| &lt; \frac{\varepsilon}{b - a}.
+\]
+Now,
+$$\begin{aligned}
+U(P, f) - L(P, f) &amp;= \sum_{r=1}^{n} (M_r - m_r)(x_r - x_{r-1}) \\
+&amp;&lt; \frac{\varepsilon}{b - a} \sum_{r=1}^{n} (x_r - x_{r-1}) \\
+&amp;= \frac{\varepsilon}{b - a}(b - a) = \varepsilon.
+\end{aligned}$$
+So, for any $\varepsilon &gt; 0$, $\exists$ a partition $P$ of $[a,b]$ such that $U(P, f) - L(P, f) &lt; \varepsilon$.
+
+So $f$ is Riemann integrable on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> <strong>Note 1:</strong> The class of all functions continuous on $[a,b]$ is denoted by $C[a,b]$. It follows from the theorem that $f \in C[a,b] \Rightarrow f \in \mathcal{R}[a,b]$.
+
+<strong>Note 2:</strong> We shall see that $C[a,b]$ is a proper subset of $\mathcal{R}[a,b]$. There are some discontinuous functions which belong to $\mathcal{R}[a,b]$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be bounded. Let $f$ be continuous on $[a,b]$ except for a finite number of points in $[a,b]$. Then $f$ is Riemann integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f$ be continuous <span class="ednote">[Ed.: Slip in original notes: should be “discontinuous”.]</span> at $x_1, x_2, \dots, x_m$ in $[a,b]$.
+
+<span class="ednote">[Ed.: A crossed-out attempt at Case I appears here in the original notes.]</span>
+
+Again $f$ is bounded on $[a,b]$, then $|f(x)| &lt; K$ $\forall\, x \in [a,b]$.
+
+<strong>Case I:</strong> $a &lt; x_1 &lt; x_2 &lt; \dots &lt; x_m &lt; b$.
+
+Let $\varepsilon &gt; 0$. Consider $m$ non-overlapping subintervals
+\[
+\left[x_1 - \frac{\delta_1}{2},\, x_1 + \frac{\delta_1}{2}\right],\;
+\left[x_2 - \frac{\delta_2}{2},\, x_2 + \frac{\delta_2}{2}\right],\; \dots,\;
+\left[x_m - \frac{\delta_m}{2},\, x_m + \frac{\delta_m}{2}\right],
+\]
+where $x_m + \frac{\delta_m}{2} &lt; b$ &amp; $a &lt; x_1 - \frac{\delta_1}{2}$ and $\delta_1 + \delta_2 + \dots + \delta_m &lt; \dfrac{\varepsilon}{4K}$.
+
+Now,
+$$\begin{aligned}
+M^{(r)} &amp;= \sup\left\{f(x) : x \in \left[x_r - \frac{\delta_r}{2},\, x_r + \frac{\delta_r}{2}\right]\right\}, \\
+m^{(r)} &amp;= \inf\left\{f(x) : x \in \left[x_r - \frac{\delta_r}{2},\, x_r + \frac{\delta_r}{2}\right]\right\}.
+\end{aligned}$$
+Since $|f(x)| &lt; K$ $\forall\, x \in [a,b]$, then
+\[
+M^{(r)} - m^{(r)} &lt; 2K \qquad \forall\, r = 1, 2, \dots, m.
+\]
+
+
+Now consider $(m+1)$ remaining subintervals
+\[
+\left[a,\, x_1 - \frac{\delta_1}{2}\right],\;
+\left[x_1 + \frac{\delta_1}{2},\, x_2 - \frac{\delta_2}{2}\right],\;
+\left[x_2 + \frac{\delta_2}{2},\, x_3 - \frac{\delta_3}{2}\right],\; \dots,\;
+\left[x_m + \frac{\delta_m}{2},\, b\right].
+\]
+Now $f$ is continuous in each of the intervals. Then $f$ is Riemann integrable in each subinterval. Then for $\varepsilon &gt; 0$, there are partitions $P_1, P_2, \dots, P_{m+1}$ of $\left[a, x_1 - \frac{\delta_1}{2}\right], \left[x_1 + \frac{\delta_1}{2}, x_2 - \frac{\delta_2}{2}\right], \dots, \left[x_m + \frac{\delta_m}{2}, b\right]$ respectively such that
+\[
+U(P_j, f) - L(P_j, f) &lt; \frac{\varepsilon}{2(m+1)} \qquad \forall\, j = 1, 2, \dots, m+1.
+\]
+Let $P = P_1 \cup P_2 \cup \dots \cup P_{m+1}$. Then $P$ is a partition of $[a,b]$.
+
+Now,
+$$\begin{aligned}
+U(P, f) - L(P, f) &amp;= \bigl[U(P_1, f) - L(P_1, f)\bigr] + \bigl[U(P_2, f) - L(P_2, f)\bigr] \\
+&amp;\quad + \dots + \bigl[U(P_{m+1}, f) - L(P_{m+1}, f)\bigr] \\
+&amp;\quad + \bigl(M^{(1)} - m^{(1)}\bigr)\delta_1 + \bigl(M^{(2)} - m^{(2)}\bigr)\delta_2 + \dots + \bigl(M^{(m)} - m^{(m)}\bigr)\delta_m \\
+&amp;&lt; \frac{\varepsilon}{2(m+1)}(m+1) + 2K(\delta_1 + \delta_2 + \dots + \delta_m) \\
+&amp;&lt; \frac{\varepsilon}{2} + 2K \cdot \frac{\varepsilon}{4K} = \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{aligned}$$
+Thus for $\varepsilon &gt; 0$, $\exists\, P \in \mathcal{P}[a,b]$ such that $U(P, f) - L(P, f) &lt; \varepsilon$.
+
+$\therefore\; f$ is integrable on $[a,b]$.
+
+
+<strong>Case II:</strong> Either $a = x_1$, or $x_m = b$, or both.
+
+If $a = x_1$, the subinterval enclosing $x_1$ can be chosen as $[a, a + \delta_1]$. If $x_m = b$, then the subinterval enclosing $x_m$ can be chosen as $[b - \delta_m, b]$. In this case proceeding in a similar way it can be proved that $f$ is integrable on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : [a,b] \to \mathbb{R}$ be bounded on $[a,b]$ and $f$ is continuous on $[a,b]$ except on an infinite subset $S \subset [a,b]$ such that the number of limit points of $S$ is finite. Then $f$ is integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ is bounded on $[a,b]$ then $\exists$ a positive real number $K$ such that $|f(x)| &lt; K$ $\forall\, x \in [a,b]$. Let $S'$ (the derived set of $S$) $= \{x_1, \dots, x_m\}$ where $x_1 &lt; x_2 &lt; \dots &lt; x_m$.
+
+<strong>Case I:</strong> $a &lt; x_1 &lt; x_2 &lt; \dots &lt; x_m &lt; b$.
+
+Let $\varepsilon &gt; 0$, consider $m$ non-overlapping subintervals
+\[
+\left[x_1 - \frac{\delta_1}{2},\, x_1 + \frac{\delta_1}{2}\right],\;
+\left[x_2 - \frac{\delta_2}{2},\, x_2 + \frac{\delta_2}{2}\right],\; \dots,\;
+\left[x_m - \frac{\delta_m}{2},\, x_m + \frac{\delta_m}{2}\right],
+\]
+where $a &lt; x_1 - \frac{\delta_1}{2}$, $x_m + \frac{\delta_m}{2} &lt; b$ and $\delta_1 + \delta_2 + \dots + \delta_m &lt; \dfrac{\varepsilon}{4K}$.
+
+Let
+$$\begin{aligned}
+M^{(r)} &amp;= \sup\left\{f(x) : x \in \left[x_r - \frac{\delta_r}{2},\, x_r + \frac{\delta_r}{2}\right]\right\}, \\
+m^{(r)} &amp;= \inf\left\{f(x) : x \in \left[x_r - \frac{\delta_r}{2},\, x_r + \frac{\delta_r}{2}\right]\right\}.
+\end{aligned}$$
+Then, $M^{(r)} - m^{(r)} &lt; 2K$ $\forall\, r = 1, 2, \dots, m$.
+
+
+Now consider $(m+1)$ remaining subintervals
+\[
+\left[a,\, x_1 - \frac{\delta_1}{2}\right],\;
+\left[x_1 + \frac{\delta_1}{2},\, x_2 - \frac{\delta_2}{2}\right],\; \dots,\;
+\left[x_m + \frac{\delta_m}{2},\, b\right].
+\]
+Now $f$ cannot be discontinuous at infinitely many points of each subinterval, as if it is so then there is an infinite subset of each subinterval where $f$ is discontinuous and this infinite set has a limit point. But $S$ has only limit points $x_1, x_2, \dots, x_m$. Then $f$ is continuous <span class="ednote">[Ed.: Slip in original notes: should be “discontinuous at most at finitely many points”.]</span> at most finite points in each subinterval.
+
+Then by the previous theorem, $f$ is Riemann integrable in each subinterval. Then for $\varepsilon &gt; 0$, there are partitions $P_1, P_2, \dots, P_{m+1}$ of $\left[a, x_1 - \frac{\delta_1}{2}\right], \left[x_1 + \frac{\delta_1}{2}, x_2 - \frac{\delta_2}{2}\right], \dots, \left[x_m + \frac{\delta_m}{2}, b\right]$ respectively such that
+\[
+U(P_j, f) - L(P_j, f) &lt; \frac{\varepsilon}{2(m+1)} \qquad \forall\, j = 1, 2, \dots, m+1.
+\]
+Let $P = P_1 \cup P_2 \cup \dots \cup P_{m+1}$. Then $P$ is a partition of $[a,b]$.
+
+Now,
+$$\begin{aligned}
+U(P, f) - L(P, f) &amp;= \bigl[U(P_1, f) - L(P_1, f)\bigr] + \bigl[U(P_2, f) - L(P_2, f)\bigr] \\
+&amp;\quad + \dots + \bigl[U(P_{m+1}, f) - L(P_{m+1}, f)\bigr] \\
+&amp;\quad + \bigl(M^{(1)} - m^{(1)}\bigr)\delta_1 + \dots + \bigl(M^{(m)} - m^{(m)}\bigr)\delta_m \\
+&amp;&lt; \frac{\varepsilon}{2(m+1)}(m+1) + 2K(\delta_1 + \dots + \delta_m) \\
+&amp;&lt; \frac{\varepsilon}{2} + 2K \cdot \frac{\varepsilon}{4K} = \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{aligned}$$
+Thus for $\varepsilon &gt; 0$, $\exists\, P \in \mathcal{P}[a,b]$ such that $U(P, f) - L(P, f) &lt; \varepsilon$.
+
+
+$\therefore\; f$ is integrable on $[a,b]$.
+
+<strong>Case II:</strong> If either $a = x_1$, or $x_m = b$, or both.
+
+If $x_1 = a$ then the subinterval enclosing $x_1$ can be chosen as $[a, a + \delta_1]$. If $x_m = b$, then the subinterval enclosing $x_m$ can be chosen as $[b - \delta_m, b]$. In this case proceeding in a similar way it can be proved that $f$ is Riemann integrable. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> A function $f$ is defined on $[0,1]$ by $f(0) = 0$ and
+\[
+f(x) = \begin{cases}
+0, &amp; \text{if } x \text{ be irrational}, \\
+\frac{1}{q}, &amp; \text{if } x = \frac{p}{q} \text{ where } (p, q) = 1.
+\end{cases}
+\]
+Show that $f$ is integrable on $[0,1]$ and $\int_{0}^{1} f = 0$.
+
+$f$ is bounded on $[0,1]$. Let us choose $\varepsilon &gt; 0$ such that $0 &lt; \varepsilon &lt; 2$. Then $\exists$ a natural number $k$ such that
+\[
+k &lt; \frac{2}{\varepsilon} \le k + 1, \quad \text{by Archimedean property.}
+\]
+Let the rational numbers in $(0,1]$ be arranged as,
+$$\begin{aligned}
+\frac{1}{1};\; \frac{1}{2};\; \frac{1}{3}, \frac{2}{3};\; \frac{1}{4}, \frac{3}{4};\; \frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5};\; &amp;\dots; \\
+&amp;\frac{1}{k}, \dots, \frac{k-1}{k}; \\
+&amp;\frac{1}{k+1}, \dots, \frac{k}{k+1}, \dots
+\end{aligned}$$
+<span class="ednote">[Ed.: In the original handwritten notes, $\frac{k-1}{k}$ is written as $\frac{k+1}{k}$.]</span>
+
+There are only a finite number of rational numbers whose denominator is $\le k$. At every such point $f(x) \ge \frac{1}{k} &gt; \frac{\varepsilon}{2}$. And at all other rational points $f(x) \le \frac{\varepsilon}{2}$.
+
+
+Let the finite rational numbers for which $f(x) &gt; \frac{\varepsilon}{2}$ be $x_1, x_2, \dots, x_m$, where $x_1 &lt; x_2 &lt; \dots &lt; x_m$.
+
+Consider $m$ non-overlapping subintervals
+\[
+\left[x_1 - \frac{\delta_1}{2},\, x_1 + \frac{\delta_1}{2}\right],\;
+\left[x_2 - \frac{\delta_2}{2},\, x_2 + \frac{\delta_2}{2}\right],\; \dots,\;
+\left[x_m - \frac{\delta_m}{2},\, x_m + \frac{\delta_m}{2}\right],
+\]
+where $\delta_1 + \delta_2 + \dots + \delta_m &lt; \dfrac{\varepsilon}{2}$.
+
+<span class="ednote">[Ed.: Note: $x_m = 1$ lies at the right endpoint, so the last subinterval should strictly be $[1 - \delta_m, 1]$.]</span>
+
+Since every such interval contains rational as well as irrational points, the oscillation of $f$ at each of these subintervals is less than $1$. <span class="ednote">[Ed.: Actually $\le 1$, since $f(1) = 1$ and $f(x) = 0$ at irrationals.]</span>
+
+Now consider the remaining $(m+1)$ subintervals
+\[
+\left[0,\, x_1 - \frac{\delta_1}{2}\right],\;
+\left[x_1 + \frac{\delta_1}{2},\, x_2 - \frac{\delta_2}{2}\right],\;
+\left[x_2 + \frac{\delta_2}{2},\, x_3 - \frac{\delta_3}{2}\right],\; \dots,\;
+\left[x_m + \frac{\delta_m}{2},\, 1\right].
+\]
+Now the oscillation of $f$ at each of these subintervals is less than $\frac{\varepsilon}{2}$ and the sum of the lengths of these $(m+1)$ subintervals is less than $1$.
+
+Let $P = \left\{0, x_1 - \frac{\delta_1}{2}, x_1 + \frac{\delta_1}{2}, x_2 - \frac{\delta_2}{2}, \dots, x_m + \frac{\delta_m}{2}, 1\right\}$ be a partition of $[0,1]$.
+
+Now,
+\[
+U(P, f) - L(P, f) &lt; 1 \cdot \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \cdot 1 = \varepsilon.
+\]
+Therefore for $\varepsilon &gt; 0$, $\exists\, P \in \mathcal{P}[0,1]$ such that $U(P, f) - L(P, f) &lt; \varepsilon$. Then $f$ is Riemann integrable on $[0,1]$.
+
+Let $P' = \{x_0, \dots, x_n\}$ be a partition of $[0,1]$:
+\[
+m_r = \inf\{f(x) : x \in [x_{r-1}, x_r]\} = 0 \qquad [\because \text{every subinterval contains irrational points}].
+\]
+
+
+$\therefore\; L(P', f) = 0$.
+\[
+\underline{\int_{0}^{1}} f = \sup\{L(P, f) : P \in \mathcal{P}[a,b]\} = 0.
+\]
+<span class="ednote">[Ed.: Original notes write $\mathcal{P}[a,b]$; should be $\mathcal{P}[0,1]$.]</span>
+
+Since $f$ is Riemann integrable on $[0,1]$, then
+\[
+\int_{0}^{1} f = \overline{\int_{0}^{1}} f = \underline{\int_{0}^{1}} f = 0.
+\]</div>
+<div class="thm-box"><strong>Definition.</strong> A set $S \subset \mathbb{R}$ is said to be a <em>set of measure zero</em> if for any $\varepsilon &gt; 0$, there exists a countable collection of open intervals $\{I_n\}$ such that
+\[
+S \subset \bigcup_{n=1}^{\infty} I_n \qquad \text{and} \qquad \sum_{n=1}^{\infty} |I_n| &lt; \varepsilon.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> A finite set $S \subset \mathbb{R}$ is a set of measure zero.
+
+Let $S = \{x_1, x_2, \dots, x_m\} \subset \mathbb{R}$. Let $\varepsilon &gt; 0$.
+
+Let us consider the open interval enclosing $x_r$:
+\[
+I_r = \left(x_r - \frac{\varepsilon}{2(m+1)},\; x_r + \frac{\varepsilon}{2(m+1)}\right) \qquad \text{for } r = 1, 2, \dots, m.
+\]
+Thus, $S \subset \bigcup_{r=1}^{m} I_r$ and
+\[
+|I_1| + |I_2| + \dots + |I_m| = \sum_{r=1}^{m} |I_r| = \frac{\varepsilon m}{m + 1} &lt; \varepsilon.
+\]
+Then $S$ is a set of measure zero.</div>
+<div class="thm-box"><strong>Example.</strong> A countable subset of $\mathbb{R}$ is a set of measure zero.
+
+Let $S$ be a countable subset of $\mathbb{R}$.
+
+
+Let $S = \{x_1, x_2, x_3, \dots\}$.
+
+Take $\varepsilon &gt; 0$. For each $r$, let $x_r$ be enclosed by the open interval
+\[
+I_r = \left(x_r - \frac{\varepsilon}{2^{r+2}},\; x_r + \frac{\varepsilon}{2^{r+2}}\right).
+\]
+<span class="ednote">[Ed.: Original writes $x_n$ for the left endpoint's center; should be $x_r$.]</span>
+
+Then, $S \subset \bigcup_{r=1}^{\infty} I_r$.
+
+Now,
+$$\begin{aligned}
+|I_1| + |I_2| + \dots + |I_n| + \dots &amp;= \sum_{r=1}^{\infty} |I_r| \\
+&amp;= \sum_{r=1}^{\infty} \frac{\varepsilon}{2^{r+1}} \\
+&amp;= \frac{\varepsilon}{2^2}\left[1 + \frac{1}{2} + \dots\right] \\
+&amp;= \frac{\varepsilon}{2^2} \cdot \frac{1}{1 - \frac{1}{2}} = \frac{\varepsilon}{2} &lt; \varepsilon.
+\end{aligned}$$
+Then, $S$ is a set of measure zero.</div>
+<div class="thm-box"><strong>Corollary.</strong> Since $\mathbb{Q}$ is a countable set, the set $\mathbb{Q}$ is a set of measure zero.</div>
+<div class="thm-box"><strong>Theorem (Lebesgue).</strong> A bounded function $f : [a,b] \to \mathbb{R}$ is Riemann integrable on $[a,b]$ if and only if the set of points of discontinuities of $f$ is a set of measure zero.</div>
+<div class="thm-box"><strong>Example.</strong> Let
+\[
+f(x) = \begin{cases}
+0, &amp; \text{if } x \in \mathbb{Q}^c \cap [0,1], \\
+\frac{1}{q}, &amp; \text{if } x \in \mathbb{Q} \cap [0,1] \text{ and } x = \frac{p}{q} \text{ where } (p, q) = 1.
+\end{cases}
+\]
+
+
+Now $f$ is discontinuous at every rational point on $[0,1]$.
+
+So, the set of points of discontinuities of $f$ is $\mathbb{Q} \cap [0,1]$.
+
+Then the set of points of discontinuities of $f$ is a set of measure zero.
+
+Hence, $f$ is Riemann integrable on $[0,1]$.</div>
+        </section><section id="properties-of-riemann-integrable-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Properties of Riemann Integrable Functions</span><a class="sec-link" href="#properties-of-riemann-integrable-functions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> Let $f : [a,b] \to \mathbb{R}$, $g : [a,b] \to \mathbb{R}$ be both integrable on $[a,b]$. Then $f + g$ is integrable on $[a,b]$ and
+\[
+\int_{a}^{b} (f + g) = \int_{a}^{b} f + \int_{a}^{b} g.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f, g \in \mathcal{R}[a,b]$, then $f, g$ are both bounded on $[a,b]$. Then there are positive real numbers $K_1, K_2$ such that
+\[
+|f(x)| \le K_1 \quad \forall\, x \in [a,b] \qquad \&amp; \qquad |g(x)| \le K_2 \quad \forall\, x \in [a,b].
+\]
+Now,
+\[
+|(f + g)(x)| = |f(x) + g(x)| \le |f(x)| + |g(x)| \le K_1 + K_2 \qquad \forall\, x \in [a,b].
+\]
+Then, $(f + g)$ is bounded on $[a,b]$.
+
+Take $\varepsilon &gt; 0$. Since $f \in \mathcal{R}[a,b]$, then $\exists\, P_1 \in \mathcal{P}[a,b]$ such that
+\[
+U(P_1, f) - L(P_1, f) &lt; \frac{\varepsilon}{2}.
+\]
+Again, since $g \in \mathcal{R}[a,b]$, then $\exists\, P_2 \in \mathcal{P}[a,b]$ such that
+\[
+U(P_2, g) - L(P_2, g) &lt; \frac{\varepsilon}{2}.
+\]
+
+
+Let $P_0 = P_1 \cup P_2$. Then $P_0$ is a refinement of both $P_1$ &amp; $P_2$.
+
+Then,
+\[
+U(P_0, f) \le U(P_1, f), \quad L(P_1, f) \le L(P_0, f),
+\]
+\[
+U(P_0, f) \le U(P_2, f), \quad L(P_2, f) \le L(P_0, f).
+\]
+<span class="ednote">[Ed.: Original notes write $f$ instead of $g$ in the second line; should be $U(P_0, g) \le U(P_2, g)$, $L(P_2, g) \le L(P_0, g)$.]</span>
+
+Then $U(P_0, f) - L(P_0, f) &lt; \frac{\varepsilon}{2}$ &amp; $U(P_0, g) - L(P_0, g) &lt; \frac{\varepsilon}{2}$.
+
+Let $P_0 = \{x_0, x_1, \dots, x_n\}$.
+$$\begin{aligned}
+M_r &amp;= \sup_{x \in [x_{r-1}, x_r]} (f + g)(x), &amp; m_r &amp;= \inf_{x \in [x_{r-1}, x_r]} (f + g)(x), \\
+M_r' &amp;= \sup_{x \in [x_{r-1}, x_r]} f(x), &amp; m_r' &amp;= \inf_{x \in [x_{r-1}, x_r]} f(x), \\
+M_r'' &amp;= \sup_{x \in [x_{r-1}, x_r]} g(x), &amp; m_r'' &amp;= \inf_{x \in [x_{r-1}, x_r]} g(x).
+\end{aligned}$$
+Then $M_r \le M_r' + M_r''$ &amp; $m_r \ge m_r' + m_r''$.
+
+Now,
+$$\begin{aligned}
+U(P_0, f + g) &amp;= M_1(x_1 - x_0) + M_2(x_2 - x_1) + \dots + M_n(x_n - x_{n-1}) \\
+&amp;\le \bigl[M_1'(x_1 - x_0) + M_2'(x_2 - x_1) + \dots + M_n'(x_n - x_{n-1})\bigr] \\
+&amp;\quad + \bigl[M_1''(x_1 - x_0) + \dots + M_n''(x_n - x_{n-1})\bigr] \\
+&amp;= U(P_0, f) + U(P_0, g).
+\end{aligned}$$
+And,
+$$\begin{aligned}
+L(P_0, f + g) &amp;= m_1(x_1 - x_0) + m_1(x_2 - x_1) + \dots + M_n(x_n - x_{n-1}) \\
+&amp;\ge \bigl[m_1'(x_1 - x_0) + \dots + m_n'(x_n - x_{n-1})\bigr] \\
+&amp;\quad + \bigl[m_1''(x_1 - x_0) + \dots + m_n''(x_n - x_{n-1})\bigr] \\
+&amp;= L(P_0, f) + L(P_0, g).
+\end{aligned}$$
+<span class="ednote">[Ed.: Original writes $m_1$ instead of $m_2$ and $M_n$ instead of $m_n$ on the first line of $L(P_0, f+g)$.]</span>
+
+
+Now,
+$$\begin{aligned}
+U(P_0, f + g) - L(P_0, f + g) &amp;\le U(P_0, f) + U(P_0, g) - L(P_0, f) - L(P_0, g) \\
+&amp;= \bigl[U(P_0, f) - L(P_0, f)\bigr] + \bigl[U(P_0, g) - L(P_0, g)\bigr] \\
+&amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{aligned}$$
+So, for any $\varepsilon &gt; 0$, $\exists$ a partition $P_0$ of $[a,b]$ such that $U(P_0, f + g) - L(P_0, f + g) &lt; \varepsilon$.
+
+Then, $f + g$ is Riemann integrable.
+
+ 
+ <u>For the second part:</u>
+
+Let $\varepsilon &gt; 0$. Since $f \in \mathcal{R}[a,b]$, then $\exists\, P_1 \in \mathcal{P}[a,b]$ such that
+\[
+U(P_1, f) &lt; \int_{a}^{b} f + \frac{\varepsilon}{2} \quad \&amp; \quad L(P_1, f) &gt; \int_{a}^{b} f - \frac{\varepsilon}{2}.
+\]
+Again since $g \in \mathcal{R}[a,b]$, then $\exists\, P_2 \in \mathcal{P}[a,b]$ such that
+\[
+U(P_2, g) &lt; \int_{a}^{b} g + \frac{\varepsilon}{2} \quad \&amp; \quad L(P_2, g) &gt; \int_{a}^{b} g - \frac{\varepsilon}{2}.
+\]
+Take $P_0 = P_1 \cup P_2$. Then $P_0$ is a refinement of $P_1$ &amp; $P_2$.
+
+So,
+\[
+U(P_0, f) \le U(P_1, f), \quad L(P_0, f) \ge L(P_1, f),
+\]
+\[
+U(P_0, g) \le U(P_2, g), \quad L(P_0, g) \ge L(P_2, g).
+\]
+Now,
+$$\begin{aligned}
+U(P_0, f + g) &amp;\le U(P_0, f) + U(P_0, g) \\
+&amp;\le U(P_1, f) + U(P_2, g) \\
+&amp;&lt; \int_{a}^{b} f + \int_{a}^{b} g + \varepsilon.
+\end{aligned}$$
+Again, $f + g \in \mathcal{R}[a,b]$, then
+
+
+\[
+\int_{a}^{b} (f + g) \le U(P_0, f + g) &lt; \int_{a}^{b} f + \int_{a}^{b} g + \varepsilon,
+\]
+i.e.,
+$$
+\int_{a}^{b} (f + g) &lt; \int_{a}^{b} f + \int_{a}^{b} g + \varepsilon. \tag{i}
+$$
+Now,
+$$\begin{aligned}
+L(P_0, f + g) &amp;\ge L(P_0, f) + L(P_0, g) \\
+&amp;\ge L(P_1, f) + L(P_2, g) \\
+&amp;&gt; \int_{a}^{b} f + \int_{a}^{b} g - \varepsilon.
+\end{aligned}$$
+Again,
+\[
+\int_{a}^{b} (f + g) \ge L(P_0, f + g) &gt; \int_{a}^{b} f + \int_{a}^{b} g - \varepsilon,
+\]
+i.e.,
+$$
+\int_{a}^{b} (f + g) &gt; \int_{a}^{b} f + \int_{a}^{b} g - \varepsilon. \tag{ii}
+$$
+From (i) &amp; (ii),
+\[
+\left|\int_{a}^{b} (f + g) - \int_{a}^{b} f - \int_{a}^{b} g\right| &lt; \varepsilon.
+\]
+This holds for every $\varepsilon &gt; 0$. Therefore
+\[
+\int_{a}^{b} (f + g) = \int_{a}^{b} f + \int_{a}^{b} g. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> For a finite number of functions $f_1, f_2, \dots, f_n$ each integrable on $[a,b]$, $f_1 + f_2 + \dots + f_n$ is integrable on $[a,b]$ and
+\[
+\int_{a}^{b} (f_1 + f_2 + \dots + f_n) = \int_{a}^{b} f_1 + \int_{a}^{b} f_2 + \dots + \int_{a}^{b} f_n.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : [a,b] \to \mathbb{R}$ be integrable on $[a,b]$ and $c \in \mathbb{R}$. Then $cf$ is integrable on $[a,b]$ and
+\[
+\int_{a}^{b} cf = c \int_{a}^{b} f.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f \in \mathcal{R}[a,b]$, $f$ is bounded on $[a,b]$. Therefore $cf$ is bounded on $[a,b]$.
+
+<strong>Case I:</strong> $c = 0$.
+
+$cf(x) = 0$ $\forall\, x \in [a,b]$. $cf$ is integrable on $[a,b]$, and $\int_{a}^{b} cf = 0$ and therefore $\int_{a}^{b} cf = c \int_{a}^{b} f$.
+
+<strong>Case II:</strong> $c &gt; 0$.
+$$\begin{aligned}
+\underline{\int_{a}^{b}} f &amp;= \text{the supremum of the set } \{L(P, f) : P \in \mathcal{P}[a,b]\}, \\
+\overline{\int_{a}^{b}} f &amp;= \text{the infimum of the set } \{U(P, f) : P \in \mathcal{P}[a,b]\}.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+\underline{\int_{a}^{b}} cf &amp;= \text{the supremum of the set } \{L(P, cf) : P \in \mathcal{P}[a,b]\} \\
+&amp;= \text{the supremum of the set } \{c L(P, f) : P \in \mathcal{P}[a,b]\} \\
+&amp;= c \cdot \text{the supremum of the set } \{L(P, f) : P \in \mathcal{P}[a,b]\} \\
+&amp;= c \underline{\int_{a}^{b}} f.
+\end{aligned}$$
+
+
+And,
+$$\begin{aligned}
+\overline{\int_{a}^{b}} cf &amp;= \text{the infimum of the set } \{U(P, cf) : P \in \mathcal{P}[a,b]\} \\
+&amp;= \text{the infimum of the set } \{c U(P, f) : P \in \mathcal{P}[a,b]\} \\
+&amp;= c \cdot \text{the infimum of the set } \{U(P, f) : P \in \mathcal{P}[a,b]\} \\
+&amp;= c \overline{\int_{a}^{b}} f.
+\end{aligned}$$
+Since $f \in \mathcal{R}[a,b]$, then $\underline{\int_{a}^{b}} f = \overline{\int_{a}^{b}} f = \int_{a}^{b} f$,
+$$\begin{aligned}
+\Rightarrow c \underline{\int_{a}^{b}} f &amp;= c \overline{\int_{a}^{b}} f = c \int_{a}^{b} f \\
+\Rightarrow \underline{\int_{a}^{b}} cf &amp;= \overline{\int_{a}^{b}} cf = c \int_{a}^{b} f.
+\end{aligned}$$
+So, $cf$ is Riemann integrable &amp; $\int_{a}^{b} cf = c \int_{a}^{b} f$.
+
+<span class="ednote">[Ed.: Case III ($c &lt; 0$) is omitted in the original handwritten notes.]</span> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> These two theorems together show that Riemann integrals satisfy linearity property.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be integrable on $[a,b]$. Then $|f|$ is integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f \in \mathcal{R}[a,b]$, then $f$ is bounded on $[a,b]$. Then $\exists\, K \in \mathbb{R}$, where $K &gt; 0$, such that
+\[
+|f(x)| \le K \qquad \forall\, x \in [a,b].
+\]
+Now,
+\[
+\bigl||f|(x)\bigr| = \bigl||f(x)|\bigr| = |f(x)| \le K \qquad \forall\, x \in [a,b].
+\]
+So, $|f|$ is bounded on $[a,b]$.
+
+Since $f \in \mathcal{R}[a,b]$, then for any $\varepsilon &gt; 0$, $\exists\, P \in \mathcal{P}[a,b]$ such that $U(P, f) - L(P, f) &lt; \varepsilon$.
+
+Take $P = \{x_0, x_1, \dots, x_n\}$.
+
+Let
+$$\begin{aligned}
+M_r &amp;= \sup_{x \in [x_{r-1}, x_r]} f(x) &amp; \&amp; \quad m_r &amp;= \inf_{x \in [x_{r-1}, x_r]} f(x), \\
+M_r' &amp;= \sup_{x \in [x_{r-1}, x_r]} |f|(x) &amp; \&amp; \quad m_r' &amp;= \inf_{x \in [x_{r-1}, x_r]} |f|(x).
+\end{aligned}$$
+For any $\alpha, \beta \in [x_{r-1}, x_r]$,
+\[
+\bigl||f|(\alpha) - |f|(\beta)\bigr| = \bigl||f(\alpha)| - |f(\beta)|\bigr| \le |f(\alpha) - f(\beta)|.
+\]
+Supremum of the set $\bigl\{\bigl||f|(\alpha) - |f|(\beta)\bigr| : \alpha, \beta \in [x_{r-1}, x_r]\bigr\}$ is $M_r' - m_r'$.
+
+And supremum of the set $\bigl\{|f(\alpha) - f(\beta)| : \alpha, \beta \in [x_{r-1}, x_r]\bigr\}$
+
+
+is $M_r - m_r$.
+
+Then, $M_r' - m_r' \le M_r - m_r$ $\forall\, r = 1, 2, \dots, n$. <span class="ednote">[Ed.: Original has a stray smudged superscript after $m_r'$.]</span>
+
+Now,
+$$\begin{aligned}
+U(P, |f|) - L(P, |f|) &amp;= (M_1' - m_1')(x_1 - x_0) + (M_2' - m_2')(x_2 - x_1) + \dots + (M_n' - m_n')(x_n - x_{n-1}) \\
+&amp;\le (M_1 - m_1)(x_1 - x_0) + \dots + (M_n - m_n)(x_n - x_{n-1}) \\
+&amp;= U(P, f) - L(P, f) &lt; \varepsilon.
+\end{aligned}$$
+Then $|f|$ is Riemann integrable on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> The converse of this result is not true.
+
+For example, let $f : [0,1] \to \mathbb{R}$ be defined by
+\[
+f(x) = \begin{cases}
+1 &amp; \text{if } x \in \mathbb{Q} \cap [0,1], \\
+-1 &amp; \text{if } x \in \mathbb{Q}^c \cap [0,1].
+\end{cases}
+\]
+Then $f$ is not Riemann integrable, but $|f|(x) = 1$ $\forall\, x \in [0,1]$ and $|f|$ is Riemann integrable on $[0,1]$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let a function $f : [a,b] \to \mathbb{R}$ be integrable on $[a,b]$. Then $f^2$ is integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f \in \mathcal{R}[a,b]$. Then $f$ is bounded on $[a,b]$. Then $\exists\, K &gt; 0$ such that $|f(x)| \le K$ $\forall\, x \in [a,b]$.
+
+Now, $|f^2(x)| = |\{f(x)\}^2| \le K^2$ $\forall\, x \in [a,b]$. Then $f^2$ is bounded on $[a,b]$.
+
+Since $f$ is Riemann integrable on $[a,b]$, then for any $\varepsilon &gt; 0$, $\exists$ a partition $P$ of $[a,b]$ such that
+\[
+U(P, f) - L(P, f) &lt; \frac{\varepsilon}{2K}.
+\]
+Let $P = \{x_0, x_1, \dots, x_n\}$.
+$$\begin{aligned}
+M_r &amp;= \sup_{x \in [x_{r-1}, x_r]} f(x), &amp; m_r &amp;= \inf_{x \in [x_{r-1}, x_r]} f(x), \\
+M_r' &amp;= \sup_{x \in [x_{r-1}, x_r]} f^2(x), &amp; m_r' &amp;= \inf_{x \in [x_{r-1}, x_r]} f^2(x).
+\end{aligned}$$
+Take $\alpha, \beta \in [x_{r-1}, x_r]$. Now,
+$$\begin{aligned}
+|f^2(\alpha) - f^2(\beta)| &amp;= |\{f(\alpha)\}^2 - \{f(\beta)\}^2| \\
+&amp;= |f(\alpha) - f(\beta)|\,|f(\alpha) + f(\beta)| \\
+&amp;\le 2K\,|f(\alpha) - f(\beta)|.
+\end{aligned}$$
+Supremum of the set $\bigl\{|f^2(\alpha) - f^2(\beta)| : \alpha, \beta \in [x_{r-1}, x_r]\bigr\}$ is $M_r' - m_r'$, and the supremum of the set $\bigl\{|f(\alpha) - f(\beta)| : \alpha, \beta \in [x_{r-1}, x_r]\bigr\}$
+
+
+is $M_r - m_r$.
+
+Then, $M_r' - m_r' \le 2K(M_r - m_r)$ $\forall\, r = 1, 2, \dots, n$.
+$$\begin{aligned}
+U(P, f^2) - L(P, f^2) &amp;= (M_1' - m_1')(x_1 - x_0) + (M_2' - m_2')(x_2 - x_1) + \dots + (M_n' - m_n')(x_n - x_{n-1}) \\
+&amp;\le 2K\bigl[(M_1 - m_1)(x_1 - x_0) + (M_2 - m_2)(x_2 - x_1) + \dots + (M_n - m_n)(x_n - x_{n-1})\bigr] \\
+&amp;= 2K\bigl[U(P, f) - L(P, f)\bigr] \\
+&amp;&lt; \varepsilon.
+\end{aligned}$$
+This being a sufficient condition for integrability, $f^2$ is integrable on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let the functions $f : [a,b] \to \mathbb{R}$ &amp; $g : [a,b] \to \mathbb{R}$ be both integrable on $[a,b]$. Then $fg$ is integrable on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f, g \in \mathcal{R}[a,b]$, then $f$ and $g$ are bounded on $[a,b]$. Therefore $fg$ is bounded on $[a,b]$.
+
+Now,
+\[
+fg = \frac{1}{2}\bigl[(f + g)^2 - f^2 - g^2\bigr].
+\]
+Since $f \in \mathcal{R}[a,b]$ and $g \in \mathcal{R}[a,b]$, then
+
+
+$\frac{1}{2}(f + g)^2$, $\frac{1}{2}f^2$, $\frac{1}{2}g^2$ are all integrable on $[a,b]$. Hence $fg$ is integrable on $[a,b]$. <span class="qed">□</span></div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

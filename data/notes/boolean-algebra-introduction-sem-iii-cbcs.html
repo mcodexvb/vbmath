@@ -1,0 +1,188 @@
+<section id="boolean-algebra" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Boolean Algebra</span><a class="sec-link" href="#boolean-algebra" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+A non-empty set $B$ together with two binary operations $(+)$ and $(\cdot)$ and a unary operation $(')$ is a <strong>Boolean Algebra</strong> if it follows the following postulates:
+<dl class="note-dl"><dt>$(P_1)$</dt><dd>The operations $(+)$ and $(\cdot)$ are commutative, i.e.,
+  \[
+    a + b = b + a \quad \text{and} \quad a \cdot b = b \cdot a, \quad \forall\, a, b \in B.
+  \]</dd><dt>$(P_3)$</dt><dd>There are identity elements $0$ and $1$ in $B$ such that
+  \[
+    a + 0 = a \quad \text{and} \quad a \cdot 1 = a, \quad \forall\, a \in B.
+  \]</dd><dt>$(P_2)$</dt><dd>For each $a, b, c \in B$,
+  \[
+    a \cdot (b + c) = a \cdot b + a \cdot c \quad \text{and} \quad a + b \cdot c = (a + b) \cdot (a + c), \quad \text{[Distribution].}
+  \]</dd><dt>$(P_4)$</dt><dd>For each $a \in B$, $\exists\, a' \in B$ such that
+  \[
+    a + a' = 1 \quad \text{and} \quad a a' = 0.
+  \]</dd></dl></div>
+<div class="thm-box"><strong>Example.</strong> Let $S$ be a non-empty set. Then $\langle P(S), \cup, \cap, -, \phi, S \rangle$ forms a Boolean Algebra.</div>
+        </section><section id="principle-of-duality" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Principle of Duality</span><a class="sec-link" href="#principle-of-duality" aria-label="Link to this section">#</a></h3>
+          <p>Every statement or algebraic identity deducible from the postulates of a Boolean Algebra remains valid if the operations $(+)$ and $(\cdot)$, and the identity elements $0$ and $1$ are interchanged throughout.</p>
+<p>thm1
+In any Boolean Algebra if $T$ is a theorem then $\mathrm{dual}(T)$ is also a theorem.
+thm1</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $T$ is a theorem then it has a proof $P$. $P$ has a finite number of statements, whose last statement is $T$. By the principle of duality, the dual of every statement is valid. So the dual of the last of the statements of $P$ is valid and it is $\mathrm{dual}(T)$. Then $\mathrm{dual}(T)$ has a proof. Hence, $\mathrm{dual}(T)$ is a theorem. <span class="qed">□</span></div>
+<p>t2
+The element $x'$ which is the complement of $x$ in $B$ is unique.
+t2</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $x'$ is a complement of $x$, then
+\[
+  x + x' = 1 \quad \text{and} \quad x x' = 0.
+\]
+If possible suppose $y$ is another complement of $x$, then
+\[
+  x + y = 1 \quad \text{and} \quad x y = 0.
+\]
+Now,
+$$\begin{aligned}
+  y &amp;= y \cdot 1 &amp;&amp; [\text{By } P_3] \\
+    &amp;= y \cdot (x + x') &amp;&amp; [\text{By } P_4] \\
+    &amp;= y \cdot x + y x' &amp;&amp; [\text{By } P_2] \\
+    &amp;= x \cdot y + y x' &amp;&amp; [\text{By } P_1] \\
+    &amp;= 0 + y x' &amp;&amp; [\text{Assumption}] \\
+    &amp;= x x' + y x' &amp;&amp; [\text{By } P_4] \\
+    &amp;= x'(x + y) &amp;&amp; [\text{By } P_2] \\
+    &amp;= x' \cdot 1 &amp;&amp; [\text{By assumption}] \\
+    &amp;= x' &amp;&amp; [\text{By } P_3].
+\end{aligned}$$
+So, the complement of any element in $B$ is unique. <span class="qed">□</span></div>
+<p>t3
+For any $a \in B$, $(a')' = a$.
+t3</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  a' + a &amp;= a + a' &amp;&amp; [P_1] \\
+         &amp;= 1 &amp;&amp; [P_4] \\
+  a' a   &amp;= a a' &amp;&amp; [P_1] \\
+         &amp;= 0 &amp;&amp; [P_4].
+\end{aligned}$$
+Since $a' + a = 1$ and $a' a = 0$, it gives that $a$ is the complement of $a'$, i.e., $(a')' = a$. <span class="qed">□</span></div>
+<p>t4
+$x + x = x$ and $x \cdot x = x$.   [<strong>Idempotent</strong>]
+t4</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  x &amp;= x + 0 &amp;&amp; [P_3] \\
+    &amp;= x + x x' &amp;&amp; [P_4] \\
+    &amp;= (x + x) \cdot (x + x') &amp;&amp; [P_2] \\
+    &amp;= (x + x) \cdot 1 &amp;&amp; [P_4] \\
+    &amp;= x + x &amp;&amp; [P_3].
+\end{aligned}$$
+Now by Theorem 1, $x = x \cdot x$. <span class="qed">□</span></div>
+<p>t5
+$x + 1 = 1$ and $x \cdot 0 = 0$.   [<strong>Bound laws</strong>]
+t5</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  1 &amp;= x + x' &amp;&amp; [P_4] \\
+    &amp;= x + x' \cdot 1 &amp;&amp; [P_3] \\
+    &amp;= (x + x')(x + 1) &amp;&amp; [P_2] \\
+    &amp;= 1 \cdot (x + 1) &amp;&amp; [P_4] \\
+    &amp;= x + 1 &amp;&amp; [P_3].
+\end{aligned}$$
+Now by Theorem 1, $x \cdot 0 = 0$. <span class="qed">□</span></div>
+<p>t6
+$x + xy = x$ and $x \cdot (x + y) = x$.
+t6</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  x + xy &amp;= x \cdot 1 + xy &amp;&amp; [P_3] \\
+         &amp;= x \cdot (1 + y) &amp;&amp; [P_2] \\
+         &amp;= x \cdot 1 &amp;&amp; [\text{By } T_5] \\
+         &amp;= x &amp;&amp; [\text{By } P_3].
+\end{aligned}$$
+Now by Theorem 1, $x \cdot (x + y) = x$. <span class="qed">□</span></div>
+<p>t7
+$0' = 1$;  $1' = 0$.
+t7</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  0 + 1 &amp;= 1 + 0 &amp;&amp; [P_1] \\
+        &amp;= 1 &amp;&amp; [\text{By } P_3] \\
+  0 \cdot 1 &amp;= 1 \cdot 0 &amp;&amp; [P_1] \\
+            &amp;= 0 &amp;&amp; [\text{By } P_3].
+\end{aligned}$$
+So by $P_4$, $0' = 1$ and $1' = 0$. <span class="qed">□</span></div>
+<p>t8[<strong>De-Morgan's Law</strong>]
+$$\begin{aligned}
+  (x + y)' &amp;= x' \cdot y' \\
+  (x \cdot y)' &amp;= x' + y'.
+\end{aligned}$$
+t8</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $$\begin{aligned}
+  (x + y) + x' \cdot y'
+    &amp;= (x + y + x') \cdot (x + y + y') &amp;&amp; [\text{By } P_2] \\
+    &amp;= (y + x + x') \cdot (x + y + y') &amp;&amp; [P_1] \\
+    &amp;= (y + 1) \cdot (x + 1) &amp;&amp; [P_4] \\
+    &amp;= 1 \cdot 1 &amp;&amp; [\text{By } T_5] \\
+    &amp;= 1 &amp;&amp; [\text{By } P_3].
+\end{aligned}$$
+Again,
+$$\begin{aligned}
+  (x + y) \cdot x' y'
+    &amp;= x x' y' + y x' y' &amp;&amp; [P_2] \\
+    &amp;= x x' y' + y y' x' &amp;&amp; [P_1] \\
+    &amp;= 0 \cdot y' + 0 \cdot x' &amp;&amp; [P_4] \\
+    &amp;= 0 + 0 &amp;&amp; [T_5] \\
+    &amp;= 0.
+\end{aligned}$$
+So by $P_4$, $(x + y)' = x' y'$.
+
+Now by $T_1$, $(x \cdot y)' = x' + y'$. <span class="qed">□</span></div>
+        </section><section id="boolean-expressions-boolean-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Boolean Expressions &amp; Boolean Functions</span><a class="sec-link" href="#boolean-expressions-boolean-functions" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+A term of the form $x_1^{a_1} x_2^{a_2} \cdots x_n^{a_n}$ in $n$ Boolean variables where $x_i^{a_i}$ is $x_i$ or $x_i'$ for each $i = 1, 2, \ldots, n$ is called a <strong>minterm</strong>.
+</div>
+<div class="thm-box"><strong>Example.</strong> Consider $3$ Boolean variables $x, y, z$. The minterms in $3$ Boolean variables $x, y, z$ are
+\[
+  \bar{x} \cdot \bar{y} \cdot \bar{z},\; \bar{x}\bar{y}z,\; \bar{x}y\bar{z},\; \bar{x}yz,\; x\bar{y}\bar{z},\; x\bar{y}z,\; xy\bar{z},\; xyz.
+\]</div>
+<div class="thm-box"><strong>Note.</strong> (1) If each of $n$ variables is assigned the value $0$ or $1$ in an arbitrary manner, then exactly one minterm will have the value $1$ and all other terms will have the value $0$.
+
+(2) For $n$ Boolean variables there are exactly $2^n$ number of minterms.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x_1, x_2, \ldots, x_n$ be $n$ Boolean variables. Now $x_i^{a_i}$ is either $x_i$ or $x_i'$ for each $i = 1, 2, \ldots, n$. So for each $x_i^{a_i}$ there are two possible ways. Now there are $n$ number of Boolean variables. So the number of minterms is $2^n$. <span class="qed">□</span></div>
+        </section><section id="disjunctive-normal-form-dnf" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Disjunctive Normal Form [dnf]</span><a class="sec-link" href="#disjunctive-normal-form-dnf" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+A Boolean function is said to be in <strong>disjunctive normal form</strong> in $n$ variables $x_1, x_2, \ldots, x_n$ for $n &gt; 0$ if the function is a sum of terms of the type $x_1^{a_1} x_2^{a_2} \cdots x_n^{a_n}$ where $x_i^{a_i}$ is either $x_i$ or $x_i'$ for each $i = 1, 2, \ldots, n$ and no two terms are identical.
+</div>
+<div class="thm-box"><strong>Note.</strong> $0$ and $1$ are said to be in disjunctive normal form in $n$ variables for any $n &gt; 0$.</div>
+<div class="thm-box"><strong>Note.</strong> For $n$ Boolean variables there are exactly $2^{2^n}$ number of distinct Boolean functions which are in disjunctive normal form.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We know that for $n$ Boolean variables there are exactly $2^n$ number of minterms. Now there are Boolean functions which contain no minterm or all minterms. Again there are so many Boolean functions which contain $1, 2, \ldots, 2^n - 1$ number of minterms among $2^n$. So total number of distinct Boolean functions which are in disjunctive normal form is $2^{2^n}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> If a Boolean function does not contain any minterm then this function is equivalent to $0$.
+
+And if a Boolean function contains all minterms then it is equivalent to $1$.</div>
+<div class="thm-box"><strong>Note.</strong> A function in disjunctive normal form is usually known as a function in <strong>sum of products (SOP)</strong> form.</div>
+<div class="thm-box thm-defn"><strong>Definition.</strong> 
+That disjunctive normal form in $n$ variables which contains $2^n$ terms is called the <strong>complete disjunctive normal form</strong> in $n$ variables.
+</div>
+<div class="thm-box thm-thm"><strong>Theorem.</strong> 
+If each of $n$ variables is assigned the value $0$ or $1$ in an arbitrary manner, then exactly one term in a complete disjunctive normal form in $n$ variables will have the value $1$ and all other terms will have the value zero.
+</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $a_1, a_2, \ldots, a_n$ represent the values assigned to $x_1, x_2, \ldots, x_n$, where each $a_i$ is either zero or one. Use $x_i$ if $a_i = 1$ and $x_i'$ if $a_i = 0$ for each $i = 1, 2, \ldots, n$. The term so selected is a product of $n$ ones and hence is $1$. All other terms in the complete normal form will contain at least one factor $0$ and hence will be $0$. <span class="qed">□</span></div>
+        </section><section id="maxterm" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Maxterm</span><a class="sec-link" href="#maxterm" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+A term of the form $x_1^{a_1} + x_2^{a_2} + \cdots + x_n^{a_n}$ in $n$ Boolean variables $x_1, x_2, \ldots, x_n$ for $n &gt; 0$ where $x_i^{a_i}$ is either $x_i$ or $x_i'$ for each $i = 1, 2, \ldots, n$ is called a <strong>maxterm</strong>.
+</div>
+<div class="thm-box"><strong>Example.</strong> Consider $3$ Boolean variables $x, y, z$. Then the maxterms are
+\[
+  (\bar{x} + \bar{y} + \bar{z}),\; (\bar{x} + \bar{y} + z),\; (\bar{x} + y + \bar{z}),\; (\bar{x} + y + z),\; (x + \bar{y} + \bar{z}),\; (x + \bar{y} + z),\; (x + y + \bar{z}),\; (x + y + z).
+\]</div>
+<div class="thm-box"><strong>Note.</strong> (i) For $n$ Boolean variables there are exactly $2^n$ number of maxterms.
+
+(ii) If each of $n$ variables is assigned the value $0$ or $1$, then exactly one maxterm will have the value $0$ and all other maxterms will have the value $1$.</div>
+        </section><section id="conjunctive-normal-form" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Conjunctive Normal Form</span><a class="sec-link" href="#conjunctive-normal-form" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+A Boolean function is said to be in <strong>conjunctive normal form</strong> in $n$ variables $x_1, x_2, \ldots, x_n$ (for $n &gt; 0$) if the function is a product of factors of the type $x_1^{a_1} + x_2^{a_2} + \cdots + x_n^{a_n}$ where $x_i^{a_i}$ is either $x_i$ or $x_i'$ for each $i = 1, 2, \ldots, n$ and no two factors are identical.
+</div>
+<div class="thm-box"><strong>Note.</strong> (1) $0$ and $1$ are in conjunctive normal form in $n$ variables for $n &gt; 0$.
+
+(2) For $n$ Boolean variables there are exactly $2^{2^n}$ number of distinct functions which are in conjunctive normal form.</div>
+<div class="thm-box"><strong>Note.</strong> Conjunctive normal form is also known as <strong>product of sums [POS]</strong> form.</div>
+<div class="thm-box thm-defn"><strong>Definition.</strong> 
+That conjunctive normal form in $n$ variables which contains $2^n$ factors is called the <strong>complete conjunctive normal form</strong> in $n$ variables.
+</div>
+<div class="thm-box thm-thm"><strong>Theorem.</strong> 
+If each of $n$ variables is assigned the value $0$ or $1$, then exactly one factor of the complete normal form will have the value $0$ and all other factors will have the value $1$.
+</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $a_1, a_2, \ldots, a_n$ represent the values assigned to $x_1, x_2, \ldots, x_n$, where $a_i$ is either $0$ or $1$ for each $i = 1, 2, \ldots, n$. Use $x_i$ if $a_i = 1$ and $x_i'$ if $a_i = 0$ for each $i = 1, 2, \ldots, n$.<span class="ednote"><span class="ednote-lbl">Note:</span> <em>Transcriber's note:</em> Reproduced verbatim from the handwritten source. Strictly, for the selected maxterm factor to evaluate to $0$, one selects $x_i$ if $a_i = 0$ and $x_i'$ if $a_i = 1$.</span> The factor so selected is a sum of $n$ zeros and hence is zero. All other factors in the complete normal form will contain at least one $1$ and hence will be $1$. <span class="qed">□</span></div>
+        </section>

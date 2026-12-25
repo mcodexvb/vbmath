@@ -1,0 +1,326 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Ring Homomorphism II</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> Integral Domain &amp; Field of Fractions</p>
+<div class="thm-box"><strong>Definition.</strong> A commutative ring with unity $R$ is said to be an integral domain if $ab = 0 \implies$ either $a = 0$ or $b = 0$ in $R$.</div>
+<p> <strong><u>Ex:</u></strong> $\mathbb{Z},\; \mathbb{Z}[i],\; \mathbb{Z}[x],\; \mathbb{Q},\; \mathbb{R}$ etc.</p>
+<div class="thm-box"><strong>Definition.</strong> A<span class="ednote">[Ed.: “An”.]</span> integral domain $R$ is a field if every non-zero element of $R$ is an<span class="ednote">[Ed.: “a”.]</span> unit.<span class="ednote">[Ed.: Conventionally, $R$ is also assumed nontrivial ($1 \neq 0$).]</span></div>
+<div class="thm-box"><strong>Theorem.</strong> A finite integral domain is a field.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be an integral domain. Then $\exists$ a field $F$ such that $\exists$ an injective ring homomorphism $\phi : R \to F$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider $S = \mathbb{R} \times (\mathbb{R} \setminus \{0\})$.<span class="ednote">[Ed.: Written as $\mathbb{R}$ in the notes; denotes the integral domain $R$, i.e., $S = R \times (R \setminus \{0\})$.]</span>
+
+Define a relation ‘$\sim$’ on $S$ by the following condition:
+\[
+  (a,b) \sim (c,d) \iff ad = bc.
+\]
+Now, we check that ‘$\sim$’ is an equivalence relation.
+
+ 
+ <strong><u>Reflexivity:</u></strong> $(a,b) \sim (a,b)$ because $ab = ab$.
+
+ 
+ <strong><u>Symmetry:</u></strong> Let $(a,b) \sim (c,d)$
+$$\begin{aligned}
+  &amp;\implies ad = bc \\
+  &amp;\implies bc = ad \\
+  &amp;\implies cb = da \\
+  &amp;\implies (c,d) \sim (a,b).
+\end{aligned}$$
+
+
+ <strong><u>Transitivity:</u></strong> Let $(a,b) \sim (c,d)$ &amp; $(c,d) \sim (e,f)$.
+
+Then $ad = bc$ &amp; $cf = de$.
+
+Now, $adf = bcf$
+$$\begin{aligned}
+  &amp;\implies afd = bde &amp;&amp; [\because\; cf = de] \\
+  &amp;\implies afd - bde = 0 \\
+  &amp;\implies afd - bed = 0 \\
+  &amp;\implies d(af - be) = 0 \\
+  &amp;\implies af - be = 0 &amp;&amp; [\because\; R \text{ is an integral domain \&amp; } d \neq 0] \\
+  &amp;\implies af = be \\
+  &amp;\implies (a,b) \sim (e,f).
+\end{aligned}$$
+
+Therefore ‘$\sim$’ is an equivalence<span class="ednote">[Ed.: “equivalence relation”.]</span> on $S$.
+
+Hence ‘$\sim$’ induces a partition of $S$ into some equivalence classes.
+
+We denote the class containing $(a,b)$ by $\left[\dfrac{a}{b}\right]$.
+
+Let
+\[
+  F = \left\{ \left[\frac{a}{b}\right] \;\middle|\; a \in \mathbb{R} \text{ \&amp; } b \in \mathbb{R} \setminus \{0\} \right\}.
+\] <span class="ednote ednote-block">[Ed.: Written as $\mathbb{R}$ in the notes; denotes the integral domain $R$.]</span>
+Define ‘$+$’ &amp; ‘$\cdot$’ on $F$ by
+\[
+  \left[\frac{a}{b}\right] + \left[\frac{c}{d}\right] = \left[\frac{ad+bc}{bd}\right]
+\]
+&amp;
+\[
+  \left[\frac{a}{b}\right] \cdot \left[\frac{c}{d}\right] = \left[\frac{ac}{bd}\right].
+\]
+
+
+We will show that ‘$+$’ &amp; ‘$\cdot$’ are well-defined.
+
+Suppose, $\left[\dfrac{a_1}{b_1}\right] = \left[\dfrac{a_2}{b_2}\right]$ &amp; $\left[\dfrac{c_1}{d_1}\right] = \left[\dfrac{c_2}{d_2}\right]$.
+
+Then $a_1 b_2 = a_2 b_1$ &amp; $c_1 d_2 = c_2 d_1$.
+
+Now,
+$$\begin{aligned}
+  (a_1 d_1 + b_1 c_1)(b_2 d_2)
+  &amp;= (a_1 d_1)(b_2 d_2) + (b_1 c_1)(b_2 d_2) \\
+  &amp;= (a_1 b_2)(d_1 d_2) + (c_1 d_2)(b_1 b_2) \\
+  &amp;= (a_2 b_1)(d_1 d_2) + (c_2 d_1)(b_1 b_2) \\
+  &amp;= (a_2 d_2 + b_2 c_2) b_1 d_1
+\end{aligned}$$
+$$\begin{aligned}
+  &amp;\implies \left[\frac{a_1 d_1 + b_1 c_1}{b_1 d_1}\right] = \left[\frac{a_2 d_2 + b_2 c_2}{b_2 d_2}\right] \\
+  &amp;\implies \left[\frac{a_1}{b_1}\right] + \left[\frac{c_1}{d_1}\right] = \left[\frac{a_2}{b_2}\right] + \left[\frac{c_2}{d_2}\right].
+\end{aligned}$$
+
+Again, $(a_1 b_2)(c_1 d_2) = (a_2 b_1)(c_2 d_1)$
+$$\begin{aligned}
+  &amp;\implies (a_1 c_1)(b_2 d_2) = (a_2 c_2)(b_1 d_1) \\
+  &amp;\implies \left[\frac{a_1 c_1}{b_1 d_1}\right] = \left[\frac{a_2 c_2}{b_2 d_2}\right] \\
+  &amp;\implies \left[\frac{a_1}{b_1}\right] \cdot \left[\frac{c_1}{d_1}\right] = \left[\frac{a_2}{b_2}\right] \cdot \left[\frac{c_2}{d_2}\right].
+\end{aligned}$$
+
+Hence ‘$+$’ &amp; ‘$\cdot$’ are well-defined on $F$.
+
+Note that $\left[\dfrac{0}{1}\right]$ &amp; $\left[\dfrac{1}{1}\right]$ are the additive &amp; multiplicative identities of $F$ respectively.
+
+
+For any $\left[\dfrac{a}{b}\right] \neq \left[\dfrac{a}{1}\right]$<span class="ednote">[Ed.: Slip in notes: written as $\left[\frac{a}{1}\right]$; should be $\left[\frac{0}{1}\right]$ so that $a \neq 0$ and $\left[\frac{b}{a}\right] \in F$.]</span> $\in F$, we have $\left[\dfrac{b}{a}\right] \in F$ such that
+\[
+  \left[\frac{a}{b}\right] \cdot \left[\frac{b}{a}\right] = \left[\frac{b}{a}\right] \cdot \left[\frac{a}{b}\right] = \left[\frac{1}{1}\right].
+\]
+So, $\left[\dfrac{b}{a}\right]$ is the multiplicative inverse of $\left[\dfrac{a}{b}\right]$.
+
+Hence $F$ is a field.<span class="ednote">[Ed.: Verification of the remaining field axioms (associativity, commutativity, additive inverses $\left[\frac{-a}{b}\right]$, and distributivity) is left implicit in the notes.]</span>
+
+It remains to prove that $\exists$ an injective ring homomorphism from<span class="ednote">[Ed.: Redundant “from”.]</span> $\phi : R \to F$.
+
+Define $\phi : R \to F$ by
+\[
+  \phi(r) = \left[\frac{r}{1}\right].
+\]
+Then
+$$\begin{aligned}
+  \phi(r_1 + r_2)
+  &amp;= \left[\frac{r_1 + r_2}{1}\right] \\
+  &amp;= \left[\frac{r_1}{1}\right] + \left[\frac{r_2}{1}\right] &amp;&amp; (\because\; \text{addition is well-defined}) \\
+  &amp;= \phi(r_1) + \phi(r_2) &amp;&amp; \forall\, r_1, r_2 \in R,
+\end{aligned}$$
+$$\begin{aligned}
+  \phi(r_1 r_2)
+  &amp;= \left[\frac{r_1 r_2}{1}\right] = \left[\frac{r_1}{1}\right] \cdot \left[\frac{r_2}{1}\right] &amp;&amp; (\because\; \text{multiplication is well-defined}) \\
+  &amp;= \phi(r_1) \cdot \phi(r_2) &amp;&amp; \forall\, r_1, r_2 \in R,
+\end{aligned}$$
+and
+\[
+  \phi(1) = \left[\frac{1}{1}\right].
+\]
+
+
+Hence $\phi$ is a ring homomorphism.
+
+It only remains to prove that $\phi$ is injective.
+
+Suppose $\phi(r_1) = \phi(r_2)$
+$$\begin{aligned}
+  &amp;\implies \left[\frac{r_1}{1}\right] = \left[\frac{r_2}{1}\right] \\
+  &amp;\implies r_1 \cdot 1 = r_2 \cdot 1 \\
+  &amp;\implies r_1 = r_2.
+\end{aligned}$$
+
+Therefore, $\phi$ is injective. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $R$ be an integral domain. Let $K$ be a field and $\psi : R \to K$ be an injective ring homomorphism. Then there exists a unique ring homomorphism $\Psi : F \to K$ such that $\Psi|_R = \psi$.<span class="ednote">[Ed.: Here $F$ is the field of fractions of $R$, and $\Psi|_R = \psi$ identifies $R$ with its isomorphic image $\phi(R) = \left\{\left[\frac{r}{1}\right] \;\middle|\; r \in R\right\} \subseteq F$, i.e., $\Psi\!\left(\left[\frac{r}{1}\right]\right) = \psi(r)$.]</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\Psi : F \to K$ by setting
+\[
+  \Psi\!\left(\left[\frac{a}{b}\right]\right) = \psi(a)\psi(b)^{-1} \quad \forall\, \left[\frac{a}{b}\right] \in F.
+\]
+Note that $b \neq 0$; $\psi : R \to K$ is injective, then $\psi(b) \neq 0$ in $K$. Therefore $\psi(b)^{-1} \in K$, because $K$ is a field.
+
+Thus $\Psi$ is defined.
+
+ 
+ <strong><u>Well-definedness:</u></strong> Assume that $\left[\dfrac{a}{b}\right] = \left[\dfrac{c}{d}\right]$ where $a, c \in R$ &amp; $b, d \in R \setminus \{0\}$
+$$\begin{aligned}
+  &amp;\implies ad = bc \\
+  &amp;\implies \psi(ad) = \psi(bc) \\
+  &amp;\implies \psi(a)\psi(d) = \psi(b)\psi(c) &amp;&amp; [\because\; \psi \text{ is homomorphism}] \\
+
+  &amp;\implies \psi(a)\psi(b)^{-1}\psi(d)^{-1}\psi(d) = \psi(b)\psi(b)^{-1}\psi(d)^{-1}\psi(c) &amp;&amp; [\because\; b, d \in R \setminus \{0\},\text{ therefore } \psi(b) \neq 0, \psi(d) \neq 0 \text{ in } K] \\
+  &amp;\implies \psi(a)\psi(b)^{-1} = \psi(c)\psi(d)^{-1} \\
+  &amp;\implies \Psi\!\left(\left[\frac{a}{b}\right]\right) = \Psi\!\left(\left[\frac{c}{d}\right]\right).
+\end{aligned}$$
+Consequently, $\Psi$ is well-defined.
+
+ 
+ <strong><u>Homomorphism:</u></strong>
+$$\begin{aligned}
+  \Psi\!\left(\left[\frac{a}{b}\right] + \left[\frac{c}{d}\right]\right)
+  &amp;= \Psi\!\left(\left[\frac{ad+bc}{bd}\right]\right) \\
+  &amp;= \psi(ad+bc)\psi(bd)^{-1} \\
+  &amp;= \left\{\psi(a)\psi(d) + \psi(b)\psi(c)\right\} \cdot \psi(b)^{-1}\psi(d)^{-1} \\
+  &amp;= \psi(a)\psi(d)\psi(b)^{-1}\psi(d)^{-1} + \psi(b)\psi(c)\psi(b)^{-1}\psi(d)^{-1} &amp;&amp; [\because\; \psi \text{ is a ring homomorphism}] \\
+  &amp;= \psi(a)\psi(b)^{-1} + \psi(c)\psi(d)^{-1} \\
+  &amp;= \Psi\!\left(\left[\frac{a}{b}\right]\right) + \Psi\!\left(\left[\frac{c}{d}\right]\right).
+\end{aligned}$$
+$$\begin{aligned}
+  \Psi\!\left(\left[\frac{a}{b}\right]\left[\frac{c}{d}\right]\right)
+  &amp;= \Psi\!\left(\left[\frac{ac}{bd}\right]\right) \\
+  &amp;= \psi(ac)\psi(bd)^{-1} \\
+  &amp;= \psi(a)\psi(c)\psi(b)^{-1}\psi(d)^{-1} &amp;&amp; [\because\; \psi \text{ is a ring homomorphism}] \\
+
+  &amp;= \left\{\psi(a)\psi(b)^{-1}\right\}\left\{\psi(c)\psi(d)^{-1}\right\} \\
+  &amp;= \Psi\!\left(\left[\frac{a}{b}\right]\right)\Psi\!\left(\left[\frac{c}{d}\right]\right).
+\end{aligned}$$
+&amp;
+\[
+  \Psi\!\left(\left[\frac{1}{1}\right]\right) = \psi(1)\psi(1)^{-1} = 1.
+\]
+Therefore $\Psi$ is a ring homomorphism from the field $F$ to $K$ and hence it is injective.
+
+ 
+ <strong><u>Uniqueness:</u></strong> We have constructed $\Psi : F \to K$ such that
+\[
+  \Psi\!\left(\left[\frac{r}{1}\right]\right) = \psi(r) \quad \forall\, r \in R.
+\]
+If possible let $\Phi : F \to K$ be a ring homomorphism such that
+\[
+  \Phi\!\left(\left[\frac{r}{1}\right]\right) = \psi(r) \quad \forall\, r \in R.
+\]
+For any $x\, (\neq 0) \in R$, we have
+$$\begin{aligned}
+  \Phi\!\left(\left[\frac{1}{1}\right]\right) &amp;= \Psi\!\left(\left[\frac{1}{1}\right]\right) \\
+  \implies \Phi\!\left(\left[\frac{x}{x}\right]\right) &amp;= \Psi\!\left(\left[\frac{x}{x}\right]\right) \\
+  \implies \Phi\!\left(\left[\frac{x}{1}\right]\left[\frac{1}{x}\right]\right) &amp;= \Psi\!\left(\left[\frac{x}{1}\right]\left[\frac{1}{x}\right]\right) \\
+  \implies \Phi\!\left(\left[\frac{x}{1}\right]\right)\Phi\!\left(\left[\frac{1}{x}\right]\right) &amp;= \Psi\!\left(\left[\frac{x}{1}\right]\right)\Psi\!\left(\left[\frac{1}{x}\right]\right) &amp;&amp; [\because\; \Phi \text{ \&amp; } \Psi \text{ are ring homomorphisms}] \\
+
+  \implies \psi(x)\Phi\!\left(\left[\frac{1}{x}\right]\right) &amp;= \psi(x)\Psi\!\left(\left[\frac{1}{x}\right]\right) \\
+  \implies \psi(x)\left\{\Phi\!\left(\left[\frac{1}{x}\right]\right) - \Psi\!\left(\left[\frac{1}{x}\right]\right)\right\} &amp;= 0 \\
+  \implies \Phi\!\left(\left[\frac{1}{x}\right]\right) - \Psi\!\left(\left[\frac{1}{x}\right]\right) &amp;= 0 &amp;&amp; [\because\; x \neq 0,\text{ then } \psi(x) \neq 0 \text{ in } K] \\
+  \implies \Phi\!\left(\left[\frac{1}{x}\right]\right) &amp;= \Psi\!\left(\left[\frac{1}{x}\right]\right).
+\end{aligned}$$
+Therefore for any $\left[\dfrac{x}{y}\right] \in F$, we have
+$$\begin{aligned}
+  \Phi\!\left(\left[\frac{x}{y}\right]\right)
+  &amp;= \Phi\!\left(\left[\frac{x}{1}\right]\right)\Phi\!\left(\left[\frac{1}{y}\right]\right) &amp;&amp; [\because\; \Phi \text{ is ring homomorphism}] \\
+  &amp;= \Psi\!\left(\left[\frac{x}{1}\right]\right)\Psi\!\left(\left[\frac{1}{y}\right]\right) \\
+  &amp;= \Psi\!\left(\left[\frac{x}{y}\right]\right) &amp;&amp; [\because\; \Psi \text{ is ring homomorphism}]
+\end{aligned}$$
+$\implies \Phi \equiv \Psi$.
+
+Hence $\Psi$ is unique ring homomorphism. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition.</strong> Let $R$ be an integral domain. The smallest field containing $R$ is called “Field of fraction” of $R$ or “Fraction Field” of $R$. It is denoted by $Q(R)$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $R = \mathbb{Z}$.
+
+For any $n \in \mathbb{Z} \setminus \{0\}$, the multiplicative inverse of $n$ should belongs<span class="ednote">[Ed.: “belong”.]</span> to $Q(\mathbb{Z})$.
+
+So, for any $m, n \in \mathbb{Z}$ with $n \neq 0$, we have
+\[
+  m \in \mathbb{Z} \subseteq Q(\mathbb{Z}) \quad \text{\&amp;} \quad n^{-1} \in Q(\mathbb{Z}).
+\]
+$\implies mn^{-1} \in Q(\mathbb{Z})$.
+
+In other words, $\mathbb{Q} \subseteq Q(\mathbb{Z})$.
+
+Since $Q(\mathbb{Z})$ is the smallest field containing $\mathbb{Z}$, then $Q(\mathbb{Z}) \subseteq \mathbb{Q}$.
+
+Hence, $\mathbb{Q} = Q(\mathbb{Z})$.</div>
+<div class="thm-box"><strong>Nonexample.</strong> 
+<ol class="note-list"><li>$\mathbb{Z} \times \mathbb{Z}$ is not an integral domain because $(1,0) \cdot (0,1) = (0,0)$.</li><li>$R = C[0,1] = \{ f : [0,1] \to \mathbb{R} \mid f \text{ is continuous} \}$.
+
+  $R$ is a ring with the binary operations defined by
+  \[
+    (f+g)(x) = f(x) + g(x)
+  \]
+  &amp;
+  \[
+    (f \cdot g)(x) = f(x) \cdot g(x) \quad \forall\, f(x), g(x) \in C[0,1].
+  \]
+  The constant function $0$ &amp; $1$ are additive &amp; multiplicative identities of $R$ respectively.
+
+  $C[0,1]$ is not an integral domain because
+  
+  \[
+    f(x) = \begin{cases}
+      x - \dfrac{1}{2} &amp; ;\; 0 \le x &lt; \dfrac{1}{2} \\[1.2ex]
+      0 &amp; ;\; \dfrac{1}{2} \le x \le 1
+    \end{cases}
+    \quad \text{\&amp;} \quad
+    g(x) = \begin{cases}
+      0 &amp; ;\; 0 \le x &lt; \dfrac{1}{2} \\[1.2ex]
+      x - \dfrac{1}{2} &amp; ;\; \dfrac{1}{2} \le x \le 1.
+    \end{cases}
+  \]
+  Then $f(x) \cdot g(x) = 0 \quad \forall\, x \in [0,1]$ but $f \equiv 0$ &amp; $g \equiv 0$.<span class="ednote">[Ed.: Slip in notes: should be $f \not\equiv 0$ &amp; $g \not\equiv 0$.]</span></li></ol>
+</div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Find the quotient field / fraction field of $\mathbb{Z}[i]$.
+</div>
+<p>  $\implies\; \mathbb{Z}[i] = \{a + ib \mid a, b \in \mathbb{Z}\}$.</p>
+<p>Let $\dfrac{a+ib}{c+id} \in Q(\mathbb{Z}[i])$.<span class="ednote">[Ed.: Implicitly $c + id \neq 0$, so $c^2 + d^2 \neq 0$.]</span></p>
+<p>Now,
+$$\begin{aligned}
+  \frac{a+ib}{c+id}
+  &amp;= \frac{(a+ib)(c-id)}{c^2 + d^2} \\
+  &amp;= \frac{(ac+bd) + i(bc-ad)}{c^2 + d^2} \\
+  &amp;= \frac{ac+bd}{c^2 + d^2} + i\,\frac{bc-ad}{c^2 + d^2} \\
+  &amp;\in \mathbb{Q}(i).
+\end{aligned}$$
+So,
+$$
+  Q(\mathbb{Z}[i]) \subseteq \mathbb{Q}(i).
+$$</p>
+<p>Again, let $x + iy \in \mathbb{Q}(i)$ where $x = \dfrac{r}{s}$ &amp; $y = \dfrac{p}{q}$; $p, q, r, s \in \mathbb{Z}$ &amp; $s, q \neq 0$.</p>
+<p>Then
+$$\begin{aligned}
+  x + iy
+  &amp;= \frac{r}{s} + i\,\frac{p}{q} \\
+  &amp;= \frac{rq + isp}{sq}.
+\end{aligned}$$
+Since $rq + isp \in \mathbb{Z}[i]$ &amp; $sq \in \mathbb{Z} \setminus \{0\} \subseteq \mathbb{Z}[i] \setminus \{0\}$, we have $x + iy \in Q(\mathbb{Z}[i])$.</p>
+<p>So,
+$$
+  \mathbb{Q}(i) \subseteq Q(\mathbb{Z}[i]).
+$$</p>
+<p>From (1) &amp; (2), we have
+\[
+  \mathbb{Q}(i) = Q(\mathbb{Z}[i]).
+\]
+$\therefore$ Quotient field of $\mathbb{Z}[i]$ is $\mathbb{Q}(i)$.</p>
+<div class="thm-box"><strong>Proposition.</strong> Let $R$ be an integral domain with fraction field $K$. If $S$ is an integral domain with $R \subseteq S \subseteq K$, then $Q(S) = K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Note that $K$ is a field containing $S$. If $K$ is not the fraction field of $S$, then $Q(S)$ being the smallest field containing $S$ is contained in $K$.
+
+Then $R \subseteq S \subseteq Q(S) \subseteq K$.
+
+By the hypothesis, we have $Q(R) = K$. Then
+\[
+  R \subseteq S \subseteq Q(S) \subseteq Q(R).
+\]
+Since $Q(R)$ is the smallest field containing $R$, we conclude that
+\[
+  Q(S) = Q(R) = K,
+\]
+i.e., $Q(S) = K$. <span class="qed">□</span></div>
+<div class="thm-box thm-question"><strong>Question.</strong> 
+Let $R = \left\{ \dfrac{a}{b} \in \mathbb{Q} \;\middle|\; p \text{ does not divide } b \right\}$, where $p$ is any prime. Show that $R$ is an integral domain. Find the quotient field of $R$.<span class="ednote">[Ed.: Implicitly $a, b \in \mathbb{Z}$, $b \neq 0$, and $\frac{a}{b}$ is in lowest terms ($\gcd(a,b) = 1$).]</span>
+</div>
+<p>  $\implies$ Let $\dfrac{a}{b}, \dfrac{c}{d} \in R$. Then $p$ does not divide $b$ &amp; $d$. So $p$ does not divide $bd$.<span class="ednote">[Ed.: By Euclid's lemma, since $p$ is prime.]</span></p>
+<p>Now,
+\[
+  \frac{a}{b} - \frac{c}{d} = \frac{ad - bc}{bd} \in R
+\]
+&amp;
+\[
+  \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd} \in R.
+\]
+Hence $R$ is a subring of $\mathbb{Q}$, so it is an integral domain.<span class="ednote">[Ed.: Also $1 = \frac{1}{1} \in R$ since $p \nmid 1$, so $R$ is a commutative subring with unity of $\mathbb{Q}$, hence an integral domain.]</span></p>
+<p>It is clear that $\mathbb{Z} \subseteq R \subseteq \mathbb{Q}$.</p>
+<p>Since $\mathbb{Q}$ is the quotient field of $\mathbb{Z}$, then quotient field of $R$ is also $\mathbb{Q}$.</p>
+        </section>

@@ -1,0 +1,1126 @@
+<section id="legendre-polynomials" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Legendre Polynomials</span><a class="sec-link" href="#legendre-polynomials" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-abstract"><strong>Summary.</strong> 
+  This document is a faithful, page-by-page LaTeX transcription of the 31-page handwritten lecture notes on <strong>Special Functions</strong> (MMC-34, M.Sc. Semester III, Visva-Bharati University). Part I (Pages 1–23) develops <strong>Legendre Polynomials</strong>: Frobenius/descending-series solution of Legendre's differential equation, explicit closed-form representation, generating function and its consequences, special values and parity, polynomial expansion, orthogonality, the six recurrence relations, integral identities, Rodrigues' formula, monotonicity for $x&gt;1$, and reality/distinctness of zeros. Part II (Pages 24–31) develops <strong>Bessel Functions</strong>: Frobenius solution of Bessel's equation, Bessel function of the first kind $J_n(x)$, negative-order identity $J_{-n}(x) = (-1)^n J_n(x)$, half-integer Bessel functions $J_{\pm 1/2}(x)$, small-argument limit, Wronskian identity, and the six recurrence relations. Bengali margin notes are translated cleanly into English, and obvious handwritten clerical slips are flagged and corrected inline. The original scanned PDF contains only handwritten text and equations (no hand-drawn figures); native TikZ diagrams are included as illustrative companion figures.
+</div><p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span></p>
+        </section><section id="legendre-s-equation-and-its-series-solution" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Legendre's Equation and Its Series Solution</span><a class="sec-link" href="#legendre-s-equation-and-its-series-solution" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Legendre's Differential Equation).</strong> The second-order linear differential equation of the form
+$$
+(1 - x^2) y'' - 2x y' + n(n+1) y = 0, 
+$$
+where $n$ is a positive integer (more generally, a non-negative integer), is called <strong>Legendre's equation</strong>.</div>
+<p>Now we solve <span class="eqref">(leg)</span> in a series of descending powers of $x$. Let the series solution of <span class="eqref">(leg)</span> be
+\[
+y = \sum_{m=0}^{\infty} C_m x^{k-m}, \qquad \text{where } C_0 \neq 0.
+\]
+Differentiating term by term,
+\[
+y' = \sum_{m=0}^{\infty} C_m (k-m) x^{k-m-1},
+\qquad
+y'' = \sum_{m=0}^{\infty} C_m (k-m)(k-m-1) x^{k-m-2}.
+\]
+Substituting into <span class="eqref">(leg)</span>,
+$$\begin{aligned}
+(1 - x^2)\sum_{m=0}^{\infty} C_m (k-m)(k-m-1) x^{k-m-2}
+&amp;- 2x \sum_{m=0}^{\infty} C_m (k-m) x^{k-m-1} \\
+&amp;+ n(n+1)\sum_{m=0}^{\infty} C_m x^{k-m} = 0
+\end{aligned}$$
+$$\begin{aligned}
+\implies
+\sum_{m=0}^{\infty} C_m (k-m)(k-m-1) x^{k-m-2}
+&amp;- \sum_{m=0}^{\infty} C_m (k-m)(k-m-1) x^{k-m} \\
+&amp;- 2\sum_{m=0}^{\infty} C_m (k-m) x^{k-m}
++ n(n+1)\sum_{m=0}^{\infty} C_m x^{k-m} = 0
+\end{aligned}$$
+$$
+\implies
+\sum_{m=0}^{\infty} C_m (k-m)(k-m-1) x^{k-m-2}
+- \sum_{m=0}^{\infty} C_m \bigl[(k-m)(k-m-1) + 2(k-m) - n(n+1)\bigr] x^{k-m} = 0. 
+$$
+Now simplify the bracketed factor:
+$$\begin{aligned}
+(k-m)(k-m-1) + 2(k-m) - n(n+1)
+&amp;= (k-m)^2 - (k-m) + 2(k-m) - n(n+1) \\
+&amp;= (k-m)^2 - n^2 + (k-m) - n \\
+&amp;= (k-m-n)(k-m+n) + (k-m-n) \\
+&amp;= (k-m-n)(k-m+n+1).
+\end{aligned}$$
+Thus, from <span class="eqref">(leg2)</span>,
+$$
+\sum_{m=0}^{\infty} C_m (k-m)(k-m-1) x^{k-m-2}
+- \sum_{m=0}^{\infty} C_m (k-m-n)(k-m+n+1) x^{k-m} = 0. 
+$$
+Equating the coefficient of $x^k$ (the highest power of $x$) to zero:
+\[
+-C_0 (k-n)(k+n+1) = 0.
+\]
+Since $C_0 \neq 0$, the indicial roots are
+\[
+k = n, \quad -(n+1).
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span></p>
+<p>Equating the coefficient of $x^{k-1}$ to zero:
+\[
+C_1 (k-1-n)(k-1+n+1) = 0 \implies C_1(k-1-n)(k+n) = 0.
+\]
+For $k = n$ and $k = -(n+1)$, neither $(k-1-n)$ nor $(k+n)$ is zero, so
+\[
+C_1 = 0.
+\]</p>
+<p>Now from <span class="eqref">(leg3)</span>, to find the coefficient of $x^{k-m}$, shift the index in the first sum by replacing $m$ with $m-2$ <span class="ednote"><span class="ednote-lbl">Note:</span> handwritten as “Put $m=m-2$”</span>:
+$$\begin{aligned}
+&amp;\sum_{m=2}^{\infty} C_{m-2}\bigl(k-(m-2)\bigr)\bigl(k-(m-2)-1\bigr) x^{k-(m-2)-2}
+- \sum_{m=2}^{\infty} C_m (k-m-n)(k-m+n+1) x^{k-m} \\
+&amp;\qquad - C_0 (k-n)(k+n+1) x^k
+- C_1 (k-1-n)(k+n) x^{k-1} = 0.
+\end{aligned}$$
+Simplifying,
+$$\begin{aligned}
+\sum_{m=2}^{\infty} \bigl[C_{m-2}(k-m+2)(k-m+1) &amp;- C_m (k-m-n)(k-m+n+1)\bigr] x^{k-m} \\
+&amp;- C_0 (k-n)(k+n+1) x^k - C_1 (k-1-n)(k+n) x^{k-1} = 0.
+\end{aligned}$$
+Equating the coefficient of $x^{k-m}$ to zero gives the recurrence relation:
+$$
+C_m = \frac{(k-m+2)(k-m+1)}{(k-m-n)(k-m+n+1)}\, C_{m-2}, \qquad m = 2, 3, \dots 
+$$
+Putting $m = 3, 5, 7, \dots$ in <span class="eqref">(legrec)</span>, since $C_1 = 0$, we obtain
+\[
+C_3 = C_5 = C_7 = \cdots = 0.
+\]
+For even indices:
+$$\begin{aligned}
+C_2 &amp;= \frac{k(k-1)}{(k-2-n)(k-1+n)}\, C_0, \\
+C_4 &amp;= \frac{(k-2)(k-3)}{(k-4-n)(k-3+n)}\, C_2
+     = \frac{k(k-1)(k-2)(k-3)}{(k-4-n)(k-3+n)(k-2-n)(k-1+n)}\, C_0, \;\dots
+\end{aligned}$$</p>
+<p> 
+ <strong>Case I: $k = n$.</strong>
+$$\begin{aligned}
+C_2 &amp;= \frac{n(n-1)}{(-2)(2n-1)}\, C_0, \\
+C_4 &amp;= \frac{n(n-1)(n-2)(n-3)}{(-4)(-2)(2n-1)(2n-3)}\, C_0, \;\dots
+\end{aligned}$$
+Hence
+$$
+y = \sum_{m=0}^{\infty} C_m x^{k-m}
+  = C_0\left[x^n - \frac{n(n-1)}{2(2n-1)} x^{n-2}
+    + \frac{n(n-1)(n-2)(n-3)}{2\cdot 4\,(2n-1)(2n-3)} x^{n-4} - \cdots\right]. 
+$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span></p>
+<p> <strong>Case II: $k = -(n+1)$.</strong>
+$$\begin{aligned}
+C_2 &amp;= \frac{-(n+1)(-n-1-1)}{(-n-1-2-n)(-n-1-1+n)}\, C_0
+     = \frac{(n+1)(n+2)}{2(2n+3)}\, C_0, \\
+C_4 &amp;= \frac{(-n-1)(-n-1-1)(-n-1-2)(-n-1-3)}{(-n-1-4-n)(-n-1-3+n)(-n-1-2-n)(-n-1-1+n)}\, C_0 \\
+    &amp;= \frac{(n+1)(n+2)(n+3)(n+4)}{2\cdot 4\,(2n+3)(2n+5)}\, C_0.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten line wrote $(2n-5)(2n-3)$ in the denominator of $C_4$; since $(-n-1-4-n)(-n-1-2-n) = (-2n-5)(-2n-3) = (2n+5)(2n+3)$, both signs are $+$.</span></p>
+<p>Thus,
+$$
+y = C_0\left[x^{-n-1} + \frac{(n+1)(n+2)}{2(2n+3)} x^{-n-3}
+    + \frac{(n+1)(n+2)(n+3)(n+4)}{2\cdot 4\,(2n+3)(2n+5)} x^{-n-5} + \cdots\right]. 
+$$
+Thus two linearly independent solutions of <span class="eqref">(leg)</span> are given by <span class="eqref">(legsol1)</span> and <span class="eqref">(legsol2)</span>.</p>
+        </section><section id="legendre-s-polynomial-pnx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Legendre's Polynomial $P_n(x)$</span><a class="sec-link" href="#legendre-s-polynomial-pnx" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Legendre Polynomial).</strong> The Legendre polynomial of degree $n$ is denoted by $P_n(x)$ and defined by
+\[
+P_n(x) = \frac{1\cdot 3\cdot 5\cdots (2n-1)}{n!}
+\left[x^n - \frac{n(n-1)}{2(2n-1)} x^{n-2}
++ \frac{n(n-1)(n-2)(n-3)}{2\cdot 4\,(2n-1)(2n-3)} x^{n-4} - \cdots\right],
+\]
+or equivalently, in closed summation form,
+\[
+P_n(x) = \sum_{r=0}^{[n/2]} (-1)^r \frac{(2n-2r)!}{2^n\, r!\,(n-r)!\,(n-2r)!}\, x^{n-2r},
+\qquad\text{where }
+\left[\frac{n}{2}\right] =
+\begin{cases}
+\dfrac{n}{2}, &amp; n \text{ is even}, \\[6pt]
+\dfrac{n-1}{2}, &amp; n \text{ is odd}.
+\end{cases}
+\]</div>
+<p> <strong>Derivation of the closed form.</strong>
+In <span class="eqref">(legsol1)</span>, setting $C_0 = \dfrac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}$ gives
+$$
+P_n(x) = \frac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}
+\left[\underbrace{x^n}_{r=0}
+- \underbrace{\frac{n(n-1)}{2(2n-1)} x^{n-2}}_{r=1}
++ \underbrace{\frac{n(n-1)(n-2)(n-3)}{2\cdot 4\,(2n-1)(2n-3)} x^{n-4}}_{r=2}
+- \cdots\right]. 
+$$
+The general $r$-th term ($r = 0, 1, 2, \dots$) is
+$$\begin{aligned}
+T_r
+&amp;= \frac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}\, (-1)^r x^{n-2r}\,
+   \frac{n(n-1)(n-2)\cdots(n-2r+1)}{2\cdot 4\cdots 2r\cdot (2n-1)(2n-3)\cdots(2n-2r+1)} \\
+&amp;= (-1)^r \frac{1\cdot 2\cdot 3\cdot 4\cdot 5\cdots(2n-1)\cdot 2n}{\underbrace{(2\cdot 4\cdots 2n)}_{2^n n!}\, n!}\,
+   x^{n-2r}\,
+   \frac{n(n-1)\cdots(n-2r+1)}{(2\cdot 1)(2\cdot 2)\cdots(2\cdot r)\,(2n-1)(2n-3)\cdots(2n-2r+1)} \\
+&amp;= (-1)^r \frac{(2n)!}{(n!)^2\, 2^n}\, x^{n-2r}\,
+   \frac{n(n-1)\cdots(n-2r+1)}{2^r\, r!\,(2n-1)(2n-3)\cdots(2n-2r+1)} \\
+&amp;= (-1)^r \frac{(2n)!}{(n!)^2\, 2^n}\, x^{n-2r}\,
+   \frac{n!/(n-2r)!}{2^r\, r!\,(2n-1)(2n-3)\cdots(2n-2r+1)}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span></p>
+<p>Multiplying numerator and denominator by $2n(2n-2)\cdots(2n-2r+2) = 2^r \dfrac{n!}{(n-r)!}$:
+$$\begin{aligned}
+T_r
+&amp;= (-1)^r \frac{(2n)!}{(n!)^2\, 2^n}\, x^{n-2r}\,
+   \frac{n!}{(n-2r)!\, 2^r\, r!}\cdot
+   \frac{2n(2n-2)\cdots(2n-2r+2)}{2n(2n-1)(2n-2)\cdots(2n-2r+1)} \\
+&amp;= (-1)^r \frac{(2n)!}{(n!)^2\, 2^n}\, x^{n-2r}\,
+   \frac{n!}{(n-2r)!\, 2^r\, r!}\cdot
+   \frac{(2n-2r)!}{(2n)!}\cdot \frac{2^r\, n!}{(n-r)!} \\
+&amp;= (-1)^r \frac{(2n-2r)!}{2^n\, r!\,(n-r)!\,(n-2r)!}\, x^{n-2r}.
+\end{aligned}$$
+Since <span class="eqref">(legA)</span> is a polynomial of degree $n$, we require $n - 2r \ge 0$, i.e., $r \le n/2$. Hence
+\[
+P_n(x) = \sum_{r=0}^{[n/2]} (-1)^r \frac{(2n-2r)!}{2^n\, r!\,(n-r)!\,(n-2r)!}\, x^{n-2r},
+\qquad
+\left[\frac{n}{2}\right] =
+\begin{cases}
+\dfrac{n}{2}, &amp; \text{if } n \text{ is even}, \\[6pt]
+\dfrac{n-1}{2}, &amp; \text{if } n \text{ is odd}.
+\end{cases}
+\]
+In particular:
+$$\begin{aligned}
+P_0(x) &amp;= 1, \\
+P_1(x) &amp;= 1\cdot x^{1-0} = x, \\
+P_2(x) &amp;= \sum_{r=0}^{1} (-1)^r \frac{(4-2r)!}{4\cdot r!\,(2-r)!\,(2-2r)!}\, x^{2-2r}
+        = \frac{4!}{4\cdot 2!\, 2!}\, x^2 - \frac{2!}{4\cdot 1!\, 1!}\, x^0
+        = \frac{3}{2} x^2 - \frac{1}{2}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/special-functions-mmc34-msc-sem-iii_fig1.svg" alt="Companion TikZ plot of the Legendre polynomials P_0(x) through P_4(x) on [-1,1], illustrating P_n(1)=1, P_n(-1)=(-1)^n, parity P_n(-x)=(-1)^n P_n(x), and the re" width="479" height="280" loading="lazy" decoding="async"><figcaption>Companion TikZ plot of the Legendre polynomials $P_0(x)$ through $P_4(x)$ on $[-1,1]$, illustrating $P_n(1)=1$, $P_n(-1)=(-1)^n$, parity $P_n(-x)=(-1)^n P_n(x)$, and the real distinct zeros in $(-1,1)$. <em>(Added illustrative figure; not drawn in the original scan.)</em></figcaption></figure>
+
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span></p>
+        </section><section id="generating-function-of-legendre-polynomials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Generating Function of Legendre Polynomials</span><a class="sec-link" href="#generating-function-of-legendre-polynomials" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Generating Function).</strong> Show that $(1 - 2xz + z^2)^{-1/2}$ ($|z| &lt; 1$, $|x| \le 1$) is the generating function of $P_n(x)$, i.e.,
+\[
+(1 - 2xz + z^2)^{-1/2} = \sum_{n=0}^{\infty} z^n P_n(x).
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The scan writes $|z| \le 1$; absolute convergence holds for $|z| &lt; 1$, $|x| \le 1$.</span></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Recall the binomial expansion $(1 - y)^{-k} = 1 + ky + \dfrac{k(k+1)}{2!} y^2 + \dfrac{k(k+1)(k+2)}{3!} y^3 + \cdots$ for $|y| &lt; 1$. Writing $(1 - 2xz + z^2)^{-1/2} = [1 - z(2x - z)]^{-1/2}$:
+$$\begin{aligned}
+[1 - z(2x - z)]^{-1/2}
+&amp;= 1 + \frac{1}{2} z(2x-z) + \frac{1}{2!}\cdot\frac{1}{2}\left(\frac{1}{2}+1\right) z^2 (2x-z)^2 + \cdots \\
+&amp;\quad + \frac{1}{(n-1)!}\cdot\frac{1}{2}\left(\frac{1}{2}+1\right)\cdots\left(\frac{1}{2}+n-2\right) z^{n-1}(2x-z)^{n-1} \\
+&amp;\quad + \frac{1}{n!}\cdot\frac{1}{2}\left(\frac{1}{2}+1\right)\cdots\left(\frac{1}{2}+n-1\right) z^n (2x-z)^n + \cdots
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the handwritten $z^n$ term, $\frac{1}{2}+n$ and $\frac{2n+1}{2}$ appear briefly before being written correctly as $\frac{2n-1}{2}$ on the next line.</span>
+Simplifying the fractional products and using $2^{n-1}(n-1)! = (2n-2)(2n-4)\cdots 4\cdot 2$:
+$$\begin{aligned}
+(1 - 2xz + z^2)^{-1/2}
+&amp;= 1 + \frac{1}{2} z(2x-z) + \frac{1\cdot 3}{2\cdot 4} z^2(2x-z)^2 + \cdots \\
+&amp;\quad + \frac{1\cdot 3\cdot 5\cdots(2n-3)}{2\cdot 4\cdot 6\cdots(2n-2)} z^{n-1}(2x-z)^{n-1}
+  + \frac{1\cdot 3\cdot 5\cdots(2n-1)}{2\cdot 4\cdot 6\cdots 2n} z^n(2x-z)^n + \cdots
+\end{aligned}$$
+Now we collect the coefficient of $z^n$:
+
+
+<ul class="note-list"><li>From $\dfrac{1\cdot 3\cdot 5\cdots(2n-1)}{2\cdot 4\cdot 6\cdots 2n} (2x-z)^n z^n$:
+\[
+\frac{1\cdot 3\cdot 5\cdots(2n-1)}{2\cdot 4\cdot 6\cdots 2n}\, (2x)^n
+= \frac{1\cdot 3\cdot 5\cdots(2n-1)}{2^n\, n!}\, 2^n x^n
+= \frac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}\, x^n.
+\]</li><li>From $\dfrac{1\cdot 3\cdot 5\cdots(2n-3)}{2\cdot 4\cdot 6\cdots(2n-2)} (2x-z)^{n-1} z^{n-1}$, using $(2x-z)^{n-1} = (2x)^{n-1} - \binom{n-1}{1}(2x)^{n-2} z + \cdots$:
+$$\begin{aligned}
+-\frac{1\cdot 3\cdot 5\cdots(2n-3)}{2\cdot 4\cdot 6\cdots(2n-2)}\, (2x)^{n-2}(n-1)
+&amp;= -\frac{1\cdot 3\cdot 5\cdots(2n-3)}{2^{n-1}(n-1)!}\cdot 2^{n-2} x^{n-2} (n-1) \\
+&amp;= -\frac{1\cdot 3\cdot 5\cdots(2n-3)(2n-1)}{2\cdot n!}\cdot \frac{n!\, x^{n-2}}{(2n-1)(n-2)!} \\
+&amp;= -\frac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}\cdot \frac{n(n-1)}{2(2n-1)}\, x^{n-2}.
+\end{aligned}$$</li></ul>
+
+
+Continuing in this way, the total coefficient of $z^n$ in the expansion of $(1 - 2xz + z^2)^{-1/2}$ <span class="ednote"><span class="ednote-lbl">Note:</span> handwritten as $(1-2xz+z^2)^{1/2}$ on the bottom line</span> is
+\[
+\frac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}
+\left[x^n - \frac{n(n-1)}{2(2n-1)} x^{n-2}
++ \frac{n(n-1)(n-2)(n-3)}{2\cdot 4\,(2n-1)(2n-3)} x^{n-4} - \cdots\right]
+= P_n(x). 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span></p>
+<div class="thm-box"><strong>Problem.</strong> Prove that
+\[
+1 + \frac{1}{2} P_1(\cos\theta) + \frac{1}{3} P_2(\cos\theta) + \cdots = \log\frac{1 + \sin(\theta/2)}{\sin(\theta/2)},
+\qquad \theta \in (0, \pi).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have $\displaystyle \sum_{n=0}^{\infty} z^n P_n(x) = (1 - 2xz + z^2)^{-1/2}$. Setting $x = \cos\theta$ and integrating both sides with respect to $z$ from $0$ to $1$:
+\[
+\sum_{n=0}^{\infty} \int_0^1 z^n P_n(\cos\theta)\, dz = \int_0^1 (1 - 2z\cos\theta + z^2)^{-1/2}\, dz.
+\]
+Hence
+$$\begin{aligned}
+\sum_{n=0}^{\infty} \frac{P_n(\cos\theta)}{n+1}
+&amp;= \int_0^1 \frac{dz}{\sqrt{\cos^2\theta - 2z\cos\theta + z^2 + \sin^2\theta}} \\
+&amp;= \int_0^1 \frac{dz}{\sqrt{(z - \cos\theta)^2 + \sin^2\theta}} \\
+&amp;= \Bigl[\log\bigl((z - \cos\theta) + \sqrt{(z - \cos\theta)^2 + \sin^2\theta}\bigr)\Bigr]_{z=0}^{1} \\
+&amp;= \log\frac{1 - \cos\theta + \sqrt{(1 - \cos\theta)^2 + \sin^2\theta}}{-\cos\theta + \sqrt{(-\cos\theta)^2 + \sin^2\theta}} \\
+&amp;= \log\frac{2\sin^2(\theta/2) + \sqrt{\sin^2\theta + \cos^2\theta - 2\cos\theta + 1}}{-\cos\theta + \sqrt{1}} \\
+&amp;= \log\frac{2\sin^2(\theta/2) + \sqrt{2 - 2\cos\theta}}{1 - \cos\theta} \\
+&amp;= \log\frac{2\sin^2(\theta/2) + \sqrt{4\sin^2(\theta/2)}}{2\sin^2(\theta/2)} \\
+&amp;= \log\frac{\sin(\theta/2) + 1}{\sin(\theta/2)}.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Uses $\sqrt{4\sin^2(\theta/2)} = 2\sin(\theta/2)$, valid for $\theta \in (0, \pi)$ (or more generally $\sin(\theta/2) &gt; 0$).</span> <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span></p>
+        </section><section id="special-values-derivatives-at-endpoints-and-parity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Special Values, Derivatives at Endpoints, and Parity</span><a class="sec-link" href="#special-values-derivatives-at-endpoints-and-parity" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> Prove that:
+
+
+<ol class="note-list"><li>$P_n(1) = 1$,</li><li>$P_n(-1) = (-1)^n$,</li><li>$P_n'(1) = \dfrac{n(n+1)}{2}$,</li><li>$P_n'(-1) = (-1)^{n-1}\dfrac{n(n+1)}{2}$,</li><li>$P_n(-x) = (-1)^n P_n(x)$, and hence deduce $P_n(-1) = (-1)^n$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We know the generating function identity
+$$
+\sum_{n=0}^{\infty} z^n P_n(x) = (1 - 2xz + z^2)^{-1/2}. 
+$$
+
+
+<ol class="note-list"><li>Putting $x = 1$ in <span class="eqref">(genp7)</span>:
+\[
+\sum_{n=0}^{\infty} z^n P_n(1) = (1 - 2z + z^2)^{-1/2} = \bigl((1-z)^2\bigr)^{-1/2} = (1-z)^{-1} = 1 + z + z^2 + \cdots.
+\]
+Equating coefficients of $z^n$ on both sides gives $P_n(1) = 1$.</li><li>Putting $x = -1$ in <span class="eqref">(genp7)</span>:
+\[
+\sum_{n=0}^{\infty} z^n P_n(-1) = (1 + 2z + z^2)^{-1/2} = (1+z)^{-1} = 1 + (-z) + z^2 + (-1)^3 z^3 + \cdots.
+\]
+Equating coefficients of $z^n$ gives $P_n(-1) = (-1)^n$.</li><li>Since $P_n(x)$ is a solution of Legendre's equation $(1-x^2)y'' - 2xy' + n(n+1)y = 0$, we have
+$$
+(1 - x^2) P_n''(x) - 2x P_n'(x) + n(n+1) P_n(x) = 0. 
+$$
+Putting $x = 1$: $-2P_n'(1) + n(n+1) P_n(1) = 0 \implies P_n'(1) = \dfrac{n(n+1)}{2} P_n(1) = \dfrac{n(n+1)}{2}$.</li><li>Putting $x = -1$ in <span class="eqref">(legp7)</span>:
+\[
+2P_n'(-1) + n(n+1) P_n(-1) = 0 \implies P_n'(-1) = -\frac{n(n+1)}{2} P_n(-1) = (-1)^{n-1}\frac{n(n+1)}{2}.
+\]</li><li>Putting $x = -x$ in <span class="eqref">(genp7)</span>:
+\[
+\sum_{n=0}^{\infty} z^n P_n(-x) = (1 + 2xz + z^2)^{-1/2}.
+\]
+Putting $z = -z$ in <span class="eqref">(genp7)</span>:
+\[
+\sum_{n=0}^{\infty} (-1)^n z^n P_n(x) = (1 + 2xz + z^2)^{-1/2}.
+\]
+Comparing the two series, $P_n(-x) = (-1)^n P_n(x)$. Setting $x = 1$ gives $P_n(-1) = (-1)^n P_n(1) = (-1)^n$. </li></ol> <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span></p>
+<div class="thm-box"><strong>Problem.</strong> Prove that:
+
+
+<ol class="note-list"><li>$P_{2m+1}(0) = 0$,</li><li>$P_{2m}(0) = (-1)^m \dfrac{(2m)!}{2^{2m}(m!)^2} = (-1)^m \dfrac{1\cdot 3\cdot 5\cdots(2m-1)}{2^m\, m!}$,</li><li>$P_n(0) = 0$ if $n$ is odd.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have $\displaystyle \sum_{n=0}^{\infty} z^n P_n(x) = (1 - 2xz + z^2)^{-1/2}$ ($|z| &lt; 1$, $|x| \le 1$). Putting $x = 0$:
+$$\begin{aligned}
+\sum_{n=0}^{\infty} z^n P_n(0) = (1 + z^2)^{-1/2}
+&amp;= \sum_{n=0}^{\infty} \frac{(-1/2)(-1/2 - 1)\cdots(-1/2 - n + 1)}{n!} (z^2)^n  \\
+&amp;= \sum_{n=0}^{\infty} (-1)^n \frac{1\cdot 3\cdot 5\cdots(2n-1)}{2^n\, n!}\, z^{2n}. 
+\end{aligned}$$
+The right-hand side of <span class="eqref">(p0series)</span> contains only even powers of $z$. Equating coefficients:
+
+
+<ol class="note-list"><li>$P_n(0) = 0$ for all odd $n$; in particular, $P_{2m+1}(0) = 0$.</li><li>Equating the coefficient of $z^{2m}$:
+$$\begin{aligned}
+P_{2m}(0)
+&amp;= (-1)^m \frac{1\cdot 3\cdot 5\cdots(2m-1)}{2^m\, m!} \\
+&amp;= (-1)^m \frac{1\cdot 2\cdot 3\cdot 4\cdot 5\cdots(2m-1)\cdot 2m}{2^m\, m!\cdot (2\cdot 4\cdot 6\cdots 2m)} \\
+&amp;= (-1)^m \frac{(2m)!}{2^m\, m!\cdot 2^m\, m!}
+ = (-1)^m \frac{(2m)!}{2^{2m}(m!)^2}. 
+\end{aligned}$$</li></ol> <span class="qed">□</span></div>
+<p> <strong>Alternative writing of the binomial expansion:</strong>
+\[
+(1+z^2)^{-1/2}
+= 1 - \frac{1}{2} z^2 + \frac{1}{2}\cdot\frac{3}{4} z^4 - \frac{1}{2}\cdot\frac{3}{4}\cdot\frac{5}{6} z^6 + \cdots
+  + (-1)^n \frac{1\cdot 3\cdot 5\cdots(2n-1)}{2\cdot 4\cdot 6\cdots 2n} z^{2n} + \cdots,
+\]
+and extracting the $m$-th term (coefficient of $z^{2m}$) yields the same result.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span></p>
+        </section><section id="expansion-of-polynomials-in-terms-of-pnx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Expansion of Polynomials in Terms of $P_n(x)$</span><a class="sec-link" href="#expansion-of-polynomials-in-terms-of-pnx" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Express $x^4 + 2x^3 + 2x^2 - x - 3$ in terms of Legendre polynomials.</div>
+<p> <em>Solution.</em>
+Expanding $(1 - 2xz + z^2)^{-1/2} = [1 - (2xz - z^2)]^{-1/2}$:
+$$\begin{aligned}
+P_0(x) + z P_1(x) + z^2 P_2(x) + \cdots
+&amp;= 1 + \frac{1}{2}(2xz - z^2) + \frac{1\cdot 3}{2\cdot 4} z^2(2x - z)^2 \\
+&amp;\quad + \frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6} z^3(2x - z)^3 + \frac{1\cdot 3\cdot 5\cdot 7}{2\cdot 4\cdot 6\cdot 8} z^4(2x - z)^4 + \cdots.
+\end{aligned}$$
+Equating coefficients of powers of $z$:
+$$\begin{aligned}
+P_0(x) &amp;= 1, \\
+P_1(x) &amp;= x, \\
+P_2(x) &amp;= -\frac{1}{2} + \frac{3}{2} x^2 = \frac{3x^2 - 1}{2}, \\
+P_3(x) &amp;= -\frac{1}{2}\cdot\frac{3}{4}\cdot 4x + \frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}\cdot 8x^3 = \frac{5x^3 - 3x}{2}, \\
+P_4(x) &amp;= \frac{1\cdot 3}{2\cdot 4} - \frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}(3\cdot 4x^2) + \frac{1\cdot 3\cdot 5\cdot 7}{2\cdot 4\cdot 6\cdot 8}(2^4 x^4) = \frac{35x^4 - 30x^2 + 3}{8}.
+\end{aligned}$$
+<em>(Alternatively, from the closed-form sum at $n=4$:)</em>
+\[
+P_4(x) = \sum_{r=0}^{2} (-1)^r \frac{(8-2r)!}{2^4\, r!\,(4-r)!\,(4-2r)!}\, x^{4-2r}
+= \frac{8!}{2^4\, 4!\, 4!} x^4 - \frac{6!}{3!\, 2!\, 2^4} x^2 + \frac{4!}{2!\, 2!\, 2^4} x^0
+= \frac{35x^4}{8} - \frac{30x^2}{8} + \frac{3}{8}.
+\]
+Inverting these relations:
+$$\begin{aligned}
+x^2 &amp;= \frac{2}{3} P_2(x) + \frac{1}{3}, \\
+x^3 &amp;= \frac{2}{5} P_3(x) + \frac{3}{5} x, \\
+x^4 &amp;= \frac{8}{35} P_4(x) + \frac{30}{35} x^2 - \frac{3}{35}
+     = \frac{8}{35} P_4(x) + \frac{6}{7}\left(\frac{2}{3} P_2(x) + \frac{1}{3}\right) - \frac{3}{35}.
+\end{aligned}$$
+Substituting into the given polynomial:
+$$\begin{aligned}
+x^4 + 2x^3 + 2x^2 - x - 3
+&amp;= \left[\frac{8}{35} P_4 + \frac{6}{7}\left(\frac{2}{3} P_2 + \frac{1}{3}\right) - \frac{3}{35}\right]
+   + \left(\frac{4}{5} P_3 + \frac{6}{5} P_1\right)
+   + \left(\frac{4}{3} P_2 + \frac{2}{3}\right) - P_1 - 3 \\
+&amp;= \frac{8}{35} P_4 + \frac{4}{5} P_3 + \frac{40}{21} P_2 + \frac{1}{5} P_1 - \frac{32}{15} P_0.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
+        </section><section id="additional-identities-from-the-generating-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Additional Identities from the Generating Function</span><a class="sec-link" href="#additional-identities-from-the-generating-function" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> Prove that
+\[
+P_n(-1/2) = P_0(-1/2) P_{2n}(1/2) + P_1(-1/2) P_{2n-1}(1/2) + \cdots + P_{2n}(-1/2) P_0(1/2).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From $\sum_{n=0}^{\infty} z^n P_n(x) = (1 - 2xz + z^2)^{-1/2}$:
+\[
+\sum_{n=0}^{\infty} z^n P_n(1/2) = (1 - z + z^2)^{-1/2},
+\qquad
+\sum_{n=0}^{\infty} z^n P_n(-1/2) = (1 + z + z^2)^{-1/2}.
+\]
+Multiplying these two series:
+$$\begin{aligned}
+\left[\sum_{n=0}^{\infty} z^n P_n(1/2)\right]\left[\sum_{n=0}^{\infty} z^n P_n(-1/2)\right]
+&amp;= (1 + z^2 - z)^{-1/2}(1 + z^2 + z)^{-1/2} \\
+&amp;= \bigl((1 + z^2)^2 - z^2\bigr)^{-1/2} \\
+&amp;= (1 + 2z^2 + z^4 - z^2)^{-1/2} \\
+&amp;= (1 + z^2 + z^4)^{-1/2} = \sum_{n=0}^{\infty} z^{2n} P_n(-1/2).
+\end{aligned}$$
+On the other hand, expanding the product of the two series on the left:
+\[
+\bigl[P_0(1/2) + z P_1(1/2) + \cdots + z^{2n} P_{2n}(1/2) + \cdots\bigr]
+\bigl[P_0(-1/2) + z P_1(-1/2) + \cdots + z^{2n} P_{2n}(-1/2) + \cdots\bigr].
+\]
+Equating the coefficients of $z^{2n}$ on both sides yields
+\[
+P_n(-1/2) = P_0(1/2) P_{2n}(-1/2) + P_1(1/2) P_{2n-1}(-1/2) + \cdots + P_{2n-1}(1/2) P_1(-1/2) + P_{2n}(1/2) P_0(-1/2). 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Prove that $\dfrac{1 - z^2}{(1 - 2xz + z^2)^{3/2}} = \displaystyle\sum_{n=0}^{\infty} (2n+1) z^n P_n(x)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have
+$$
+\sum_{n=0}^{\infty} z^n P_n(x) = (1 - 2xz + z^2)^{-1/2}. 
+$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The scan omits the minus sign in the exponent of <span class="eqref">(g10)</span> and writes “w.r.t. $x$” instead of “w.r.t. $z$” on the next line.</span>
+Differentiating both sides of <span class="eqref">(g10)</span> with respect to $z$:
+$$
+\sum_{n=0}^{\infty} n z^{n-1} P_n(x)
+= -\frac{1}{2}(1 - 2xz + z^2)^{-3/2}(-2x + 2z)
+= \frac{x - z}{(1 - 2xz + z^2)^{3/2}}. 
+$$
+Taking $2z \times \text{(g10d)} + \text{(g10)}$:
+\[
+\sum_{n=0}^{\infty} 2n z^n P_n(x) + \sum_{n=0}^{\infty} z^n P_n(x)
+= \frac{2xz - 2z^2}{(1 - 2xz + z^2)^{3/2}} + \frac{1}{(1 - 2xz + z^2)^{1/2}}.
+\]
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 11</span>
+
+Combining over a common denominator:
+\[
+\sum_{n=0}^{\infty} (2n+1) z^n P_n(x)
+= \frac{2xz - 2z^2 + 1 - 2xz + z^2}{(1 - 2xz + z^2)^{3/2}}
+= \frac{1 - z^2}{(1 - 2xz + z^2)^{3/2}}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Prove that $\dfrac{1 + z}{z\sqrt{1 - 2xz + z^2}} - \dfrac{1}{z} = \displaystyle\sum_{n=0}^{\infty} \bigl(P_n(x) + P_{n+1}(x)\bigr) z^n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Using $\sum_{n=0}^{\infty} z^n P_n(x) = (1 - 2xz + z^2)^{-1/2}$ and $P_0(x) = 1$:
+$$\begin{aligned}
+\frac{1+z}{z\sqrt{1 - 2xz + z^2}} - \frac{1}{z}
+&amp;= \frac{1}{z}(1 - 2xz + z^2)^{-1/2} + (1 - 2xz + z^2)^{-1/2} - \frac{1}{z} \\
+&amp;= \frac{1}{z}\bigl(1 + z P_1 + z^2 P_2 + \cdots\bigr) + \sum_{n=0}^{\infty} z^n P_n(x) - \frac{1}{z} \\
+&amp;= (P_1 + z P_2 + \cdots) + \sum_{n=0}^{\infty} z^n P_n(x) \\
+&amp;= \sum_{n=0}^{\infty} z^n P_{n+1}(x) + \sum_{n=0}^{\infty} z^n P_n(x)
+ = \sum_{n=0}^{\infty} (P_n + P_{n+1}) z^n. 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Prove that $v = (1 - 2xz + z^2)^{-1/2}$ is a solution of the partial differential equation
+\[
+z\frac{\partial^2(zv)}{\partial z^2} + \frac{\partial}{\partial x}\left[(1 - x^2)\frac{\partial v}{\partial x}\right] = 0.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $v = (1 - 2xz + z^2)^{-1/2} = \sum_{n=0}^{\infty} z^n P_n(x)$. Then
+\[
+zv = \sum_{n=0}^{\infty} z^{n+1} P_n(x)
+\implies
+\frac{\partial^2(zv)}{\partial z^2} = \sum_{n=0}^{\infty} n(n+1) z^{n-1} P_n(x)
+\implies
+z\frac{\partial^2(zv)}{\partial z^2} = \sum_{n=0}^{\infty} n(n+1) z^n P_n(x).
+\]
+Also,
+\[
+\frac{\partial v}{\partial x} = \sum_{n=0}^{\infty} z^n P_n'(x),
+\qquad
+(1 - x^2)\frac{\partial v}{\partial x} = \sum_{n=0}^{\infty} (1 - x^2) z^n P_n'(x),
+\]
+\[
+\frac{\partial}{\partial x}\left[(1 - x^2)\frac{\partial v}{\partial x}\right]
+= \sum_{n=0}^{\infty} \bigl[(-2x) z^n P_n'(x) + (1 - x^2) z^n P_n''(x)\bigr].
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> The scan writes $x^n$ instead of $z^n$ in two spots of this differentiation line.</span>
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 12</span>
+
+Adding the two expressions:
+$$\begin{aligned}
+z\frac{\partial^2(zv)}{\partial z^2} + \frac{\partial}{\partial x}\left[(1 - x^2)\frac{\partial v}{\partial x}\right]
+&amp;= \sum_{n=0}^{\infty} n(n+1) z^n P_n(x) + \sum_{n=0}^{\infty} z^n\bigl[(1-x^2) P_n''(x) - 2x P_n'(x)\bigr] \\
+&amp;= \sum_{n=0}^{\infty} z^n\bigl[(1-x^2) P_n''(x) - 2x P_n'(x) + n(n+1) P_n(x)\bigr] \\
+&amp;= \sum_{n=0}^{\infty} z^n \cdot 0 = 0,
+\end{aligned}$$
+since $P_n(x)$ satisfies Legendre's equation $(1-x^2)y'' - 2xy' + n(n+1)y = 0$. <span class="qed">□</span></div>
+        </section><section id="orthogonality-of-legendre-polynomials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Orthogonality of Legendre Polynomials</span><a class="sec-link" href="#orthogonality-of-legendre-polynomials" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Orthogonality Relation).</strong> Legendre polynomials are orthogonal on $[-1, 1]$:
+\[
+\int_{-1}^{1} P_n(x) P_m(x)\, dx = \frac{2}{2n+1}\, \delta_{mn},
+\qquad\text{where }
+\delta_{mn} =
+\begin{cases}
+1, &amp; m = n, \\
+0, &amp; m \neq n.
+\end{cases}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Case 1: $n \neq m$.</strong> We have
+$$\begin{aligned}
+(1 - x^2) P_n'' - 2x P_n' + n(n+1) P_n &amp;= 0,  \\
+(1 - x^2) P_m'' - 2x P_m' + m(m+1) P_m &amp;= 0. 
+\end{aligned}$$
+Taking $P_m \times \text{(orth1)} - P_n \times \text{(orth2)}$:
+\[
+(1 - x^2)(P_m P_n'' - P_m'' P_n) - 2x(P_m P_n' - P_n P_m') + (n-m)(n+m+1) P_n P_m = 0.
+\]
+Notice that $\dfrac{d}{dx}(P_m P_n' - P_m' P_n) = P_m P_n'' - P_m'' P_n$, so the equation becomes
+\[
+\frac{d}{dx}\bigl[(1-x^2)(P_m P_n' - P_m' P_n)\bigr] + (n-m)(n+m+1) P_n P_m = 0.
+\]
+Integrating from $-1$ to $1$:
+\[
+\bigl[(1-x^2)(P_m P_n' - P_m' P_n)\bigr]_{-1}^{1} + (n-m)(n+m+1) \int_{-1}^{1} P_n(x) P_m(x)\, dx = 0.
+\]
+The boundary term vanishes at $x = \pm 1$, and since $n \neq m$ (with $n, m \ge 0$), $(n-m)(n+m+1) \neq 0$. Thus
+\[
+\int_{-1}^{1} P_n(x) P_m(x)\, dx = 0, \qquad n \neq m.
+\]
+
+ <strong>Case 2: $n = m$.</strong> Multiply the two generating functions
+\[
+(1 - 2xz + z^2)^{-1/2} = \sum_{n=0}^{\infty} z^n P_n(x),
+\qquad
+(1 - 2xz + z^2)^{-1/2} = \sum_{m=0}^{\infty} z^m P_m(x)
+\]
+to get
+\[
+(1 - 2xz + z^2)^{-1} = \sum_{n=0}^{\infty}\sum_{m=0}^{\infty} z^{m+n} P_n(x) P_m(x).
+\]
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+
+Integrating both sides with respect to $x$ from $-1$ to $1$ and using $\int_{-1}^1 P_n P_m\,dx = 0$ for $n \neq m$:
+$$\begin{aligned}
+\int_{-1}^{1} \frac{dx}{1 - 2xz + z^2}
+&amp;= \sum_{n=0}^{\infty}\sum_{m=0}^{\infty} z^{m+n} \int_{-1}^{1} P_n(x) P_m(x)\, dx
+ = \sum_{n=0}^{\infty} z^{2n} \int_{-1}^{1} P_n^2(x)\, dx.
+\end{aligned}$$
+Evaluating the left-hand side:
+$$\begin{aligned}
+\left[\frac{1}{-2z}\log(1 - 2xz + z^2)\right]_{-1}^{1}
+&amp;= \frac{1}{-2z}\bigl[\log(1 - 2z + z^2) - \log(1 + 2z + z^2)\bigr] \\
+&amp;= \frac{2}{-2z}\bigl[\log(1-z) - \log(1+z)\bigr] \\
+&amp;= -\frac{1}{z}\left[\left(-z - \frac{z^2}{2} - \frac{z^3}{3} - \cdots\right)
+   - \left(z - \frac{z^2}{2} + \frac{z^3}{3} - \cdots\right)\right] \\
+&amp;= -\frac{1}{z}\left[-2z - \frac{2z^3}{3} - \frac{2z^5}{5} - \cdots\right] \\
+&amp;= 2\left[1 + \frac{z^2}{3} + \frac{z^4}{5} + \cdots\right]
+ = \sum_{n=0}^{\infty} \frac{2}{2n+1}\, z^{2n}.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The scan wrote $z^5/5$ in the penultimate line; it is $z^4/5$ after dividing $z^5$ by $z$.</span>
+Equating coefficients of $z^{2n}$ yields $\displaystyle\int_{-1}^{1} P_n^2(x)\, dx = \frac{2}{2n+1}$. Therefore,
+\[
+\boxed{\int_{-1}^{1} P_n(x) P_m(x)\, dx =
+\begin{cases}
+\dfrac{2}{2n+1}, &amp; n = m, \\[6pt]
+0, &amp; n \neq m.
+\end{cases}}
+\] <span class="qed">□</span></div>
+        </section><section id="recurrence-relations-for-legendre-polynomials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Recurrence Relations for Legendre Polynomials</span><a class="sec-link" href="#recurrence-relations-for-legendre-polynomials" aria-label="Link to this section">#</a></h3>
+          <p>The six standard recurrence relations are:</p>
+<ol class="note-list"><li>$n P_n = (2n-1) x P_{n-1} - (n-1) P_{n-2}$ ($n \ge 2$), or equivalently $(n+1) P_{n+1} = (2n+1) x P_n - n P_{n-1}$ ($n \ge 1$), or $x P_n = \dfrac{n+1}{2n+1} P_{n+1} + \dfrac{n}{2n+1} P_{n-1}$.</li><li>$n P_n = x P_n' - P_{n-1}'$.</li><li>$(2n+1) P_n = P_{n+1}' - P_{n-1}'$.</li><li>$(n+1) P_n = P_{n+1}' - x P_n'$, or equivalently $P_n' - x P_{n-1}' = n P_{n-1}$.</li><li>$(1 - x^2) P_n' = n(P_{n-1} - x P_n)$, or equivalently $(x^2 - 1) P_n' = n x P_n - n P_{n-1}$.</li><li>$(1 - x^2) P_n' = (n+1)(x P_n - P_{n+1})$.</li></ol>
+<figure class="note-fig"><img src="/notes/svg/special-functions-mmc34-msc-sem-iii_fig2.svg" alt="Companion TikZ dependency graph showing how the six Legendre recurrence relations (I)&amp;ndash;(VI) are derived in Pages&amp;nbsp;14&amp;ndash;16. (Added illustrative figu" width="685" height="326" loading="lazy" decoding="async"><figcaption>Companion TikZ dependency graph showing how the six Legendre recurrence relations (I)–(VI) are derived in Pages 14–16. <em>(Added illustrative figure; not drawn in the original scan.)</em></figcaption></figure>
+
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span></p>
+<p> <strong>Proof of (I):</strong> $n P_n = (2n-1) x P_{n-1} - (n-1) P_{n-2}$ ($n \ge 2$).</p>
+<p>We have
+$$
+(1 - 2xz + z^2)^{-1/2} = \sum_{n=0}^{\infty} z^n P_n(x). 
+$$
+Differentiating both sides of <span class="eqref">(rgen)</span> with respect to $z$:
+$$
+-\frac{1}{2}(1 - 2xz + z^2)^{-3/2}(-2x + 2z) = \sum_{n=0}^{\infty} n z^{n-1} P_n. 
+$$
+Multiplying both sides by $(1 - 2xz + z^2)$:
+$$\begin{aligned}
+(x - z)(1 - 2xz + z^2)^{-1/2} &amp;= (1 - 2xz + z^2) \sum_{n=0}^{\infty} n z^{n-1} P_n \\
+\implies (x - z)\sum_{n=0}^{\infty} z^n P_n &amp;= \sum_{n=0}^{\infty} n z^{n-1} P_n - 2x\sum_{n=0}^{\infty} n z^n P_n + \sum_{n=0}^{\infty} n z^{n+1} P_n \\
+\implies x\sum_{n=0}^{\infty} z^n P_n - \sum_{n=0}^{\infty} z^{n+1} P_n &amp;= \sum_{n=0}^{\infty} n z^{n-1} P_n - 2x\sum_{n=0}^{\infty} n z^n P_n + \sum_{n=0}^{\infty} n z^{n+1} P_n.
+\end{aligned}$$
+Equating coefficients of $z^n$:
+$$\begin{aligned}
+x P_n - P_{n-1} &amp;= (n+1) P_{n+1} - 2xn P_n + (n-1) P_{n-1} \\
+\implies (2n+1) x P_n - n P_{n-1} &amp;= (n+1) P_{n+1}.
+\end{aligned}$$
+Replacing $n$ by $n-1$ gives $n P_n = (2n-1) x P_{n-1} - (n-1) P_{n-2}$. Dividing by $(2n+1)$ gives
+\[
+x P_n = \frac{n+1}{2n+1} P_{n+1} + \frac{n}{2n+1} P_{n-1}.
+\]</p>
+<p> 
+ <strong>Proof of (II):</strong> $n P_n = x P_n' - P_{n-1}'$.</p>
+<p>Differentiating <span class="eqref">(rgen)</span> with respect to $x$:
+\[
+-\frac{1}{2}(1 - 2xz + z^2)^{-3/2}(-2z) = \sum_{n=0}^{\infty} z^n P_n'.
+\]
+Multiplying by $(x - z)$ and substituting <span class="eqref">(rgenz)</span>:
+$$\begin{aligned}
+z(x - z)(1 - 2xz + z^2)^{-3/2} &amp;= (x - z)\sum_{n=0}^{\infty} z^n P_n' \\
+\implies z\sum_{n=0}^{\infty} n z^{n-1} P_n &amp;= \sum_{n=0}^{\infty} z^n x P_n' - \sum_{n=0}^{\infty} z^{n+1} P_n' \\
+\implies \sum_{n=0}^{\infty} n z^n P_n &amp;= \sum_{n=0}^{\infty} z^n x P_n' - \sum_{n=0}^{\infty} z^{n+1} P_n'.
+\end{aligned}$$
+Equating coefficients of $z^n$ gives $n P_n = x P_n' - P_{n-1}'$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span></p>
+<p> <strong>Proof of (III):</strong> $(2n+1) P_n = P_{n+1}' - P_{n-1}'$.</p>
+<p>From (I), $(2n+1) x P_n = (n+1) P_{n+1} + n P_{n-1}$. Differentiating with respect to $x$:
+\[
+(2n+1) P_n + (2n+1) x P_n' = (n+1) P_{n+1}' + n P_{n-1}'.
+\]
+Substituting $x P_n' = n P_n + P_{n-1}'$ from (II):
+$$\begin{aligned}
+(2n+1) P_n + (2n+1)(n P_n + P_{n-1}') &amp;= (n+1) P_{n+1}' + n P_{n-1}' \\
+\implies (2n+1)(n+1) P_n &amp;= (n+1) P_{n+1}' - (n+1) P_{n-1}' \\
+\implies (2n+1) P_n &amp;= P_{n+1}' - P_{n-1}'.
+\end{aligned}$$</p>
+<p> 
+ <strong>Proof of (IV):</strong> $(n+1) P_n = P_{n+1}' - x P_n'$.</p>
+<p>Subtracting (II) from (III):
+\[
+\bigl[(2n+1) P_n - n P_n\bigr] = (P_{n+1}' - P_{n-1}') - (x P_n' - P_{n-1}')
+\implies (n+1) P_n = P_{n+1}' - x P_n'.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten subtraction had $P_{n+1}' - P_{n+1}'$ on the first line; it is $P_{n+1}' - P_{n-1}'$.</span></p>
+<p> 
+ <strong>Proof of (V):</strong> $(1 - x^2) P_n' = n(P_{n-1} - x P_n)$.</p>
+<p>Replacing $n$ by $n-1$ in (IV):
+$$
+n P_{n-1} = P_n' - x P_{n-1}'. 
+$$
+Multiplying (II) by $x$:
+$$
+n x P_n = x^2 P_n' - x P_{n-1}'. 
+$$
+Subtracting <span class="eqref">(vb)</span> from <span class="eqref">(va)</span>:
+\[
+n P_{n-1} - n x P_n = (1 - x^2) P_n' \implies (1 - x^2) P_n' = n(P_{n-1} - x P_n).
+\]</p>
+<p> 
+ <strong>Proof of (VI):</strong> $(1 - x^2) P_n' = (n+1)(x P_n - P_{n+1})$.</p>
+<p>From (I) and (V):
+\[
+(n+1) P_{n+1} = (2n+1) x P_n - n P_{n-1}, \qquad (1 - x^2) P_n' = n(P_{n-1} - x P_n).
+\]
+Rewriting the first as $[n + (n+1)] x P_n = (n+1) P_{n+1} + n P_{n-1}$:</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span></p>
+<p>\[
+(n+1)(x P_n - P_{n+1}) = n(P_{n-1} - x P_n) = (1 - x^2) P_n'. \qquad\square
+\]</p>
+        </section><section id="applications-and-definite-integrals-of-pnx" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Applications and Definite Integrals of $P_n(x)$</span><a class="sec-link" href="#applications-and-definite-integrals-of-pnx" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> If $P_n(x)$ is a Legendre polynomial of degree $n$ and $\alpha$ is such that $P_n(\alpha) = 0$, show that $P_{n-1}(\alpha)$ and $P_{n+1}(\alpha)$ are of opposite signs.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From (I), $(2n+1) x P_n(x) = (n+1) P_{n+1}(x) + n P_{n-1}(x)$. Setting $x = \alpha$ and using $P_n(\alpha) = 0$:
+\[
+0 = (n+1) P_{n+1}(\alpha) + n P_{n-1}(\alpha)
+\implies \frac{P_{n+1}(\alpha)}{P_{n-1}(\alpha)} = -\frac{n}{n+1}.
+\]
+Since $n &gt; 0$, the right-hand side is negative. Therefore, $P_{n+1}(\alpha)$ and $P_{n-1}(\alpha)$ have opposite signs. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Prove that $P_{n+1}' + P_n' = P_0 + 3 P_1 + \cdots + (2n+1) P_n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From (III), $(2n+1) P_n = P_{n+1}' - P_{n-1}'$. Setting the index to $1, 2, \dots, n-1, n$:
+$$\begin{aligned}
+3 P_1 &amp;= P_2' - P_0', \\
+5 P_2 &amp;= P_3' - P_1', \\
+7 P_3 &amp;= P_4' - P_2', \\
+&amp;\;\;\vdots \\
+(2n-1) P_{n-1} &amp;= P_n' - P_{n-2}', \\
+(2n+1) P_n &amp;= P_{n+1}' - P_{n-1}'.
+\end{aligned}$$
+Adding all equations (telescoping sum):
+\[
+3 P_1 + 5 P_2 + \cdots + (2n+1) P_n = -P_0' - P_1' + P_n' + P_{n+1}' = -0 - 1 + P_n' + P_{n+1}',
+\]
+since $P_0 = 1 \implies P_0' = 0$ and $P_1 = x \implies P_1' = 1$. Rearranging gives
+\[
+P_{n+1}' + P_n' = 1 + 3 P_1 + \cdots + (2n+1) P_n = P_0 + 3 P_1 + \cdots + (2n+1) P_n. 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span></p>
+<div class="thm-box"><strong>Problem.</strong> Prove that $\displaystyle\int_{-1}^{1} x P_n(x) P_{n-1}(x)\, dx = \frac{2n}{4n^2 - 1}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Using $x P_n = \dfrac{n+1}{2n+1} P_{n+1} + \dfrac{n}{2n+1} P_{n-1}$:
+$$\begin{aligned}
+\int_{-1}^{1} x P_n(x) P_{n-1}(x)\, dx
+&amp;= \int_{-1}^{1}\left[\frac{n+1}{2n+1} P_{n+1} + \frac{n}{2n+1} P_{n-1}\right] P_{n-1}\, dx \\
+&amp;= \frac{n+1}{2n+1}\int_{-1}^{1} P_{n+1} P_{n-1}\, dx + \frac{n}{2n+1}\int_{-1}^{1} (P_{n-1})^2\, dx \\
+&amp;= 0 + \frac{n}{2n+1}\cdot\frac{2}{2(n-1)+1}
+ = \frac{2n}{(2n+1)(2n-1)} = \frac{2n}{4n^2 - 1}.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The handwritten intermediate line wrote $2n-1$ instead of $2n+1$ in the denominator of the second term, then combined them correctly as $(2n-1)(2n+1)=4n^2-1$.</span> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Evaluate $\displaystyle\int_{-1}^{1} x P_n^2(x)\, dx$.</div>
+<p> <em>Solution.</em>
+Multiplying $(2n+1) x P_n = (n+1) P_{n+1} + n P_{n-1}$ by $P_n$ and integrating over $[-1, 1]$:
+\[
+(2n+1)\int_{-1}^{1} x P_n^2\, dx
+= (n+1)\int_{-1}^{1} P_{n+1} P_n\, dx + n\int_{-1}^{1} P_{n-1} P_n\, dx
+= 0 + 0 = 0
+\implies \int_{-1}^{1} x P_n^2(x)\, dx = 0.
+\]</p>
+<div class="thm-box"><strong>Problem.</strong> Evaluate $\displaystyle\int_{-1}^{1} x P_n(x) P_{n+1}(x)\, dx$.</div>
+<p> <em>Solution.</em>
+Using $x P_n P_{n+1} = \dfrac{n+1}{2n+1} P_{n+1}^2 + \dfrac{n}{2n+1} P_{n-1} P_{n+1}$:
+$$\begin{aligned}
+\int_{-1}^{1} x P_n P_{n+1}\, dx
+&amp;= \frac{n+1}{2n+1}\int_{-1}^{1} P_{n+1}^2\, dx + \frac{n}{2n+1}\int_{-1}^{1} P_{n-1} P_{n+1}\, dx \\
+&amp;= \frac{n+1}{2n+1}\cdot\frac{2}{2(n+1)+1} + 0
+ = \frac{2(n+1)}{(2n+1)(2n+3)}.
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span></p>
+<div class="thm-box"><strong>Problem.</strong> Evaluate $\displaystyle\int_{-1}^{1} x^3 P_4(x)\, dx$.</div>
+<p> <em>Solution.</em>
+From $n P_n = (2n-1) x P_{n-1} - (n-1) P_{n-2}$ with $P_0 = 1$, $P_1 = x$:
+$$\begin{aligned}
+n = 2: &amp;\quad 2P_2 = 3x P_1 - P_0 \implies P_2 = \frac{3x^2 - 1}{2}, \\
+n = 3: &amp;\quad 3P_3 = 5x P_2 - 2P_1 = \frac{15x^3 - 5x}{2} - 2x \implies P_3 = \frac{5x^3 - 3x}{2}, \\
+n = 4: &amp;\quad 4P_4 = 7x P_3 - 3P_2 = \frac{7(5x^4 - 3x^2)}{2} - \frac{3(3x^2 - 1)}{2}
+         \implies P_4 = \frac{35x^4}{8} - \frac{21x^2}{8} - \frac{3}{8}(3x^2 - 1).
+\end{aligned}$$
+Hence
+\[
+\int_{-1}^{1} x^3 P_4(x)\, dx
+= \int_{-1}^{1} \frac{35}{8} x^7\, dx - \int_{-1}^{1} \frac{21}{8} x^5\, dx - \frac{3}{8}\int_{-1}^{1}(3x^5 - 3x^3)\, dx = 0,
+\]
+since every integrand is an odd function integrated over the symmetric interval $[-1, 1]$. <span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten last term wrote $3x^5 - x^3$ (missing the factor $3$ on $x^3$); the integral is $0$ either way.</span></p>
+<div class="thm-box"><strong>Problem.</strong> Evaluate $\displaystyle\int_{-1}^{1} (1 - x^2) P_n'(x) P_m'(x)\, dx$.</div>
+<p> <em>Solution.</em>
+Integrating by parts:
+$$\begin{aligned}
+\int_{-1}^{1} (1 - x^2) P_n' P_m'\, dx
+&amp;= \bigl[(1 - x^2) P_n' P_m\bigr]_{-1}^{1} - \int_{-1}^{1} \frac{d}{dx}\bigl[(1 - x^2) P_n'\bigr] P_m\, dx \\
+&amp;= 0 - \int_{-1}^{1} \bigl[(1 - x^2) P_n'' - 2x P_n'\bigr] P_m\, dx \\
+&amp;= \int_{-1}^{1} n(n+1) P_n P_m\, dx
+ = n(n+1)\int_{-1}^{1} P_n P_m\, dx
+ = \begin{cases}
+   0, &amp; n \neq m, \\[4pt]
+   \dfrac{2n(n+1)}{2n+1}, &amp; n = m,
+   \end{cases}
+\end{aligned}$$
+using Legendre's equation $(1-x^2) P_n'' - 2x P_n' = -n(n+1) P_n$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span></p>
+<div class="thm-box"><strong>Problem.</strong> Prove that $\displaystyle\int_{-1}^{1} x P_n(x) P_n'(x)\, dx = \frac{2n}{2n+1}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From (II),
+$$
+x P_n' = n P_n + P_{n-1}'. 
+$$
+From (III), $(2n+1) P_n = P_{n+1}' - P_{n-1}'$. Replacing $n$ successively by $n-2, n-4, n-6, \dots$:
+$$\begin{aligned}
+P_{n-1}' - P_{n-3}' &amp;= (2n-3) P_{n-2}, \\
+P_{n-3}' - P_{n-5}' &amp;= (2n-7) P_{n-4}, \\
+P_{n-5}' - P_{n-7}' &amp;= (2n-11) P_{n-6}, \;\dots
+\end{aligned}$$
+Summing these telescoping relations gives $P_{n-1}' = (2n-3) P_{n-2} + (2n-7) P_{n-4} + \cdots$ (terminating at $3P_1$ for even $n$, or $P_0$ for odd $n$). Substituting into <span class="eqref">(p19a)</span>:
+\[
+x P_n' = n P_n + (2n-3) P_{n-2} + (2n-7) P_{n-4} + \cdots.
+\]
+Multiplying by $P_n$ and integrating from $-1$ to $1$:
+\[
+\int_{-1}^{1} x P_n' P_n\, dx
+= n\int_{-1}^{1} P_n^2\, dx + (2n-3)\int_{-1}^{1} P_{n-2} P_n\, dx + \cdots
+= n\cdot\frac{2}{2n+1} + 0 + \cdots
+= \frac{2n}{2n+1}. 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span></p>
+        </section><section id="rodrigues-formula" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Rodrigues' Formula</span><a class="sec-link" href="#rodrigues-formula" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Rodrigues' Formula).</strong> For every non-negative integer $n$,
+\[
+P_n(x) = \frac{1}{2^n\, n!}\,\frac{d^n}{dx^n}\bigl(x^2 - 1\bigr)^n.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By definition,
+\[
+P_n(x) = \sum_{r=0}^{[n/2]} (-1)^r \frac{(2n-2r)!}{2^n\, r!\,(n-r)!\,(n-2r)!}\, x^{n-2r}.
+\]
+Applying the binomial theorem to $(x^2 - 1)^n$ and differentiating $n$ times:
+$$\begin{aligned}
+\frac{1}{2^n\, n!}\,\frac{d^n}{dx^n}(x^2 - 1)^n
+&amp;= \frac{1}{2^n\, n!}\,\frac{d^n}{dx^n}\left[\sum_{r=0}^{n} \binom{n}{r} (x^2)^{n-r} (-1)^r\right] \\
+&amp;= \frac{1}{2^n\, n!}\sum_{r=0}^{n} \binom{n}{r} (-1)^r \frac{d^n}{dx^n}(x^{2n-2r}).
+\end{aligned}$$
+Note that $\dfrac{d^n}{dx^n} x^m = \dfrac{m!}{(m-n)!} x^{m-n}$ for $m \ge n$, and vanishes for $m &lt; n$. Here $n &gt; 2n - 2r \iff 2r &gt; n \iff r &gt; n/2$, so <em>the remaining terms are $0$</em> <span class="ednote"><span class="ednote-lbl">Note:</span> Translated from Bengali margin note: “baki gulor man 0” (Bengali)</span>. Therefore the sum truncates at $r = [n/2]$:
+$$\begin{aligned}
+\frac{1}{2^n\, n!}\,\frac{d^n}{dx^n}(x^2 - 1)^n
+&amp;= \frac{1}{2^n\, n!}\sum_{r=0}^{[n/2]} \frac{n!}{r!\,(n-r)!}\, (-1)^r \frac{(2n-2r)!}{(2n-2r-n)!}\, x^{2n-2r-n} \\
+&amp;= \frac{1}{2^n}\sum_{r=0}^{[n/2]} (-1)^r \frac{(2n-2r)!}{r!\,(n-r)!\,(n-2r)!}\, x^{n-2r}
+ = P_n(x). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<p> <strong>Checks:</strong>
+$$\begin{aligned}
+n = 0: &amp;\quad P_0(x) = 1, \\
+n = 1: &amp;\quad P_1(x) = \frac{1}{2}\,\frac{d}{dx}(x^2 - 1) = \frac{2x}{2} = x, \\
+n = 2: &amp;\quad P_2(x) = \frac{1}{4\cdot 2}\,\frac{d^2}{dx^2}(x^2 - 1)^2 = \frac{1}{8}\,\frac{d^2}{dx^2}(x^4 - 2x^2 + 1) = \frac{1}{2}(3x^2 - 1).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten line wrote $x^4 - 2x^2 - 1$ (sign slip on the constant term, which disappears on differentiation).</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 21</span></p>
+        </section><section id="monotonicity-for-x1-and-zero-mean-integral" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.11</span> <span class="sec-title">Monotonicity for $x &gt; 1$ and Zero-Mean Integral</span><a class="sec-link" href="#monotonicity-for-x1-and-zero-mean-integral" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> If $x &gt; 1$, show that $P_n(x) &lt; P_{n+1}(x)$ (i.e., $\{P_n(x)\}$ is a strictly increasing sequence for $x &gt; 1$) using recurrence relation (I).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We proceed by mathematical induction on $n$. For $n = 0$, $P_0(x) = 1$ and $P_1(x) = x$. Since $x &gt; 1$, we have $P_0(x) &lt; P_1(x)$ <span class="ednote"><span class="ednote-lbl">Note:</span> handwritten as $P_0 &lt; P$</span>. Thus the statement holds for $n = 0$ (and note also that $P_n(x) &gt; 0$ follows inductively).
+
+Assume it holds for $n-1$, i.e., $P_{n-1} &lt; P_n$, so $\dfrac{P_{n-1}}{P_n} &lt; 1$, hence $-\dfrac{P_{n-1}}{P_n} &gt; -1$. From recurrence relation (I):
+\[
+(2n+1) x P_n = (n+1) P_{n+1} + n P_{n-1}
+\implies (2n+1) x = (n+1)\frac{P_{n+1}}{P_n} + n\frac{P_{n-1}}{P_n}.
+\]
+Solving for $P_{n+1}/P_n$:
+$$\begin{aligned}
+\frac{P_{n+1}}{P_n}
+&amp;= \frac{2n+1}{n+1}\, x + \frac{n}{n+1}\left(-\frac{P_{n-1}}{P_n}\right) \\
+&amp;&gt; \frac{2n+1}{n+1}\, x + \frac{n}{n+1}(-1) \\
+&amp;&gt; \frac{2n+1}{n+1} - \frac{n}{n+1} \qquad (\because x &gt; 1) \\
+&amp;= \frac{n+1}{n+1} = 1.
+\end{aligned}$$
+Thus $P_{n+1}/P_n &gt; 1 \implies P_n &lt; P_{n+1}$. By induction, $P_n(x) &lt; P_{n+1}(x)$ holds for all $n \ge 0$ when $x &gt; 1$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem.</strong> Prove that: (i) $\displaystyle\int_{-1}^{1} P_0(x)\, dx = 2$, and (ii) $\displaystyle\int_{-1}^{1} P_n(x)\, dx = 0$ for all $n \ge 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Part (i) is immediate since $P_0(x) = 1$, so $\int_{-1}^{1} 1\, dx = 2$. For part (ii), by Rodrigues' formula:
+$$\begin{aligned}
+\int_{-1}^{1} P_n(x)\, dx
+&amp;= \frac{1}{2^n\, n!}\int_{-1}^{1} \frac{d^n}{dx^n}(x^2 - 1)^n\, dx \\
+&amp;= \frac{1}{2^n\, n!}\left[\frac{d^{n-1}}{dx^{n-1}}(x^2 - 1)^n\right]_{-1}^{1}
+ = \frac{1}{2^n\, n!}\bigl[D^{n-1}\{(x+1)^n(x-1)^n\}\bigr]_{-1}^{1}.
+\end{aligned}$$
+Applying Leibniz's rule $(uv)_{n-1} = u_{n-1}v + \binom{n-1}{1} u_{n-2}v_1 + \cdots + u v_{n-1}$ with $u = (x-1)^n$ and $v = (x+1)^n$ (noting $D^{n-1}(x-1)^n = n!(x-1)$ and $D^{n-1}(x+1)^n = n!(x+1)$):
+$$\begin{aligned}
+\int_{-1}^{1} P_n(x)\, dx
+&amp;= \frac{1}{2^n\, n!}\Bigl[n!(x-1)(x+1)^n + \binom{n-1}{1} D^{n-2}(x-1)^n D(x+1)^n \\
+&amp;\qquad\qquad + \cdots + n!(x-1)^n(x+1)\Bigr]_{-1}^{1} = 0,
+\end{aligned}$$
+because every term in the sum contains both $(x-1)$ and $(x+1)$ as factors and hence vanishes at $x = 1$ and $x = -1$. <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span></p>
+        </section><section id="zeros-of-legendre-polynomials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.12</span> <span class="sec-title">Zeros of Legendre Polynomials</span><a class="sec-link" href="#zeros-of-legendre-polynomials" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (All Zeros are Real and Lie in $(-1, 1)$).</strong> Show that all the roots of $P_n(x) = 0$ are real and lie strictly between $-1$ and $1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By Rodrigues' formula, $P_n(x) = \dfrac{1}{2^n\, n!}\,\dfrac{d^n}{dx^n}(x^2 - 1)^n$. Let
+$$
+f(x) = (x^2 - 1)^n = (x-1)^n (x+1)^n. 
+$$
+Since $f(x)$ vanishes at $x = -1$ and $x = 1$, by Rolle's theorem $f'(x)$ vanishes at least once at some value $\alpha \in (-1, 1)$.
+
+Differentiating <span class="eqref">(rolle)</span>:
+\[
+f'(x) = n(x-1)^{n-1}(x+1)^n + n(x-1)^n(x+1)^{n-1},
+\]
+so $f'(x)$ also vanishes at $x = -1$ and $x = 1$ (as well as at $\alpha$). Applying Rolle's theorem on $(-1, \alpha)$ and $(\alpha, 1)$, $f''(x)$ must vanish at some $\beta \in (-1, \alpha)$ and some $\gamma \in (\alpha, 1)$, i.e., $f''(x)$ has two roots in $(-1, 1)$.
+
+Proceeding inductively in this way (since $f^{(k)}(\pm 1) = 0$ for all $k = 0, 1, \dots, n-1$), we conclude that $f^{(n)}(x) = 0$ has $n$ real roots in $(-1, 1)$. Because $P_n(x) = \dfrac{1}{2^n\, n!} f^{(n)}(x)$ is a polynomial of degree $n$, all $n$ roots of $P_n(x) = 0$ are real and lie between $-1$ and $1$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (All Zeros are Distinct).</strong> Prove that all the roots of $P_n(x) = 0$ are distinct.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose, for contradiction, that $P_n(x) = 0$ has a repeated root $\alpha$. Then
+$$
+P_n(\alpha) = 0 \qquad\text{and}\qquad P_n'(\alpha) = 0. 
+$$
+We have Legendre's equation
+$$
+(1 - x^2) P_n'' - 2x P_n' + n(n+1) P_n = 0. 
+$$
+Differentiating <span class="eqref">(leg22)</span> $r$ times by Leibniz's rule:
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+
+$$\begin{aligned}
+(1 - x^2)\frac{d^{r+2}}{dx^{r+2}} P_n(x)
+&amp;+ \binom{r}{1}(-2x)\frac{d^{r+1}}{dx^{r+1}} P_n(x)
+ + \binom{r}{2}(-2)\frac{d^r}{dx^r} P_n(x) \\
+&amp;- 2\left[x\frac{d^{r+1}}{dx^{r+1}} P_n(x) + \binom{r}{1}\cdot 1\cdot\frac{d^r}{dx^r} P_n(x)\right]
+ + n(n+1)\frac{d^r}{dx^r} P_n(x) = 0,
+\end{aligned}$$
+which simplifies to
+$$
+(1 - x^2)\frac{d^{r+2}}{dx^{r+2}} P_n(x)
+- 2x\left(\binom{r}{1} + 1\right)\frac{d^{r+1}}{dx^{r+1}} P_n(x)
+- \left\{2\binom{r}{2} + 2\binom{r}{1} - n(n+1)\right\}\frac{d^r}{dx^r} P_n(x) = 0. 
+$$
+Note that $\alpha \in (-1, 1)$ (from the previous theorem), so $1 - \alpha^2 \neq 0$.
+
+
+<ul class="note-list"><li>Putting $r = 0$ and $x = \alpha$ in <span class="eqref">(leib23)</span>: $(1 - \alpha^2) P_n''(\alpha) = 0 \implies P_n''(\alpha) = 0$.</li><li>Putting $r = 1$ and $x = \alpha$ in <span class="eqref">(leib23)</span>: $(1 - \alpha^2) P_n'''(\alpha) = 0 \implies P_n'''(\alpha) = 0$.</li><li>Continuing for $r = 2, 3, \dots, n-2$ yields $P_n^{(n)}(\alpha) = 0$, i.e., $\left[\dfrac{d^n}{dx^n} P_n(x)\right]_{x=\alpha} = 0$.</li></ul>
+
+
+However, from the leading term of $P_n(x) = \dfrac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}\left[x^n - \dfrac{n(n-1)}{2(2n-1)} x^{n-2} + \cdots\right]$,
+\[
+\frac{d^n}{dx^n} P_n(x) = \frac{1\cdot 3\cdot 5\cdots(2n-1)}{n!}\cdot n! = 1\cdot 3\cdot 5\cdots(2n-1) \neq 0,
+\]
+a contradiction. Thus $P_n(x) = 0$ has $n$ distinct roots. <span class="qed">□</span></div>
+        </section><section id="bessel-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Bessel Functions</span><a class="sec-link" href="#bessel-functions" aria-label="Link to this section">#</a></h2>
+          <p><span class="src-page" title="Page in the handwritten or printed original">p. 24</span></p>
+        </section><section id="bessel-s-equation-and-series-solution" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Bessel's Equation and Series Solution</span><a class="sec-link" href="#bessel-s-equation-and-series-solution" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Bessel's Differential Equation).</strong> The differential equation
+$$
+x^2 y'' + x y' + (x^2 - n^2) y = 0 
+$$
+is called <strong>Bessel's equation</strong> of order $n$.</div>
+<p>Using the Frobenius method, let the series solution be
+$$
+y = \sum_{m=0}^{\infty} C_m x^{k+m} \qquad (C_0 \neq 0). 
+$$
+Substituting $y, y', y''$ into <span class="eqref">(bessel)</span>:
+\[
+x^2 \sum_{m=0}^{\infty} C_m (k+m)(k+m-1) x^{k+m-2}
++ x \sum_{m=0}^{\infty} C_m (k+m) x^{k+m-1}
++ (x^2 - n^2)\sum_{m=0}^{\infty} C_m x^{k+m} = 0
+\]
+$$\begin{aligned}
+\implies
+&amp;\sum_{m=0}^{\infty} C_m (k+m)(k+m-1) x^{k+m}
+ + \sum_{m=0}^{\infty} C_m (k+m) x^{k+m} \\
+&amp;\quad + \sum_{m=0}^{\infty} C_m x^{k+m+2}
+ - \sum_{m=0}^{\infty} C_m n^2 x^{k+m} = 0
+\end{aligned}$$
+$$\begin{aligned}
+\implies
+&amp;\sum_{m=0}^{\infty} C_m x^{k+m}\bigl[(k+m)(k+m-1) + (k+m) - n^2\bigr] + \sum_{m=0}^{\infty} C_m x^{k+m+2} = 0 \\
+\implies
+&amp;\sum_{m=0}^{\infty} C_m x^{k+m}\bigl[(k+m)^2 - n^2\bigr] + \sum_{m=0}^{\infty} C_m x^{k+m+2} = 0 \\
+\implies
+&amp;\sum_{m=0}^{\infty} C_m x^{k+m}(k+m+n)(k+m-n) + \sum_{m=0}^{\infty} C_m x^{k+m+2} = 0.
+\end{aligned}$$
+Separating $m = 0$ and $m = 1$ from the first sum, and shifting $m \mapsto m - 2$ in the second sum:
+\[
+C_0 x^k (k+n)(k-n)
++ C_1 x^{k+1}(k+1+n)(k+1-n)
++ \sum_{m=2}^{\infty} \bigl[C_m(k+m+n)(k+m-n) + C_{m-2}\bigr] x^{k+m} = 0.
+\]
+From the coefficient of $x^k$ (indicial equation, $C_0 \neq 0$):
+\[
+(k+n)(k-n) = 0 \implies k = \pm n.
+\]
+For $k = \pm n$, $(k+1+n)(k+1-n) \neq 0$, which forces $C_1 = 0$.</p>
+<p>For $m = 2, 3, \dots$:
+\[
+C_m(k+m+n)(k+m-n) + C_{m-2} = 0
+\implies
+C_m = \frac{C_{m-2}}{(k+m+n)(n-k-m)}.
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span></p>
+<p>Hence $C_3 = \dfrac{C_1}{(k+3+n)(n-k-3)} = 0$, so
+\[
+C_1 = C_3 = C_5 = \cdots = 0.
+\]
+For even indices:
+$$\begin{aligned}
+C_2 &amp;= \frac{C_0}{(k+2+n)(n-k-2)}, \\
+C_4 &amp;= \frac{C_2}{(k+4+n)(n-k-4)}
+     = \frac{C_0}{(k+2+n)(n-k-2)(k+4+n)(n-k-4)}, \;\dots
+\end{aligned}$$</p>
+<p> <strong>Putting $k = n$ in <span class="eqref">(bsol</span></strong>:)
+\[
+y = \sum_{m=0}^{\infty} C_m x^{n+m} = C_0 x^n + C_2 x^{n+2} + C_4 x^{n+4} + \cdots,
+\]
+with $C_2 = \dfrac{C_0}{(2n+2)(-2)}$ and $C_4 = \dfrac{C_0}{(2n+2)(-2)(2n+4)(-4)}$. Thus
+\[
+y = C_0 x^n\left[1 - \frac{x^2}{4(n+1)} + \frac{x^4}{4\cdot 8\,(n+1)(n+2)} - \cdots\right].
+\]
+Choosing the normalizing constant $C_0 = \dfrac{1}{2^n \Gamma(n+1)}$ and using $(n+1)\Gamma(n+1) = \Gamma(n+2)$:
+$$\begin{aligned}
+y &amp;= \left(\frac{x}{2}\right)^n \left[\frac{1}{\Gamma(n+1)} - \frac{x^2}{4\Gamma(n+2)} + \frac{x^4}{4\cdot 8\,\Gamma(n+3)} - \cdots\right] \\
+  &amp;= \left(\frac{x}{2}\right)^n \sum_{r=0}^{\infty} \frac{(-1)^r x^{2r}}{2^{2r}\, r!\,\Gamma(n+r+1)}.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> Handwritten line with $C_0$ briefly wrote $+$ before $\frac{x^2}{4(n+1)\Gamma(n+1)}$, then corrected it to $-$ on the next line.</span></p>
+<div class="thm-box"><strong>Definition (Bessel Function of the First Kind).</strong> The <strong>Bessel function of the first kind of order $n$</strong> is defined by
+$$
+J_n(x) = \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\left(\frac{x}{2}\right)^{2r+n}. 
+$$</div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 26</span></p>
+        </section><section id="negative-order-relation-j-n" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Negative-Order Relation $J_{-n</span><a class="sec-link" href="#negative-order-relation-j-n" aria-label="Link to this section">#</a></h3>
+          <p>(x) = (-1)^n J_n(x)$</p>
+<div class="thm-box"><strong>Theorem.</strong> For any positive integer $n$,
+$$
+J_{-n}(x) = (-1)^n J_n(x). 
+$$</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By definition,
+\[
+J_{-n}(x) = \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(1+r-n)}\left(\frac{x}{2}\right)^{2r-n}.
+\]
+The Gamma integral $\Gamma(m) = \int_0^\infty e^{-x} x^{m-1}\,dx$ converges for $m &gt; 0$, while for non-positive integers $1+r-n \le 0$ we have $\Gamma(1+r-n) \to \infty$, so $1/\Gamma(1+r-n) = 0$. Therefore only terms with $1 + r - n &gt; 0$, i.e., $r \ge n$, contribute:
+\[
+J_{-n}(x) = \sum_{r=n}^{\infty} \frac{(-1)^r}{r!\,\Gamma(1+r-n)}\left(\frac{x}{2}\right)^{2r-n}.
+\]
+Substitute $m = r - n$ (so $r = m + n$ and $m$ runs from $0$ to $\infty$):
+$$\begin{aligned}
+J_{-n}(x)
+&amp;= \sum_{m=0}^{\infty} \frac{(-1)^{m+n}}{(m+n)!\,\Gamma(1+m)}\left(\frac{x}{2}\right)^{2m+n} \\
+&amp;= (-1)^n \sum_{m=0}^{\infty} \frac{(-1)^m}{\Gamma(m+n+1)\, m!}\left(\frac{x}{2}\right)^{2m+n} \\
+&amp;= (-1)^n \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(r+n+1)}\left(\frac{x}{2}\right)^{2r+n}
+ = (-1)^n J_n(x),
+\end{aligned}$$
+where we renamed the dummy index $m$ to $r$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> Prove that $J_{-n}(x) = (-1)^n J_n(x)$ also holds when $n$ is a negative integer.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $n = -p$ with $p &gt; 0$. Applying <span class="eqref">(Jneg)</span> to the positive integer $p$:
+\[
+J_{-p}(x) = (-1)^p J_p(x)
+\implies J_p(x) = (-1)^{-p} J_{-p}(x)
+\implies J_{-n}(x) = (-1)^n J_n(x). 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 27</span></p>
+        </section><section id="half-integer-bessel-functions-j-pm-1-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Half-Integer Bessel Functions $J_{\pm 1/2</span><a class="sec-link" href="#half-integer-bessel-functions-j-pm-1-2" aria-label="Link to this section">#</a></h3>
+          <p>(x)$</p>
+<div class="thm-box"><strong>Problem.</strong> Prove that:
+
+
+<ol class="note-list"><li>$J_{-1/2}(x) = \sqrt{\dfrac{2}{\pi x}}\,\cos x$,</li><li>$J_{1/2}(x) = \sqrt{\dfrac{2}{\pi x}}\,\sin x$,</li><li>$\bigl[J_{-1/2}(x)\bigr]^2 + \bigl[J_{1/2}(x)\bigr]^2 = \dfrac{2}{\pi x}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Expanding $J_n(x)$ using $\Gamma(n+r+1) = (n+r)\cdots(n+1)\Gamma(n+1)$:
+\[
+J_n(x) = \frac{1}{\Gamma(n+1)}\left(\frac{x}{2}\right)^n
+\left[1 - \left(\frac{x}{2}\right)^2\frac{1}{n+1} + \left(\frac{x}{2}\right)^4\frac{1}{2!\,(n+1)(n+2)} - \cdots\right].
+\]
+Recall $\Gamma(1/2) = \sqrt{\pi}$ and $\Gamma(3/2) = \frac{1}{2}\sqrt{\pi}$.
+
+
+<ol class="note-list"><li>Setting $n = -1/2$:
+$$\begin{aligned}
+J_{-1/2}(x)
+&amp;= \frac{1}{\Gamma(1/2)}\left(\frac{x}{2}\right)^{-1/2}
+   \left[1 - \left(\frac{x}{2}\right)^2\frac{1}{1/2} + \left(\frac{x}{2}\right)^4\frac{1}{2!\cdot\frac{1}{2}\cdot\frac{3}{2}} - \cdots\right] \\
+&amp;= \frac{1}{\sqrt{\pi}}\left(\frac{x}{2}\right)^{-1/2}
+   \left[1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots\right]
+ = \sqrt{\frac{2}{\pi x}}\,\cos x.
+\end{aligned}$$</li><li>Setting $n = 1/2$:
+$$\begin{aligned}
+J_{1/2}(x)
+&amp;= \frac{1}{\Gamma(3/2)}\left(\frac{x}{2}\right)^{1/2}
+   \left[1 - \left(\frac{x}{2}\right)^2\frac{1}{3/2} + \left(\frac{x}{2}\right)^4\frac{1}{2!\cdot\frac{3}{2}\cdot\frac{5}{2}} - \cdots\right] \\
+&amp;= \frac{1}{\frac{1}{2}\sqrt{\pi}}\cdot\frac{\sqrt{x}}{\sqrt{2}}\cdot\frac{\sqrt{x}}{\sqrt{x}}
+   \left[1 - \frac{x^2}{6} + \frac{x^4}{2^4\cdot 3\cdot 5}\cdot 2 - \cdots\right] \\
+&amp;= \sqrt{\frac{2}{\pi x}}\left[x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots\right]
+ = \sqrt{\frac{2}{\pi x}}\,\sin x.
+\end{aligned}$$</li><li>Squaring and adding (i) and (ii):
+\[
+\bigl[J_{-1/2}(x)\bigr]^2 + \bigl[J_{1/2}(x)\bigr]^2
+= \frac{2}{\pi x}(\cos^2 x + \sin^2 x) = \frac{2}{\pi x}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> Part (iii) was stated in the question on Page 27 without its one-line closing calculation; included above for completeness.</span></li></ol> <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/special-functions-mmc34-msc-sem-iii_fig3.svg" alt="Companion TikZ plot of J_{1/2}(x) and J_{-1/2}(x) with their common amplitude envelope {2/( x)} on [0.35, 10]. (Added illustrative figure; not drawn in the orig" width="503" height="261" loading="lazy" decoding="async"><figcaption>Companion TikZ plot of $J_{1/2}(x)$ and $J_{-1/2}(x)$ with their common amplitude envelope $\pm\sqrt{2/(\pi x)}$ on $[0.35, 10]$. <em>(Added illustrative figure; not drawn in the original scan.)</em></figcaption></figure>
+
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 28</span></p>
+        </section><section id="small-argument-limit-and-wronskian-identity" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Small-Argument Limit and Wronskian Identity</span><a class="sec-link" href="#small-argument-limit-and-wronskian-identity" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Problem.</strong> Prove that $\displaystyle\lim_{z\to 0}\frac{J_n(z)}{z^n} = \frac{1}{2^n\,\Gamma(n+1)}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From the series definition <span class="eqref">(Jn)</span> (written in variable $z$ <span class="ednote"><span class="ednote-lbl">Note:</span> scan mixes $x$ and $z$ on lines 1–2</span>):
+\[
+J_n(z) = \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\left(\frac{z}{2}\right)^{2r+n}
+       = \frac{1}{\Gamma(n+1)}\left(\frac{z}{2}\right)^n - \frac{1}{\Gamma(n+2)}\left(\frac{z}{2}\right)^{2+n} + \cdots.
+\]
+Dividing by $z^n$:
+\[
+\frac{J_n(z)}{z^n} = \frac{1}{2^n\,\Gamma(n+1)} - \frac{z^2}{2^{2+n}\,\Gamma(n+2)} + \cdots.
+\]
+Taking $z \to 0$ gives $\displaystyle\lim_{z\to 0}\frac{J_n(z)}{z^n} = \frac{1}{2^n\,\Gamma(n+1)}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Wronskian of $J_n$ and $J_{-n}$).</strong> Prove that
+\[
+J_n J_{-n}' - J_n' J_{-n} = -\frac{2\sin(n\pi)}{\pi x}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since both $J_n(x)$ and $J_{-n}(x)$ satisfy Bessel's equation $x^2 y'' + x y' + (x^2 - n^2) y = 0$:
+$$\begin{aligned}
+x^2 J_n'' + x J_n' + (x^2 - n^2) J_n &amp;= 0,  \\
+x^2 J_{-n}'' + x J_{-n}' + (x^2 - n^2) J_{-n} &amp;= 0. 
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> The scan wrote $J_n'', J_n'$ instead of $J_{-n}'', J_{-n}'$ in <span class="eqref">(w2)</span>.</span>
+Taking $J_{-n}\times\text{(w1)} - J_n\times\text{(w2)}$:
+\[
+x^2(J_{-n} J_n'' - J_n J_{-n}'') + x(J_{-n} J_n' - J_n J_{-n}') = 0.
+\]
+Let $v = J_{-n} J_n' - J_n J_{-n}'$. Then $\dfrac{dv}{dx} = J_{-n} J_n'' - J_n J_{-n}''$, so
+\[
+x^2 \frac{dv}{dx} + x v = 0 \implies x\frac{dv}{dx} + v = 0
+\]
+
+<span class="src-page" title="Page in the handwritten or printed original">p. 29</span>
+
+\[
+\implies v = \frac{C}{x}
+\]
+for some constant $C$. To determine $C$, expand $J_n(x)$, $J_n'(x)$, and $J_{-n}(x)$:
+$$\begin{aligned}
+J_n(x) &amp;= \frac{1}{\Gamma(n+1)}\left(\frac{x}{2}\right)^n - \frac{1}{\Gamma(n+2)\,1!}\left(\frac{x}{2}\right)^{2+n} + \frac{1}{2!\,\Gamma(n+3)}\left(\frac{x}{2}\right)^{4+n} - \cdots, \\
+J_n'(x) &amp;= \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\,\frac{(2r+n) x^{2r+n-1}}{2^{2r+n}}
+         = \frac{n x^{n-1}}{\Gamma(n+1)\cdot 2^n} - \frac{(2+n) x^{n+1}}{\Gamma(n+2)\cdot 2^{2+n}} + \cdots, \\
+J_{-n}(x) &amp;= \frac{1}{\Gamma(1-n)}\left(\frac{x}{2}\right)^{-n} - \frac{1}{\Gamma(2-n)}\left(\frac{x}{2}\right)^{2-n} + \frac{1}{2!\,\Gamma(3-n)}\left(\frac{x}{2}\right)^{4-n} - \cdots.
+\end{aligned}$$
+Extracting the coefficient of $1/x$ (which equals $C$):
+$$\begin{aligned}
+\text{Coeff.\ of }\frac{1}{x}\text{ in } J_{-n} J_n' &amp;= \frac{n}{\Gamma(n+1)\cdot 2^n}\cdot\frac{2^n}{\Gamma(1-n)} = \frac{n}{\Gamma(n+1)\Gamma(1-n)}, \\
+\text{Coeff.\ of }\frac{1}{x}\text{ in } J_n J_{-n}' &amp;= \frac{-n}{\Gamma(1-n)\cdot 2^{-n}}\cdot\frac{2^{-n}}{\Gamma(n+1)} = \frac{-n}{\Gamma(n+1)\Gamma(1-n)}.
+\end{aligned}$$
+Therefore, for $J_n J_{-n}' - J_n' J_{-n} = -v$:
+$$\begin{aligned}
+C_{(-v)} &amp;= \frac{-n}{\Gamma(n+1)\Gamma(1-n)} - \frac{n}{\Gamma(1-n)\Gamma(n+1)}
+          = \frac{-2n}{n\Gamma(n)\Gamma(1-n)} \\
+         &amp;= \frac{-2}{\Gamma(n)\Gamma(1-n)}
+          = \frac{-2}{\pi\csc(n\pi)}
+          = -\frac{2\sin(n\pi)}{\pi},
+\end{aligned}$$
+by Euler's reflection formula $\Gamma(n)\Gamma(1-n) = \dfrac{\pi}{\sin(n\pi)}$. Hence
+\[
+J_n J_{-n}' - J_n' J_{-n} = -\frac{2\sin(n\pi)}{\pi x}. 
+\] <span class="qed">□</span></div>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 30</span></p>
+<div class="thm-box"><strong>Corollary.</strong> Prove that $\dfrac{d}{dx}\left(\dfrac{J_{-n}}{J_n}\right) = -\dfrac{2\sin(n\pi)}{\pi x J_n^2}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Dividing $J_n J_{-n}' - J_n' J_{-n} = -\dfrac{2\sin(n\pi)}{\pi x}$ by $J_n^2$:
+\[
+\frac{J_{-n}'}{J_n} - \frac{J_n' J_{-n}}{J_n^2} = -\frac{2\sin(n\pi)}{\pi x J_n^2}
+\implies \frac{d}{dx}\left(\frac{J_{-n}}{J_n}\right) = -\frac{2\sin(n\pi)}{\pi x J_n^2}. 
+\] <span class="qed">□</span></div>
+        </section><section id="recurrence-relations-for-bessel-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Recurrence Relations for Bessel Functions</span><a class="sec-link" href="#recurrence-relations-for-bessel-functions" aria-label="Link to this section">#</a></h3>
+          <p>From $J_n(x) = \displaystyle\sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\left(\frac{x}{2}\right)^{2r+n}$, the six recurrence relations are:</p>
+<ol class="note-list"><li>$\dfrac{d}{dx}\bigl(x^n J_n(x)\bigr) = x^n J_{n-1}(x)$.</li><li>$\dfrac{d}{dx}\bigl(x^{-n} J_n(x)\bigr) = -x^{-n} J_{n+1}(x)$.</li><li>$J_n'(x) = J_{n-1}(x) - \dfrac{n}{x} J_n(x)$.</li><li>$J_n'(x) = \dfrac{n}{x} J_n(x) - J_{n+1}(x)$.</li><li>$J_n'(x) = \dfrac{1}{2}\bigl[J_{n-1}(x) - J_{n+1}(x)\bigr]$.</li><li>$J_{n-1}(x) + J_{n+1}(x) = \dfrac{2n}{x} J_n(x)$.</li></ol>
+<p> <em>Interrelations:</em> $\text{(I)} \implies \text{(III)}$, $\text{(II)} \implies \text{(IV)}$, $\text{(III)} + \text{(IV)} \implies \text{(V)}$, and $\text{(III)} - \text{(IV)} \implies \text{(VI)}$.</p>
+<p> 
+ <strong>Proof of (I):</strong>
+$$\begin{aligned}
+\frac{d}{dx}\bigl(x^n J_n(x)\bigr)
+&amp;= \frac{d}{dx}\left[\sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\,\frac{x^{2r+2n}}{2^{2r+n}}\right] \\
+&amp;= \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\,\frac{2(r+n) x^{2r+2n-1}}{2^{2r+n}} \\
+&amp;= x^n \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r)}\,\frac{x^{2r+n-1}}{2^{2r+n-1}}
+\qquad \bigl[\because \Gamma(n+r+1) = (n+r)\Gamma(n+r)\bigr]
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 31</span></p>
+<p>$$\begin{aligned}
+&amp;= x^n \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r)}\left(\frac{x}{2}\right)^{2r+n-1}
+ = x^n J_{n-1}(x).
+\end{aligned}$$</p>
+<p> 
+ <strong>Proof of (II):</strong>
+$$\begin{aligned}
+\frac{d}{dx}\bigl(x^{-n} J_n(x)\bigr)
+&amp;= \frac{d}{dx}\left[\sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\,\frac{x^{2r}}{2^{2r+n}}\right] \\
+&amp;= \sum_{r=0}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\,\frac{2r\, x^{2r-1}}{2^{2r+n}} \\
+&amp;= \sum_{r=1}^{\infty} \frac{(-1)^r}{r!\,\Gamma(n+r+1)}\,\frac{2r\, x^{2r-1}}{2^{2r+n}}.
+\end{aligned}$$
+<em>Margin note:</em> For $r = 0$, the term vanishes because $\dfrac{r}{r!} = \dfrac{1}{(r-1)!}$ and $(-1)! = \infty$, so we ignore $r = 0$ and start the sum at $r = 1$.</p>
+<p>Now, <em>to bring the lower limit back to $0$, put $r - 1 = m$</em> <span class="ednote"><span class="ednote-lbl">Note:</span> translated from Bengali margin note: “etake $n=0$ ante hobe tai put $r-1=m$” (Bengali) (referring to shifting the summation index to start at $0$)</span>, so $r = m + 1$:
+$$\begin{aligned}
+\frac{d}{dx}\bigl(x^{-n} J_n(x)\bigr)
+&amp;= \sum_{m=0}^{\infty} \frac{(-1)^{m+1}}{(m+1)!\,\Gamma(n+m+2)}\,\frac{2(m+1)\, x^{2m+1}}{2^{2m+n+2}} \\
+&amp;= \sum_{m=0}^{\infty} \frac{(-1)^{m+1}}{m!\,\Gamma(m+n+2)}\,\frac{x^{2m+1+n}}{2^{2m+n+1}}\, x^{-n} \\
+&amp;= -x^{-n}\sum_{m=0}^{\infty} \frac{(-1)^m}{m!\,\Gamma(m+(n+1)+1)}\left(\frac{x}{2}\right)^{2m+(n+1)} \\
+&amp;= -x^{-n} J_{n+1}(x). \qquad\square
+\end{aligned}$$</p>
+
+<p><br>
+<span class="sc">End of Transcription (Pages 1–31)</span></p>
+        </section>

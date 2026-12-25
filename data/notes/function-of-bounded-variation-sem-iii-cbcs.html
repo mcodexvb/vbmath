@@ -1,0 +1,865 @@
+<section id="functions-of-bounded-variation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Functions of Bounded Variation</span><a class="sec-link" href="#functions-of-bounded-variation" aria-label="Link to this section">#</a></h2>
+          <p> Functions of Bounded Variation<br>
+   Visva-Bharati University, B.Sc. Semester III (CBCS) — Real Analysis<br>
+  </p><p>Let $[a,b]$ be a closed and bounded interval. A partition $P$ of $[a,b]$ is a finite ordered set $\{x_0, x_1, \dots, x_n\}$ of points of $[a,b]$ such that
+\[
+  a = x_0 &lt; x_1 &lt; x_2 &lt; \dots &lt; x_{n-1} &lt; x_n = b.
+\]</p>
+<p>The family of all partitions of $[a,b]$ is denoted by $\mathcal{P}[a,b]$ and the partition $P = \{x_0, x_1, \dots, x_n\}$ is a member of $\mathcal{P}[a,b]$.</p>
+<p>For example, $P = \left\{0, \frac{1}{2}, 1\right\}$ is a partition of $[0,1]$.</p>
+<p>The partition $P$ divides $[a,b]$ into sub-intervals
+\[
+  [x_0, x_1],\ [x_1, x_2],\ [x_2, x_3],\ \dots,\ [x_{n-1}, x_n].
+\]</p>
+<div class="thm-box"><strong>Definition.</strong> Let $[a,b]$ be a closed and bounded interval and $f:[a,b]\to\mathbb{R}$ be a function. Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$. Consider the sum,
+\[
+  |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| = V(P,f).
+\]
+For different partitions $P \in \mathcal{P}[a,b]$, <span class="ednote">[Ed.: i.e., varying $P \in \mathcal{P}[a,b]$]</span> gives a set of non-negative real numbers. If the set
+\[
+  \{V(P,f) : P \in \mathcal{P}[a,b]\}
+\]
+is bounded above, then $f$ is said to be a <em>function of bounded variation</em> (or a <em>BV-function</em>) on $[a,b]$.</div>
+<p>The supremum of the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is called the <em>total variation</em> of $f$ on $[a,b]$ and is denoted by $V_f[a,b]$.</p>
+        </section><section id="examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Examples</span><a class="sec-link" href="#examples" aria-label="Link to this section">#</a></h3>
+          <p><strong>(1)</strong> Let $k \in \mathbb{R}$ and $f(x) = k$, $x \in [a,b]$.</p>
+<p>$\Rightarrow$ Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$ where $a = x_0 &lt; x_1 &lt; \dots &lt; x_n = b$. Then
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+         &amp;= 0 + 0 + \dots + 0 = 0.
+\end{aligned}$$
+So for each partition $P \in \mathcal{P}[a,b]$, $V(P,f) = 0$.</p>
+<p>Therefore the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above and the supremum of the set is $0$, a finite real number.</p>
+<p>Therefore $f$ is a function of bounded variation on $[a,b]$ and $V_f[a,b] = 0$.</p>
+<div class="thm-box"><strong>Note.</strong> $V_f[a,b] = 0$ if and only if $f$ is a constant function on $[a,b]$.</div>
+<p><strong>(2)</strong> $f(x) = x$, $x \in [a,b]$.</p>
+<p>$\Rightarrow$ Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$ where $a = x_0 &lt; x_1 &lt; \dots &lt; x_n = b$.</p>
+<p>Then,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+         &amp;= |x_1 - x_0| + |x_2 - x_1| + \dots + |x_n - x_{n-1}| \\
+         &amp;= (x_1 - x_0) + (x_2 - x_1) + \dots + (x_n - x_{n-1}) \\
+         &amp;= x_n - x_0 = b - a.
+\end{aligned}$$
+For each partition $P \in \mathcal{P}[a,b]$, $V(P,f) = b - a$.</p>
+<p>Therefore the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above and supremum of the set is $(b-a)$.</p>
+<p>Then $f$ is function of bounded variation and
+\[
+  V_f[a,b] = b - a.
+\]</p>
+<p><strong>(3)</strong> $f(x) = \sin x$, $x \in [a,b]$.</p>
+<p>$\Rightarrow$ Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$.</p>
+<p>Now,
+$$\begin{aligned}
+  &amp;|f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+  &amp;\quad = |\sin x_1 - \sin x_0| + |\sin x_2 - \sin x_1| + \dots + |\sin x_n - \sin x_{n-1}|.
+\end{aligned}$$
+Now by Mean Value Theorem,
+\[
+  |f(x_r) - f(x_{r-1})| = |x_r - x_{r-1}|\,|\cos \xi_r|
+\]
+for some $\xi_r$ satisfying $x_{r-1} &lt; \xi_r &lt; x_r$. <span class="ednote">[Ed.: Written with index $p$ and $\le \xi_p &lt;$ in the manuscript; strictly $x_{r-1} &lt; \xi_r &lt; x_r$ by the Mean Value Theorem.]</span> This holds for $r = 1, 2, \dots, n$.</p>
+<p>Therefore,
+\[
+  |f(x_r) - f(x_{r-1})| \le |x_r - x_{r-1}| \qquad \text{since } |\cos \xi_r| \le 1.
+\]
+Now,
+$$\begin{aligned}
+  V(P,f) &amp;\le |x_1 - x_0| + |x_2 - x_1| + \dots + |x_n - x_{n-1}| \\
+         &amp;= x_n - x_0 = b - a.
+\end{aligned}$$
+\[
+  \therefore\ V(P,f) \le b - a.
+\]
+For each partition $P \in \mathcal{P}[a,b]$, $V(P,f) \le b - a$. Then the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above and so $f$ is a function of bounded variation.</p>
+<p><strong>(4)</strong> Let $f : [0,1] \to \mathbb{R}$ be defined by
+\[
+  f(x) = \begin{cases}
+    1 &amp; \text{if } x \text{ is rational}, \\
+    0 &amp; \text{if } x \text{ is irrational}.
+  \end{cases}
+\]</p>
+<p>$\Rightarrow$ Let $P = \{x_0, x_1, \dots, x_{2n}\}$ be a partition of $[0,1]$ such that $x_0, x_2, \dots, x_{2n}$ are rational numbers and $x_1, x_3, \dots, x_{2n-1}$ <span class="ednote">[Ed.: Handwritten as $x_{2n+1}$; should be $x_{2n-1}$ since the partition ends at $x_{2n} = 1$.]</span> are irrational numbers. Then
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_{2n}) - f(x_{2n-1})| \\
+         &amp;= 1 + 1 + \dots + 1 = 2n.
+\end{aligned}$$
+Now, $2n \to \infty$ as $n \to \infty$. Then the set $\{V(P,f) : P \in \mathcal{P}[0,1]\}$ is not bounded above. So $f$ is not a function of bounded variation on $[0,1]$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a function of bounded variation on $[a,b]$, then $f$ is bounded on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f$ is a function of bounded variation, then the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above. Let
+\[
+  \sup\{V(P,f) : P \in \mathcal{P}[a,b]\} = M.
+\]
+Take $P = \{a, x, b\}$ to be a partition of $[a,b]$, where $x \in (a,b)$.
+
+Now,
+\[
+  V(P,f) = |f(x) - f(a)| + |f(b) - f(x)| \le M.
+\]
+$$\begin{aligned}
+  &amp;\Rightarrow |f(x) - f(a)| \le M \\
+  &amp;\Rightarrow |f(x)| - |f(a)| \le M  \\
+  &amp;\Rightarrow |f(x)| \le |f(a)| + M, \qquad \forall\, x \in (a,b).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Line partially crossed out/rewritten in manuscript.]</span>
+If $x = a$, then $|f(x)| = |f(a)| \le |f(a)| + M$. <span class="ednote">[Ed.: Manuscript omits absolute value bars on $f(a)$ on the right-hand side; since $M \ge 0$, $|f(a)| \le |f(a)| + M$ holds.]</span>
+
+If $x = b$, then <span class="ednote">[Ed.: Taking the partition $P=\{a,b\}$ gives $|f(b)-f(a)| \le M$ directly.]</span>
+$$\begin{aligned}
+  V(P,f) &amp;= |f(b) - f(a)| + |f(b) - f(b)| \le M \\
+         &amp;\Rightarrow |f(b)| \le M + |f(a)|.
+\end{aligned}$$
+Thus for all $x \in [a,b]$, $|f(x)| \le |f(a)| + M$ and this proves that $f$ is bounded on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> The converse of this result is not true. For example, let $f : [0,1] \to \mathbb{R}$ be defined by
+\[
+  f(x) = \begin{cases}
+    x\cos\dfrac{\pi}{2x}, &amp; x \neq 0, \\[6pt]
+    0, &amp; x = 0.
+  \end{cases}
+\]</div>
+<p>Let $P = \left\{0, \dfrac{1}{2n}, \dfrac{1}{2n-1}, \dots, \dfrac{1}{2}, 1\right\}$ be a partition of $[0,1]$. Now
+\[
+  f\!\left(\frac{1}{2r}\right) = \frac{1}{2r}\cos r\pi = \frac{1}{2r}(-1)^r, \qquad \forall\, r = 1, 2, \dots, n.
+\]
+And
+\[
+  f\!\left(\frac{1}{2r-1}\right) = \frac{1}{2r-1}\cos\frac{\pi}{2}(2r-1) = 0, \qquad \forall\, r = 1, 2, \dots, n.
+\]
+<span class="ednote">[Ed.: Manuscript writes $\cos\frac{2\pi}{2}(2r-1)$, which is a slip for $\cos\frac{\pi}{2}(2r-1) = 0$.]</span></p>
+<p>Now,
+$$\begin{aligned}
+  V(P,f) &amp;= \left|f\!\left(\frac{1}{2n}\right) - f(0)\right| + \left|f\!\left(\frac{1}{2n-1}\right) - f\!\left(\frac{1}{2n}\right)\right| + \dots + \left|f(1) - f\!\left(\frac{1}{2}\right)\right| \\
+         &amp;= \frac{1}{2n} + \frac{1}{2n} + \frac{1}{2n-2} + \frac{1}{2n-2} + \dots + \frac{1}{2} + \frac{1}{2}  \\
+         &amp;= 1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Manuscript writes $\frac{1}{2n-1}$ twice instead of $\frac{1}{2n-2}$; pairing adjacent terms around each $\frac{1}{2r}$ gives $\frac{2}{2r} = \frac{1}{r}$.]</span>
+Now, $1 + \frac{1}{2} + \dots + \frac{1}{n}$ tends to $\infty$ as $n \to \infty$. Then the set $\{V(P,f) : P \in \mathcal{P}[0,1]\}$ is not bounded above. So $f$ is not a function of bounded variation on $[0,1]$. But $|f(x)| \le 1$ $\forall\, x \in [0,1]$, i.e., $f$ is bounded on $[0,1]$.</p>
+<div class="thm-box"><strong>Note.</strong> If a function $f$ is not bounded on $[a,b]$, then $f$ is not a function of bounded variation on $[a,b]$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a monotone function on $[a,b]$. Then $f$ is a function of bounded variation on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Case I:</strong> $f$ is monotone increasing on $[a,b]$.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$. Then,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+         &amp;= f(x_1) - f(x_0) + f(x_2) - f(x_1) + \dots + f(x_n) - f(x_{n-1}) \\
+         &amp;\qquad [\because f \text{ is monotone increasing}] \\
+         &amp;= f(x_n) - f(x_0) = f(b) - f(a).
+\end{aligned}$$
+Then the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above and the supremum of the set is $f(b) - f(a)$. Then the function $f$ is a function of bounded variation on $[a,b]$.
+
+<strong>Case II:</strong> $f$ is monotone decreasing on $[a,b]$. Then
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+         &amp;= f(x_0) - f(x_1) + f(x_1) - f(x_2) + \dots + f(x_{n-1}) - f(x_n) \\
+         &amp;\qquad [\because f \text{ is monotone decreasing}] \\
+         &amp;= f(x_0) - f(x_n) \\
+         &amp;= f(a) - f(b).
+\end{aligned}$$
+
+
+Then the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above and $\sup\{V(P,f) : P \in \mathcal{P}[a,b]\} = f(a) - f(b)$. Hence $f$ is a function of bounded variation. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> If $f$ be monotone increasing on $[a,b]$, then $V_f[a,b] = f(b) - f(a)$; if $f$ be monotone decreasing on $[a,b]$, then $V_f[a,b] = f(a) - f(b)$.</div>
+<div class="thm-box"><strong>Theorem.</strong> A Lipschitz function on $[a,b]$ is a function of bounded variation on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f:[a,b]\to\mathbb{R}$ be a Lipschitz function on $[a,b]$. Then
+\[
+  |f(x) - f(y)| \le M|x - y| \qquad \forall\, x, y \in [a,b],
+\]
+where $M$ is a positive real number.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$.
+
+Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+         &amp;\le M|x_1 - x_0| + M|x_2 - x_1| + \dots + M|x_n - x_{n-1}| \\
+         &amp;= M(x_1 - x_0 + x_2 - x_1 + \dots + x_n - x_{n-1}) \\
+         &amp;= M(x_n - x_0) = M(b - a).
+\end{aligned}$$
+\[
+  \Rightarrow\ V(P,f) \le M(b - a).
+\]
+Therefore the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $f$ is a function of bounded variation. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> The converse of this result is not true. For example, let $f:[0,1]\to\mathbb{R}$ be defined by $f(x) = \sqrt{x}$, $x \in [0,1]$. Since $f$ is monotone increasing on $[0,1]$, then $f$ is a function of bounded variation on $[0,1]$. But $f$ is not a Lipschitz function on $[0,1]$, because for $x_1 = 0$, no positive real number $M$ can be found such that
+\[
+  |f(x_2) - f(x_1)| \le M|x_2 - x_1| \qquad \forall\, x_2 \in [0,1].
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a continuous function. If $f'$ exists and is bounded on $(a,b)$, then $f$ is a function of bounded variation on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f'$ exists and is bounded on $(a,b)$, then
+\[
+  |f'(x)| \le K \qquad \forall\, x \in (a,b),\ K \in \mathbb{R}.
+\]
+Let $P = \{x_0, \dots, x_n\}$ be a partition of $[a,b]$.
+
+Now by Mean Value Theorem,
+\[
+  |f(x_r) - f(x_{r-1})| = |f'(\xi_r)|\,|x_r - x_{r-1}|, \quad \text{where } x_{r-1} &lt; \xi_r &lt; x_r,\ \forall\, r = 1, 2, \dots, n.
+\]
+Therefore,
+\[
+  |f(x_r) - f(x_{r-1})| \le K|x_r - x_{r-1}| \qquad \text{as } |f'(\xi_r)| \le K,\ \forall\, r = 1, 2, \dots, n.
+\]
+Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})| \\
+         &amp;\le K(x_1 - x_0) + K(x_2 - x_1) + \dots + K(x_n - x_{n-1}) \\
+         &amp;= K(x_n - x_0) = K(b - a).
+\end{aligned}$$
+Therefore the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $f$ is a function of bounded variation on $[a,b]$. <span class="qed">□</span></div>
+        </section><section id="function-of-bounded-variation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Function of Bounded Variation</span><a class="sec-link" href="#function-of-bounded-variation" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Note.</strong> Boundedness of $f'$ on $(a,b)$ is not necessary for the function $f$ to be of bounded variation on $[a,b]$. For example, let $f(x) = \sqrt{x}$, $x \in [0,1]$. Then $f$ is a BV function on $[0,1]$. But $f'$ is not bounded on $(0,1)$.</div>
+<div class="thm-box"><strong>Remark.</strong> A function $f$ continuous on a closed and bounded interval $[a,b]$ may not be a BV function on $[a,b]$. For example let
+\[
+  f(x) = \begin{cases}
+    x\cos\dfrac{\pi}{2x} &amp; \text{if } x \neq 0, \\[6pt]
+    0 &amp; \text{if } x = 0.
+  \end{cases}
+\]
+Then $f$ is continuous on $[0,1]$, but $f$ is not a BV function on $[0,1]$.</div>
+<div class="thm-box"><strong>Example.</strong> A function $f : [0,1] \to \mathbb{R}$ is defined by
+\[
+  f(x) = \begin{cases}
+    x^2\cos\dfrac{1}{x} &amp; \text{if } x \neq 0, \\[6pt]
+    0 &amp; \text{if } x = 0.
+  \end{cases}
+\]
+Show that $f$ is a BV function on $[0,1]$. <span class="ednote">[Ed.: Manuscript writes $[a,b]$ here, a typo for $[0,1]$.]</span></div>
+<p>$\Rightarrow$ $f$ is continuous on $[0,1]$.</p>
+<p>Now
+\[
+  f'(x) = \begin{cases}
+    2x\cos\dfrac{1}{x} + \sin\dfrac{1}{x} &amp; \text{if } x \neq 0, \\[6pt]
+    0 &amp; \text{if } x = 0.
+  \end{cases}
+\]
+Now,
+\[
+  |f'(x)| = \left|2x\cos\frac{1}{x} + \sin\frac{1}{x}\right| \le 2 + 1 = 3 \qquad \forall\, x \in (0,1).
+\]
+Therefore $f'$ is bounded on $(0,1)$. Hence $f$ is a BV function on $[0,1]$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $f, g : [a,b] \to \mathbb{R}$ be two BV functions on $[a,b]$. Then
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f + g$ is a BV function on $[a,b]$ and $V_{f+g} \le V_f + V_g$.</li><li><strong>(ii)</strong> $f - g$ is a BV function on $[a,b]$ and $V_{f-g} \le V_f + V_g$.</li><li><strong>(iii)</strong> For any $c \in \mathbb{R}$, $cf$ is a BV function on $[a,b]$ and $V_{cf} \le |c|\,V_f$. <span class="ednote">[Ed.: In fact, equality $V_{cf} = |c|\,V_f$ holds.]</span></li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> Let us define $h : [a,b] \to \mathbb{R}$ by
+\[
+  h(x) = f(x) + g(x), \qquad x \in [a,b].
+\]
+Let $P = \{x_0, \dots, x_n\}$ be a partition on $[a,b]$. Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|, \\
+  V(P,g) &amp;= |g(x_1) - g(x_0)| + |g(x_2) - g(x_1)| + \dots + |g(x_n) - g(x_{n-1})|, \\
+  V(P,h) &amp;= |h(x_1) - h(x_0)| + |h(x_2) - h(x_1)| + \dots + |h(x_n) - h(x_{n-1})|.
+\end{aligned}$$
+Now, for $1 \le r \le n$,
+$$\begin{aligned}
+  |h(x_r) - h(x_{r-1})| &amp;= |f(x_r) + g(x_r) - f(x_{r-1}) - g(x_{r-1})| \\
+                        &amp;\le |f(x_r) - f(x_{r-1})| + |g(x_r) - g(x_{r-1})|.
+\end{aligned}$$
+<span class="ednote">[Ed.: Manuscript has a crossed-out slip in the grouping of $f(x_{r-1})$ and $g(x_r)$; corrected algebraically above.]</span>
+
+
+Therefore, $V(P,h) \le V(P,f) + V(P,g)$.
+
+Since $f, g$ are BV functions on $[a,b]$, then $V(P,f) \le V_f$ and $V(P,g) \le V_g$ for all partitions of $[a,b]$.
+
+Therefore, $V(P,h) \le V_f + V_g$. This shows that the set $\{V(P,h) : P \in \mathcal{P}[a,b]\}$ is bounded above and
+\[
+  \sup\{V(P,h) : P \in \mathcal{P}[a,b]\} \le V_f + V_g.
+\]
+Hence, $f + g$ is a BV function on $[a,b]$ and
+\[
+  V_{f+g} \le V_f + V_g.
+\]
+
+<strong>(ii)</strong> Let us define $h : [a,b] \to \mathbb{R}$ by $h(x) = f(x) - g(x)$, $x \in [a,b]$.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be any partition of $[a,b]$. Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|, \\
+  V(P,g) &amp;= |g(x_1) - g(x_0)| + \dots + |g(x_n) - g(x_{n-1})|, \\
+  V(P,h) &amp;= |h(x_1) - h(x_0)| + \dots + |h(x_n) - h(x_{n-1})|.
+\end{aligned}$$
+Now, for $1 \le r \le n$,
+$$\begin{aligned}
+  |h(x_r) - h(x_{r-1})| &amp;= |f(x_r) - g(x_r) - f(x_{r-1}) + g(x_{r-1})| \\
+                        &amp;\le |f(x_r) - f(x_{r-1})| + |g(x_r) - g(x_{r-1})|.
+\end{aligned}$$
+
+
+Therefore, $V(P,h) \le V(P,f) + V(P,g)$.
+
+Since $f, g$ are BV functions, then $V(P,f) \le V_f$ and $V(P,g) \le V_g$.
+
+Therefore, $V(P,h) \le V_f + V_g$ for all partitions $P$ of $[a,b]$.
+
+Then the set $\{V(P,h) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $h$ (i.e., $f - g$) is a BV function on $[a,b]$ and $V_{f-g} \le V_f + V_g$.
+
+<strong>(iii)</strong> $c \in \mathbb{R}$.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$. Now,
+\[
+  V(P,f) = |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|.
+\]
+Now,
+$$\begin{aligned}
+  V(P, cf) &amp;= |(cf)(x_1) - (cf)(x_0)| + |(cf)(x_2) - (cf)(x_1)| + \dots + |(cf)(x_n) - (cf)(x_{n-1})| \\
+           &amp;= |cf(x_1) - cf(x_0)| + |cf(x_2) - cf(x_1)| + \dots + |cf(x_n) - cf(x_{n-1})| \\
+           &amp;\le |c|\,V(P,f). 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: In fact, $= |c|\,V(P,f)$.]</span>
+Since $f$ is a BV-function, then $V(P,f) \le V_f$.
+
+Therefore, $V(P,cf) \le |c|\,V_f$ for all partitions $P$ of $[a,b]$.
+
+Then the set $\{V(P,cf) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $cf$ is a BV function on $[a,b]$
+
+
+and $V_{cf} \le |c|\,V_f$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> The set of all BV functions on $[a,b]$ forms a linear space over the field $\mathbb{R}$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f, g : [a,b] \to \mathbb{R}$ be two BV functions on $[a,b]$. Then $f\cdot g$ is a BV function on $[a,b]$ and
+\[
+  V_{fg} \le A V_g + B V_f,
+\]
+where $A = \sup\{|f(x)| : x \in [a,b]\}$ and $B = \sup\{|g(x)| : x \in [a,b]\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us define $h : [a,b] \to \mathbb{R}$ by
+\[
+  h(x) = (f\cdot g)(x) = f(x)g(x), \qquad x \in [a,b].
+\]
+Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$. Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|, \\
+  V(P,g) &amp;= |g(x_1) - g(x_0)| + |g(x_2) - g(x_1)| + \dots + |g(x_n) - g(x_{n-1})|, \\
+  V(P,h) &amp;= |h(x_1) - h(x_0)| + |h(x_2) - h(x_1)| + \dots + |h(x_n) - h(x_{n-1})|.
+\end{aligned}$$
+Now, for $1 \le r \le n$, we have
+$$\begin{aligned}
+  |h(x_r) - h(x_{r-1})| &amp;= |f(x_r)g(x_r) - f(x_{r-1})g(x_{r-1})| \\
+                        &amp;= |f(x_r)\{g(x_r) - g(x_{r-1})\} + g(x_{r-1})\{f(x_r) - f(x_{r-1})\}| \\
+                        &amp;\le |f(x_r)|\,|g(x_r) - g(x_{r-1})| + |g(x_{r-1})|\,|f(x_r) - f(x_{r-1})|.
+\end{aligned}$$
+
+
+Since $f, g$ are BV functions on $[a,b]$, then $f, g$ are bounded on $[a,b]$. Now,
+\[
+  A = \sup\{|f(x)| : x \in [a,b]\} \quad \text{and} \quad B = \sup\{|g(x)| : x \in [a,b]\},
+\]
+then
+\[
+  |h(x_r) - h(x_{r-1})| \le A|g(x_r) - g(x_{r-1})| + B|f(x_r) - f(x_{r-1})|.
+\]
+Therefore, $V(P,h) \le A V_g + B V_f$, for all partitions $P$ of $[a,b]$.
+
+Then the set $\{V(P,h) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $h$ (i.e., $f\cdot g$) is a BV function and
+\[
+  V_{fg} \le A V_g + B V_f.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$. If $f(x) \ge K$ where $K \in \mathbb{R}$ and $K &gt; 0$ $\forall\, x \in [a,b]$, then $\dfrac{1}{f}$ is a BV function on $[a,b]$ and
+\[
+  V_{\frac{1}{f}} \le \frac{1}{K^2}\,V_f.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let us define $h : [a,b] \to \mathbb{R}$ by $h(x) = \dfrac{1}{f(x)}$, <span class="ednote">[Ed.: Manuscript writes $h(x) = f(x)$, a slip for $h(x) = \frac{1}{f(x)}$.]</span> $x \in [a,b]$.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$. Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|, \\
+  V(P,h) &amp;= |h(x_1) - h(x_0)| + |h(x_2) - h(x_1)| + \dots + |h(x_n) - h(x_{n-1})|.
+\end{aligned}$$
+
+
+Now for $1 \le r \le n$,
+$$\begin{aligned}
+  |h(x_r) - h(x_{r-1})| &amp;= \left|\frac{1}{f(x_r)} - \frac{1}{f(x_{r-1})}\right| \\
+                        &amp;= \frac{|f(x_{r-1}) - f(x_r)|}{|f(x_r)|\,|f(x_{r-1})|} \\
+                        &amp;\le \frac{|f(x_r) - f(x_{r-1})|}{K^2} \qquad [\because f(x) \ge K,\ \forall\, x \in [a,b]].
+\end{aligned}$$
+Therefore, $V(P,h) \le \dfrac{1}{K^2}\,V(P,f)$ for all partitions $P$ of $[a,b]$.
+
+Then the set $\{V(P,h) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $h$ (i.e., $\frac{1}{f}$) is a BV function and
+\[
+  V_{\frac{1}{f}} \le \frac{1}{K^2}\,V_f.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$. Then $|f|$ is a BV function on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $P = \{x_0, x_1, \dots, x_n\}$ be a partition of $[a,b]$.
+\[
+  V(P,f) = |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|.
+\]
+$$\begin{aligned}
+  V(P,|f|) &amp;= \bigl||f|(x_1) - |f|(x_0)\bigr| + \bigl||f|(x_2) - |f|(x_1)\bigr| + \dots + \bigl||f|(x_n) - |f|(x_{n-1})\bigr| \\
+           &amp;= \bigl||f(x_1)| - |f(x_0)|\bigr| + \bigl||f(x_2)| - |f(x_1)|\bigr| + \dots + \bigl||f(x_n)| - |f(x_{n-1})|\bigr| \\
+           &amp;\le |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|.
+\end{aligned}$$
+
+
+Therefore, $V(P,|f|) \le V(P,f)$.
+
+Since $f$ is a BV function on $[a,b]$, then $V(P,f) \le V_f$ for all partitions $P$ of $[a,b]$.
+
+Therefore, $V(P,|f|) \le V_f$ for all partitions $P$ of $[a,b]$.
+
+Then the set $\{V(P,|f|) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence $|f|$ is a BV function on $[a,b]$. <span class="qed">□</span></div>
+        </section><section id="refinement-of-a-partition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Refinement of a Partition</span><a class="sec-link" href="#refinement-of-a-partition" aria-label="Link to this section">#</a></h3>
+          <p>Let $P$ be a partition of $[a,b]$ where $P = \{x_0, x_1, \dots, x_n\}$. Then a refinement $Q$ of the partition $P$ is a superset of $P$.</p>
+<p>$Q$ is obtained by adjoining a finite number of points to $P$.</p>
+<p>For example, $P = \left\{0, \frac{1}{4}, \frac{1}{2}, 1\right\}$ is a partition of $[0,1]$.</p>
+<p>Now, $Q = \left\{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\right\}$ is another partition of $[0,1]$. Since $Q \supset P$, then $Q$ is a refinement of the partition $P$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$ and $P$ be a partition of $[a,b]$. If $Q$ be a refinement of $P$, then $V(P,f) \le V(Q,f)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $P = \{x_0, x_1, \dots, x_{r-1}, x_r, \dots, x_n\}$ be a partition of $[a,b]$. Let $P_1$ be another partition which is obtained by adjoining one point $\xi$ to $P$. That is,
+\[
+  P_1 = \{x_0, x_1, \dots, x_{r-1}, \xi, x_r, \dots, x_n\}.
+\]
+Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_r) - f(x_{r-1})| + \dots + |f(x_n) - f(x_{n-1})|, \\
+  V(P_1,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(\xi) - f(x_{r-1})| + |f(x_r) - f(\xi)| + \dots + |f(x_n) - f(x_{n-1})|.
+\end{aligned}$$
+<span class="ednote">[Ed.: Manuscript writes $|f(x_r) + f(\xi)|$ as a slip for $|f(x_r) - f(\xi)|$.]</span>
+
+Now,
+$$\begin{aligned}
+  |f(x_r) - f(x_{r-1})| &amp;= |f(x_r) - f(\xi) + f(\xi) - f(x_{r-1})| \\
+                        &amp;\le |f(x_r) - f(\xi)| + |f(\xi) - f(x_{r-1})|.
+\end{aligned}$$
+Therefore, $V(P,f) \le V(P_1,f)$.
+
+Now, $Q$ is a refinement of $P$. Then $Q$ is obtained by adjoining finite points to $P$. By applying this argument repeatedly we get
+\[
+  V(P,f) \le V(Q,f).
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$ and $c \in (a,b)$. Then
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f$ is a BV function on $[a,c]$ and on $[c,b]$, and</li><li><strong>(ii)</strong> $V_f[a,b] = V_f[a,c] + V_f[c,b]$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> Let $P_1$ be a partition of $[a,c]$ and $P_2$ be a partition of $[c,b]$. Let $P = P_1 \cup P_2$. Then $P$ is a partition of $[a,b]$.
+
+Clearly,
+\[
+  V(P,f) = V(P_1,f) + V(P_2,f).
+\]
+Now, $f$ is a BV function on $[a,b]$, then
+\[
+  V(P,f) \le V_f[a,b] \qquad \text{for all partitions } P \text{ of } [a,b].
+\]
+Therefore, $V(P_1,f) + V(P_2,f) \le V_f[a,b]$.
+
+Since $V(P_1,f)$ and $V(P_2,f)$ are non-negative real numbers, then $V(P_1,f) \le V_f[a,b]$ for all partitions $P_1$ of $[a,c]$ and $V(P_2,f) \le V_f[a,b]$ for all partitions $P_2$ of $[c,b]$.
+
+Then the sets $\{V(P_1,f) : P_1 \in \mathcal{P}[a,c]\}$ and $\{V(P_2,f) : P_2 \in \mathcal{P}[c,b]\}$ are bounded above.
+
+Hence $f$ is a BV function on $[a,c]$ and on $[c,b]$. <span class="ednote">[Ed.: Manuscript writes “on $[a,b]$ and on $[a,c]$”, a slip for “on $[a,c]$ and on $[c,b]$”.]</span>
+
+
+<strong>(ii)</strong>
+$$\begin{aligned}
+  &amp;\sup\{V(P_1,f) + V(P_2,f) : P_1 \in \mathcal{P}[a,c],\ P_2 \in \mathcal{P}[c,b]\} \\
+  &amp;\quad = \sup\{V(P_1,f) : P_1 \in \mathcal{P}[a,c]\} + \sup\{V(P_2,f) : P_2 \in \mathcal{P}[c,b]\} \\
+  &amp;\quad = V_f[a,c] + V_f[c,b].
+\end{aligned}$$
+Again, $\{V(P_1,f) + V(P_2,f) : P_1 \in \mathcal{P}[a,c],\ P_2 \in \mathcal{P}[c,b]\}$ is a subset of $\{V(P,f) : P \in \mathcal{P}[a,b]\}$. Then
+\[
+  \sup\{V(P_1,f) + V(P_2,f) : P_1 \in \mathcal{P}[a,c],\ P_2 \in \mathcal{P}[c,b]\} \le \sup\{V(P,f) : P \in \mathcal{P}[a,b]\},
+\]
+i.e.,
+$$
+  V_f[a,c] + V_f[c,b] \le V_f[a,b]. \tag{1}
+$$
+Let $P_0 = P \cup \{c\}$. Then $P_0$ is a refinement of $P$ if $c \notin P$. Then, $V(P,f) \le V(P_0,f)$.
+
+Let $P_1 = P_0 \cap [a,c]$ and $P_2 = P_0 \cap [c,b]$ be partitions of $[a,c]$ and $[c,b]$ respectively. Then
+\[
+  V(P_0,f) = V(P_1,f) + V(P_2,f).
+\]
+$$\begin{aligned}
+  \therefore\ V(P,f) \le V(P_0,f) &amp;= V(P_1,f) + V(P_2,f) \\
+                                  &amp;\le V_f[a,c] + V_f[c,b]
+\end{aligned}$$
+for all partitions $P$ of $[a,b]$.
+
+This shows that $V_f[a,c] + V_f[c,b]$ is an upper bound of $\{V(P,f) : P \in \mathcal{P}[a,b]\}$. Then,
+$$
+  V_f[a,b] \le V_f[a,c] + V_f[c,b]. \tag{2}
+$$
+From (1) and (2), $V_f[a,b] = V_f[a,c] + V_f[c,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a function and $c \in (a,b)$. If $f$ is a BV function on $[a,c]$ and on $[c,b]$, then
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f$ is a BV function on $[a,b]$, and</li><li><strong>(ii)</strong> $V_f[a,c] + V_f[c,b] = V_f[a,b]$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> Let $P$ be a partition of $[a,b]$ and $P_0 = P \cup \{c\}$. Then $P_0$ is a refinement of $P$ if $c \notin P$. Then, $V(P,f) \le V(P_0,f)$.
+
+Let $P_1 = P_0 \cap [a,c]$ and $P_2 = P_0 \cap [c,b]$ be partitions of $[a,c]$ and $[c,b]$ respectively. Then clearly, $V(P_0,f) = V(P_1,f) + V(P_2,f)$.
+
+Therefore, $V(P,f) \le V(P_1,f) + V(P_2,f)$.
+
+Now, $f$ is a BV function on $[a,c]$ and on $[c,b]$, then $V(P_1,f) \le V_f[a,c]$ for all partitions $P_1 \in \mathcal{P}[a,c]$ and $V(P_2,f) \le V_f[c,b]$ for all partitions $P_2$ of $[c,b]$.
+
+Therefore, $V(P,f) \le V_f[a,c] + V_f[c,b]$ for all partitions $P$ of $[a,b]$.
+
+Then the set $\{V(P,f) : P \in \mathcal{P}[a,b]\}$ is bounded above. Hence, $f$ is a BV function on $[a,b]$.
+
+<strong>(ii)</strong> Since $V(P,f) \le V_f[a,c] + V_f[c,b]$ $\forall\, P \in \mathcal{P}[a,b]$, then
+$$
+  V_f[a,b] \le V_f[a,c] + V_f[c,b]. \tag{1}
+$$
+
+
+$\sup\{V(P_1,f) : P_1 \in \mathcal{P}[a,c]\} = V_f[a,c]$ and $\sup\{V(P_2,f) : P_2 \in \mathcal{P}[c,b]\} = V_f[c,b]$. Then for $\varepsilon &gt; 0$, $\exists\, Q_1 \in \mathcal{P}[a,c]$ and $Q_2 \in \mathcal{P}[c,b]$ such that
+\[
+  V(Q_1,f) &gt; V_f[a,c] - \frac{\varepsilon}{2} \quad \text{and} \quad V(Q_2,f) &gt; V_f[c,b] - \frac{\varepsilon}{2}.
+\]
+Let $Q = Q_1 \cup Q_2$, then $Q$ is a partition of $[a,b]$. Clearly, $V(Q,f) = V(Q_1,f) + V(Q_2,f)$, i.e.,
+\[
+  V(Q,f) &gt; V_f[a,c] + V_f[c,b] - \varepsilon.
+\]
+Again,
+$$\begin{aligned}
+  V_f[a,b] \ge V(Q,f) &amp;&gt; V_f[a,c] + V_f[c,b] - \varepsilon \\
+  \Rightarrow V_f[a,b]  &amp;&gt; V_f[a,c] + V_f[c,b] - \varepsilon.
+\end{aligned}$$
+Since $\varepsilon$ is an arbitrarily small positive number, it follows that
+$$
+  V_f[a,b] \ge V_f[a,c] + V_f[c,b]. \tag{2}
+$$
+From (1) and (2), $V_f[a,c] + V_f[c,b] = V_f[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> If $f:[a,b]\to\mathbb{R}$ and if it is possible to divide the interval $[a,b]$ into a finite number of subintervals in each of which $f$ is monotone, then $f$ is a BV-function on $[a,b]$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $f:[0,3]\to\mathbb{R}$ be defined by $f(x) = x^2 - 4x + 3$, $x \in [0,3]$. Show that $f$ is a function of bounded variation on $[0,3]$. Calculate $V_f[0,3]$.</div>
+<p>$\Rightarrow$
+$$\begin{aligned}
+  f(x)  &amp;= x^2 - 4x + 3, \\
+  f'(x) &amp;= 2x - 4 = 2(x - 2).
+\end{aligned}$$
+Now, $f'(x) &lt; 0$ $\forall\, x \in (0,2)$, and $f'(x) &gt; 0$ $\forall\, x \in (2,3)$.</p>
+<p>Then $f$ is decreasing on $[0,2]$ and $f$ is increasing on $[2,3]$. Hence $f$ is a BV-function on $[0,2]$ and on $[2,3]$ and therefore $f$ is a BV-function on $[0,3]$.</p>
+<p>Now,
+$$\begin{aligned}
+  V_f[0,3] &amp;= V_f[0,2] + V_f[2,3] \\
+           &amp;= f(0) - f(2) + f(3) - f(2) \\
+           &amp;= 3 - (-1) + 0 - (-1) \\
+           &amp;= 4 + 1 = 5.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$. Let $g:[a,b]\to\mathbb{R}$ be bounded on $[a,b]$ and $f(x) = g(x)$ except at one point in $[a,b]$. Then $g$ is a BV function on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let for $c \in [a,b]$, $f(c) \neq g(c)$. Then $g(c) = f(c) + \mu$ for some real number $\mu \neq 0$.
+
+<strong>Case I:</strong> $c = a$. Then $f(a) + \mu = g(a)$.
+
+Let $P = \{x_0, x_1, \dots, x_n\}$ be any partition of $[a,b]$. Now,
+$$\begin{aligned}
+  V(P,f) &amp;= |f(x_1) - f(x_0)| + |f(x_2) - f(x_1)| + \dots + |f(x_n) - f(x_{n-1})|, \\
+  V(P,g) &amp;= |g(x_1) - g(x_0)| + |g(x_2) - g(x_1)| + \dots + |g(x_n) - g(x_{n-1})|.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+  V(P,g) - V(P,f) &amp;= |g(x_1) - g(x_0)| - |f(x_1) - f(x_0)| \\
+                  &amp;= |f(x_1) - g(a)| - |f(x_1) - f(a)| \\
+                  &amp;= |f(x_1) - f(a) - \mu| - |f(x_1) - f(a)| \\
+                  &amp;\le |f(x_1) - f(a)| + |\mu| - |f(x_1) - f(a)| \\
+                  &amp;= |\mu|.
+\end{aligned}$$
+$\Rightarrow V(P,g) \le V(P,f) + |\mu|$ for all partitions $P$ of $[a,b]$.
+\[
+  \sup\{V(P,g) : P \in \mathcal{P}[a,b]\} = V_g[a,b] \le V_f[a,b] + |\mu|,
+\]
+a finite positive number. Hence $g$ is a function of bounded variation on $[a,b]$.
+
+<strong>Case II:</strong> $c = b$. Then $g(b) = f(b) + \mu$.
+$$\begin{aligned}
+  V(P,g) - V(P,f) &amp;= |g(x_n) - g(x_{n-1})| - |f(x_n) - f(x_{n-1})| \\
+                  &amp;= |g(b) - f(x_{n-1})| - |f(x_n) - f(x_{n-1})| \\
+                  &amp;= |f(b) + \mu - f(x_{n-1})| - |f(x_n) - f(x_{n-1})|
+\end{aligned}$$
+
+
+$$\begin{aligned}
+                  &amp;\le |f(b) - f(x_{n-1})| + |\mu| - |f(b) - f(x_{n-1})| \\
+                  &amp;= |\mu|.
+\end{aligned}$$
+$\Rightarrow V(P,g) \le V(P,f) + |\mu|$ for all partitions $P$ of $[a,b]$.
+
+Then, $\sup\{V(P,g) : P \in \mathcal{P}[a,b]\} \le V_f[a,b] + |\mu|$, a finite positive number. Hence $g$ is a BV function on $[a,b]$.
+
+<strong>Case III:</strong> $c \in (a,b)$. Then $f$ is a BV function on $[a,c]$ and on $[c,b]$.
+
+Now $g$ is bounded on $[a,c]$ and $f(x) = g(x)$ except at $c$ in $[a,c]$; then by Case II, $g$ is a BV function on $[a,c]$.
+
+Again $g$ is bounded on $[c,b]$ and $f(x) = g(x)$ except at $c$ in $[c,b]$; then by Case I, $g$ is a BV function on $[c,b]$.
+
+Now $g$ is a BV function on $[a,c]$ and $[c,b]$, then $g$ is a BV function on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> If $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$ and $\phi:[a,b]\to\mathbb{R}$ be such that $\phi$ is bounded on $[a,b]$ and $f(x) = \phi(x)$ except at a finite number of points in $[a,b]$, then $\phi$ is a BV function on $[a,b]$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $f:[1,3]\to\mathbb{R}$ be defined by $f(x) = x - [x]$, $x \in [1,3]$. Show that $f$ is a BV function on $[1,3]$ and find $V_f[1,3]$.</div>
+<p>$\Rightarrow$
+\[
+  f(x) = \begin{cases}
+    x - 1 &amp; \text{if } 1 \le x &lt; 2, \\
+    x - 2 &amp; \text{if } 2 \le x &lt; 3, \\
+    0     &amp; \text{if } x = 3.
+  \end{cases}
+\]
+Define $g:[1,2]\to\mathbb{R}$ by $g(x) = x - 1$. Then $g$ is monotone increasing on $[1,2]$ and hence $g$ is a BV function on $[1,2]$. Since $f$ is bounded on $[1,2]$ and $f(x) = g(x)$ for all $x \in [1,2]$ except at $2$, then $f$ is a BV function on $[1,2]$.</p>
+<p>Define $h:[2,3]\to\mathbb{R}$ by $h(x) = x - 2$. Then $h$ is monotone increasing on $[2,3]$ and hence $h$ is a BV function on $[2,3]$. Since $f$ is bounded on $[2,3]$ and $f(x) = h(x)$ <span class="ednote">[Ed.: Manuscript writes $g(x)$, a slip for $h(x)$.]</span> for all $x \in [2,3]$ except at $3$, then $f$ is a BV function on $[2,3]$.</p>
+<p>Then $f$ is a BV function on $[1,3]$.</p>
+<p>Now,
+$$\begin{aligned}
+  V_f[1,2] &amp;= \sup_{x \in (1,2)}\bigl[V_f[1,x] + |f(2) - f(x)|\bigr] \\
+           &amp;= \sup_{x \in (1,2)}\bigl[x - 1 + |0 - (x - 1)|\bigr] \\
+           &amp;= \sup_{x \in (1,2)}\bigl[2(x - 1)\bigr] = 2.
+\end{aligned}$$
+$$\begin{aligned}
+  V_f[2,3] &amp;= \sup_{x \in (2,3)}\bigl[V_f[2,x] + |f(3) - f(x)|\bigr] \\
+           &amp;= \sup_{x \in (2,3)}\bigl[x - 2 + |0 - (x - 2)|\bigr] \\
+           &amp;= \sup_{x \in (2,3)} 2(x - 2) = 2.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  \therefore\ V_f[1,3] &amp;= V_f[1,2] + V_f[2,3] \\
+                       &amp;= 2 + 2 = 4.
+\end{aligned}$$</p>
+        </section><section id="variation-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Variation Function</span><a class="sec-link" href="#variation-function" aria-label="Link to this section">#</a></h3>
+          <p>Let $f:[a,b]\to\mathbb{R}$ be a function of bounded variation on $[a,b]$ and $x \in (a,b]$. Then the total variation of $f$ on $[a,x]$, i.e., $V_f[a,x]$, is a function of $x$ $\forall\, x \in (a,b]$. Define a function $V:[a,b]\to\mathbb{R}$ by
+\[
+  V(x) = \begin{cases}
+    V_f[a,x] &amp; \text{if } x \in (a,b], \\
+    0        &amp; \text{if } x = a.
+  \end{cases}
+\]
+$V$ is called the <em>variation function</em> of $f$ on $[a,b]$. The variation function of $f$ is also denoted by $V_f$.</p>
+<p>Therefore $V_f(x) = V_f[a,x]$ if $x \in (a,b]$ and $V_f(a) = 0$.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$. Then the variation function $V$ of $f$ on $[a,b]$ is monotone increasing on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $x, y \in [a,b]$ with $x &lt; y$.
+
+First suppose $a &lt; x &lt; y \le b$, then
+$$\begin{aligned}
+  V_f(y) - V_f(x) &amp;= V_f[a,y] - V_f[a,x] \\
+                  &amp;= V_f[x,y] \ge 0.
+\end{aligned}$$
+$\Rightarrow V_f(y) \ge V_f(x)$.
+
+
+If $a = x &lt; y \le b$, then
+$$\begin{aligned}
+  V_f(y) - V_f(x) &amp;= V_f[a,y] - 0 \\
+                  &amp;= V_f[a,y] \ge 0.
+\end{aligned}$$
+$\Rightarrow V_f(y) \ge V_f(x)$.
+
+Then $V_f$ is monotone increasing on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$ and $V$ be the variation function of $f$ on $[a,b]$. Then
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $V + f$ is monotone increasing on $[a,b]$,</li><li><strong>(ii)</strong> $V - f$ is monotone increasing on $[a,b]$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> Let $F(x) = V(x) + f(x)$, $x \in [a,b]$.
+
+For $a &lt; x &lt; y \le b$,
+$$\begin{aligned}
+  F(y) - F(x) &amp;= V(y) + f(y) - V(x) - f(x) \\
+              &amp;= V(y) - V(x) + f(y) - f(x) \\
+              &amp;= V(y) - V(x) - (f(x) - f(y)).
+\end{aligned}$$
+Now,
+\[
+  V(y) - V(x) = V_f[a,y] - V_f[a,x] = V_f[x,y].
+\]
+But $V_f[x,y] \ge |f(y) - f(x)|$.
+
+Therefore for $a &lt; x &lt; y \le b$, $F(y) - F(x) \ge 0$, i.e., $F(y) \ge F(x)$.
+
+
+For $a = x &lt; y \le b$,
+$$\begin{aligned}
+  F(y) - F(x) &amp;= V(y) + f(y) - V(a) - f(a) \\
+              &amp;= V(y) + f(y) - f(a) \\
+              &amp;= V_f[a,y] - (f(a) - f(y)).
+\end{aligned}$$
+Also, $V_f[a,y] \ge |f(y) - f(a)|$. Therefore, for $a = x &lt; y \le b$, $F(y) \ge F(x)$.
+
+So, $F(y) \ge F(x)$ $\forall\, x, y \in [a,b]$ with $x &lt; y$.
+
+Hence $F$, i.e., $V + f$, is monotone increasing on $[a,b]$.
+
+<strong>(ii)</strong> Let $F(x) = V(x) - f(x)$.
+
+For $a &lt; x &lt; y \le b$, <span class="ednote">[Ed.: Manuscript writes $a \le x &lt; y \le b$ here before treating the case $a = x &lt; y \le b$ separately below.]</span>
+$$\begin{aligned}
+  F(y) - F(x) &amp;= V(y) - f(y) - V(x) + f(x) \\
+              &amp;= V(y) - V(x) - (f(y) - f(x)) \\
+              &amp;= V_f[x,y] - [f(y) - f(x)].
+\end{aligned}$$
+Also, $V_f[x,y] \ge |f(y) - f(x)|$. Then for $a &lt; x &lt; y \le b$, $F(y) - F(x) \ge 0$, i.e., $F(y) \ge F(x)$.
+
+Again for $a = x &lt; y \le b$,
+$$\begin{aligned}
+  F(y) - F(x) &amp;= V(y) - f(y) - V(a) + f(a) \\
+              &amp;= V(y) - (f(y) - f(a)).
+\end{aligned}$$
+
+
+Also, $V_f[a,y] = V(y) \ge |f(y) - f(a)|$.
+
+So, $F(y) \ge F(x)$ for $a = x &lt; y \le b$.
+
+Then, $F(y) \ge F(x)$ $\forall\, x, y \in [a,b]$ with $x &lt; y$.
+
+Hence $F$, i.e., $V - f$, is monotone increasing on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$. Then $f$ is a BV function on $[a,b]$ if and only if $f$ can be expressed as a difference of two monotone increasing functions on $[a,b]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f:[a,b]\to\mathbb{R}$ be a BV function. Let $V$ be the variation function of $f$ on $[a,b]$. Then $V + f$ and $V$ are monotone increasing on $[a,b]$.
+
+Now $f$ can be expressed as $f = (V + f) - V$.
+
+Thus $f$ can be expressed as a difference of two monotone increasing functions on $[a,b]$.
+
+Conversely, suppose $f$ can be expressed as a difference of two monotone increasing functions on $[a,b]$. Since a monotone function is a BV function on $[a,b]$ and the difference of two BV-functions on $[a,b]$ is a BV function on $[a,b]$, it follows that $f$ is a function of bounded variation on $[a,b]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> If $f$ is a BV-function on $[a,b]$, then $f$ can also be expressed as $f = V - (V - f)$ where $V$ is the variation function of $f$ on $[a,b]$ and $V$ and $V - f$ are monotone increasing functions on $[a,b]$.</div>
+<div class="thm-box"><strong>Example.</strong> $f(x) = x^2$, $x \in [-1,1]$. Show that $f$ is a function of bounded variation on $[-1,1]$. Find the total variation of $f$ on $[-1,1]$. Find the variation function $V$ on $[-1,1]$. Express $f$ as a difference of two monotone increasing functions on $[-1,1]$.</div>
+<p>$\Rightarrow$
+$$\begin{aligned}
+  f(x)  &amp;= x^2,\qquad x \in [-1,1], \\
+  f'(x) &amp;= 2x.
+\end{aligned}$$
+Now, $f'(x) &gt; 0$ if $x &gt; 0$, and $f'(x) &lt; 0$ if $x &lt; 0$.</p>
+<p>Then $f$ is monotone decreasing on $[-1,0]$ and $f$ is monotone increasing on $[0,1]$. So $f$ is a BV function on $[-1,0]$ and $[0,1]$. Hence $f$ is a BV function on $[-1,1]$.</p>
+<p>Now, total variation of $f$ on $[-1,1]$
+$$\begin{aligned}
+  &amp;= V_f[-1,0] + V_f[0,1] \\
+  &amp;= f(-1) - f(0) + f(1) - f(0) \\
+  &amp;= 1 - 0 + 1 - 0 = 2.
+\end{aligned}$$</p>
+<p>$V(-1) = 0$.</p>
+<p>For $-1 &lt; x \le 0$,
+$$\begin{aligned}
+  V(x) &amp;= V_f[-1,x] \\
+       &amp;= f(-1) - f(x) \qquad [\because f \text{ is monotone decreasing on } [-1,0]] \\
+       &amp;= 1 - x^2.
+\end{aligned}$$
+For $0 \le x \le 1$,
+$$\begin{aligned}
+  V(x) &amp;= V_f[-1,x] \\
+       &amp;= V_f[-1,0] + V_f[0,x] \\
+       &amp;= f(-1) - f(0) + f(x) - f(0) \\
+       &amp;\qquad [\because f \text{ is decreasing on } [-1,0] \text{ and increasing on } [0,1]] \\
+       &amp;= 1 + x^2.
+\end{aligned}$$
+Therefore
+\[
+  V(x) = \begin{cases}
+    1 - x^2 &amp; \text{if } -1 \le x \le 0, \\
+    1 + x^2 &amp; \text{if } 0 &lt; x \le 1.
+  \end{cases}
+\]
+Now,
+\[
+  (V + f)(x) = \begin{cases}
+    1        &amp; \text{if } -1 \le x \le 0, \\
+    1 + 2x^2 &amp; \text{if } 0 &lt; x \le 1.
+  \end{cases}
+\]
+$V + f$ is a monotone increasing function on $[-1,1]$.</p>
+<p>$f$ can be expressed as $(V + f) - V$, the difference of two monotone increasing functions on $[-1,1]$.</p>
+<div class="thm-box"><strong>Note.</strong> Here
+\[
+  (V - f)(x) = \begin{cases}
+    1 - 2x^2 &amp; \text{if } -1 \le x \le 0, \\
+    1        &amp; \text{if } 0 &lt; x \le 1.
+  \end{cases}
+\]
+$V - f$ is a monotone increasing function on $[-1,1]$.
+
+$f$ can also be expressed as $f = V - (V - f)$, the difference of two monotone increasing functions on $[-1,1]$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$. Then $f$ can have only discontinuity of first kind and the points of discontinuities of $f$ forms a countable set.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$.
+
+Then $f$ can be expressed as a difference of two monotone increasing functions on $[a,b]$. Let $f = g - h$.
+
+Since $g, h$ are monotone increasing on $[a,b]$, then $g$ and $h$ have no discontinuity of 2nd kind. That is, for $c \in (a,b)$, $g(c+), g(c-), h(c+), h(c-)$ exist and therefore $f(c+), f(c-)$ exist.
+
+By similar argument $f(a+), f(b-)$ exist.
+
+It follows that $f$ has no discontinuity of 2nd kind.
+
+Let $E_1, E_2$ be the sets of points of discontinuities of $g$ and $h$. Since $g$ and $h$ are monotone increasing, then $E_1$ and $E_2$ are countable sets. Then $E_1 \cup E_2$ is also countable.
+
+
+Now $E_1 \cup E_2$ is the set <span class="ednote">[Ed.: Strictly speaking, the set of discontinuities of $f = g - h$ is a <em>subset</em> of $E_1 \cup E_2$ (discontinuities of $g$ and $h$ can cancel), which is still countable.]</span> of all points of discontinuities of $f$, which is countable. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f:[a,b]\to\mathbb{R}$ be a BV function on $[a,b]$, $V$ be the variation function of $f$ on $[a,b]$. Then $f$ is continuous at $c \in [a,b]$ if and only if $V$ is continuous at $c$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f$ be continuous at $c \in [a,b]$. First suppose $f$ is right continuous at $c$ <span class="ednote">[Ed.: assuming $c &lt; b$; if $c = b$, right-continuity on $[a,b]$ is vacuous]</span>. Then for $\varepsilon &gt; 0$, $\exists\, \delta_1 &gt; 0$ such that
+\[
+  |f(x) - f(c)| &lt; \frac{\varepsilon}{2} \qquad \forall\, x \in (c, c + \delta_1) \cap [c,b].
+\]
+Since $V_f[c,b]$ is the supremum of the set $\{V(P,f) : P \in \mathcal{P}[c,b]\}$, then for $\varepsilon &gt; 0$, $\exists\, P_0 \in \mathcal{P}[c,b]$ such that
+\[
+  V_f[c,b] - \frac{\varepsilon}{2} &lt; V(P_0,f) \le V_f[c,b].
+\]
+Let $P_0 = \{c, x_1, \dots, x_{n-1}, b\}$.
+
+Take $0 &lt; \delta &lt; \min\{x_1 - c, \delta_1\}$.
+
+Take $x_0 \in (c, c + \delta)$. Then $|f(x_0) - f(c)| &lt; \dfrac{\varepsilon}{2}$.
+
+Let $P_1 = P_0 \cup \{x_0\}$, then $P_1$ is a refinement of $P_0$. So, $V(P_1,f) \ge V(P_0,f)$.
+
+Therefore,
+\[
+  V_f[c,b] - \frac{\varepsilon}{2} &lt; V(P_0,f) \le V(P_1,f) \le V_f[c,b].
+\]
+$$\begin{aligned}
+  V(P_1,f) &amp;= |f(x_0) - f(c)| + |f(x_1) - f(x_0)| + \dots + |f(b) - f(x_{n-1})| \\
+           &amp;&lt; \frac{\varepsilon}{2} + V_f[x_0, b].
+\end{aligned}$$
+
+
+So,
+$$\begin{aligned}
+  V_f[c,b] - \frac{\varepsilon}{2} &amp;&lt; \frac{\varepsilon}{2} + V_f[x_0, b], \\
+  \text{i.e.,}\quad V(b) - V(c) - \frac{\varepsilon}{2} &amp;&lt; \frac{\varepsilon}{2} + V(b) - V(x_0) \\
+  \Rightarrow V(x_0) - V(c) &amp;&lt; \varepsilon.
+\end{aligned}$$
+Again, $V(x_0) \ge V(c)$ $\forall\, x_0 \in (c, c + \delta)$, since $V$ is monotone increasing on $[a,b]$.
+
+Therefore, $|V(x_0) - V(c)| &lt; \varepsilon$ $\forall\, x_0 \in (c, c + \delta)$.
+
+Then $V$ is right continuous at $c$.
+
+Now suppose $f$ is left continuous at $c$ <span class="ednote">[Ed.: assuming $c &gt; a$; if $c = a$, left-continuity on $[a,b]$ is vacuous]</span>. Then for $\varepsilon &gt; 0$, $\exists\, \delta_2 &gt; 0$ such that
+\[
+  |f(x) - f(c)| &lt; \frac{\varepsilon}{2} \qquad \forall\, x \in (c - \delta_2, c) \cap [a,c].
+\]
+$V_f[a,c]$ is the supremum of the set $\{V(P,f) : P \in \mathcal{P}[a,c]\}$. Then for $\varepsilon &gt; 0$, $\exists\, P_0' \in \mathcal{P}[a,c]$ such that
+\[
+  V_f[a,c] - \frac{\varepsilon}{2} &lt; V(P_0',f) \le V_f[a,c].
+\]
+Let $P_0' = \{a, x_1, \dots, x_{n-1}, c\}$.
+
+Take $\delta = \min\{c - x_{n-1}, \delta_2\}$. Let $x_0' \in (c - \delta, c)$; then $|f(x_0') - f(c)| &lt; \dfrac{\varepsilon}{2}$.
+
+Let $P_1' = P_0' \cup \{x_0'\}$, then $P_1'$ is a refinement of $P_0'$. So, $V(P_1',f) \ge V(P_0',f)$.
+
+Now,
+$$\begin{aligned}
+  V(P_1',f) &amp;= |f(x_1) - f(a)| + \dots + |f(x_0') - f(x_{n-1})| + |f(c) - f(x_0')| \\
+            &amp;&lt; \frac{\varepsilon}{2} + V_f[a, x_0'].
+\end{aligned}$$
+
+
+$$\begin{aligned}
+  V_f[a,c] - \frac{\varepsilon}{2} &amp;&lt; \frac{\varepsilon}{2} + V_f[a, x_0'] \\
+  \Rightarrow V(c) - V(a) - \frac{\varepsilon}{2} &amp;&lt; \frac{\varepsilon}{2} + V(x_0') - V(a) \\
+  \Rightarrow V(c) - V(x_0') &amp;&lt; \varepsilon.
+\end{aligned}$$
+Again $V(c) \ge V(x_0')$ $\forall\, x_0' \in (c - \delta, c)$, since $V$ is monotone increasing on $[a,b]$.
+
+Therefore, $|V(x_0') - V(c)| &lt; \varepsilon$ $\forall\, x_0' \in (c - \delta, c)$.
+
+Then $V$ is left continuous at $c$.
+
+It follows that $V$ is continuous at every $c \in [a,b]$ where $f$ is continuous.
+
+Conversely suppose $V$ is continuous at $c$. Then for $\varepsilon &gt; 0$, $\exists\, \delta &gt; 0$ such that
+\[
+  |V(x) - V(c)| &lt; \varepsilon \qquad \forall\, x \in (c - \delta, c + \delta) \cap [a,b].
+\]
+Now, for $x \ge c$,
+\[
+  |f(x) - f(c)| \le V_f[c,x] = V(x) - V(c) &lt; \varepsilon
+\]
+<span class="ednote">[Ed.: And similarly for $x &lt; c$, $|f(x) - f(c)| \le V_f[x,c] = V(c) - V(x) = |V(x) - V(c)| &lt; \varepsilon$.]</span>
+$\forall\, x \in (c - \delta, c + \delta) \cap [a,b]$.
+
+Therefore $f$ is continuous at $c$. <span class="qed">□</span></div>
+        </section>

@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Computational Fluid Dynamics I · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Computational Fluid Dynamics I: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Finite Difference Operators and Approximations, Basic Finite Difference Operators, Taylor Expansions and Finite Difference Analogs, Higher-Order and One-Sided Finite Difference Formulas">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/computational-fluid-dynamics-i-trm-msc-sem-iii/">
+<meta property="og:title" content="Computational Fluid Dynamics I · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Computational Fluid Dynamics I: typed notes for Visva-Bharati M.Sc. · Semester III, with maths and figures. Covers Finite Difference Operators and Approximations, Basic Finite Difference Operators, Taylor Expansions and Finite Difference Analogs, Higher-Order and One-Sided Finite Difference Formulas">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/computational-fluid-dynamics-i-trm-msc-sem-iii/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Computational Fluid Dynamics I · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Computational Fluid Dynamics I", "url": "https://vbmath.pages.dev/notes/computational-fluid-dynamics-i-trm-msc-sem-iii/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Mechanics", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="computational-fluid-dynamics-i-trm-msc-sem-iii">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=3">M.Sc. · Semester III</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(26)</span></summary><ol><li class="toc-l2"><a href="#finite-difference-operators-and-approximations"><span class="toc-num">1</span><span>Finite Difference Operators and Approximations</span></a></li><li class="toc-l3"><a href="#basic-finite-difference-operators"><span class="toc-num">1.1</span><span>Basic Finite Difference Operators</span></a></li><li class="toc-l3"><a href="#taylor-expansions-and-finite-difference-analogs"><span class="toc-num">1.2</span><span>Taylor Expansions and Finite Difference Analogs</span></a></li><li class="toc-l3"><a href="#higher-order-and-one-sided-finite-difference-formulas"><span class="toc-num">1.3</span><span>Higher-Order and One-Sided Finite Difference Formulas</span></a></li><li class="toc-l2"><a href="#1d-parabolic-pde-heat-conduction-equation"><span class="toc-num">2</span><span>1D Parabolic PDE: Heat Conduction Equation</span></a></li><li class="toc-l3"><a href="#ftcs-forward-time-central-space-schmidt-method"><span class="toc-num">2.1</span><span>FTCS (Forward Time Central Space) / Schmidt Method</span></a></li><li class="toc-l3"><a href="#btcs-laasonen-ctcs-richardson-and-crank-nicolson-methods"><span class="toc-num">2.2</span><span>BTCS (Laasonen), CTCS (Richardson), and Crank–Nicolson Methods</span></a></li><li class="toc-l3"><a href="#general-two-level-difference-method-theta-method"><span class="toc-num">2.3</span><span>General Two-Level Difference Method ($\theta$-Method)</span></a></li><li class="toc-l3"><a href="#dufort-and-frankel-method"><span class="toc-num">2.4</span><span>DuFort and Frankel Method</span></a></li><li class="toc-l2"><a href="#stability-analysis-von-neumann-fourier-series-method"><span class="toc-num">3</span><span>Stability Analysis (Von Neumann / Fourier Series Method)</span></a></li><li class="toc-l3"><a href="#von-neumann-stability-for-1d-heat-equation-schemes"><span class="toc-num">3.1</span><span>Von Neumann Stability for 1D Heat Equation Schemes</span></a></li><li class="toc-l3"><a href="#routh-hurwitz-criterion-schur-cohn-transformation"><span class="toc-num">3.2</span><span>Routh–Hurwitz Criterion (Schur–Cohn Transformation)</span></a></li><li class="toc-l3"><a href="#solved-exercises-on-1d-parabolic-schemes"><span class="toc-num">3.3</span><span>Solved Exercises on 1D Parabolic Schemes</span></a></li><li class="toc-l3"><a href="#crandall-s-scheme-for-the-1d-heat-equation"><span class="toc-num">3.4</span><span>Crandall's Scheme for the 1D Heat Equation</span></a></li><li class="toc-l3"><a href="#three-level-implicit-schemes"><span class="toc-num">3.5</span><span>Three-Level Implicit Schemes</span></a></li><li class="toc-l3"><a href="#two-dimensional-heat-conduction-equation"><span class="toc-num">3.6</span><span>Two-Dimensional Heat Conduction Equation</span></a></li><li class="toc-l3"><a href="#alternating-direction-implicit-adi-methods"><span class="toc-num">3.7</span><span>Alternating Direction Implicit (ADI) Methods</span></a></li><li class="toc-l3"><a href="#variable-coefficient-2d-heat-equation"><span class="toc-num">3.8</span><span>Variable-Coefficient 2D Heat Equation</span></a></li><li class="toc-l2"><a href="#hyperbolic-partial-differential-equations"><span class="toc-num">4</span><span>Hyperbolic Partial Differential Equations</span></a></li><li class="toc-l3"><a href="#first-order-hyperbolic-equation"><span class="toc-num">4.1</span><span>First-Order Hyperbolic Equation</span></a></li><li class="toc-l3"><a href="#second-order-hyperbolic-pdes-damped-wave-and-2d-wave-equations"><span class="toc-num">4.2</span><span>Second-Order Hyperbolic PDEs: Damped Wave and 2D Wave Equations</span></a></li><li class="toc-l2"><a href="#elliptic-partial-differential-equations"><span class="toc-num">5</span><span>Elliptic Partial Differential Equations</span></a></li><li class="toc-l3"><a href="#general-elliptic-pde-and-irregular-boundaries"><span class="toc-num">5.1</span><span>General Elliptic PDE and Irregular Boundaries</span></a></li><li class="toc-l3"><a href="#fourth-order-9-point-scheme-for-poisson-s-equation-date-21-12-2020"><span class="toc-num">5.2</span><span>Fourth-Order 9-Point Scheme for Poisson's Equation (Date: 21.12.2020)</span></a></li><li class="toc-l3"><a href="#normal-derivative-approximation-on-a-curved-boundary-date-26-12-2020"><span class="toc-num">5.3</span><span>Normal Derivative Approximation on a Curved Boundary (Date: 26.12.2020)</span></a></li><li class="toc-l3"><a href="#worked-poisson-problems-5-point-vs-9-point-schemes-and-richardson-extrapolation"><span class="toc-num">5.4</span><span>Worked Poisson Problems: 5-Point vs. 9-Point Schemes and Richardson Extrapolation</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester III · Mechanics</div>
+<h1>Computational Fluid Dynamics I</h1>
+<p class="note-meta">26 sections · 11 figures · about 43 min read · Source: TRM</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1MyjgXo71WSkgvbSnuiAwk7Sc5z0NlC8_/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=MSc&amp;sem=3#msc.mmo31_a3">MMO31 (A3) · Computational Fluid Dynamics-I</a></div></div>
+</header>
+<div class="note-body">
+<section id="finite-difference-operators-and-approximations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Finite Difference Operators and Approximations</span><a class="sec-link" href="#finite-difference-operators-and-approximations" aria-label="Link to this section">#</a></h2>
+          <p> <em>Date: 22/08/2025</em></p>
+        </section><section id="basic-finite-difference-operators" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Basic Finite Difference Operators</span><a class="sec-link" href="#basic-finite-difference-operators" aria-label="Link to this section">#</a></h3>
+          <p>Define the forward difference operator $\Delta$ and backward difference operator $\nabla$:
+\[
+\Delta f(x) = f(x+h) - f(x), \qquad \nabla f(x) = f(x) - f(x-h).
+\]</p>
+<p><strong class="para-h">Linearity of $\Delta$ (and $\nabla$):</strong>
+We verify $\Delta(f(x) + c\,g(x)) = \Delta f(x) + c\,\Delta g(x)$. Let $h(x) = f(x) + c\,g(x)$. Then
+$$\begin{aligned}
+\text{L.H.S.} &amp;= \Delta(f(x) + c\,g(x)) = \Delta(h(x)) = h(x+h) - h(x) \\
+&amp;= \bigl[f(x+h) + c\,g(x+h)\bigr] - \bigl[f(x) + c\,g(x)\bigr] \\
+&amp;= \bigl[f(x+h) - f(x)\bigr] + c\bigl[g(x+h) - g(x)\bigr] = \Delta f(x) + c\,\Delta g(x).
+\end{aligned}$$
+Thus $\Delta$ is linear; similarly $\nabla$ is linear.</p>
+<p><strong class="para-h">Two-Dimensional Grid Notation:</strong>
+For $f(x_i, y_j) = f_{i,j}$:
+$$\begin{aligned}
+\Delta_x f(x,y) &amp;= f(x+h, y) - f(x,y) \implies \Delta_x f_{i,j} = f_{i+1,j} - f_{i,j}, \\
+\Delta_y f(x,y) &amp;= f(x, y+k) - f(x,y) \implies \Delta_y f_{i,j} = f_{i,j+1} - f_{i,j}.
+\end{aligned}$$
+<strong class="para-h">Central Difference Operators:</strong>
+\[
+\delta_x f_{i,j} = f_{i+\frac{1}{2}, j} - f_{i-\frac{1}{2}, j},
+\]
+and the second central difference operator:
+$$\begin{aligned}
+\delta_x^2 f_{i,j} &amp;= \delta_x(\delta_x f_{i,j}) = \delta_x\bigl(f_{i+\frac{1}{2},j} - f_{i-\frac{1}{2},j}\bigr) \\
+&amp;= \delta_x f_{i+\frac{1}{2},j} - \delta_x f_{i-\frac{1}{2},j}
+= (f_{i+1,j} - f_{i,j}) - (f_{i,j} - f_{i-1,j}) \\
+&amp;= f_{i+1,j} - 2f_{i,j} + f_{i-1,j}.
+\end{aligned}$$</p>
+        </section><section id="taylor-expansions-and-finite-difference-analogs" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Taylor Expansions and Finite Difference Analogs</span><a class="sec-link" href="#taylor-expansions-and-finite-difference-analogs" aria-label="Link to this section">#</a></h3>
+          <p>Consider $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$ on a uniform mesh with spatial step $h$ and time step $k$:
+\begin{align*}
+u_{i+1,j} &amp;= u_{i,j} + h\frac{\partial u_{i,j}}{\partial x} + \frac{h^2}{2!}\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} + \cdots, \tag{1} \\
+u_{i-1,j} &amp;= u_{i,j} - h\frac{\partial u_{i,j}}{\partial x} + \frac{h^2}{2!}\frac{\partial^2 u_{i,j}}{\partial x^2} - \frac{h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} + \cdots. \tag{2}
+\end{align*}
+From (1):
+\[
+\frac{\partial u_{i,j}}{\partial x} = \frac{u_{i+1,j} - u_{i,j}}{h} - \frac{h}{2!}\frac{\partial^2 u_{i,j}}{\partial x^2} - \frac{h^2}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} - \cdots
+= \frac{\Delta_x u_{i,j}}{h} + O(h).
+\]
+Adding (1) and (2):
+\[
+u_{i+1,j} + u_{i-1,j} = 2u_{i,j} + h^2\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{2h^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} + \cdots
+\implies \frac{\partial^2 u_{i,j}}{\partial x^2} = \frac{u_{i+1,j} - 2u_{i,j} + u_{i-1,j}}{h^2} + O(h^2).
+\]
+In time:
+\[
+u_{i,j}^{n+1} = u_{i,j}^n + k\frac{\partial u_{i,j}^n}{\partial t} + \frac{k^2}{2!}\frac{\partial^2 u_{i,j}^n}{\partial t^2} + \cdots
+\implies \frac{\partial u_{i,j}^n}{\partial t} = \frac{u_{i,j}^{n+1} - u_{i,j}^n}{k} + O(k).
+\]
+Thus $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$ discretizes as $\dfrac{u_i^{n+1} - u_i^n}{k} = \dfrac{u_{i+1}^n - 2u_i^n + u_{i-1}^n}{h^2}$.</p>
+<p><em>(Linear algebra note for $AX = B$: $\operatorname{rank}(A|B) = \operatorname{rank}(A) = n \implies$ unique solution; $&lt; n \implies$ infinitely many solutions.)</em></p>
+<div class="thm-box"><strong>Example.</strong> Find a finite difference analog of $\dfrac{\partial u}{\partial x}$ of 2nd order using values of $u$ at $(i+1, j)$ and $(i-1, j)$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Subtracting (2) from (1):
+\[
+u_{i+1,j} - u_{i-1,j} = 2h\frac{\partial u_{i,j}}{\partial x} + \frac{2h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} + O(h^5)
+\implies \frac{\partial u_{i,j}}{\partial x} = \frac{u_{i+1,j} - u_{i-1,j}}{2h} + O(h^2).
+\] <span class="qed">□</span></div>
+        </section><section id="higher-order-and-one-sided-finite-difference-formulas" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Higher-Order and One-Sided Finite Difference Formulas</span><a class="sec-link" href="#higher-order-and-one-sided-finite-difference-formulas" aria-label="Link to this section">#</a></h3>
+          <p>Summary of standard formulas derived in the notes:</p>
+<ol class="note-list"><li>$\displaystyle \frac{\partial^4 u_{i,j}}{\partial x^4} = \frac{u_{i+2,j} - 4u_{i+1,j} + 6u_{i,j} - 4u_{i-1,j} + u_{i-2,j}}{h^4} + O(h^2)$.</li><li>$\displaystyle \frac{\partial^2 u_{i,j}}{\partial x^2} = \frac{-u_{i+3,j} + 4u_{i+2,j} - 5u_{i+1,j} + 2u_{i,j}}{h^2} + O(h^2)$.</li><li>$\displaystyle \frac{\partial^3 u_{i,j}}{\partial x^3} = \frac{-3u_{i+4,j} + 14u_{i+3,j} - 24u_{i+2,j} + 18u_{i+1,j} - 5u_{i,j}}{2h^3} + O(h^2)$.</li><li>$\displaystyle \frac{\partial^3 u_{i,j}}{\partial x^3} = \frac{5u_{i,j} - 18u_{i-1,j} + 24u_{i-2,j} - 14u_{i-3,j} + 3u_{i-4,j}}{2h^3} + O(h^2)$.</li><li>$\displaystyle \frac{\partial u_{i,j}}{\partial x} = \frac{-u_{i+2,j} + 8u_{i+1,j} - 8u_{i-1,j} + u_{i-2,j}}{12h} + O(h^4)$.</li><li>$\displaystyle \frac{\partial^2 u_{i,j}}{\partial x^2} = \frac{-u_{i+2,j} + 16u_{i+1,j} - 30u_{i,j} + 16u_{i-1,j} - u_{i-2,j}}{12h^2} + O(h^4)$.</li></ol>
+<p><strong class="para-h">Derivation of (1):</strong>
+Using Taylor expansions of $u_{i\pm 2, j}$ (eqs. (1), (4)) and $u_{i\pm 1, j}$ (eqs. (2), (3)):
+\begin{align*}
+u_{i+2,j} + u_{i-2,j} &amp;= 2u_{i,j} + 4h^2\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{2(2h)^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} + \frac{2(2h)^6}{6!}\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots \tag{5} \\
+u_{i+1,j} + u_{i-1,j} &amp;= 2u_{i,j} + h^2\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{2h^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} + \frac{2h^6}{6!}\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots \tag{6}
+\end{align*}
+Computing $(5) - 4\times(6)$:
+\[
+u_{i+2,j} + u_{i-2,j} - 4u_{i+1,j} - 4u_{i-1,j} = -6u_{i,j} + \frac{24h^4}{24}\frac{\partial^4 u_{i,j}}{\partial x^4} + \frac{1}{6}h^6\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots
+\]
+\[
+\implies \frac{\partial^4 u_{i,j}}{\partial x^4} = \frac{u_{i+2,j} - 4u_{i+1,j} + 6u_{i,j} - 4u_{i-1,j} + u_{i-2,j}}{h^4} + O(h^2).
+\]</p>
+<p><strong class="para-h">Derivation of (2):</strong>
+From Taylor expansions of $u_{i+3,j}$ (1), $u_{i+2,j}$ (2), $u_{i+1,j}$ (3):
+$4\times(2) - 5\times(3)$ gives
+\[
+4u_{i+2,j} - 5u_{i+1,j} = -u_{i,j} + 3h\frac{\partial u_{i,j}}{\partial x} + \frac{11h^2}{2!}\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{27h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} + \frac{59h^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} + \cdots \tag{4}
+\]
+Computing $-(1) + (4)$:
+\[
+-u_{i+3,j} + 4u_{i+2,j} - 5u_{i+1,j} = -2u_{i,j} + h^2\frac{\partial^2 u_{i,j}}{\partial x^2} - \frac{22h^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} + \cdots
+\]
+\[
+\implies \frac{\partial^2 u_{i,j}}{\partial x^2} = \frac{-u_{i+3,j} + 4u_{i+2,j} - 5u_{i+1,j} + 2u_{i,j}}{h^2} + O(h^2).
+\]</p>
+<p><strong class="para-h">Derivation of (3):</strong>
+Expanding $u_{i+4,j}$ (1), $u_{i+3,j}$ (2), $u_{i+2,j}$ (3), $u_{i+1,j}$ (4) up to $h^5$:
+$-3\times(1) + 14\times(2) - 24\times(3) + 18\times(4)$ yields
+\[
+-3u_{i+4,j} + 14u_{i+3,j} - 24u_{i+2,j} + 18u_{i+1,j} = 5u_{i,j} + \frac{12h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} - \frac{420h^5}{5!}\frac{\partial^5 u_{i,j}}{\partial x^5} + \cdots
+\]
+\[
+\implies \frac{\partial^3 u_{i,j}}{\partial x^3} = \frac{-3u_{i+4,j} + 14u_{i+3,j} - 24u_{i+2,j} + 18u_{i+1,j} - 5u_{i,j}}{2h^3} + O(h^2).
+\]</p>
+<p><strong class="para-h">Derivation of (4):</strong>
+Expanding $u_{i-1,j}$ (1), $u_{i-2,j}$ (2), $u_{i-3,j}$ (3), $u_{i-4,j}$ (4) up to $h^5$:
+$-18\times(1) + 24\times(2) - 14\times(3) + 3\times(4)$ gives
+\[
+-18u_{i-1,j} + 24u_{i-2,j} - 14u_{i-3,j} + 3u_{i-4,j} = -5u_{i,j} + \frac{12h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} - \frac{420h^5}{5!}\frac{\partial^5 u_{i,j}}{\partial x^5} + \cdots
+\]
+\[
+\implies \frac{\partial^3 u_{i,j}}{\partial x^3} = \frac{5u_{i,j} - 18u_{i-1,j} + 24u_{i-2,j} - 14u_{i-3,j} + 3u_{i-4,j}}{2h^3} + O(h^2).
+\]</p>
+<p><strong class="para-h">Derivation of (5):</strong>
+From $u_{i+2,j}$ (1), $u_{i+1,j}$ (2), $u_{i-1,j}$ (3), $u_{i-2,j}$ (4):
+$8\times(2) - 8\times(3)$ gives $8u_{i+1,j} - 8u_{i-1,j} = 16h\frac{\partial u_{i,j}}{\partial x} + \frac{16h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} + \frac{16h^5}{5!}\frac{\partial^5 u_{i,j}}{\partial x^5} + \cdots$ (5),
+and $-(1) + (4)$ gives $-u_{i+2,j} + u_{i-2,j} = -4h\frac{\partial u_{i,j}}{\partial x} - \frac{16h^3}{3!}\frac{\partial^3 u_{i,j}}{\partial x^3} - \frac{64h^5}{5!}\frac{\partial^5 u_{i,j}}{\partial x^5} + \cdots$ (6).
+Adding (5) and (6):
+\[
+8u_{i+1,j} - 8u_{i-1,j} - u_{i+2,j} + u_{i-2,j} = 12h\frac{\partial u_{i,j}}{\partial x} - \frac{48h^5}{5!}\frac{\partial^5 u_{i,j}}{\partial x^5} + \cdots
+\implies \frac{\partial u_{i,j}}{\partial x} = \frac{8u_{i+1,j} - 8u_{i-1,j} - u_{i+2,j} + u_{i-2,j}}{12h} + O(h^4).
+\]</p>
+<p><strong class="para-h">Derivation of (6):</strong>
+From $u_{i+2,j}$ (1), $u_{i-2,j}$ (2), $u_{i+1,j}$ (3), $u_{i-1,j}$ (4):
+$-(1)-(2)$ gives $-u_{i+2,j} - u_{i-2,j} = -2u_{i,j} - \frac{8h^2}{2!}\frac{\partial^2 u_{i,j}}{\partial x^2} - \frac{32h^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} - \frac{128h^6}{6!}\frac{\partial^6 u_{i,j}}{\partial x^6} - \cdots$ (5),
+and $16\times(3) + 16\times(4)$ gives $16u_{i+1,j} + 16u_{i-1,j} = 32u_{i,j} + \frac{32h^2}{2!}\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{32h^4}{4!}\frac{\partial^4 u_{i,j}}{\partial x^4} + \frac{32h^6}{6!}\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots$ (6).
+Adding (5) and (6):
+\[
+-u_{i+2,j} - u_{i-2,j} + 16u_{i+1,j} + 16u_{i-1,j} = 30u_{i,j} + 12h^2\frac{\partial^2 u_{i,j}}{\partial x^2} - \frac{96h^6}{6!}\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots
+\]
+\[
+\implies \frac{\partial^2 u_{i,j}}{\partial x^2} = \frac{-u_{i+2,j} + 16u_{i+1,j} - 30u_{i,j} + 16u_{i-1,j} - u_{i-2,j}}{12h^2} + O(h^4).
+\]</p>
+        </section><section id="1d-parabolic-pde-heat-conduction-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">1D Parabolic PDE: Heat Conduction Equation</span><a class="sec-link" href="#1d-parabolic-pde-heat-conduction-equation" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="ftcs-forward-time-central-space-schmidt-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">FTCS (Forward Time Central Space) / Schmidt Method</span><a class="sec-link" href="#ftcs-forward-time-central-space-schmidt-method" aria-label="Link to this section">#</a></h3>
+          <p>For $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$ with $u_m^n = u(x_m, t_n)$ and $\lambda = \dfrac{k}{h^2}$:
+\[
+\frac{u_m^{n+1} - u_m^n}{k} = \frac{u_{m+1}^n - 2u_m^n + u_{m-1}^n}{h^2}
+\implies u_m^{n+1} = u_m^n + \lambda\bigl(u_{m+1}^n - 2u_m^n + u_{m-1}^n\bigr).
+\]
+<strong class="para-h">Truncation Error (T.E.):</strong>
+$$\begin{aligned}
+T_m^n &amp;= (u_m^{n+1} - u_m^n) - \lambda(u_{m+1}^n - 2u_m^n + u_{m-1}^n) \\
+&amp;= \left(k\frac{\partial u_m^n}{\partial t} + \frac{k^2}{2!}\frac{\partial^2 u_m^n}{\partial t^2} + \frac{k^3}{3!}\frac{\partial^3 u_m^n}{\partial t^3} + \cdots\right)
+- \lambda\left(\frac{2h^2}{2!}\frac{\partial^2 u_m^n}{\partial x^2} + \frac{2h^4}{4!}\frac{\partial^4 u_m^n}{\partial x^4} + \frac{2h^6}{6!}\frac{\partial^6 u_m^n}{\partial x^6} + \cdots\right) \\
+&amp;= k\left(\frac{\partial u_m^n}{\partial t} - \frac{\partial^2 u_m^n}{\partial x^2}\right) + \frac{k^2}{2!}\frac{\partial^2 u_m^n}{\partial t^2} + \frac{k^3}{3!}\frac{\partial^3 u_m^n}{\partial t^3} - \frac{kh^2}{12}\frac{\partial^4 u_m^n}{\partial x^4} + \cdots \\
+&amp;= 0 + O(k^2, kh^2).
+\end{aligned}$$
+Hence the <strong>order of the method</strong> is $k^{-1}O(k^2, kh^2) = O(k, h^2)$.</p>
+<div class="thm-box"><strong>Example.</strong> Solve $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$, $u(x,0) = \sin\pi x$ ($0 \le x \le 1$), $u(0,t) = u(1,t) = 0$, by the Schmidt method for $h = \dfrac{1}{3}$, $k = \dfrac{1}{36}$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Here $\lambda = \dfrac{k}{h^2} = \dfrac{1/36}{1/9} = \dfrac{1}{4}$, so
+\[
+u_m^{n+1} = u_m^n + \frac{1}{4}\bigl(u_{m+1}^n - 2u_m^n + u_{m-1}^n\bigr) = \frac{1}{4}u_{m+1}^n + \frac{1}{2}u_m^n + \frac{1}{4}u_{m-1}^n.
+\]
+Initial values: $u_0^0 = 0$, $u_1^0 = \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$, $u_2^0 = \sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$, $u_3^0 = 0$. Boundary values: $u_0^n = u_3^n = 0$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig1.svg" alt="Space&amp;ndash;time mesh for h = 1/3 (m = 0,1,2,3) and n = 0,1,2." width="220" height="163" loading="lazy" decoding="async"><figcaption>Space–time mesh for $h = 1/3$ ($m = 0,1,2,3$) and $n = 0,1,2$.</figcaption></figure>
+
+
+
+
+
+
+<ul class="note-list"><li>Level $n = 0$:
+$$\begin{aligned}
+u_1^1 &amp;= \frac{1}{4}u_2^0 + \frac{1}{2}u_1^0 + \frac{1}{4}u_0^0 = \frac{1}{4}\frac{\sqrt{3}}{2} + \frac{1}{2}\frac{\sqrt{3}}{2} + 0 = \frac{3\sqrt{3}}{8} \approx 0.6495, \\
+u_2^1 &amp;= \frac{1}{4}u_3^0 + \frac{1}{2}u_2^0 + \frac{1}{4}u_1^0 = 0 + \frac{1}{2}\frac{\sqrt{3}}{2} + \frac{1}{4}\frac{\sqrt{3}}{2} = \frac{3\sqrt{3}}{8} \approx 0.6495.
+\end{aligned}$$</li><li>Level $n = 1$:
+$$\begin{aligned}
+u_1^2 &amp;= \frac{1}{4}u_2^1 + \frac{1}{2}u_1^1 + \frac{1}{4}u_0^1 = \frac{1}{4}\frac{3\sqrt{3}}{8} + \frac{1}{2}\frac{3\sqrt{3}}{8} + 0 = \frac{9\sqrt{3}}{32}, \\
+u_2^2 &amp;= \frac{1}{4}u_3^1 + \frac{1}{2}u_2^1 + \frac{1}{4}u_1^1 = 0 + \frac{1}{2}\frac{3\sqrt{3}}{8} + \frac{1}{4}\frac{3\sqrt{3}}{8} = \frac{9\sqrt{3}}{32}.
+\end{aligned}$$</li></ul> <span class="qed">□</span></div>
+        </section><section id="btcs-laasonen-ctcs-richardson-and-crank-nicolson-methods" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">BTCS (Laasonen), CTCS (Richardson), and Crank–Nicolson Methods</span><a class="sec-link" href="#btcs-laasonen-ctcs-richardson-and-crank-nicolson-methods" aria-label="Link to this section">#</a></h3>
+          <p> <em>Date: 27/08/2025</em></p>
+<p><strong class="para-h">1. Laasonen Method (BTCS — Backward Time Central Space):</strong>
+\[
+\frac{u_m^n - u_m^{n-1}}{k} = \frac{u_{m+1}^n - 2u_m^n + u_{m-1}^n}{h^2}
+\implies -\lambda u_{m+1}^n + (1 + 2\lambda)u_m^n - \lambda u_{m-1}^n = u_m^{n-1}, \qquad \lambda = \frac{k}{h^2}.
+\]
+Truncation error:
+$$\begin{aligned}
+T_m^n &amp;= u_m^n - u_m^{n-1} - \lambda(u_{m+1}^n - 2u_m^n + u_{m-1}^n) \\
+&amp;= k\left(\frac{\partial u_m^n}{\partial t} - \frac{\partial^2 u_m^n}{\partial x^2}\right) - \frac{k^2}{2!}\frac{\partial^2 u_m^n}{\partial t^2} + \frac{k^3}{3!}\frac{\partial^3 u_m^n}{\partial t^3} - \frac{kh^2}{12}\frac{\partial^4 u_m^n}{\partial x^4} + \cdots = O(k^2, kh^2).
+\end{aligned}$$
+Order of the method: $k^{-1}O(k^2, kh^2) = O(k, h^2)$.</p>
+<p><strong class="para-h">2. Richardson's Method (CTCS — Central Time Central Space):</strong>
+\[
+\frac{u_m^{n+1} - u_m^{n-1}}{2k} = \frac{u_{m+1}^n - 2u_m^n + u_{m-1}^n}{h^2}
+\implies u_m^{n+1} = u_m^{n-1} + 2\lambda\bigl(u_{m+1}^n - 2u_m^n + u_{m-1}^n\bigr).
+\]
+Truncation error:
+\[
+T_m^n = 2k\left(\frac{\partial u_m^n}{\partial t} - \frac{\partial^2 u_m^n}{\partial x^2}\right) + \frac{k^3}{3}\frac{\partial^3 u_m^n}{\partial t^3} - \frac{kh^2}{6}\frac{\partial^4 u_m^n}{\partial x^4} + \cdots = O(k^3, kh^2).
+\]
+Order of the method: $k^{-1}O(k^3, kh^2) = O(k^2, h^2)$.</p>
+<p><strong class="para-h">3. Crank–Nicolson Method:</strong>
+Averaging FTCS (1) and BTCS at level $n+1$ (2):
+\[
+\frac{u_m^{n+1} - u_m^n}{k} = \frac{1}{2}\left[\frac{u_{m+1}^n - 2u_m^n + u_{m-1}^n}{h^2} + \frac{u_{m+1}^{n+1} - 2u_m^{n+1} + u_{m-1}^{n+1}}{h^2}\right]
+\]
+\[
+\implies u_m^{n+1} - u_m^n = \frac{\lambda}{2}\Bigl[(u_{m+1}^n - 2u_m^n + u_{m-1}^n) + (u_{m+1}^{n+1} - 2u_m^{n+1} + u_{m-1}^{n+1})\Bigr].
+\]
+Expanding via bivariate Taylor series:
+$$\begin{aligned}
+T_m^n &amp;= k\left(\frac{\partial u_m^n}{\partial t} - \frac{\partial^2 u_m^n}{\partial x^2}\right)
++ \frac{k^2}{2}\left(\frac{\partial^2 u_m^n}{\partial t^2} - \frac{\partial^3 u_m^n}{\partial t\,\partial x^2}\right) \\
+&amp;\quad + \left(\frac{k^3}{3!}\frac{\partial^3 u_m^n}{\partial t^3} - \frac{kh^2}{24}\frac{\partial^4 u_m^n}{\partial x^4} - \frac{k^3}{4}\frac{\partial^4 u_m^n}{\partial t^2\,\partial x^2} - \frac{kh^2}{24}\frac{\partial^4 u_m^n}{\partial x^4}\right) + \cdots = O(k^3, kh^2).
+\end{aligned}$$
+Order of the method: $k^{-1}O(k^3, kh^2) = O(k^2, h^2)$.</p>
+        </section><section id="general-two-level-difference-method-theta-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">General Two-Level Difference Method ($\theta$-Method)</span><a class="sec-link" href="#general-two-level-difference-method-theta-method" aria-label="Link to this section">#</a></h3>
+          <p>Consider the general two-level 6-point scheme for $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$:
+\[
+a_2 u_{m-1}^{n+1} + a_1 u_m^{n+1} + a_0 u_{m+1}^{n+1} - b_2 u_{m-1}^n - b_1 u_m^n - b_0 u_{m+1}^n = 0.
+\]
+Expanding $T_m^n$ in Taylor series around $(x_m, t_n)$ and matching the PDE terms gives the consistency conditions:
+\begin{align*}
+a_2 + a_1 + a_0 &amp;= b_2 + b_1 + b_0, \tag{1} \\
+a_2 + a_1 + a_0 &amp;= 1, \tag{2} \\
+a_2 + a_0 - b_2 - b_0 &amp;= -2\lambda, \tag{3} \\
+-a_2 + a_0 + b_2 - b_0 &amp;= 0, \tag{4} \\
+-a_2 + a_0 &amp;= 0. \tag{5}
+\end{align*}
+From (5), set $a_2 = a_0 = -\lambda\theta$ ($\theta$ arbitrary constant). Then $a_1 = 1 + 2\lambda\theta$, $b_2 = b_0 = \lambda(1-\theta)$, $b_1 = 1 - 2\lambda(1-\theta)$, yielding the $\theta$-scheme:
+\[
+\boxed{u_m^{n+1} - u_m^n = \lambda\delta_x^2\bigl[\theta u_m^{n+1} + (1 - \theta)u_m^n\bigr]}.
+\]
+Special cases:</p>
+<ul class="note-list"><li>$\theta = 0$: <strong>Schmidt method</strong> (FTCS).</li><li>$\theta = 1$: <strong>Laasonen method</strong> (BTCS).</li><li>$\theta = \dfrac{1}{2}$: <strong>Crank–Nicolson method</strong>.</li><li>$\theta = \dfrac{1}{2} - \dfrac{1}{12\lambda}$: <strong>Crandall's method</strong>,
+\[
+\left(1 + \frac{\delta_x^2}{12}\right)\nabla_t u_m^{n+1} = \frac{\lambda}{2}\delta_x^2\bigl(u_m^{n+1} + u_m^n\bigr).
+\]</li></ul>
+        </section><section id="dufort-and-frankel-method" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">DuFort and Frankel Method</span><a class="sec-link" href="#dufort-and-frankel-method" aria-label="Link to this section">#</a></h3>
+          <p>Starting from Richardson's method, replace $2u_m^n$ by $u_m^{n+1} + u_m^{n-1}$:
+\[
+\frac{u_m^{n+1} - u_m^{n-1}}{2k} = \frac{u_{m+1}^n - (u_m^{n+1} + u_m^{n-1}) + u_{m-1}^n}{h^2}
+\implies u_m^{n+1} = \frac{1 - 2\lambda}{1 + 2\lambda}u_m^{n-1} + \frac{2\lambda}{1 + 2\lambda}\bigl(u_{m+1}^n + u_{m-1}^n\bigr). \tag{1}
+\]
+Truncation error:
+\[
+k^{-1}T_m^n = 2\left(\frac{\partial u_m^n}{\partial t} - \frac{\partial^2 u_m^n}{\partial x^2}\right) + 2\left(\frac{k}{h}\right)^2\frac{\partial^2 u_m^n}{\partial t^2} + \frac{k^3}{3!}\frac{\partial^3 u_m^n}{\partial t^3} - \frac{h^2}{6}\frac{\partial^4 u_m^n}{\partial x^4} + \cdots
+\]</p>
+<ul class="note-list"><li><strong>Case I:</strong> $k^{-1}T_m^n \to 0$ if $\dfrac{k}{h} \to 0$ as $h \to 0, k \to 0$. Thus scheme (1) is consistent with $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$ only when $k/h \to 0$, with order $O\!\left(k^2, h^2, \dfrac{k^2}{h^2}\right)$.</li><li><strong>Case II:</strong> If $\dfrac{k}{h} \to c \neq 0$ as $h \to 0, k \to 0$, then scheme (1) approximates the hyperbolic equation $\dfrac{\partial u}{\partial t} - \dfrac{\partial^2 u}{\partial x^2} + c^2\dfrac{\partial^2 u}{\partial t^2} = 0$.</li></ul>
+<div class="thm-box"><strong>Example.</strong> Solve $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$, $u(x,0) = \sin\pi x$ ($0 \le x \le 1$), $u(0,t) = u(1,t) = 0$, for $h = \dfrac{1}{3}$, $k = \dfrac{1}{36}$ ($\lambda = \dfrac{1}{4}$) up to 2 time steps using (i) Laasonen, (ii) Crank–Nicolson, and (iii) DuFort–Frankel methods.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Here $u_0^n = u_3^n = 0$ and $u_1^0 = u_2^0 = \dfrac{\sqrt{3}}{2}$.
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> <strong>Laasonen method:</strong> $-\frac{1}{4}u_{m+1}^{n+1} + \frac{3}{2}u_m^{n+1} - \frac{1}{4}u_{m-1}^{n+1} = u_m^n$.
+
+
+<ul class="note-list"><li>$n=0$: $\frac{3}{2}u_1^1 - \frac{1}{4}u_2^1 = \frac{\sqrt{3}}{2}$ and $-\frac{1}{4}u_1^1 + \frac{3}{2}u_2^1 = \frac{\sqrt{3}}{2} \implies u_1^1 = u_2^1 = \dfrac{2\sqrt{3}}{5} \approx 0.6928$.</li><li>$n=1$: $\frac{3}{2}u_1^2 - \frac{1}{4}u_2^2 = \frac{2\sqrt{3}}{5}$ and $-\frac{1}{4}u_1^2 + \frac{3}{2}u_2^2 = \frac{2\sqrt{3}}{5} \implies u_1^2 = u_2^2 = \dfrac{8\sqrt{3}}{25} \approx 0.5542$.</li></ul></li><li><strong>(ii)</strong> <strong>Crank–Nicolson method:</strong> $-\frac{1}{8}u_{m-1}^{n+1} + \frac{5}{4}u_m^{n+1} - \frac{1}{8}u_{m+1}^{n+1} = \frac{1}{8}u_{m-1}^n + \frac{3}{4}u_m^n + \frac{1}{8}u_{m+1}^n$.
+
+
+<ul class="note-list"><li>$n=0$: $\frac{5}{4}u_1^1 - \frac{1}{8}u_2^1 = \frac{7\sqrt{3}}{16}$ and $-\frac{1}{8}u_1^1 + \frac{5}{4}u_2^1 = \frac{7\sqrt{3}}{16} \implies u_1^1 = u_2^1 = \dfrac{7\sqrt{3}}{18} \approx 0.6736$.</li><li>$n=1$: $\frac{5}{4}u_1^2 - \frac{1}{8}u_2^2 = \frac{49\sqrt{3}}{144}$ and $-\frac{1}{8}u_1^2 + \frac{5}{4}u_2^2 = \frac{49\sqrt{3}}{144} \implies u_1^2 = u_2^2 = \dfrac{49\sqrt{3}}{162} \approx 0.5239$.</li></ul></li><li><strong>(iii)</strong> <strong>DuFort–Frankel method:</strong> With $\lambda = \frac{1}{4}$, $u_m^{n+1} = \dfrac{1}{3}\bigl(u_m^{n-1} + u_{m-1}^n + u_{m+1}^n\bigr)$.
+Since this is a 3-level formula, we use the first-level values from the Schmidt method: $u_1^1 = u_2^1 = \dfrac{3\sqrt{3}}{8}$.
+
+
+<ul class="note-list"><li>$n=1$: $u_1^2 = \frac{1}{3}(u_1^0 + u_0^1 + u_2^1) = \frac{1}{3}\left(\frac{\sqrt{3}}{2} + \frac{3\sqrt{3}}{8}\right) = \frac{7\sqrt{3}}{24} \approx 0.5052$, and $u_2^2 = \frac{7\sqrt{3}}{24} \approx 0.5052$.</li></ul></li></ol> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Use the Crank–Nicolson method and central differences for the boundary conditions to solve $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$, $u(x,0) = 1$ ($0 \le x \le 1$), $\dfrac{\partial u}{\partial x}(0,t) = u(0,t)$, $\dfrac{\partial u}{\partial x}(1,t) = -u(1,t)$ with $h = \dfrac{1}{3}$, $\lambda = \dfrac{1}{3}$, up to two time levels.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> The Crank–Nicolson scheme is
+\[
+-\frac{\lambda}{2}u_{m-1}^{n+1} + (1+\lambda)u_m^{n+1} - \frac{\lambda}{2}u_{m+1}^{n+1} = \frac{\lambda}{2}u_{m-1}^n + (1-\lambda)u_m^n + \frac{\lambda}{2}u_{m+1}^n.
+\]
+Using central differences at $x=0$: $\dfrac{u_1^p - u_{-1}^p}{2h} = u_0^p \implies u_{-1}^p = u_1^p - 2h u_0^p$ ($p = n, n+1$). Substituting into the $m=0$ equation yields:
+\[
+(1 + \lambda + \lambda h)u_0^{n+1} - \lambda u_1^{n+1} = (1 - \lambda - \lambda h)u_0^n + \lambda u_1^n.
+\]
+Similarly at $x=1$: $\dfrac{u_4^p - u_2^p}{2h} = -u_3^p \implies u_4^p = u_2^p - 2h u_3^p$, giving:
+\[
+-\lambda u_2^{n+1} + (1 + \lambda + \lambda h)u_3^{n+1} = \lambda u_2^n + (1 - \lambda - \lambda h)u_3^n.
+\]
+For $h = \frac{1}{3}, \lambda = \frac{1}{3}$, the matrix system is
+\[
+\begin{pmatrix}
+\frac{13}{9} &amp; -\frac{1}{3} &amp; 0 &amp; 0 \\
+-\frac{1}{6} &amp; \frac{4}{3} &amp; -\frac{1}{6} &amp; 0 \\
+0 &amp; -\frac{1}{6} &amp; \frac{4}{3} &amp; -\frac{1}{6} \\
+0 &amp; 0 &amp; -\frac{1}{3} &amp; \frac{13}{9}
+\end{pmatrix}
+\begin{pmatrix} u_0^{n+1} \\ u_1^{n+1} \\ u_2^{n+1} \\ u_3^{n+1} \end{pmatrix}
+=
+\begin{pmatrix}
+\frac{5}{9} &amp; \frac{1}{3} &amp; 0 &amp; 0 \\
+\frac{1}{6} &amp; \frac{2}{3} &amp; \frac{1}{6} &amp; 0 \\
+0 &amp; \frac{1}{6} &amp; \frac{2}{3} &amp; \frac{1}{6} \\
+0 &amp; 0 &amp; \frac{1}{3} &amp; \frac{5}{9}
+\end{pmatrix}
+\begin{pmatrix} u_0^n \\ u_1^n \\ u_2^n \\ u_3^n \end{pmatrix}.
+\]
+For $n = 0$ ($u_m^0 = 1$), the RHS vector is $\left(\frac{8}{9}, 1, 1, \frac{8}{9}\right)^T$, yielding:
+$$\begin{aligned}
+u_0^1 &amp;= 0.84091, \quad u_1^1 = 0.97727, \quad u_2^1 = 0.97727, \quad u_3^1 = 0.84091, \\
+u_0^2 &amp;= 0.762913, \quad u_1^2 = 0.927167, \quad u_2^2 = 0.927167, \quad u_3^2 = 0.762913.
+\end{aligned}$$ <span class="qed">□</span></div>
+        </section><section id="stability-analysis-von-neumann-fourier-series-method" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Stability Analysis (Von Neumann / Fourier Series Method)</span><a class="sec-link" href="#stability-analysis-von-neumann-fourier-series-method" aria-label="Link to this section">#</a></h2>
+          <p>The analytical solution $u(x_m, t_n)$, exact difference solution $u_m^n$, and numerical solution $\bar{u}_m^n$ satisfy
+\[
+|u(x_m, t_n) - \bar{u}_m^n| \le |u(x_m, t_n) - u_m^n| + |u_m^n - \bar{u}_m^n|.
+\]</p>
+<p><strong class="para-h">Compact Operator Identities:</strong></p>
+<ol class="note-list"><li>Show that $\dfrac{\partial u_{i,j}}{\partial x} = \dfrac{1}{2h}\dfrac{\bar{\delta}_x u_{i,j}}{1 + \frac{\delta_x^2}{6}} + O(h^4)$, where $\bar{\delta}_x u_{i,j} = u_{i+1,j} - u_{i-1,j}$.
+<em>Proof:</em> From $u_{i+1,j} - u_{i-1,j} = 2h\frac{\partial u_{i,j}}{\partial x} + \frac{h^3}{3}\frac{\partial}{\partial x}\left(\frac{\partial^2 u_{i,j}}{\partial x^2}\right) + \frac{h^5}{60}\frac{\partial^5 u_{i,j}}{\partial x^5} + O(h^7)$ and $h^2\frac{\partial^2 u_{i,j}}{\partial x^2} = \delta_x^2 u_{i,j} - \frac{h^4}{12}\frac{\partial^4 u_{i,j}}{\partial x^4} + O(h^6)$, dividing by $2h$ yields $\frac{\bar{\delta}_x u_{i,j}}{2h} = \left(1 + \frac{1}{6}\delta_x^2\right)\frac{\partial u_{i,j}}{\partial x} + O(h^4)$.</li><li>Show that $\dfrac{\partial^2 u_{i,j}}{\partial x^2} = \dfrac{\delta_x^2 u_{i,j}}{h^2\left(1 + \frac{\delta_x^2}{12}\right)} + O(h^4)$.
+<em>Proof:</em> From $\delta_x^2 u_{i,j} = h^2\frac{\partial^2 u_{i,j}}{\partial x^2} + \frac{h^4}{12}\frac{\partial^4 u_{i,j}}{\partial x^4} + \frac{h^6}{360}\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots$ (1), applying $\frac{h^2}{12}\frac{\partial^2}{\partial x^2}$ gives $\frac{h^2}{12}\delta_x^2\frac{\partial^2 u_{i,j}}{\partial x^2} = \frac{h^4}{12}\frac{\partial^4 u_{i,j}}{\partial x^4} + \frac{h^6}{144}\frac{\partial^6 u_{i,j}}{\partial x^6} + \cdots$ (2). Subtracting (1)$-$(2): $\delta_x^2 u_{i,j} = h^2\left(1 + \frac{\delta_x^2}{12}\right)\frac{\partial^2 u_{i,j}}{\partial x^2} + O(h^6)$.</li></ol>
+        </section><section id="von-neumann-stability-for-1d-heat-equation-schemes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Von Neumann Stability for 1D Heat Equation Schemes</span><a class="sec-link" href="#von-neumann-stability-for-1d-heat-equation-schemes" aria-label="Link to this section">#</a></h3>
+          <p>Writing $\bar{u}_m^n = u_m^n + \bar{\epsilon}_m^n$, the error $\bar{\epsilon}_m^n$ satisfies the homogeneous difference equation. Substituting a single Fourier mode $\bar{\epsilon}_m^n = A\xi^n e^{i\beta m h}$ (where $\beta_j = \frac{j\pi}{b-a}$), the stability condition is $|\xi| \le 1$.</p>
+<ol class="note-list"><li><strong>Schmidt Method (FTCS):</strong>
+$\bar{\epsilon}_m^{n+1} = \lambda\bar{\epsilon}_{m-1}^n + (1-2\lambda)\bar{\epsilon}_m^n + \lambda\bar{\epsilon}_{m+1}^n \implies \xi = 1 - 4\lambda\sin^2\frac{\beta h}{2}$.
+From $-1 \le 1 - 4\lambda\sin^2\frac{\beta h}{2} \le 1$: right inequality holds always; left inequality gives $4\lambda\sin^2\frac{\beta h}{2} \le 2 \implies \lambda\sin^2\frac{\beta h}{2} \le \frac{1}{2}$. Sufficient condition: $\boxed{0 &lt; \lambda \le \frac{1}{2}}$, i.e. $k \le \dfrac{h^2}{2}$.</li><li><strong>Laasonen Method (BTCS):</strong>
+$-\lambda\bar{\epsilon}_{m-1}^n + (1+2\lambda)\bar{\epsilon}_m^n - \lambda\bar{\epsilon}_{m+1}^n = \bar{\epsilon}_m^{n-1} \implies \xi^{-1} = 1 + 4\lambda\sin^2\frac{\beta h}{2} \implies \xi = \dfrac{1}{1 + 4\lambda\sin^2\frac{\beta h}{2}}$.
+Since $\lambda &gt; 0$, $|\xi| \le 1$ always $\implies$ <strong>unconditionally stable</strong>.</li><li><strong>Crank–Nicolson Method:</strong>
+$\xi\left(1 + 2\lambda\sin^2\frac{\beta h}{2}\right) = 1 - 2\lambda\sin^2\frac{\beta h}{2} \implies \xi = \dfrac{1 - 2\lambda\sin^2\frac{\beta h}{2}}{1 + 2\lambda\sin^2\frac{\beta h}{2}}$.
+Both inequalities $-1 \le \xi \le 1$ always hold $\implies$ <strong>unconditionally stable</strong>.</li><li><strong>Richardson's Method (CTCS):</strong>
+$\xi^2 + 8\lambda\xi\sin^2\frac{\beta h}{2} - 1 = 0 \implies \xi_{1,2} = -4\lambda\sin^2\frac{\beta h}{2} \pm \sqrt{16\lambda^2\sin^4\frac{\beta h}{2} + 1}$.
+Let $A = 4\lambda\sin^2\frac{\beta h}{2} \ge 0$; then $|\xi_1| = A + \sqrt{A^2 + 1} &gt; 1$ (equality only when $\sin\frac{\beta h}{2} = 0$). Hence Richardson's method is <strong>always unstable</strong>.</li></ol>
+        </section><section id="routh-hurwitz-criterion-schur-cohn-transformation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Routh–Hurwitz Criterion (Schur–Cohn Transformation)</span><a class="sec-link" href="#routh-hurwitz-criterion-schur-cohn-transformation" aria-label="Link to this section">#</a></h3>
+          <p>Let $P_n(\xi) = p_0 \xi^n + p_1 \xi^{n-1} + \cdots + p_n = 0$. Apply the bilinear transformation
+\[
+\xi = \frac{1+z}{1-z} \iff z = \frac{\xi - 1}{\xi + 1},
+\]
+which maps the unit disk $|\xi| \le 1$ into the left half-plane $\operatorname{Re}(z) \le 0$ (on $|\xi|=1$, $\xi = e^{i\theta} \implies z = \frac{e^{i\theta}-1}{e^{i\theta}+1} = i\tan\frac{\theta}{2}$).</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig2.svg" alt="Bilinear mapping  = {1+z}{1-z} from unit disk to left half-plane." width="321" height="142" loading="lazy" decoding="async"><figcaption>Bilinear mapping $\xi = \frac{1+z}{1-z}$ from unit disk to left half-plane.</figcaption></figure>
+<p>For the transformed polynomial $a_0 z^k + a_1 z^{k-1} + \cdots + a_k = 0$:</p>
+<ul class="note-list"><li>$k = 1$: $a_0 &gt; 0, a_1 &gt; 0 \iff \operatorname{Re}(z) &lt; 0$.</li><li>$k = 2$: $a_0 &gt; 0, a_1 &gt; 0, a_2 &gt; 0 \iff \operatorname{Re}(z) &lt; 0$.</li></ul>
+<p><strong class="para-h">Application — Stability of DuFort–Frankel Method:</strong>
+From $(1+2\lambda)\bar{\epsilon}_m^{n+1} = 2\lambda\bar{\epsilon}_{m-1}^n + (1-2\lambda)\bar{\epsilon}_m^{n-1} + 2\lambda\bar{\epsilon}_{m+1}^n$, substituting $\bar{\epsilon}_m^n = A\xi^n e^{i\beta m h}$ gives
+$$
+(1+2\lambda)\xi^2 - 4\lambda\xi\cos\beta h - (1-2\lambda) = 0. \tag{3}
+$$
+Substituting $\xi = \dfrac{1+z}{1-z}$ yields
+\[
+4\lambda(1+\cos\beta h)z^2 + 4z + 4\lambda(1-\cos\beta h) = 0.
+\]
+Here $a_0 = 4\lambda(1+\cos\beta h) &gt; 0$, $a_1 = 4 &gt; 0$, $a_2 = 4\lambda(1-\cos\beta h) &gt; 0$ (except $\beta h = 0, \pi$).
+At $\beta h = 0$, (3) gives $\xi = 1, \frac{1-2\lambda}{1+2\lambda}$ ($|\xi| \le 1$). At $\beta h = \pi$, (3) gives $\xi = -1, \frac{1-2\lambda}{1+2\lambda}$ ($|\xi| \le 1$).
+Hence the DuFort–Frankel method is <strong>unconditionally stable</strong>.</p>
+        </section><section id="solved-exercises-on-1d-parabolic-schemes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.3</span> <span class="sec-title">Solved Exercises on 1D Parabolic Schemes</span><a class="sec-link" href="#solved-exercises-on-1d-parabolic-schemes" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Ex. 2.2).</strong> Investigate stability on $h, k$ for $0 \le \alpha \le 1$ for
+\[
+\frac{u_m^{n+1} - u_m^n}{k} = \frac{\alpha}{h^2}\bigl(u_{m+1}^{n+1} - 2u_m^{n+1} + u_{m-1}^{n+1}\bigr) + \frac{1-\alpha}{h^2}\bigl(u_{m+1}^n - 2u_m^n + u_{m-1}^n\bigr).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $\phi = \frac{\beta h}{2}$. Von Neumann analysis gives
+\[
+\xi = \frac{1 + 4\alpha\lambda\sin^2\phi - 4\lambda\sin^2\phi}{1 + 4\alpha\lambda\sin^2\phi}.
+\]
+$-1 \le \xi \le 1$ reduces to $1 + 2\lambda(2\alpha - 1)\sin^2\phi \ge 0$.
+
+
+<ul class="note-list"><li>If $\dfrac{1}{2} \le \alpha \le 1$, the inequality always holds $\implies$ <strong>unconditionally stable</strong>.</li><li>If $0 \le \alpha &lt; \dfrac{1}{2}$, we need $2\lambda(1 - 2\alpha)\sin^2\phi \le 1 \implies \boxed{0 &lt; \lambda \le \dfrac{1}{2(1 - 2\alpha)}}$ (<strong>conditionally stable</strong>).</li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Ex. 4).</strong> Investigate the stability of
+\[
+\frac{u_m^{n+1} - (1-\theta)u_m^n - \theta u_m^{n-1}}{(1+\theta)k} = \frac{1}{h^2}\bigl(u_{m-1}^n - 2u_m^n + u_{m+1}^n\bigr), \qquad 0 \le \theta \le 1.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Characteristic equation: $\xi^2 - \bigl[(1-\theta) - 4(1+\theta)\lambda\sin^2\phi\bigr]\xi - \theta = 0$.
+Setting $\xi = \frac{1+z}{1-z}$ gives
+\[
+\bigl[2(1-\theta) - 4\lambda(1+\theta)\sin^2\phi\bigr]z^2 + 2(1+\theta)z + 4(1+\theta)\lambda\sin^2\phi = 0.
+\]
+Positivity of $a_0$ requires $2\lambda(1+\theta)\sin^2\phi &lt; 1 - \theta$, which holds for all $\phi$ when $\lambda &lt; \dfrac{1-\theta}{2(1+\theta)}$ ($0 \le \theta &lt; 1$). For $\theta = 1$, the method is <strong>unstable</strong>. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Ex. 5).</strong> Integrating $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$ from $t_n$ to $t_{n+1}$ by the trapezoidal rule with central differences in space gives
+\[
+u(x, t_{n+1}) - u(x, t_n) = \frac{k}{2}\left[\frac{\partial^2 u}{\partial x^2}(x, t_{n+1}) + \frac{\partial^2 u}{\partial x^2}(x, t_n)\right]
+\implies u_m^{n+1} - u_m^n = \frac{k}{2}\left[\frac{u_{m-1}^{n+1} - 2u_m^{n+1} + u_{m+1}^{n+1}}{h^2} + \frac{u_{m-1}^n - 2u_m^n + u_{m+1}^n}{h^2}\right],
+\]
+which is the Crank–Nicolson method (unconditionally stable).</div>
+        </section><section id="crandall-s-scheme-for-the-1d-heat-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.4</span> <span class="sec-title">Crandall's Scheme for the 1D Heat Equation</span><a class="sec-link" href="#crandall-s-scheme-for-the-1d-heat-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the one-dimensional heat conduction equation
+\[
+\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}.
+\]
+Crandall's implicit difference scheme is given by
+\[
+\left[1 - \frac{1}{2}\left(\lambda - \frac{1}{6}\right)\delta_x^2\right] u_m^{n+1}
+= \left[1 + \frac{1}{2}\left(\lambda + \frac{1}{6}\right)\delta_x^2\right] u_m^n,
+\qquad \lambda = \frac{k}{h^2}.
+\]</p>
+<p><strong class="para-h">Von Neumann Stability Analysis.</strong>
+Let the error be $\epsilon_m^n = \xi^n e^{i\beta m h}$. Since $\delta_x^2 \epsilon_m^n = -4\sin^2\!\left(\frac{\beta h}{2}\right)\epsilon_m^n$, substituting into the difference scheme gives
+\[
+\left[1 + 2\left(\lambda - \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}\right] \xi
+= 1 - 2\left(\lambda + \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}.
+\]
+Hence the amplification factor is
+\[
+\xi = \frac{1 - 2\left(\lambda + \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}}{1 + 2\left(\lambda - \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}}.
+\]
+For stability, we require $|\xi| \le 1$, i.e., $-1 \le \xi \le 1$.</p>
+<ul class="note-list"><li><strong>Right inequality ($\xi \le 1$):</strong>
+  \[
+  1 - 2\left(\lambda + \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}
+  \le 1 + 2\left(\lambda - \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}
+  \iff -2\lambda \sin^2\!\frac{\beta h}{2} \le 2\lambda \sin^2\!\frac{\beta h}{2},
+  \]
+  which always holds since $\lambda &gt; 0$.</li><li><strong>Left inequality ($\xi \ge -1$):</strong>
+  \[
+  -1 - 2\left(\lambda - \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}
+  \le 1 - 2\left(\lambda + \frac{1}{6}\right)\sin^2\!\frac{\beta h}{2}
+  \iff \frac{2}{3}\sin^2\!\frac{\beta h}{2} \le 2
+  \iff \sin^2\!\frac{\beta h}{2} \le 3,
+  \]
+  which is always satisfied for all $\beta h$.</li></ul>
+<p>Therefore, Crandall's scheme is <strong>unconditionally stable</strong>.</p>
+<p><strong class="para-h">Truncation Error.</strong>
+Expanding the local truncation error
+\[
+T_m^n = u_m^{n+1} - u_m^n - \frac{\lambda}{2}\left(\delta_x^2 u_m^{n+1} + \delta_x^2 u_m^n\right) + \frac{1}{12}\left(\delta_x^2 u_m^{n+1} - \delta_x^2 u_m^n\right)
+\]
+about $(x_m, t_n)$ via Taylor's theorem, and using $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$ and its higher derivatives ($\frac{\partial^2 u}{\partial t^2} = \frac{\partial^4 u}{\partial x^4}$, $\frac{\partial^3 u}{\partial t^3} = \frac{\partial^6 u}{\partial x^6}$), the terms of order $k$, $k^2$, and $kh^2$ cancel identically, yielding
+\[
+T_m^n = O(k^3, kh^4, k^3 h^2).
+\]
+Dividing by $k$, the scheme is of order $O(k^2, h^4)$.</p>
+        </section><section id="three-level-implicit-schemes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.5</span> <span class="sec-title">Three-Level Implicit Schemes</span><a class="sec-link" href="#three-level-implicit-schemes" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Example 2.8).</strong> Investigate the stability of the three-level implicit difference formula
+\[
+(1+\theta)\frac{u_m^{n+1} - u_m^n}{k} - \theta \frac{u_m^n - u_m^{n-1}}{k} = \frac{\sigma}{h^2}\delta_x^2 u_m^{n+1},
+\qquad \theta \ge 0,\; \sigma &gt; 0,
+\]
+for the heat equation $\frac{\partial u}{\partial t} = \sigma \frac{\partial^2 u}{\partial x^2}$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Let $\lambda = \frac{\sigma k}{h^2} &gt; 0$. The scheme becomes
+\[
+(1+\theta)u_m^{n+1} - (1+2\theta)u_m^n + \theta u_m^{n-1} = \lambda \delta_x^2 u_m^{n+1}.
+\]
+Substituting the Fourier mode $\epsilon_m^n = \xi^n e^{i\beta m h}$ and using $\delta_x^2 \epsilon_m^{n+1} = -4\sin^2\!\left(\frac{\beta h}{2}\right)\epsilon_m^{n+1}$ gives the characteristic quadratic equation:
+\[
+\left(1 + \theta + 4\lambda\sin^2\!\frac{\beta h}{2}\right)\xi^2 - (1+2\theta)\xi + \theta = 0.
+\]
+Apply the bilinear (Routh–Hurwitz) transformation $\xi = \frac{1+z}{1-z}$:
+\[
+\left(1 + \theta + 4\lambda\sin^2\!\frac{\beta h}{2}\right)(1+z)^2 - (1+2\theta)(1-z^2) + \theta(1-z)^2 = 0.
+\]
+Collecting powers of $z$ yields $a_0 z^2 + a_1 z + a_2 = 0$, where
+$$\begin{aligned}
+a_0 &amp;= 2 + 4\theta + 4\lambda\sin^2\!\frac{\beta h}{2} &gt; 0, \\
+a_1 &amp;= 2\left(1 + 4\lambda\sin^2\!\frac{\beta h}{2}\right) &gt; 0, \\
+a_2 &amp;= 4\lambda\sin^2\!\frac{\beta h}{2} &gt; 0 \quad \text{(for } \beta h \neq 0\text{)}.
+\end{aligned}$$
+Since $a_0, a_1, a_2 &gt; 0$ for $\sin(\beta h/2) \neq 0$, all roots satisfy $\operatorname{Re}(z) &lt; 0$, hence $|\xi| &lt; 1$.
+At $\beta h = 0$, the characteristic equation reduces to $(1+\theta)\xi^2 - (1+2\theta)\xi + \theta = 0$, whose roots are
+\[
+\xi_1 = 1, \qquad \xi_2 = \frac{\theta}{1+\theta} &lt; 1 \quad (\text{since } \theta \ge 0).
+\]
+Thus $|\xi| \le 1$ for all $\lambda &gt; 0$ and $\theta \ge 0$, so the scheme is <strong>unconditionally stable</strong>. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 2.9).</strong> Solve the initial-boundary value problem
+\[
+\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}, \qquad 0 &lt; x &lt; 1,\; t &gt; 0,
+\]
+with initial condition
+\[
+u(x,0) = \begin{cases} x, &amp; 0 \le x \le \frac{1}{2}, \\ 1-x, &amp; \frac{1}{2} \le x \le 1, \end{cases}
+\]
+and boundary conditions $u(0,t) = u(1,t) = 0$, using the three-level scheme
+\[
+u_m^{n+1} = \frac{4}{3}u_m^n - \frac{1}{3}u_m^{n-1} + \frac{2\lambda}{3}\delta_x^2 u_m^{n+1},
+\]
+with $h = \frac{1}{4}$ and $\lambda = \frac{1}{2}$ for two time steps. Also investigate its stability and truncation error.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <strong>Stability.</strong> Substituting $\epsilon_m^n = \xi^n e^{i\beta m h}$ yields
+\[
+\left(1 + \frac{8\lambda}{3}\sin^2\!\frac{\beta h}{2}\right)\xi^2 - \frac{4}{3}\xi + \frac{1}{3} = 0.
+\]
+Under the bilinear transformation $\xi = \frac{1+z}{1-z}$, we obtain $a_0 z^2 + a_1 z + a_2 = 0$ with
+\[
+a_0 = 1 + \lambda\sin^2\!\frac{\beta h}{2} &gt; 0, \qquad
+a_1 = \frac{1}{2} + 2\lambda\sin^2\!\frac{\beta h}{2} &gt; 0, \qquad
+a_2 = \lambda\sin^2\!\frac{\beta h}{2} &gt; 0 \quad (\beta h \neq 0).
+\]
+At $\beta h = 0$, $\xi^2 - \frac{4}{3}\xi + \frac{1}{3} = 0 \implies \xi = 1, \frac{1}{3}$. Hence $|\xi| \le 1$ for all $\lambda &gt; 0$, so the scheme is <strong>unconditionally stable</strong>.
+
+<strong>Truncation Error.</strong> Rewriting as $3u_m^{n+1} - 4u_m^n + u_m^{n-1} - 2\lambda\delta_x^2 u_m^{n+1} = 0$ and expanding in Taylor series about $(x_m, t_n)$ shows $T_m^n = O(k^3, kh^2)$, i.e., the scheme is of order $O(k^2, h^2)$.
+
+<strong>Numerical Computation.</strong> With $h = \frac{1}{4}$, the interior grid points are $x_1 = \frac{1}{4}$, $x_2 = \frac{1}{2}$, $x_3 = \frac{3}{4}$, with $u_0^n = u_4^n = 0$. At $n = 0$:
+\[
+u_0^0 = 0, \quad u_1^0 = \frac{1}{4}, \quad u_2^0 = \frac{1}{2}, \quad u_3^0 = \frac{1}{4}, \quad u_4^0 = 0.
+\]
+<em>Step 1 ($n = 1$):</em> Since the three-level scheme requires two initial levels, we compute level $n = 1$ using the Crank–Nicolson scheme with $\lambda = \frac{1}{2}$:
+\[
+-\lambda u_{m-1}^1 + 2(1+\lambda)u_m^1 - \lambda u_{m+1}^1 = \lambda u_{m-1}^0 + 2(1-\lambda)u_m^0 + \lambda u_{m+1}^0.
+\]
+With $\lambda = \frac{1}{2}$, this becomes $-u_{m-1}^1 + 6u_m^1 - u_{m+1}^1 = u_{m-1}^0 + 2u_m^0 + u_{m+1}^0$:
+$$\begin{aligned}
+m = 1: &amp;\quad 6u_1^1 - u_2^1 = 0 + 2\left(\frac{1}{4}\right) + \frac{1}{2} = 1, \\
+m = 2: &amp;\quad -u_1^1 + 6u_2^1 - u_3^1 = \frac{1}{4} + 2\left(\frac{1}{2}\right) + \frac{1}{4} = \frac{3}{2}, \\
+m = 3: &amp;\quad -u_2^1 + 6u_3^1 = \frac{1}{2} + 2\left(\frac{1}{4}\right) + 0 = 1.
+\end{aligned}$$
+By symmetry $u_1^1 = u_3^1$, so $6u_1^1 - u_2^1 = 1$ and $-2u_1^1 + 6u_2^1 = \frac{3}{2}$, giving
+\[
+u_1^1 = u_3^1 = \frac{15}{68}, \qquad u_2^1 = \frac{11}{34}.
+\]
+<em>Step 2 ($n = 2$):</em> Using the three-level scheme with $\lambda = \frac{1}{2}$,
+\[
+-\frac{1}{3}u_{m-1}^2 + \frac{5}{3}u_m^2 - \frac{1}{3}u_{m+1}^2 = \frac{4}{3}u_m^1 - \frac{1}{3}u_m^0
+\iff -u_{m-1}^2 + 5u_m^2 - u_{m+1}^2 = 4u_m^1 - u_m^0.
+\]
+Evaluating for $m = 1, 2, 3$ (with $u_1^2 = u_3^2$ by symmetry):
+$$\begin{aligned}
+m = 1: &amp;\quad 5u_1^2 - u_2^2 = 4\left(\frac{15}{68}\right) - \frac{1}{4} = \frac{43}{68}, \\
+m = 2: &amp;\quad -2u_1^2 + 5u_2^2 = 4\left(\frac{11}{34}\right) - \frac{1}{2} = \frac{27}{34}.
+\end{aligned}$$
+Solving this linear system yields
+\[
+u_1^2 = u_3^2 = \frac{269}{1564}, \qquad u_2^2 = \frac{89}{391}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Find the stability condition for the explicit scheme applied to $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} - cu$ ($c &gt; 0$):
+\[
+u_m^{n+1} = (1 - \lambda h^2 c)u_m^n + \lambda \delta_x^2 u_m^n
+= (1 - 2\lambda - \lambda h^2 c)u_m^n + \lambda\left(u_{m-1}^n + u_{m+1}^n\right).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Substituting $\epsilon_m^n = \xi^n e^{i\beta m h}$ gives
+\[
+\xi = 1 - \left(h^2 c + 4\sin^2\!\frac{\beta h}{2}\right)\lambda.
+\]
+For stability, $-1 \le \xi \le 1$. Since $c &gt; 0$ and $\lambda &gt; 0$, $\xi \le 1$ is automatically satisfied. The left inequality $\xi \ge -1$ requires
+\[
+\left(h^2 c + 4\sin^2\!\frac{\beta h}{2}\right)\lambda \le 2.
+\]
+Since the maximum of $\sin^2(\beta h/2)$ is $1$, this holds for all $\beta h$ if and only if
+\[
+(h^2 c + 4)\lambda \le 2 \iff \lambda \le \frac{2}{4 + h^2 c} = \frac{1}{2 + \frac{ch^2}{2}}.
+\] <span class="qed">□</span></div>
+        </section><section id="two-dimensional-heat-conduction-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.6</span> <span class="sec-title">Two-Dimensional Heat Conduction Equation</span><a class="sec-link" href="#two-dimensional-heat-conduction-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the two-dimensional heat equation
+\[
+\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2},
+\]
+on a uniform spatial mesh $x_l = lh$, $y_m = mh$, $t_n = nk$, with $\lambda = \frac{k}{h^2}$. The general two-level $\theta$-scheme ($0 \le \theta \le 1$) is
+\[
+u_{lm}^{n+1} = u_{lm}^n + \lambda(\delta_x^2 + \delta_y^2)\left(\theta u_{lm}^{n+1} + (1-\theta)u_{lm}^n\right).
+\]
+Substituting $\epsilon_{lm}^n = \xi^n e^{i(\alpha l h + \beta m h)}$ and setting $\phi = \frac{\alpha h}{2}$, $\psi = \frac{\beta h}{2}$, we have $\delta_x^2 \epsilon_{lm}^n = -4\sin^2\phi\,\epsilon_{lm}^n$ and $\delta_y^2 \epsilon_{lm}^n = -4\sin^2\psi\,\epsilon_{lm}^n$.</p>
+<ol class="note-list"><li><strong>Explicit scheme ($\theta = 0$):</strong>
+  \[
+  u_{lm}^{n+1} = u_{lm}^n + \lambda(\delta_x^2 + \delta_y^2)u_{lm}^n,
+  \qquad \xi = 1 - 4\lambda(\sin^2\phi + \sin^2\psi).
+  \]
+  For $|\xi| \le 1$, we need $4\lambda(\sin^2\phi + \sin^2\psi) \le 2$ for all $\phi,\psi$. Taking $\sin^2\phi = \sin^2\psi = 1$ gives $8\lambda \le 2$, i.e.,
+  \[
+  0 \le \lambda \le \frac{1}{4}.
+  \]</li><li><strong>Crank–Nicolson scheme ($\theta = \frac{1}{2}$):</strong>
+  \[
+  \xi = \frac{1 - 2\lambda(\sin^2\phi + \sin^2\psi)}{1 + 2\lambda(\sin^2\phi + \sin^2\psi)}.
+  \]
+  Since $\lambda &gt; 0$ and $\sin^2\phi + \sin^2\psi \ge 0$, $|\xi| \le 1$ holds unconditionally.</li></ol>
+<div class="thm-box"><strong>Example.</strong> Solve $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ on the unit square $0 &lt; x, y &lt; 1$ subject to
+\[
+u(x,y,0) = \sin(\pi x)\sin(\pi y), \qquad u = 0 \text{ on the boundary},
+\]
+using the explicit method with $h = \frac{1}{3}$ and $\lambda = \frac{1}{8}$ for two time steps.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> The interior nodes are $(x_l, y_m)$ for $l, m \in \{1, 2\}$ with $x_1 = y_1 = \frac{1}{3}$ and $x_2 = y_2 = \frac{2}{3}$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig3.svg" alt="Figure 3 in Computational Fluid Dynamics I" width="273" height="179" loading="lazy" decoding="async"></figure>At $n = 0$:
+\[
+u_{11}^0 = u_{21}^0 = u_{12}^0 = u_{22}^0 = \sin\frac{\pi}{3}\sin\frac{\pi}{3} = \frac{3}{4}.
+\]
+The explicit formula with $\lambda = \frac{1}{8}$ is
+\[
+u_{lm}^{n+1} = (1 - 4\lambda)u_{lm}^n + \lambda\left(u_{l-1,m}^n + u_{l+1,m}^n + u_{l,m-1}^n + u_{l,m+1}^n\right)
+= \frac{1}{2}u_{lm}^n + \frac{1}{8}\left(u_{l-1,m}^n + u_{l+1,m}^n + u_{l,m-1}^n + u_{l,m+1}^n\right).
+\]
+At $n = 1$ (since two neighbors of each interior node lie on the zero boundary and two are interior nodes):
+\[
+u_{11}^1 = u_{21}^1 = u_{12}^1 = u_{22}^1 = \frac{1}{2}\left(\frac{3}{4}\right) + \frac{1}{8}\left(0 + \frac{3}{4} + 0 + \frac{3}{4}\right) = \frac{3}{8} + \frac{3}{16} = \frac{9}{16} = 0.5625.
+\]
+At $n = 2$:
+\[
+u_{11}^2 = u_{21}^2 = u_{12}^2 = u_{22}^2 = \frac{1}{2}\left(\frac{9}{16}\right) + \frac{1}{8}\left(0 + \frac{9}{16} + 0 + \frac{9}{16}\right) = \frac{9}{32} + \frac{9}{64} = \frac{27}{64}.
+\]
+Comparing with the exact solution $u(x,y,t) = e^{-2\pi^2 t}\sin(\pi x)\sin(\pi y)$ (note: the lecture notes write $e^{-\pi^2 t}$ in passing, evaluating $0.5702$ at the first step). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 2.12).</strong> Determine the stability condition for the Crank–Nicolson scheme
+\[
+u_m^{n+1} - u_m^n = \frac{c\lambda}{2}\delta_x^2\left(u_m^{n+1} + u_m^n\right)
+\]
+applied to $\frac{\partial u}{\partial t} = c\frac{\partial^2 u}{\partial x^2}$, where $c = a + ib$ is a complex constant.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Substituting $\epsilon_m^n = \xi^n e^{i\beta m h}$ gives
+\[
+\xi = \frac{1 - 2c\lambda\sin^2\!\frac{\beta h}{2}}{1 + 2c\lambda\sin^2\!\frac{\beta h}{2}}
+= \frac{\left(1 - 2a\lambda\sin^2\!\frac{\beta h}{2}\right) - i\left(2b\lambda\sin^2\!\frac{\beta h}{2}\right)}{\left(1 + 2a\lambda\sin^2\!\frac{\beta h}{2}\right) + i\left(2b\lambda\sin^2\!\frac{\beta h}{2}\right)}.
+\]
+Thus $|\xi|^2 \le 1$ holds if and only if
+\[
+\left(1 - 2a\lambda\sin^2\!\frac{\beta h}{2}\right)^2 + \left(2b\lambda\sin^2\!\frac{\beta h}{2}\right)^2
+\le \left(1 + 2a\lambda\sin^2\!\frac{\beta h}{2}\right)^2 + \left(2b\lambda\sin^2\!\frac{\beta h}{2}\right)^2,
+\]
+which simplifies to
+\[
+-4a\lambda\sin^2\!\frac{\beta h}{2} \le 4a\lambda\sin^2\!\frac{\beta h}{2}
+\iff 8a\lambda\sin^2\!\frac{\beta h}{2} \ge 0 \iff a = \operatorname{Re}(c) \ge 0.
+\]
+Hence the scheme is unconditionally stable whenever $\operatorname{Re}(c) \ge 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 2.13).</strong> Find the truncation error and stability condition of the difference scheme
+\[
+u_m^{n+1} - u_m^n + c\lambda h^2 u_m^n - \lambda\delta_x^2 u_m^n = 0
+\]
+for $\frac{\partial u}{\partial t} + cu = \frac{\partial^2 u}{\partial x^2}$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Expanding in Taylor series about $(x_m, t_n)$ gives $T_m^n = O(k^2, kh^2)$, so the scheme has order $O(k, h^2)$.
+Substituting $\epsilon_m^n = \xi^n e^{i\beta m h}$ gives
+\[
+\xi = 1 - c\lambda h^2 - 4\lambda\sin^2\!\frac{\beta h}{2},
+\]
+which requires $-1 \le 1 - c\lambda h^2 - 4\lambda\sin^2\!\frac{\beta h}{2} \le 1$ for stability. <span class="qed">□</span></div>
+        </section><section id="alternating-direction-implicit-adi-methods" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.7</span> <span class="sec-title">Alternating Direction Implicit (ADI) Methods</span><a class="sec-link" href="#alternating-direction-implicit-adi-methods" aria-label="Link to this section">#</a></h3>
+          <h4 class="note-h4">Peaceman–Rachford ADI Method</h4><p>
+For the 2D heat equation $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$, the Peaceman–Rachford ADI method splits each time step $t_n \to t_{n+1}$ into two half-steps:
+$$\begin{aligned}
+\left(1 - \frac{\lambda}{2}\delta_x^2\right) u_{lm}^{n+1/2} &amp;= \left(1 + \frac{\lambda}{2}\delta_y^2\right) u_{lm}^n, \\
+\left(1 - \frac{\lambda}{2}\delta_y^2\right) u_{lm}^{n+1} &amp;= \left(1 + \frac{\lambda}{2}\delta_x^2\right) u_{lm}^{n+1/2}.
+\end{aligned}$$
+Eliminating the intermediate value $u_{lm}^{n+1/2}$ (since $\delta_x^2$ and $\delta_y^2$ commute) gives the single-step form:
+\[
+\left(1 - \frac{\lambda}{2}\delta_x^2\right)\left(1 - \frac{\lambda}{2}\delta_y^2\right) u_{lm}^{n+1}
+= \left(1 + \frac{\lambda}{2}\delta_x^2\right)\left(1 + \frac{\lambda}{2}\delta_y^2\right) u_{lm}^n.
+\]
+Substituting $\epsilon_{lm}^n = \xi^n e^{i(\alpha lh + \beta mh)}$ gives the amplification factor:
+\[
+\xi = \frac{\left(1 - 2\lambda\sin^2\!\frac{\alpha h}{2}\right)\left(1 - 2\lambda\sin^2\!\frac{\beta h}{2}\right)}{\left(1 + 2\lambda\sin^2\!\frac{\alpha h}{2}\right)\left(1 + 2\lambda\sin^2\!\frac{\beta h}{2}\right)}.
+\]
+Since each factor has magnitude $\le 1$ for all $\lambda &gt; 0$, $|\xi| \le 1$ holds unconditionally.</p>
+<div class="thm-box"><strong>Example (Example 2.17 — Douglas–Rachford ADI Scheme).</strong> Show that the Douglas–Rachford scheme
+$$\begin{aligned}
+\left(1 - \frac{\lambda}{2}\delta_x^2\right) u_{lm}^{*\,n+1} &amp;= \left(1 + \frac{\lambda}{2}\delta_x^2\right) u_{lm}^n + \lambda\delta_y^2 u_{lm}^n, \\
+\left(1 - \frac{\lambda}{2}\delta_y^2\right) u_{lm}^{n+1} &amp;= u_{lm}^{*\,n+1} - \frac{\lambda}{2}\delta_y^2 u_{lm}^n,
+\end{aligned}$$
+is unconditionally stable.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Applying $\left(1 - \frac{\lambda}{2}\delta_x^2\right)$ to the second equation and substituting the first gives
+$$\begin{aligned}
+\left(1 - \frac{\lambda}{2}\delta_x^2\right)\left(1 - \frac{\lambda}{2}\delta_y^2\right) u_{lm}^{n+1}
+&amp;= \left(1 + \frac{\lambda}{2}\delta_x^2\right) u_{lm}^n + \lambda\delta_y^2 u_{lm}^n - \frac{\lambda}{2}\delta_y^2\left(1 - \frac{\lambda}{2}\delta_x^2\right) u_{lm}^n \\
+&amp;= \left(1 + \frac{\lambda}{2}\delta_x^2 + \frac{\lambda}{2}\delta_y^2 + \frac{\lambda^2}{4}\delta_x^2\delta_y^2\right) u_{lm}^n \\
+&amp;= \left(1 + \frac{\lambda}{2}\delta_x^2\right)\left(1 + \frac{\lambda}{2}\delta_y^2\right) u_{lm}^n.
+\end{aligned}$$
+This has the exact same amplification factor $\xi$ as the Peaceman–Rachford scheme, hence $|\xi| \le 1$ for all $\lambda &gt; 0$, proving unconditional stability. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 2.19).</strong> Consider $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + cu$. Determine the stability conditions for:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $u_{lm}^{n+1} = \left[1 + \lambda(\delta_x^2 + \delta_y^2) + c\lambda h^2\right] u_{lm}^n$,</li><li><strong>(ii)</strong> $\left[1 - c\lambda h^2 - \lambda(\delta_x^2 + \delta_y^2)\right] u_{lm}^{n+1} = u_{lm}^n$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> (i) For the explicit scheme, $\xi = 1 + c\lambda h^2 - 4\lambda(\sin^2\phi + \sin^2\psi)$. When $c &lt; 0$, $\xi \le 1$ always holds, and $\xi \ge -1$ requires
+\[
+-c\lambda h^2 + 8\lambda \le 2 \iff 0 &lt; \lambda \le \frac{1}{4 - \frac{ch^2}{2}} \qquad (c &lt; 0).
+\]
+(ii) For the implicit scheme,
+\[
+\xi = \frac{1}{1 - c\lambda h^2 + 4\lambda(\sin^2\phi + \sin^2\psi)}.
+\]
+When $c \le 0$, the denominator is $\ge 1$ for all $\lambda &gt; 0$, so $0 &lt; \xi \le 1$, proving unconditional stability for $c \le 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 2.20).</strong> Solve $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ on $0 &lt; x, y &lt; 1$ with $u(x,y,0) = \sin(2\pi x)\sin(2\pi y)$ and $u = 0$ on the boundary, using the Peaceman–Rachford ADI method with $h = \frac{1}{3}$ and $\lambda = 1$ for one time step.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> At $n = 0$, the interior values at $(x_l, y_m)$ ($l,m \in \{1,2\}$) are:
+\[
+u_{11}^0 = \sin\frac{2\pi}{3}\sin\frac{2\pi}{3} = \frac{3}{4}, \quad
+u_{21}^0 = -\frac{3}{4}, \quad
+u_{12}^0 = -\frac{3}{4}, \quad
+u_{22}^0 = \frac{3}{4}.
+\]
+<strong>First half-step:</strong> With $\lambda = 1$,
+\[
+-\frac{1}{2}u_{l-1,m}^{1/2} + 2u_{l,m}^{1/2} - \frac{1}{2}u_{l+1,m}^{1/2} = \frac{1}{2}u_{l,m-1}^0 + \frac{1}{2}u_{l,m+1}^0.
+\]
+For $m = 1$:
+$$\begin{aligned}
+l = 1: &amp;\quad 4u_{11}^{1/2} - u_{21}^{1/2} = u_{10}^0 + u_{12}^0 = -\frac{3}{4}, \\
+l = 2: &amp;\quad -u_{11}^{1/2} + 4u_{21}^{1/2} = u_{20}^0 + u_{22}^0 = \frac{3}{4}.
+\end{aligned}$$
+Solving gives $u_{11}^{1/2} = -\frac{3}{20}$ and $u_{21}^{1/2} = \frac{3}{20}$. Similarly, for $m = 2$, $u_{12}^{1/2} = \frac{3}{20}$ and $u_{22}^{1/2} = -\frac{3}{20}$.
+
+<strong>Second half-step:</strong>
+\[
+-\frac{1}{2}u_{l,m-1}^1 + 2u_{l,m}^1 - \frac{1}{2}u_{l,m+1}^1 = \frac{1}{2}u_{l-1,m}^{1/2} + \frac{1}{2}u_{l+1,m}^{1/2}.
+\]
+For $l = 1$:
+$$\begin{aligned}
+m = 1: &amp;\quad 4u_{11}^1 - u_{12}^1 = u_{01}^{1/2} + u_{21}^{1/2} = \frac{3}{20}, \\
+m = 2: &amp;\quad -u_{11}^1 + 4u_{12}^1 = u_{02}^{1/2} + u_{22}^{1/2} = -\frac{3}{20}.
+\end{aligned}$$
+Solving gives $u_{11}^1 = \frac{3}{100}$ and $u_{12}^1 = -\frac{3}{100}$. By symmetry, for $l = 2$, $u_{21}^1 = -\frac{3}{100}$ and $u_{22}^1 = \frac{3}{100}$. <span class="qed">□</span></div>
+        </section><section id="variable-coefficient-2d-heat-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.8</span> <span class="sec-title">Variable-Coefficient 2D Heat Equation</span><a class="sec-link" href="#variable-coefficient-2d-heat-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider $\frac{\partial u}{\partial t} = a(x,y)\frac{\partial^2 u}{\partial x^2} + b(x,y)\frac{\partial^2 u}{\partial y^2}$ with $a(x,y) &gt; 0$, $b(x,y) &gt; 0$.
+The ADI scheme is
+\[
+\left(1 - \frac{\lambda}{2}a_{lm}\delta_x^2\right)\left(1 - \frac{\lambda}{2}b_{lm}\delta_y^2\right) u_{lm}^{n+1}
+= \left(1 + \frac{\lambda}{2}a_{lm}\delta_x^2\right)\left(1 + \frac{\lambda}{2}b_{lm}\delta_y^2\right) u_{lm}^n.
+\]
+Taylor expansion shows the local truncation error is $T_{lm}^n = O(k^3, kh^2)$, giving order $O(k^2, h^2)$.
+Freezing the coefficients locally for von Neumann stability analysis yields
+\[
+\xi = \frac{\left(1 - 2\lambda a_{lm}\sin^2\phi_1\right)\left(1 - 2\lambda b_{lm}\sin^2\phi_2\right)}{\left(1 + 2\lambda a_{lm}\sin^2\phi_1\right)\left(1 + 2\lambda b_{lm}\sin^2\phi_2\right)},
+\]
+where $\phi_1 = \frac{\alpha h}{2}$, $\phi_2 = \frac{\beta h}{2}$. Since $a_{lm}, b_{lm}, \lambda &gt; 0$, $|\xi| \le 1$ unconditionally.</p>
+        </section><section id="hyperbolic-partial-differential-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Hyperbolic Partial Differential Equations</span><a class="sec-link" href="#hyperbolic-partial-differential-equations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="first-order-hyperbolic-equation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">First-Order Hyperbolic Equation</span><a class="sec-link" href="#first-order-hyperbolic-equation" aria-label="Link to this section">#</a></h3>
+          <p>Consider the first-order linear advection (hyperbolic) equation
+\[
+\frac{\partial u}{\partial t} + \frac{\partial u}{\partial x} = 0, \qquad r = \frac{k}{h}.
+\]
+We analyze the standard finite difference schemes, their truncation errors, and their von Neumann stability conditions (with $\theta = \frac{\beta h}{2}$):</p>
+<ol class="note-list"><li><strong>Forward-Time Forward-Space (FTFS):</strong>
+  \[
+  u_m^{n+1} = (1+r)u_m^n - r u_{m+1}^n.
+  \]
+  Truncation error: $O(k^2, kh)$ (order $O(k, h)$).
+  Amplification factor: $\xi = 1 + r - r e^{i\beta h} = 1 + 2r\sin^2\theta - i r\sin\beta h$, so
+  \[
+  |\xi|^2 = 1 + 4r(1+r)\sin^2\!\frac{\beta h}{2} \ge 1.
+  \]
+  Hence FTFS is <strong>always unstable</strong> for $r &gt; 0$.</li><li><strong>Forward-Time Backward-Space (FTBS / Upwind):</strong>
+  \[
+  u_m^{n+1} = u_m^n - r(u_m^n - u_{m-1}^n).
+  \]
+  Truncation error: order $O(k, h)$.
+  Amplification factor: $\xi = 1 - r(1 - e^{-i\beta h}) = 1 - 2r\sin^2\theta - i r\sin\beta h$, so
+  \[
+  |\xi|^2 = 1 - 4r(1-r)\sin^2\!\frac{\beta h}{2}.
+  \]
+  Thus $|\xi| \le 1 \iff 4r(1-r) \ge 0 \iff 0 &lt; r \le 1$.</li><li><strong>Lax–Wendroff Scheme:</strong>
+  Using $u(x_m, t_n + k) = u_m^n + k u_t + \frac{k^2}{2}u_{tt} + O(k^3)$ and $u_t = -u_x$, $u_{tt} = u_{xx}$:
+  \[
+  u_m^{n+1} = u_m^n - \frac{r}{2}\left(u_{m+1}^n - u_{m-1}^n\right) + \frac{r^2}{2}\left(u_{m+1}^n - 2u_m^n + u_{m-1}^n\right).
+  \]
+  Order: $O(k^2, h^2)$.
+  Amplification factor: $\xi = 1 - 2r^2\sin^2\theta - i r\sin\beta h$, giving
+  \[
+  |\xi|^2 = 1 - 4r^2(1-r^2)\sin^4\theta \le 1 \iff 0 &lt; r \le 1.
+  \]</li><li><strong>Diffusion (Lax–Friedrichs) Scheme:</strong>
+  \[
+  u_m^{n+1} = \frac{1}{2}\left(u_{m-1}^n + u_{m+1}^n\right) + \frac{r}{2}\left(u_{m-1}^n - u_{m+1}^n\right).
+  \]
+  Amplification factor: $\xi = \cos(\beta h) - i r\sin(\beta h)$, so $|\xi|^2 = \cos^2(\beta h) + r^2\sin^2(\beta h) \le 1 \iff 0 &lt; r \le 1$.
+  Truncation error: $O(k^2, h^2)$ if $k \neq h$, and $O(k^3, kh^2)$ if $k = h$.</li><li><strong>Leap-Frog (CTCS) Scheme:</strong>
+  \[
+  u_m^{n+1} = u_m^{n-1} - r\left(u_{m+1}^n - u_{m-1}^n\right).
+  \]
+  Characteristic equation: $\xi^2 + 2ir\sin(\beta h)\xi - 1 = 0$, giving
+  \[
+  \xi_{1,2} = -ir\sin(\beta h) \pm \sqrt{1 - r^2\sin^2(\beta h)}.
+  \]
+  For $0 &lt; r \le 1$, the radicand is non-negative and $|\xi_{1,2}|^2 = r^2\sin^2(\beta h) + 1 - r^2\sin^2(\beta h) = 1$, so the scheme is stable for $0 &lt; r \le 1$.</li><li><strong>Wendroff Implicit Formula:</strong>
+  \[
+  u_{m+1}^{n+1} = u_m^n + \frac{1-r}{1+r}\left(u_{m+1}^n - u_m^{n+1}\right).
+  \]
+  Substituting $\epsilon_m^n = \xi^n e^{i\beta mh}$ and simplifying via $e^{i\beta h} - 1 = 2i\sin\theta\,e^{i\theta}$ and $e^{i\beta h} + 1 = 2\cos\theta\,e^{i\theta}$ yields
+  \[
+  \xi = \frac{1 - ir\tan\theta}{1 + ir\tan\theta} \implies |\xi| = 1.
+  \]
+  Hence Wendroff's implicit scheme is <strong>unconditionally stable</strong>.</li></ol>
+<div class="thm-box"><strong>Example (Example 3.13).</strong> Investigate the stability of the three-level scheme
+\[
+u_m^{n+1} = (1 + d\delta_x^2)u_m^{n-1} + r\delta_{2x}\left(1 + \frac{b}{2}\delta_x^2\right)u_m^n.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Substituting $\epsilon_m^n = \xi^n e^{i\beta mh}$ with $\delta_x^2 \to -4\sin^2\theta$ and $\delta_{2x} \to 2i\sin(\beta h)$ yields a quadratic equation in $\xi$:
+\[
+\xi^2 - 2ir\sin(\beta h)(1 - 2b\sin^2\theta)\xi - (1 - 4d\sin^2\theta) = 0.
+\]
+The product of roots satisfies $|\xi_1\xi_2| = |1 - 4d\sin^2\theta| \le 1$, which requires $0 &lt; 1 - 4d\sin^2\theta \le 1$ (along with the discriminant condition ensuring both roots lie within the unit circle). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 3.3).</strong> Solve $\frac{\partial u}{\partial t} + \frac{\partial u}{\partial x} = 0$ with the hat initial condition on $[0, 2]$:
+\[
+u(x,0) = \begin{cases} x, &amp; 0 \le x \le 1, \\ 2-x, &amp; 1 \le x \le 2, \\ 0, &amp; \text{otherwise}, \end{cases}
+\]
+using the Lax–Wendroff method with $h = \frac{1}{2}$ and $r = \frac{1}{2}$ for two time steps.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> With $r = \frac{1}{2}$, the Lax–Wendroff scheme becomes
+\[
+u_m^{n+1} = (1-r^2)u_m^n + \frac{r(r-1)}{2}u_{m+1}^n + \frac{r(r+1)}{2}u_{m-1}^n
+= \frac{3}{4}u_m^n - \frac{1}{8}u_{m+1}^n + \frac{3}{8}u_{m-1}^n.
+\]
+Computing Level 1 ($n=1$) and Level 2 ($n=2$):
+
+
+
+
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x_m$</th><th>$-\frac{1}{2}$</th><th>$0$</th><th>$\frac{1}{2}$</th><th>$1$</th><th>$\frac{3}{2}$</th><th>$2$</th><th>$\frac{5}{2}$</th><th>$3$</th></tr><tr><td>$u_m^0$</td><td>$0$</td><td>$0$</td><td>$\frac{1}{2}$</td><td>$1$</td><td>$\frac{1}{2}$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr><tr><td>$u_m^1$</td><td>$0$</td><td>$-\frac{1}{16}$</td><td>$\frac{1}{4}$</td><td>$\frac{7}{8}$</td><td>$\frac{3}{4}$</td><td>$\frac{3}{16}$</td><td>$0$</td><td>$0$</td></tr><tr><td>$u_m^2$</td><td>$\frac{1}{128}$</td><td>$-\frac{5}{64}$</td><td>$\frac{7}{128}$</td><td>$\frac{21}{32}$</td><td>$\frac{111}{128}$</td><td>$\frac{27}{64}$</td><td>$\frac{9}{128}$</td><td>$0$</td></tr></table></div> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 3.12).</strong> Solve $\frac{\partial u}{\partial t} + \frac{\partial u}{\partial x} = 0$ with the hat initial condition on $[0, 4]$:
+\[
+u(x,0) = \begin{cases} \frac{x}{2}, &amp; 0 \le x \le 2, \\ 2 - \frac{x}{2}, &amp; 2 \le x \le 4, \\ 0, &amp; \text{otherwise}, \end{cases}
+\]
+with $h = 0.5$ and $r = 0.5$, using (i) Lax–Wendroff for 2 levels, and (ii) Leap-Frog at level 2 starting from the Lax–Wendroff level 1 values.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> (i) Using $u_m^{n+1} = \frac{3}{4}u_m^n - \frac{1}{8}u_{m+1}^n + \frac{3}{8}u_{m-1}^n$, we compute Levels 1 and 2 across $x_m = -\frac{1}{2}$ to $5$.
+(ii) Applying the Leap-Frog formula $u_m^2 = u_m^0 - \frac{1}{2}(u_{m+1}^1 - u_{m-1}^1)$ using the Lax–Wendroff level 1 values gives:
+\[
+u_{-2}^2 = 0, \quad u_{-1}^2 = \frac{1}{64}, \quad u_0^2 = -\frac{1}{16}, \quad u_1^2 = \frac{3}{64}, \quad u_2^2 = \frac{1}{4}, \quad u_3^2 = \frac{15}{32}, \quad u_4^2 = \frac{7}{8}.
+\] <span class="qed">□</span></div>
+        </section><section id="second-order-hyperbolic-pdes-damped-wave-and-2d-wave-equations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Second-Order Hyperbolic PDEs: Damped Wave and 2D Wave Equations</span><a class="sec-link" href="#second-order-hyperbolic-pdes-damped-wave-and-2d-wave-equations" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Example 3.7 — Date: 11.12.2020).</strong> Consider the damped wave equation
+\[
+\frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 u}{\partial x^2} - 2c\frac{\partial u}{\partial t}, \qquad 0 &lt; x &lt; 1,\; c &gt; 0.
+\]
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> Show that the explicit scheme $\delta_t^2 u_m^n = r^2\delta_x^2 u_m^n - crh\delta_{2t}u_m^n$ is stable for $0 &lt; r \le 1$, $c &gt; 0$.</li><li><strong>(ii)</strong> Show that the implicit scheme $\delta_t^2 u_m^n = r^2(1 + \tau\delta_t^2)\delta_x^2 u_m^n - crh\delta_{2t}u_m^n$ has order $O(k^2, h^2)$ for arbitrary $\tau$, is unconditionally stable for $\tau \ge \frac{1}{4}$, $c &gt; 0$, and is conditionally stable for $\tau &lt; \frac{1}{4}$, $c &gt; 0$ when $r^2 &lt; \frac{1}{1 - 4\tau}$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> (i) Substituting $\epsilon_m^n = \xi^n e^{i\beta mh}$ into the explicit scheme ($\delta_t^2 \to \xi - 2 + \xi^{-1}$, $\delta_{2t} \to \xi - \xi^{-1}$, $\delta_x^2 \to -4\sin^2\theta$) yields
+\[
+(1 + crh)\xi^2 - 2\left(1 - 2r^2\sin^2\theta\right)\xi + (1 - crh) = 0.
+\]
+Applying the bilinear transformation $\xi = \frac{1+z}{1-z}$ gives $a_0 z^2 + a_1 z + a_2 = 0$ with
+\[
+a_0 = 4\left(1 - r^2\sin^2\theta\right), \qquad a_1 = 4crh &gt; 0, \qquad a_2 = 4r^2\sin^2\theta \ge 0.
+\]
+For $a_0 \ge 0$ for all $\theta$, we require $1 - r^2 \ge 0 \iff 0 &lt; r \le 1$.
+
+(ii) Expanding in Taylor series confirms truncation error $O(k^4, k^2 h^2)$, i.e., order $O(k^2, h^2)$ for any $\tau$.
+For stability, substituting $\epsilon_m^n = \xi^n e^{i\beta mh}$ gives
+\[
+\left(1 + 4\tau r^2\sin^2\theta + crh\right)\xi^2 - 2\left(1 - 2(1-2\tau)r^2\sin^2\theta\right)\xi + \left(1 + 4\tau r^2\sin^2\theta - crh\right) = 0.
+\]
+Under $\xi = \frac{1+z}{1-z}$, the transformed coefficients are
+\[
+a_0 = 4\left[1 - (1-4\tau)r^2\sin^2\theta\right], \qquad a_1 = 4crh &gt; 0, \qquad a_2 = 4r^2\sin^2\theta \ge 0.
+\]
+If $\tau \ge \frac{1}{4}$, then $1 - 4\tau \le 0$ so $a_0 &gt; 0$ for all $r &gt; 0$ (unconditionally stable). If $\tau &lt; \frac{1}{4}$, $a_0 &gt; 0$ holds for all $\theta$ iff $(1-4\tau)r^2 &lt; 1 \iff r^2 &lt; \frac{1}{1-4\tau}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Example 3.8 — Date: 18.12.2020).</strong> Consider the two-dimensional wave equation $\frac{\partial^2 u}{\partial t^2} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ and the factored implicit scheme
+\[
+\left[1 + (\sigma - \tau r^2)\delta_x^2\right]\left[1 + (\sigma - \tau r^2)\delta_y^2\right]\delta_t^2 u_{lm}^n
+= r^2\left(\delta_x^2 + \delta_y^2 + 2\sigma\delta_x^2\delta_y^2\right) u_{lm}^n.
+\]
+Determine its order of accuracy and stability conditions.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <strong>Order of Accuracy.</strong> Expanding in Taylor series about $(x_l, y_m, t_n)$:
+
+
+<ol class="note-list"><li>For arbitrary $\tau, \sigma$, the scheme is of order $O(k^2, h^2)$.</li><li>For $\sigma = \frac{1}{12}$ and arbitrary $\tau$, the $h^2$ spatial error cancels, giving order $O(k^2, h^4)$.</li><li>For $\sigma = \tau = \frac{1}{12}$, the $k^2$ temporal error also cancels, giving order $O(k^4, k^2 h^2, h^4)$.</li></ol>
+
+
+
+<strong>Stability.</strong> Let $s_1 = \sin^2\frac{\alpha h}{2}$ and $s_2 = \sin^2\frac{\beta h}{2}$. Substituting $\epsilon_{lm}^n = \xi^n e^{i(\alpha lh + \beta mh)}$ gives $\xi^2 - 2B\xi + 1 = 0$, where stability requires $|B| \le 1$. Simplifying $|B| \le 1$ yields the two conditions
+\[
+\sigma \le \frac{1}{4}, \qquad (8\tau - 1)r^4 + \left[(1-4\sigma) - (1-4\tau)r^2\right]^2 \ge 0.
+\]
+In particular, the scheme is <strong>unconditionally stable</strong> whenever $\tau \ge \frac{1}{8}$ and $\sigma \le \frac{1}{4}$. <span class="qed">□</span></div>
+        </section><section id="elliptic-partial-differential-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Elliptic Partial Differential Equations</span><a class="sec-link" href="#elliptic-partial-differential-equations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="general-elliptic-pde-and-irregular-boundaries" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">General Elliptic PDE and Irregular Boundaries</span><a class="sec-link" href="#general-elliptic-pde-and-irregular-boundaries" aria-label="Link to this section">#</a></h3>
+          <p>Consider the general second-order linear elliptic PDE
+\[
+Lu \equiv A\frac{\partial^2 u}{\partial x^2} + C\frac{\partial^2 u}{\partial y^2} + D\frac{\partial u}{\partial x} + E\frac{\partial u}{\partial y} + F u = G(x,y), \qquad A, C &gt; 0.
+\]
+On a uniform grid with spacing $h$, replacing derivatives by central differences yields the standard 5-point discretization at $(x_i, y_j)$.</p>
+<h4 class="note-h4">Irregular Boundary Stencil (Date: 19.12.2020)</h4><p>
+Near a curved boundary $\partial R$, let an interior node $P_0(x_i, y_j)$ have neighbors $P_1, P_2, P_3, P_4$ at unequal distances $h_1, h_2, h_3, h_4$ (with $0 &lt; h_k \le h$).</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig4.svg" alt="Figure 4 in Computational Fluid Dynamics I" width="197" height="179" loading="lazy" decoding="async"></figure><p>Using Taylor expansions at $P_1, P_3$ along $x$ and $P_2, P_4$ along $y$:
+$$\begin{aligned}
+\left.\frac{\partial^2 u}{\partial x^2}\right|_{P_0} &amp;= \frac{2}{h_1 + h_3}\left(\frac{u_1 - u_0}{h_1} + \frac{u_3 - u_0}{h_3}\right) + O(h), \\
+\left.\frac{\partial^2 u}{\partial y^2}\right|_{P_0} &amp;= \frac{2}{h_2 + h_4}\left(\frac{u_2 - u_0}{h_2} + \frac{u_4 - u_0}{h_4}\right) + O(h).
+\end{aligned}$$
+Hence the Laplace operator at $P_0$ is discretized as $\alpha_1 u_1 + \alpha_2 u_2 + \alpha_3 u_3 + \alpha_4 u_4 - \alpha_0 u_0 = 0$, where
+\[
+\alpha_1 = \frac{2}{h_1(h_1+h_3)}, \quad
+\alpha_2 = \frac{2}{h_2(h_2+h_4)}, \quad
+\alpha_3 = \frac{2}{h_3(h_1+h_3)}, \quad
+\alpha_4 = \frac{2}{h_4(h_2+h_4)}, \quad
+\alpha_0 = \frac{2}{h_1 h_3} + \frac{2}{h_2 h_4}.
+\]</p>
+        </section><section id="fourth-order-9-point-scheme-for-poisson-s-equation-date-21-12-2020" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Fourth-Order 9-Point Scheme for Poisson's Equation (Date: 21.12.2020)</span><a class="sec-link" href="#fourth-order-9-point-scheme-for-poisson-s-equation-date-21-12-2020" aria-label="Link to this section">#</a></h3>
+          <p>For Poisson's equation $\nabla^2 u = u_{xx} + u_{yy} = G(x,y)$ (or Laplace's equation when $G \equiv 0$), define the 5-point and diagonal neighbor sums:
+$$\begin{aligned}
+S_1 &amp;= u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1}, \\
+S_2 &amp;= u_{i+1,j+1} + u_{i+1,j-1} + u_{i-1,j+1} + u_{i-1,j-1}.
+\end{aligned}$$</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig5.svg" alt="Figure 5 in Computational Fluid Dynamics I" width="143" height="146" loading="lazy" decoding="async"></figure><p>Combining the standard and diagonal 5-point operators to eliminate the $O(h^2)$ error term yields the fourth-order 9-point formula:
+\[
+\frac{4S_1 + S_2 - 20u_{ij}}{6h^2} = G_{ij} + \frac{h^2}{12}\nabla^2 G_{ij}.
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Solve $\nabla^2 u = 0$ inside the triangle with vertices $(0,0)$, $(7,0)$, and $(0,7)$, subject to $u = x - y$ on the boundary, using $h = 2.0$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> With $h = 2$, the three interior grid points are $P_1(2,2)$, $P_2(4,2)$, and $P_3(2,4)$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig6.svg" alt="Figure 6 in Computational Fluid Dynamics I" width="222" height="197" loading="lazy" decoding="async"></figure>At $P_1(2,2)$, all four legs have length $h = 2$, while $P_2(4,2)$ and $P_3(2,4)$ have irregular boundary legs of length $1$ toward the hypotenuse $x + y = 7$ (at $(5,2)$ where $u=3$, $(4,3)$ where $u=1$, $(3,4)$ where $u=-1$, and $(2,5)$ where $u=-3$). Applying the standard 5-point formula at $P_1$ and the irregular stencil at $P_2, P_3$ yields
+\[
+u_1 = 0, \qquad u_2 = 2, \qquad u_3 = -2.
+\] <span class="qed">□</span></div>
+        </section><section id="normal-derivative-approximation-on-a-curved-boundary-date-26-12-2020" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Normal Derivative Approximation on a Curved Boundary (Date: 26.12.2020)</span><a class="sec-link" href="#normal-derivative-approximation-on-a-curved-boundary-date-26-12-2020" aria-label="Link to this section">#</a></h3>
+          <p>To approximate the outward normal derivative $\left.\frac{\partial u}{\partial n}\right|_P$ at a boundary point $P \in \partial R$, extend the inward normal from $P$ until it intersects a mesh line connecting interior nodes $Q$ and $R$ at a point $S$. Let $PS = d_1$, $QS = d_2$, and $SR = d_3$.</p>
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig7.svg" alt="Figure 7 in Computational Fluid Dynamics I" width="140" height="136" loading="lazy" decoding="async"></figure><p>By linear interpolation along $QR$, $u_S = \frac{d_3 u_Q + d_2 u_R}{d_2 + d_3}$. Therefore,
+\[
+\left.\frac{\partial u}{\partial n}\right|_P \approx \frac{u_P - u_S}{d_1}
+= \frac{u_P}{d_1} - \frac{d_3 u_Q + d_2 u_R}{d_1(d_2 + d_3)} + O(d_1).
+\]</p>
+<div class="thm-box"><strong>Example.</strong> Solve the mixed boundary value problem $\nabla^2 u = 0$ on the unit square $[0,1]^2$ with $h = k = \frac{1}{3}$ (Dirichlet condition on three sides and Neumann condition on one side).</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig8.svg" alt="Figure 8 in Computational Fluid Dynamics I" width="155" height="137" loading="lazy" decoding="async"></figure>Applying the 5-point Laplace difference equation at the interior nodes and the central difference approximation to the Neumann boundary condition on the right boundary yields the 6-equation linear system whose solution is
+\[
+u_1 = -\frac{1}{3}, \quad u_2 = \frac{1}{3}, \quad u_3 = 1, \quad u_4 = -\frac{2}{3}, \quad u_5 = 0, \quad u_6 = \frac{2}{3}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Solve the mixed BVP $\nabla^2 u = 0$ on the quarter-disk $x^2 + y^2 \le 1$, $x, y \ge 0$, subject to $u = 0$ on the axes ($x = 0$ and $y = 0$) and $\frac{\partial u}{\partial n} = x - y$ on the circular arc $x^2 + y^2 = 1$, using $h = \frac{1}{2}$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig9.svg" alt="Figure 9 in Computational Fluid Dynamics I" width="152" height="108" loading="lazy" decoding="async"></figure>Applying the irregular 5-point stencil at $P_1(\frac{1}{2}, \frac{1}{2})$ and the normal derivative formula at $P_2(\frac{\sqrt{3}}{2}, \frac{1}{2})$ and $P_3(\frac{1}{2}, \frac{\sqrt{3}}{2})$ yields
+\[
+u_1 = 0, \qquad u_2 = -u_3 = \frac{\sqrt{3}(2 - \sqrt{3})}{3}.
+\] <span class="qed">□</span></div>
+        </section><section id="worked-poisson-problems-5-point-vs-9-point-schemes-and-richardson-extrapolation" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.4</span> <span class="sec-title">Worked Poisson Problems: 5-Point vs. 9-Point Schemes and Richardson Extrapolation</span><a class="sec-link" href="#worked-poisson-problems-5-point-vs-9-point-schemes-and-richardson-extrapolation" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example (Date: 28.12.2020).</strong> Solve $\nabla^2 u = 4$ on the square $|x| \le 1$, $|y| \le 1$ with $u = 0$ on the boundary, using $h = \frac{1}{2}$ by both the 5-point and 9-point formulas.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> By eight-fold symmetry of the square and constant right-hand side $G = 4$, there are only three distinct unknown values: $a = u(0,0)$, $b = u(\pm\frac{1}{2}, 0) = u(0, \pm\frac{1}{2})$, and $c = u(\pm\frac{1}{2}, \pm\frac{1}{2})$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig10.svg" alt="Figure 10 in Computational Fluid Dynamics I" width="165" height="165" loading="lazy" decoding="async"></figure><strong>(i) 5-Point Formula:</strong> $u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{ij} = 4h^2 = 1$:
+$$\begin{aligned}
+\text{At } a: &amp;\quad 4b - 4a = 1, \\
+\text{At } b: &amp;\quad a + 2c - 4b = 1, \\
+\text{At } c: &amp;\quad 2b - 4c = 1.
+\end{aligned}$$
+Solving gives
+\[
+a = -\frac{9}{8}, \qquad b = -\frac{7}{8}, \qquad c = -\frac{11}{16}.
+\]
+
+<strong>(ii) 9-Point Formula:</strong> Since $\nabla^2 G = 0$, $4S_1 + S_2 - 20u_{ij} = 6h^2 G = 6$:
+$$\begin{aligned}
+\text{At } a: &amp;\quad 16b + 4c - 20a = 6, \\
+\text{At } b: &amp;\quad 4(a + 2c) + 2b - 20b = 6, \\
+\text{At } c: &amp;\quad 4(2b) + a - 20c = 6.
+\end{aligned}$$
+Solving yields
+\[
+a = -\frac{636}{539}, \qquad b = -\frac{495}{539}, \qquad c = -\frac{783}{1078}.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Solve $\nabla^2 u = x^2 - 1$ on $|x| \le 1$, $|y| \le 1$ with $u = 0$ on the boundary, using $h = \frac{1}{2}$ by both the 5-point and 9-point formulas.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> By symmetry in $x$ and $y$ (since $G(x,y) = x^2 - 1$ depends only on $x^2$), the distinct interior unknowns are $a = u(0,0)$, $b = u(\pm\frac{1}{2}, 0)$, $d = u(0, \pm\frac{1}{2})$, and $c = u(\pm\frac{1}{2}, \pm\frac{1}{2})$.
+
+<strong>(i) 5-Point Formula:</strong> Solving the 4-equation linear system gives
+\[
+a = \frac{1}{4}, \qquad b = \frac{23}{128}, \qquad c = \frac{9}{64}, \qquad d = \frac{25}{128}.
+\]
+
+<strong>(ii) 9-Point Formula:</strong> Here $\nabla^2 G = 2$, so the right-hand side is $6h^2\left(G_{ij} + \frac{h^2}{12}\cdot 2\right) = \frac{3}{2}\left(x_i^2 - 1 + \frac{1}{24}\right)$. Solving yields
+\[
+a = 0.25, \qquad b = 0.178977, \qquad c = 0.140625, \qquad d = 0.196093.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Solve $\nabla^2 u = 1$ on $[-1, 1]^2$ with $u = 0$ on the boundary using the 5-point formula with $h = 1$ and $h = \frac{1}{2}$, and apply Richardson extrapolation to improve $u(0,0)$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <strong>For $h = 1$:</strong> The single interior node is $(0,0)$, giving $-4a = 1 \implies u^{(1)}(0,0) = a = -\frac{1}{4}$.
+
+<strong>For $h = \frac{1}{2}$:</strong> By scaling the $\nabla^2 u = 4$ solution by $\frac{1}{4}$:
+\[
+a = -\frac{9}{32}, \qquad b = -\frac{7}{32}, \qquad c = -\frac{11}{64}.
+\]
+<strong>Richardson Extrapolation:</strong> Since the 5-point formula has $O(h^2)$ error,
+\[
+u_{\text{extrap}}(0,0) = \frac{4 u^{(1/2)}(0,0) - u^{(1)}(0,0)}{3}
+= \frac{4\left(-\frac{9}{32}\right) - \left(-\frac{1}{4}\right)}{3} = -\frac{7}{24},
+\]
+which is $O(h^4)$ accurate. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Date: 2.1.2021).</strong> Solve $\nabla^2 u = 16$ on the square of side $2$ ($[-1,1]^2$) with $u = 0$ on the boundary for $h = 1$ and $h = \frac{1}{2}$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <strong>For $h = 1$:</strong> $-4a = 16 \implies a = -4$.
+
+<strong>For $h = \frac{1}{2}$:</strong> Scaling the $\nabla^2 u = 4$ solution by $4$ gives
+\[
+a = -\frac{9}{2}, \qquad b = -\frac{7}{2}, \qquad c = -\frac{11}{4}.
+\]
+<em>(Note: The lecture notes also state the problem $u_{xx} + 2u_{yy} = -1$ on $[-1,1]^2$ with $u = 0$ on the boundary immediately afterward, with the solution left unfinished.)</em> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Set up the finite difference equation at the interior node $A(\frac{1}{2}, \frac{1}{2})$ for the mixed BVP $\nabla^2 u = 0$ on the quarter-disk $x^2 + y^2 \le 1$, $x, y \ge 0$, with $u = 0$ on $x = 0$, $u = \frac{x^3}{3}$ on $y = 0$, and $\frac{\partial u}{\partial n} = x^3 - 3xy^2$ on $x^2 + y^2 = 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig11.svg" alt="Figure 11 in Computational Fluid Dynamics I" width="141" height="119" loading="lazy" decoding="async"></figure>At $A(\frac{1}{2}, \frac{1}{2})$, the four leg lengths are $h_1 = h_2 = \frac{\sqrt{3}-1}{2}$ and $h_3 = h_4 = \frac{1}{2}$, with $u(\frac{1}{2}, 0) = \frac{1}{24}$ and $u(0, \frac{1}{2}) = 0$. Applying the irregular 5-point Laplace stencil at $A$ gives
+\[
+-2\sqrt{3}\,u_1 + u_2 + u_3 = -\frac{\sqrt{3}-1}{24}.
+\]
+<em>(The handwritten notes conclude at this equation.)</em> <span class="qed">□</span></div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

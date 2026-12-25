@@ -1,0 +1,1141 @@
+<section id="motivation-diophantine-equations-and-product-of-ideals" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Motivation: Diophantine Equations and Product of Ideals</span><a class="sec-link" href="#motivation-diophantine-equations-and-product-of-ideals" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-abstract"><strong>Summary.</strong> 
+  These notes are a complete, page-by-page transcription of the Visva-Bharati University M.Sc. Algebraic Number Theory Special Paper handwritten lecture notes by JC Sir (109 pages, dated 20 August 2025 through 11 December 2025). Obvious handwritten clerical slips have been silently normalized or noted briefly in inline remarks for mathematical precision.
+</div><p> <em>(Source pp. 1–3)</em></p>
+<p>Consider the Diophantine equation
+\[
+x^2 - y^2 = 2, \qquad x, y \in \mathbb{Z}.
+\]
+Factoring gives $(x+y)(x-y) = 2$. (No integer solutions exist, since $x+y$ and $x-y$ have the same parity, so their product cannot be congruent to $2 \pmod{4}$.)</p>
+<p>Now consider the classical Diophantine equation
+\[
+x^3 = y^2 + 2, \qquad x, y \in \mathbb{Z}.
+\]</p>
+<div class="thm-box"><strong>Remark.</strong> On p. 1 the handwritten draft initially writes $(y+\sqrt{-2})(y+\sqrt{-2})=x^3$ and strikes it out as a “wrong approach”; the correct factorization in $\mathbb{Z}[\sqrt{-2}]$ is $(y+\sqrt{-2})(y-\sqrt{-2}) = x^3$.</div>
+<div class="thm-box thm-observation"><strong>Observation.</strong> 
+<ol class="note-list"><li>$\gcd(x,y) = 1$.
+
+<em>Proof.</em> If $\gcd(x,y) &gt; 1$, then there exists a prime number $p$ such that $p \mid x$ and $p \mid y$. This implies $p^2 \mid x^3$ and $p^2 \mid y^2$, hence $p^2 \mid (x^3 - y^2) = 2$, a contradiction.</li><li>Both $x$ and $y$ are odd.
+
+<em>Proof.</em> If $x$ is even, then $2 \mid x$ and thus $4 \mid x^3$. Also $y^2 = x^3 - 2$ is again even. This implies $2 \mid y^2 \implies 2 \mid y \implies 4 \mid y^2$. Consequently, $4 \mid (x^3 - y^2) = 2$, a contradiction. Therefore $x$ is odd, and hence $y$ is also odd.</li></ol>
+</div>
+<p>Now,
+\[
+(y - \sqrt{-2})(y + \sqrt{-2}) = x^3
+\]
+is an equation in $\mathbb{Z}[\sqrt{-2}]$, which is a UFD. Recall that in a UFD, if $ab = c^3$ with $a,b$ coprime ($\gcd(a,b)=1$), then $a$ and $b$ are cubes up to units (here the only units of $\mathbb{Z}[\sqrt{-2}]$ are $\pm 1$, which are themselves cubes: $(\pm 1)^3 = \pm 1$).</p>
+<p> 
+ <strong>Claim:</strong> $y - \sqrt{-2}$ and $y + \sqrt{-2}$ are relatively prime in $\mathbb{Z}[\sqrt{-2}]$.</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If not, then there exists a prime element $p \in \mathbb{Z}[\sqrt{-2}]$ such that $p \mid (y - \sqrt{-2})$ and $p \mid (y + \sqrt{-2})$. Since $p \mid x^3$ and $p$ is a prime element, we have $p \mid x$.
+
+Again, $p \mid (y + \sqrt{-2})$ and $p \mid (y - \sqrt{-2})$ imply
+\[
+p \mid \bigl((y + \sqrt{-2}) + (y - \sqrt{-2})\bigr) = 2y.
+\]
+So either $p \mid 2$ or $p \mid y$.
+
+
+<ul class="note-list"><li>If $p \mid 2$, then since $p \mid x$ and $x$ is odd, $p \mid \gcd(2,x) = 1$, a contradiction.</li><li>If $p \mid y$, then since $p \mid x$ and $\gcd(x,y)=1$, $p \mid \gcd(x,y) = 1$, a contradiction.</li></ul>
+
+
+<em>(Note: a prime in $\mathbb{Z}[\sqrt{-2}]$ need not be a prime in $\mathbb{Z}$; here the contradiction uses that $1$ is a $\mathbb{Z}$-linear combination of $2$ and $x$, or of $x$ and $y$, so $p \mid 1$ in $\mathbb{Z}[\sqrt{-2}]$.)</em> <span class="qed">□</span></div>
+<p>Using the fact that $\mathbb{Z}[\sqrt{-2}]$ is a UFD and $(y+\sqrt{-2})(y-\sqrt{-2}) = x^3$, we conclude that $y+\sqrt{-2}$ and $y-\sqrt{-2}$ are individually cubes in $\mathbb{Z}[\sqrt{-2}]$. Thus
+\[
+y + \sqrt{-2} = (a + b\sqrt{-2})^3 \qquad \text{for some } a + b\sqrt{-2} \in \mathbb{Z}[\sqrt{-2}].
+\]
+Expanding the right-hand side:
+\[
+(a + b\sqrt{-2})^3 = a^3 + 3a^2 b\sqrt{-2} + 3a(-2b^2) + (b\sqrt{-2})^3 = (a^3 - 6ab^2) + (3a^2 b - 2b^3)\sqrt{-2}.
+\]
+Equating coefficients of $\sqrt{-2}$ from both sides gives
+\[
+1 = 3a^2 b - 2b^3 = b(3a^2 - 2b^2).
+\]
+Hence $b = \pm 1$.</p>
+<ul class="note-list"><li>If $b = 1$, then $3a^2 - 2 = 1 \implies 3a^2 = 3 \implies a^2 = 1 \implies a = \pm 1$.
+
+From the real part we obtain $y = a^3 - 6ab^2$:
+
+
+<ul class="note-list"><li>If $(a,b) = (1,1)$, then $y = 1 - 6 = -5$. Thus $x^3 = (-5+\sqrt{-2})(-5-\sqrt{-2}) = 27 \implies x = 3$.</li><li>If $(a,b) = (-1,1)$, then $y = -1 + 6 = 5$. Thus $x^3 = 27 \implies x = 3$.</li></ul></li><li>If $b = -1$, then $1 = -(3a^2 - 2) \implies 3a^2 = 1$, a contradiction (no solution in $\mathbb{Z}$).</li></ul>
+<p>Therefore, the only integer solutions to $y^2 + 2 = x^3$ are $(x,y) = (3,5)$ and $(3,-5)$.</p>
+<div class="thm-box"><strong>Proposition (Product of Ideals, p. 3).</strong> Let $R$ be a commutative ring with unity $1$, and let $I, J \subseteq R$ be ideals. Define
+\[
+IJ = \left\{ \sum_{\text{finite}} xy : x \in I,\; y \in J \right\}.
+\]
+Then $IJ$ is an ideal of $R$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <ol class="note-list"><li><em>Non-empty:</em> Since $0 \in I$ and $0 \in J$, we have $0 = 0\cdot 0 \in IJ$.</li><li><em>Closed under addition (and subtraction):</em> If $\sum_{\text{finite}} a_k b_k, \sum_{\text{finite}} a_\ell b_\ell \in IJ$ (with $a_k, a_\ell \in I$, $b_k, b_\ell \in J$), then their sum (or difference, replacing $a_\ell$ by $-a_\ell \in I$) is again a finite sum $\sum_{\text{finite}} a_r b_r \in IJ$.</li><li><em>Left absorption:</em> For $r \in R$ and $\sum_{\text{finite}} a_k b_k \in IJ$,
+\[
+r\left(\sum_{\text{finite}} a_k b_k\right) = \sum_{\text{finite}} (ra_k)b_k = \sum_{\text{finite}} a'_k b_k \in IJ,
+\]
+since $a_k \in I, r \in R \implies a'_k = ra_k \in I$.</li><li><em>Right absorption:</em> For $r \in R$,
+\[
+\left(\sum_{\text{finite}} a_k b_k\right)r = \sum_{\text{finite}} a_k(b_k r) = \sum_{\text{finite}} a_k b'_k \in IJ,
+\]
+since $b_k \in J, r \in R \implies b'_k = b_k r \in J$.</li><li><em>(Closure under multiplication, shown in notes):</em> For two elements of $IJ$,
+\[
+\left(\sum a_k b_k\right)\left(\sum c_\ell d_\ell\right) = \sum\sum a_k b_k c_\ell d_\ell = \sum\sum (a_k c_\ell)(b_k d_\ell) = \sum e_r f_r \in IJ,
+\]
+using commutativity of $R$ and $e_r = a_k c_\ell \in I$, $f_r = b_k d_\ell \in J$. </li></ol> <span class="qed">□</span></div>
+        </section><section id="fields-algebraic-extensions-and-the-tower-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Fields, Algebraic Extensions, and the Tower Theorem</span><a class="sec-link" href="#fields-algebraic-extensions-and-the-tower-theorem" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Source pp. 4–21; dates: 20/08/2025–27/08/2025)</em></p>
+<div class="thm-box"><strong>Definition (Field).</strong> A commutative ring with $1$ (with $1 \neq 0$) is said to be a <em>field</em> if every non-zero element is a unit.</div>
+<div class="thm-box"><strong>Example.</strong> $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, $\mathbb{Z}/p\mathbb{Z}$ ($p$ prime), $\mathbb{Q}(\sqrt{2}) = \{a + b\sqrt{2} : a,b \in \mathbb{Q}\}$, and
+\[
+\mathbb{Q}(x) = \left\{\frac{f(x)}{g(x)} : f(x), g(x) \in \mathbb{Q}[x],\; g(x) \neq 0\right\}.
+\]</div>
+<div class="thm-box"><strong>Proposition (Prime Subfield, pp. 4–5).</strong> Any field $K$ contains either a subfield isomorphic to $\mathbb{Q}$ or a subfield isomorphic to $\mathbb{Z}/p\mathbb{Z}$ ($=\mathbb{Z}_p$) for some prime number $p$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Consider the map $\phi : \mathbb{Z} \to K$ defined by
+\[
+\phi(n) = \begin{cases}
+\underbrace{1_K + \cdots + 1_K}_{n \text{ times}} &amp; \text{if } n &gt; 0,\\
+\underbrace{(-1_K) + \cdots + (-1_K)}_{|n| \text{ times}} &amp; \text{if } n &lt; 0,\\
+0_K &amp; \text{if } n = 0.
+\end{cases}
+\]
+It can be checked (exercise/homework; illustrated on p. 4 for $n&gt;0, m&lt;0$) that $\phi$ is a ring homomorphism.
+
+<strong>Claim:</strong> $\ker\phi$ is a prime ideal of $\mathbb{Z}$.
+
+If $ab \in \ker\phi$, then $0 = \phi(ab) = \phi(a)\phi(b)$. Since $K$ is a field, it is an integral domain, so either $\phi(a) = 0$ or $\phi(b) = 0$, i.e., $a \in \ker\phi$ or $b \in \ker\phi$.
+
+Since $\mathbb{Z}$ is a PID, every prime ideal is either $\{0\}$ or $p\mathbb{Z}$ for some prime $p$.
+
+
+<ul class="note-list"><li>If $\ker\phi = \{0\}$, then $\phi$ is injective and $\mathbb{Z} \cong \phi(\mathbb{Z}) \subseteq K$. Since $K$ is a field, every non-zero element of $\phi(\mathbb{Z})$ is invertible in $K$, so $K$ contains the fraction field (quotient field) of $\phi(\mathbb{Z})$, which is an isomorphic copy of $\mathbb{Q}$.</li><li>If $\ker\phi = p\mathbb{Z}$ for some prime $p$, then by the First Isomorphism Theorem, $\mathbb{Z}/p\mathbb{Z} = \mathbb{Z}/\ker\phi \cong \operatorname{Im}\phi = \phi(\mathbb{Z}) \subseteq K$. Thus $K$ contains an isomorphic copy of $\mathbb{Z}/p\mathbb{Z}$. </li></ul> <span class="qed">□</span></div>
+        </section><section id="algebraic-and-transcendental-elements" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Algebraic and Transcendental Elements</span><a class="sec-link" href="#algebraic-and-transcendental-elements" aria-label="Link to this section">#</a></h3>
+          <p>Let $F$ be a field. A field $K$ is said to be an <em>extension</em> of $F$ if $K \supseteq F$; we denote this by $K/F$.</p>
+<div class="thm-box"><strong>Definition (Algebraic and Transcendental Elements, p. 6).</strong> Let $K/F$ be a field extension. An element $\alpha \in K$ is said to be <em>algebraic over $F$</em> if there exists a non-zero polynomial $f(x) \in F[x]$ such that $f(\alpha) = 0$. An element $\beta \in K$ is said to be <em>transcendental over $F$</em> if $\beta$ is not algebraic over $F$.</div>
+<div class="thm-box"><strong>Example.</strong> $\sqrt{2}$ is algebraic over $\mathbb{Q}$. On the other hand, $e$, $\pi$, $\sum_{n=1}^{\infty} \frac{1}{2^{n!}}$, $e^{\pi}$, etc. are transcendental over $\mathbb{Q}$.</div>
+<div class="thm-box"><strong>Remark.</strong> Any element $\alpha \in K$ is algebraic over $K$ itself, because $\alpha$ is a root of $f(x) = x - \alpha \in K[x]$.</div>
+<div class="thm-box"><strong>Theorem (p. 7).</strong> Let $K/F$ be a field extension and let $\alpha \in K$. If $\alpha$ is transcendental over $F$, then $F[x] \cong F[\alpha]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Define $\phi : F[x] \to F[\alpha]$ by setting $\phi(g(x)) = g(\alpha)$. Then $\phi$ is a surjective ring homomorphism. Its kernel is
+\[
+\ker\phi = \{g(x) \in F[x] : g(\alpha) = 0\}.
+\]
+Since $\alpha$ is transcendental over $F$, we have $\ker\phi = \{0\}$. Thus $\phi$ is injective, and hence $F[x] \cong F[\alpha]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (21/08/2025, p. 7).</strong> If $\alpha \in K$ is transcendental over $F$, then $F(\alpha) \cong F(x)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> From the ring isomorphism $\phi : F[x] \to F[\alpha]$, define $\Phi : F(x) \to F(\alpha)$ by
+\[
+\Phi\left(\frac{f(x)}{g(x)}\right) = \frac{f(\alpha)}{g(\alpha)}, \qquad f(x), g(x) \in F[x],\; g(x) \neq 0.
+\]
+This is well-defined because $g(\alpha) \neq 0$ for every non-zero $g(x) \in F[x]$ (as $\alpha$ is transcendental over $F$). Moreover, $\Phi$ is a field homomorphism (e.g., $\Phi\bigl(\frac{f}{g}\cdot\frac{h}{I}\bigr) = \frac{f(\alpha)}{g(\alpha)}\cdot\frac{h(\alpha)}{I(\alpha)} = \Phi\bigl(\frac{f}{g}\bigr)\Phi\bigl(\frac{h}{I}\bigr)$), injective (since it is a non-zero homomorphism of fields, or directly $f(\alpha)=0 \implies f=0$), and surjective onto the fraction field $F(\alpha)$ of $F[\alpha]$. Hence $F(x) \cong F(\alpha)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 8).</strong> <ol class="note-list"><li>If $\alpha$ and $\beta$ are two elements of $K$ that are transcendental over $F$, then $F(\alpha) \cong F(x)$ and $F(\beta) \cong F(x)$, so $F(\alpha) \cong F(\beta)$ via an isomorphism mapping $\alpha \mapsto \beta$. In particular, for $F = \mathbb{Q}$, $K = \mathbb{R}$, $\alpha = \pi$, $\beta = e$, we have $\mathbb{Q}(\pi) \cong \mathbb{Q}(e)$.</li><li>If $\alpha \in K$ is algebraic over $F$, then the evaluation ring homomorphism $\phi : F[x] \to F[\alpha]$, $\phi(f(x)) = f(\alpha)$, is surjective but <em>not</em> injective. Since $F[\alpha] \subseteq K$ is an integral domain,
+\[
+\ker\phi = \{f(x) \in F[x] : f(\alpha) = 0\}
+\]
+is a non-zero prime ideal of $F[x]$. Because $F$ is a field, $F[x]$ is a PID, so every non-zero prime ideal is generated by a unique monic irreducible polynomial $p(x) \in F[x]$:
+\[
+\ker\phi = \langle p(x) \rangle.
+\]
+By the First Isomorphism Theorem, $F[x]/\langle p(x) \rangle \cong F[\alpha]$. Since $\langle p(x)\rangle$ is a non-zero prime ideal in a PID, it is maximal, so $F[x]/\langle p(x)\rangle$ is a field. Hence $F[\alpha]$ is a field. Since $F(\alpha)$ is the smallest field containing $F$ and $\alpha$, we have $F(\alpha) \subseteq F[\alpha]$ and by construction $F[\alpha] \subseteq F(\alpha)$, giving
+\[
+\alpha \text{ algebraic over } F \implies F[\alpha] \text{ is a field and } F[\alpha] = F(\alpha).
+\]</li></ol></div>
+<div class="thm-box"><strong>Example (pp. 9–10).</strong> <ol class="note-list"><li>For $F = \mathbb{Q}$, $K = \mathbb{C}$, $\alpha = \sqrt{2}$, we have $\mathbb{Q}[\sqrt{2}] = \mathbb{Q}(\sqrt{2})$. Indeed, for $c + d\sqrt{2} \neq 0$ ($c, d \in \mathbb{Q}$),
+\[
+\frac{a + b\sqrt{2}}{c + d\sqrt{2}} = \frac{(a + b\sqrt{2})(c - d\sqrt{2})}{c^2 - 2d^2} = \frac{ac - 2bd}{c^2 - 2d^2} + \frac{bc - ad}{c^2 - 2d^2}\sqrt{2} \in \mathbb{Q}[\sqrt{2}].
+\]</li><li>Prove that $\alpha = \sqrt{2} + \sqrt{3}$ is algebraic over $\mathbb{Q}$, and find $\alpha^{-1}$ in $\mathbb{Q}[\alpha]$.
+
+Squaring gives $\alpha^2 = 5 + 2\sqrt{6}$, so $(\alpha^2 - 5)^2 = 24$, i.e.,
+\[
+\alpha^4 - 10\alpha^2 + 1 = 0.
+\]
+Thus $\alpha$ is algebraic over $\mathbb{Q}$ and $\mathbb{Q}[\sqrt{2}+\sqrt{3}] = \mathbb{Q}(\sqrt{2}+\sqrt{3})$. Multiplying $\alpha^4 - 10\alpha^2 + 1 = 0$ by $\alpha^{-1}$ gives $\alpha^3 - 10\alpha + \alpha^{-1} = 0$, hence
+\[
+\alpha^{-1} = 10\alpha - \alpha^3.
+\]
+<em>(Note: on p. 9 the draft also checks $\frac{1}{\sqrt{2}+\sqrt{3}} = \sqrt{3}-\sqrt{2}$, writing $5$ as a clerical slip for $3-2=1$ in the denominator, and on p. 10 computes the minimal polynomial of $\alpha/5$ as $625x^4-250x^2+1=0$.)</em></li><li><strong>In general:</strong> Let $p(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0 \in F[x]$ be the minimal polynomial of $\alpha \neq 0$ over $F$. Then $a_0 \neq 0$ (since $p(x)$ is irreducible and $\alpha \neq 0$). From $p(\alpha) = 0$, multiplying by $\alpha^{-1}$ yields
+\[
+\alpha^{n-1} + a_{n-1}\alpha^{n-2} + \cdots + a_1 + a_0\alpha^{-1} = 0 \implies \alpha^{-1} = -\frac{1}{a_0}\bigl(\alpha^{n-1} + a_{n-1}\alpha^{n-2} + \cdots + a_1\bigr) \in F[\alpha].
+\]</li></ol></div>
+        </section><section id="minimal-polynomial-basis-and-f-isomorphisms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Minimal Polynomial, Basis, and $F$-Isomorphisms</span><a class="sec-link" href="#minimal-polynomial-basis-and-f-isomorphisms" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Minimal Polynomial, p. 11).</strong> If $\alpha \in K$ is algebraic over $F$, the unique monic irreducible polynomial $p(x) \in F[x]$ generating $\ker(\phi : f \mapsto f(\alpha))$ is called the <em>minimal polynomial of $\alpha$ over $F$</em>. Equivalently, it is the monic polynomial in $F[x]$ of smallest degree having $\alpha$ as a root.</div>
+<div class="thm-box"><strong>Theorem (25/08/2025, pp. 11–12).</strong> Let $K/F$ be a field extension and let $\alpha \in K$ be algebraic over $F$. If the minimal polynomial $p(x) \in F[x]$ of $\alpha$ over $F$ has degree $n$, then $F(\alpha)$ is an $n$-dimensional vector space over $F$ with basis $\{1, \alpha, \alpha^2, \dots, \alpha^{n-1}\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Scalar multiplication $F \times F(\alpha) \to F(\alpha)$, $(c, a_0 + a_1\alpha + \cdots + a_m\alpha^m) \mapsto ca_0 + ca_1\alpha + \cdots + ca_m\alpha^m$, makes $F(\alpha) = F[\alpha]$ an $F$-vector space.
+
+<em>Spanning:</em> For any $g(\alpha) \in F[\alpha]$, apply the division algorithm in $F[x]$ to write
+\[
+g(x) = p(x)q(x) + r(x),
+\]
+where either $r(x) \equiv 0$ or $\deg r(x) &lt; n = \deg p(x)$. Evaluating at $\alpha$ gives $g(\alpha) = p(\alpha)q(\alpha) + r(\alpha) = r(\alpha)$, which is an $F$-linear combination of $\{1, \alpha, \dots, \alpha^{n-1}\}$.
+
+<em>Linear independence:</em> Suppose $c_0 + c_1\alpha + \cdots + c_{n-1}\alpha^{n-1} = 0$ for some $c_0, \dots, c_{n-1} \in F$. Then $\alpha$ is a root of the polynomial $h(x) = c_0 + c_1 x + \cdots + c_{n-1}x^{n-1} \in F[x]$, which has $\deg h(x) &lt; n = \deg p(x)$. By minimality of $p(x)$, we must have $h(x) \equiv 0$, i.e., $c_0 = c_1 = \cdots = c_{n-1} = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition ($F$-Isomorphism, p. 12).</strong> Let $K_1, K_2$ be fields containing a field $F$. A field isomorphism $\sigma : K_1 \to K_2$ is called an <em>$F$-isomorphism</em> if $\sigma|_F = \mathrm{id}_F$, i.e., $\sigma(a) = a$ for all $a \in F$.</div>
+<div class="thm-box"><strong>Proposition (p. 12).</strong> Let $K_1, K_2 \supseteq F$ be fields and let $\sigma : K_1 \to K_2$ be an $F$-isomorphism. If $f(x) \in F[x]$ satisfies $f(\alpha) = 0$ for some $\alpha \in K_1$, then $f(\sigma(\alpha)) = 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Write $f(x) = a_0 + a_1 x + \cdots + a_n x^n \in F[x]$. Then
+\[
+0 = \sigma(0) = \sigma(f(\alpha)) = \sigma(a_0) + \sigma(a_1)\sigma(\alpha) + \cdots + \sigma(a_n)\sigma(\alpha)^n = a_0 + a_1\sigma(\alpha) + \cdots + a_n\sigma(\alpha)^n = f(\sigma(\alpha)),
+\]
+since $\sigma(a_i) = a_i$ for all $a_i \in F$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (pp. 13–14).</strong> Let $K/F$ be a field extension and let $\alpha, \beta \in K$ be algebraic over $F$. Then there exists an $F$-isomorphism $\sigma : F(\alpha) \to F(\beta)$ with $\sigma(\alpha) = \beta$ if and only if $\alpha$ and $\beta$ have the same minimal polynomial over $F$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Leftarrow)$ Assume $p(x) \in F[x]$ is the minimal polynomial of both $\alpha$ and $\beta$ over $F$. Then we have $F$-isomorphisms
+\[
+\phi : F[x]/\langle p(x)\rangle \xrightarrow{\;\sim\;} F(\alpha), \quad x + \langle p(x)\rangle \mapsto \alpha,
+\]
+and
+\[
+\psi : F[x]/\langle p(x)\rangle \xrightarrow{\;\sim\;} F(\beta), \quad x + \langle p(x)\rangle \mapsto \beta.
+\]
+Then $\psi \circ \phi^{-1} : F(\alpha) \to F(\beta)$ is an $F$-isomorphism satisfying $(\psi \circ \phi^{-1})(\alpha) = \beta$.
+
+$(\Rightarrow)$ Conversely, assume $\sigma : F(\alpha) \to F(\beta)$ is an $F$-isomorphism with $\sigma(\alpha) = \beta$. Let $p_\alpha(x), p_\beta(x) \in F[x]$ be the minimal polynomials of $\alpha$ and $\beta$ over $F$, respectively. Since $p_\alpha(\alpha) = 0$, the previous proposition gives $p_\alpha(\sigma(\alpha)) = p_\alpha(\beta) = 0$, so $p_\beta(x) \mid p_\alpha(x)$ in $F[x]$. Similarly, applying $\sigma^{-1} : F(\beta) \to F(\alpha)$ gives $p_\alpha(x) \mid p_\beta(x)$ in $F[x]$. Since both $p_\alpha(x)$ and $p_\beta(x)$ are monic, $p_\alpha(x) = p_\beta(x)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (p. 14).</strong> Let $K/F$ be a field extension and $\alpha_1, \dots, \alpha_m \in K$. Then $F(\alpha_1, \dots, \alpha_m)$ denotes the smallest subfield of $K$ containing $F$ and $\alpha_1, \dots, \alpha_m$.</div>
+<div class="thm-box"><strong>Theorem (p. 14).</strong> Let $K/F$ be a field extension and let $\alpha_1, \dots, \alpha_m \in K$ be algebraic over $F$. Then
+\[
+F[\alpha_1, \dots, \alpha_m] = F(\alpha_1, \dots, \alpha_m).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> It suffices to prove the case $m = 2$, i.e., $F[\alpha, \beta] = F(\alpha, \beta)$, and then proceed by induction on $m$. For $m = 2$:
+\[
+F(\alpha, \beta) = F(\alpha)(\beta) = F[\alpha](\beta) = F[\alpha][\beta] = F[\alpha, \beta],
+\]
+because $\beta$ is algebraic over $F \subseteq F[\alpha]$, hence algebraic over $F[\alpha]$, so $F[\alpha](\beta) = F[\alpha][\beta]$. <span class="qed">□</span></div>
+        </section><section id="degree-of-a-field-extension-and-the-tower-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Degree of a Field Extension and the Tower Theorem</span><a class="sec-link" href="#degree-of-a-field-extension-and-the-tower-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Degree, p. 14).</strong> Let $K/F$ be a field extension. Then $K$ is an $F$-vector space under scalar multiplication $F \times K \to K$, $(c, x) \mapsto cx$. The dimension of $K$ as an $F$-vector space is called the <em>degree of $K$ over $F$</em> and is denoted by $[K:F]$.</div>
+<div class="thm-box"><strong>Remark (p. 15).</strong> $[K:F]$ can be finite or infinite. For example, $\{1, i\}$ is an $\mathbb{R}$-basis of $\mathbb{C}$, so $[\mathbb{C}:\mathbb{R}] = 2$. However, $[\mathbb{C}:\mathbb{Q}]$ is infinite: if $[\mathbb{C}:\mathbb{Q}] = n$ with $\mathbb{Q}$-basis $\{\alpha_1, \dots, \alpha_n\}$, then every $\alpha \in \mathbb{C}$ is uniquely written as $\alpha = c_1\alpha_1 + \cdots + c_n\alpha_n$ with $c_i \in \mathbb{Q}$, giving a bijection $\mathbb{C} \leftrightarrow \mathbb{Q}^n$, which would make $\mathbb{C}$ countable—a contradiction.</div>
+<div class="thm-box"><strong>Proposition (26/08/2025, p. 15).</strong> Let $K/F$ be a field extension. Then $[K:F] = 1$ if and only if $K = F$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $K = F$, then $F$ is a $1$-dimensional $F$-vector space, so $[K:F] = 1$. Conversely, assume $[K:F] = 1$ and let $\alpha \in K$ be non-zero. Then $\{\alpha\}$ is an $F$-basis of $K$. Since $1 \in K$, we can write $1 = c\alpha$ for some $c \in F$. Since $1 \neq 0$, we have $c \neq 0$, so $\alpha = c^{-1} \in F$. Thus $K \subseteq F$, and hence $K = F$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Algebraic Extension, p. 15).</strong> A field extension $K/F$ is said to be <em>algebraic</em> if every element of $K$ is algebraic over $F$.</div>
+<div class="thm-box"><strong>Remark (p. 16).</strong> If $\alpha \in K$ is transcendental over $F$, then $[F(\alpha):F]$ is infinite because $\{1, \alpha, \alpha^2, \dots\}$ is an $F$-linearly independent set.</div>
+<div class="thm-box"><strong>Proposition (p. 16).</strong> If $\alpha \in K$ is algebraic over $F$ with minimal polynomial $p(x) \in F[x]$, then $[F(\alpha):F] = \deg p(x)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\deg p(x) = n$, we proved that $\{1, \alpha, \dots, \alpha^{n-1}\}$ is an $F$-basis of $F(\alpha)$. Hence $[F(\alpha):F] = n = \deg p(x)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Tower Theorem, pp. 16–17).</strong> Let $F \subseteq K \subseteq L$ be fields such that $[L:K]$ and $[K:F]$ are both finite. Then $[L:F]$ is also finite and
+\[
+[L:F] = [L:K][K:F].
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $[L:K] = m$ and $[K:F] = n$. Let $\{\alpha_1, \dots, \alpha_m\}$ be a $K$-basis of $L$ and let $\{\beta_1, \dots, \beta_n\}$ be an $F$-basis of $K$. We claim that
+\[
+\{\alpha_i \beta_j : 1 \le i \le m,\; 1 \le j \le n\}
+\]
+is an $F$-basis of $L$. It suffices to show that every $x \in L$ is uniquely expressible as an $F$-linear combination of $\{\alpha_i\beta_j\}$. Since $\{\alpha_1, \dots, \alpha_m\}$ is a $K$-basis of $L$, there exist unique $c_1, \dots, c_m \in K$ such that
+\[
+x = c_1\alpha_1 + c_2\alpha_2 + \cdots + c_m\alpha_m.
+\]
+Since $\{\beta_1, \dots, \beta_n\}$ is an $F$-basis of $K$, each $c_i$ is uniquely expressible as $c_i = \sum_{j=1}^n d_{ij}\beta_j$ with $d_{ij} \in F$. Substituting gives
+\[
+x = \sum_{i=1}^m \left(\sum_{j=1}^n d_{ij}\beta_j\right)\alpha_i = \sum_{i=1}^m \sum_{j=1}^n d_{ij}\,\alpha_i\beta_j.
+\]
+Uniqueness of the $d_{ij}$ follows from uniqueness of the $c_i$ and then uniqueness of the coordinates of each $c_i$ in the basis $\{\beta_j\}$. Thus $\{\alpha_i\beta_j\}$ is an $F$-basis of $L$, so $[L:F] = mn = [L:K][K:F]$. <span class="qed">□</span></div>
+<figure class="note-fig"><img src="/notes/svg/algebraic-number-theory-jc-msc-sem-iii_fig1.svg" alt="Multiplicativity of degrees in a tower of field extensions F  K  L." width="214" height="129" loading="lazy" decoding="async"><figcaption>Multiplicativity of degrees in a tower of field extensions $F \subseteq K \subseteq L$.</figcaption></figure>
+<div class="thm-box"><strong>Corollary (and Applications, pp. 17–19).</strong> <ol class="note-list"><li>Let $K/F$ be a finite field extension and let $\alpha \in K$ be algebraic over $F$ of degree $n$. Then $n \mid [K:F]$.
+
+<em>Proof.</em> Since $F \subseteq F(\alpha) \subseteq K$, the Tower Theorem yields $[K:F] = [K:F(\alpha)][F(\alpha):F] = [K:F(\alpha)]\cdot n$, so $n \mid [K:F]$.
+
+<em>Definition:</em> If $\alpha \in K$ is algebraic over $F$, the <em>degree of $\alpha$ over $F$</em> is the degree of its minimal polynomial over $F$.</li><li>If $[K:F]$ is a prime number, then there does not exist any proper intermediate field $L$ with $F \subsetneq L \subsetneq K$.
+
+<em>Proof.</em> $[K:F] = [K:L][L:F]$ is prime, so either $[K:L]=1$ (hence $K=L$) or $[L:F]=1$ (hence $L=F$).
+
+<em>Application:</em> There is no intermediate field between $\mathbb{R}$ and $\mathbb{C}$, and none between $\mathbb{Q}$ and $\mathbb{Q}(\sqrt{2})$.</li><li>$\mathbb{Q}(\sqrt{2}) \nsubseteq \mathbb{Q}(2^{1/3})$.
+
+<em>Proof.</em> If $\mathbb{Q}(\sqrt{2}) \subseteq \mathbb{Q}(2^{1/3})$, then $\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{2}) \subseteq \mathbb{Q}(2^{1/3})$, so $3 = [\mathbb{Q}(2^{1/3}):\mathbb{Q}] = [\mathbb{Q}(2^{1/3}):\mathbb{Q}(\sqrt{2})]\cdot 2$, forcing $2 \mid 3$, a contradiction.</li><li><em>(27/08/2025)</em> If $[K:F]$ is prime, then for any $\alpha \in K \setminus F$, we have $K = F(\alpha)$.
+
+<em>Proof.</em> Since $F \subsetneq F(\alpha) \subseteq K$, we have $[K:F] = [K:F(\alpha)][F(\alpha):F]$. As $[K:F]$ is prime and $F(\alpha) \neq F$, we must have $[K:F(\alpha)] = 1$, i.e., $K = F(\alpha)$.</li><li>If $f(x) \in \mathbb{R}[x]$ is irreducible, then $\deg f(x) \le 2$.
+
+<em>Proof.</em> If $\deg f(x) \ge 2$, then $f(x)$ has no real root. Let $\alpha \in \mathbb{C} \setminus \mathbb{R}$ be a root of $f(x)$ (by the Fundamental Theorem of Algebra). Then $\alpha$ is algebraic over $\mathbb{R}$ of degree $\deg f(x)$. Since $\mathbb{R} \subsetneq \mathbb{R}(\alpha) \subseteq \mathbb{C}$ and $[\mathbb{C}:\mathbb{R}] = 2$, we have $\mathbb{R}(\alpha) = \mathbb{C}$, so $\deg f(x) = [\mathbb{R}(\alpha):\mathbb{R}] \le [\mathbb{C}:\mathbb{R}] = 2$.</li></ol></div>
+<div class="thm-box"><strong>Theorem (p. 18).</strong> If $K/F$ is a finite extension (i.e., $[K:F] &lt; \infty$), then $K/F$ is an algebraic extension.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $[K:F] = n$. For any $\alpha \in K$, the $n+1$ elements $\{1, \alpha, \alpha^2, \dots, \alpha^n\}$ are linearly dependent over $F$. Thus there exist $c_0, c_1, \dots, c_n \in F$, not all zero, such that $c_0 + c_1\alpha + \cdots + c_n\alpha^n = 0$. Setting $f(x) = c_0 + c_1 x + \cdots + c_n x^n \in F[x] \setminus \{0\}$, we have $f(\alpha) = 0$, so $\alpha$ is algebraic over $F$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Subfield of Algebraic Elements, p. 20).</strong> Let $K/F$ be a field extension and let $S = \{\alpha \in K : \alpha \text{ is algebraic over } F\}$. Then $S$ is a subfield of $K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\alpha, \beta \in S$. Then $[F(\alpha):F]$ and $[F(\beta):F]$ are both finite. By the Tower Theorem,
+\[
+[F(\alpha, \beta):F] = [F(\alpha, \beta):F(\alpha)][F(\alpha):F].
+\]
+Now $[F(\alpha,\beta):F(\alpha)] = [F(\alpha)(\beta):F(\alpha)]$ equals the degree of the minimal polynomial of $\beta$ over $F(\alpha)$, which is at most the degree of the minimal polynomial of $\beta$ over $F$ (since $F \subseteq F(\alpha)$). Hence $[F(\alpha, \beta):F]$ is finite, so $F(\alpha, \beta)/F$ is algebraic. In particular, $\alpha \pm \beta, \alpha\beta \in F(\alpha,\beta)$ are algebraic over $F$, and if $\alpha \neq 0$, then $\alpha^{-1} \in F(\alpha,\beta)$ is algebraic over $F$. (Clearly $0, 1 \in S$.) Therefore $S$ is a subfield of $K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Transitivity of Algebraic Extensions, pp. 20–21).</strong> Let $F \subseteq K \subseteq L$ be fields with $L/K$ and $K/F$ algebraic. Then $L/F$ is algebraic.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\alpha \in L$. Since $L/K$ is algebraic, there exist $a_0, a_1, \dots, a_{n-1} \in K$ such that
+\[
+\alpha^n + a_{n-1}\alpha^{n-1} + \cdots + a_1\alpha + a_0 = 0.
+\]
+Consider the chain of fields
+\[
+F \subseteq F(a_0) \subseteq F(a_0, a_1) \subseteq \cdots \subseteq F(a_0, a_1, \dots, a_{n-1}) \subseteq F(a_0, a_1, \dots, a_{n-1}, \alpha).
+\]
+Each field is finite over the preceding field: each $a_i \in K$ is algebraic over $F$ and hence over $F(a_0,\dots,a_{i-1})$, and $\alpha$ is algebraic over $F(a_0,\dots,a_{n-1})$. By the Tower Theorem, $F(a_0, \dots, a_{n-1}, \alpha)$ is finite over $F$, and hence algebraic over $F$. Therefore $\alpha$ is algebraic over $F$. <span class="qed">□</span></div>
+        </section><section id="modules-free-abelian-groups-and-symmetric-polynomials" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Modules, Free Abelian Groups, and Symmetric Polynomials</span><a class="sec-link" href="#modules-free-abelian-groups-and-symmetric-polynomials" aria-label="Link to this section">#</a></h2>
+          <p> <em>(Source pp. 21–29; dates: 01/09/2025–03/09/2025)</em></p>
+<div class="thm-box"><strong>Definition ($R$-Module, Submodule, Quotient Module, pp. 21–22).</strong> Let $R$ be a commutative ring with unity $1$, and let $M$ be an abelian group written additively. Then $M$ is an <em>$R$-module</em> if there exists an $R$-action $\alpha : R \times M \to M$, written $(r,m) \mapsto rm$, satisfying for all $r, s \in R$ and $m, m_1, m_2 \in M$:
+
+
+<ol class="note-list"><li>$r(m_1 + m_2) = rm_1 + rm_2$,</li><li>$(r + s)m = rm + sm$,</li><li>$(rs)m = r(sm)$,</li><li>$1m = m$.</li></ol>
+
+
+A subgroup $N \subseteq M$ is a <em>submodule</em> of $M$ if $rn \in N$ for all $r \in R$ and $n \in N$.
+
+The <em>quotient module</em> is the quotient group $M/N = \{m + N : m \in M\}$ with the $R$-action
+\[
+R \times M/N \to M/N, \qquad (r, m+N) \mapsto rm + N.
+\]
+<em>Well-definedness:</em> If $(r_1, m_1+N) = (r_2, m_2+N)$, then $r_1 = r_2 = r$ and $m_1 - m_2 \in N$. Since $N$ is a submodule, $rm_1 - rm_2 = r(m_1 - m_2) \in N$, so $rm_1 + N = rm_2 + N$.</div>
+<div class="thm-box"><strong>Definition (Generated Submodule, pp. 22–23).</strong> Let $M$ be an $R$-module and $X \subseteq M$. The smallest submodule of $M$ containing $X$ is denoted $\langle X \rangle$. If $X$ is finite, $\langle X \rangle$ is said to be <em>finitely generated</em>.</div>
+<div class="thm-box"><strong>Example (pp. 22–23).</strong> Prove that $\langle X \rangle = \left\{\sum_{\text{finite}} r_i x_i : x_i \in X,\; r_i \in R\right\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $N = \left\{\sum_{\text{finite}} r_i x_i : x_i \in X,\; r_i \in R\right\}$. Clearly $0 \in N$, so $N \neq \varnothing$. If $n_1 = \sum_{i=1}^m r_i x_i, n_2 = \sum_{j=1}^k s_j y_j \in N$, then $n_1 - n_2 = \sum r_i x_i + \sum (-s_j)y_j \in N$. Moreover, for $r \in R$, $rn_1 = \sum_{i=1}^m (rr_i)x_i \in N$. So $N$ is a submodule of $M$.
+
+For each $x \in X$, $x = 1\cdot x \in N$, so $X \subseteq N$. Finally, if $T \subseteq M$ is any submodule containing $X$, then every finite $R$-linear combination $\sum r_i x_i$ ($x_i \in X \subseteq T$) lies in $T$, so $N \subseteq T$. Thus $N = \langle X \rangle$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Examples of Modules, pp. 23–24).</strong> <ol class="note-list"><li>Any abelian group $(G,+)$ is a $\mathbb{Z}$-module via $n\cdot g = g+\cdots+g$ ($n&gt;0$), $(-g)+\cdots+(-g)$ ($n&lt;0$), $0$ ($n=0$).</li><li>If $R \subseteq S$ are rings, then $S$ is an $R$-module via $(r,s) \mapsto rs$.</li><li>If $I \subseteq R$ is an ideal, then $I$ is an $R$-module via $(r,i) \mapsto ri$.</li><li>If $J \subseteq I$ are ideals of $R$, then $I/J$ is an $R$-module via $(r, i+J) \mapsto ri + J$. (Well-defined: if $i_1 - i_2 \in J$, then $ri_1 - ri_2 = r(i_1 - i_2) \in J$.)</li></ol></div>
+        </section><section id="free-abelian-groups-and-the-structure-theorem" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Free Abelian Groups and the Structure Theorem</span><a class="sec-link" href="#free-abelian-groups-and-the-structure-theorem" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (02/09/2025, p. 24).</strong> Let $G$ be an abelian group written additively. Then $G$ is <em>finitely generated</em> (as a $\mathbb{Z}$-module) if there exist $g_1, \dots, g_n \in G$ such that every $g \in G$ can be written as $g = m_1 g_1 + \cdots + m_n g_n$ for some $m_i \in \mathbb{Z}$.
+
+The elements $g_1, \dots, g_n$ are <em>linearly independent over $\mathbb{Z}$</em> if $m_1 g_1 + \cdots + m_n g_n = 0$ ($m_i \in \mathbb{Z}$) implies $m_1 = \cdots = m_n = 0$.
+
+A $\mathbb{Z}$-linearly independent generating set of $G$ is called a <em>$\mathbb{Z}$-basis</em> of $G$.</div>
+<div class="thm-box"><strong>Proposition (p. 25).</strong> If $\{g_1, \dots, g_n\}$ is a $\mathbb{Z}$-basis of $G$, then every $g \in G$ can be written uniquely as $g = m_1 g_1 + \cdots + m_n g_n$ with $m_i \in \mathbb{Z}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $g = \sum_{i=1}^n m_i g_i = \sum_{i=1}^n \ell_i g_i$, then $\sum_{i=1}^n (m_i - \ell_i)g_i = 0$. By $\mathbb{Z}$-linear independence, $m_i = \ell_i$ for all $i$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (p. 25).</strong> Let $G$ be a finitely generated abelian group with a $\mathbb{Z}$-basis of $n$ elements. Then $G \cong \mathbb{Z}^n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{g_1, \dots, g_n\}$ be a $\mathbb{Z}$-basis of $G$. Define $\phi : \mathbb{Z}^n \to G$ by $\phi(m_1, \dots, m_n) = m_1 g_1 + \cdots + m_n g_n$. Then $\phi$ is a surjective $\mathbb{Z}$-module homomorphism, and by $\mathbb{Z}$-linear independence, $\ker\phi = \{(0,\dots,0)\}$. Hence $\phi$ is an isomorphism. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Invariance of Rank, pp. 25–26).</strong> Two different $\mathbb{Z}$-bases of a finitely generated free abelian group $G$ have the same cardinality.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $2G = \{g + g : g \in G\}$. Then $G/2G$ is a $\mathbb{Z}/2\mathbb{Z}$-module (hence a vector space over the field $\mathbb{Z}/2\mathbb{Z}$) via
+\[
+(\bar{0}, g+2G) \mapsto 0 + 2G, \qquad (\bar{1}, g+2G) \mapsto g + 2G.
+\]
+If $\{x_1, \dots, x_m\}$ and $\{y_1, \dots, y_n\}$ are two $\mathbb{Z}$-bases of $G$, then $\{x_1+2G, \dots, x_m+2G\}$ and $\{y_1+2G, \dots, y_n+2G\}$ are two $\mathbb{Z}/2\mathbb{Z}$-bases of the vector space $G/2G$. By invariance of vector space dimension, $m = n$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (p. 26).</strong> An abelian group with a $\mathbb{Z}$-basis of $n$ elements is called a <em>free abelian group of rank $n$</em>.</div>
+<div class="thm-box"><strong>Lemma (Unimodular Change of Basis, pp. 26–27).</strong> Let $G$ be a free abelian group of rank $n$ with two $\mathbb{Z}$-bases $\{x_1, \dots, x_n\}$ and $\{y_1, \dots, y_n\}$. Write $y_i = \sum_{j=1}^n a_{ij} x_j$ ($a_{ij} \in \mathbb{Z}$). Then $A = (a_{ij})$ is <em>unimodular</em>, i.e., $\det(A) = \pm 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> In column-vector form, $Y = AX$. Since $\{y_1, \dots, y_n\}$ is also a $\mathbb{Z}$-basis, we can write $x_i = \sum_{j=1}^n b_{ij} y_j$ with $b_{ij} \in \mathbb{Z}$, i.e., $X = BY$ for $B = (b_{ij}) \in M_n(\mathbb{Z})$. Then $X = BY = (BA)X$, so $(BA - I_n)X = 0$. Since $\{x_1, \dots, x_n\}$ is $\mathbb{Z}$-linearly independent, every entry of $BA - I_n$ is zero, so $BA = I_n$. Taking determinants gives $\det(B)\det(A) = 1$. Since $\det(A), \det(B) \in \mathbb{Z}$, we obtain $\det(A) = \pm 1$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Structure Theorem for Subgroups of Free Abelian Groups, 03/09/2025, p. 27).</strong> Every subgroup $H$ of a free abelian group $G$ of rank $n$ is free of rank $s \le n$. Moreover, there exists a $\mathbb{Z}$-basis $\{u_1, \dots, u_n\}$ of $G$ and positive integers $\alpha_1, \dots, \alpha_s$ such that $\{\alpha_1 u_1, \dots, \alpha_s u_s\}$ is a $\mathbb{Z}$-basis of $H$.</div>
+<p> <em>Illustration (p. 27):</em></p>
+<ul class="note-list"><li>For $n = 1$: $G = \mathbb{Z}$. Any subgroup is $H = \{0\}$ or $H = m\mathbb{Z}$ ($m \in \mathbb{N}$). Take $u_1 = 1$, $\alpha_1 = m$.</li><li>For $n = 2$: $G = \mathbb{Z}^2$ with basis $\{(1,0), (0,1)\}$, and $H = 2\mathbb{Z} \times 3\mathbb{Z}$ with basis $\{(2,0), (0,3)\}$. Here $u_1 = (1,0), u_2 = (0,1)$, $\alpha_1 = 2, \alpha_2 = 3$, and $G/H \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$.</li></ul>
+<div class="thm-box"><strong>Theorem (Index Determinant Formula, p. 28).</strong> Let $G$ be a free abelian group of rank $n$ and let $H$ be a subgroup of $G$. Then $G/H$ is finite if and only if $\operatorname{rank}(G) = \operatorname{rank}(H)$. In that case, if $G$ and $H$ have $\mathbb{Z}$-bases $\{x_1, \dots, x_n\}$ and $\{y_1, \dots, y_n\}$ with $y_i = \sum_{j=1}^n a_{ij} x_j$, then
+\[
+|G/H| = |\det(a_{ij})|.
+\]</div>
+<div class="thm-box"><strong>Example (p. 28).</strong> For $G = \mathbb{Z} \times \mathbb{Z}$ with $x_1 = (1,0), x_2 = (0,1)$ and $H = 2\mathbb{Z} \times 3\mathbb{Z}$ with $y_1 = (2,0), y_2 = (0,3)$, the matrix is $A = \begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{pmatrix}$, so $|G/H| = |\det(A)| = 6 = |\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}|$.</div>
+        </section><section id="symmetric-polynomials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Symmetric Polynomials</span><a class="sec-link" href="#symmetric-polynomials" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (pp. 28–29).</strong> A polynomial $f(x_1, \dots, x_n)$ is called <em>symmetric</em> if
+\[
+f(x_1, \dots, x_n) = f(x_{\sigma(1)}, \dots, x_{\sigma(n)}) \qquad \forall\,\sigma \in S_n.
+\]
+The <em>elementary symmetric polynomials</em> in $x_1, \dots, x_n$ are
+\[
+s_1 = \sum_{i=1}^n x_i, \quad s_2 = \sum_{1 \le i &lt; j \le n} x_i x_j, \quad s_3 = \sum_{1 \le i &lt; j &lt; k \le n} x_i x_j x_k, \quad \dots, \quad s_n = x_1 x_2 \cdots x_n.
+\]</div>
+<div class="thm-box"><strong>Example (p. 29).</strong> For $f(x_1, x_2, x_3) = x_1^3 + x_2^3 + x_3^3$, using $x_1^3 + x_2^3 + x_3^3 - 3x_1 x_2 x_3 = (x_1+x_2+x_3)(x_1^2+x_2^2+x_3^2 - x_1 x_2 - x_2 x_3 - x_3 x_1)$, we obtain
+\[
+f(x_1, x_2, x_3) = s_1(s_1^2 - 3s_2) + 3s_3.
+\]</div>
+        </section><section id="algebraic-numbers-number-fields-and-discriminants-pp-29-41" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Algebraic Numbers, Number Fields, and Discriminants (pp. 29–41)</span><a class="sec-link" href="#algebraic-numbers-number-fields-and-discriminants-pp-29-41" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="algebraic-numbers-and-countability-04-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Algebraic Numbers and Countability (04/09/2025)</span><a class="sec-link" href="#algebraic-numbers-and-countability-04-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Algebraic Number, p. 29).</strong> A complex number $\alpha \in \mathbb{C}$ is called an <em>algebraic number</em> if it is algebraic over $\mathbb{Q}$, i.e., there exists a nonzero polynomial $f(x) \in \mathbb{Q}[x]$ such that $f(\alpha) = 0$. The set of all algebraic numbers is denoted by $\mathbb{A}$.</div>
+<div class="thm-box"><strong>Example (p. 29).</strong> The numbers $\sqrt{2}$, $\sqrt{3}$, $\sqrt{2}+\sqrt{3}$, and the $n$-th roots of unity $\zeta_n = e^{2\pi i/n}$ ($n \ge 1$) are all algebraic numbers (satisfying $x^2-2=0$, $x^2-3=0$, $x^4-10x^2+1=0$, and $x^n-1=0$, respectively).</div>
+<div class="thm-box"><strong>Theorem (Countability of $\mathbb{A}$, pp. 29–30).</strong> The set $\mathbb{A}$ of all algebraic numbers is countable.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For each integer $d \ge 1$, let $\mathbb{A}_d$ denote the set of all complex numbers that are roots of nonzero polynomials in $\mathbb{Z}[x]$ of degree $d$ (clearing denominators shows every $\alpha \in \mathbb{A}$ is a root of some nonzero polynomial in $\mathbb{Z}[x]$). Thus
+\[
+\mathbb{A} = \bigcup_{d=1}^{\infty} \mathbb{A}_d.
+\]
+For a fixed $d \ge 1$, the set of polynomials of degree $d$ in $\mathbb{Z}[x]$ is in bijection with $(\mathbb{Z} \setminus \{0\}) \times \mathbb{Z}^d$, which is a finite product of countable sets and hence countable. By the Fundamental Theorem of Algebra, each nonzero polynomial of degree $d$ has at most $d$ complex roots. Therefore $\mathbb{A}_d$ is a countable union of finite sets, hence countable. Consequently, $\mathbb{A}$ is a countable union of countable sets, and is therefore countable. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 30).</strong> Since $\mathbb{C}$ (and $\mathbb{R}$) is uncountable while $\mathbb{A}$ is countable, the set $\mathbb{C} \setminus \mathbb{A}$ of transcendental numbers is uncountable (in particular, transcendental numbers exist).</div>
+<div class="thm-box"><strong>Theorem ($\mathbb{A}$ is a Subfield of $\mathbb{C}$, pp. 30–31).</strong> The set $\mathbb{A}$ is a subfield of $\mathbb{C}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Clearly $0, 1 \in \mathbb{A}$ (roots of $x$ and $x-1$). Let $\alpha, \beta \in \mathbb{A}$. Then $[\mathbb{Q}(\alpha):\mathbb{Q}] &lt; \infty$ and $[\mathbb{Q}(\beta):\mathbb{Q}] &lt; \infty$. Consider the tower $\mathbb{Q} \subseteq \mathbb{Q}(\alpha) \subseteq \mathbb{Q}(\alpha, \beta)$. Since $\beta$ is algebraic over $\mathbb{Q}$, it is also algebraic over $\mathbb{Q}(\alpha)$, so $[\mathbb{Q}(\alpha,\beta):\mathbb{Q}(\alpha)] \le [\mathbb{Q}(\beta):\mathbb{Q}] &lt; \infty$. By the Tower Theorem,
+\[
+[\mathbb{Q}(\alpha, \beta) : \mathbb{Q}] = [\mathbb{Q}(\alpha, \beta) : \mathbb{Q}(\alpha)] \, [\mathbb{Q}(\alpha) : \mathbb{Q}] \le [\mathbb{Q}(\beta) : \mathbb{Q}] \, [\mathbb{Q}(\alpha) : \mathbb{Q}] &lt; \infty.
+\]
+For any element $\gamma \in \mathbb{Q}(\alpha, \beta)$, we have $\mathbb{Q} \subseteq \mathbb{Q}(\gamma) \subseteq \mathbb{Q}(\alpha, \beta)$, so $[\mathbb{Q}(\gamma):\mathbb{Q}] \le [\mathbb{Q}(\alpha,\beta):\mathbb{Q}] &lt; \infty$, which implies $\gamma$ is algebraic over $\mathbb{Q}$, i.e., $\gamma \in \mathbb{A}$. Since $\mathbb{Q}(\alpha,\beta)$ is a field, $\alpha - \beta \in \mathbb{Q}(\alpha,\beta) \subseteq \mathbb{A}$, $\alpha\beta \in \mathbb{Q}(\alpha,\beta) \subseteq \mathbb{A}$, and if $\beta \neq 0$, then $\alpha\beta^{-1} \in \mathbb{Q}(\alpha,\beta) \subseteq \mathbb{A}$. Hence $\mathbb{A}$ is a subfield of $\mathbb{C}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (pp. 31–32).</strong> <ol class="note-list"><li>$[\mathbb{A} : \mathbb{Q}] = \infty$. Indeed, for any integer $n \ge 1$, the polynomial $x^{n+1} - 2 \in \mathbb{Q}[x]$ is irreducible over $\mathbb{Q}$ by Eisenstein's criterion (with $p = 2$). Letting $\alpha = 2^{1/(n+1)} \in \mathbb{A}$, we have $[\mathbb{Q}(\alpha):\mathbb{Q}] = n+1$. Since $\mathbb{Q}(\alpha) \subseteq \mathbb{A}$, we get $[\mathbb{A}:\mathbb{Q}] \ge n+1$ for every $n \ge 1$, so $[\mathbb{A}:\mathbb{Q}] = \infty$.</li><li>$\mathbb{A}$ is algebraically closed (it is the algebraic closure of $\mathbb{Q}$ inside $\mathbb{C}$).</li></ol></div>
+        </section><section id="number-fields-and-the-primitive-element-theorem-05-09-2025-08-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Number Fields and the Primitive Element Theorem (05/09/2025–08/09/2025)</span><a class="sec-link" href="#number-fields-and-the-primitive-element-theorem-05-09-2025-08-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Number Field, p. 32).</strong> A <em>number field</em> is a subfield $K$ of $\mathbb{C}$ such that $[K : \mathbb{Q}] &lt; \infty$. The integer $n = [K : \mathbb{Q}]$ is called the <em>degree</em> of $K$.</div>
+<div class="thm-box"><strong>Remark (p. 32).</strong> Every number field $K$ is contained in $\mathbb{A}$, since for any $\alpha \in K$, $[\mathbb{Q}(\alpha):\mathbb{Q}] \le [K:\mathbb{Q}] &lt; \infty$. Moreover, if $[K:\mathbb{Q}] = n$ and $\{\alpha_1, \dots, \alpha_n\}$ is a $\mathbb{Q}$-basis of $K$, then $K = \mathbb{Q}(\alpha_1, \dots, \alpha_n)$ where each $\alpha_i \in \mathbb{A}$.</div>
+<div class="thm-box"><strong>Theorem (Primitive Element Theorem, pp. 32–35).</strong> Every number field $K$ is a simple extension of $\mathbb{Q}$; that is, there exists $\theta \in K$ (called a <em>primitive element</em>) such that $K = \mathbb{Q}(\theta)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $[K:\mathbb{Q}] &lt; \infty$, we may write $K = \mathbb{Q}(\alpha_1, \dots, \alpha_r)$ for finitely many algebraic elements $\alpha_1, \dots, \alpha_r \in K$. By induction on $r$, it suffices to prove that for any two algebraic numbers $\alpha, \beta \in \mathbb{A}$, there exists $\theta \in \mathbb{Q}(\alpha, \beta)$ such that $\mathbb{Q}(\alpha, \beta) = \mathbb{Q}(\theta)$.
+
+Let $p(x), q(x) \in \mathbb{Q}[x]$ be the minimal polynomials of $\alpha$ and $\beta$ over $\mathbb{Q}$, respectively. Over $\mathbb{C}$, they split into linear factors:
+\[
+p(x) = \prod_{i=1}^{n} (x - \alpha_i), \qquad q(x) = \prod_{k=1}^{m} (x - \beta_k),
+\]
+where $\alpha_1 = \alpha$, $\beta_1 = \beta$, and since $\operatorname{char}(\mathbb{Q}) = 0$, irreducible polynomials over $\mathbb{Q}$ are separable, so $\alpha_1, \dots, \alpha_n$ are pairwise distinct and $\beta_1, \dots, \beta_m$ are pairwise distinct.
+
+Consider the equations
+\[
+\alpha_i + c\beta_k = \alpha_1 + c\beta_1 \qquad (1 \le i \le n,\ 2 \le k \le m).
+\]
+For each such pair $(i,k)$, since $\beta_k \neq \beta_1$, this equation has the unique solution $c = (\alpha_1 - \alpha_i)/(\beta_k - \beta_1)$ in $\mathbb{C}$. There are only finitely many such forbidden values of $c$. Since $\mathbb{Q}$ is infinite, we can choose $c \in \mathbb{Q} \setminus \{0\}$ such that
+\[
+\alpha_i + c\beta_k \neq \alpha_1 + c\beta_1 \qquad \text{for all } 1 \le i \le n,\ 2 \le k \le m.
+\]
+Set $\theta = \alpha + c\beta \in \mathbb{Q}(\alpha, \beta)$. Clearly $\mathbb{Q}(\theta) \subseteq \mathbb{Q}(\alpha, \beta)$. To prove the reverse inclusion, define $g(x) = p(\theta - cx) \in \mathbb{Q}(\theta)[x]$. Then
+\[
+g(\beta) = p(\theta - c\beta) = p(\alpha) = 0, \qquad q(\beta) = 0.
+\]
+Let $h(x) \in \mathbb{Q}(\theta)[x]$ be the minimal polynomial of $\beta$ over $\mathbb{Q}(\theta)$. Then $h(x) \mid g(x)$ and $h(x) \mid q(x)$ in $\mathbb{Q}(\theta)[x]$ (and hence in $\mathbb{C}[x]$). Therefore every complex root of $h(x)$ is a common root of $g(x)$ and $q(x)$. If $\beta_k$ ($k \ge 2$) were a root of $g(x)$, then $p(\theta - c\beta_k) = 0$, so $\theta - c\beta_k = \alpha_i$ for some $1 \le i \le n$, i.e., $\alpha_i + c\beta_k = \alpha_1 + c\beta_1$, contradicting our choice of $c$. Thus $\beta = \beta_1$ is the unique common root of $g(x)$ and $q(x)$ in $\mathbb{C}$. Since $q(x)$ has only simple roots, $h(x)$ cannot have $\beta$ as a repeated root. Hence $h(x) = x - \beta \in \mathbb{Q}(\theta)[x]$, so $\beta \in \mathbb{Q}(\theta)$. It follows that $\alpha = \theta - c\beta \in \mathbb{Q}(\theta)$, and therefore $\mathbb{Q}(\alpha, \beta) = \mathbb{Q}(\theta)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 35).</strong> The primitive element $\theta$ is not unique. For instance, if $K = \mathbb{Q}(\theta)$, then for any $c \in \mathbb{Q}$ and $d \in \mathbb{Q} \setminus \{0\}$, we also have $K = \mathbb{Q}(\theta + c) = \mathbb{Q}(d\theta)$.</div>
+        </section><section id="embeddings-field-polynomials-and-k-conjugates-08-09-2025-09-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Embeddings, Field Polynomials, and $K$-Conjugates (08/09/2025–09/09/2025)</span><a class="sec-link" href="#embeddings-field-polynomials-and-k-conjugates-08-09-2025-09-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Embeddings of a Number Field, pp. 35–36).</strong> Let $K = \mathbb{Q}(\theta)$ be a number field of degree $n = [K:\mathbb{Q}]$, and let $\theta_1, \dots, \theta_n \in \mathbb{C}$ be the distinct roots of the minimal polynomial $p_\theta(x) \in \mathbb{Q}[x]$ of $\theta$ over $\mathbb{Q}$ (the <em>conjugates</em> of $\theta$). Then there exist precisely $n$ distinct field monomorphisms (embeddings) $\sigma_1, \dots, \sigma_n : K \hookrightarrow \mathbb{C}$, given by
+\[
+\sigma_i(f(\theta)) = f(\theta_i) \qquad \text{for all } f(x) \in \mathbb{Q}[x], \quad 1 \le i \le n.
+\]
+Each $\sigma_i$ fixes $\mathbb{Q}$ pointwise and defines a $\mathbb{Q}$-isomorphism from $K$ onto $\mathbb{Q}(\theta_i) \subseteq \mathbb{C}$.</div>
+<div class="thm-box"><strong>Definition (Field Polynomial and $K$-Conjugates, pp. 36–37).</strong> Let $K$ be a number field of degree $n$ with embeddings $\sigma_1, \dots, \sigma_n : K \hookrightarrow \mathbb{C}$. For any $\alpha \in K$:
+
+
+<ol class="note-list"><li>The elements $\sigma_1(\alpha), \dots, \sigma_n(\alpha) \in \mathbb{C}$ are called the <em>$K$-conjugates</em> of $\alpha$.</li><li>The <em>field polynomial</em> (or characteristic polynomial) of $\alpha$ over $K$ is
+\[
+f_\alpha(x) = \prod_{i=1}^{n} \bigl(x - \sigma_i(\alpha)\bigr) \in \mathbb{Q}[x].
+\]</li></ol></div>
+<div class="thm-box"><strong>Example (p. 37).</strong> Let $K = \mathbb{Q}(i)$ ($n = 2$), with embeddings $\sigma_1(a+bi) = a+bi$ and $\sigma_2(a+bi) = a-bi$. For $\alpha = 1+i \in K$, the $K$-conjugates are $1+i$ and $1-i$, so the field polynomial is
+\[
+f_\alpha(x) = (x - (1+i))(x - (1-i)) = x^2 - 2x + 2 \in \mathbb{Q}[x].
+\]</div>
+<div class="thm-box"><strong>Theorem (Field Polynomial vs. Minimal Polynomial, pp. 37–38).</strong> Let $K$ be a number field of degree $n$ and let $\alpha \in K$. Let $p_\alpha(x) \in \mathbb{Q}[x]$ be the minimal polynomial of $\alpha$ over $\mathbb{Q}$, with $m = \deg(p_\alpha) = [\mathbb{Q}(\alpha):\mathbb{Q}]$. Then $m \mid n$ and
+\[
+f_\alpha(x) = \bigl(p_\alpha(x)\bigr)^{n/m}.
+\]
+In particular, $f_\alpha(x) \in \mathbb{Q}[x]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $d = [K : \mathbb{Q}(\alpha)] = n/m$. The $m$ embeddings $\tau_1, \dots, \tau_m : \mathbb{Q}(\alpha) \hookrightarrow \mathbb{C}$ send $\alpha$ to the $m$ distinct roots $\alpha_1, \dots, \alpha_m$ of $p_\alpha(x)$. Writing $K = \mathbb{Q}(\alpha)(\eta)$ where $\eta$ has minimal polynomial of degree $d$ over $\mathbb{Q}(\alpha)$, each $\tau_j$ extends in precisely $d$ distinct ways to an embedding $\sigma : K \hookrightarrow \mathbb{C}$. Since there are $m \cdot d = n$ such extensions and $K$ has exactly $n$ embeddings into $\mathbb{C}$, every $\alpha_j$ appears among $\sigma_1(\alpha), \dots, \sigma_n(\alpha)$ with exact multiplicity $d = n/m$. Hence
+\[
+f_\alpha(x) = \prod_{i=1}^{n}(x - \sigma_i(\alpha)) = \prod_{j=1}^{m}(x - \alpha_j)^{n/m} = \bigl(p_\alpha(x)\bigr)^{n/m}. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Characterization via $K$-Conjugates, pp. 38–39).</strong> Let $K = \mathbb{Q}(\theta)$ be a number field of degree $n$ and let $\alpha \in K$.
+
+
+<ol class="note-list"><li>$\alpha \in \mathbb{Q}$ if and only if all $K$-conjugates of $\alpha$ are equal: $\sigma_1(\alpha) = \sigma_2(\alpha) = \cdots = \sigma_n(\alpha)$.</li><li>$\mathbb{Q}(\alpha) = \mathbb{Q}(\theta) = K$ if and only if all $K$-conjugates of $\alpha$ are pairwise distinct.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Using $f_\alpha(x) = p_\alpha(x)^{n/m}$ where $m = \deg(p_\alpha) = [\mathbb{Q}(\alpha):\mathbb{Q}]$:
+(i) All $K$-conjugates are equal iff $p_\alpha(x)$ has only one root iff $m = 1$ iff $[\mathbb{Q}(\alpha):\mathbb{Q}] = 1$ iff $\alpha \in \mathbb{Q}$.
+(ii) All $K$-conjugates are distinct iff each root of $p_\alpha(x)$ occurs with multiplicity $1$ in $f_\alpha(x)$ iff $n/m = 1$ iff $m = n$ iff $[\mathbb{Q}(\alpha):\mathbb{Q}] = [K:\mathbb{Q}]$ iff $\mathbb{Q}(\alpha) = K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 39).</strong> The $K$-conjugates of an element $\alpha \in K$ need not lie in $K$. For example, if $K = \mathbb{Q}(2^{1/3})$, the $K$-conjugates of $2^{1/3}$ are $2^{1/3}$, $2^{1/3}\omega$, and $2^{1/3}\omega^2$ (where $\omega = e^{2\pi i/3}$), and the latter two are non-real complex numbers not belonging to $K \subseteq \mathbb{R}$.</div>
+        </section><section id="the-discriminant-10-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">The Discriminant (10/09/2025)</span><a class="sec-link" href="#the-discriminant-10-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Discriminant of an $n$-tuple, p. 39).</strong> Let $K$ be a number field of degree $n$ with embeddings $\sigma_1, \dots, \sigma_n : K \hookrightarrow \mathbb{C}$. For any $\alpha_1, \dots, \alpha_n \in K$, the <em>discriminant</em> of $\{\alpha_1, \dots, \alpha_n\}$ is defined by
+\[
+\Delta[\alpha_1, \dots, \alpha_n] = \Bigl(\det\bigl(\sigma_i(\alpha_j)\bigr)_{1 \le i,j \le n}\Bigr)^2.
+\]</div>
+<div class="thm-box"><strong>Example (p. 39).</strong> For $K = \mathbb{Q}(i)$ and the $\mathbb{Q}$-basis $\{1, i\}$:
+\[
+\Delta[1, i] = \left(\det \begin{pmatrix} 1 &amp; i \\ 1 &amp; -i \end{pmatrix}\right)^2 = (-2i)^2 = -4.
+\]</div>
+<div class="thm-box"><strong>Proposition (Change-of-Basis Formula, p. 40).</strong> Let $\{\alpha_1, \dots, \alpha_n\}$ and $\{\beta_1, \dots, \beta_n\}$ be two $\mathbb{Q}$-bases of a number field $K$, related by $\beta_j = \sum_{k=1}^{n} a_{kj} \alpha_k$ with $A = (a_{kj}) \in M_n(\mathbb{Q})$ (or equivalently $\beta_i = \sum_{j=1}^n a_{ij}\alpha_j$). Then
+\[
+\Delta[\beta_1, \dots, \beta_n] = (\det A)^2 \, \Delta[\alpha_1, \dots, \alpha_n].
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Applying each embedding $\sigma_i$ gives $\sigma_i(\beta_j) = \sum_{k=1}^{n} \sigma_i(\alpha_k) a_{kj}$, because $a_{kj} \in \mathbb{Q}$ are fixed by $\sigma_i$. Thus the matrix $M_\beta = (\sigma_i(\beta_j))$ equals $M_\alpha A$, where $M_\alpha = (\sigma_i(\alpha_k))$. Taking determinants and squaring yields
+\[
+\Delta[\beta_1, \dots, \beta_n] = (\det M_\beta)^2 = (\det M_\alpha)^2 (\det A)^2 = (\det A)^2 \, \Delta[\alpha_1, \dots, \alpha_n]. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (p. 40).</strong> In $K = \mathbb{Q}(i)$, take $\beta_1 = 1+i$ and $\beta_2 = 1-i$. Then $A = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$ has $\det A = -2$, so
+\[
+\Delta[1+i, 1-i] = (-2)^2 \Delta[1, i] = 4 \cdot (-4) = -16.
+\]</div>
+<div class="thm-box"><strong>Theorem (Vandermonde Formula and Rationality of Discriminant, pp. 40–41).</strong> Let $K = \mathbb{Q}(\theta)$ be a number field of degree $n$, and let $\theta_1, \dots, \theta_n$ be the conjugates of $\theta$. Then:
+
+
+<ol class="note-list"><li>$\displaystyle \Delta[1, \theta, \dots, \theta^{n-1}] = \prod_{1 \le i &lt; j \le n} (\theta_j - \theta_i)^2 = \prod_{1 \le i &lt; j \le n} (\theta_i - \theta_j)^2$.</li><li>For every $\mathbb{Q}$-basis $\{\alpha_1, \dots, \alpha_n\}$ of $K$, we have $\Delta[\alpha_1, \dots, \alpha_n] \in \mathbb{Q} \setminus \{0\}$.</li><li>If all conjugates $\theta_1, \dots, \theta_n$ are real, then $\Delta[1, \theta, \dots, \theta^{n-1}] &gt; 0$ (and hence $\Delta[\alpha_1, \dots, \alpha_n] &gt; 0$ for every $\mathbb{Q}$-basis).</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) The matrix $\bigl(\sigma_i(\theta^{j-1})\bigr) = (\theta_i^{j-1})$ is a Vandermonde matrix with determinant $\prod_{1 \le i &lt; j \le n} (\theta_j - \theta_i)$. Squaring yields the formula.
+
+(ii) Because $\theta_1, \dots, \theta_n$ are distinct roots of $p_\theta \in \mathbb{Q}[x]$, we have $\Delta[1, \theta, \dots, \theta^{n-1}] \neq 0$. Moreover,
+\[
+\Delta[1, \theta, \dots, \theta^{n-1}] = \prod_{1 \le i &lt; j \le n} (\theta_i - \theta_j)^2
+\]
+is a symmetric polynomial in $\theta_1, \dots, \theta_n$ with integer coefficients. By the Fundamental Theorem of Symmetric Polynomials, it is a polynomial with integer coefficients in the elementary symmetric polynomials $s_1, \dots, s_n$ of $\theta_1, \dots, \theta_n$. Since $s_1, \dots, s_n$ are (up to sign) the coefficients of $p_\theta(x) \in \mathbb{Q}[x]$, we have $\Delta[1, \theta, \dots, \theta^{n-1}] \in \mathbb{Q} \setminus \{0\}$. For any other $\mathbb{Q}$-basis $\{\alpha_1, \dots, \alpha_n\}$, the change-of-basis matrix $A \in \mathrm{GL}_n(\mathbb{Q})$ satisfies $(\det A)^2 \in \mathbb{Q} \setminus \{0\}$, so $\Delta[\alpha_1, \dots, \alpha_n] \in \mathbb{Q} \setminus \{0\}$.
+
+(iii) If all $\theta_i \in \mathbb{R}$, then each factor $(\theta_i - \theta_j)^2 &gt; 0$, so $\Delta[1, \theta, \dots, \theta^{n-1}] &gt; 0$, and multiplying by $(\det A)^2 &gt; 0$ preserves positivity. <span class="qed">□</span></div>
+        </section><section id="algebraic-integers-and-integral-bases-pp-42-58" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Algebraic Integers and Integral Bases (pp. 42–58)</span><a class="sec-link" href="#algebraic-integers-and-integral-bases-pp-42-58" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="algebraic-integers-b-and-ring-of-integers-ok-11-09-2025-15-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Algebraic Integers $\mathbb{B}$ and Ring of Integers $\mathcal{O}_K$ (11/09/2025–15/09/2025)</span><a class="sec-link" href="#algebraic-integers-b-and-ring-of-integers-ok-11-09-2025-15-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Algebraic Integer, p. 42).</strong> A complex number $\theta \in \mathbb{C}$ is called an <em>algebraic integer</em> if it is a root of some <em>monic</em> polynomial $f(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_0 \in \mathbb{Z}[x]$. The set of all algebraic integers is denoted by $\mathbb{B}$. Clearly $\mathbb{Z} \subseteq \mathbb{B} \subseteq \mathbb{A}$.</div>
+<div class="thm-box"><strong>Lemma (Finitely Generated Module Criterion, pp. 42–43).</strong> A complex number $\theta$ is an algebraic integer if and only if the additive group $(\mathbb{Z}[\theta], +)$ is finitely generated. Equivalently, $\theta \in \mathbb{B}$ if and only if there exists a finitely generated nonzero abelian subgroup $M \subseteq (\mathbb{C}, +)$ such that $\theta M \subseteq M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Rightarrow)$ If $\theta \in \mathbb{B}$, then $\theta^n + a_{n-1}\theta^{n-1} + \cdots + a_0 = 0$ for some $a_i \in \mathbb{Z}$. By induction, every power $\theta^k$ ($k \ge n$) is a $\mathbb{Z}$-linear combination of $1, \theta, \dots, \theta^{n-1}$. Thus $\mathbb{Z}[\theta] = \mathbb{Z} + \mathbb{Z}\theta + \cdots + \mathbb{Z}\theta^{n-1}$ is finitely generated as an abelian group (and satisfies $\theta \mathbb{Z}[\theta] \subseteq \mathbb{Z}[\theta]$).
+
+$(\Leftarrow)$ Suppose $M = \mathbb{Z} b_1 + \cdots + \mathbb{Z} b_r \subseteq \mathbb{C}$ is a nonzero finitely generated abelian group with $\theta M \subseteq M$. For each $i = 1, \dots, r$, since $\theta b_i \in M$, there exist integers $c_{ij} \in \mathbb{Z}$ such that
+\[
+\theta b_i = \sum_{j=1}^{r} c_{ij} b_j, \qquad \text{i.e.,} \qquad (\theta I_r - C) b = 0,
+\]
+where $C = (c_{ij}) \in M_r(\mathbb{Z})$ and $b = (b_1, \dots, b_r)^T \neq 0$. Thus $B_\theta := \theta I_r - C$ is singular, so $\det(\theta I_r - C) = 0$. The polynomial $f(x) = \det(x I_r - C) \in \mathbb{Z}[x]$ is monic of degree $r$ and satisfies $f(\theta) = 0$. Hence $\theta \in \mathbb{B}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem ($\mathbb{B}$ is a Subring of $\mathbb{A}$, pp. 43–44).</strong> The set $\mathbb{B}$ of all algebraic integers is a subring of $\mathbb{A}$ (with unity).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Clearly $0, 1 \in \mathbb{Z} \subseteq \mathbb{B}$. Let $\alpha, \beta \in \mathbb{B}$. Then there exist $m, n \ge 1$ such that $\mathbb{Z}[\alpha] = \langle 1, \alpha, \dots, \alpha^{m-1} \rangle_\mathbb{Z}$ and $\mathbb{Z}[\beta] = \langle 1, \beta, \dots, \beta^{n-1} \rangle_\mathbb{Z}$. Let $M$ be the additive subgroup of $\mathbb{C}$ generated by the $mn$ products $\{\alpha^i \beta^j : 0 \le i &lt; m,\ 0 \le j &lt; n\}$. Clearly $1 \in M$, so $M \neq 0$, and $M$ is finitely generated as an abelian group. Moreover, $\alpha M \subseteq M$ and $\beta M \subseteq M$. Therefore $(\alpha - \beta)M \subseteq M$ and $(\alpha\beta)M \subseteq M$. By the previous lemma, $\alpha - \beta \in \mathbb{B}$ and $\alpha\beta \in \mathbb{B}$. Thus $\mathbb{B}$ is a subring of $\mathbb{A}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Integral Closure of $\mathbb{B}$, p. 44).</strong> If $\theta \in \mathbb{C}$ is a root of a monic polynomial $f(x) = x^n + \beta_{n-1}x^{n-1} + \cdots + \beta_0 \in \mathbb{B}[x]$, then $\theta \in \mathbb{B}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $M$ be the $\mathbb{Z}$-span of all products $\beta_0^{e_0} \beta_1^{e_1} \cdots \beta_{n-1}^{e_{n-1}} \theta^k$, where $0 \le k &lt; n$ and $0 \le e_j &lt; d_j := \deg(p_{\beta_j})$. Since each $\beta_j \in \mathbb{B}$, $\beta_j^{d_j}$ is a $\mathbb{Z}$-linear combination of lower powers of $\beta_j$; since $f(\theta) = 0$ is monic, $\theta^n$ is a $\mathbb{Z}[\beta_0, \dots, \beta_{n-1}]$-linear combination of $1, \theta, \dots, \theta^{n-1}$. Thus $M$ is a nonzero finitely generated abelian group satisfying $\theta M \subseteq M$, so $\theta \in \mathbb{B}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise (p. 44).</strong> Prove that if $\alpha \in \mathbb{B}$, then $\sqrt{\alpha} \in \mathbb{B}$. (Hint: $\sqrt{\alpha}$ is a root of $x^2 - \alpha \in \mathbb{B}[x]$.)</div>
+<div class="thm-box"><strong>Definition (Ring of Integers $\mathcal{O}_K$, p. 44).</strong> For a number field $K$, the subring
+\[
+\mathcal{O}_K = K \cap \mathbb{B}
+\]
+is called the <em>ring of integers</em> of $K$.</div>
+<div class="thm-box"><strong>Theorem (Clearing Denominators, pp. 44–45).</strong> For every $\alpha \in K$, there exists a nonzero integer $c \in \mathbb{Z}$ such that $c\alpha \in \mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\alpha \in K \subseteq \mathbb{A}$, it satisfies a nonzero polynomial equation $b_n \alpha^n + b_{n-1}\alpha^{n-1} + \cdots + b_0 = 0$ with $b_i \in \mathbb{Z}$ and $b_n \neq 0$. Multiplying by $b_n^{n-1}$ gives
+\[
+(b_n\alpha)^n + b_{n-1}(b_n\alpha)^{n-1} + b_{n-2}b_n(b_n\alpha)^{n-2} + \cdots + b_0 b_n^{n-1} = 0.
+\]
+Thus $b_n \alpha$ is a root of a monic polynomial in $\mathbb{Z}[x]$, so $b_n\alpha \in K \cap \mathbb{B} = \mathcal{O}_K$. Take $c = b_n$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (15/09/2025, p. 45).</strong> Every number field $K$ can be written as $K = \mathbb{Q}(\theta)$ for some algebraic integer $\theta \in \mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the Primitive Element Theorem, $K = \mathbb{Q}(\alpha)$ for some $\alpha \in K$. Choose $c \in \mathbb{Z} \setminus \{0\}$ such that $\theta := c\alpha \in \mathcal{O}_K$. Then $\mathbb{Q}(\theta) = \mathbb{Q}(c\alpha) = \mathbb{Q}(\alpha) = K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 46).</strong> Even when $K = \mathbb{Q}(\theta)$ with $\theta \in \mathcal{O}_K$, we do <em>not</em> in general have $\mathcal{O}_K = \mathbb{Z}[\theta]$. For example, in $K = \mathbb{Q}(\sqrt{5})$, we have $\sqrt{5} \in \mathcal{O}_K$, yet $\omega = \frac{1+\sqrt{5}}{2} \in K$ is a root of $x^2 - x - 1 = 0$, so $\omega \in \mathcal{O}_K \setminus \mathbb{Z}[\sqrt{5}]$.</div>
+<div class="thm-box"><strong>Lemma (Minimal Polynomial of an Algebraic Integer, pp. 46–47).</strong> Let $\alpha \in \mathbb{A}$ and let $p_\alpha(x) \in \mathbb{Q}[x]$ be its minimal polynomial over $\mathbb{Q}$. Then $\alpha \in \mathbb{B}$ if and only if $p_\alpha(x) \in \mathbb{Z}[x]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Leftarrow)$ Immediate, since $p_\alpha(x)$ is monic.
+
+$(\Rightarrow)$ Suppose $\alpha \in \mathbb{B}$, so there exists a monic polynomial $f(x) \in \mathbb{Z}[x]$ with $f(\alpha) = 0$. Then $p_\alpha(x) \mid f(x)$ in $\mathbb{Q}[x]$, so $f(x) = p_\alpha(x) q(x)$ for some monic $q(x) \in \mathbb{Q}[x]$. Clear denominators by choosing positive integers $a, b$ such that $a p_\alpha(x)$ and $b q(x)$ are primitive polynomials in $\mathbb{Z}[x]$. Then
+\[
+ab\, f(x) = \bigl(a p_\alpha(x)\bigr)\bigl(b q(x)\bigr).
+\]
+By Gauss's Lemma, the product of two primitive polynomials in $\mathbb{Z}[x]$ is primitive, so the content of the right-hand side is $1$. Since $f(x) \in \mathbb{Z}[x]$ is monic, it is also primitive, so the content of the left-hand side is $ab$. Hence $ab = 1$, giving $a = b = 1$ and $p_\alpha(x) \in \mathbb{Z}[x]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (p. 47).</strong> $\mathbb{B} \cap \mathbb{Q} = \mathbb{Z}$. (That is, the ring of integers of $\mathbb{Q}$ is $\mathcal{O}_\mathbb{Q} = \mathbb{Z}$.)</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Clearly $\mathbb{Z} \subseteq \mathbb{B} \cap \mathbb{Q}$. Conversely, if $\alpha \in \mathbb{B} \cap \mathbb{Q}$, its minimal polynomial over $\mathbb{Q}$ is $p_\alpha(x) = x - \alpha$. By the preceding lemma, $x - \alpha \in \mathbb{Z}[x]$, so $\alpha \in \mathbb{Z}$. <span class="qed">□</span></div>
+        </section><section id="integral-bases-and-existence-16-09-2025-17-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Integral Bases and Existence (16/09/2025–17/09/2025)</span><a class="sec-link" href="#integral-bases-and-existence-16-09-2025-17-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Integral Basis, p. 47).</strong> Let $K$ be a number field. An <em>integral basis</em> of $K$ (or a $\mathbb{Z}$-basis of $\mathcal{O}_K$) is a finite subset $\{\alpha_1, \dots, \alpha_s\} \subseteq \mathcal{O}_K$ that forms a $\mathbb{Z}$-basis for the additive group $(\mathcal{O}_K, +)$, i.e., every $\alpha \in \mathcal{O}_K$ can be written uniquely as $\alpha = c_1\alpha_1 + \cdots + c_s\alpha_s$ with $c_i \in \mathbb{Z}$.</div>
+<div class="thm-box"><strong>Remark (p. 48).</strong> Any integral basis $\{\alpha_1, \dots, \alpha_s\}$ of $K$ is also a $\mathbb{Q}$-basis of $K$, so necessarily $s = [K:\mathbb{Q}] = n$. (Indeed, clearing denominators expresses any $\alpha \in K$ as a $\mathbb{Q}$-linear combination of the $\alpha_i$, and clearing denominators in any $\mathbb{Q}$-linear relation gives a $\mathbb{Z}$-linear relation.) However, a $\mathbb{Q}$-basis contained in $\mathcal{O}_K$ need not be an integral basis; e.g., $\{1, \sqrt{5}\}$ is not an integral basis of $\mathbb{Q}(\sqrt{5})$.</div>
+<div class="thm-box"><strong>Lemma (p. 48).</strong> If $\{\alpha_1, \dots, \alpha_n\} \subseteq \mathcal{O}_K$ is a $\mathbb{Q}$-basis of $K$, then $\Delta[\alpha_1, \dots, \alpha_n] \in \mathbb{Z} \setminus \{0\}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We already know $\Delta[\alpha_1, \dots, \alpha_n] \in \mathbb{Q} \setminus \{0\}$. Since each $\alpha_j \in \mathbb{B}$, its $K$-conjugates $\sigma_i(\alpha_j)$ are also roots of $p_{\alpha_j} \in \mathbb{Z}[x]$, hence belong to $\mathbb{B}$. Since $\mathbb{B}$ is a ring, $\Delta[\alpha_1, \dots, \alpha_n] = \det(\sigma_i(\alpha_j))^2 \in \mathbb{B}$. Therefore $\Delta[\alpha_1, \dots, \alpha_n] \in \mathbb{B} \cap \mathbb{Q} = \mathbb{Z}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Existence of an Integral Basis, pp. 48–49).</strong> Every number field $K$ of degree $n$ has an integral basis.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By clearing denominators, there exists at least one $\mathbb{Q}$-basis of $K$ consisting of elements of $\mathcal{O}_K$. Since the discriminant of any such basis is a nonzero integer, the set
+\[
+\bigl\{|\Delta[\alpha_1, \dots, \alpha_n]| : \{\alpha_1, \dots, \alpha_n\} \subseteq \mathcal{O}_K \text{ is a $\mathbb{Q}$-basis of } K\bigr\}
+\]
+is a nonempty subset of $\mathbb{N}$. By the Well-Ordering Principle, it has a least element. Choose a $\mathbb{Q}$-basis $\{\omega_1, \dots, \omega_n\} \subseteq \mathcal{O}_K$ attaining this minimum value $|\Delta[\omega_1, \dots, \omega_n]|$.
+
+We claim that $\{\omega_1, \dots, \omega_n\}$ is an integral basis of $K$. It is already $\mathbb{Z}$-linearly independent (being $\mathbb{Q}$-linearly independent). Suppose for contradiction that it does not span $\mathcal{O}_K$ over $\mathbb{Z}$. Then there exists $\omega \in \mathcal{O}_K$ written as
+\[
+\omega = c_1\omega_1 + \cdots + c_n\omega_n \qquad (c_i \in \mathbb{Q})
+\]
+with at least one $c_i \notin \mathbb{Z}$. After relabelling, assume $c_1 \notin \mathbb{Z}$. Write $c_1 = a + r$ with $a \in \mathbb{Z}$ and $0 &lt; r &lt; 1$. Define
+\[
+\psi_1 = \omega - a\omega_1 = r\omega_1 + c_2\omega_2 + \cdots + c_n\omega_n \in \mathcal{O}_K,
+\]
+and set $\psi_j = \omega_j$ for $j = 2, \dots, n$. Then $\{\psi_1, \dots, \psi_n\} \subseteq \mathcal{O}_K$, and the change-of-basis matrix from $\{\omega_i\}$ to $\{\psi_i\}$ is upper/lower triangular with diagonal entries $(r, 1, \dots, 1)$, so its determinant is $r \neq 0$. Hence $\{\psi_1, \dots, \psi_n\}$ is a $\mathbb{Q}$-basis of $K$ contained in $\mathcal{O}_K$, and
+\[
+|\Delta[\psi_1, \dots, \psi_n]| = r^2 |\Delta[\omega_1, \dots, \omega_n]| &lt; |\Delta[\omega_1, \dots, \omega_n]|,
+\]
+since $0 &lt; r &lt; 1$. This contradicts the minimality of $|\Delta[\omega_1, \dots, \omega_n]|$. Thus all $c_i \in \mathbb{Z}$, and $\{\omega_1, \dots, \omega_n\}$ is an integral basis of $K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Ring of Integers of $\mathbb{Q}(\sqrt{5})$, pp. 49–50).</strong> Let $K = \mathbb{Q}(\sqrt{5})$. Any $\alpha \in K$ has the form $\alpha = a + b\sqrt{5}$ ($a, b \in \mathbb{Q}$). Then $\alpha \in \mathcal{O}_K$ iff its trace and norm lie in $\mathbb{Z}$ (or directly via $p_\alpha(x) = x^2 - 2ax + (a^2 - 5b^2) \in \mathbb{Z}[x]$). Setting $m = 2a \in \mathbb{Z}$, we get $m^2 - 20b^2 \in 4\mathbb{Z}$, so $n := 2b \in \mathbb{Z}$ and $m^2 - 5n^2 \equiv 0 \pmod{4}$. Thus $m^2 \equiv n^2 \pmod{4}$, which forces $m \equiv n \pmod{2}$.
+
+
+<ul class="note-list"><li><em>Case 1 ($m, n$ both even):</em> $a = m/2, b = n/2 \in \mathbb{Z}$, so $\alpha = a + b\sqrt{5} \in \mathbb{Z}\bigl[\frac{1+\sqrt{5}}{2}\bigr]$.</li><li><em>Case 2 ($m, n$ both odd):</em> Writing $m = 2k + n$ with $k \in \mathbb{Z}$, we have $\alpha = \frac{m + n\sqrt{5}}{2} = k + n\frac{1+\sqrt{5}}{2} \in \mathbb{Z}\bigl[\frac{1+\sqrt{5}}{2}\bigr]$.</li></ul>
+
+
+ <em>Remark (clerical clarification, p. 50):</em> In the notes, Case 2 stops at writing $p=m/2, q=n/2$; explicitly observing $m \equiv n \pmod 2 \implies \alpha = k + n\frac{1+\sqrt{5}}{2}$ completes the inclusion $\mathcal{O}_K \subseteq \mathbb{Z}\bigl[\frac{1+\sqrt{5}}{2}\bigr]$. Conversely, $\frac{1+\sqrt{5}}{2}$ satisfies $x^2 - x - 1 = 0$, so $\mathcal{O}_K = \mathbb{Z}\bigl[\frac{1+\sqrt{5}}{2}\bigr]$, with integral basis $\bigl\{1, \frac{1+\sqrt{5}}{2}\bigr\}$ and field discriminant $d_K = \Delta\bigl[1, \frac{1+\sqrt{5}}{2}\bigr] = 5$.</div>
+<div class="thm-box"><strong>Exercise (Homework, p. 50).</strong> Show that the ring of integers of $K = \mathbb{Q}(\sqrt{2})$ is $\mathcal{O}_K = \mathbb{Z}[\sqrt{2}]$, with integral basis $\{1, \sqrt{2}\}$ and discriminant $d_K = 8$.</div>
+<div class="thm-box"><strong>Theorem (Square-Free Discriminant Test, p. 51).</strong> Let $K$ be a number field of degree $n$, and let $\{\alpha_1, \dots, \alpha_n\} \subseteq \mathcal{O}_K$ be a $\mathbb{Q}$-basis of $K$. If $\Delta[\alpha_1, \dots, \alpha_n]$ is <em>square-free</em> (i.e., not divisible by $p^2$ for any prime $p$), then $\{\alpha_1, \dots, \alpha_n\}$ is an integral basis of $K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{\omega_1, \dots, \omega_n\}$ be an integral basis of $K$. Then each $\alpha_i$ is a $\mathbb{Z}$-linear combination of $\omega_1, \dots, \omega_n$, say via a matrix $A \in M_n(\mathbb{Z})$. Therefore
+\[
+\Delta[\alpha_1, \dots, \alpha_n] = (\det A)^2 \, \Delta[\omega_1, \dots, \omega_n].
+\]
+Since $\Delta[\alpha_1, \dots, \alpha_n]$ is square-free and $\det A \in \mathbb{Z}$, we must have $(\det A)^2 = 1$, i.e., $\det A = \pm 1$. Hence $A^{-1} \in M_n(\mathbb{Z})$, so each $\omega_i$ is a $\mathbb{Z}$-linear combination of $\alpha_1, \dots, \alpha_n$. Thus $\{\alpha_1, \dots, \alpha_n\}$ is an integral basis of $K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 51).</strong> The converse is false: for $K = \mathbb{Q}(\sqrt{7})$, the integral basis is $\{1, \sqrt{7}\}$, yet $\Delta[1, \sqrt{7}] = 28 = 2^2 \cdot 7$ is not square-free.</div>
+<div class="thm-box"><strong>Definition (Field Discriminant $d_K$, p. 52).</strong> All integral bases of a number field $K$ are related by unimodular matrices ($\det A = \pm 1$), so they all have the same discriminant. This common integer is called the <em>discriminant of the number field $K$</em> and is denoted by $d_K$ (or $\operatorname{disc}(K)$).</div>
+        </section><section id="norm-trace-and-computing-ok-17-09-2025-22-09-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Norm, Trace, and Computing $\mathcal{O}_K$ (17/09/2025–22/09/2025)</span><a class="sec-link" href="#norm-trace-and-computing-ok-17-09-2025-22-09-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Norm and Trace, p. 52).</strong> Let $K$ be a number field of degree $n$ with embeddings $\sigma_1, \dots, \sigma_n : K \hookrightarrow \mathbb{C}$. For $\alpha \in K$:
+\[
+\operatorname{N}(\alpha) = \prod_{i=1}^{n} \sigma_i(\alpha), \qquad \operatorname{Tr}(\alpha) = \sum_{i=1}^{n} \sigma_i(\alpha).
+\]</div>
+<div class="thm-box"><strong>Proposition (Basic Properties of Norm and Trace, pp. 52–53).</strong> For all $\alpha, \beta \in K$:
+
+
+<ol class="note-list"><li>$\operatorname{Tr}(\alpha), \operatorname{N}(\alpha) \in \mathbb{Q}$; if $\alpha \in \mathcal{O}_K$, then $\operatorname{Tr}(\alpha), \operatorname{N}(\alpha) \in \mathbb{Z}$.</li><li>$\operatorname{Tr}(\alpha + \beta) = \operatorname{Tr}(\alpha) + \operatorname{Tr}(\beta)$ and $\operatorname{Tr}(c\alpha) = c\operatorname{Tr}(\alpha)$ for $c \in \mathbb{Q}$.</li><li>$\operatorname{N}(\alpha\beta) = \operatorname{N}(\alpha)\operatorname{N}(\beta)$ and $\operatorname{N}(c\alpha) = c^n \operatorname{N}(\alpha)$ for $c \in \mathbb{Q}$.</li><li>$\operatorname{N}(\alpha) = 0 \iff \alpha = 0$.</li><li>If $f_\alpha(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_0$ is the field polynomial of $\alpha$, then $\operatorname{Tr}(\alpha) = -a_{n-1}$ and $\operatorname{N}(\alpha) = (-1)^n a_0$.</li></ol></div>
+<div class="thm-box"><strong>Theorem (Discriminant via Norm of Derivative, pp. 53–54).</strong> Let $K = \mathbb{Q}(\theta)$ be a number field of degree $n$ with minimal polynomial $p_\theta(x) \in \mathbb{Q}[x]$. Then
+\[
+\Delta[1, \theta, \dots, \theta^{n-1}] = (-1)^{n(n-1)/2} \, \operatorname{N}\bigl(p_\theta'(\theta)\bigr).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Write $p_\theta(x) = \prod_{j=1}^n (x - \theta_j)$, where $\theta_1, \dots, \theta_n$ are the conjugates of $\theta$. Differentiating by the product rule and evaluating at $\theta_i$ gives
+\[
+p_\theta'(\theta_i) = \prod_{\substack{j=1 \\ j \neq i}}^{n} (\theta_i - \theta_j).
+\]
+Since $\sigma_i(p_\theta'(\theta)) = p_\theta'(\theta_i)$, taking the product over $i = 1, \dots, n$ yields
+\[
+\operatorname{N}\bigl(p_\theta'(\theta)\bigr) = \prod_{i=1}^{n} \prod_{\substack{j=1 \\ j \neq i}}^{n} (\theta_i - \theta_j) = \prod_{1 \le i &lt; j \le n} (\theta_i - \theta_j)(\theta_j - \theta_i) = (-1)^{n(n-1)/2} \prod_{1 \le i &lt; j \le n} (\theta_i - \theta_j)^2,
+\]
+since there are $\binom{n}{2} = \frac{n(n-1)}{2}$ pairs $(i,j)$ with $1 \le i &lt; j \le n$. Multiplying both sides by $(-1)^{n(n-1)/2}$ gives the result. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Discriminant as Trace Determinant, p. 54).</strong> For any $\alpha_1, \dots, \alpha_n \in K$,
+\[
+\Delta[\alpha_1, \dots, \alpha_n] = \det\bigl(\operatorname{Tr}(\alpha_i \alpha_j)\bigr)_{1 \le i,j \le n}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $M = (\sigma_k(\alpha_i))_{1 \le k,i \le n}$. Then the $(i,j)$-entry of $M^T M$ is
+\[
+(M^T M)_{ij} = \sum_{k=1}^{n} \sigma_k(\alpha_i)\sigma_k(\alpha_j) = \sum_{k=1}^{n} \sigma_k(\alpha_i \alpha_j) = \operatorname{Tr}(\alpha_i \alpha_j).
+\]
+Hence $\det(\operatorname{Tr}(\alpha_i\alpha_j)) = \det(M^T M) = (\det M)^2 = \Delta[\alpha_1, \dots, \alpha_n]$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Index–Discriminant Formula, 22/09/2025, p. 55).</strong> Let $G$ be a subgroup of $(\mathcal{O}_K, +)$ of rank $n = [K:\mathbb{Q}]$, with $\mathbb{Z}$-basis $\{\alpha_1, \dots, \alpha_n\}$. Then
+\[
+\Delta[\alpha_1, \dots, \alpha_n] = |\mathcal{O}_K / G|^2 \, d_K.
+\]
+In particular, $|\mathcal{O}_K / G|^2 \mid \Delta_G$, where $\Delta_G := \Delta[\alpha_1, \dots, \alpha_n]$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{\omega_1, \dots, \omega_n\}$ be an integral basis of $K$ (a $\mathbb{Z}$-basis of $\mathcal{O}_K$). Write $\alpha_i = \sum_{j=1}^n a_{ij}\omega_j$ with $a_{ij} \in \mathbb{Z}$. By the Index Determinant Formula, $|\mathcal{O}_K/G| = |\det(a_{ij})|$. By the discriminant change-of-basis formula,
+\[
+\Delta[\alpha_1, \dots, \alpha_n] = (\det(a_{ij}))^2 \, \Delta[\omega_1, \dots, \omega_n] = |\mathcal{O}_K/G|^2 \, d_K. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Prime-Square Criterion for Enlarging $G$, pp. 55–56).</strong> Let $G = \mathbb{Z}\alpha_1 + \cdots + \mathbb{Z}\alpha_n$ be a subgroup of $(\mathcal{O}_K, +)$ of rank $n$. If $G \subsetneq \mathcal{O}_K$, then there exists a prime $p$ with $p^2 \mid \Delta_G$ and integers $\lambda_1, \dots, \lambda_n \in \{0, 1, \dots, p-1\}$ (not all zero) such that
+\[
+\frac{1}{p}(\lambda_1 \alpha_1 + \cdots + \lambda_n \alpha_n) \in \mathcal{O}_K.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $G \subsetneq \mathcal{O}_K$, the finite abelian group $\mathcal{O}_K/G$ has order $&gt; 1$. Let $p$ be a prime dividing $|\mathcal{O}_K/G|$. By the index formula, $p^2 \mid |\mathcal{O}_K/G|^2 \mid \Delta_G$. By Cauchy's Theorem, $\mathcal{O}_K/G$ contains an element $\beta + G$ of order $p$, so $\beta \in \mathcal{O}_K \setminus G$ and $p\beta \in G$. Write
+\[
+p\beta = c_1\alpha_1 + \cdots + c_n\alpha_n \qquad (c_i \in \mathbb{Z}).
+\]
+Dividing each $c_i$ by $p$ gives $c_i = p q_i + \lambda_i$ with $q_i \in \mathbb{Z}$ and $0 \le \lambda_i \le p-1$. Setting $\gamma := \beta - \sum_{i=1}^n q_i \alpha_i \in \mathcal{O}_K \setminus G$, we obtain
+\[
+\gamma = \frac{1}{p}(\lambda_1 \alpha_1 + \cdots + \lambda_n \alpha_n) \in \mathcal{O}_K,
+\]
+with not all $\lambda_i$ equal to $0$ (otherwise $\gamma = 0 \in G$). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Computing $\mathcal{O}_K$ for $K = \mathbb{Q}({\sqrt[3).</strong> {5}})$, pp. 57–58]
+Let $\theta = \sqrt[3]{5}$, so $p_\theta(x) = x^3 - 5$ (irreducible by Eisenstein's criterion for $p = 5$), $n = 3$, and $p_\theta'(x) = 3x^2$. Take $G = \mathbb{Z} + \mathbb{Z}\theta + \mathbb{Z}\theta^2 \subseteq \mathcal{O}_K$. Then
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+The only primes $p$ such that $p^2 \mid \Delta_G$ are $p = 5$ and $p = 3$. Suppose $\gamma = \frac{1}{p}(\lambda_1 + \lambda_2\theta + \lambda_3\theta^2) \in \mathcal{O}_K$ with $0 \le \lambda_i \le p-1$. Note that $\operatorname{Tr}(1) = 3$, $\operatorname{Tr}(\theta) = \operatorname{Tr}(\theta^2) = 0$.
+
+
+<strong>Check $p = 5$:</strong>
+
+
+<ul class="note-list"><li>$\operatorname{Tr}(\gamma) = \frac{3\lambda_1}{5} \in \mathbb{Z} \implies 5 \mid \lambda_1 \implies \lambda_1 = 0$.</li><li>Thus $\gamma = \frac{1}{5}(\lambda_2\theta + \lambda_3\theta^2) \in \mathcal{O}_K$. Multiply by $\theta$: $\gamma\theta = \frac{1}{5}(5\lambda_3 + \lambda_2\theta^2)$, or take the norm directly:
+\[
+\operatorname{N}(\gamma) = \frac{\lambda_2^3 \operatorname{N}(\theta) + \lambda_3^3 \operatorname{N}(\theta^2)}{5^3} = \frac{5\lambda_2^3 + 25\lambda_3^3}{125} = \frac{\lambda_2^3 + 5\lambda_3^3}{25} \in \mathbb{Z}.
+\]
+Hence $\lambda_2^3 + 5\lambda_3^3 \equiv 0 \pmod{25}$. Reducing mod $5$ gives $\lambda_2^3 \equiv 0 \pmod{5} \implies 5 \mid \lambda_2 \implies \lambda_2 = 0$. Then $5\lambda_3^3 \equiv 0 \pmod{25} \implies 5 \mid \lambda_3 \implies \lambda_3 = 0$.</li></ul>
+
+
+
+<strong>Check $p = 3$ (omitted in handwritten notes; added for completeness):</strong>
+<em>Remark (clerical omission, pp. 57–58):</em> The handwritten notes check only $p = 5$ and write $\mathbb{Z} + \mathbb{Z}\theta + \mathbb{Z}\theta^2 \in \mathcal{O}_K$ instead of $= \mathcal{O}_K$. Since $3^2 \mid -675$, one must also rule out $p = 3$. For $\gamma = \frac{1}{3}(\lambda_1 + \lambda_2\theta + \lambda_3\theta^2) \in \mathcal{O}_K$:
+
+
+<ul class="note-list"><li>Setting $\phi = \theta - 2$ (so that $\theta = \phi + 2$ satisfies $\phi^3 + 6\phi^2 + 12\phi + 3 = 0$), we see that $\phi$ is an Eisenstein element at $p = 3$ with $\operatorname{N}(\phi) = -3$ and $\phi^3 = -3(2\phi^2 + 4\phi + 1) \in 3\mathcal{O}_K$. Since $\{1, \phi, \phi^2\}$ is also a $\mathbb{Z}$-basis of $G$, we may write $\gamma = \frac{1}{3}(a_0 + a_1\phi + a_2\phi^2)$ with $a_i \in \{0,1,2\}$.</li><li>Multiplying by $\phi^2$ yields $\phi^2\gamma = \frac{a_0\phi^2}{3} + \frac{a_1\phi^3 + a_2\phi^4}{3} \in \mathcal{O}_K$. Since $\phi^3 \in 3\mathcal{O}_K$, we deduce $\frac{a_0\phi^2}{3} \in \mathcal{O}_K$, so
+\[
+\operatorname{N}\!\left(\frac{a_0\phi^2}{3}\right) = \frac{a_0^3 \cdot \operatorname{N}(\phi)^2}{27} = \frac{9a_0^3}{27} = \frac{a_0^3}{3} \in \mathbb{Z} \implies 3 \mid a_0 \implies a_0 = 0.
+\]</li><li>Next, $\phi\gamma = \frac{a_1\phi^2}{3} + \frac{a_2\phi^3}{3} \in \mathcal{O}_K$ similarly gives $\frac{a_1\phi^2}{3} \in \mathcal{O}_K \implies 3 \mid a_1 \implies a_1 = 0$.</li><li>Finally, $\gamma = \frac{a_2\phi^2}{3} \in \mathcal{O}_K \implies 3 \mid a_2 \implies a_2 = 0$.</li></ul>
+
+
+Therefore neither $p = 5$ nor $p = 3$ produces an element outside $G$, so $\mathcal{O}_{\mathbb{Q}(\sqrt[3]{5})} = \mathbb{Z} + \mathbb{Z}\sqrt[3]{5} + \mathbb{Z}(\sqrt[3]{5})^2 = \mathbb{Z}[\sqrt[3]{5}]$ and $d_K = -675$.</div>
+        </section><section id="quadratic-and-cyclotomic-fields-pp-59-66" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Quadratic and Cyclotomic Fields (pp. 59–66)</span><a class="sec-link" href="#quadratic-and-cyclotomic-fields-pp-59-66" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="quadratic-fields-q-sqrt-d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Quadratic Fields $\mathbb{Q}(\sqrt{d</span><a class="sec-link" href="#quadratic-fields-q-sqrt-d" aria-label="Link to this section">#</a></h3>
+          <p>)$ (25/09/2025)</p>
+<div class="thm-box"><strong>Definition (Quadratic Field, p. 59).</strong> A number field $K$ of degree $[K:\mathbb{Q}] = 2$ is called a <em>quadratic field</em>. Every quadratic field has the form $K = \mathbb{Q}(\sqrt{d})$ for a unique square-free integer $d \neq 0, 1$. It is called <em>real</em> if $d &gt; 0$ and <em>imaginary</em> if $d &lt; 0$.</div>
+<div class="thm-box"><strong>Theorem (Ring of Integers and Discriminant of $\mathbb{Q}(\sqrt{d})$, pp. 59–61).</strong> Let $d \neq 1$ be a square-free integer and let $K = \mathbb{Q}(\sqrt{d})$. Then:
+\[
+\mathcal{O}_K = \begin{cases}
+\mathbb{Z}[\sqrt{d}] &amp; \text{if } d \equiv 2, 3 \pmod{4}, \\[4pt]
+\mathbb{Z}\!\left[\dfrac{1+\sqrt{d}}{2}\right] &amp; \text{if } d \equiv 1 \pmod{4},
+\end{cases}
+\qquad
+d_K = \begin{cases}
+4d &amp; \text{if } d \equiv 2, 3 \pmod{4}, \\[4pt]
+d &amp; \text{if } d \equiv 1 \pmod{4}.
+\end{cases}
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\alpha = a + b\sqrt{d} \in K$ with $a, b \in \mathbb{Q}$. Its minimal polynomial (when $b \neq 0$) is
+\[
+p_\alpha(x) = x^2 - 2ax + (a^2 - db^2).
+\]
+Thus $\alpha \in \mathcal{O}_K$ if and only if $2a \in \mathbb{Z}$ and $a^2 - db^2 \in \mathbb{Z}$. Set $m = 2a \in \mathbb{Z}$. Then
+\[
+4db^2 = m^2 - 4(a^2 - db^2) \in \mathbb{Z}.
+\]
+Since $d$ is square-free, writing $2b = u/v$ in lowest terms gives $d u^2 / v^2 \in \mathbb{Z}$, so $v^2 \mid d$, forcing $v = 1$. Hence $n := 2b \in \mathbb{Z}$, and the integrality condition reduces to
+\[
+m^2 - dn^2 \equiv 0 \pmod{4}.
+\]
+The only squares modulo $4$ are $0$ and $1$:
+
+
+<ul class="note-list"><li><em>Case 1: $d \equiv 2$ or $3 \pmod{4}$.</em>
+  If $n$ is odd, then $n^2 \equiv 1 \pmod 4$, so $m^2 \equiv d \equiv 2$ or $3 \pmod 4$, impossible. Hence $n$ is even, which forces $m^2 \equiv 0 \pmod 4$, so $m$ is also even. Thus $a = m/2, b = n/2 \in \mathbb{Z}$, giving $\mathcal{O}_K = \mathbb{Z}[\sqrt{d}]$ with integral basis $\{1, \sqrt{d}\}$. The discriminant is
+  \[
+  d_K = \Delta[1, \sqrt{d}] = \left(\det\begin{pmatrix} 1 &amp; \sqrt{d} \\ 1 &amp; -\sqrt{d} \end{pmatrix}\right)^2 = (-2\sqrt{d})^2 = 4d.
+  \]</li><li><em>Case 2: $d \equiv 1 \pmod{4}$.</em>
+  The congruence becomes $m^2 \equiv n^2 \pmod 4$, which holds iff $m \equiv n \pmod 2$. Writing $m = 2k + n$ ($k \in \mathbb{Z}$), we get
+  \[
+  \alpha = \frac{m + n\sqrt{d}}{2} = k + n\,\frac{1+\sqrt{d}}{2} \in \mathbb{Z}\!\left[\frac{1+\sqrt{d}}{2}\right].
+  \]
+  Conversely, $\omega := \frac{1+\sqrt{d}}{2}$ satisfies $x^2 - x + \frac{1-d}{4} = 0$, which is monic in $\mathbb{Z}[x]$ since $4 \mid (1-d)$. Thus $\mathcal{O}_K = \mathbb{Z}\bigl[\frac{1+\sqrt{d}}{2}\bigr]$ with integral basis $\bigl\{1, \frac{1+\sqrt{d}}{2}\bigr\}$. The discriminant is
+  \[
+  d_K = \Delta\!\left[1, \frac{1+\sqrt{d}}{2}\right] = \left(\det\begin{pmatrix} 1 &amp; \frac{1+\sqrt{d}}{2} \\ 1 &amp; \frac{1-\sqrt{d}}{2} \end{pmatrix}\right)^2 = (-\sqrt{d})^2 = d. 
+  \]</li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise (p. 61).</strong> Prove that if two number fields $K_1$ and $K_2$ are isomorphic ($K_1 \cong K_2$), then $d_{K_1} = d_{K_2}$.</div>
+<div class="thm-box"><strong>Theorem (Classification of Quadratic Fields, pp. 61–62).</strong> If $d_1$ and $d_2$ are distinct square-free integers ($\neq 1$), then $\mathbb{Q}(\sqrt{d_1}) \not\cong \mathbb{Q}(\sqrt{d_2})$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose for contradiction that $K_1 = \mathbb{Q}(\sqrt{d_1}) \cong \mathbb{Q}(\sqrt{d_2}) = K_2$. Then $d_{K_1} = d_{K_2}$. We check the possible congruence classes modulo $4$:
+
+
+<ul class="note-list"><li>If $d_1, d_2 \equiv 1 \pmod 4$, then $d_1 = d_{K_1} = d_{K_2} = d_2$, contradiction.</li><li>If $d_1, d_2 \equiv 2, 3 \pmod 4$, then $4d_1 = d_{K_1} = d_{K_2} = 4d_2$, so $d_1 = d_2$, contradiction.</li><li>If $d_1 \equiv 1 \pmod 4$ and $d_2 \equiv 2, 3 \pmod 4$, then $d_1 = d_{K_1} = d_{K_2} = 4d_2$, which is even, contradicting $d_1 \equiv 1 \pmod 4$. </li></ul> <span class="qed">□</span></div>
+        </section><section id="cyclotomic-fields-qzetap-27-10-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Cyclotomic Fields $\mathbb{Q}(\zeta_p)$ (27/10/2025)</span><a class="sec-link" href="#cyclotomic-fields-qzetap-27-10-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition ($p$-th Cyclotomic Field, p. 62).</strong> Let $p$ be a prime and let $\zeta_p = e^{2\pi i/p}$ be a primitive $p$-th root of unity. The number field $K = \mathbb{Q}(\zeta_p)$ is called the <em>$p$-th cyclotomic field</em>.</div>
+<div class="thm-box"><strong>Theorem (Degree and Irreducibility, pp. 62–63).</strong> For any prime $p$, the polynomial
+\[
+f(x) = \frac{x^p - 1}{x - 1} = x^{p-1} + x^{p-2} + \cdots + x + 1
+\]
+is irreducible over $\mathbb{Q}$, so $[\mathbb{Q}(\zeta_p) : \mathbb{Q}] = p - 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $f(\zeta_p) = 0$, it suffices to show $f(x)$ is irreducible over $\mathbb{Q}$, which is equivalent to showing $g(x) := f(x+1)$ is irreducible over $\mathbb{Q}$. We compute
+\[
+g(x) = \frac{(x+1)^p - 1}{x} = \frac{1}{x}\sum_{k=1}^{p} \binom{p}{k} x^k = x^{p-1} + \binom{p}{p-1}x^{p-2} + \cdots + \binom{p}{2}x + p.
+\]
+Since $p$ is prime, $p \mid \binom{p}{k}$ for all $1 \le k \le p-1$, while $p \nmid 1$ (leading coefficient) and $p^2 \nmid p$ (constant term). By Eisenstein's criterion at the prime $p$, $g(x)$ is irreducible over $\mathbb{Q}$. Hence $f(x)$ is irreducible over $\mathbb{Q}$, and $[\mathbb{Q}(\zeta_p):\mathbb{Q}] = \deg f = p - 1$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Embeddings, Norm, and Trace in $\mathbb{Q}(\zeta_p)$, pp. 63–64).</strong> Let $p$ be an odd prime and $K = \mathbb{Q}(\zeta_p)$.
+
+
+<ol class="note-list"><li>The $p - 1$ distinct embeddings $\sigma_1, \dots, \sigma_{p-1} : K \hookrightarrow \mathbb{C}$ are given by $\sigma_i(\zeta_p) = \zeta_p^i$ ($1 \le i \le p-1$).</li><li>$\operatorname{Tr}(\zeta_p) = -1$ and $\operatorname{N}(\zeta_p) = 1$.</li><li>$\operatorname{N}(1 - \zeta_p) = p$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) The roots of $p_{\zeta_p}(x) = f(x) = \frac{x^p-1}{x-1}$ are precisely $\zeta_p, \zeta_p^2, \dots, \zeta_p^{p-1}$.
+
+(ii) Since $p_{\zeta_p}(x) = f_{\zeta_p}(x) = x^{p-1} + x^{p-2} + \cdots + x + 1$, we read off $\operatorname{Tr}(\zeta_p) = -1$ and $\operatorname{N}(\zeta_p) = (-1)^{p-1}\cdot 1 = 1$ (as $p - 1$ is even for odd $p$).
+
+(iii) Evaluating $f(x) = \prod_{i=1}^{p-1}(x - \zeta_p^i)$ at $x = 1$ yields
+\[
+\operatorname{N}(1 - \zeta_p) = \prod_{i=1}^{p-1} (1 - \zeta_p^i) = f(1) = \underbrace{1 + 1 + \cdots + 1}_{p\text{ terms}} = p. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Ring of Integers of $\mathbb{Q}(\zeta_p)$, pp. 64–65).</strong> For every prime $p$, the ring of integers of $K = \mathbb{Q}(\zeta_p)$ is $\mathcal{O}_K = \mathbb{Z}[\zeta_p]$, with integral basis $\{1, \zeta_p, \zeta_p^2, \dots, \zeta_p^{p-2}\}$.</div>
+<p> <em>Note:</em> In the lectures (p. 64), this theorem is stated without proof and used immediately to compute $d_K$.</p>
+<div class="thm-box"><strong>Theorem (Discriminant of $\mathbb{Q}(\zeta_p)$, pp. 65–66).</strong> For any odd prime $p$ and $K = \mathbb{Q}(\zeta_p)$,
+\[
+d_K = (-1)^{(p-1)/2} \, p^{p-2}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\{1, \zeta_p, \dots, \zeta_p^{p-2}\}$ is an integral basis of $K$ with degree $n = p - 1$ and minimal polynomial $p_{\zeta_p}(x) = f(x) = \frac{x^p-1}{x-1}$, we have
+\[
+d_K = \Delta[1, \zeta_p, \dots, \zeta_p^{p-2}] = (-1)^{(p-1)(p-2)/2} \, \operatorname{N}\bigl(f'(\zeta_p)\bigr).
+\]
+Differentiating $(x-1)f(x) = x^p - 1$ gives $f(x) + (x-1)f'(x) = px^{p-1}$. Evaluating at $x = \zeta_p$ (where $f(\zeta_p) = 0$) yields
+\[
+(\zeta_p - 1) f'(\zeta_p) = p \zeta_p^{p-1}.
+\]
+Taking norms of both sides:
+\[
+\operatorname{N}(\zeta_p - 1) \, \operatorname{N}\bigl(f'(\zeta_p)\bigr) = \operatorname{N}(p) \, \operatorname{N}(\zeta_p)^{p-1} = p^{p-1} \cdot 1^{p-1} = p^{p-1}.
+\]
+Since $p - 1$ is even, $\operatorname{N}(\zeta_p - 1) = (-1)^{p-1}\operatorname{N}(1 - \zeta_p) = p$. Therefore $\operatorname{N}(f'(\zeta_p)) = p^{p-2}$. Finally, since $p - 2$ is odd, $\frac{(p-1)(p-2)}{2} \equiv \frac{p-1}{2} \pmod{2}$, so
+\[
+d_K = (-1)^{(p-1)/2} \, p^{p-2}. 
+\] <span class="qed">□</span></div>
+<p> <em>Remark (clerical note, p. 66):</em> The notes leave the sign as $(-1)^{(p-1)(p-2)/2}$; for odd prime $p$ this equals $(-1)^{(p-1)/2}$ (while for $p = 2$, $\mathbb{Q}(\zeta_2) = \mathbb{Q}$ has $d_\mathbb{Q} = 1$, matching $(-1)^{(p-1)(p-2)/2} p^{p-2} = (-1)^0 2^0 = 1$).</p>
+        </section><section id="factorization-in-rings-of-integers-pp-66-79" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Factorization in Rings of Integers (pp. 66–79)</span><a class="sec-link" href="#factorization-in-rings-of-integers-pp-66-79" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="noetherian-rings-and-existence-of-factorization-28-10-2025-29-10-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Noetherian Rings and Existence of Factorization (28/10/2025–29/10/2025)</span><a class="sec-link" href="#noetherian-rings-and-existence-of-factorization-28-10-2025-29-10-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Remark (Failure of Factorization in $\mathbb{B}$, p. 66).</strong> In the full ring $\mathbb{B}$ of all algebraic integers, factorization into irreducibles fails completely: every nonzero non-unit $\alpha \in \mathbb{B}$ can be written as $\alpha = \sqrt{\alpha}\cdot\sqrt{\alpha}$ with $\sqrt{\alpha} \in \mathbb{B}$ a non-unit, so $\mathbb{B}$ has no irreducible elements at all.</div>
+<div class="thm-box"><strong>Definition (Noetherian Ring, ACC, and Maximal Condition, pp. 67–68).</strong> Let $R$ be a commutative ring with unity.
+
+
+<ol class="note-list"><li>$R$ is <em>Noetherian</em> if every ideal of $R$ is finitely generated.</li><li>$R$ satisfies the <em>ascending chain condition (ACC)</em> if every ascending chain of ideals $I_1 \subseteq I_2 \subseteq I_3 \subseteq \cdots$ terminates (i.e., $\exists\,N$ such that $I_n = I_N$ for all $n \ge N$).</li><li>$R$ satisfies the <em>maximal condition</em> if every nonempty collection $\mathcal{S}$ of ideals of $R$ has a maximal element (with respect to inclusion).</li></ol></div>
+<div class="thm-box"><strong>Theorem (Equivalence of Noetherian Conditions, pp. 67–68).</strong> For a commutative ring $R$ with unity, the following are equivalent:
+\[
+R \text{ is Noetherian} \iff R \text{ satisfies ACC} \iff R \text{ satisfies the maximal condition}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(1 \Rightarrow 2)$ Let $I_1 \subseteq I_2 \subseteq \cdots$ be an ascending chain of ideals. Then $I = \bigcup_{n=1}^\infty I_n$ is an ideal of $R$, hence finitely generated: $I = \langle a_1, \dots, a_k \rangle$. Each $a_j \in I_{n_j}$ for some $n_j$. Letting $N = \max(n_1, \dots, n_k)$, we have $a_1, \dots, a_k \in I_N$, so $I \subseteq I_N \subseteq I_n \subseteq I$ for all $n \ge N$.
+
+$(2 \Rightarrow 3)$ Suppose $\mathcal{S}$ is a nonempty collection of ideals with no maximal element. Pick $I_1 \in \mathcal{S}$; since $I_1$ is not maximal, there exists $I_2 \in \mathcal{S}$ with $I_1 \subsetneq I_2$. Continuing inductively yields a strictly ascending chain $I_1 \subsetneq I_2 \subsetneq I_3 \subsetneq \cdots$, contradicting ACC.
+
+$(3 \Rightarrow 1)$ Let $I$ be an ideal of $R$, and let $\mathcal{S}$ be the set of all finitely generated ideals contained in $I$. Since $(0) \in \mathcal{S}$, $\mathcal{S}$ is nonempty. By the maximal condition, $\mathcal{S}$ has a maximal element $J = \langle a_1, \dots, a_k \rangle \subseteq I$. If $J \subsetneq I$, pick $a \in I \setminus J$; then $J' = \langle a_1, \dots, a_k, a \rangle \in \mathcal{S}$ strictly contains $J$, a contradiction. Thus $I = J$ is finitely generated. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (p. 68).</strong> <ul class="note-list"><li>$\mathbb{Z}[x]$ is Noetherian (by Hilbert's Basis Theorem), though not a PID (e.g., $\langle 2, x \rangle$ is not principal).</li><li>$\mathbb{Z}[x_1, x_2, x_3, \dots]$ is <em>not</em> Noetherian, since $\langle x_1 \rangle \subsetneq \langle x_1, x_2 \rangle \subsetneq \langle x_1, x_2, x_3 \rangle \subsetneq \cdots$ does not terminate.</li></ul></div>
+<div class="thm-box"><strong>Theorem ($\mathcal{O}_K$ is Noetherian; Existence of Irreducible Factorization, 29/10/2025, pp. 69–70).</strong> Let $K$ be a number field of degree $n$. Then:
+
+
+<ol class="note-list"><li>$\mathcal{O}_K$ is a Noetherian ring.</li><li>Every nonzero non-unit $\alpha \in \mathcal{O}_K$ can be factored as a finite product of irreducible elements of $\mathcal{O}_K$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) As an additive group, $(\mathcal{O}_K, +)$ is a free abelian group of finite rank $n$. Every ideal $I$ of $\mathcal{O}_K$ is in particular a subgroup of $(\mathcal{O}_K, +)$, hence by the Structure Theorem for subgroups of free abelian groups, $I$ is free of rank $s \le n$ and therefore finitely generated as a $\mathbb{Z}$-module. A finite set of $\mathbb{Z}$-generators of $I$ is a fortiori a finite set of $\mathcal{O}_K$-generators of $I$. Thus $\mathcal{O}_K$ is Noetherian.
+
+(ii) We argue by strong induction on $|\operatorname{N}(\alpha)| \in \mathbb{N}$. Since $\alpha \in \mathcal{O}_K$ is a nonzero non-unit, $|\operatorname{N}(\alpha)| &gt; 1$ (see the next proposition). If $\alpha$ is irreducible, we are done. Otherwise $\alpha = \beta\gamma$ for some non-units $\beta, \gamma \in \mathcal{O}_K$. Then $|\operatorname{N}(\alpha)| = |\operatorname{N}(\beta)|\,|\operatorname{N}(\gamma)|$ with $|\operatorname{N}(\beta)| &gt; 1$ and $|\operatorname{N}(\gamma)| &gt; 1$, so
+\[
+1 &lt; |\operatorname{N}(\beta)| &lt; |\operatorname{N}(\alpha)|, \qquad 1 &lt; |\operatorname{N}(\gamma)| &lt; |\operatorname{N}(\alpha)|.
+\]
+By the induction hypothesis, both $\beta$ and $\gamma$ are finite products of irreducibles in $\mathcal{O}_K$; hence so is $\alpha = \beta\gamma$. <span class="qed">□</span></div>
+        </section><section id="units-and-non-unique-factorization-29-10-2025-30-10-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Units and Non-Unique Factorization (29/10/2025–30/10/2025)</span><a class="sec-link" href="#units-and-non-unique-factorization-29-10-2025-30-10-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Proposition (Norm Criterion for Units and Irreducibles, pp. 70–71).</strong> Let $\alpha, \beta \in \mathcal{O}_K$.
+
+
+<ol class="note-list"><li>$\alpha$ is a unit in $\mathcal{O}_K$ ($\alpha \in \mathcal{O}_K^*$) if and only if $\operatorname{N}(\alpha) = \pm 1$.</li><li>If $\alpha$ and $\beta$ are associates in $\mathcal{O}_K$ ($\alpha = u\beta$ for $u \in \mathcal{O}_K^*$), then $\operatorname{N}(\alpha) = \pm \operatorname{N}(\beta)$.</li><li>If $|\operatorname{N}(\alpha)| = p$ is a rational prime, then $\alpha$ is irreducible in $\mathcal{O}_K$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) If $\alpha \in \mathcal{O}_K^*$, then $\alpha\alpha^{-1} = 1$ with $\alpha^{-1} \in \mathcal{O}_K$, so $\operatorname{N}(\alpha)\operatorname{N}(\alpha^{-1}) = 1$ in $\mathbb{Z}$, hence $\operatorname{N}(\alpha) = \pm 1$. Conversely, suppose $\operatorname{N}(\alpha) = \prod_{i=1}^n \sigma_i(\alpha) = \pm 1$ (with $\sigma_1 = \mathrm{id}$). Then
+\[
+\alpha^{-1} = \pm \prod_{i=2}^{n} \sigma_i(\alpha) \in K \cap \mathbb{B} = \mathcal{O}_K,
+\]
+since each $\sigma_i(\alpha) \in \mathbb{B}$ and $\mathbb{B}$ is a ring. Thus $\alpha \in \mathcal{O}_K^*$.
+
+(ii) Immediate from (i) and multiplicativity of the norm.
+
+(iii) If $\alpha = \beta\gamma$ in $\mathcal{O}_K$, then $p = |\operatorname{N}(\alpha)| = |\operatorname{N}(\beta)|\,|\operatorname{N}(\gamma)|$. Since $p$ is prime, either $|\operatorname{N}(\beta)| = 1$ or $|\operatorname{N}(\gamma)| = 1$, so either $\beta$ or $\gamma$ is a unit. Thus $\alpha$ is irreducible. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 71).</strong> The converse of (iii) is false: in $\mathbb{Z}[i]$, the element $3$ is irreducible, yet $\operatorname{N}(3) = 9$ is not prime.</div>
+<div class="thm-box"><strong>Theorem (Units of Imaginary Quadratic Fields, 30/10/2025, pp. 71–73).</strong> Let $d \ge 1$ be a square-free integer and $K = \mathbb{Q}(\sqrt{-d})$. Then the unit group $\mathcal{O}_K^*$ is:
+\[
+\mathcal{O}_K^* = \begin{cases}
+\{\pm 1, \pm i\} &amp; \text{if } d = 1, \\
+\{\pm 1, \pm\omega, \pm\omega^2\} &amp; \text{if } d = 3 \quad (\omega = e^{2\pi i/3}), \\
+\{\pm 1\} &amp; \text{if } d = 2 \text{ or } d &gt; 3.
+\end{cases}
+\]</div>
+<p> <em>Remark (clerical note, p. 72):</em> The notes state $d &gt; 1$ in the theorem hypothesis and then include $d = 1$ as the first case; the true hypothesis is $d \ge 1$.</p>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\operatorname{N}(\alpha) \ge 0$ in an imaginary quadratic field, $\alpha \in \mathcal{O}_K^* \iff \operatorname{N}(\alpha) = 1$.
+
+
+<ul class="note-list"><li><em>Case 1: $-d \equiv 2, 3 \pmod{4}$ (i.e., $d \equiv 1, 2 \pmod{4}$).</em> Here $\mathcal{O}_K = \mathbb{Z}[\sqrt{-d}]$ and $\operatorname{N}(a + b\sqrt{-d}) = a^2 + db^2 = 1$ ($a, b \in \mathbb{Z}$).
+  
+
+<ul class="note-list"><li>If $d = 1$: $a^2 + b^2 = 1 \implies (a,b) \in \{(\pm 1, 0), (0, \pm 1)\}$, giving $\mathcal{O}_K^* = \{\pm 1, \pm i\}$.</li><li>If $d \ge 2$: $b \neq 0 \implies a^2 + db^2 \ge d \ge 2 &gt; 1$, so $b = 0$ and $a = \pm 1$, giving $\mathcal{O}_K^* = \{\pm 1\}$.</li></ul></li><li><em>Case 2: $-d \equiv 1 \pmod{4}$ (i.e., $d \equiv 3 \pmod{4}$).</em> Here $\mathcal{O}_K = \mathbb{Z}\bigl[\frac{1+\sqrt{-d}}{2}\bigr]$. Writing $\alpha = \frac{a + b\sqrt{-d}}{2}$ with $a, b \in \mathbb{Z}$ of the same parity, $\operatorname{N}(\alpha) = 1$ becomes
+  \[
+  a^2 + db^2 = 4.
+  \]
+  (Thus $|a| \le 2$ and $|b| \le 2$.)
+  
+
+<ul class="note-list"><li>If $d = 3$: $a^2 + 3b^2 = 4$ has integer solutions $(\pm 2, 0)$ and $(\pm 1, \pm 1)$, corresponding to $\pm 1$ and $\frac{\pm 1 \pm \sqrt{-3}}{2}$, i.e., $\mathcal{O}_K^* = \{\pm 1, \pm\omega, \pm\omega^2\}$.</li><li>If $d &gt; 3$ (so $d \ge 7$): $b \neq 0 \implies a^2 + db^2 \ge d \ge 7 &gt; 4$, so $b = 0$ and $a = \pm 2$, giving $\mathcal{O}_K^* = \{\pm 1\}$. </li></ul></li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Non-UFD Example: $\mathbb{Z}[\sqrt{10}).</strong> $, pp. 73–74]
+Let $K = \mathbb{Q}(\sqrt{10})$. Since $10 \equiv 2 \pmod{4}$, $\mathcal{O}_K = \mathbb{Z}[\sqrt{10}]$, and $\operatorname{N}(a + b\sqrt{10}) = a^2 - 10b^2$. Consider two factorizations of $6$ in $\mathbb{Z}[\sqrt{10}]$:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+The norms are $\operatorname{N}(2) = 4$, $\operatorname{N}(3) = 9$, and $\operatorname{N}(4 \pm \sqrt{10}) = 16 - 10 = 6$.
+
+
+<ul class="note-list"><li>For any $a + b\sqrt{10} \in \mathbb{Z}[\sqrt{10}]$, $\operatorname{N}(a + b\sqrt{10}) = a^2 - 10b^2 \equiv a^2 \in \{0, 1, 4, 5, 6, 9\} \pmod{10}$. In particular, no element has norm $\pm 2$ or $\pm 3$.</li><li>Hence $2, 3, 4+\sqrt{10}, 4-\sqrt{10}$ are all irreducible in $\mathbb{Z}[\sqrt{10}]$ (any proper factorization would require a factor of norm $\pm 2$ or $\pm 3$).</li><li>Since $|\operatorname{N}(2)| = 4$, $|\operatorname{N}(3)| = 9$, and $|\operatorname{N}(4\pm\sqrt{10})| = 6$ are pairwise distinct, $2$ is not associate to $4+\sqrt{10}$ or $4-\sqrt{10}$.</li></ul>
+
+
+Therefore $\mathbb{Z}[\sqrt{10}]$ is <em>not</em> a unique factorization domain (UFD).</div>
+        </section><section id="euclidean-domains-and-imaginary-quadratic-fields-03-11-2025-04-11-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Euclidean Domains and Imaginary Quadratic Fields (03/11/2025–04/11/2025)</span><a class="sec-link" href="#euclidean-domains-and-imaginary-quadratic-fields-03-11-2025-04-11-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Euclidean Domain and Norm-Euclidean Field, pp. 74–75).</strong> An integral domain $R$ is a <em>Euclidean domain</em> if there exists a function $\phi : R \setminus \{0\} \to \mathbb{Z}_{\ge 0}$ such that for all $a, b \in R$ with $b \neq 0$, there exist $q, r \in R$ with $a = bq + r$ and either $r = 0$ or $\phi(r) &lt; \phi(b)$.
+
+A number field $K$ (or $\mathcal{O}_K$) is called <em>norm-Euclidean</em> if $\mathcal{O}_K$ is a Euclidean domain with respect to $\phi(\alpha) = |\operatorname{N}(\alpha)|$.</div>
+<div class="thm-box"><strong>Theorem (Norm-Euclidean Criterion, pp. 75–76).</strong> A number field $K$ is norm-Euclidean if and only if for every $\alpha \in K$, there exists $\beta \in \mathcal{O}_K$ such that $|\operatorname{N}(\alpha - \beta)| &lt; 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Rightarrow)$ Given $\alpha \in K$, write $\alpha = a/b$ with $a, b \in \mathcal{O}_K$, $b \neq 0$ (possible by clearing denominators; see Exercise below). By the Euclidean property, $a = bq + r$ with $q, r \in \mathcal{O}_K$ and either $r = 0$ or $|\operatorname{N}(r)| &lt; |\operatorname{N}(b)|$. Setting $\beta = q \in \mathcal{O}_K$, we have $\alpha - \beta = r/b$, so $|\operatorname{N}(\alpha - \beta)| = |\operatorname{N}(r)|/|\operatorname{N}(b)| &lt; 1$.
+
+$(\Leftarrow)$ Given $a, b \in \mathcal{O}_K$ with $b \neq 0$, set $\alpha = a/b \in K$. By hypothesis, there exists $q \in \mathcal{O}_K$ with $|\operatorname{N}(a/b - q)| &lt; 1$. Put $r = a - bq \in \mathcal{O}_K$. Then $|\operatorname{N}(r)| = |\operatorname{N}(b)|\,|\operatorname{N}(a/b - q)| &lt; |\operatorname{N}(b)|$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise (pp. 76, 79).</strong> Show that every number field $K$ is the field of fractions of its ring of integers $\mathcal{O}_K$.</div>
+<div class="thm-box"><strong>Theorem (Norm-Euclidean Imaginary Quadratic Fields, pp. 76–78).</strong> The imaginary quadratic field $K = \mathbb{Q}(\sqrt{-d})$ ($d \ge 1$ square-free) is norm-Euclidean for $d = 1, 2, 3, 7, 11$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\alpha = x + y\sqrt{-d} \in K$ ($x, y \in \mathbb{Q}$). We seek $\beta \in \mathcal{O}_K$ with $\operatorname{N}(\alpha - \beta) &lt; 1$.
+
+
+<ul class="note-list"><li><em>Case 1: $d = 1, 2$ ($\mathcal{O}_K = \mathbb{Z}[\sqrt{-d}]$).</em> Choose $a, b \in \mathbb{Z}$ nearest to $x, y$ respectively, so $|x - a| \le \frac{1}{2}$ and $|y - b| \le \frac{1}{2}$. Set $\beta = a + b\sqrt{-d} \in \mathcal{O}_K$. Then
+\[
+\operatorname{N}(\alpha - \beta) = (x - a)^2 + d(y - b)^2 \le \frac{1}{4} + \frac{d}{4} \le \frac{1 + 2}{4} = \frac{3}{4} &lt; 1.
+\]</li><li><em>Case 2: $d = 3, 7, 11$ ($\mathcal{O}_K = \mathbb{Z}\bigl[\frac{1+\sqrt{-d}}{2}\bigr]$).</em> Choose $b \in \mathbb{Z}$ nearest to $2y$, so $|2y - b| \le \frac{1}{2}$, i.e., $\bigl|y - \frac{b}{2}\bigr| \le \frac{1}{4}$. Next choose $a \in \mathbb{Z}$ with $a \equiv b \pmod{2}$ nearest to $2x$, so $|2x - a| \le 1$, i.e., $\bigl|x - \frac{a}{2}\bigr| \le \frac{1}{2}$. Set $\beta = \frac{a + b\sqrt{-d}}{2} \in \mathcal{O}_K$. Then
+\[
+\operatorname{N}(\alpha - \beta) = \left(x - \frac{a}{2}\right)^2 + d\left(y - \frac{b}{2}\right)^2 \le \frac{1}{4} + \frac{d}{16} \le \frac{1}{4} + \frac{11}{16} = \frac{15}{16} &lt; 1. 
+\]</li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Non-Euclidean Imaginary Quadratic Fields, 04/11/2025, pp. 78–79).</strong> For any square-free integer $d &gt; 11$, the ring of integers $\mathcal{O}_K$ of $K = \mathbb{Q}(\sqrt{-d})$ is <em>not</em> a Euclidean domain (with respect to <em>any</em> Euclidean function $\phi$).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose for contradiction that $\mathcal{O}_K$ is a Euclidean domain with Euclidean function $\phi$. Since $d &gt; 11$, we have $\mathcal{O}_K^* = \{\pm 1\}$, and $\mathcal{O}_K \setminus (\mathcal{O}_K^* \cup \{0\})$ is nonempty. Choose a nonzero non-unit $\alpha \in \mathcal{O}_K$ for which $\phi(\alpha)$ is minimal.
+
+For any $\beta \in \mathcal{O}_K$, write $\beta = \alpha q + r$ with $q, r \in \mathcal{O}_K$ and either $r = 0$ or $\phi(r) &lt; \phi(\alpha)$. By minimality of $\phi(\alpha)$, if $r \neq 0$ then $r$ must be a unit, so $r \in \mathcal{O}_K^* = \{\pm 1\}$. Thus every residue class in $\mathcal{O}_K/\langle\alpha\rangle$ is represented by one of $0, 1, -1$. Consequently,
+\[
+|\mathcal{O}_K / \langle\alpha\rangle| \le 3.
+\]
+Using the ideal norm formula $|\mathcal{O}_K/\langle\alpha\rangle| = |\operatorname{N}(\alpha)|$ (proved in Section 8, p. 93), we get $\operatorname{N}(\alpha) \le 3$. However, since $\alpha \notin \{0, \pm 1\}$:
+
+
+<ul class="note-list"><li>If $-d \equiv 2, 3 \pmod{4}$ ($d \ge 13$): $\alpha = a + b\sqrt{-d}$ has $\operatorname{N}(\alpha) = a^2 + db^2$. If $b \neq 0$, then $\operatorname{N}(\alpha) \ge d \ge 13 &gt; 3$. If $b = 0$, then $|a| \ge 2$, so $\operatorname{N}(\alpha) = a^2 \ge 4 &gt; 3$.</li><li>If $-d \equiv 1 \pmod{4}$ ($d \ge 15$): $\alpha = \frac{a + b\sqrt{-d}}{2}$ ($a \equiv b \pmod 2$) has $\operatorname{N}(\alpha) = \frac{a^2 + db^2}{4}$. If $b \neq 0$, then $\operatorname{N}(\alpha) \ge \frac{d}{4} \ge \frac{15}{4} &gt; 3$. If $b = 0$, then $a$ is even with $|a| \ge 4$, so $\operatorname{N}(\alpha) = \frac{a^2}{4} \ge 4 &gt; 3$.</li></ul>
+
+
+In all cases $\operatorname{N}(\alpha) &gt; 3$, a contradiction. Therefore $\mathcal{O}_K$ is not Euclidean for any square-free $d &gt; 11$. <span class="qed">□</span></div>
+        </section><section id="ideals-dedekind-domains-and-unique-factorization-of-ideals-pp-80-104" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Ideals, Dedekind Domains, and Unique Factorization of Ideals (pp. 80–104)</span><a class="sec-link" href="#ideals-dedekind-domains-and-unique-factorization-of-ideals-pp-80-104" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="prime-ideals-dedekind-domains-fractional-ideals-06-17-11-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.1</span> <span class="sec-title">Prime Ideals, Dedekind Domains, Fractional Ideals (06–17/11/2025)</span><a class="sec-link" href="#prime-ideals-dedekind-domains-fractional-ideals-06-17-11-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Every Nonzero Prime Ideal of $\mathcal{O}_K$ is Maximal, pp. 80–81).</strong> Let $K$ be a number field. Every nonzero prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$ is a maximal ideal.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\mathfrak{p}$ be a nonzero prime ideal of $\mathcal{O}_K$, and pick $0 \neq \alpha \in \mathfrak{p}$. Since $\operatorname{N}(\alpha) = \prod_{i=1}^n \sigma_i(\alpha) = \alpha \prod_{i=2}^n \sigma_i(\alpha) \in \mathbb{Z}$ and $\prod_{i=2}^n \sigma_i(\alpha) = \operatorname{N}(\alpha)/\alpha \in K \cap \mathbb{B} = \mathcal{O}_K$, we have $m := |\operatorname{N}(\alpha)| \in \mathfrak{p} \cap \mathbb{N}$. Thus $m\mathcal{O}_K \subseteq \mathfrak{p}$, so there is a surjective ring homomorphism
+\[
+\mathcal{O}_K / m\mathcal{O}_K \twoheadrightarrow \mathcal{O}_K / \mathfrak{p}.
+\]
+Since $(\mathcal{O}_K, +) \cong \mathbb{Z}^n$, we have $|\mathcal{O}_K / m\mathcal{O}_K| = m^n &lt; \infty$. Hence $\mathcal{O}_K / \mathfrak{p}$ is a finite ring. Because $\mathfrak{p}$ is a prime ideal, $\mathcal{O}_K / \mathfrak{p}$ is an integral domain. Every finite integral domain is a field, so $\mathfrak{p}$ is maximal. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Dedekind Domain, p. 81).</strong> An integral domain $R$ is called a <em>Dedekind domain</em> if it satisfies the following three properties:
+
+
+<ol class="note-list"><li>$R$ is Noetherian;</li><li>$R$ is integrally closed in its field of fractions $K$ (i.e., if $\alpha \in K$ is a root of a monic polynomial in $R[x]$, then $\alpha \in R$);</li><li>every nonzero prime ideal of $R$ is maximal.</li></ol></div>
+<div class="thm-box"><strong>Corollary (p. 81).</strong> For every number field $K$, the ring of integers $\mathcal{O}_K$ is a Dedekind domain.</div>
+<div class="thm-box"><strong>Definition (Fractional Ideal, pp. 81–82).</strong> Let $K$ be a number field. A nonempty subset $\mathfrak{a} \subseteq K$ is called a <em>fractional ideal</em> of $\mathcal{O}_K$ if:
+
+
+<ol class="note-list"><li>$\mathfrak{a}$ is an $\mathcal{O}_K$-submodule of $K$ (i.e., closed under addition and under multiplication by elements of $\mathcal{O}_K$);</li><li>there exists a nonzero element $c \in \mathcal{O}_K$ such that $c\mathfrak{a} \subseteq \mathcal{O}_K$.</li></ol></div>
+<div class="thm-box"><strong>Remark (p. 82).</strong> <ol class="note-list"><li>In condition (ii), one may always take $c \in \mathbb{Z} \setminus \{0\}$ (replace $c$ by $\operatorname{N}(c) = c \cdot (\operatorname{N}(c)/c) \in \mathbb{Z} \setminus \{0\}$).</li><li>Every (integral) ideal of $\mathcal{O}_K$ is a fractional ideal (take $c = 1$).</li><li>The fractional ideals of $\mathbb{Z}$ are precisely $r\mathbb{Z}$ for $r \in \mathbb{Q}$.</li><li>If $\mathfrak{a}, \mathfrak{b}$ are fractional ideals of $\mathcal{O}_K$, their product $\mathfrak{a}\mathfrak{b} = \bigl\{\sum_{i=1}^k a_i b_i : a_i \in \mathfrak{a},\ b_i \in \mathfrak{b}\bigr\}$ is again a fractional ideal (if $c_1\mathfrak{a} \subseteq \mathcal{O}_K$ and $c_2\mathfrak{b} \subseteq \mathcal{O}_K$, then $c_1 c_2 \mathfrak{a}\mathfrak{b} \subseteq \mathcal{O}_K$).</li></ol></div>
+<div class="thm-box"><strong>Proposition (Product of Prime Ideals Inside an Ideal, pp. 82–83).</strong> Every nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$ contains a finite product of nonzero prime ideals: there exist nonzero prime ideals $\mathfrak{p}_1, \dots, \mathfrak{p}_r$ of $\mathcal{O}_K$ such that $\mathfrak{p}_1 \mathfrak{p}_2 \cdots \mathfrak{p}_r \subseteq \mathfrak{a}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose for contradiction that the collection $\mathcal{S}$ of nonzero ideals of $\mathcal{O}_K$ that do <em>not</em> contain any finite product of nonzero prime ideals is nonempty. Since $\mathcal{O}_K$ is Noetherian, $\mathcal{S}$ has a maximal element $\mathfrak{a}$. Then $\mathfrak{a} \neq \mathcal{O}_K$ (otherwise $\mathcal{O}_K$ trivially contains the empty product) and $\mathfrak{a}$ is not prime (otherwise $\mathfrak{a} \subseteq \mathfrak{a}$ is a product of length $1$). Thus there exist $x, y \in \mathcal{O}_K \setminus \mathfrak{a}$ with $xy \in \mathfrak{a}$. Set
+\[
+\mathfrak{b} = \mathfrak{a} + \langle x \rangle, \qquad \mathfrak{c} = \mathfrak{a} + \langle y \rangle.
+\]
+Then $\mathfrak{a} \subsetneq \mathfrak{b}$ and $\mathfrak{a} \subsetneq \mathfrak{c}$, while $\mathfrak{b}\mathfrak{c} = \mathfrak{a}^2 + x\mathfrak{a} + y\mathfrak{a} + \langle xy \rangle \subseteq \mathfrak{a}$. By maximality of $\mathfrak{a}$ in $\mathcal{S}$, neither $\mathfrak{b}$ nor $\mathfrak{c}$ lies in $\mathcal{S}$, so there exist nonzero prime ideals $\mathfrak{p}_1, \dots, \mathfrak{p}_r$ and $\mathfrak{q}_1, \dots, \mathfrak{q}_s$ such that
+\[
+\mathfrak{p}_1 \cdots \mathfrak{p}_r \subseteq \mathfrak{b}, \qquad \mathfrak{q}_1 \cdots \mathfrak{q}_s \subseteq \mathfrak{c}.
+\]
+Multiplying yields $\mathfrak{p}_1 \cdots \mathfrak{p}_r \mathfrak{q}_1 \cdots \mathfrak{q}_s \subseteq \mathfrak{b}\mathfrak{c} \subseteq \mathfrak{a}$, contradicting $\mathfrak{a} \in \mathcal{S}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Inverse of a Fractional Ideal, p. 84).</strong> For any nonzero fractional ideal $\mathfrak{a}$ of $\mathcal{O}_K$, define
+\[
+\mathfrak{a}^{-1} = \{x \in K : x\mathfrak{a} \subseteq \mathcal{O}_K\}.
+\]</div>
+<div class="thm-box"><strong>Proposition (Basic Properties of $\mathfrak{a}^{-1}$, pp. 84–85).</strong> Let $\mathfrak{a}, \mathfrak{b}$ be nonzero ideals of $\mathcal{O}_K$.
+
+
+<ol class="note-list"><li>$\mathfrak{a}^{-1}$ is a fractional ideal of $\mathcal{O}_K$.</li><li>$\mathcal{O}_K \subseteq \mathfrak{a}^{-1}$, and $\mathfrak{a}\mathfrak{a}^{-1}$ is an ideal of $\mathcal{O}_K$ containing $\mathfrak{a}$.</li><li>If $\mathfrak{a} \subseteq \mathfrak{b}$, then $\mathcal{O}_K \subseteq \mathfrak{b}^{-1} \subseteq \mathfrak{a}^{-1}$.</li><li>If $(0) \neq \mathfrak{a} \subsetneq \mathcal{O}_K$, then $\mathfrak{a}^{-1} \supsetneq \mathcal{O}_K$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) Clearly $\mathfrak{a}^{-1}$ is an $\mathcal{O}_K$-submodule of $K$. Pick any $0 \neq c \in \mathfrak{a}$; then for every $x \in \mathfrak{a}^{-1}$, $cx \in x\mathfrak{a} \subseteq \mathcal{O}_K$, so $c\mathfrak{a}^{-1} \subseteq \mathcal{O}_K$.
+
+(ii)–(iii) Immediate from the definitions.
+
+(iv) Since $\mathfrak{a} \subsetneq \mathcal{O}_K$, $\mathfrak{a}$ is contained in some maximal (hence nonzero prime) ideal $\mathfrak{p}$ of $\mathcal{O}_K$. By (iii), $\mathfrak{p}^{-1} \subseteq \mathfrak{a}^{-1}$, so it suffices to show $\mathfrak{p}^{-1} \supsetneq \mathcal{O}_K$. Pick $0 \neq a \in \mathfrak{p}$. By the previous proposition, $\langle a \rangle$ contains a product of nonzero prime ideals; choose one of <em>minimal</em> length $r \ge 1$:
+\[
+\mathfrak{p}_1 \mathfrak{p}_2 \cdots \mathfrak{p}_r \subseteq \langle a \rangle \subseteq \mathfrak{p}.
+\]
+Since $\mathfrak{p}$ is prime, $\mathfrak{p}_i \subseteq \mathfrak{p}$ for some $i$; relabel so $i = 1$. Since every nonzero prime ideal is maximal, $\mathfrak{p}_1 = \mathfrak{p}$. If $r = 1$, then $\mathfrak{p} = \langle a \rangle$, so $a^{-1} \in \mathfrak{p}^{-1} \setminus \mathcal{O}_K$ (as $a$ is a non-unit). If $r \ge 2$, by minimality of $r$ we have $\mathfrak{p}_2 \cdots \mathfrak{p}_r \not\subseteq \langle a \rangle$, so choose $b \in \mathfrak{p}_2 \cdots \mathfrak{p}_r \setminus \langle a \rangle$. Then $b\mathfrak{p} \subseteq \mathfrak{p}\mathfrak{p}_2\cdots\mathfrak{p}_r \subseteq \langle a \rangle$, whence $(b/a)\mathfrak{p} \subseteq \mathcal{O}_K$. Thus $b/a \in \mathfrak{p}^{-1}$, while $b/a \notin \mathcal{O}_K$ since $b \notin \langle a \rangle$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (17/11/2025, pp. 85–86).</strong> Let $\mathfrak{a}$ be a nonzero ideal of $\mathcal{O}_K$, and let $S \subseteq K$ be a subset such that $\mathfrak{a} S \subseteq \mathfrak{a}$. Then $S \subseteq \mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\alpha \in S$. Then $\alpha \mathfrak{a} \subseteq \mathfrak{a}$. Since $\mathcal{O}_K$ is Noetherian, $\mathfrak{a}$ is a finitely generated nonzero abelian group (of rank $n$), say $\mathfrak{a} = \mathbb{Z} b_1 + \cdots + \mathbb{Z} b_r$. Because $\alpha b_i \in \mathfrak{a}$, there exist integers $c_{ij} \in \mathbb{Z}$ such that $\alpha b_i = \sum_{j=1}^r c_{ij} b_j$ for each $i$. Thus $\det(\alpha I_r - C) = 0$ where $C = (c_{ij}) \in M_r(\mathbb{Z})$, so $\alpha$ is a root of a monic polynomial in $\mathbb{Z}[x]$. Hence $\alpha \in K \cap \mathbb{B} = \mathcal{O}_K$. <span class="qed">□</span></div>
+        </section><section id="invertibility-and-prime-ideal-factorization-17-20-11-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.2</span> <span class="sec-title">Invertibility and Prime Ideal Factorization (17–20/11/2025)</span><a class="sec-link" href="#invertibility-and-prime-ideal-factorization-17-20-11-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Proposition (Invertibility of Prime Ideals, pp. 86–87).</strong> For every nonzero prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$, we have $\mathfrak{p}\mathfrak{p}^{-1} = \mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We have $\mathfrak{p} \subseteq \mathfrak{p}\mathfrak{p}^{-1} \subseteq \mathcal{O}_K$. Since $\mathfrak{p}$ is maximal, either $\mathfrak{p}\mathfrak{p}^{-1} = \mathfrak{p}$ or $\mathfrak{p}\mathfrak{p}^{-1} = \mathcal{O}_K$. If $\mathfrak{p}\mathfrak{p}^{-1} = \mathfrak{p}$, then the preceding proposition (with $\mathfrak{a} = \mathfrak{p}$ and $S = \mathfrak{p}^{-1}$) gives $\mathfrak{p}^{-1} \subseteq \mathcal{O}_K$, contradicting $\mathfrak{p}^{-1} \supsetneq \mathcal{O}_K$. Therefore $\mathfrak{p}\mathfrak{p}^{-1} = \mathcal{O}_K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Invertibility of Nonzero Ideals, pp. 87–88).</strong> For every nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$, we have $\mathfrak{a}\mathfrak{a}^{-1} = \mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\mathfrak{a} = \mathcal{O}_K$, the claim is trivial. Suppose for contradiction that the set $\mathcal{S}$ of nonzero proper ideals $\mathfrak{a} \subsetneq \mathcal{O}_K$ with $\mathfrak{a}\mathfrak{a}^{-1} \neq \mathcal{O}_K$ is nonempty. Since $\mathcal{O}_K$ is Noetherian, $\mathcal{S}$ has a maximal element $\mathfrak{a}$. Choose a maximal (prime) ideal $\mathfrak{p}$ of $\mathcal{O}_K$ containing $\mathfrak{a}$. Then $\mathcal{O}_K \subseteq \mathfrak{p}^{-1} \subseteq \mathfrak{a}^{-1}$, so
+\[
+\mathfrak{a} \subseteq \mathfrak{a}\mathfrak{p}^{-1} \subseteq \mathfrak{a}\mathfrak{a}^{-1} \subseteq \mathcal{O}_K.
+\]
+Thus $\mathfrak{a}\mathfrak{p}^{-1}$ is an ideal of $\mathcal{O}_K$. We claim the inclusion $\mathfrak{a} \subsetneq \mathfrak{a}\mathfrak{p}^{-1}$ is strict: indeed, if $\mathfrak{a}\mathfrak{p}^{-1} = \mathfrak{a}$, then the preceding proposition (with $S = \mathfrak{p}^{-1}$) would force $\mathfrak{p}^{-1} \subseteq \mathcal{O}_K$, contradicting $\mathfrak{p}^{-1} \supsetneq \mathcal{O}_K$.
+
+ <em>Remark (clerical clarification, p. 88):</em> The handwritten proof omits this explicit justification of strict inclusion $\mathfrak{a} \subsetneq \mathfrak{a}\mathfrak{p}^{-1}$ before applying maximality of $\mathfrak{a}$ in $\mathcal{S}$.
+
+By maximality of $\mathfrak{a}$ in $\mathcal{S}$, the ideal $\mathfrak{b} := \mathfrak{a}\mathfrak{p}^{-1}$ satisfies $\mathfrak{b}\mathfrak{b}^{-1} = \mathcal{O}_K$ (note that if $\mathfrak{b} = \mathcal{O}_K$ this holds trivially as well). Now
+\[
+(\mathfrak{p}^{-1}\mathfrak{b}^{-1})\mathfrak{a} = \mathfrak{b}^{-1}(\mathfrak{a}\mathfrak{p}^{-1}) = \mathfrak{b}^{-1}\mathfrak{b} = \mathcal{O}_K,
+\]
+so $\mathfrak{p}^{-1}\mathfrak{b}^{-1} \subseteq \mathfrak{a}^{-1}$. Multiplying by $\mathfrak{a}$ yields
+\[
+\mathcal{O}_K = \mathfrak{a}(\mathfrak{p}^{-1}\mathfrak{b}^{-1}) \subseteq \mathfrak{a}\mathfrak{a}^{-1} \subseteq \mathcal{O}_K,
+\]
+hence $\mathfrak{a}\mathfrak{a}^{-1} = \mathcal{O}_K$, contradicting $\mathfrak{a} \in \mathcal{S}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition (Invertibility of Fractional Ideals, 19/11/2025, p. 88).</strong> Every nonzero fractional ideal $\mathfrak{a}$ of $\mathcal{O}_K$ satisfies $\mathfrak{a}\mathfrak{a}^{-1} = \mathcal{O}_K$. Moreover, the nonzero fractional ideals of $\mathcal{O}_K$ form an abelian group under ideal multiplication, with identity $\mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Choose $0 \neq c \in \mathcal{O}_K$ such that $\mathfrak{b} := c\mathfrak{a} \subseteq \mathcal{O}_K$. Then $\mathfrak{b}$ is a nonzero ideal of $\mathcal{O}_K$, so $\mathfrak{b}\mathfrak{b}^{-1} = \mathcal{O}_K$. We have $c\mathfrak{b}^{-1} \subseteq \mathfrak{a}^{-1}$ (since $(c\mathfrak{b}^{-1})\mathfrak{a} = \mathfrak{b}^{-1}(c\mathfrak{a}) = \mathfrak{b}^{-1}\mathfrak{b} = \mathcal{O}_K$), and therefore
+\[
+\mathcal{O}_K = \mathfrak{b}\mathfrak{b}^{-1} = (c\mathfrak{a})\mathfrak{b}^{-1} = \mathfrak{a}(c\mathfrak{b}^{-1}) \subseteq \mathfrak{a}\mathfrak{a}^{-1} \subseteq \mathcal{O}_K,
+\]
+giving $\mathfrak{a}\mathfrak{a}^{-1} = \mathcal{O}_K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Unique Factorization into Prime Ideals, pp. 88–90).</strong> Every nonzero proper ideal $\mathfrak{a}$ of $\mathcal{O}_K$ can be written as a finite product of nonzero prime ideals,
+\[
+\mathfrak{a} = \mathfrak{p}_1 \mathfrak{p}_2 \cdots \mathfrak{p}_r,
+\]
+and this factorization is unique up to the order of the factors.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>Existence:</em> Suppose the collection $\mathcal{S}$ of nonzero proper ideals of $\mathcal{O}_K$ that cannot be expressed as a finite product of nonzero prime ideals is nonempty. Since $\mathcal{O}_K$ is Noetherian, $\mathcal{S}$ has a maximal element $\mathfrak{a}$. Then $\mathfrak{a}$ is not prime, so $\mathfrak{a} \subsetneq \mathfrak{p}$ for some maximal (prime) ideal $\mathfrak{p}$. As above, $\mathfrak{a} \subsetneq \mathfrak{a}\mathfrak{p}^{-1} \subseteq \mathcal{O}_K$ strictly (if $\mathfrak{a}\mathfrak{p}^{-1} = \mathfrak{a}$, then $\mathfrak{p}^{-1} \subseteq \mathcal{O}_K$, impossible). Moreover, $\mathfrak{a}\mathfrak{p}^{-1} \neq \mathcal{O}_K$ (otherwise multiplying by $\mathfrak{p}$ gives $\mathfrak{a} = \mathfrak{p}$, contradicting that $\mathfrak{a}$ is not prime). By maximality of $\mathfrak{a}$ in $\mathcal{S}$, we can write
+\[
+\mathfrak{a}\mathfrak{p}^{-1} = \mathfrak{p}_2 \cdots \mathfrak{p}_r
+\]
+for some nonzero prime ideals $\mathfrak{p}_2, \dots, \mathfrak{p}_r$. Multiplying both sides by $\mathfrak{p}$ and using $\mathfrak{p}\mathfrak{p}^{-1} = \mathcal{O}_K$ yields $\mathfrak{a} = \mathfrak{p}\mathfrak{p}_2\cdots\mathfrak{p}_r$, contradicting $\mathfrak{a} \in \mathcal{S}$.
+
+ 
+ <em>Remark (clerical clarification, p. 89):</em> In the notes, the step concluding $\mathfrak{a}\mathfrak{p}^{-1} = \mathfrak{p}_2\cdots\mathfrak{p}_r$ uses the strict inclusion $\mathfrak{a} \subsetneq \mathfrak{a}\mathfrak{p}^{-1}$ proved in the previous theorem.
+
+<em>Uniqueness:</em> Suppose $\mathfrak{p}_1 \mathfrak{p}_2 \cdots \mathfrak{p}_r = \mathfrak{q}_1 \mathfrak{q}_2 \cdots \mathfrak{q}_s$ where all $\mathfrak{p}_i, \mathfrak{q}_j$ are nonzero prime ideals of $\mathcal{O}_K$. We induct on $r$. Since $\mathfrak{q}_1 \cdots \mathfrak{q}_s \subseteq \mathfrak{p}_1$ and $\mathfrak{p}_1$ is prime, there exists $j$ such that $\mathfrak{q}_j \subseteq \mathfrak{p}_1$; relabelling, assume $\mathfrak{q}_1 \subseteq \mathfrak{p}_1$. Since $\mathfrak{q}_1$ is a nonzero prime ideal of $\mathcal{O}_K$, it is maximal, so $\mathfrak{q}_1 = \mathfrak{p}_1$. Multiplying both sides of the equality by $\mathfrak{p}_1^{-1}$ yields
+\[
+\mathfrak{p}_2 \cdots \mathfrak{p}_r = \mathfrak{q}_2 \cdots \mathfrak{q}_s.
+\]
+By induction, $r = s$ and the remaining prime ideals coincide up to ordering. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (GCD and LCM of Ideals, 20/11/2025, pp. 90–91).</strong> Given nonzero ideals $\mathfrak{a}, \mathfrak{b}$ of $\mathcal{O}_K$, let $\mathfrak{p}_1, \dots, \mathfrak{p}_k$ be all distinct prime ideals dividing $\mathfrak{a}$ or $\mathfrak{b}$, so $\mathfrak{a} = \prod_{i=1}^k \mathfrak{p}_i^{e_i}$ and $\mathfrak{b} = \prod_{i=1}^k \mathfrak{p}_i^{f_i}$ ($e_i, f_i \ge 0$). Then:
+\[
+\gcd(\mathfrak{a}, \mathfrak{b}) = \prod_{i=1}^{k} \mathfrak{p}_i^{\min(e_i, f_i)} = \mathfrak{a} + \mathfrak{b}, \qquad
+\operatorname{lcm}(\mathfrak{a}, \mathfrak{b}) = \prod_{i=1}^{k} \mathfrak{p}_i^{\max(e_i, f_i)} = \mathfrak{a} \cap \mathfrak{b}.
+\]</div>
+<div class="thm-box"><strong>Proposition (“To Contain is to Divide”, p. 91).</strong> For nonzero ideals $\mathfrak{a}, \mathfrak{b}$ of $\mathcal{O}_K$, we have
+\[
+\mathfrak{a} \supseteq \mathfrak{b} \iff \mathfrak{a} \mid \mathfrak{b} \quad (\text{i.e., } \mathfrak{b} = \mathfrak{a}\mathfrak{c} \text{ for some ideal } \mathfrak{c} \subseteq \mathcal{O}_K).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Leftarrow)$ If $\mathfrak{b} = \mathfrak{a}\mathfrak{c}$, then clearly $\mathfrak{b} \subseteq \mathfrak{a}$.
+
+$(\Rightarrow)$ If $\mathfrak{b} \subseteq \mathfrak{a}$, set $\mathfrak{c} := \mathfrak{a}^{-1}\mathfrak{b}$. Since $\mathfrak{b} \subseteq \mathfrak{a}$, we have $\mathfrak{c} = \mathfrak{a}^{-1}\mathfrak{b} \subseteq \mathfrak{a}^{-1}\mathfrak{a} = \mathcal{O}_K$, so $\mathfrak{c}$ is an integral ideal of $\mathcal{O}_K$, and $\mathfrak{a}\mathfrak{c} = \mathfrak{a}\mathfrak{a}^{-1}\mathfrak{b} = \mathfrak{b}$. <span class="qed">□</span></div>
+        </section><section id="the-norm-of-an-ideal-20-11-2025-27-11-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.3</span> <span class="sec-title">The Norm of an Ideal (20/11/2025–27/11/2025)</span><a class="sec-link" href="#the-norm-of-an-ideal-20-11-2025-27-11-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Norm of an Ideal, p. 91).</strong> For any nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$, the <em>norm</em> of $\mathfrak{a}$ is the index
+\[
+N(\mathfrak{a}) = |\mathcal{O}_K / \mathfrak{a}|.
+\]</div>
+<div class="thm-box"><strong>Proposition (p. 92).</strong> Every nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$ is a free abelian group of rank $n = [K:\mathbb{Q}]$, and $N(\mathfrak{a}) = |\mathcal{O}_K/\mathfrak{a}|$ is finite.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Pick $0 \neq a \in \mathfrak{a}$ and set $m = |\operatorname{N}(a)| \in \mathfrak{a} \cap \mathbb{N}$. Then $m\mathcal{O}_K \subseteq \mathfrak{a} \subseteq \mathcal{O}_K$. Since $(\mathcal{O}_K, +) \cong \mathbb{Z}^n$, $m\mathcal{O}_K$ has rank $n$ and $|\mathcal{O}_K / m\mathcal{O}_K| = m^n &lt; \infty$. Hence $\mathfrak{a}$ also has rank $n$ (sandwiching $n = \operatorname{rank}(m\mathcal{O}_K) \le \operatorname{rank}(\mathfrak{a}) \le \operatorname{rank}(\mathcal{O}_K) = n$), and $N(\mathfrak{a}) = |\mathcal{O}_K/\mathfrak{a}| \le |\mathcal{O}_K/m\mathcal{O}_K| = m^n &lt; \infty$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Discriminant Formula for Ideal Norm, pp. 92–93).</strong> Let $\mathfrak{a}$ be a nonzero ideal of $\mathcal{O}_K$ with $\mathbb{Z}$-basis $\{\alpha_1, \dots, \alpha_n\}$. Then
+\[
+N(\mathfrak{a}) = \left|\frac{\Delta[\alpha_1, \dots, \alpha_n]}{d_K}\right|^{1/2}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Applying the Index–Discriminant Formula to the subgroup $G = \mathfrak{a} \subseteq \mathcal{O}_K$ of rank $n$ gives
+\[
+\Delta[\alpha_1, \dots, \alpha_n] = |\mathcal{O}_K/\mathfrak{a}|^2 \, d_K = N(\mathfrak{a})^2 \, d_K.
+\]
+Taking absolute values and square roots yields $N(\mathfrak{a}) = \bigl|\Delta[\alpha_1, \dots, \alpha_n] / d_K\bigr|^{1/2}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (Norm of a Principal Ideal, 21/11/2025, p. 93).</strong> For any nonzero $a \in \mathcal{O}_K$,
+\[
+N(\langle a \rangle) = |\operatorname{N}(a)|.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{\omega_1, \dots, \omega_n\}$ be an integral basis of $K$. Then $\{a\omega_1, \dots, a\omega_n\}$ is a $\mathbb{Z}$-basis of $\langle a \rangle$. Computing the discriminant:
+\[
+\Delta[a\omega_1, \dots, a\omega_n] = \Bigl(\det\bigl(\sigma_i(a)\sigma_i(\omega_j)\bigr)\Bigr)^2 = \left(\prod_{i=1}^n \sigma_i(a)\right)^2 \Bigl(\det\bigl(\sigma_i(\omega_j)\bigr)\Bigr)^2 = \operatorname{N}(a)^2 \, d_K.
+\]
+Therefore $N(\langle a \rangle) = |\Delta[a\omega_1, \dots, a\omega_n]/d_K|^{1/2} = |\operatorname{N}(a)|$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Multiplicativity of the Ideal Norm, 25/11/2025, pp. 93–96).</strong> For any nonzero ideals $\mathfrak{a}, \mathfrak{b}$ of $\mathcal{O}_K$,
+\[
+N(\mathfrak{a}\mathfrak{b}) = N(\mathfrak{a}) \, N(\mathfrak{b}).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since every nonzero proper ideal factors into prime ideals, by induction on the number of prime factors of $\mathfrak{b}$, it suffices to show that for every nonzero ideal $\mathfrak{a}$ and every nonzero prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$,
+\[
+N(\mathfrak{a}\mathfrak{p}) = N(\mathfrak{a}) \, N(\mathfrak{p}).
+\]
+Consider the chain of ideals $\mathfrak{a}\mathfrak{p} \subseteq \mathfrak{a} \subseteq \mathcal{O}_K$. By the Third Isomorphism Theorem, $(\mathcal{O}_K/\mathfrak{a}\mathfrak{p})/(\mathfrak{a}/\mathfrak{a}\mathfrak{p}) \cong \mathcal{O}_K/\mathfrak{a}$, so
+\[
+N(\mathfrak{a}\mathfrak{p}) = |\mathcal{O}_K/\mathfrak{a}\mathfrak{p}| = |\mathcal{O}_K/\mathfrak{a}| \cdot |\mathfrak{a}/\mathfrak{a}\mathfrak{p}| = N(\mathfrak{a}) \cdot |\mathfrak{a}/\mathfrak{a}\mathfrak{p}|.
+\]
+It remains to show that $|\mathfrak{a}/\mathfrak{a}\mathfrak{p}| = |\mathcal{O}_K/\mathfrak{p}| = N(\mathfrak{p})$. First, note that $\mathfrak{a}\mathfrak{p} \subsetneq \mathfrak{a}$ strictly: if $\mathfrak{a}\mathfrak{p} = \mathfrak{a}$, then multiplying by $\mathfrak{a}^{-1}$ gives $\mathfrak{p} = \mathcal{O}_K$, contradiction. Choose an element $\alpha \in \mathfrak{a} \setminus \mathfrak{a}\mathfrak{p}$. Define a map of $\mathcal{O}_K$-modules
+\[
+\varphi : \mathcal{O}_K \longrightarrow \mathfrak{a} / \mathfrak{a}\mathfrak{p}, \qquad x \longmapsto \alpha x + \mathfrak{a}\mathfrak{p}.
+\]
+
+
+<ul class="note-list"><li><em>Kernel of $\varphi$:</em> Clearly $\mathfrak{p} \subseteq \ker\varphi$ (since $\alpha\mathfrak{p} \subseteq \mathfrak{a}\mathfrak{p}$). Since $\alpha \notin \mathfrak{a}\mathfrak{p}$, we have $1 \notin \ker\varphi$, so $\ker\varphi \subsetneq \mathcal{O}_K$. Because $\mathfrak{p}$ is maximal, $\ker\varphi = \mathfrak{p}$.</li><li><em>Surjectivity of $\varphi$:</em> Consider the ideal $\mathfrak{b} := \mathfrak{a}\mathfrak{p} + \langle \alpha \rangle \subseteq \mathfrak{a}$. Since $\alpha \notin \mathfrak{a}\mathfrak{p}$, we have $\mathfrak{a}\mathfrak{p} \subsetneq \mathfrak{b} \subseteq \mathfrak{a}$. Multiplying by $\mathfrak{a}^{-1}$ gives
+\[
+\mathfrak{p} \subsetneq \mathfrak{a}^{-1}\mathfrak{b} \subseteq \mathcal{O}_K.
+\]
+Since $\mathfrak{p}$ is maximal, $\mathfrak{a}^{-1}\mathfrak{b} = \mathcal{O}_K$, so $\mathfrak{b} = \mathfrak{a}$. Hence every element of $\mathfrak{a}$ is congruent modulo $\mathfrak{a}\mathfrak{p}$ to $\alpha x$ for some $x \in \mathcal{O}_K$, proving $\varphi$ is surjective.</li></ul>
+
+
+By the First Isomorphism Theorem, $\mathcal{O}_K/\mathfrak{p} \cong \mathfrak{a}/\mathfrak{a}\mathfrak{p}$. Therefore $|\mathfrak{a}/\mathfrak{a}\mathfrak{p}| = |\mathcal{O}_K/\mathfrak{p}| = N(\mathfrak{p})$, and $N(\mathfrak{a}\mathfrak{p}) = N(\mathfrak{a})N(\mathfrak{p})$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Elementary Properties of Ideal Norm, 27/11/2025, pp. 96–97).</strong> Let $\mathfrak{a}$ be a nonzero ideal of $\mathcal{O}_K$.
+
+
+<ol class="note-list"><li>If $N(\mathfrak{a})$ is a rational prime, then $\mathfrak{a}$ is a prime ideal of $\mathcal{O}_K$.</li><li>$N(\mathfrak{a}) \in \mathfrak{a}$.</li><li>Every nonzero prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$ contains a unique rational prime $p$, and $N(\mathfrak{p}) = p^m$ for some integer $1 \le m \le [K:\mathbb{Q}]$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) If $N(\mathfrak{a}) = p$ is prime, then $|\mathcal{O}_K/\mathfrak{a}| = p$, so $\mathcal{O}_K/\mathfrak{a} \cong \mathbb{Z}/p\mathbb{Z}$ is a field; hence $\mathfrak{a}$ is maximal (and therefore prime).
+
+(ii) The finite additive group $\mathcal{O}_K/\mathfrak{a}$ has order $N(\mathfrak{a})$. By Lagrange's Theorem, $N(\mathfrak{a}) \cdot (1 + \mathfrak{a}) = 0 + \mathfrak{a}$, so $N(\mathfrak{a}) \in \mathfrak{a}$.
+
+(iii) Since $N(\mathfrak{p}) \in \mathfrak{p} \cap \mathbb{N}$ and $\mathfrak{p}$ is prime, factoring $N(\mathfrak{p})$ into rational primes shows that at least one rational prime $p$ lies in $\mathfrak{p}$. If two distinct rational primes $p, q$ lay in $\mathfrak{p}$, then $\gcd(p,q) = 1 \in \mathfrak{p}$, so $\mathfrak{p} = \mathcal{O}_K$, contradiction. Thus $p$ is unique. Now $p \in \mathfrak{p} \implies \mathfrak{p} \mid \langle p \rangle$, so $\langle p \rangle = \mathfrak{p}\mathfrak{b}$ for some ideal $\mathfrak{b} \subseteq \mathcal{O}_K$. Taking norms gives
+\[
+N(\mathfrak{p}) \, N(\mathfrak{b}) = N(\langle p \rangle) = |\operatorname{N}(p)| = p^n,
+\]
+where $n = [K:\mathbb{Q}]$. Since $N(\mathfrak{p}) &gt; 1$ divides $p^n$, we have $N(\mathfrak{p}) = p^m$ for some $1 \le m \le n$. <span class="qed">□</span></div>
+<p> <em>Remark (clerical note, p. 97):</em> The handwritten notes write $\langle p \rangle = \mathfrak{p}\mathfrak{p}$ as a slip for $\langle p \rangle = \mathfrak{p}\mathfrak{b}$.</p>
+<div class="thm-box"><strong>Theorem (Finiteness Theorems for Ideals, p. 98).</strong> <ol class="note-list"><li>Every nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$ has only finitely many ideal divisors.</li><li>Every nonzero integer $m \in \mathbb{Z}$ belongs to only finitely many ideals of $\mathcal{O}_K$.</li><li>For every positive integer $d$, there are only finitely many ideals $\mathfrak{a}$ of $\mathcal{O}_K$ with $N(\mathfrak{a}) = d$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> (i) Immediate from unique factorization of $\mathfrak{a}$ into prime ideals.
+(ii) $m \in \mathfrak{a} \iff \mathfrak{a} \mid \langle m \rangle$; apply (i).
+(iii) If $N(\mathfrak{a}) = d$, then $d \in \mathfrak{a}$ by (ii) of the previous theorem; apply (ii). <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 99).</strong> There need not exist an ideal of every positive norm. For example, $\mathbb{Z}[i]$ has no ideal of norm $3$: if $N(\mathfrak{a}) = 3$, then $\mathfrak{a}$ is prime and contains $3$, so $\mathbb{Z}[i]/\mathfrak{a}$ is a field of order $3$, forcing $\mathfrak{a} = \langle a + bi \rangle$ (since $\mathbb{Z}[i]$ is a PID) with $a^2 + b^2 = 3$, which has no integer solutions.</div>
+        </section><section id="chinese-remainder-theorem-two-generator-theorem-and-pid-iff-ufd-pp-99-104" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">8.4</span> <span class="sec-title">Chinese Remainder Theorem, Two-Generator Theorem, and PID $\iff$ UFD (pp. 99–104)</span><a class="sec-link" href="#chinese-remainder-theorem-two-generator-theorem-and-pid-iff-ufd-pp-99-104" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Chinese Remainder Theorem, pp. 99–101).</strong> Let $R$ be a commutative ring with unity, and let $I, J$ be <em>comaximal</em> ideals ($I + J = R$). Then:
+
+
+<ol class="note-list"><li>$I^a + J^b = R$ for all integers $a, b \ge 1$;</li><li>$IJ = I \cap J$;</li><li>$R / IJ \cong R/I \times R/J$ (via $r + IJ \mapsto (r + I, r + J)$).</li></ol>
+
+
+More generally, if $I_1, \dots, I_k$ are pairwise comaximal ideals of $R$, then given any $a_1, \dots, a_k \in R$, there exists $x \in R$ such that $x \equiv a_i \pmod{I_i}$ for all $i = 1, \dots, k$.</div>
+<div class="thm-box"><strong>Lemma (Coprime Ideal Lemma, pp. 99, 102–103).</strong> Let $\mathfrak{a}$ and $\mathfrak{b}$ be nonzero ideals of $\mathcal{O}_K$. Then there exists an element $\alpha \in \mathfrak{a}$ such that
+\[
+\langle \alpha \rangle \mathfrak{a}^{-1} + \mathfrak{b} = \mathcal{O}_K.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\mathfrak{b} = \mathcal{O}_K$, take $\alpha = 0$. Otherwise, let $\mathfrak{p}_1, \dots, \mathfrak{p}_k$ be the distinct prime ideal factors of $\mathfrak{b}$. For each $i = 1, \dots, k$, we have $\mathfrak{a}\mathfrak{p}_i \subsetneq \mathfrak{a}$, so pick an element $\alpha_i \in \mathfrak{a} \setminus \mathfrak{a}\mathfrak{p}_i$. Since $\mathfrak{p}_1, \dots, \mathfrak{p}_k$ are pairwise comaximal, the ideals $\mathfrak{a}\mathfrak{p}_1, \dots, \mathfrak{a}\mathfrak{p}_k$ are not directly used in CRT; instead apply CRT to the pairwise comaximal ideals $\mathfrak{p}_1, \dots, \mathfrak{p}_k$ inside the quotient, or equivalently: for each $i$, let $\mathfrak{q}_i$ be the product of all $\mathfrak{p}_j$ with $j \neq i$. Since $\mathfrak{p}_i$ and $\mathfrak{q}_i$ are comaximal, $\mathfrak{p}_i + \mathfrak{q}_i = \mathcal{O}_K$, so write $1 = u_i + v_i$ with $u_i \in \mathfrak{p}_i$ and $v_i \in \mathfrak{q}_i$. Set
+\[
+\alpha = \sum_{i=1}^{k} v_i \alpha_i \in \mathfrak{a}.
+\]
+For each $i$: for all $j \neq i$, $v_j \in \mathfrak{q}_j \subseteq \mathfrak{p}_i$, so $v_j\alpha_j \in \mathfrak{a}\mathfrak{p}_i$; also $v_i\alpha_i = (1 - u_i)\alpha_i \equiv \alpha_i \pmod{\mathfrak{a}\mathfrak{p}_i}$. Thus $\alpha \equiv \alpha_i \pmod{\mathfrak{a}\mathfrak{p}_i}$. Since $\alpha_i \notin \mathfrak{a}\mathfrak{p}_i$, we have $\alpha \notin \mathfrak{a}\mathfrak{p}_i$ for every $i = 1, \dots, k$.
+
+Setting $\mathfrak{c} := \langle\alpha\rangle\mathfrak{a}^{-1} \subseteq \mathcal{O}_K$, if $\mathfrak{c} + \mathfrak{b} \neq \mathcal{O}_K$, then some prime factor $\mathfrak{p}_i$ of $\mathfrak{b}$ divides $\mathfrak{c}$, giving $\langle\alpha\rangle\mathfrak{a}^{-1} \subseteq \mathfrak{p}_i$, hence $\alpha \in \mathfrak{a}\mathfrak{p}_i$, a contradiction. Therefore $\langle\alpha\rangle\mathfrak{a}^{-1} + \mathfrak{b} = \mathcal{O}_K$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Two-Generator Theorem, p. 103).</strong> Every nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$ can be generated by at most two elements. More precisely, given any nonzero $\beta \in \mathfrak{a}$, there exists $\alpha \in \mathfrak{a}$ such that $\mathfrak{a} = \langle \alpha, \beta \rangle$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\beta \in \mathfrak{a}$, we have $\mathfrak{a} \mid \langle\beta\rangle$, so $\mathfrak{b} := \langle\beta\rangle\mathfrak{a}^{-1}$ is a nonzero integral ideal of $\mathcal{O}_K$. By the preceding lemma, there exists $\alpha \in \mathfrak{a}$ such that $\langle\alpha\rangle\mathfrak{a}^{-1} + \mathfrak{b} = \mathcal{O}_K$, i.e.,
+\[
+\langle\alpha\rangle\mathfrak{a}^{-1} + \langle\beta\rangle\mathfrak{a}^{-1} = \mathcal{O}_K.
+\]
+Multiplying both sides by $\mathfrak{a}$ yields $\langle\alpha\rangle + \langle\beta\rangle = \mathfrak{a}$, i.e., $\mathfrak{a} = \langle\alpha, \beta\rangle$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (03/12/2025, pp. 103–104).</strong> For a number field $K$, the ring of integers $\mathcal{O}_K$ is a principal ideal domain (PID) if and only if $\mathcal{O}_K$ is a unique factorization domain (UFD).</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $(\Rightarrow)$ Every PID is a UFD (standard theorem in ring theory).
+
+$(\Leftarrow)$ Assume $\mathcal{O}_K$ is a UFD. Since every nonzero ideal is a finite product of nonzero prime ideals, it suffices to show that every nonzero prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$ is principal. Pick any nonzero element $\alpha \in \mathfrak{p}$. Factor $\alpha$ into irreducibles in $\mathcal{O}_K$:
+\[
+\alpha = \pi_1 \pi_2 \cdots \pi_r \in \mathfrak{p}.
+\]
+Since $\mathfrak{p}$ is prime, $\pi_i \in \mathfrak{p}$ for some $i$. Because $\mathcal{O}_K$ is a UFD, every irreducible element $\pi_i$ is <em>prime</em>, so $\langle \pi_i \rangle$ is a nonzero prime ideal of $\mathcal{O}_K$. Since every nonzero prime ideal of $\mathcal{O}_K$ is maximal, $\langle\pi_i\rangle \subseteq \mathfrak{p} \implies \mathfrak{p} = \langle\pi_i\rangle$. Thus $\mathfrak{p}$ is principal. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (p. 104).</strong> If $\mathcal{O}_K$ is <em>not</em> a PID and $\pi \in \mathcal{O}_K$ is an irreducible element that is not prime, then in the prime ideal factorization $\langle\pi\rangle = \mathfrak{p}_1\cdots\mathfrak{p}_r$ ($r \ge 2$), <em>every</em> factor $\mathfrak{p}_i$ is non-principal (if $\mathfrak{p}_i = \langle\alpha\rangle$, then $\alpha \mid \pi$ and $\alpha$ is a non-unit, forcing $\pi$ and $\alpha$ to be associates so $\langle\pi\rangle = \mathfrak{p}_i$, contradicting $r \ge 2$).</div>
+        </section><section id="finiteness-of-the-ideal-class-group-pp-105-109" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Finiteness of the Ideal Class Group (pp. 105–109)</span><a class="sec-link" href="#finiteness-of-the-ideal-class-group-pp-105-109" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="pigeonhole-bound-for-number-fields-11-12-2025" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.1</span> <span class="sec-title">Pigeonhole Bound for Number Fields (11/12/2025)</span><a class="sec-link" href="#pigeonhole-bound-for-number-fields-11-12-2025" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Proposition (Bounded-Multiplier Norm Approximation, pp. 105–106).</strong> Let $K$ be a number field of degree $n$. There exists a positive integer $H_K$ (depending only on $K$) such that for every $\alpha \in K$, there exist $\beta \in \mathcal{O}_K$ and $t \in \mathbb{Z}$ with $0 &lt; |t| \le H_K$ satisfying
+\[
+|\operatorname{N}(t\alpha - \beta)| &lt; 1.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{\omega_1, \dots, \omega_n\}$ be an integral basis of $K$, and let $\sigma_1, \dots, \sigma_n : K \hookrightarrow \mathbb{C}$ be the embeddings of $K$. Put $\omega_i^{(j)} = \sigma_j(\omega_i)$, and set
+\[
+\Lambda = \prod_{j=1}^{n} \sum_{i=1}^{n} \bigl|\omega_i^{(j)}\bigr| &gt; 0.
+\]
+Choose a positive integer $L$ such that $L^n &gt; \Lambda$, and set $H_K = L^n$.
+
+Partition the half-open unit $n$-cube $[0, 1)^n$ into $L^n$ disjoint congruent subcubes of side length $1/L$:
+\[
+Q_{k_1, \dots, k_n} = \left[\frac{k_1}{L}, \frac{k_1+1}{L}\right) \times \cdots \times \left[\frac{k_n}{L}, \frac{k_n+1}{L}\right) \qquad (0 \le k_i \le L - 1).
+\]
+Given $\alpha \in K$, write $\alpha = \sum_{i=1}^n c_i \omega_i$ with $c_i \in \mathbb{Q}$. For each integer $t \in \{0, 1, \dots, L^n\}$, define
+\[
+\phi(t\alpha) = \bigl(\{tc_1\}, \{tc_2\}, \dots, \{tc_n\}\bigr) \in [0, 1)^n,
+\]
+where $\{x\} = x - \lfloor x \rfloor \in [0, 1)$ denotes the fractional part of $x$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/algebraic-number-theory-jc-msc-sem-iii_fig2.svg" alt="Pigeonhole subdivision of the unit cube [0,1]^n into L^n subcubes of side length 1/L (p.&amp;nbsp;105). Among the L^n + 1 points (0), (), , (L^n), at least two fall" width="468" height="255" loading="lazy" decoding="async"><figcaption>Pigeonhole subdivision of the unit cube $[0,1]^n$ into $L^n$ subcubes of side length $1/L$ (p. 105). Among the $L^n + 1$ points $\phi(0), \phi(\alpha), \dots, \phi(L^n\alpha)$, at least two fall into the same subcube, giving $|\{t_1 c_i\} - \{t_2 c_i\}| &lt; 1/L$ for all $1 \le i \le n$.</figcaption></figure>
+
+
+
+
+
+Since there are $L^n + 1$ values of $t$ and only $L^n$ subcubes, by the Pigeonhole Principle there exist distinct integers $t_1, t_2 \in \{0, 1, \dots, L^n\}$ such that $\phi(t_1\alpha)$ and $\phi(t_2\alpha)$ lie in the <em>same</em> subcube.
+
+ 
+ <em>Remark (clerical slip, p. 105):</em> The handwritten notes write $\phi(t_1\alpha) = \phi(t_2\alpha)$ instead of stating that $\phi(t_1\alpha)$ and $\phi(t_2\alpha)$ lie in the same subcube.
+
+Set $t = t_1 - t_2$, so $0 &lt; |t| \le L^n = H_K$. For each $i = 1, \dots, n$, set
+\[
+b_i = \lfloor t_1 c_i \rfloor - \lfloor t_2 c_i \rfloor \in \mathbb{Z}, \qquad \beta = \sum_{i=1}^{n} b_i \omega_i \in \mathcal{O}_K.
+\]
+Then $t c_i - b_i = \{t_1 c_i\} - \{t_2 c_i\}$, so $|t c_i - b_i| &lt; 1/L$ for all $i = 1, \dots, n$. Therefore, for each embedding $\sigma_j$,
+\[
+|\sigma_j(t\alpha - \beta)| = \left|\sum_{i=1}^{n} (tc_i - b_i)\omega_i^{(j)}\right| \le \sum_{i=1}^{n} |tc_i - b_i| \, \bigl|\omega_i^{(j)}\bigr| &lt; \frac{1}{L} \sum_{i=1}^{n} \bigl|\omega_i^{(j)}\bigr|.
+\]
+Taking the product over $j = 1, \dots, n$ gives
+\[
+|\operatorname{N}(t\alpha - \beta)| = \prod_{j=1}^{n} |\sigma_j(t\alpha - \beta)| &lt; \frac{1}{L^n} \prod_{j=1}^{n} \sum_{i=1}^{n} \bigl|\omega_i^{(j)}\bigr| = \frac{\Lambda}{L^n} &lt; 1. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary (p. 106).</strong> For any $\alpha, \beta \in \mathcal{O}_K$ with $\beta \neq 0$, there exist $t \in \mathbb{Z}$ with $0 &lt; |t| \le H_K$ and $\omega \in \mathcal{O}_K$ such that
+\[
+|\operatorname{N}(t\alpha - \beta\omega)| &lt; |\operatorname{N}(\beta)|.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Apply the proposition to $\alpha/\beta \in K$: there exist $t \in \mathbb{Z}$ ($0 &lt; |t| \le H_K$) and $\omega \in \mathcal{O}_K$ such that $|\operatorname{N}(t\alpha/\beta - \omega)| &lt; 1$. Multiply both sides by $|\operatorname{N}(\beta)|$. <span class="qed">□</span></div>
+        </section><section id="ideal-equivalence-classes-and-finiteness-pp-107-109" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">9.2</span> <span class="sec-title">Ideal Equivalence Classes and Finiteness (pp. 107–109)</span><a class="sec-link" href="#ideal-equivalence-classes-and-finiteness-pp-107-109" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Equivalence of Fractional Ideals, p. 107).</strong> Two nonzero fractional ideals $\mathfrak{a}, \mathfrak{b}$ of $\mathcal{O}_K$ are called <em>equivalent</em> (written $\mathfrak{a} \sim \mathfrak{b}$) if there exist nonzero elements $\alpha, \beta \in \mathcal{O}_K$ such that
+\[
+\langle \alpha \rangle \mathfrak{a} = \langle \beta \rangle \mathfrak{b}.
+\]</div>
+<div class="thm-box"><strong>Remark (p. 107).</strong> If $\mathcal{O}_K$ is a PID, then every nonzero fractional ideal is principal ($\mathfrak{a} = \langle \gamma/\delta \rangle$), so all nonzero fractional ideals are equivalent to $\mathcal{O}_K$ (the ideal class group is trivial).</div>
+<div class="thm-box"><strong>Theorem (11/12/2025, p. 107).</strong> The relation $\sim$ is an equivalence relation on the set of nonzero fractional ideals of $\mathcal{O}_K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>Reflexive:</em> $\langle 1 \rangle \mathfrak{a} = \langle 1 \rangle \mathfrak{a} \implies \mathfrak{a} \sim \mathfrak{a}$.
+<em>Symmetric:</em> $\langle\alpha\rangle\mathfrak{a} = \langle\beta\rangle\mathfrak{b} \implies \langle\beta\rangle\mathfrak{b} = \langle\alpha\rangle\mathfrak{a}$.
+<em>Transitive:</em> If $\langle\alpha\rangle\mathfrak{a} = \langle\beta\rangle\mathfrak{b}$ and $\langle\gamma\rangle\mathfrak{b} = \langle\delta\rangle\mathfrak{c}$, then $\langle\alpha\gamma\rangle\mathfrak{a} = \langle\beta\gamma\rangle\mathfrak{b} = \langle\beta\delta\rangle\mathfrak{c}$ with $\alpha\gamma, \beta\delta \in \mathcal{O}_K \setminus \{0\}$, so $\mathfrak{a} \sim \mathfrak{c}$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Bounded-Norm Representative, pp. 107–108).</strong> There exists a positive integer $C_K$ (depending only on $K$) such that every nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$ is equivalent to a nonzero ideal $\mathfrak{b}$ of $\mathcal{O}_K$ with
+\[
+N(\mathfrak{b}) \le C_K.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $H_K$ be the constant from the Bounded-Multiplier Norm Approximation Proposition, and set
+\[
+M = H_K! = \prod_{t=1}^{H_K} t \in \mathbb{N}, \qquad C_K = N(\langle M \rangle) = M^n.
+\]
+(Any positive integer divisible by all $t$ with $0 &lt; |t| \le H_K$ works; in particular $M = H_K!$.)
+
+Given a nonzero ideal $\mathfrak{a}$ of $\mathcal{O}_K$, the set $\{|\operatorname{N}(\gamma)| : 0 \neq \gamma \in \mathfrak{a}\}$ is a nonempty subset of $\mathbb{N}$. By the Well-Ordering Principle, choose $0 \neq \beta \in \mathfrak{a}$ such that $|\operatorname{N}(\beta)|$ is minimal.
+
+We claim that $M\mathfrak{a} \subseteq \langle \beta \rangle$. Let $\alpha \in \mathfrak{a}$. By the corollary above, there exist $t \in \mathbb{Z}$ with $0 &lt; |t| \le H_K$ and $\omega \in \mathcal{O}_K$ such that
+\[
+|\operatorname{N}(t\alpha - \beta\omega)| &lt; |\operatorname{N}(\beta)|.
+\]
+Since $\alpha, \beta \in \mathfrak{a}$, we have $t\alpha - \beta\omega \in \mathfrak{a}$. By minimality of $|\operatorname{N}(\beta)|$, we must have $t\alpha - \beta\omega = 0$, i.e., $t\alpha = \beta\omega \in \langle\beta\rangle$. Since $|t| \mid M$, multiplying by $M/t \in \mathbb{Z}$ gives $M\alpha \in \langle\beta\rangle$. Hence $M\mathfrak{a} \subseteq \langle\beta\rangle$.
+
+Now set $\mathfrak{b} := \langle\beta\rangle^{-1} \langle M \rangle \mathfrak{a}$. Since $\langle M \rangle \mathfrak{a} \subseteq \langle\beta\rangle$, we have $\mathfrak{b} \subseteq \mathcal{O}_K$, so $\mathfrak{b}$ is a nonzero integral ideal of $\mathcal{O}_K$, and
+\[
+\langle \beta \rangle \mathfrak{b} = \langle M \rangle \mathfrak{a},
+\]
+which shows $\mathfrak{a} \sim \mathfrak{b}$. Finally, since $\beta \in \mathfrak{a}$, we have $\langle\beta\rangle \subseteq \mathfrak{a}$, so
+\[
+\langle M \rangle = \langle\beta\rangle^{-1} \langle M \rangle \langle\beta\rangle \subseteq \langle\beta\rangle^{-1} \langle M \rangle \mathfrak{a} = \mathfrak{b}.
+\]
+By “to contain is to divide,” $\mathfrak{b} \mid \langle M \rangle$. By multiplicativity of the ideal norm, $N(\mathfrak{b}) \mid N(\langle M \rangle)$, and hence
+\[
+N(\mathfrak{b}) \le N(\langle M \rangle) = M^n = C_K. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Exercise (p. 108).</strong> Show that every equivalence class of nonzero fractional ideals of $\mathcal{O}_K$ contains a nonzero integral ideal representative. (Hint: If $\mathfrak{a}$ is fractional, choose $0 \neq c \in \mathcal{O}_K$ with $c\mathfrak{a} \subseteq \mathcal{O}_K$; then $\langle 1 \rangle (c\mathfrak{a}) = \langle c \rangle \mathfrak{a}$, so $\mathfrak{a} \sim c\mathfrak{a}$.)</div>
+<div class="thm-box"><strong>Theorem (Finiteness of the Ideal Class Group, pp. 108–109).</strong> For every number field $K$, the number of equivalence classes of nonzero fractional ideals of $\mathcal{O}_K$ is finite. That is, the <em>ideal class group</em> $\mathrm{Cl}(K)$ (the quotient of the group of nonzero fractional ideals by the subgroup of nonzero principal fractional ideals) is a finite abelian group, whose order $h_K = |\mathrm{Cl}(K)|$ is called the <em>class number</em> of $K$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the preceding exercise and theorem, every equivalence class of nonzero fractional ideals contains an integral ideal $\mathfrak{b} \subseteq \mathcal{O}_K$ with $1 \le N(\mathfrak{b}) \le C_K$. For each integer $d \in \{1, 2, \dots, C_K\}$, there are only finitely many ideals $\mathfrak{b}$ of $\mathcal{O}_K$ with $N(\mathfrak{b}) = d$. Since the union over $1 \le d \le C_K$ is a finite union of finite sets, there are only finitely many ideals of $\mathcal{O}_K$ with norm at most $C_K$. Therefore the number of equivalence classes of nonzero fractional ideals is finite. <span class="qed">□</span></div>
+        </section>

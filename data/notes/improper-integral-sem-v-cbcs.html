@@ -1,0 +1,303 @@
+<section id="introduction-and-classification" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Introduction and Classification</span><a class="sec-link" href="#introduction-and-classification" aria-label="Link to this section">#</a></h2>
+          <p>For a function $f$ to be Riemann integrable on $[a, b]$, two basic conditions are required:</p>
+<ol class="note-list"><li>$f$ is bounded on $[a, b]$;</li><li>$[a, b]$ is a finite (bounded) interval.</li></ol>
+<p>If either of these conditions fails, $f$ is not Riemann integrable in the ordinary sense. However, we can still define an integral under suitable limiting conditions; such an integral is called an <em>improper Riemann integral</em> (or <em>improper integral</em>).</p>
+<ul class="note-list"><li><strong>Case I (Unbounded integrand on a finite interval):</strong> The interval $[a, b]$ is finite, and there are finitely many points $c_1, c_2, \dots, c_n \in [a, b]$ where $f$ has an infinite discontinuity. Moreover, $f$ is R-integrable on every closed subinterval $[c, d] \subset [a, b] \setminus \{c_1, c_2, \dots, c_n\}$.</li><li><strong>Case II (Unbounded interval):</strong> The interval of integration is unbounded (e.g., $[a, \infty)$), and $f$ is R-integrable on every closed finite subinterval $[a, X]$.</li></ul>
+<div class="thm-box"><strong>Remark.</strong> If $f$ has infinite discontinuities at infinitely many points in $[a, b]$, then $f$ is not improperly R-integrable.</div>
+        </section><section id="case-i-improper-integrals-on-a-finite-interval" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Case I: Improper Integrals on a Finite Interval</span><a class="sec-link" href="#case-i-improper-integrals-on-a-finite-interval" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> <ol class="note-list"><li>Suppose $f$ has an infinite discontinuity only at $a$ in $[a, b]$. We define
+  \[
+  \int_a^b f(x)\,dx = \lim_{\varepsilon \to 0+} \int_{a+\varepsilon}^{b} f(x)\,dx.
+  \]
+  If the limit exists finitely, the improper integral <em>exists</em> (or <em>converges at $a$</em>). If the limit does not exist, the integral does not converge at $a$; if the limit is $+\infty$ or $-\infty$, it <em>diverges</em>.</li><li>Suppose $f$ has an infinite discontinuity only at $b$. We define
+  \[
+  \int_a^b f(x)\,dx = \lim_{\varepsilon \to 0+} \int_{a}^{b-\varepsilon} f(x)\,dx.
+  \]</li><li>Suppose $f$ has an infinite discontinuity at an interior point $c \in (a, b)$. We define
+  $$
+  \int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \lim_{\varepsilon_1 \to 0+} \int_{a}^{c-\varepsilon_1} f(x)\,dx + \lim_{\varepsilon_2 \to 0+} \int_{c+\varepsilon_2}^{b} f(x)\,dx. 
+  $$
+  If both limits exist finitely, the integral converges at $c$. If either fails to exist, the integral does not exist.</li></ol></div>
+<div class="thm-box"><strong>Remark (Cauchy Principal Value).</strong> If the limits in <span class="eqref">(interior disc)</span> do not exist separately, but the symmetric limit
+\[
+\lim_{\varepsilon \to 0+} \left[\int_{a}^{c-\varepsilon} f(x)\,dx + \int_{c+\varepsilon}^{b} f(x)\,dx\right]
+\]
+exists, then this limiting value is called the <em>Cauchy limiting value</em> (or <em>Cauchy principal value</em>) of the improper integral.</div>
+        </section><section id="comparison-test-limit-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Comparison Test (Limit Form)</span><a class="sec-link" href="#comparison-test-limit-form" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Comparison Test – Limit Form).</strong> Let $f$ and $g$ be R-integrable on $[c, b]$ for every $a &lt; c &lt; b$, with infinite discontinuity at $a$ and $g(x) &gt; 0$ on $(a, b]$. Let
+\[
+\lambda = \lim_{x \to a+} \frac{f(x)}{g(x)}.
+\]
+Then:
+
+
+<ol class="note-list"><li>If $\lambda$ is finite and non-zero, then $\int_a^b f$ and $\int_a^b g$ either both converge (absolutely) or both diverge.</li><li>If $\lambda = \pm\infty$ and $\int_a^b g$ diverges, then $\int_a^b f$ also diverges.</li><li>If $\lambda = 0$ and $\int_a^b g$ converges, then $\int_a^b f$ also converges.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(i)</strong> First suppose $\lambda &gt; 0$. Choose $\varepsilon &gt; 0$ such that $\lambda - \varepsilon &gt; 0$. Since $\lim_{x \to a+} \frac{f(x)}{g(x)} = \lambda$, there exists $\delta &gt; 0$ such that
+\[
+\left|\frac{f(x)}{g(x)} - \lambda\right| &lt; \varepsilon \quad \text{for } a &lt; x &lt; a + \delta,
+\]
+whence $(\lambda - \varepsilon)g(x) &lt; f(x) &lt; (\lambda + \varepsilon)g(x)$ for $a &lt; x &lt; a + \delta$.
+
+
+<ul class="note-list"><li>If $\int_a^b g(x)\,dx$ diverges, then from $(\lambda - \varepsilon)g(x) &lt; f(x)$, $\int_a^b f(x)\,dx$ diverges; conversely, if $\int_a^b f(x)\,dx$ converges, then $\int_a^b g(x)\,dx$ converges.</li><li>If $\int_a^b g(x)\,dx$ converges, then from $f(x) &lt; (\lambda + \varepsilon)g(x)$, $\int_a^b f(x)\,dx$ converges; conversely, if $\int_a^b f(x)\,dx$ diverges, then $\int_a^b g(x)\,dx$ diverges.</li></ul>
+
+
+If $\lambda &lt; 0$, the same argument applied to $-f$ yields the conclusion for $\int_a^b f$.
+
+<strong>(ii)</strong> If $\lambda = +\infty$, then for any $M &gt; 0$ there exists $\delta &gt; 0$ such that $\frac{f(x)}{g(x)} &gt; M$, i.e., $f(x) &gt; M g(x)$ for $a &lt; x &lt; a + \delta$. Thus if $\int_a^b g$ diverges, $\int_a^b f$ also diverges. If $\lambda = -\infty$, the same applies to $-f$, so $\int_a^b f$ diverges.
+
+<strong>(iii)</strong> If $\lambda = 0$, then for any $\varepsilon &gt; 0$ there exists $\delta &gt; 0$ such that $|f(x)| &lt; \varepsilon g(x)$ for $a &lt; x &lt; a + \delta$. Hence if $\int_a^b g$ converges, then $\int_a^b f$ also converges. <span class="qed">□</span></div>
+        </section><section id="standard-comparison-integrals-and-the-mu-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Standard Comparison Integrals and the $\mu$-Test</span><a class="sec-link" href="#standard-comparison-integrals-and-the-mu-test" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Show that $\displaystyle\int_a^b \frac{dx}{(x-a)^\mu}$ converges if $\mu &lt; 1$ and diverges if $\mu \ge 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If $\mu \le 0$, the integral is proper (hence convergent). If $\mu &gt; 0$, $f(x) = \frac{1}{(x-a)^\mu}$ has an infinite discontinuity only at $a$.
+
+For $\mu \neq 1$:
+\[
+\int_a^b \frac{dx}{(x-a)^\mu} = \lim_{\varepsilon \to 0+} \int_{a+\varepsilon}^b \frac{dx}{(x-a)^\mu} = \lim_{\varepsilon \to 0+} \left[\frac{(x-a)^{1-\mu}}{1-\mu}\right]_{a+\varepsilon}^b = \lim_{\varepsilon \to 0+} \left[\frac{(b-a)^{1-\mu}}{1-\mu} - \frac{\varepsilon^{1-\mu}}{1-\mu}\right].
+\]
+If $\mu &lt; 1$, this limit equals $\dfrac{(b-a)^{1-\mu}}{1-\mu}$ (convergent). If $\mu &gt; 1$, the limit is $+\infty$ (divergent).
+
+For $\mu = 1$:
+\[
+\int_a^b \frac{dx}{x-a} = \lim_{\varepsilon \to 0+} \bigl[\log(x-a)\bigr]_{a+\varepsilon}^b = \lim_{\varepsilon \to 0+} \bigl[\log(b-a) - \log\varepsilon\bigr] = \infty \quad (\text{divergent}).
+\]
+Similarly, for $\displaystyle\int_a^b \frac{dx}{(b-x)^\mu}$, substituting $b - x = t - a$ ($-dx = dt$) gives
+\[
+\int_a^b \frac{dx}{(b-x)^\mu} = \int_b^a \frac{-dt}{(t-a)^\mu} = \int_a^b \frac{dt}{(t-a)^\mu},
+\]
+which also converges for $\mu &lt; 1$ and diverges for $\mu \ge 1$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem ($\mu$-Test at $a$).</strong> Let $f$ be R-integrable on $[c, b] \subset [a, b]$ for every $a &lt; c &lt; b$ and have an infinite discontinuity only at $a$. If $\lim_{x \to a+} (x - a)^\mu f(x) = \lambda$, then:
+
+
+<ol class="note-list"><li>If $\lambda$ is finite (including $0$) and $\mu &lt; 1$, then $\int_a^b f(x)\,dx$ converges absolutely.</li><li>If $\lambda$ is non-zero finite (or $\pm\infty$) and $\mu \ge 1$, then $\int_a^b f(x)\,dx$ diverges.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $g(x) = \dfrac{1}{(x-a)^\mu}$. Then $\int_a^b g(x)\,dx$ converges if $\mu &lt; 1$ and diverges if $\mu \ge 1$. Since
+\[
+\lim_{x \to a+} \frac{f(x)}{g(x)} = \lim_{x \to a+} (x-a)^\mu f(x) = \lambda,
+\]
+the result follows immediately from the limit-form Comparison Test. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark ($\mu$-Test at $b$).</strong> If $f$ is integrable on $[a, c]$ for every $a &lt; c &lt; b$ and has an infinite discontinuity only at $b$, and $\lim_{x \to b-} (b - x)^\mu f(x) = \lambda$, then:
+(i) if $\lambda$ is finite and $\mu &lt; 1$, $\int_a^b f$ converges absolutely;
+(ii) if $\lambda$ is non-zero finite and $\mu \ge 1$, $\int_a^b f$ diverges.</div>
+        </section><section id="worked-examples-case-i" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Worked Examples (Case I)</span><a class="sec-link" href="#worked-examples-case-i" aria-label="Link to this section">#</a></h3>
+          <p>Test the convergence of the following improper integrals:</p>
+<div class="thm-box"><strong>Example.</strong> <strong>(i)</strong> $\displaystyle\int_0^1 \frac{dx}{(1+x)\sqrt{x}}$. <br>
+The integrand has an infinite discontinuity only at $0$. Let $f(x) = \frac{1}{(1+x)\sqrt{x}}$. Taking $\mu = \frac{1}{2}$:
+\[
+\lim_{x \to 0+} x^{1/2} f(x) = \lim_{x \to 0+} \frac{1}{1+x} = 1.
+\]
+Since $\mu = \frac{1}{2} &lt; 1$, by the $\mu$-test the integral is <strong>convergent</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(ii)</strong> $\displaystyle\int_0^1 \frac{dx}{x^{1/3}(1+x^2)}$. <br>
+Infinite discontinuity only at $0$. Taking $\mu = \frac{1}{3}$:
+\[
+\lim_{x \to 0+} x^{1/3}\cdot\frac{1}{x^{1/3}(1+x^2)} = \lim_{x \to 0+} \frac{1}{1+x^2} = 1.
+\]
+Since $\mu = \frac{1}{3} &lt; 1$, by the $\mu$-test the integral is <strong>convergent</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(iii)</strong> $\displaystyle\int_0^1 \frac{dx}{x^2(1+x^2)}$. <br>
+Infinite discontinuity only at $0$. Taking $\mu = 2$:
+\[
+\lim_{x \to 0+} x^2\cdot\frac{1}{x^2(1+x^2)} = \lim_{x \to 0+} \frac{1}{1+x^2} = 1.
+\]
+Since $\mu = 2 &gt; 1$, by the $\mu$-test the integral is <strong>divergent</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(iv)</strong> $\displaystyle\int_0^1 \frac{\log x}{\sqrt{x}}\,dx$. <br>
+Infinite discontinuity only at $0$. Taking $\mu = \frac{3}{4}$ and applying L'H\^opital's rule:
+\[
+\lim_{x \to 0+} x^{3/4}\frac{\log x}{\sqrt{x}} = \lim_{x \to 0+} \frac{\log x}{x^{-1/4}} = \lim_{x \to 0+} \frac{1/x}{-\frac{1}{4}x^{-5/4}} = -4\lim_{x \to 0+} x^{1/4} = 0.
+\]
+Since $\lambda = 0$ is finite and $\mu = \frac{3}{4} &lt; 1$, by the $\mu$-test the integral <strong>converges</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(v)</strong> $\displaystyle\int_1^2 \frac{\sqrt{x}}{\log x}\,dx$. <br>
+Infinite discontinuity only at $1$. Taking $\mu = 1$ and applying L'H\^opital's rule:
+\[
+\lim_{x \to 1+} (x-1)\frac{\sqrt{x}}{\log x} = \lim_{x \to 1+} \frac{x^{3/2} - x^{1/2}}{\log x} = \lim_{x \to 1+} \frac{\frac{3}{2}x^{1/2} - \frac{1}{2}x^{-1/2}}{1/x} = \lim_{x \to 1+} \left(\frac{3}{2}x^{3/2} - \frac{1}{2}x^{1/2}\right) = \frac{3}{2} - \frac{1}{2} = 1.
+\]
+Since $\mu = 1$ and $\lambda = 1 \neq 0$, by the $\mu$-test the integral is <strong>divergent</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> <strong>(vi)</strong> $\displaystyle\int_0^1 \frac{dx}{\sqrt{x - x^2}} = \int_0^1 \frac{dx}{\sqrt{x(1-x)}}$. <br>
+The integrand has infinite discontinuities at both $0$ and $1$. Split at $\frac{1}{2}$:
+\[
+\int_0^1 \frac{dx}{\sqrt{x(1-x)}} = \int_0^{1/2} \frac{dx}{\sqrt{x(1-x)}} + \int_{1/2}^1 \frac{dx}{\sqrt{x(1-x)}} = I_1 + I_2.
+\]
+For $I_1$ (discontinuity at $0$): $\lim_{x \to 0+} x^{1/2} f(x) = \lim_{x \to 0+} \frac{1}{\sqrt{1-x}} = 1$. Since $\mu = \frac{1}{2} &lt; 1$, $I_1$ converges. <br>
+For $I_2$ (discontinuity at $1$): $\lim_{x \to 1-} (1-x)^{1/2} f(x) = \lim_{x \to 1-} \frac{1}{\sqrt{x}} = 1$. Since $\mu = \frac{1}{2} &lt; 1$, $I_2$ converges. <br>
+Hence the given improper integral <strong>converges</strong>.</div>
+        </section><section id="convergence-of-the-beta-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Convergence of the Beta Function</span><a class="sec-link" href="#convergence-of-the-beta-function" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Show that the Beta function $\displaystyle B(m, n) = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx$ is convergent if $m &gt; 0$ and $n &gt; 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f(x) = x^{m-1}(1-x)^{n-1}$. If $m \ge 1$ and $n \ge 1$, the integral is proper. Otherwise, $0$ is a point of infinite discontinuity if $m &lt; 1$, and $1$ is a point of infinite discontinuity if $n &lt; 1$. Split the integral as
+\[
+\int_0^1 x^{m-1}(1-x)^{n-1}\,dx = \int_0^{1/2} x^{m-1}(1-x)^{n-1}\,dx + \int_{1/2}^1 x^{m-1}(1-x)^{n-1}\,dx = I_1 + I_2.
+\]
+
+
+<ul class="note-list"><li><strong>Convergence of $I_1$:</strong> Taking $\mu = 1 - m$,
+  \[
+  \lim_{x \to 0+} x^{1-m} f(x) = \lim_{x \to 0+} x^{1-m} \cdot x^{m-1}(1-x)^{n-1} = \lim_{x \to 0+} (1-x)^{n-1} = 1.
+  \]
+  By the $\mu$-test, $I_1$ converges iff $1 - m &lt; 1$, i.e., $m &gt; 0$.</li><li><strong>Convergence of $I_2$:</strong> Taking $\mu = 1 - n$,
+  \[
+  \lim_{x \to 1-} (1-x)^{1-n} f(x) = \lim_{x \to 1-} x^{m-1}(1-x)^{n-1}(1-x)^{1-n} = \lim_{x \to 1-} x^{m-1} = 1.
+  \]
+  By the $\mu$-test, $I_2$ converges iff $1 - n &lt; 1$, i.e., $n &gt; 0$.</li></ul>
+
+
+Therefore, $B(m, n)$ converges for $m &gt; 0$ and $n &gt; 0$. <span class="qed">□</span></div>
+        </section><section id="case-ii-improper-integrals-on-an-unbounded-interval" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Case II: Improper Integrals on an Unbounded Interval</span><a class="sec-link" href="#case-ii-improper-integrals-on-an-unbounded-interval" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition.</strong> Let $f$ be R-integrable on $[a, X]$ for every $X &gt; a$. If $\lim_{X \to \infty} \int_a^X f(x)\,dx$ exists finitely and equals $l$, the improper integral $\int_a^\infty f(x)\,dx$ is said to be <em>convergent</em> with value $l$. Otherwise it is <em>divergent</em>.</div>
+<div class="thm-box"><strong>Example (Standard Integral on $[a, \infty)$).</strong> For $a &gt; 0$, $\displaystyle\int_a^\infty \frac{dx}{x^\mu}$ converges if $\mu &gt; 1$ and diverges if $\mu \le 1$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> For $\mu \neq 1$:
+\[
+\int_a^\infty \frac{dx}{x^\mu} = \lim_{X \to \infty} \left[\frac{x^{1-\mu}}{1-\mu}\right]_a^X = \lim_{X \to \infty} \frac{X^{1-\mu} - a^{1-\mu}}{1-\mu} =
+\begin{cases}
+\dfrac{1}{(\mu - 1)a^{\mu - 1}}, &amp; \text{if } \mu &gt; 1, \\[8pt]
+\infty, &amp; \text{if } \mu &lt; 1.
+\end{cases}
+\]
+For $\mu = 1$:
+\[
+\int_a^\infty \frac{dx}{x} = \lim_{X \to \infty} [\log x]_a^X = \lim_{X \to \infty} (\log X - \log a) = \infty. 
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem ($\mu$-Test at $\infty$).</strong> Let $f$ be R-integrable on $[a, X]$ for every $X &gt; a$.
+
+
+<ul class="note-list"><li>If $\lim_{x \to \infty} x^\mu f(x)$ is finite and non-zero, then $\int_a^\infty f(x)\,dx$ converges if $\mu &gt; 1$ and diverges if $\mu \le 1$.</li><li>If $\lim_{x \to \infty} x^\mu f(x) = 0$, then $\int_a^\infty f(x)\,dx$ converges if $\mu &gt; 1$.</li><li>If $\lim_{x \to \infty} x^\mu f(x) = \pm\infty$, then $\int_a^\infty f(x)\,dx$ diverges if $\mu \le 1$.</li></ul></div>
+        </section><section id="worked-examples-case-ii" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Worked Examples (Case II)</span><a class="sec-link" href="#worked-examples-case-ii" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Test the convergence of $\displaystyle\int_1^\infty \frac{dx}{x\sqrt{1+x^2}}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $f(x) = \frac{1}{x\sqrt{1+x^2}}$ and take $\mu = 2$:
+\[
+\lim_{x \to \infty} x^2 f(x) = \lim_{x \to \infty} \frac{x}{\sqrt{1+x^2}} = 1 \neq 0.
+\]
+Since $\mu = 2 &gt; 1$, the integral <strong>converges</strong>. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Show that $\displaystyle\int_0^\infty \frac{\sin x}{x}\,dx$ is convergent, but does not converge absolutely.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Part 1 (Convergence):</strong> Write
+\[
+\int_0^\infty \frac{\sin x}{x}\,dx = \int_0^\pi \frac{\sin x}{x}\,dx + \int_\pi^\infty \frac{\sin x}{x}\,dx = I_1 + I_2.
+\]
+Here $I_1$ is proper since $\frac{\sin x}{x}$ has a removable discontinuity at $0$ and is R-integrable on $[0, \pi]$. For $I_2$, integrating by parts on $[\pi, a]$:
+$$\begin{aligned}
+\int_\pi^a \frac{\sin x}{x}\,dx &amp;= \left[\frac{1}{x}(-\cos x)\right]_\pi^a - \int_\pi^a \left(-\frac{1}{x^2}\right)(-\cos x)\,dx \\
+&amp;= -\frac{\cos a}{a} - \frac{1}{\pi} - \int_\pi^a \frac{\cos x}{x^2}\,dx.
+\end{aligned}$$
+Letting $a \to \infty$ (since $\frac{\cos a}{a} \to 0$):
+\[
+\int_\pi^\infty \frac{\sin x}{x}\,dx = -\frac{1}{\pi} - \int_\pi^\infty \frac{\cos x}{x^2}\,dx.
+\]
+Now $\left|\frac{\cos x}{x^2}\right| \le \frac{1}{x^2}$ and $\int_\pi^\infty \frac{dx}{x^2}$ converges, so $\int_\pi^\infty \frac{\cos x}{x^2}\,dx$ converges. Thus $I_2$ converges, and hence $\int_0^\infty \frac{\sin x}{x}\,dx$ converges.
+
+<strong>Part 2 (Non-absolute convergence):</strong> For any $n \in \mathbb{N}$:
+\[
+\int_0^{n\pi} \left|\frac{\sin x}{x}\right|\,dx = \sum_{r=1}^{n} \int_{(r-1)\pi}^{r\pi} \left|\frac{\sin x}{x}\right|\,dx.
+\]
+Substituting $x = (r-1)\pi + t$ ($dx = dt$, $t \in [0, \pi]$) and noting $(r-1)\pi + t \le r\pi$:
+\[
+\int_{(r-1)\pi}^{r\pi} \left|\frac{\sin x}{x}\right|\,dx = \int_0^\pi \frac{|\sin t|}{(r-1)\pi + t}\,dt \ge \frac{1}{r\pi}\int_0^\pi \sin t\,dt = \frac{1}{r\pi}[-\cos t]_0^\pi = \frac{2}{r\pi}.
+\]
+Summing from $r = 1$ to $n$:
+\[
+\int_0^{n\pi} \left|\frac{\sin x}{x}\right|\,dx \ge \frac{2}{\pi}\sum_{r=1}^{n}\frac{1}{r}.
+\]
+Letting $n \to \infty$, since the harmonic series $\sum_{r=1}^\infty \frac{1}{r}$ diverges to $\infty$, we conclude that $\int_0^\infty \left|\frac{\sin x}{x}\right|\,dx$ diverges. Hence $\int_0^\infty \frac{\sin x}{x}\,dx$ does not converge absolutely. <span class="qed">□</span></div>
+        </section><section id="convergence-of-the-gamma-function" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Convergence of the Gamma Function</span><a class="sec-link" href="#convergence-of-the-gamma-function" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Example.</strong> Show that the Gamma function $\displaystyle \Gamma(n) = \int_0^\infty e^{-x} x^{n-1}\,dx$ converges for $n &gt; 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Split the integral at $x = 1$:
+\[
+\int_0^\infty e^{-x} x^{n-1}\,dx = \int_0^1 e^{-x} x^{n-1}\,dx + \int_1^\infty e^{-x} x^{n-1}\,dx = I_1 + I_2.
+\]
+
+
+<ul class="note-list"><li><strong>For $I_1$:</strong> If $n \ge 1$, $I_1$ is proper. If $n &lt; 1$, $0$ is the only point of infinite discontinuity. Take $\mu = 1 - n$:
+  \[
+  \lim_{x \to 0+} x^{1-n} e^{-x} x^{n-1} = \lim_{x \to 0+} e^{-x} = 1 \neq 0.
+  \]
+  Hence $I_1$ converges iff $1 - n &lt; 1$, i.e., $n &gt; 0$.</li><li><strong>For $I_2$:</strong> Take $\mu = 2$:
+  \[
+  \lim_{x \to \infty} x^2 e^{-x} x^{n-1} = \lim_{x \to \infty} \frac{x^{n+1}}{e^x} = 0.
+  \]
+  Since $\mu = 2 &gt; 1$, $I_2$ converges for all $n \in \mathbb{R}$.</li></ul>
+
+
+Therefore, $\Gamma(n) = \int_0^\infty e^{-x} x^{n-1}\,dx$ converges for $n &gt; 0$. <span class="qed">□</span></div>
+        </section><section id="cauchy-criterion-for-convergence" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Cauchy Criterion for Convergence</span><a class="sec-link" href="#cauchy-criterion-for-convergence" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem (Cauchy Criterion).</strong> The improper integral $\displaystyle\int_a^\infty f(x)\,dx$ converges if and only if for every $\varepsilon &gt; 0$, there exists $M &gt; a$ such that
+\[
+\left|\int_c^d f(x)\,dx\right| &lt; \varepsilon \quad \forall\, c, d &gt; M.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Necessity:</strong> Suppose $\int_a^\infty f(x)\,dx$ converges to $I = \lim_{X \to \infty} \int_a^X f(x)\,dx$. Then for any $\varepsilon &gt; 0$, there exists $M &gt; a$ such that
+\[
+\left|\int_a^X f(x)\,dx - I\right| &lt; \frac{\varepsilon}{2} \quad \forall\, X &gt; M.
+\]
+For any $c, d &gt; M$,
+\[
+\left|\int_c^d f(x)\,dx\right| = \left|\int_a^d f(x)\,dx - \int_a^c f(x)\,dx\right| \le \left|\int_a^d f(x)\,dx - I\right| + \left|\int_a^c f(x)\,dx - I\right| &lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+<strong>Sufficiency:</strong> Conversely, suppose the Cauchy condition holds. Define $x_n = \int_a^{a+n} f(x)\,dx$ for $n \in \mathbb{N}$. Then for $n, m &gt; M - a$ (so $a+n, a+m &gt; M$),
+\[
+|x_n - x_m| = \left|\int_{a+m}^{a+n} f(x)\,dx\right| &lt; \varepsilon.
+\]
+Hence $\{x_n\}$ is a Cauchy sequence and converges to a finite limit $I = \lim_{n \to \infty} x_n$. By the Cauchy condition, for any $X &gt; M$ and sufficiently large $n$ with $a + n &gt; M$, $\left|\int_a^X f - x_n\right| = \left|\int_{a+n}^X f\right| &lt; \varepsilon$, which shows $\lim_{X \to \infty} \int_a^X f(x)\,dx = I$. Thus $\int_a^\infty f(x)\,dx$ converges. <span class="qed">□</span></div>
+        </section><section id="integrand-as-a-product-of-functions" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Integrand as a Product of Functions</span><a class="sec-link" href="#integrand-as-a-product-of-functions" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="test-for-absolute-convergence" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Test for Absolute Convergence</span><a class="sec-link" href="#test-for-absolute-convergence" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem.</strong> If $\phi$ is bounded on $[a, \infty)$ and R-integrable on $[a, X]$ for all $X &gt; a$, and if $\int_a^\infty f(x)\,dx$ converges absolutely, then $\int_a^\infty f(x)\phi(x)\,dx$ converges absolutely.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\phi$ is bounded on $[a, \infty)$, there exists $K &gt; 0$ such that $|\phi(x)| \le K$ for all $x \ge a$. Thus $|\phi(x)f(x)| \le K|f(x)|$, so
+\[
+\int_a^X |\phi(x)f(x)|\,dx \le K\int_a^X |f(x)|\,dx.
+\]
+Taking $X \to \infty$, since $\int_a^\infty |f(x)|\,dx$ converges, $\int_a^\infty |\phi(x)f(x)|\,dx$ also converges. <span class="qed">□</span></div>
+        </section><section id="abel-s-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Abel's Test</span><a class="sec-link" href="#abel-s-test" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Abel's Test).</strong> If $\phi$ is monotonic and bounded on $[a, \infty)$, and $\int_a^\infty f(x)\,dx$ is convergent, then $\int_a^\infty f(x)\phi(x)\,dx$ is convergent.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $\phi$ is monotonic on $[a, \infty)$, it is integrable on $[a, X]$ for all $X &gt; a$. By the Second Mean Value Theorem, for any $a &lt; c &lt; d$, there exists $\xi \in [c, d]$ such that
+$$
+\int_c^d f(x)\phi(x)\,dx = \phi(c)\int_c^\xi f(x)\,dx + \phi(d)\int_\xi^d f(x)\,dx. 
+$$
+Since $\phi$ is bounded on $[a, \infty)$, there exists $K &gt; 0$ such that $|\phi(x)| \le K$ for all $x \ge a$. From <span class="eqref">(abel mvt)</span>:
+$$
+\left|\int_c^d f\phi\,dx\right| \le |\phi(c)|\left|\int_c^\xi f\,dx\right| + |\phi(d)|\left|\int_\xi^d f\,dx\right| \le K\left[\left|\int_c^\xi f\,dx\right| + \left|\int_\xi^d f\,dx\right|\right]. 
+$$
+Since $\int_a^\infty f(x)\,dx$ converges, by the Cauchy criterion, for any $\varepsilon &gt; 0$ there exists $M &gt; a$ such that $\left|\int_u^v f(x)\,dx\right| &lt; \frac{\varepsilon}{2K}$ for all $u, v &gt; M$. Thus for $c, d &gt; M$ (which implies $\xi &gt; M$):
+\[
+\left|\int_c^\xi f(x)\,dx\right| &lt; \frac{\varepsilon}{2K} \quad \text{and} \quad \left|\int_\xi^d f(x)\,dx\right| &lt; \frac{\varepsilon}{2K}.
+\]
+Substituting into <span class="eqref">(abel bound)</span> gives
+\[
+\left|\int_c^d f(x)\phi(x)\,dx\right| &lt; K\left(\frac{\varepsilon}{2K} + \frac{\varepsilon}{2K}\right) = \varepsilon \quad \forall\, c, d &gt; M.
+\]
+By the Cauchy criterion, $\int_a^\infty f(x)\phi(x)\,dx$ converges. <span class="qed">□</span></div>
+        </section><section id="dirichlet-s-test" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Dirichlet's Test</span><a class="sec-link" href="#dirichlet-s-test" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Dirichlet's Test).</strong> If $\phi$ is monotonic on $[a, \infty)$ with $\lim_{x \to \infty} \phi(x) = 0$, and $\int_a^X f(x)\,dx$ is bounded for all $X &gt; a$, then $\int_a^\infty f(x)\phi(x)\,dx$ converges.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> By the Second Mean Value Theorem, for $a &lt; c \le \xi \le d$:
+$$
+\int_c^d f(x)\phi(x)\,dx = \phi(c)\int_c^\xi f(x)\,dx + \phi(d)\int_\xi^d f(x)\,dx. 
+$$
+Since $\int_a^X f(x)\,dx$ is bounded for $X &gt; a$, there exists $K &gt; 0$ such that $\left|\int_a^X f(x)\,dx\right| \le K$ for all $X &gt; a$. Then
+\[
+\left|\int_c^\xi f(x)\,dx\right| = \left|\int_a^\xi f(x)\,dx - \int_a^c f(x)\,dx\right| \le \left|\int_a^\xi f(x)\,dx\right| + \left|\int_a^c f(x)\,dx\right| \le 2K,
+\]
+and similarly $\left|\int_\xi^d f(x)\,dx\right| \le 2K$. Thus from <span class="eqref">(dir mvt)</span>:
+$$
+\left|\int_c^d f(x)\phi(x)\,dx\right| \le 2K\bigl(|\phi(c)| + |\phi(d)|\bigr). 
+$$
+Since $\phi(x) \to 0$ as $x \to \infty$, for any $\varepsilon &gt; 0$ there exists $M &gt; a$ such that $|\phi(x)| &lt; \frac{\varepsilon}{4K}$ for all $x &gt; M$. For $c, d &gt; M$, <span class="eqref">(dir bound)</span> gives
+\[
+\left|\int_c^d f(x)\phi(x)\,dx\right| &lt; 2K\left(\frac{\varepsilon}{4K} + \frac{\varepsilon}{4K}\right) = \varepsilon.
+\]
+By the Cauchy criterion, $\int_a^\infty f(x)\phi(x)\,dx$ converges. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Test the convergence of $\displaystyle\int_1^\infty \frac{\sin x}{x^p}\,dx$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>Absolute convergence ($p &gt; 1$):</strong> We have $\left|\dfrac{\sin x}{x^p}\right| \le \dfrac{1}{x^p}$, and $\displaystyle\int_1^\infty \frac{dx}{x^p}$ converges for $p &gt; 1$. Hence $\displaystyle\int_1^\infty \frac{\sin x}{x^p}\,dx$ converges <strong>absolutely</strong> for $p &gt; 1$.
+
+<strong>Convergence via Dirichlet's Test ($p &gt; 0$):</strong> Let $f(x) = \sin x$ and $\phi(x) = \dfrac{1}{x^p}$. Then for $X &gt; 1$:
+\[
+\int_1^X \sin x\,dx = [-\cos x]_1^X = \cos 1 - \cos X \implies \left|\int_1^X \sin x\,dx\right| \le 2,
+\]
+so $\int_1^X f(x)\,dx$ is bounded for $X &gt; 1$. Also, for $p &gt; 0$, $\phi(x) = \frac{1}{x^p}$ is monotone decreasing and tends to $0$ as $x \to \infty$. Therefore, by Dirichlet's Test, $\displaystyle\int_1^\infty \frac{\sin x}{x^p}\,dx$ <strong>converges</strong> for all $p &gt; 0$. <span class="qed">□</span></div>
+        </section>

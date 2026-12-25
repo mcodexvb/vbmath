@@ -1,0 +1,532 @@
+<section id="chapter-1-introduction-to-modules" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Chapter 1: Introduction to Modules</span><a class="sec-link" href="#chapter-1-introduction-to-modules" aria-label="Link to this section">#</a></h2>
+          <p><strong>Table of Contents:</strong></p>
+<ul class="note-list"><li>§ 1.1: Modules, Vector Space, Algebras</li><li>§ 1.2: Submodules</li></ul>
+        </section><section id="s-1-1-modules-vector-space-algebras" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">§ 1.1: Modules, Vector Space, Algebras</span><a class="sec-link" href="#s-1-1-modules-vector-space-algebras" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Module over a Ring).</strong> Let $R$ be a ring. A (left) <em>module</em> $M$ over $R$ is an abelian group $(M, +)$ equipped with a scalar multiplication $R \times M \to M$, $(r, m) \mapsto rm$, satisfying the following axioms for all $m, m_1, m_2 \in M$ and $r, s \in R$:
+
+
+<ol class="note-list custom-list"><li><strong>(M1)</strong> $r(m_1 + m_2) = rm_1 + rm_2$,</li><li><strong>(M2)</strong> $(r + s)m = rm + sm$,</li><li><strong>(M3)</strong> $(rs)m = r(sm)$,</li><li><strong>(M4)</strong> $1_R \cdot m = m$.</li></ol></div>
+<div class="thm-box"><strong>Example (1).</strong> $\mathbb{Z}^{\mathbb{Z}}$ is a module over $\mathbb{Z}$.
+
+<strong>Step 1:</strong> Define $\mathbb{Z}^{\mathbb{Z}} = \{f : \mathbb{Z} \to \mathbb{Z}\}$. For example:
+
+
+<ul class="note-list"><li>$f(n) = n \in \mathbb{Z}^{\mathbb{Z}}$,</li><li>$f(n) = 3n + c \in \mathbb{Z}^{\mathbb{Z}}$ <em>(handwritten as $f(n) = 3n + \in \mathbb{Z}^{\mathbb{Z}}$ with constant omitted)</em>,</li><li>$f(n) = 5 \in \mathbb{Z}^{\mathbb{Z}}$.</li></ul>
+
+
+
+<strong>Step 2:</strong> Define addition pointwise by $(f + g)(n) = f(n) + g(n)$ for all $n \in \mathbb{Z}$. Clearly $(\mathbb{Z}^{\mathbb{Z}}, +)$ is an abelian group, with the zero function as the identity element and $(-f)(n) = -f(n)$ as the additive inverse.
+
+<strong>Step 3:</strong> Define scalar multiplication for a $\mathbb{Z}$-module by
+\[
+    (af)(n) = a \cdot f(n) \quad \forall\, n \in \mathbb{Z},\; a \in \mathbb{Z}.
+\]
+
+<strong>Step 4:</strong> Verification of axioms (M1)–(M4) for all $a, b \in \mathbb{Z}$, $f, g \in \mathbb{Z}^{\mathbb{Z}}$, and $n \in \mathbb{Z}$:
+
+
+<ol class="note-list custom-list"><li><strong>(1)</strong> $(a(f+g))(n) = a(f+g)(n) = a(f(n)+g(n)) = af(n) + ag(n) = (af)(n) + (ag)(n) = (af+ag)(n)$. Thus $a(f+g) = af + ag$.</li><li><strong>(2)</strong> $((a+b)f)(n) = (a+b)f(n) = af(n) + bf(n) = (af)(n) + (bf)(n) = (af+bf)(n)$. Thus $(a+b)f = af + bf$.</li><li><strong>(3)</strong> $((ab)f)(n) = (ab)f(n) = a(bf(n)) = a((bf)(n)) = (a(bf))(n)$. Thus $(ab)f = a(bf)$.</li><li><strong>(4)</strong> $(1\cdot f)(n) = 1\cdot f(n) = f(n)$. Thus $1\cdot f = f$.</li></ol>
+
+
+Hence $\mathbb{Z}^{\mathbb{Z}}$ is a $\mathbb{Z}$-module.</div>
+<div class="thm-box"><strong>Example (2).</strong> Let $R$ be a ring. Then $R^R$ is a module.
+
+<strong>Step 1:</strong> Define $R^R = \{f : R \to R\}$.
+
+<strong>Step 2:</strong> Define addition pointwise by $(f+g)(r) = f(r) + g(r)$ for all $r \in R$. The zero element is the zero function $0(r) = 0$ for all $r \in R$, and the additive inverse of $f$ is $(-f)(r) = -f(r)$ for all $r \in R$. Thus $(R^R, +)$ is an abelian group.
+
+<strong>Step 3:</strong> Scalar multiplication:
+
+
+<ul class="note-list custom-list"><li><strong>(i)</strong> With scalars from $\mathbb{Z}$: $(n \cdot f)(r) = n \cdot (f(r))$ (usual repeated addition in the abelian group $(R, +)$).</li><li><strong>(ii)</strong> With scalars from $R$ itself:
+    
+
+<ul class="note-list"><li>Left scalar multiplication: $(a \cdot f)(r) = a \cdot f(r)$ for all $r \in R$, $a \in R$.</li><li>Right scalar multiplication: $(f \cdot a)(r) = f(r) \cdot a$ for all $r \in R$, $a \in R$.</li></ul></li></ul>
+
+
+
+<strong>Step 4:</strong> Verify the axioms (for left $R$-module), for all $a, b, r \in R$ and $f, g \in R^R$:
+
+
+<ol class="note-list custom-list"><li><strong>(ii)</strong> $((a+b)\cdot f)(r) = (a+b)f(r) = af(r) + bf(r) = (a\cdot f)(r) + (b\cdot f)(r) = (a\cdot f + b\cdot f)(r)$.</li><li><strong>(i)</strong> $(a\cdot (f+g))(r) = a(f+g)(r) = a(f(r)+g(r)) = af(r) + ag(r) = (a\cdot f + a\cdot g)(r)$.</li><li><strong>(iii)</strong> $((ab)\cdot f)(r) = (ab)f(r) = a(bf(r)) = (a\cdot (b\cdot f))(r)$.</li><li><strong>(iv)</strong> $(1_R \cdot f)(r) = 1_R f(r) = f(r)$.</li></ol>
+
+
+
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+$R^R$ is always a $\mathbb{Z}$-module, and also a left (or right) $R$-module with pointwise scalar multiplication.
+</div></div>
+<div class="thm-box"><strong>Example (3).</strong> $\mathbb{Z}_n$ is a $\mathbb{Z}$-module. Define the scalar multiplication $\mathbb{Z} \times \mathbb{Z}_n \to \mathbb{Z}_n$ by
+\[
+    t \cdot [a] = [ta] \quad \forall\, t \in \mathbb{Z},\; [a] \in \mathbb{Z}_n.
+\]
+<strong>Well-definedness:</strong> Suppose $[a] = [b]$ in $\mathbb{Z}_n$. Then
+$$\begin{aligned}
+    n \mid (b - a)
+    &amp;\implies n \mid t(b - a) \quad \forall\, t \in \mathbb{Z} \\
+    &amp;\implies n \mid (tb - ta) \\
+    &amp;\implies [ta] = [tb] \\
+    &amp;\implies t \cdot [a] = t \cdot [b].
+\end{aligned}$$
+Hence the scalar multiplication is well-defined, and $\mathbb{Z}_n$ satisfies the $\mathbb{Z}$-module axioms.</div>
+<div class="thm-box"><strong>Example (4).</strong> Let $(G, +)$ be an abelian group. Define integral multiples inductively by:
+\[
+    0a = 0_G, \quad 1a = a, \quad (n+1)a = na + a \;\; \forall\, n \ge 1, \quad (-n)a = n(-a) \;\; \forall\, n \ge 1.
+\]
+This induces a scalar multiplication $\mathbb{Z} \times G \to G$, $(n, a) \mapsto na$, making $G$ a $\mathbb{Z}$-module. Thus every abelian group is a $\mathbb{Z}$-module.</div>
+<div class="thm-box"><strong>Example (5).</strong> Let $\mathbb{Z}[x]$ be the set of all integral polynomials.
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $\mathbb{Z}[x]$ is a $\mathbb{Z}[x]$-module (under polynomial addition and multiplication).</li><li><strong>(b)</strong> Since $(\mathbb{Z}[x], +)$ is an abelian group, $\mathbb{Z}[x]$ is a $\mathbb{Z}$-module.</li></ol></div>
+<div class="thm-box"><strong>Example (6).</strong> $M = M_{n \times n}(\mathbb{Z})$ is an abelian group under matrix addition, and therefore a $\mathbb{Z}$-module.</div>
+<div class="thm-box"><strong>Example (7).</strong> Let $F$ be a field and let $R = F[x]$ be the polynomial ring over $F$ (which is a ring, not a field). Then $F[x]$ is an $F[x]$-module.
+<div class="thm-box thm-remark"><strong>Remark.</strong> 
+(Boxed note) This module has important applications in operator theory.
+</div></div>
+<div class="thm-box"><strong>Example (8).</strong> Let $R$ be a ring and $n \in \mathbb{N}$. Let
+\[
+    R^n = \{(r_1, \dots, r_n) \mid r_i \in R\}
+\]
+with componentwise addition and scalar multiplication
+\[
+    r(r_1, \dots, r_n) = (rr_1, \dots, rr_n).
+\]
+Then $R^n$ is an $R$-module.</div>
+<div class="thm-box"><strong>Example (9).</strong> Let $G$ be an abelian group and let $\operatorname{End} G$ be the set of all endomorphisms $f : G \to G$.
+Show that $\operatorname{End} G$ is an abelian group under $(f + g)(a) = f(a) + g(a)$ for all $a \in G$. Also show that:
+
+
+<ol class="note-list custom-list"><li><strong>(a)</strong> $(\operatorname{End} G, +, \circ)$ is a unitary ring.</li><li><strong>(b)</strong> $G$ is an $\operatorname{End} G$-module under $f \cdot a = f(a)$.</li><li><strong>(c)</strong> If $R$ is a unitary ring and $\mu : R \to \operatorname{End} G$ is a ring morphism with $\mu(1_R) = \mathrm{id}_G$, then $G$ is an $R$-module under $\lambda a = [\mu(\lambda)](a)$.</li></ol>
+
+
+
+<strong>Solution:</strong> Let $R = \operatorname{End} G = \{f : G \to G \mid f \text{ is a homomorphism}\}$.
+
+<em>$(R, +)$ is an abelian group:</em>
+
+
+<ul class="note-list"><li><em>Closure:</em> For $f, g \in R$ and $a, b \in G$,
+    \[
+        (f+g)(a+b) = f(a+b) + g(a+b) = f(a) + f(b) + g(a) + g(b) = (f+g)(a) + (f+g)(b)
+    \]
+    (since $G$ is abelian), so $f + g \in R$.</li><li><em>Commutativity:</em> $(f+g)(a) = f(a)+g(a) = g(a)+f(a) = (g+f)(a)$ since $G$ is abelian, so $f + g = g + f$.</li><li><em>Zero element:</em> The zero map $0 : G \to G$ defined by $0(a) = 0_G$ for all $a \in G$ is a homomorphism and satisfies $(f + 0)(a) = f(a) + 0_G = f(a)$.</li><li><em>Additive inverse:</em> For $f \in R$, define $(-f)(a) = -f(a)$. Since $G$ is abelian, $-f$ is a homomorphism and $(f + (-f))(a) = f(a) - f(a) = 0_G$.</li></ul>
+
+
+
+<em>$(R, \circ)$ is a semigroup (with identity):</em>
+Define $(g \circ f)(a) = g(f(a))$. Composition of homomorphisms is a homomorphism, and function composition is associative: $((f \circ g) \circ h)(a) = (f \circ (g \circ h))(a)$. The identity map $\mathrm{id}_G$ serves as the multiplicative identity.
+
+<em>Distributive properties:</em> For all $f, g, h \in R$ and $a \in G$,
+$$\begin{aligned}
+    ((f + g) \circ h)(a) &amp;= (f + g)(h(a)) = f(h(a)) + g(h(a)) = (f \circ h)(a) + (g \circ h)(a) = (f \circ h + g \circ h)(a), \\
+    (f \circ (g + h))(a) &amp;= f((g+h)(a)) = f(g(a) + h(a)) = f(g(a)) + f(h(a)) = (f \circ g)(a) + (f \circ h)(a) = (f \circ g + f \circ h)(a).
+\end{aligned}$$
+Thus $(f + g) \circ h = f \circ h + g \circ h$ and $f \circ (g + h) = f \circ g + f \circ h$. Therefore $(R, +, \circ)$ is a (unitary) ring.
+
+<em>$G$ is an $R$-module:</em> Define $R \times G \to G$ by $(f, a) \mapsto f(a)$. For all $f, g \in R$ and $a, b \in G$:
+
+
+<ol class="note-list custom-list"><li><strong>(M1)</strong> $f \cdot (a + b) = f(a + b) = f(a) + f(b) = f \cdot a + f \cdot b$.</li><li><strong>(M2)</strong> $(f + g) \cdot a = (f + g)(a) = f(a) + g(a) = f \cdot a + g \cdot a$.</li><li><strong>(M3)</strong> $(f \circ g) \cdot a = (f \circ g)(a) = f(g(a)) = f \cdot (g \cdot a)$.</li><li><strong>(M4)</strong> $\mathrm{id}_G \cdot a = \mathrm{id}_G(a) = a$.</li></ol>
+
+
+Hence $G$ is an $\operatorname{End} G$-module.</div>
+<div class="thm-box"><strong>Definition (Vector Space).</strong> A <em>vector space</em> is a module over a division ring (in particular, a field). That is, an $R$-module $M$ is a vector space if and only if $R$ is a division ring.</div>
+<div class="thm-box"><strong>Definition (Algebra).</strong> Let $R$ be a commutative unitary ring. An <em>$R$-algebra</em> is an $R$-module $A$ equipped with an external law (multiplication) $A \times A \to A$, $(x, y) \mapsto xy$, which is distributive over addition (both left and right) and satisfies
+\[
+    \lambda(xy) = (\lambda x)y = x(\lambda y) \quad \forall\, \lambda \in R,\; x, y \in A.
+\]</div>
+        </section><section id="s-1-2-submodules" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">§ 1.2: Submodules</span><a class="sec-link" href="#s-1-2-submodules" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Submodule).</strong> Let $M$ be a left $R$-module and let $N \subseteq M$ be a subset. If $N$ is itself an $R$-module with respect to the same operations of addition and scalar multiplication restricted from $M$, then $N$ is called an <em>$R$-submodule</em> of $M$.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list custom-list"><li><strong>(1)</strong> $\mathbb{Q}(\sqrt{2})$ and $\mathbb{Q}$ are $\mathbb{Z}$-submodules of $\mathbb{R}$.</li><li><strong>(2)</strong> Let $R$ be a commutative unitary ring, $M = P(R)$ (polynomials over $R$), and $N = \mathbb{P}_n(R)$ (polynomials of degree at most $n$). Then $N$ is an $R$-submodule of $M$ for every $n \in \mathbb{N}$.</li></ol></div>
+<div class="thm-box"><strong>Theorem (Necessary and Sufficient Condition for a Submodule).</strong> Let $M$ be a left $R$-module and let $N$ be a non-empty subset of $M$. Then $N$ is an $R$-submodule of $M$ if and only if:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $n_1 - n_2 \in N$ for all $n_1, n_2 \in N$, and</li><li><strong>(ii)</strong> $rn \in N$ for all $r \in R$ and $n \in N$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> ($\Rightarrow$) Suppose $N$ is an $R$-submodule of $M$. Then $(N, +)$ is a subgroup of $(M, +)$, so for all $n_1, n_2 \in N$ we have $-n_2 \in N$ and hence $n_1 - n_2 = n_1 + (-n_2) \in N$, giving (i). Moreover, $N$ is closed under scalar multiplication from $R$, giving (ii).
+
+($\Leftarrow$) Conversely, assume (i) and (ii) hold for a non-empty subset $N \subseteq M$.
+Since $N \neq \emptyset$, pick $n \in N$. By (i), $0_M = n - n \in N$.
+For any $n \in N$, by (i), $-n = 0_M - n \in N$.
+For any $n_1, n_2 \in N$, since $-n_2 \in N$, by (i) we have $n_1 + n_2 = n_1 - (-n_2) \in N$.
+Associativity and commutativity of addition are inherited from $M$. Thus $(N, +)$ is an abelian group.
+By (ii), the scalar multiplication $R \times N \to N$ is well-defined (closed). The module axioms (M1)–(M4) hold in $N$ because they hold in $M$. Hence $N$ is an $R$-submodule of $M$. <span class="qed">□</span></div>
+<h4 class="note-h4">Algebra of Submodules</h4>
+<div class="thm-box"><strong>Theorem.</strong> Let $\{N_\alpha\}_{\alpha \in \Delta}$ be an arbitrary family of $R$-submodules of a left $R$-module $M$. Then the intersection $N = \bigcap_{\alpha \in \Delta} N_\alpha$ is also an $R$-submodule of $M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since each $N_\alpha$ is a submodule of $M$, $0_M \in N_\alpha$ for every $\alpha \in \Delta$. Thus $0_M \in \bigcap_{\alpha \in \Delta} N_\alpha = N$, so $N \neq \emptyset$ <em>(handwritten typo shows $N = \emptyset$, meant $N \neq \emptyset$)</em>.
+
+Let $n_1, n_2 \in N$ and $r \in R$. Then $n_1, n_2 \in N_\alpha$ for all $\alpha \in \Delta$. Since each $N_\alpha$ is an $R$-submodule of $M$:
+
+
+<ul class="note-list"><li>$n_1 - n_2 \in N_\alpha$ for all $\alpha \in \Delta$, so $n_1 - n_2 \in \bigcap_{\alpha \in \Delta} N_\alpha = N$;</li><li>$rn_1 \in N_\alpha$ for all $\alpha \in \Delta$, so $rn_1 \in \bigcap_{\alpha \in \Delta} N_\alpha = N$.</li></ul>
+
+
+Hence $N = \bigcap_{\alpha \in \Delta} N_\alpha$ is an $R$-submodule of $M$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> For any subset $S \subseteq M$, there exists a unique smallest $R$-submodule of $M$ containing $S$, namely the intersection of all $R$-submodules of $M$ containing $S$.</div>
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig1.svg" alt="Figure 1 in Rings and Modules I" width="214" height="132" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Definition (Submodule Generated by $S$).</strong> Let $S$ be a subset of a left $R$-module $M$. The intersection of all $R$-submodules of $M$ containing $S$ is called the <em>submodule generated by $S$</em>, denoted $\langle S \rangle$.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list custom-list"><li><strong>(1)</strong> If $S = \emptyset$, then $\langle S \rangle = \{0_M\}$.</li><li><strong>(2)</strong> $S$ is an $R$-submodule of $M$ if and only if $\langle S \rangle = S$.</li><li><strong>(3)</strong> For $M = \mathbb{Z}$, $R = \mathbb{Z}$, and $S = \{2\}$, we have $\langle S \rangle = 2\mathbb{Z}$.</li></ol></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $M$ be a left $R$-module and $S \subseteq M$.
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> If $S = \{m_1, \dots, m_k\}$ is finite, then
+    \[
+        \langle S \rangle = \{r_1 m_1 + r_2 m_2 + \dots + r_k m_k \mid r_i \in R\}.
+    \]</li><li><strong>(ii)</strong> In general, for any non-empty $S \subseteq M$,
+    \[
+        \langle S \rangle = \{r_1 m_1 + \dots + r_n m_n \mid n \in \mathbb{N},\; m_i \in S,\; r_i \in R\} = \bigcup_{n \in \mathbb{N}} \{r_1 m_1 + \dots + r_n m_n \mid m_i \in S,\; r_i \in R\}.
+    \]
+    <em>(Note: Handwritten notes write $m_i \in M$ here, meant $m_i \in S$.)</em></li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>(i)</em> (Heading left blank in notes.)
+
+<em>(ii)</em> Let
+\[
+    J = \{r_1 m_1 + \dots + r_n m_n \mid n \in \mathbb{N},\; m_i \in S,\; r_i \in R\}.
+\]
+We show that $\langle S \rangle = J$.
+
+
+<ul class="note-list"><li><em>$S \subseteq J$:</em> For any $m \in S$, we have $m = 1_R \cdot m \in J$. Hence $S \subseteq J$.</li><li><em>$J$ is an $R$-submodule of $M$:</em> Since $S \neq \emptyset$, $J \neq \emptyset$. Let $x = \sum_{i=1}^n r_i m_i \in J$, $y = \sum_{j=1}^k s_j m'_j \in J$, and $r \in R$. Then
+    \[
+        x - y = \sum_{i=1}^n r_i m_i + \sum_{j=1}^k (-s_j) m'_j \in J
+    \]
+    and
+    \[
+        rx = \sum_{i=1}^n (rr_i) m_i \in J.
+    \]
+    Hence $J$ is an $R$-submodule of $M$. Since $S \subseteq J$ and $\langle S \rangle$ is the smallest submodule containing $S$, we get $\langle S \rangle \subseteq J$.</li><li><em>$J \subseteq \langle S \rangle$:</em> Let $P$ be any $R$-submodule of $M$ containing $S$. For any $r_1, \dots, r_n \in R$ and $m_1, \dots, m_n \in S \subseteq P$, since $P$ is a submodule, $r_i m_i \in P$ for each $i$, and by closure under addition $r_1 m_1 + \dots + r_n m_n \in P$. Thus $J \subseteq P$ for every submodule $P \supseteq S$. Taking the intersection over all such $P$ yields $J \subseteq \langle S \rangle$.</li></ul>
+
+
+Therefore $\langle S \rangle = J$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Linear Combination).</strong> An expression of the form $r_1 m_1 + r_2 m_2 + \dots + r_n m_n$, where $r_i \in R$ and $m_i \in M$, is called a <em>linear combination</em> of $m_1, \dots, m_n$ over $R$.</div>
+<div class="thm-box"><strong>Remark (Union of Submodules).</strong> The union of two submodules need not be a submodule. For example, let $M = \mathbb{Z}$ <em>(handwritten as $\mathbb{Z}^{\mathbb{Z}}$)</em> over $\mathbb{Z}$, and take $N = 2\mathbb{Z}$ and $P = 3\mathbb{Z}$. Then $2, 3 \in N \cup P$, but $2 + 3 = 5 \notin N \cup P$, so $N \cup P$ is not a submodule.</div>
+<div class="thm-box"><strong>Definition (Sum of Two Submodules).</strong> Let $N$ and $P$ be two $R$-submodules of a left $R$-module $M$. Their <em>sum</em> is defined as
+\[
+    N + P = \{n + p \mid n \in N,\; p \in P\}.
+\]</div>
+<div class="thm-box"><strong>Example.</strong> Let $M = \mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}$, $N = \{(m, 0, 0) \mid m \in \mathbb{Z}\}$, and $P = \{(0, n, 0) \mid n \in \mathbb{Z}\}$. Then
+\[
+    N + P = \{(m, n, 0) \mid m, n \in \mathbb{Z}\}.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> If $N = \langle S \rangle$ and $P = \langle T \rangle$ are submodules of a left $R$-module $M$, then
+\[
+    N + P = \langle S \cup T \rangle.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $S \subseteq S \cup T$ and $T \subseteq S \cup T$, we have $N = \langle S \rangle \subseteq \langle S \cup T \rangle$ and $P = \langle T \rangle \subseteq \langle S \cup T \rangle$. Because $\langle S \cup T \rangle$ is a submodule, it is closed under addition, so for all $n \in N$ and $p \in P$, $n + p \in \langle S \cup T \rangle$. Hence $N + P \subseteq \langle S \cup T \rangle$.
+
+Conversely, $N + P$ is a submodule of $M$ containing both $N$ (as $n = n + 0_M$) and $P$ (as $p = 0_M + p$). Therefore $S \subseteq N \subseteq N + P$ and $T \subseteq P \subseteq N + P$, which implies $S \cup T \subseteq N + P$. Since $\langle S \cup T \rangle$ is the smallest submodule containing $S \cup T$, we get $\langle S \cup T \rangle \subseteq N + P$.
+
+Combining both inclusions gives $N + P = \langle S \cup T \rangle$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> If $N$ and $P$ are submodules of $M$, then $\langle N \cup P \rangle = N + P$.</div>
+<div class="thm-box"><strong>Example.</strong> Let $M = \mathbb{R}^3$ <em>(handwritten as $\mathbb{R}^{\mathbb{R}^3}$)</em>, and let
+\[
+    U = \left\{(x, y, z) \in \mathbb{R}^3 \;\middle|\; \frac{x}{1} = \frac{y}{2} = \frac{z}{3}\right\}, \qquad
+    W = \left\{(x, y, z) \in \mathbb{R}^3 \;\middle|\; \frac{x}{1} = \frac{y}{0} = \frac{z}{2}\right\}.
+\]
+Find $U + W$.
+
+<strong>Solution:</strong> We have $U = \langle \{(1, 2, 3)\} \rangle$ and $W = \langle \{(1, 0, 2)\} \rangle$. Thus
+\[
+    U + W = \langle \{(1, 2, 3), (1, 0, 2)\} \rangle = \left\{(x, y, z) \in \mathbb{R}^3 \;\middle|\;
+    \begin{vmatrix}
+        x &amp; y &amp; z \\
+        1 &amp; 2 &amp; 3 \\
+        1 &amp; 0 &amp; 2
+    \end{vmatrix} = 0\right\}
+    = \{(x, y, z) \in \mathbb{R}^3 \mid 4x + y - 2z = 0\}.
+\]</div>
+<h4 class="note-h4">Lattice Structure of $\operatorname{sub}(M)$</h4>
+<p>Let $\operatorname{sub}(M)$ denote the set of all submodules of a left $R$-module $M$.</p>
+<div class="thm-box"><strong>Definition (Partial Order Relation).</strong> A binary relation $R$ (often denoted $\le$) on a non-empty set $S$ is called a <em>partial order relation</em> if it is:
+
+
+<ol class="note-list"><li><em>Reflexive:</em> $a \le a$ for all $a \in S$.</li><li><em>Anti-symmetric:</em> $a \le b$ and $b \le a \implies a = b$.</li><li><em>Transitive:</em> $a \le b$ and $b \le c \implies a \le c$.</li></ol>
+
+
+Examples: (1) $S = \mathbb{Z}$, $R = \le$; (2) $S = \mathcal{P}(X)$, $R = \subseteq$.</div>
+<div class="thm-box"><strong>Definition (Poset).</strong> A non-empty set $P$ equipped with a partial order relation $\le$ is called a <em>partially ordered set</em> (or <em>poset</em>), denoted $(P, \le)$.</div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list"><li>$(\mathbb{Z}, \le)$,</li><li>$(\mathcal{P}(X), \subseteq)$,</li><li>$(\mathbb{N}, \mid)$, where $a \mid b$ means $a$ divides $b$ <em>(handwritten as $(\mathbb{N}, \mathbb{R})$ where $aRb \iff a \mid b$)</em>.</li></ol></div>
+<div class="thm-box"><strong>Definition (Bounds, Supremum, Infimum).</strong> Let $(P, \le)$ be a poset and $S \subseteq P$.
+
+
+<ul class="note-list"><li>An element $u \in P$ is an <em>upper bound</em> of $S$ if $s \le u$ for all $s \in S$.</li><li>An element $\ell \in P$ is a <em>lower bound</em> of $S$ if $\ell \le s$ for all $s \in S$.</li><li>The <em>least upper bound</em> (or <em>supremum</em>), denoted $\sup S$, is an upper bound $u_0$ of $S$ such that $u_0 \le u$ for every upper bound $u$ of $S$.</li><li>The <em>greatest lower bound</em> (or <em>infimum</em>), denoted $\inf S$, is a lower bound $\ell_0$ of $S$ such that $\ell \le \ell_0$ for every lower bound $\ell$ of $S$.</li></ul></div>
+<div class="thm-box"><strong>Example.</strong> <div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>(1) $(\mathbb{N}, \le)$</strong>, $S = \{1, 2, 3\}$</th><th><strong>(2) $(\mathbb{N}, \mid)$</strong>, $S = \{1, 2, 3\}$</th><th><strong>(3) $(\mathcal{P}(\mathbb{N}), \subseteq)$</strong></th></tr><tr><td>Upper bounds: $3, 4, 5, \dots$</td><td>Upper bounds: $6, 12, 18, \dots$</td><td>$S = \{\{1\}, \{2\}, \dots\}$: $\sup S = \mathbb{N}$, $\inf S = \emptyset$.</td></tr><tr><td>$\sup S = 3$</td><td>$\sup S = \operatorname{lcm}(1,2,3) = 6$</td><td>$T = \{\{1,2,3\}, \{3,4\}\}$:</td></tr><tr><td>Lower bound: $1$</td><td>Lower bound: $1$</td><td>$\sup T = \{1,2,3,4\}$,</td></tr><tr><td>$\inf S = 1$</td><td>$\inf S = \gcd(1,2,3) = 1$</td><td>$\inf T = \{3\}$.</td></tr></table></div></div>
+<div class="thm-box"><strong>Definition (Lattice).</strong> A poset $(L, \le)$ is called a <em>lattice</em> if every pair of elements $a, b \in L$ has both a least upper bound (called the <em>join</em>, denoted $a \vee b = \sup\{a, b\}$) and a greatest lower bound (called the <em>meet</em>, denoted $a \wedge b = \inf\{a, b\}$) in $L$.</div>
+<div class="thm-box"><strong>Example.</strong> <div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>(1) $(\mathcal{P}(X), \subseteq)$</strong></th><th><strong>(2) $(\mathbb{N}, \mid)$</strong></th></tr><tr><td>$A \vee B = A \cup B$,   $A \wedge B = A \cap B$ (lattice).</td><td>$a \vee b = \operatorname{lcm}(a, b)$,   $a \wedge b = \gcd(a, b)$ (lattice).</td></tr><tr><td><strong>(3) $(\mathbb{Z}, \le)$</strong></td><td><strong>(4) Subgroups of a group $G$</strong></td></tr><tr><td>$a \vee b = \max\{a, b\}$,   $a \wedge b = \min\{a, b\}$ (lattice).</td><td>$H \vee K = \langle H \cup K \rangle$,   $H \wedge K = H \cap K$ (lattice).</td></tr><tr><td><strong>(5) Subspaces of a vector space $V$</strong></td><td><strong>(6) $L = \{a, b, c\}$ with $\le = \{(a,b), (a,c)\}$ (plus reflexive pairs)</strong></td></tr><tr><td>$U \vee W = U + W$,   $U \wedge W = U \cap W$ (lattice).</td><td>Not a lattice since $b \vee c$ does not exist.</td></tr></table></div></div>
+<div class="thm-box"><strong>Definition (Modular Lattice).</strong> A lattice $(L, \le)$ is called a <em>modular lattice</em> if for all $a, b, c \in L$ with $a \le b$,
+\[
+    (c \wedge b) \vee a = (c \vee a) \wedge b.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $(L, \le)$ be any lattice and let $a, b, c \in L$ with $a \le b$. Then
+\[
+    (c \wedge b) \vee a \le (c \vee a) \wedge b.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> To show $(c \wedge b) \vee a \le (c \vee a) \wedge b$, it suffices to show that $(c \wedge b) \vee a$ is a lower bound of $\{c \vee a,\, b\}$:
+
+
+<ol class="note-list"><li>We have $c \wedge b \le c \le c \vee a$ and $a \le c \vee a$. Thus $c \vee a$ is an upper bound of $\{c \wedge b, a\}$, so
+    \[
+        (c \wedge b) \vee a \le c \vee a.
+    \]</li><li>We have $c \wedge b \le b$, and by hypothesis $a \le b$. Thus $b$ is an upper bound of $\{c \wedge b, a\}$, so
+    \[
+        (c \wedge b) \vee a \le b.
+    \]</li></ol>
+
+
+From (1) and (2), $(c \wedge b) \vee a$ is a lower bound of $\{c \vee a, b\}$. Since $(c \vee a) \wedge b = \inf\{c \vee a, b\}$, it follows that
+\[
+    (c \wedge b) \vee a \le (c \vee a) \wedge b.
+\] <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $M$ be an $R$-module and let $L = \operatorname{sub}(M)$ be the set of all $R$-submodules of $M$, ordered by inclusion $\subseteq$, with $A \vee B = A + B$ and $A \wedge B = A \cap B$. Let $A, B, C \in L$ with $A \subseteq B$. Prove that
+\[
+    (B \cap C) + A = (C + A) \cap B,
+\]
+and hence $L$ is a modular lattice.
+
+<strong>Proof:</strong> By the previous theorem, since $A \subseteq B$, we already have $(B \cap C) + A \subseteq (C + A) \cap B$.
+
+For the reverse inclusion, let $x \in (C + A) \cap B$. Then $x \in B$ and $x \in C + A$, so $x = c + a$ for some $c \in C$ and $a \in A$. Since $A \subseteq B$, we have $a \in B$. As $x \in B$ and $a \in B$, we obtain $c = x - a \in B$. Hence $c \in B \cap C$, and therefore $x = c + a \in (B \cap C) + A$.
+
+Thus $(C + A) \cap B \subseteq (B \cap C) + A$, proving equality. Therefore $\operatorname{sub}(M)$ is a modular lattice.</div>
+<div class="thm-box"><strong>Definition (Distributive Lattice).</strong> A lattice $(L, \le)$ is called a <em>distributive lattice</em> if for all $a, b, c \in L$,
+\[
+    (a \vee b) \wedge c = (a \wedge c) \vee (b \wedge c).
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> A lattice $(L, \le)$ is distributive if and only if for all $a, b, c \in L$,
+\[
+    (a \wedge b) \vee c = (a \vee c) \wedge (b \vee c).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> ($\Rightarrow$) Assume $(L, \le)$ is distributive, so $(x \vee y) \wedge z = (x \wedge z) \vee (y \wedge z)$ for all $x, y, z \in L$. Then for any $a, b, c \in L$:
+$$\begin{aligned}
+    (a \vee c) \wedge (b \vee c)
+    &amp;= (a \wedge (b \vee c)) \vee (c \wedge (b \vee c)) \\
+    &amp;= (a \wedge (b \vee c)) \vee c \qquad \text{(by absorption: } c \wedge (b \vee c) = c\text{)} \\
+    &amp;= ((a \wedge b) \vee (a \wedge c)) \vee c \\
+    &amp;= (a \wedge b) \vee ((a \wedge c) \vee c) \\
+    &amp;= (a \wedge b) \vee c \qquad \text{(by absorption: } (a \wedge c) \vee c = c\text{)}.
+\end{aligned}$$
+<em>(Only the $(\Rightarrow)$ direction is shown on p. 11.)</em> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Definition (Faithful Left $R$-Module).</strong> A left $R$-module $M$ is called <em>faithful</em> if its annihilator is trivial:
+\[
+    \operatorname{ann}_R(M) = \{0\},
+\]
+equivalently, $\ker \mu = \{0\}$ (i.e., the structure map $\mu : R \to \operatorname{End} M$ is one-to-one).
+
+<em>(Margin note in pencil: $\operatorname{ann}_R(M) = 0$ means there does not exist $r \neq 0$ such that $rm = 0$ for all $m \in M$.)</em></div>
+        </section><section id="chapter-2-r-morphisms-quotient-modules" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Chapter 2: $R$-Morphisms &amp; Quotient Modules</span><a class="sec-link" href="#chapter-2-r-morphisms-quotient-modules" aria-label="Link to this section">#</a></h2>
+          <p><strong>Table of Contents:</strong></p>
+<ul class="note-list"><li>§ $R$-morphisms</li><li>§ Exact Sequence</li><li>§ Quotient Modules</li><li>§ Isomorphism Theorems</li></ul>
+        </section><section id="r-morphisms" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">$R$-Morphisms</span><a class="sec-link" href="#r-morphisms" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition ($R$-Morphism).</strong> Let $M$ and $N$ be left $R$-modules. A map $f : M \to N$ is called an <em>$R$-morphism</em> (or <em>$R$-module homomorphism</em>) if for all $m, m_1, m_2 \in M$ and $r \in R$:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f(m_1 + m_2) = f(m_1) + f(m_2)$,</li><li><strong>(ii)</strong> $f(rm) = r \cdot f(m)$.</li></ol></div>
+<p><strong>Basic Properties:</strong></p>
+<ul class="note-list"><li>$\ker f = \{m \in M \mid f(m) = 0_N\}$ is an $R$-submodule of $M$.</li><li>$\operatorname{Im} f = \{f(m) \mid m \in M\}$ is an $R$-submodule of $N$.</li><li>$\ker f = \{0_M\} \iff f$ is one-to-one (injective).</li><li>For $T \subseteq N$, the <em>inverse image</em> is $f^{-1}(T) = \{m \in M \mid f(m) \in T\}$.</li></ul>
+<div class="thm-box"><strong>Example.</strong> Let $f : \mathbb{Z}^2 \to \mathbb{Z}^2$ be defined by $f(m, n) = (m, 0)$. Then:
+
+
+<ul class="note-list"><li>$\ker f = \{0\} \times \mathbb{Z}$ (the $y$-axis).</li><li>For $T = \{(1, 1)\}$, $f^{-1}(T) = \emptyset$.</li><li>For $T = \{(1, 0)\}$, $f^{-1}(T) = \{(1, n) \mid n \in \mathbb{Z}\}$ (the vertical line $x = 1$).</li></ul>
+
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig2.svg" alt="Figure 2 in Rings and Modules I" width="134" height="198" loading="lazy" decoding="async"></figure></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : M \to N$ be an $R$-morphism and let $Y$ be an $R$-submodule of $N$. Then $f^{-1}(Y)$ is an $R$-submodule of $M$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $Y$ is a submodule of $N$, $0_N \in Y$. Because $f(0_M) = 0_N \in Y$, we have $0_M \in f^{-1}(Y)$, so $f^{-1}(Y) \neq \emptyset$.
+
+Let $m_1, m_2 \in f^{-1}(Y)$ and $r \in R$. Then $f(m_1), f(m_2) \in Y$. Since $f$ is an $R$-morphism and $Y$ is a submodule of $N$:
+
+
+<ul class="note-list"><li>$f(m_1 - m_2) = f(m_1) - f(m_2) \in Y$, so $m_1 - m_2 \in f^{-1}(Y)$;</li><li>$f(rm_1) = r f(m_1) \in Y$, so $rm_1 \in f^{-1}(Y)$.</li></ul>
+
+
+Therefore $f^{-1}(Y)$ is an $R$-submodule of $M$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : M \to N$ be an $R$-morphism.
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> For any submodule $A$ of $M$, $f^{-1}(f(A)) = A + \ker f$.</li><li><strong>(ii)</strong> For any submodule $B$ of $N$, $f(f^{-1}(B)) = B \cap \operatorname{Im} f$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>(i)</em> Let $x \in A + \ker f$. Then $x = a + k$ with $a \in A$ and $k \in \ker f$. Thus $f(x) = f(a) + f(k) = f(a) + 0_N = f(a) \in f(A)$, so $x \in f^{-1}(f(A))$.
+
+Conversely, let $x \in f^{-1}(f(A))$. Then $f(x) \in f(A)$, so $f(x) = f(a)$ for some $a \in A$. Hence $f(x - a) = 0_N$, which means $x - a \in \ker f$. Writing $x = a + (x - a)$, we get $x \in A + \ker f$. Therefore $f^{-1}(f(A)) = A + \ker f$.
+
+<em>(ii)</em> Let $y \in f(f^{-1}(B))$. Then $y = f(x)$ for some $x \in f^{-1}(B)$. Hence $y \in \operatorname{Im} f$ and $y = f(x) \in B$, so $y \in B \cap \operatorname{Im} f$.
+
+Conversely, let $y \in B \cap \operatorname{Im} f$. Then $y \in B$ and $y = f(x)$ for some $x \in M$. Since $f(x) = y \in B$, we have $x \in f^{-1}(B)$, and therefore $y = f(x) \in f(f^{-1}(B))$. Thus $f(f^{-1}(B)) = B \cap \operatorname{Im} f$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> Let $f : \mathbb{R} \to \mathbb{R}$ be given by $f(x) = x^2$, and let $B = \{-4, -1, 0, 1, 4\}$. Then $\operatorname{Im} f = [0, \infty)$, $f^{-1}(B) = \{0, 1, 2, -1, -2\}$, and
+\[
+    f(f^{-1}(B)) = \{0, 1, 4\} = B \cap \operatorname{Im} f.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : A \to B$ and $g : A \to C$ be maps.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig3.svg" alt="Figure 3 in Rings and Modules I" width="135" height="134" loading="lazy" decoding="async"></figure>There exists a map $h : B \to C$ such that $h \circ f = g$ if and only if for all $x, y \in A$,
+\[
+    f(x) = f(y) \implies g(x) = g(y).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> ($\Rightarrow$) Assume there exists $h : B \to C$ with $h \circ f = g$. If $f(x) = f(y)$, then $h(f(x)) = h(f(y))$, i.e., $g(x) = g(y)$.
+
+($\Leftarrow$) Conversely, assume $f(x) = f(y) \implies g(x) = g(y)$ for all $x, y \in A$. Define $h : B \to C$ as follows: for $b \in \operatorname{Im} f$, pick $x \in A$ with $f(x) = b$ and set $h(b) = g(x)$ (well-defined by hypothesis); for $b \in B \setminus \operatorname{Im} f$, define $h(b)$ to be any fixed element $c_0 \in C$. Then for all $a \in A$, $(h \circ f)(a) = h(f(a)) = g(a)$, so $h \circ f = g$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> A map $f : A \to B$ is one-to-one if and only if it has a left inverse (i.e., there exists $h : B \to A$ with $h \circ f = I_A$).</div>
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig4.svg" alt="Figure 4 in Rings and Modules I" width="135" height="138" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Theorem.</strong> Let $f : B \to A$ and $g : C \to A$ be maps.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig5.svg" alt="Figure 5 in Rings and Modules I" width="135" height="134" loading="lazy" decoding="async"></figure>There exists a map $h : C \to B$ such that $f \circ h = g$ if and only if $\operatorname{Im} g \subseteq \operatorname{Im} f$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> ($\Rightarrow$) If $f \circ h = g$, then for any $a \in \operatorname{Im} g$, $a = g(c) = f(h(c)) \in \operatorname{Im} f$. Hence $\operatorname{Im} g \subseteq \operatorname{Im} f$.
+
+($\Leftarrow$) Suppose $\operatorname{Im} g \subseteq \operatorname{Im} f$. For each $c \in C$, $g(c) \in \operatorname{Im} g \subseteq \operatorname{Im} f$, so there exists at least one $b \in B$ with $f(b) = g(c)$. Choosing such an element $b$ and setting $h(c) = b$ defines a map $h : C \to B$ such that $(f \circ h)(c) = f(b) = g(c)$ for all $c \in C$, i.e., $f \circ h = g$. <span class="qed">□</span></div>
+        </section><section id="sets-relations-functions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Sets, Relations, &amp; Functions</span><a class="sec-link" href="#sets-relations-functions" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Theorem 1).</strong> Let $f : A \to B$ be a mapping. Then the following conditions are equivalent:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f$ is one-to-one (injective).</li><li><strong>(ii)</strong> $f$ has a left inverse (may have infinitely many), i.e., there exists $g : B \to A$ such that $g \circ f = I_A$.</li><li><strong>(iii)</strong> $f$ is left cancellable, i.e., for every $h_1, h_2 : C \to A$, $f \circ h_1 = f \circ h_2 \implies h_1 = h_2$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>(i) $\Rightarrow$ (ii):</em> Assume that $f$ is injective. Define $g : B \to A$ as follows:
+
+
+<ul class="note-list"><li>For $b \in f(A)$, there exists a unique $a \in A$ such that $f(a) = b$; set $g(b) = a$.</li><li>For $b \notin f(A)$, choose an arbitrary fixed element $a_0 \in A$ and set $g(b) = a_0$.</li></ul>
+
+
+Then for every $a \in A$, we have $g(f(a)) = a$, which implies $g \circ f = I_A$.
+
+<em>(ii) $\Rightarrow$ (i):</em> Suppose $g : B \to A$ satisfies $g \circ f = I_A$. If $f(a_1) = f(a_2)$, then
+\[
+    g(f(a_1)) = g(f(a_2)) \implies a_1 = a_2.
+\]
+Therefore $f$ is one-to-one.
+
+<em>(ii) $\Rightarrow$ (iii):</em> Let $g$ be a left inverse of $f$. If $h_1, h_2 : C \to A$ satisfy $f \circ h_1 = f \circ h_2$, then
+\[
+    (g \circ f) \circ h_1 = (g \circ f) \circ h_2 \implies h_1 = h_2 \quad (\text{since } g \circ f = I_A).
+\]
+
+<em>(iii) $\Rightarrow$ (i):</em> Let $f(a_1) = f(a_2)$ for $a_1, a_2 \in A$. Define $h_1, h_2 : A \to A$ by
+\[
+    h_1(a) = a_1, \qquad h_2(a) = a_2 \quad \forall\, a \in A.
+\]
+Then for every $a \in A$,
+\[
+    (f \circ h_1)(a) = f(a_1) = f(a_2) = (f \circ h_2)(a),
+\]
+so $f \circ h_1 = f \circ h_2$. Then by (iii), $h_1 = h_2$, which implies $h_1(a) = h_2(a)$, and hence $a_1 = a_2$. Thus $f$ is one-to-one. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Theorem 2).</strong> Let $f : A \to B$ be a mapping. Then the following conditions are equivalent:
+
+
+<ol class="note-list custom-list"><li><strong>(i)</strong> $f$ is onto (surjective).</li><li><strong>(ii)</strong> $f$ has a right inverse [may have infinitely many], i.e., there exists $g : B \to A$ such that $f \circ g = I_B$.</li><li><strong>(iii)</strong> $f$ is right cancellable, i.e., for every $h_1, h_2 : B \to C$, $h_1 \circ f = h_2 \circ f \implies h_1 = h_2$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <em>(i) $\Rightarrow$ (ii):</em> Assume that $f$ is onto. That is, for every $b \in B$, there exists at least one $a \in A$ such that $f(a) = b$. Now define $g : B \to A$ by $g(b) = a \in A$ with $f(a) = b$. Then for every $b \in B$,
+\[
+    (f \circ g)(b) = f(g(b)) = f(a) = b \implies f \circ g = I_B.
+\]
+
+<em>(ii) $\Rightarrow$ (i):</em> Suppose $f$ has a right inverse, i.e., there exists $g : B \to A$ such that $f \circ g = I_B$. Let $b \in B$. Then $f(g(b)) = b$. So for every $b \in B$, there exists $a = g(b) \in A$ such that $f(a) = b$. Thus $f$ is onto.
+
+<em>(ii) $\Rightarrow$ (iii):</em> Let $g : B \to A$ be a right inverse of $f$, so $f \circ g = I_B$ <em>(handwritten as $f \circ h = I_B$ at the start of the line)</em>. Let $h_1, h_2 : B \to C$ be such that $h_1 \circ f = h_2 \circ f$. Compose both sides on the right with $g$:
+\[
+    h_1 \circ (f \circ g) = h_2 \circ (f \circ g) \implies h_1 \circ I_B = h_2 \circ I_B \implies h_1 = h_2.
+\]
+Hence $f$ is right cancellable.
+
+<em>(iii) $\Rightarrow$ (i):</em> Let $b \in B$. If possible, assume that $f$ is not onto. Denote $C = \{1, 2\}$. Define $h_1, h_2 : B \to C$ such that
+\[
+    h_1(b) = 1 \quad \forall\, b \in B, \qquad
+    h_2(b) = \begin{cases}
+        1 &amp; \forall\, b \in \operatorname{Im} f, \\
+        2 &amp; \forall\, b \in B \setminus \operatorname{Im} f.
+    \end{cases}
+\]
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig6.svg" alt="Figure 6 in Rings and Modules I" width="240" height="104" loading="lazy" decoding="async"></figure>Then $h_1|_{\operatorname{Im} f} = h_2|_{\operatorname{Im} f}$, which implies $h_1 \circ f = h_2 \circ f$. But $h_1 \neq h_2$, which contradicts (iii). Hence $f$ is onto. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example.</strong> <ol class="note-list custom-list"><li><strong>(1)</strong> A one-to-one mapping $f : A \to B$ may have infinitely many left inverses. Let
+    \[
+        f : \mathbb{N} \to \mathbb{N}, \qquad f(n) = 2n.
+    \]
+    Define $g : \mathbb{N} \to \mathbb{N}$ by
+    \[
+        g(2n) = n, \qquad g(2n+1) = \text{Your DoB (any fixed element)}.
+    \]
+    Then $(g \circ f)(n) = g(2n) = n$ for all $n \in \mathbb{N}$, so $g \circ f = I_{\mathbb{N}}$.</li><li><strong>(2)</strong> An onto mapping $f : A \to B$ may have infinitely many right inverses. Let
+    \[
+        f : \mathbb{Z} \to \mathbb{N} \cup \{0\} = \mathbb{N}^0, \qquad f(n) = |n|.
+    \]
+    Define $g : \mathbb{N}^0 \to \mathbb{Z}$ such that $(f \circ g)(x) = x$. For instance, $g(x) = x$ and $h(x) = -x$ both satisfy
+    \[
+        (f \circ g)(x) = f(x) = |x| = x, \qquad (f \circ h)(x) = f(-x) = |-x| = x \quad (\text{since } x \ge 0).
+    \]
+    <em>(Side boxed example:)</em>
+    \[
+        g : \mathbb{N}^0 \to \mathbb{Z}, \qquad g(n) = \begin{cases} -21 &amp; \text{if } n = 21, \\ n &amp; \text{otherwise.} \end{cases}
+    \]</li></ol></div>
+<div class="thm-box"><strong>Remark.</strong> Recall that if $f : M \to N$ is an $R$-morphism and bijective, then the unique inverse $f^{-1} : N \to M$ of $f$ is also an $R$-morphism.
+
+Now we show that a similar result does not hold for one-to-one or onto $R$-morphisms: there are one-to-one $R$-morphisms which have no $R$-morphism left (or right) inverse.</div>
+<div class="thm-box"><strong>Example (Example 1: A monomorphism with no $R$-morphism left inverse).</strong> Consider the diagram
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig7.svg" alt="Figure 7 in Rings and Modules I" width="133" height="135" loading="lazy" decoding="async"></figure>where $f(n) = 2n$ for all $n \in \mathbb{Z}$. Then $f$ is a monomorphism. We show that there is no $R$-morphism $h : \mathbb{Z} \to \mathbb{Z}$ such that $h \circ f = I$.
+
+If possible, on the contrary, assume that there exists such an $R$-morphism $h$. Then
+$$\begin{aligned}
+    (h \circ f)(1) = I(1)
+    &amp;\implies h(2) = 1 \\
+    &amp;\implies h(1 + 1) = 1 \\
+    &amp;\implies 2 h(1) = 1 \quad (\text{since } h \text{ is an } R\text{-morphism}),
+\end{aligned}$$
+which contradicts the fact that $2x = 1$ has no solution in $\mathbb{Z}$. Therefore, there is no $R$-morphism $h : \mathbb{Z} \to \mathbb{Z}$ such that $h \circ f = I$.</div>
+<div class="thm-box"><strong>Theorem.</strong> Let $f : A \to B$ and $g : A \to C$ be two $R$-morphisms with $f$ onto.
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rings-and-modules-i-akb-msc-sem-iii_fig8.svg" alt="Figure 8 in Rings and Modules I" width="135" height="134" loading="lazy" decoding="async"></figure>Then there exists a unique $R$-morphism $h : B \to C$ such that $h \circ f = g$ if and only if $\ker f \subseteq \ker g$.
+
+Moreover, if $\ker f = \ker g$, then $h$ is one-to-one.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First assume that there exists an $R$-morphism $h : B \to C$ such that $h \circ f = g$. Then
+$$\begin{aligned}
+    a \in \ker f &amp;\implies f(a) = 0_B \\
+    &amp;\implies h(f(a)) = h(0_B) \\
+    &amp;\implies (h \circ f)(a) = 0_C \\
+    &amp;\implies g(a) = 0_C \\
+    &amp;\implies a \in \ker g.
+\end{aligned}$$
+Thus $\ker f \subseteq \ker g$.
+
+Conversely, assume that $\ker f \subseteq \ker g$. Define $h : B \to C$ by
+\[
+    h(b) = g(a) \quad \text{if } b = f(a).
+\]
+
+
+<ul class="note-list"><li><em>$h$ is well-defined:</em> Let $b = f(a_1) = f(a_2)$. Then $a_1 - a_2 \in \ker f \subseteq \ker g$, which implies $g(a_1 - a_2) = 0_C$ <em>(handwritten as $g(a_1 - a_2) \in 0_C$)</em>, hence $g(a_1) = g(a_2)$, and therefore $h(f(a_1)) = h(f(a_2))$. Thus $h$ is well-defined.</li><li><em>$h$ is an $R$-morphism:</em> Let $b_1, b_2 \in B$ and $r \in R$. Since $f$ is onto, there exist $a_1, a_2 \in A$ such that $b_1 = f(a_1)$ and $b_2 = f(a_2)$. Hence
+    $$\begin{aligned}
+        b_1 + r b_2 &amp;= f(a_1) + r f(a_2) = f(a_1 + r a_2) \quad (\text{since } f \text{ is an } R\text{-morphism}) \\
+        \implies h(b_1 + r b_2) &amp;= g(a_1 + r a_2) \\
+        &amp;= g(a_1) + r g(a_2) \quad (\text{since } g \text{ is an } R\text{-morphism}) \\
+        &amp;= h(b_1) + r h(b_2).
+    \end{aligned}$$</li><li><em>$h \circ f = g$:</em> For every $a \in A$, $(h \circ f)(a) = h(f(a)) = g(a)$, so $h \circ f = g$.</li><li><em>$h$ is unique such that $h \circ f = g$:</em> Let $h' : B \to C$ be an $R$-morphism such that $h' \circ f = g$. Then for every $b = f(a) \in B$,
+    \[
+        h'(b) = h'(f(a)) = (h' \circ f)(a) = g(a) = (h \circ f)(a) = h(f(a)) = h(b).
+    \]
+    Hence $h' = h$.</li></ul>
+
+
+<em>(Note: The proof of the “Moreover, if $\ker f = \ker g$ then $h$ is one-to-one” clause continues after p. 17.)</em> <span class="qed">□</span></div>
+        </section>

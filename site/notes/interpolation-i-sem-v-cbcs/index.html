@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Interpolation I · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Interpolation I: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Introduction to Interpolation, Polynomial Interpolation and Uniqueness, Error in Polynomial Interpolation, Finite Differences, Forward Difference Operator, Forward Differences of Polynomials.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/">
+<meta property="og:title" content="Interpolation I · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Interpolation I: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Introduction to Interpolation, Polynomial Interpolation and Uniqueness, Error in Polynomial Interpolation, Finite Differences, Forward Difference Operator, Forward Differences of Polynomials.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interpolation I · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Interpolation I", "url": "https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Numerical analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="interpolation-i-sem-v-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=5">B.Sc. CBCS · Semester V</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(17)</span></summary><ol><li class="toc-l2"><a href="#introduction-to-interpolation"><span class="toc-num">1</span><span>Introduction to Interpolation</span></a></li><li class="toc-l2"><a href="#polynomial-interpolation-and-uniqueness"><span class="toc-num">2</span><span>Polynomial Interpolation and Uniqueness</span></a></li><li class="toc-l2"><a href="#error-in-polynomial-interpolation"><span class="toc-num">3</span><span>Error in Polynomial Interpolation</span></a></li><li class="toc-l2"><a href="#finite-differences"><span class="toc-num">4</span><span>Finite Differences</span></a></li><li class="toc-l3"><a href="#forward-difference-operator"><span class="toc-num">4.1</span><span>Forward Difference Operator</span></a></li><li class="toc-l3"><a href="#forward-differences-of-polynomials"><span class="toc-num">4.2</span><span>Forward Differences of Polynomials</span></a></li><li class="toc-l3"><a href="#backward-difference-operator"><span class="toc-num">4.3</span><span>Backward Difference Operator</span></a></li><li class="toc-l2"><a href="#finite-difference-operators-and-relations"><span class="toc-num">5</span><span>Finite Difference Operators and Relations</span></a></li><li class="toc-l3"><a href="#shift-differentiation-average-and-central-difference-operators"><span class="toc-num">5.1</span><span>Shift, Differentiation, Average, and Central Difference Operators</span></a></li><li class="toc-l3"><a href="#relations-among-the-operators"><span class="toc-num">5.2</span><span>Relations Among the Operators</span></a></li><li class="toc-l2"><a href="#relation-between-n-th-order-forward-difference-and-derivative"><span class="toc-num">6</span><span>Relation Between $n$-th Order Forward Difference and Derivative</span></a></li><li class="toc-l2"><a href="#difference-tables"><span class="toc-num">7</span><span>Difference Tables</span></a></li><li class="toc-l3"><a href="#forward-difference-tables"><span class="toc-num">7.1</span><span>Forward Difference Tables</span></a></li><li class="toc-l3"><a href="#backward-difference-tables"><span class="toc-num">7.2</span><span>Backward Difference Tables</span></a></li><li class="toc-l2"><a href="#propagation-of-error-in-a-forward-difference-table"><span class="toc-num">8</span><span>Propagation of Error in a Forward Difference Table</span></a></li><li class="toc-l2"><a href="#gregory-newton-forward-difference-interpolation"><span class="toc-num">9</span><span>Gregory–Newton Forward Difference Interpolation</span></a></li><li class="toc-l2"><a href="#gregory-newton-backward-difference-interpolation"><span class="toc-num">10</span><span>Gregory–Newton Backward Difference Interpolation</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester V · Numerical analysis</div>
+<h1>Interpolation I</h1>
+<p class="note-meta">17 sections · 3 figures · about 17 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/13zCEDohe-olNDQlYfR_eonVi7sAnEQgt/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma16">MJMA16 · Numerical Analysis</a></div></div>
+</header>
+<div class="note-body">
+<section id="introduction-to-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Introduction to Interpolation</span><a class="sec-link" href="#introduction-to-interpolation" aria-label="Link to this section">#</a></h2>
+          <p>Let $I = (-\infty, \infty)$ and let $f : I \to \mathbb{R}$ be continuously differentiable up to a sufficient number of times. In interpolation, we approximate $f(x)$ by a simpler function $\phi_n(x)$ (usually a polynomial of degree at most $n$):
+\[
+f(x) \approx \phi_n(x).
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/interpolation-i-sem-v-cbcs_fig1.svg" alt="Figure 1 in Interpolation I" width="365" height="202" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Theorem (Weierstrass Approximation Theorem).</strong> Let $f : [a, b] \to \mathbb{R}$ be continuous on $I = [a, b]$. Then for any $\varepsilon &gt; 0$, there exists a polynomial $P(x)$ such that
+\[
+|f(x) - P(x)| &lt; \varepsilon \quad \forall\, x \in [a, b].
+\]</div>
+        </section><section id="polynomial-interpolation-and-uniqueness" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Polynomial Interpolation and Uniqueness</span><a class="sec-link" href="#polynomial-interpolation-and-uniqueness" aria-label="Link to this section">#</a></h2>
+          <p>Given a table of $(n+1)$ data points:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th></tr><tr><td>$x_0$</td><td>$y_0$</td></tr><tr><td>$x_1$</td><td>$y_1$</td></tr><tr><td>$\vdots$</td><td>$\vdots$</td></tr><tr><td>$x_n$</td><td>$y_n$</td></tr></table></div>
+<p>we seek a polynomial $\phi_n(x)$ of degree at most $n$ such that
+\[
+f(x_i) = \phi_n(x_i) = y_i \quad \forall\, i = 0, 1, 2, \dots, n.
+\]
+The points $x_0, x_1, x_2, \dots, x_n$ are called <em>interpolation points</em> or <em>nodes</em>.</p>
+<p>Let
+\[
+\phi_n(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n.
+\]
+Imposing the interpolation conditions yields the linear system:
+$$\begin{aligned}
+y_0 = \phi_n(x_0) &amp;= a_0 + a_1 x_0 + a_2 x_0^2 + \dots + a_n x_0^n, \\
+y_1 = \phi_n(x_1) &amp;= a_0 + a_1 x_1 + a_2 x_1^2 + \dots + a_n x_1^n, \\
+&amp;\;\;\vdots \\
+y_n = \phi_n(x_n) &amp;= a_0 + a_1 x_n + a_2 x_n^2 + \dots + a_n x_n^n.
+\end{aligned}$$
+In matrix form, $V\mathbf{a} = \mathbf{y}$:
+\[
+\begin{pmatrix}
+1 &amp; x_0 &amp; x_0^2 &amp; \cdots &amp; x_0^n \\
+1 &amp; x_1 &amp; x_1^2 &amp; \cdots &amp; x_1^n \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+1 &amp; x_n &amp; x_n^2 &amp; \cdots &amp; x_n^n
+\end{pmatrix}
+\begin{pmatrix}
+a_0 \\ a_1 \\ \vdots \\ a_n
+\end{pmatrix}
+=
+\begin{pmatrix}
+y_0 \\ y_1 \\ \vdots \\ y_n
+\end{pmatrix}.
+\]
+The coefficient matrix $V$ is the <em>Vandermonde matrix</em>, whose determinant is
+\[
+\det(V) = \prod_{0 \le i &lt; j \le n} (x_j - x_i) \neq 0
+\]
+since the nodes $x_0, x_1, \dots, x_n$ are distinct. Therefore, the solution $(a_0, a_1, \dots, a_n)$ is unique, and hence the interpolating polynomial $\phi_n(x)$ is unique.</p>
+        </section><section id="error-in-polynomial-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Error in Polynomial Interpolation</span><a class="sec-link" href="#error-in-polynomial-interpolation" aria-label="Link to this section">#</a></h2>
+          <p>The interpolating polynomial $\phi_n(x) = a_0 + a_1 x + \dots + a_n x^n$ is an $n$-th degree parabola, and this procedure is also called <em>parabolic interpolation</em>.</p>
+<p><strong>Assumptions:</strong></p>
+<ol class="note-list"><li>The unknown function $f \in C^{n+1}[a, b]$.</li><li>$f(x_i) = \phi_n(x_i)$ for $i = 0, 1, 2, \dots, n$, where $a = x_0 &lt; x_1 &lt; \dots &lt; x_n = b$.</li></ol>
+<figure class="note-fig"><img src="/notes/svg/interpolation-i-sem-v-cbcs_fig2.svg" alt="Figure 2 in Interpolation I" width="305" height="55" loading="lazy" decoding="async"></figure><p>Observe that $f(x) - \phi_n(x) = 0$ at $x = x_0, x_1, \dots, x_n$. Thus we may write
+\[
+f(x) = \phi_n(x) + \Omega(x)\, R(x),
+\]
+where
+\[
+\Omega(x) = (x - x_0)(x - x_1)\cdots(x - x_n).
+\]</p>
+<div class="thm-box"><strong>Theorem (Interpolation Error Formula).</strong> Let $f \in C^{n+1}[a, b]$ and let $\phi_n(x)$ be the polynomial of degree at most $n$ interpolating $f$ at the distinct nodes $x_0, x_1, \dots, x_n \in [a, b]$. Then for every $x \in [a, b]$, there exists $\xi$ with $\min\{x_0, \dots, x_n, x\} &lt; \xi &lt; \max\{x_0, \dots, x_n, x\}$ such that
+\[
+f(x) = \phi_n(x) + \Omega(x)\,\frac{f^{(n+1)}(\xi)}{(n+1)!}.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\bar{x} \in [x_0, x_n]$ with $\bar{x} \neq x_i$ for $i = 0, 1, \dots, n$ (if $\bar{x} = x_i$, the formula holds trivially). Construct the auxiliary function
+\[
+F(x) = f(x) - \phi_n(x) - \Omega(x)\, R(\bar{x}),
+\]
+where $R(\bar{x})$ is a constant chosen so that $F(\bar{x}) = 0$, namely
+\[
+R(\bar{x}) = \frac{f(\bar{x}) - \phi_n(\bar{x})}{\Omega(\bar{x})}.
+\]
+Note that $F(x_i) = 0$ for all $i = 0, 1, \dots, n$, and $F(\bar{x}) = 0$. Therefore $F(x)$ vanishes at $(n+2)$ distinct points $x = \bar{x}, x_0, x_1, \dots, x_n$.
+
+Since $F(x)$ is continuously differentiable $(n+1)$ times, repeated application of Rolle's theorem gives:
+
+
+<ul class="note-list custom-list"><li>$F'(x)$ vanishes at least $(n+1)$ times in $(x_0, x_n)$;</li><li>$F''(x)$ vanishes at least $n$ times in $(x_0, x_n)$;</li><li>$\vdots$</li><li>$F^{(n+1)}(x)$ vanishes at least once in $(x_0, x_n)$.</li></ul>
+
+
+Hence there exists $\xi$ satisfying $\min\{x_0, x_1, \dots, x_n, \bar{x}\} &lt; \xi &lt; \max\{x_0, x_1, \dots, x_n, \bar{x}\}$ such that $F^{(n+1)}(\xi) = 0$.
+
+Since $\phi_n^{(n+1)}(x) \equiv 0$ and $\Omega^{(n+1)}(x) \equiv (n+1)!$, we obtain
+\[
+f^{(n+1)}(\xi) - 0 - (n+1)!\, R(\bar{x}) = 0 \implies R(\bar{x}) = \frac{f^{(n+1)}(\xi)}{(n+1)!}.
+\]
+Substituting back into $f(\bar{x}) = \phi_n(\bar{x}) + \Omega(\bar{x})R(\bar{x})$ and writing $x$ in place of $\bar{x}$, we get
+\[
+f(x) = \phi_n(x) + \underbrace{\Omega(x)\,\frac{f^{(n+1)}(\xi)}{(n+1)!}}_{\text{error in polynomial interpolation}}. 
+\] <span class="qed">□</span></div>
+        </section><section id="finite-differences" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Finite Differences</span><a class="sec-link" href="#finite-differences" aria-label="Link to this section">#</a></h2>
+          <p>Finite differences deal with the changes in the values of the dependent variable $y = f(x)$ corresponding to equal changes $h$ in the independent variable $x$. Let the equispaced nodes on $[a, b]$ be
+\[
+x_i = x_0 + ih, \quad i = 0, 1, \dots, n,
+\]
+with $x_0 = a$, $x_n = b$, and step length $h$.</p>
+<figure class="note-fig"><img src="/notes/svg/interpolation-i-sem-v-cbcs_fig3.svg" alt="Figure 3 in Interpolation I" width="339" height="60" loading="lazy" decoding="async"></figure></section><section id="forward-difference-operator" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Forward Difference Operator</span><a class="sec-link" href="#forward-difference-operator" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> The <em>forward difference operator</em> $\Delta$ is defined by
+\[
+\Delta f(x) = f(x + h) - f(x).
+\]</div>
+<p><strong>Properties of the Forward Difference Operator:</strong></p>
+<ol class="note-list"><li>If $f(x) = c$ (constant), then $\Delta f = 0$.</li><li>$\Delta\{k f(x)\} = k\, \Delta f(x)$ for any constant $k$.</li><li>$\Delta\{f_1 + f_2 + \dots + f_n\} = \Delta f_1 + \Delta f_2 + \dots + \Delta f_n$.</li><li><strong>Product rule:</strong>
+  \[
+  \Delta\{f(x)g(x)\} = f(x+h)\,\Delta g(x) + g(x)\,\Delta f(x) = g(x+h)\,\Delta f(x) + f(x)\,\Delta g(x).
+  \]
+  <em>Verification:</em>
+  $$\begin{aligned}
+  \Delta\{fg\} &amp;= f(x+h)g(x+h) - f(x)g(x) \\
+  &amp;= f(x+h)g(x+h) - f(x)g(x+h) + f(x)g(x+h) - f(x)g(x) \\
+  &amp;= g(x+h)\,\Delta f(x) + f(x)\,\Delta g(x).
+  \end{aligned}$$</li><li><strong>Quotient rule:</strong> If $g(x) \neq 0$ for all $x$, then
+  \[
+  \Delta\left\{\frac{f(x)}{g(x)}\right\} = \frac{g(x)\,\Delta f(x) - f(x)\,\Delta g(x)}{g(x+h)\,g(x)}.
+  \]
+  <em>Verification:</em>
+  $$\begin{aligned}
+  \frac{f(x+h)}{g(x+h)} - \frac{f(x)}{g(x)} &amp;= \frac{f(x+h)g(x) - f(x)g(x+h)}{g(x+h)g(x)} \\
+  &amp;= \frac{f(x+h)g(x) - f(x)g(x) + f(x)g(x) - f(x)g(x+h)}{g(x+h)g(x)} \\
+  &amp;= \frac{g(x)\,\Delta f(x) - f(x)\,\Delta g(x)}{g(x+h)g(x)}.
+  \end{aligned}$$</li><li><strong>Law of indices:</strong> $\Delta^m \Delta^n f(x) = \Delta^{m+n} f(x)$.</li></ol>
+<h4 class="note-h4">Higher-Order Forward Differences</h4><p>
+For tabulated values $y_i = f(x_i) = f(x_0 + ih)$:</p>
+<ul class="note-list"><li><strong>First forward difference:</strong>
+  \[
+  \Delta y_0 = f(x_0+h) - f(x_0) = y_1 - y_0, \qquad \Delta y_1 = y_2 - y_1,
+  \]
+  and in general,
+  \[
+  \Delta y_i = y_{i+1} - y_i \quad \forall\, i = 0, 1, \dots, n-1.
+  \]</li><li><strong>Second forward difference:</strong>
+  $$\begin{aligned}
+  \Delta^2 f(x_0) &amp;= \Delta\{f(x_0+h) - f(x_0)\} = \Delta f(x_0+h) - \Delta f(x_0) \\
+  &amp;= f(x_0+2h) - 2f(x_0+h) + f(x_0) = y_2 - 2y_1 + y_0.
+  \end{aligned}$$
+  Similarly, $\Delta^2 y_1 = y_3 - 2y_2 + y_1$.</li><li><strong>Binomial form:</strong>
+  $$\begin{aligned}
+  \Delta y_i &amp;= \binom{1}{0} y_{i+1} + (-1)^1 \binom{1}{1} y_i = \sum_{r=0}^{1} (-1)^r \binom{1}{r} y_{i+1-r}, \\
+  \Delta^2 y_i &amp;= y_{i+2} - 2y_{i+1} + y_i = \sum_{r=0}^{2} (-1)^r \binom{2}{r} y_{i+2-r},
+  \end{aligned}$$
+  and in general, for $k = 1, 2, \dots, n$:
+  \[
+  \Delta^k y_i = \sum_{r=0}^{k} (-1)^r \binom{k}{r} y_{i+k-r}.
+  \]</li></ul>
+        </section><section id="forward-differences-of-polynomials" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Forward Differences of Polynomials</span><a class="sec-link" href="#forward-differences-of-polynomials" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Proposition.</strong> The first-order forward difference of a polynomial of degree $n$ is a polynomial of degree $(n-1)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $p(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n$ with $a_n \neq 0$. Then
+$$\begin{aligned}
+\Delta p(x) &amp;= p(x+h) - p(x) \\
+&amp;= \bigl\{a_0 + a_1(x+h) + \dots + a_n(x+h)^n\bigr\} - \bigl(a_0 + a_1 x + \dots + a_n x^n\bigr) \\
+&amp;= a_1 h + a_2\bigl\{(x+h)^2 - x^2\bigr\} + a_3\bigl\{(x+h)^3 - x^3\bigr\} + \dots + a_n\bigl\{(x+h)^n - x^n\bigr\}.
+\end{aligned}$$
+Since $(x+h)^n - x^n = \sum_{i=1}^{n} \binom{n}{i} x^{n-i} h^i$ has leading term $n h x^{n-1}$ with $a_n n h \neq 0$, $\Delta p(x)$ is a polynomial of degree $(n-1)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Proposition.</strong> The $k$-th order forward difference of a polynomial of degree $n$ ($n \ge k$) is a polynomial of degree $(n-k)$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> $\Delta p(x)$ has degree $(n-1)$, $\Delta^2 p(x)$ has degree $(n-2)$, and by induction $\Delta^k p(x)$ is a polynomial of degree $(n-k)$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Fundamental Theorem of Difference Calculus).</strong> The $n$-th order forward difference of a polynomial $p(x)$ of degree $n$ is constant, and the $(n+1)$-th order forward difference vanishes:
+\[
+\Delta^n p(x) = \text{constant}, \qquad \Delta^{n+1} p(x) = 0.
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Since $p(x) = a_0 + a_1 x + \dots + a_n x^n$ ($a_n \neq 0$) has degree $n$, $\Delta^n p(x)$ is a polynomial of degree $n - n = 0$, i.e., a constant. Consequently $\Delta^{n+1} p(x) = \Delta(\text{constant}) = 0$. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Theorem (Converse).</strong> If the $n$-th order forward difference of a polynomial $p(x)$ is a non-zero constant, then $p(x)$ is of degree $n$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $p(x)$ be a polynomial of degree $k$. Then $\Delta^n p(x)$ is a polynomial of degree $(k-n)$. Since $\Delta^n p(x)$ is a non-zero constant, it has degree $0$, so $k - n = 0 \implies k = n$. <span class="qed">□</span></div>
+        </section><section id="backward-difference-operator" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Backward Difference Operator</span><a class="sec-link" href="#backward-difference-operator" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> The <em>backward difference operator</em> $\nabla$ is defined by
+\[
+\nabla f(x) = f(x) - f(x - h).
+\]</div>
+<p>For tabulated values $y_i = f(x_0 + ih)$ ($i = 0, 1, \dots, n$):</p>
+<ul class="note-list"><li><strong>First backward difference:</strong>
+  \[
+  \nabla y_1 = f(x_0+h) - f(x_0) = y_1 - y_0, \qquad \nabla y_2 = y_2 - y_1, \quad \dots, \quad \nabla y_n = y_n - y_{n-1}.
+  \]
+  In general, $\nabla y_i = y_i - y_{i-1}$ for $i = 1, \dots, n$.</li><li><strong>Second backward difference:</strong>
+  \[
+  \nabla^2 y_2 = \nabla f(x_0+2h) - \nabla f(x_0+h) = y_2 - 2y_1 + y_0, \qquad \nabla^2 y_3 = y_3 - 2y_2 + y_1.
+  \]</li><li><strong>General $k$-th backward difference:</strong>
+  \[
+  \nabla^k y_i = \nabla^{k-1} y_i - \nabla^{k-1} y_{i-1} = \sum_{r=0}^{k} (-1)^r \binom{k}{r} y_{i-r}.
+  \]</li></ul>
+<p><strong>Relation between Forward and Backward Differences:</strong>
+\[
+\nabla y_i = y_i - y_{i-1} = \Delta y_{i-1}, \qquad \nabla^2 y_i = \Delta^2 y_{i-2}, \qquad \dots, \qquad \nabla^k y_i = \Delta^k y_{i-k}.
+\]</p>
+        </section><section id="finite-difference-operators-and-relations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Finite Difference Operators and Relations</span><a class="sec-link" href="#finite-difference-operators-and-relations" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="shift-differentiation-average-and-central-difference-operators" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Shift, Differentiation, Average, and Central Difference Operators</span><a class="sec-link" href="#shift-differentiation-average-and-central-difference-operators" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li><strong>Shift Operator $E$:</strong>
+  \[
+  E f(x) = f(x + h), \qquad E^2 f(x) = f(x + 2h), \qquad E^n f(x) = f(x + nh) \quad (n \in \mathbb{Z}^+).
+  \]
+  <strong>Inverse Shift Operator:</strong>
+  \[
+  E^{-1} f(x) = f(x - h), \qquad E^{-n} f(x) = f(x - nh).
+  \]
+  <em>Properties of $E$:</em>
+  
+
+<ol class="note-list"><li>$E\{f_1 + f_2 + \dots + f_n\} = E f_1 + E f_2 + \dots + E f_n$.</li><li>$E\{k f\} = k\, E f$ for $k \in \mathbb{R}$.</li><li>$E^m E^n f(x) = E^{m+n} f(x)$.</li><li>$E(c) = c$ for a constant function $f(x) = c$.</li></ol>
+
+
+  <em>Note:</em> $E^{\pm n}\{f(x)\} \neq \{E f(x)\}^{\pm n}$.
+
+  <strong>Relation with $\Delta$:</strong> $\Delta f(x) = f(x+h) - f(x) = E f(x) - I f(x) = (E - I)f(x)$, where $I$ is the identity operator. Thus:
+  \[
+  \Delta \equiv E - I.
+  \]</li><li><strong>Differentiation Operator $D$:</strong> For $f \in C^\infty[a, b]$, $D f(x) = \frac{d}{dx} f(x)$. By Taylor's series:
+  \[
+  f(x+h) = f(x) + h f'(x) + \frac{h^2}{2!} f''(x) + \dots
+  \]
+  \[
+  \implies E f(x) = \left(I + hD + \frac{h^2 D^2}{2!} + \dots\right) f(x) = e^{hD} f(x).
+  \]
+  Hence:
+  \[
+  \boxed{E \equiv e^{hD}}
+  \]
+  Consequently,
+  \[
+  D \equiv \frac{1}{h}\log(E) \equiv \frac{1}{h}\log(I + \Delta) \equiv \frac{1}{h}\left(\Delta - \frac{1}{2}\Delta^2 + \frac{1}{3}\Delta^3 - \dots\right).
+  \]</li><li><strong>Average Operator $\mu$:</strong>
+  \[
+  \mu f(x) = \frac{1}{2}\left[f\!\left(x + \frac{h}{2}\right) + f\!\left(x - \frac{h}{2}\right)\right] = \frac{1}{2}\left[E^{1/2} f(x) + E^{-1/2} f(x)\right] \implies \boxed{\mu \equiv \frac{1}{2}\left(E^{1/2} + E^{-1/2}\right)}.
+  \]</li><li><strong>Central Difference Operator $\delta$:</strong>
+  \[
+  \delta f(x) = f\!\left(x + \frac{h}{2}\right) - f\!\left(x - \frac{h}{2}\right) = E^{1/2} f(x) - E^{-1/2} f(x) \implies \boxed{\delta \equiv E^{1/2} - E^{-1/2}}.
+  \]</li></ol>
+        </section><section id="relations-among-the-operators" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Relations Among the Operators</span><a class="sec-link" href="#relations-among-the-operators" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list"><li>$\delta E^{1/2} \equiv \Delta \equiv E - I \equiv E^{1/2}\delta$.
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  $(\delta E^{1/2})f(x) = \delta\!\left(f(x + \tfrac{h}{2})\right) = f(x+h) - f(x) = \Delta f(x)$.
+  <span class="qed" aria-hidden="true">∎</span></div></li><li>$\delta \equiv \Delta E^{-1/2} \equiv E^{-1/2}\Delta$.
+  <div class="proof-box"><span class="proof-lbl">Proof.</span> 
+  $(\Delta E^{-1/2})f(x) = \Delta f\!\left(x - \tfrac{h}{2}\right) = f\!\left(x + \tfrac{h}{2}\right) - f\!\left(x - \tfrac{h}{2}\right) = \delta f(x)$.
+  <span class="qed" aria-hidden="true">∎</span></div></li><li>$\delta E^{-1/2} \equiv E^{-1/2}\delta \equiv I - E^{-1} \equiv \nabla$.</li></ol>
+<div class="thm-box"><strong>Example (Operator Identities).</strong> Show that:
+
+
+<ol class="note-list"><li>$\Delta - \nabla \equiv \delta^2$,</li><li>$hD \equiv \sinh^{-1}(\mu\delta)$,</li><li>$\Delta - \nabla \equiv \Delta\nabla$,</li><li>$\dfrac{\Delta}{\nabla} - \dfrac{\nabla}{\Delta} \equiv \Delta + \nabla$.</li></ol></div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> <strong>(1)</strong> Applying $(\Delta - \nabla)$ to $f(x)$:
+\[
+(\Delta - \nabla)f(x) = \bigl[f(x+h) - f(x)\bigr] - \bigl[f(x) - f(x-h)\bigr] = f(x+h) - 2f(x) + f(x-h).
+\]
+Meanwhile,
+\[
+\delta^2 f(x) = \delta\bigl[f(x+\tfrac{h}{2}) - f(x-\tfrac{h}{2})\bigr] = f(x+h) - f(x) - f(x) + f(x-h) = f(x+h) - 2f(x) + f(x-h).
+\]
+Hence $\Delta - \nabla \equiv \delta^2$.
+
+<strong>(2)</strong> Expanding $\sinh(hD) f(x)$:
+\[
+\sinh(hD) f(x) = \left(hD + \frac{h^3 D^3}{3!} + \dots\right)f(x) = h f'(x) + \frac{h^3}{3!} f'''(x) + \dots
+\]
+On the other hand,
+$$\begin{aligned}
+\mu\delta f(x) &amp;= \mu\bigl[f(x+\tfrac{h}{2}) - f(x-\tfrac{h}{2})\bigr] \\
+&amp;= \frac{1}{2}\bigl[f(x+h) + f(x)\bigr] - \frac{1}{2}\bigl[f(x) + f(x-h)\bigr] = \frac{1}{2}\bigl[f(x+h) - f(x-h)\bigr] \\
+&amp;= \frac{1}{2}\left[f(x) + hf'(x) + \frac{h^2}{2!}f''(x) + \frac{h^3}{3!}f'''(x) + \dots\right] \\
+&amp;\quad - \frac{1}{2}\left[f(x) - hf'(x) + \frac{h^2}{2!}f''(x) - \frac{h^3}{3!}f'''(x) + \dots\right] \\
+&amp;= h f'(x) + \frac{h^3}{3!} f'''(x) + \dots
+\end{aligned}$$
+Therefore $\sinh(hD) \equiv \mu\delta \implies hD \equiv \sinh^{-1}(\mu\delta)$.
+
+<em>Alternative proof:</em>
+\[
+\mu\delta \equiv \frac{1}{2}\left(E^{1/2} + E^{-1/2}\right)\left(E^{1/2} - E^{-1/2}\right) \equiv \frac{1}{2}\left(E - E^{-1}\right) \equiv \frac{1}{2}\left(e^{hD} - e^{-hD}\right) \equiv \sinh(hD),
+\]
+so $hD \equiv \sinh^{-1}(\mu\delta)$.
+
+<strong>(3)</strong> We have $(\Delta - \nabla)f(x) = f(x+h) - 2f(x) + f(x-h)$, and
+\[
+\Delta\nabla f(x) = \Delta\bigl[f(x) - f(x-h)\bigr] = f(x+h) - f(x) - f(x) + f(x-h) = f(x+h) - 2f(x) + f(x-h).
+\]
+Hence $\Delta - \nabla \equiv \Delta\nabla$.
+
+<strong>(4)</strong> Note that $(\Delta + \nabla)f(x) = f(x+h) - f(x-h)$. Using $\Delta - \nabla \equiv \Delta\nabla$ from (3):
+\[
+\frac{\Delta}{\nabla} - \frac{\nabla}{\Delta} \equiv \frac{\Delta^2 - \nabla^2}{\Delta\nabla} \equiv \frac{(\Delta - \nabla)(\Delta + \nabla)}{\Delta\nabla} \equiv \Delta + \nabla. 
+\] <span class="qed">□</span></div>
+        </section><section id="relation-between-n-th-order-forward-difference-and-derivative" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Relation Between $n$-th Order Forward Difference and Derivative</span><a class="sec-link" href="#relation-between-n-th-order-forward-difference-and-derivative" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Theorem.</strong> The $n$-th order forward difference of a function $f(x)$, which is continuously differentiable up to a sufficient number of times, is related to its $n$-th order derivative by
+\[
+\Delta^n f(x) = h^n f^{(n)}(x) + o(h^n),
+\]
+where $h$ is the step length and $o(h^n)$ denotes a term of the form $h^n R_n(x, h)$ such that $R_n(x, h) \to 0$ as $h \to 0$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> We proceed by mathematical induction on $n$.
+
+<strong>Base case ($n = 1$):</strong> By Taylor's theorem,
+\[
+\Delta f(x) = f(x+h) - f(x) = h f'(x) + \frac{h^2}{2!} f''(x + \theta h) = h f'(x) + h R_1(x, h), \quad (0 &lt; \theta &lt; 1),
+\]
+where $R_1(x, h) = \frac{h}{2} f''(x + \theta h) \to 0$ as $h \to 0$. Thus the result holds for $n = 1$.
+
+<strong>Inductive step:</strong> Assume the result holds for $n = k$:
+$$
+\Delta^k f(x) = h^k f^{(k)}(x) + h^k R_k(x, h), \qquad R_k(x, h) \to 0 \text{ as } h \to 0. 
+$$
+Then
+\[
+\Delta^{k+1} f(x) = \Delta^k f(x+h) - \Delta^k f(x).
+\]
+Using <span class="eqref">(ind hyp)</span> at $x+h$ and expanding via Taylor's theorem / the Mean Value Theorem:
+$$\begin{aligned}
+\Delta^k f(x+h) &amp;= h^k f^{(k)}(x+h) + h^k R_k(x+h, h) \\
+&amp;= h^k\left[f^{(k)}(x) + h f^{(k+1)}(x) + \frac{h^2}{2!} f^{(k+2)}(x + \theta_1 h)\right] \\
+&amp;\quad + h^k\left[R_k(x, h) + h \frac{\partial R_k(x + \theta_2 h, h)}{\partial x}\right], \quad (0 &lt; \theta_1, \theta_2 &lt; 1).
+\end{aligned}$$
+Subtracting <span class="eqref">(ind hyp)</span> yields
+$$\begin{aligned}
+\Delta^{k+1} f(x) &amp;= h^k\left[h f^{(k+1)}(x) + \frac{1}{2} h^2 f^{(k+2)}(x + \theta_1 h)\right] + h^{k+1} \frac{\partial R_k(x + \theta_2 h, h)}{\partial x} \\
+&amp;= h^{k+1} f^{(k+1)}(x) + h^{k+1} R_{k+1}(x, h),
+\end{aligned}$$
+where
+\[
+R_{k+1}(x, h) = \frac{1}{2} h f^{(k+2)}(x + \theta_1 h) + \frac{\partial R_k(x + \theta_2 h, h)}{\partial x}.
+\]
+As $h \to 0$, $R_k(x + \theta_2 h, h) \to R_k(x, 0) = 0$ for all $x$, so $\frac{\partial R_k(x, 0)}{\partial x} = 0$ for all $x$, and hence $\frac{\partial R_k(x + \theta_2 h, h)}{\partial x} \to 0$ as $h \to 0$. Therefore $R_{k+1}(x, h) \to 0$ as $h \to 0$. Thus the result holds for $n = k+1$, and by mathematical induction for all $n \in \mathbb{N}$. <span class="qed">□</span></div>
+        </section><section id="difference-tables" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Difference Tables</span><a class="sec-link" href="#difference-tables" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="forward-difference-tables" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Forward Difference Tables</span><a class="sec-link" href="#forward-difference-tables" aria-label="Link to this section">#</a></h3>
+          <p><strong>(a) Diagonal Forward Difference Table:</strong></p>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th></tr><tr><td>$x_0$</td><td>$y_0$</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_0 = y_1 - y_0$</td><td></td><td></td></tr><tr><td>$x_1$</td><td>$y_1$</td><td></td><td>$\Delta^2 y_0 = \Delta y_1 - \Delta y_0$</td><td></td></tr><tr><td></td><td></td><td>$\Delta y_1 = y_2 - y_1$</td><td></td><td>$\Delta^3 y_0 = \Delta^2 y_1 - \Delta^2 y_0$</td></tr><tr><td>$x_2$</td><td>$y_2$</td><td></td><td>$\Delta^2 y_1 = \Delta y_2 - \Delta y_1$</td><td></td></tr><tr><td></td><td></td><td>$\Delta y_2 = y_3 - y_2$</td><td></td><td>$\Delta^3 y_1 = \Delta^2 y_2 - \Delta^2 y_1$</td></tr><tr><td>$x_3$</td><td>$y_3$</td><td></td><td>$\Delta^2 y_2 = \Delta y_3 - \Delta y_2$</td><td></td></tr><tr><td></td><td></td><td>$\Delta y_3 = y_4 - y_3$</td><td></td><td>$\Delta^3 y_2 = \Delta^2 y_3 - \Delta^2 y_2$</td></tr><tr><td>$x_4$</td><td>$y_4$</td><td></td><td>$\Delta^2 y_3 = \Delta y_4 - \Delta y_3$</td><td></td></tr><tr><td></td><td></td><td>$\Delta y_4 = y_5 - y_4$</td><td></td><td></td></tr><tr><td>$x_5$</td><td>$y_5$</td><td></td><td></td><td></td></tr></table></div>
+<p><strong>(b) Horizontal Forward Difference Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th><th>$\Delta^4 y$</th><th>$\Delta^5 y$</th></tr><tr><td>$x_0$</td><td>$y_0$</td><td>$\Delta y_0 = y_1 - y_0$</td><td>$\Delta^2 y_0$</td><td>$\Delta^3 y_0$</td><td>$\Delta^4 y_0$</td><td>$\Delta^5 y_0$</td></tr><tr><td>$x_1$</td><td>$y_1$</td><td>$\Delta y_1 = y_2 - y_1$</td><td>$\Delta^2 y_1$</td><td>$\Delta^3 y_1$</td><td>$\Delta^4 y_1$</td><td></td></tr><tr><td>$x_2$</td><td>$y_2$</td><td>$\Delta y_2 = y_3 - y_2$</td><td>$\Delta^2 y_2$</td><td>$\Delta^3 y_2$</td><td></td><td></td></tr><tr><td>$x_3$</td><td>$y_3$</td><td>$\Delta y_3 = y_4 - y_3$</td><td>$\Delta^2 y_3$</td><td></td><td></td><td></td></tr><tr><td>$x_4$</td><td>$y_4$</td><td>$\Delta y_4 = y_5 - y_4$</td><td></td><td></td><td></td><td></td></tr><tr><td>$x_5$</td><td>$y_5$</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+        </section><section id="backward-difference-tables" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Backward Difference Tables</span><a class="sec-link" href="#backward-difference-tables" aria-label="Link to this section">#</a></h3>
+          <p><strong>(a) Diagonal Backward Difference Table:</strong></p>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th><th>$\nabla y$</th><th>$\nabla^2 y$</th><th>$\nabla^3 y$</th><th>$\nabla^4 y$</th><th>$\nabla^5 y$</th></tr><tr><td>$x_0$</td><td>$y_0$</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>$\nabla y_1$</td><td></td><td></td><td></td><td></td></tr><tr><td>$x_1$</td><td>$y_1$</td><td></td><td>$\nabla^2 y_2$</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>$\nabla y_2$</td><td></td><td>$\nabla^3 y_3$</td><td></td><td></td></tr><tr><td>$x_2$</td><td>$y_2$</td><td></td><td>$\nabla^2 y_3$</td><td></td><td>$\nabla^4 y_4$</td><td></td></tr><tr><td></td><td></td><td>$\nabla y_3$</td><td></td><td>$\nabla^3 y_4$</td><td></td><td>$\nabla^5 y_5$</td></tr><tr><td>$x_3$</td><td>$y_3$</td><td></td><td>$\nabla^2 y_4$</td><td></td><td>$\nabla^4 y_5$</td><td></td></tr><tr><td></td><td></td><td>$\nabla y_4$</td><td></td><td>$\nabla^3 y_5$</td><td></td><td></td></tr><tr><td>$x_4$</td><td>$y_4$</td><td></td><td>$\nabla^2 y_5$</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>$\nabla y_5$</td><td></td><td></td><td></td><td></td></tr><tr><td>$x_5$</td><td>$y_5$</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<p><strong>(b) Horizontal Backward Difference Table:</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y = f(x)$</th><th>$\nabla y$</th><th>$\nabla^2 y$</th><th>$\nabla^3 y$</th><th>$\nabla^4 y$</th><th>$\nabla^5 y$</th></tr><tr><td>$x_0$</td><td>$y_0$</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>$x_1$</td><td>$y_1$</td><td>$\nabla y_1$</td><td></td><td></td><td></td><td></td></tr><tr><td>$x_2$</td><td>$y_2$</td><td>$\nabla y_2$</td><td>$\nabla^2 y_2$</td><td></td><td></td><td></td></tr><tr><td>$x_3$</td><td>$y_3$</td><td>$\nabla y_3$</td><td>$\nabla^2 y_3$</td><td>$\nabla^3 y_3$</td><td></td><td></td></tr><tr><td>$x_4$</td><td>$y_4$</td><td>$\nabla y_4$</td><td>$\nabla^2 y_4$</td><td>$\nabla^3 y_4$</td><td>$\nabla^4 y_4$</td><td></td></tr><tr><td>$x_5$</td><td>$y_5$</td><td>$\nabla y_5$</td><td>$\nabla^2 y_5$</td><td>$\nabla^3 y_5$</td><td>$\nabla^4 y_5$</td><td>$\nabla^5 y_5$</td></tr></table></div>
+        </section><section id="propagation-of-error-in-a-forward-difference-table" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">8</span> <span class="sec-title">Propagation of Error in a Forward Difference Table</span><a class="sec-link" href="#propagation-of-error-in-a-forward-difference-table" aria-label="Link to this section">#</a></h2>
+          <p>Suppose a single tabulated value $y_4$ has an error $+\varepsilon$, so it is recorded as $y_4 + \varepsilon$. Its effect propagates across the forward difference table as follows:</p>
+
+<div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th><th>$\Delta^4 y$</th></tr><tr><td>$x_0$</td><td>$y_0$</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_0$</td><td></td><td></td><td></td></tr><tr><td>$x_1$</td><td>$y_1$</td><td></td><td>$\Delta^2 y_0$</td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_1$</td><td></td><td>$\Delta^3 y_0$</td><td></td></tr><tr><td>$x_2$</td><td>$y_2$</td><td></td><td>$\Delta^2 y_1$</td><td></td><td>$\Delta^4 y_0 + \varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_2$</td><td></td><td>$\Delta^3 y_1 + \varepsilon$</td><td></td></tr><tr><td>$x_3$</td><td>$y_3$</td><td></td><td>$\Delta^2 y_2 + \varepsilon$</td><td></td><td>$\Delta^4 y_1 - 4\varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_3 + \varepsilon$</td><td></td><td>$\Delta^3 y_2 - 3\varepsilon$</td><td></td></tr><tr><td>$x_4$</td><td>$y_4 + \varepsilon$</td><td></td><td>$\Delta^2 y_3 - 2\varepsilon$</td><td></td><td>$\Delta^4 y_2 + 6\varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_4 - \varepsilon$</td><td></td><td>$\Delta^3 y_3 + 3\varepsilon$</td><td></td></tr><tr><td>$x_5$</td><td>$y_5$</td><td></td><td>$\Delta^2 y_4 + \varepsilon$</td><td></td><td>$\Delta^4 y_3 - 4\varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_5$</td><td></td><td>$\Delta^3 y_4 - \varepsilon$</td><td></td></tr><tr><td>$x_6$</td><td>$y_6$</td><td></td><td>$\Delta^2 y_5$</td><td></td><td>$\Delta^4 y_4 + \varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_6$</td><td></td><td>$\Delta^3 y_5$</td><td></td></tr><tr><td>$x_7$</td><td>$y_7$</td><td></td><td>$\Delta^2 y_6$</td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_7$</td><td></td><td></td><td></td></tr><tr><td>$x_8$</td><td>$y_8$</td><td></td><td></td><td></td><td></td></tr></table></div>
+<p><strong>Observations from the table:</strong></p>
+<ol class="note-list"><li>The effect of the error increases with the order of the difference.</li><li>The error is maximum (in magnitude) along the horizontal line through the erroneous tabulated value.</li><li>In the $n$-th difference column, the coefficients of the errors are the binomial coefficients in $(1 - x)^n$.</li><li>The algebraic sum of the errors in each column is zero.</li></ol>
+        </section><section id="gregory-newton-forward-difference-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Gregory–Newton Forward Difference Interpolation</span><a class="sec-link" href="#gregory-newton-forward-difference-interpolation" aria-label="Link to this section">#</a></h2>
+          <p>Let $f : [a, b] \to \mathbb{R}$ be continuous and tabulated at equidistant points $x_i = x_0 + ih$ ($i = 0, 1, \dots, n$) with values $y_i = f(x_i)$. Let $\phi_n(x)$ be the interpolating polynomial of degree at most $n$, written in the Newton forward form:
+$$
+\phi_n(x) = a_0 + a_1(x - x_0) + a_2(x - x_0)(x - x_1) + \dots + a_n(x - x_0)(x - x_1)\cdots(x - x_{n-1}). 
+$$
+Since $\phi_n(x_i) = f(x_i) = y_i$ for all $i = 0, 1, \dots, n$:</p>
+<ul class="note-list"><li>Putting $x = x_0$ in <span class="eqref">(nf poly)</span>: $\phi_n(x_0) = a_0 = y_0 \implies a_0 = y_0$.</li><li>Putting $x = x_1$ in <span class="eqref">(nf poly)</span>: $a_0 + a_1(x_1 - x_0) = y_1 \implies a_1 = \dfrac{y_1 - y_0}{h} = \dfrac{\Delta y_0}{h}$.</li><li>Putting $x = x_2$ in <span class="eqref">(nf poly)</span>:
+  \[
+  y_2 = a_0 + a_1(x_2 - x_0) + a_2(x_2 - x_0)(x_2 - x_1) = y_0 + \frac{\Delta y_0}{h}(2h) + a_2(2h^2)
+  \]
+  \[
+  \implies a_2 = \frac{y_2 - y_0 - 2\Delta y_0}{2h^2} = \frac{y_2 - 2y_1 + y_0}{2h^2} = \frac{\Delta^2 y_0}{2!\, h^2}.
+  \]</li><li>Continuing in this way,
+  \[
+  a_n = \frac{\Delta^n y_0}{n!\, h^n}.
+  \]</li></ul>
+<p>Substituting $a_0, a_1, \dots, a_n$ into <span class="eqref">(nf poly)</span> gives the <strong>Gregory–Newton Forward Difference Interpolation Formula</strong>:
+$$
+\phi_n(x) = y_0 + \frac{x - x_0}{1!\, h}\Delta y_0 + \frac{(x - x_0)(x - x_1)}{2!\, h^2}\Delta^2 y_0 + \dots + \frac{(x - x_0)(x - x_1)\cdots(x - x_{n-1})}{n!\, h^n}\Delta^n y_0. 
+$$</p>
+<p>Setting $u = \dfrac{x - x_0}{h}$ (so that $\dfrac{x - x_k}{h} = u - k$), equation <span class="eqref">(gn fwd)</span> becomes:
+\[
+\phi_n(x) = y_0 + u\,\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \dots + \frac{u(u-1)\cdots(u - n + 1)}{n!}\Delta^n y_0.
+\]</p>
+<p><strong>Error in Newton Forward Interpolation:</strong>
+\[
+R_{n+1}(x) = (x - x_0)(x - x_1)\cdots(x - x_n)\,\frac{f^{(n+1)}(\xi)}{(n+1)!} \approx \frac{(x - x_0)(x - x_1)\cdots(x - x_n)}{(n+1)!}\cdot\frac{\Delta^{n+1} f(\xi)}{h^{n+1}},
+\]
+where $\min\{x_0, \dots, x_n, x\} &lt; \xi &lt; \max\{x_0, \dots, x_n, x\}$.</p>
+        </section><section id="gregory-newton-backward-difference-interpolation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">10</span> <span class="sec-title">Gregory–Newton Backward Difference Interpolation</span><a class="sec-link" href="#gregory-newton-backward-difference-interpolation" aria-label="Link to this section">#</a></h2>
+          <p>Let $f : [a, b] \to \mathbb{R}$ be continuous and let the interpolating polynomial $\phi_n(x)$ of degree at most $n$ be written in the Newton backward form:
+$$
+\phi_n(x) = a_0 + a_1(x - x_n) + a_2(x - x_n)(x - x_{n-1}) + \dots + a_n(x - x_n)(x - x_{n-1})\cdots(x - x_1). 
+$$
+Since $f(x_i) = \phi_n(x_i) = y_i$ for all $i = 0, 1, \dots, n$:</p>
+<ul class="note-list"><li>Putting $x = x_n$: $\phi_n(x_n) = a_0 = y_n$.</li><li>Putting $x = x_{n-1}$:
+  \[
+  y_{n-1} = a_0 + a_1(x_{n-1} - x_n) = y_n - a_1 h \implies a_1 h = y_n - y_{n-1} = \nabla y_n \implies a_1 = \frac{\nabla y_n}{h}.
+  \]</li><li>Putting $x = x_{n-2}$:
+  \[
+  y_{n-2} = y_n + a_1(-2h) + a_2(-2h)(-h) = y_n - 2h\left(\frac{y_n - y_{n-1}}{h}\right) + 2h^2 a_2
+  \]
+  \[
+  \implies a_2 = \frac{y_n - 2y_{n-1} + y_{n-2}}{2h^2} = \frac{\nabla^2 y_n}{2!\, h^2}.
+  \]</li><li>Continuing in this manner,
+  \[
+  a_n = \frac{\nabla^n y_n}{n!\, h^n}.
+  \]</li></ul>
+<p>Substituting into <span class="eqref">(nb poly)</span> gives the <strong>Gregory–Newton Backward Difference Interpolation Formula</strong>:
+\[
+\phi_n(x) = y_n + \frac{\nabla y_n}{h}(x - x_n) + \frac{\nabla^2 y_n}{2!\, h^2}(x - x_n)(x - x_{n-1}) + \dots + \frac{\nabla^n y_n}{n!\, h^n}(x - x_n)\cdots(x - x_1).
+\]</p>
+<p>Setting $u = \dfrac{x - x_n}{h}$ (so that $\dfrac{x - x_{n-k}}{h} = u + k$), this becomes:
+\[
+\phi_n(x) = y_n + u\,\nabla y_n + \frac{u(u+1)}{2!}\nabla^2 y_n + \dots + \frac{u(u+1)\cdots(u + n - 1)}{n!}\nabla^n y_n.
+\]</p>
+<p><strong>Error Term:</strong>
+\[
+R_{n+1}(x) = (x - x_0)\cdots(x - x_n)\,\frac{f^{(n+1)}(\xi)}{(n+1)!} \approx \frac{(x - x_0)\cdots(x - x_n)}{(n+1)!}\cdot\frac{\nabla^{n+1} f(\xi)}{h^{n+1}},
+\]
+where $\min\{x_0, \dots, x_n, x\} &lt; \xi &lt; \max\{x_0, \dots, x_n, x\}$.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

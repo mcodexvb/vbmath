@@ -1,0 +1,541 @@
+<section id="queuing-theory" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Queuing Theory</span><a class="sec-link" href="#queuing-theory" aria-label="Link to this section">#</a></h2>
+          <p>
+<em>Source: <code>Queuing Theory.pdf</code></em> (pp. 1–17, dated 3.4.17, 7.4.17, 8.4.17, 10.4.17; pp. 18–21 contain Inventory Control notes and a Queuing Models summary).</p>
+        </section><section id="introduction-and-examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Introduction and Examples</span><a class="sec-link" href="#introduction-and-examples" aria-label="Link to this section">#</a></h3>
+          <p><em>(Lecture Date: 3.4.17)</em></p>
+<p>In many real-world applications such as railway and airline reservation counters, bank counters, gasoline stations, etc., incoming customers become part of the respective queuing system. In fact, waiting for service has become an integral part of our daily life, albeit (although) at a considerable cost most of the time. However, the adverse (unfavorable) impact of queuing-up phenomena can be brought down to a minimum by applying various queuing models.</p>
+<p>Various types of queuing systems in service and manufacturing situations are summarized below:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>No.</strong></th><th><strong>Example</strong></th><th><strong>Members of Queue</strong></th><th><strong>Server(s)</strong></th></tr><tr><td>1</td><td>Bank counter</td><td>Account holders</td><td>Counter clerks</td></tr><tr><td>2</td><td>Toll gate</td><td>Vehicles</td><td>Toll collectors</td></tr><tr><td>3</td><td>Ration shop</td><td>Ration card holders</td><td>Shop clerk</td></tr><tr><td>4</td><td>Mainframe computer centers</td><td>Programs</td><td>Computers</td></tr><tr><td>5</td><td>Library</td><td>Students (card holders)</td><td>Counter clerk</td></tr><tr><td>6</td><td>Traffic signal</td><td>Vehicles</td><td>Signal points</td></tr><tr><td>7</td><td>Airport runways</td><td>Planes</td><td>Runways</td></tr><tr><td>8</td><td>Telephone booths</td><td>Customers</td><td>Telephones</td></tr></table></div>
+        </section><section id="kendall-s-notation-and-system-states" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Kendall's Notation and System States</span><a class="sec-link" href="#kendall-s-notation-and-system-states" aria-label="Link to this section">#</a></h3>
+          <p>The mathematical description of a queue can be formulated by means of a model expressed as:
+\[
+  (A \mid B \mid s) : (d \mid f)
+\]
+where:</p>
+<ul class="note-list"><li>$A$ is the arrival pattern of units, usually given by the probability distribution of inter-arrival times of units.</li><li>$B$ is the probability distribution of service time of individual units being actually served.</li><li>$s$ denotes the number of service channels of the system.</li><li>$d$ denotes the capacity of the system, i.e. the maximum number of units the system can accommodate at any time.</li><li>$f$ denotes the policy/strategy (queue discipline) by which units are selected for service.</li></ul>
+<p>For example, $(M/M/1):(\infty/\text{FIFO})$ and $(M/M/1):(N/\text{FIFO})$ are queues where $M$ (arrival rate) and $M$ (service rate) denote Poisson/exponential Markovian processes, the number of servers is $1$, $N$ is the maximum number of customers permitted in the system, and FIFO stands for <em>First In, First Out</em>.</p>
+<p><strong class="para-h">Steady State.</strong>
+The study of waiting lines depends on the distribution of arrivals and the distribution of customers' service times. Under fixed conditions of customer arrivals and servicing facilities, the queue length is a function of time. Thus a queuing system can be considered a random experiment, and three states of nature are possible:</p>
+<ol class="note-list"><li><strong>Steady state</strong>,</li><li><strong>Transient state</strong>, and</li><li><strong>Explosive state</strong>.</li></ol>
+<p><strong class="para-h">List of Variables.</strong></p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Symbol</strong></th><th><strong>Meaning</strong></th></tr><tr><td>$n$</td><td>Number of customers in the system</td></tr><tr><td>$c$</td><td>Number of servers in the system</td></tr><tr><td>$P_n(t)$</td><td>Probability of $n$ customers (units) in the system at time $t$</td></tr><tr><td>$P_n$</td><td>Steady-state probability of having $n$ customers in the system</td></tr><tr><td>$\lambda$</td><td>Mean arrival rate, i.e. average number of arrivals per unit time</td></tr><tr><td>$\mu$</td><td>Mean service rate, i.e. average number of units completing service per unit time</td></tr><tr><td>$\rho = \lambda/\mu$</td><td>Traffic intensity or server utilization factor: $\rho = \frac{\lambda}{\mu} = \frac{1/\mu}{1/\lambda} = \frac{\text{average service completion time}}{\text{average inter-arrival time}}$</td></tr><tr><td>$P_0$</td><td>Probability of having zero customers in the system</td></tr><tr><td>$L_s$</td><td>Mean number of customers in the system</td></tr><tr><td>$L_q$</td><td>Mean number of customers in the queue</td></tr><tr><td>$W_s$</td><td>Mean waiting time in the system</td></tr><tr><td>$W_q$</td><td>Mean waiting time in the queue</td></tr></table></div>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> In the original note (p. 3), $W_s$ was loosely described as “average no. of customers waiting in the system i.e. mean waiting time in the system.” It is strictly the <em>mean waiting time in the system</em> (as corrected in the table above).</span></p>
+        </section><section id="model-1-m-m-1-infty-text-fifo" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Model 1: $(M/M/1):(\infty/\text{FIFO</span><a class="sec-link" href="#model-1-m-m-1-infty-text-fifo" aria-label="Link to this section">#</a></h3>
+          <p>)$ (Birth-and-Death Model)
+<em>(Lecture Date: 7.4.17; handwritten date reads 7/4/16 on p. 4, continuing to 8.4.17 on p. 8.)</em></p>
+<p>This model represents a system with Poisson input, exponential service (waiting) time and Poisson output, with a single channel ($1$), infinite system capacity ($\infty$), and FIFO queue discipline.</p>
+<p>Let there be $n$ units in the system (including the one in service) at time $t$ with probability $P_n(t)$. In a small time interval $(t, t+\Delta t)$, the possible state transitions leading to $n$ units (and $0$ units) at time $t+\Delta t$ are:</p>
+<div class="tbl-wrap"><table class="math-tbl"><tr><th><strong>Units at time $t$</strong></th><th><strong>Arrivals in $\Delta t$</strong></th><th><strong>Services in $\Delta t$</strong></th><th><strong>Units at time $t+\Delta t$</strong></th></tr><tr><td>$n$</td><td>$0$</td><td>$0$</td><td>$n$</td></tr><tr><td>$n-1$</td><td>$1$</td><td>$0$</td><td>$n$</td></tr><tr><td>$n+1$</td><td>$0$</td><td>$1$</td><td>$n$</td></tr><tr><td>$n$</td><td>$1$</td><td>$1$</td><td>$n$</td></tr><tr><td>$0$</td><td>$0$</td><td>$-$</td><td>$0$</td></tr><tr><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr></table></div>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig1.svg" alt="Figure 1 in Operations Research Queuing Theory and 2 3" width="447" height="69" loading="lazy" decoding="async"></figure><p><em>Figure 1: Birth-and-death state-transition diagram for $(M/M/1):(\infty/\text{FIFO})$ (added schematic).</em></p>
+<p>Since the input distribution is Poisson, the probability that one unit arrives during $(t, t+\Delta t)$ is $\lambda_n \Delta t + o(\Delta t)$ (written $\lambda_n \Delta t + O(\Delta t)^2$ in the notes). Similarly, the probability that one unit leaves the system during $(t, t+\Delta t)$ is $\mu_n \Delta t + o(\Delta t)$. The probability that more than one unit arrives or leaves during $(t, t+\Delta t)$ is of order $O(\Delta t)^2$, and events involving probabilities of order $O(\Delta t)^2$ are negligible as $\Delta t \to 0$.</p>
+<p>For the system to be in state $E_n$ at time $t+\Delta t$ ($n &gt; 0$), keeping terms up to first order in $\Delta t$, there are three mutually exclusive main cases:</p>
+<ol class="note-list"><li>State $E_{n-1}$ at $t$, one arrival and no departure in $\Delta t$:
+  \[
+    P_{n-1}(t) \cdot \lambda_{n-1}\Delta t \cdot (1 - \mu_{n-1}\Delta t) \tag{1}
+  \]</li><li>State $E_n$ at $t$, no arrival and no departure in $\Delta t$:
+  \[
+    P_n(t) \cdot (1 - \lambda_n \Delta t) \cdot (1 - \mu_n \Delta t) \tag{2}
+  \]</li><li>State $E_{n+1}$ at $t$, no arrival and one departure in $\Delta t$:
+  \[
+    P_{n+1}(t) \cdot (1 - \lambda_{n+1}\Delta t) \cdot \mu_{n+1}\Delta t \tag{3}
+  \]</li></ol>
+<p>(The fourth case in the table, state $E_n$ with one arrival and one departure, has probability<br>
+$P_n(t)(\lambda_n\Delta t)(\mu_n\Delta t) = O(\Delta t)^2$, which vanishes in the limit.)</p>
+<p>Summing (1), (2), and (3):
+  $$\begin{aligned}
+    P_n(t+\Delta t) &amp;= P_{n-1}(t)\lambda_{n-1}\Delta t(1 - \mu_{n-1}\Delta t) + P_n(t)(1 - \lambda_n\Delta t)(1 - \mu_n\Delta t) \\
+                    &amp;\quad + P_{n+1}(t)(1 - \lambda_{n+1}\Delta t)\mu_{n+1}\Delta t \\
+                    &amp;= P_{n-1}(t)\lambda_{n-1}\Delta t + P_n(t) - P_n(t)(\lambda_n + \mu_n)\Delta t \\
+                    &amp;\quad + P_{n+1}(t)\mu_{n+1}\Delta t + O(\Delta t)^2.
+  \end{aligned}$$
+Rearranging, dividing by $\Delta t$, and taking $\lim_{\Delta t \to 0}$:
+\[
+  P_n'(t) = P_{n-1}(t)\lambda_{n-1} - (\lambda_n + \mu_n)P_n(t) + P_{n+1}(t)\mu_{n+1}, \qquad n &gt; 0. \tag{4}
+\]
+For $n = 0$, case (1) does not apply:
+$$\begin{aligned}
+  P_0(t+\Delta t) &amp;= P_0(t)(1 - \lambda_0\Delta t) + P_1(t)(1 - \lambda_1\Delta t)\mu_1\Delta t \\
+                  &amp;= P_0(t) - \lambda_0 P_0(t)\Delta t + P_1(t)\mu_1\Delta t + O(\Delta t)^2,
+\end{aligned}$$
+so taking $\lim_{\Delta t \to 0}$ gives:
+\[
+  P_0'(t) = -\lambda_0 P_0(t) + \mu_1 P_1(t). \tag{5}
+\]</p>
+<p><strong class="para-h">Steady-State Solution.</strong>
+When the system reaches steady state:
+\[
+  \lim_{t\to\infty} P_n(t) = P_n \qquad \text{and} \qquad \lim_{t\to\infty} P_n'(t) = 0. \tag{6}
+\]
+Setting constant arrival and service rates $\lambda_n = \lambda$ and $\mu_n = \mu$, equations (4) and (5) reduce to:
+\begin{align*}
+  \lambda P_{n-1} - (\lambda + \mu)P_n + \mu P_{n+1} &amp;= 0, \qquad n \ge 1, \tag{7} \\
+  -\lambda P_0 + \mu P_1 &amp;= 0 \implies P_1 = \frac{\lambda}{\mu}P_0 = \rho P_0, \tag{8}
+\end{align*}
+where $\rho = \lambda/\mu$. From (7),
+\[
+  P_{n+1} = \frac{\lambda + \mu}{\mu} P_n - \frac{\lambda}{\mu} P_{n-1} = (1+\rho)P_n - \rho P_{n-1}.
+\]
+Setting $n = 1, 2, \dots$:
+\[
+  P_2 = (1+\rho)\rho P_0 - \rho P_0 = \rho^2 P_0, \qquad P_3 = \rho^3 P_0.
+\]
+By mathematical induction, assume $P_r = \rho^r P_0$ for all $r \le n$ (9). Then:
+\[
+  P_{n+1} = (\rho+1)\rho^n P_0 - \rho \cdot \rho^{n-1} P_0 = \rho^{n+1} P_0.
+\]
+Hence $P_n = \rho^n P_0$ holds for all $n \ge 0$.</p>
+<p>Using the normalization condition $\sum_{n=0}^\infty P_n = 1$:
+\[
+  P_0(1 + \rho + \rho^2 + \dots) = 1 \implies P_0 \frac{1}{1-\rho} = 1 \quad (\text{provided } \rho &lt; 1, \text{ i.e.\ } \lambda &lt; \mu).
+\]
+Therefore:
+\[
+  P_0 = 1 - \rho, \tag{10}
+\]
+and substituting into (9):
+\[
+  \boxed{P_n = (1-\rho)\rho^n, \qquad n = 0, 1, 2, \dots, \; \rho &lt; 1.} \tag{11}
+\]</p>
+<p><strong class="para-h">Performance Measures.</strong>
+<em>(Lecture Date: 8.4.17)</em></p>
+<ol class="note-list"><li><strong>Mean number of customers in the system ($L_s$):</strong>
+  $$\begin{aligned}
+    L_s &amp;= \sum_{k=0}^\infty k P_k = \sum_{k=0}^\infty k(1-\rho)\rho^k = (1-\rho)(\rho + 2\rho^2 + 3\rho^3 + \dots) \\
+        &amp;= \rho(1-\rho)\frac{d}{d\rho}\!\left(\frac{1}{1-\rho}\right) = \rho(1-\rho)\frac{1}{(1-\rho)^2} = \frac{\rho}{1-\rho} = \frac{\lambda}{\mu-\lambda}.
+  \end{aligned}$$</li><li><strong>Mean number of customers in the queue ($L_q$):</strong>
+  $$\begin{aligned}
+    L_q &amp;= \sum_{k=1}^\infty (k-1)P_k = \sum_{k=1}^\infty (k-1)(1-\rho)\rho^k \\
+        &amp;= (1-\rho)\rho^2(1 + 2\rho + 3\rho^2 + \dots) = (1-\rho)\frac{\rho^2}{(1-\rho)^2} = \frac{\rho^2}{1-\rho} = \frac{\lambda^2}{\mu(\mu-\lambda)}.
+  \end{aligned}$$</li><li><strong>Little's Relations ($W_s$ and $W_q$):</strong>
+  $L_s = \lambda W_s$ and $L_q = \lambda W_q$, so:
+  $$\begin{aligned}
+    W_s &amp;= \frac{L_s}{\lambda} = \frac{1}{\lambda}\cdot\frac{\rho}{1-\rho} = \frac{1}{\mu - \lambda}, \\
+    W_q &amp;= \frac{L_q}{\lambda} = \frac{1}{\lambda}\cdot\frac{\rho^2}{1-\rho} = \frac{\lambda}{\mu(\mu-\lambda)} = \frac{1}{\mu-\lambda} - \frac{1}{\mu} = W_s - \frac{1}{\mu}.
+  \end{aligned}$$
+  Thus $W_s = W_q + \frac{1}{\mu} \implies \lambda W_s = \frac{\lambda}{\mu} + \lambda W_q \implies L_s = \rho + L_q$, so $L_s &gt; L_q$. The difference $L_s - L_q = \rho = \lambda/\mu = \bar{c}$ equals the expected number of busy servers.</li></ol>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 9 of the original note, the intermediate step writes $\rho(1-\rho)\frac{d}{d\rho}\!\left(\frac{1}{1-\rho}\right) = \rho(1-\rho)\cdot\frac{\rho}{(1-\rho)^2}$ (extra $\rho$ in numerator) and $\lambda W_s = \frac{1}{\mu} + \lambda W_q$ (missing $\lambda$ in numerator of $\lambda/\mu$); the final results $L_s = \frac{\rho}{1-\rho}$ and $L_s = \rho + L_q$ are exact.</span></p>
+        </section><section id="solved-problems-on-model-1" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.4</span> <span class="sec-title">Solved Problems on Model 1</span><a class="sec-link" href="#solved-problems-on-model-1" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">Problem 1 (Banking Counter).</strong>
+The arrival rate of customers at a banking counter follows a Poisson distribution with a mean of $45/\text{hour}$. The service rate of the counter clerk also follows a Poisson distribution with a mean of $60/\text{hour}$. Find: (a) probability of having zero customers in the system, (b) probability of having $5$ customers, (c) probability of having $10$ customers, and also $L_s, L_q, W_s, W_q$.</p>
+<p><strong>Solution:</strong>
+Here $\lambda = 45/\text{hour}$, $\mu = 60/\text{hour}$, and $\rho = \frac{\lambda}{\mu} = \frac{45}{60} = \frac{3}{4} = 0.75$.</p>
+<ol class="note-list"><li>$P_0 = (1-\rho)\rho^0 = 1 - \frac{3}{4} = \frac{1}{4} = 0.25$.</li><li>$P_5 = (1-\rho)\rho^5 = \frac{1}{4}\left(\frac{3}{4}\right)^5 = \frac{243}{4096} \approx 0.0593$.</li><li>$P_{10} = (1-\rho)\rho^{10} = \frac{1}{4}\left(\frac{3}{4}\right)^{10} \approx 0.0141$.</li></ol>
+<p>$$\begin{aligned}
+  L_s &amp;= \frac{\rho}{1-\rho} = \frac{3/4}{1/4} = 3\text{ customers}, \\
+  L_q &amp;= \frac{\rho^2}{1-\rho} = \frac{9/16}{1/4} = \frac{9}{4} = 2.25\text{ customers}, \\
+  W_s &amp;= \frac{1}{\mu - \lambda} = \frac{1}{60 - 45} = \frac{1}{15}\text{ hour } (= 4\text{ min}), \\
+  W_q &amp;= W_s - \frac{1}{\mu} = \frac{1}{15} - \frac{1}{60} = \frac{3}{60} = \frac{1}{20}\text{ hour } (= 3\text{ min}).
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> In the original note (p. 10), $W_s$ was written as $\frac{1}{60-15} = \frac{1}{15}$ (clerical slip for $\frac{1}{60-45} = \frac{1}{15}$), and the numerical values of $P_5$ and $P_{10}$ were left unevaluated.</span></p>
+<p><strong class="para-h">Problem 2 (Self-Service Store).</strong>
+A self-service store employs one cashier at its counter. On average, $9$ customers arrive every $5$ minutes while the cashier can serve $10$ customers in $5$ minutes. Assuming Poisson arrival rate and exponential service time, find: (a) $L_s$, (b) $L_q$, (c) $W_s$, (d) $W_q$.</p>
+<p><strong>Solution:</strong>
+$\lambda = 9/5$ customers/min, $\mu = 10/5 = 2$ customers/min, $\rho = \lambda/\mu = 9/10 = 0.9$.</p>
+<ol class="note-list"><li>$L_s = \dfrac{\lambda}{\mu - \lambda} = \dfrac{9/5}{1/5} = 9$ customers.</li><li>$L_q = \dfrac{\rho^2}{1-\rho} = \left(\dfrac{9}{10}\right)^2 \times \dfrac{10}{1} = \dfrac{81}{10} = 8.1$ customers.</li><li>$W_s = \dfrac{1}{\mu - \lambda} = 5$ min.</li><li>$W_q = W_s - \dfrac{1}{\mu} = 5 - \dfrac{5}{10} = 4.5$ min.</li></ol>
+<p><strong class="para-h">Problem 3 (One-Window Drive-In Bank).</strong>
+Customers arrive at a one-window drive-in bank according to a Poisson distribution with mean $10/\text{hour}$. Service time per customer is exponential with mean $5$ min. The space in front of the window (including the car being served) can accommodate a maximum of $3$ cars; others wait outside this space. What is the probability that an arriving customer can drive directly to the space in front of the window?</p>
+<p><strong>Solution:</strong>
+$\lambda = 10/60 = 1/6$ car/min, $\mu = 1/5$ car/min, $\rho = \frac{\lambda}{\mu} = \frac{10}{60}\times 5 = \frac{5}{6}$.
+An arriving car can enter the $3$-car space directly if there are $0$, $1$, or $2$ cars in front:
+\[
+  P_0 + P_1 + P_2 = (1-\rho)(1 + \rho + \rho^2) = \frac{1}{6}\left(1 + \frac{5}{6} + \frac{25}{36}\right) = \frac{1}{6}\cdot\frac{91}{36} = \frac{91}{216} \approx 0.4213 \approx 0.42.
+\]</p>
+        </section><section id="model-2-m-m-1-n-text-fifo" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.5</span> <span class="sec-title">Model 2: $(M/M/1):(N/\text{FIFO</span><a class="sec-link" href="#model-2-m-m-1-n-text-fifo" aria-label="Link to this section">#</a></h3>
+          <p>)$ (Finite Capacity)
+<em>(Lecture Date: 10.4.17)</em></p>
+<p>This model has Poisson input, exponential service (Poisson output), a single server, <strong>finite system capacity $N$</strong> (maximum queue length $N-1$), and FIFO discipline. When the number of units in the system reaches $N$, no new arrival can be accommodated (overflow occurs).</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig2.svg" alt="Figure 2 in Operations Research Queuing Theory and 2 3" width="584" height="112" loading="lazy" decoding="async"></figure><p><em>Figure 2: Single-server finite-capacity queuing system $(M/M/1):(N/\text{FIFO})$ (from pp. 13, 21 and Help Sheet).</em></p>
+<p>Here:
+\[
+  \lambda_n = \begin{cases} \lambda, &amp; n = 0, 1, \dots, N-1, \\ 0, &amp; n = N, N+1, \dots, \end{cases}
+  \qquad \mu_n = \mu \quad (n \ge 1).
+\]
+The system of difference equations is:
+$$\begin{aligned}
+  P_0(t+\Delta t) &amp;= P_0(t)(1-\lambda\Delta t) + P_1(t)\mu\Delta t + O(\Delta t)^2, &amp;&amp; n = 0, \\
+  P_n(t+\Delta t) &amp;= P_n(t)[1 - (\lambda+\mu)\Delta t] + P_{n-1}(t)\lambda\Delta t + P_{n+1}(t)\mu\Delta t + O(\Delta t)^2, &amp;&amp; 1 \le n \le N-1, \\
+  P_N(t+\Delta t) &amp;= P_N(t)(1-\mu\Delta t) + P_{N-1}(t)\lambda\Delta t + O(\Delta t)^2, &amp;&amp; n = N.
+\end{aligned}$$
+Taking $\lim_{\Delta t \to 0}$:
+$$\begin{aligned}
+  P_0'(t) &amp;= -\lambda P_0(t) + \mu P_1(t), &amp;&amp; n = 0, \\
+  P_n'(t) &amp;= -(\lambda+\mu)P_n(t) + \lambda P_{n-1}(t) + \mu P_{n+1}(t), &amp;&amp; 1 \le n \le N-1, \\
+  P_N'(t) &amp;= -\mu P_N(t) + \lambda P_{N-1}(t), &amp;&amp; n = N.
+\end{aligned}$$
+In steady state ($P_n(t) \to P_n$, $P_n'(t) = 0$):
+\[
+  \lambda P_0 = \mu P_1, \qquad -(\lambda+\mu)P_n + \lambda P_{n-1} + \mu P_{n+1} = 0, \qquad \mu P_N = \lambda P_{N-1}.
+\]
+Solving recursively gives $P_n = (\lambda/\mu)^n P_0 = \rho^n P_0$ for $n = 0, 1, \dots, N$ (and $P_n = 0$ for $n &gt; N$).</p>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 14, the original note writes $P_2 = (\lambda/\mu)P_0$ (missing the exponent $2$) and $1 - (\lambda/a)^{N+1}$ (typo for $\mu$).</span></p>
+<p>Using $\sum_{n=0}^N P_n = 1$:
+\[
+  P_0(1 + \rho + \rho^2 + \dots + \rho^N) = 1 \implies P_0 = \frac{1-\rho}{1-\rho^{N+1}} \qquad (\rho \ne 1),
+\]
+and therefore:
+\[
+  \boxed{P_n = \rho^n \frac{1-\rho}{1-\rho^{N+1}}, \qquad n = 0, 1, \dots, N, \; \rho \ne 1.}
+\]
+(Note: if $\rho = 1$, then $P_n = \frac{1}{N+1}$ for all $n = 0, 1, \dots, N$.)</p>
+<p><strong class="para-h">Performance Measures.</strong>
+\[
+  L_s = \sum_{k=0}^N k P_k = \rho P_0(1 + 2\rho + \dots + N\rho^{N-1}) = \frac{\rho}{1-\rho} - \frac{(N+1)\rho^{N+1}}{1-\rho^{N+1}} \qquad (\rho \ne 1).
+\]
+Using the effective arrival rate $\lambda_{\text{eff}} = \lambda(1 - P_N)$:
+\[
+  L_q = L_s - (1 - P_0) = L_s - \frac{\lambda_{\text{eff}}}{\mu}, \qquad W_s = \frac{L_s}{\lambda_{\text{eff}}}, \qquad W_q = \frac{L_q}{\lambda_{\text{eff}}} = W_s - \frac{1}{\mu}.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 15, the note writes $L_q = L_s - \rho = \frac{\rho^2}{1-\rho} - \frac{(N+1)\rho^{N+1}}{1-\rho^{N+1}}$ and $W_s = L_s/\lambda$, $W_q = L_q/\lambda$. For finite-capacity $(M/M/1):(N/\text{FIFO})$ queues, the exact server utilization is $1 - P_0 = \lambda_{\text{eff}}/\mu$ (not $\rho$), and Little's law uses $\lambda_{\text{eff}} = \lambda(1-P_N)$.</span></p>
+        </section><section id="solved-problems-on-model-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.6</span> <span class="sec-title">Solved Problems on Model 2</span><a class="sec-link" href="#solved-problems-on-model-2" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">Problem 1 (Trains at a Yard, $N = 4$).</strong>
+If for a period of $2$ hours in a day (8–10 a.m.) trains arrive at a yard every $20$ min, and the service time remains $36$ min, calculate for this period: (a) the probability that the yard is empty, (b) the average queue/system length assuming the line capacity of the yard is limited to $4$ trains only.</p>
+<p><strong>Solution:</strong>
+$N = 4$, $\lambda = \frac{60}{20} = 3\text{ trains/hr}$, $\mu = \frac{60}{36} = \frac{5}{3}\text{ trains/hr}$, $\rho = \frac{\lambda}{\mu} = \frac{36}{20} = 1.8 &gt; 1$.</p>
+<ol class="note-list"><li>$P_0 = \dfrac{1-\rho}{1-\rho^{4+1}} = \dfrac{1-1.8}{1-(1.8)^5} = \dfrac{-0.8}{-17.89568} \approx 0.0447$ (note rounds to $0.04$).</li><li>Average number in the system ($L_s$):
+  \[
+    L_s = P_0\sum_{n=0}^4 n\rho^n = P_0(\rho + 2\rho^2 + 3\rho^3 + 4\rho^4) = P_0(1.8 + 6.48 + 17.496 + 41.9904) = 67.7664\,P_0.
+  \]
+  With exact $P_0 \approx 0.044704$, $L_s \approx 3.03 \approx 3$ trains (and the average waiting line length is $L_q = L_s - (1-P_0) \approx 2.07$ trains).</li></ol>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 16, substituting rounded $P_0 = 0.04$ gives $0.04 \times 67.7664 = 2.7107$; the manuscript writes $2.7$ on the right and $2.9$ (approx. $\approx 3$ trains) on the left.</span></p>
+<p><strong class="para-h">Problem 2 (Railway Marshaling Yard, $N = 9$).</strong>
+In a railway marshaling yard, goods trains arrive at a rate of $30$ trains per day. Assume the inter-arrival time and service time are both exponential, with mean service time $36$ min. Calculate: (a) the probability that the yard is empty, (b) the average queue length assuming the line capacity of the yard is $9$ trains.</p>
+<p><strong>Solution:</strong>
+$N = 9$, $\lambda = \frac{30}{24\times 60} = \frac{1}{48}\text{ train/min}$, $\mu = \frac{1}{36}\text{ train/min}$, $\rho = \frac{\lambda}{\mu} = \frac{36}{48} = \frac{3}{4} = 0.75$.</p>
+<ol class="note-list"><li>$P_0 = \dfrac{1-\rho}{1-\rho^{9+1}} = \dfrac{1 - 3/4}{1 - (3/4)^{10}} = \dfrac{1/4}{1 - 0.05631} \approx 0.2649$ (note writes $0.2625$).</li><li>$L_s = P_0\sum_{n=0}^9 n\rho^n \approx 2.4033\text{ trains}$, and $L_q = L_s - (1 - P_0) \approx 1.6682 \approx 2\text{ trains}$.</li></ol>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 16, the note labels the final value $1.668 \approx 2$ trains as $L_s = P_0\sum_{n=0}^9 n\rho^n$, whereas $1.6682$ is actually $L_q$ (and $L_s \approx 2.4033$).</span></p>
+        </section><section id="model-3-m-m-c-infty-text-fifo" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.7</span> <span class="sec-title">Model 3: $(M/M/c):(\infty/\text{FIFO</span><a class="sec-link" href="#model-3-m-m-c-infty-text-fifo" aria-label="Link to this section">#</a></h3>
+          <p>)$ (Multi-Server Model)
+<em>(Source: p. 17 of <code>Queuing Theory.pdf</code></em>)</p>
+<p>Let $c$ be the number of parallel servers and $\rho = \frac{\lambda}{c\mu}$ ($\rho &lt; 1$ for steady state). The steady-state probabilities are:
+\[
+  P_n = \begin{cases}
+    \dfrac{1}{n!}\left(\dfrac{\lambda}{\mu}\right)^n P_0, &amp; 1 \le n \le c-1, \\[8pt]
+    \dfrac{1}{c!\,c^{n-c}}\left(\dfrac{\lambda}{\mu}\right)^n P_0, &amp; n \ge c,
+  \end{cases}
+\]
+where $P_0 = \left[\sum_{n=0}^{c-1}\frac{(\lambda/\mu)^n}{n!} + \frac{(\lambda/\mu)^c}{c!(1-\rho)}\right]^{-1}$.</p>
+<p>The corrected performance measures are:
+$$\begin{aligned}
+  L_q &amp;= \frac{P_0}{c!}\left(\frac{\lambda}{\mu}\right)^c \frac{\lambda c\mu}{(c\mu - \lambda)^2} = \frac{P_0(\lambda/\mu)^c \rho}{c!(1-\rho)^2}, \\
+  L_s &amp;= L_q + \frac{\lambda}{\mu}, \\
+  W_q &amp;= \frac{L_q}{\lambda}, \qquad W_s = W_q + \frac{1}{\mu}, \\
+  P(n \ge c) &amp;= 1 - \sum_{n=0}^{c-1} P_n.
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 17, the original handwritten note mistakenly labels the $L_q$ formula as $L_s$, then writes $L_q = L_s - \rho = \frac{P_0}{c!}(\frac{\lambda}{\mu})^c\frac{\lambda\mu c}{(\lambda-\mu c)^2} - \frac{\lambda}{\mu c}$ (wrong sign/placement of $\lambda/\mu$ and should be $\lambda/\mu$ rather than $\lambda/(\mu c)$), and writes $P(n\ge c) = 1 - \sum_{c=0}^{n-1} P_c$ (swapped dummy index $c$ and $n$). All formulas above are corrected.</span></p>
+        </section><section id="model-4-m-m-c-n-text-fifo" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.8</span> <span class="sec-title">Model 4: $(M/M/c):(N/\text{FIFO</span><a class="sec-link" href="#model-4-m-m-c-n-text-fifo" aria-label="Link to this section">#</a></h3>
+          <p>)$ ($N &gt; c$)
+<em>(Source: p. 17 of <code>Queuing Theory.pdf</code></em>)</p>
+<p>The state-dependent service rate is:
+\[
+  \mu_n = \begin{cases}
+    n\mu, &amp; n \le c, \\
+    c\mu, &amp; n \ge c.
+  \end{cases}
+\]
+From the steady-state balance equations, the recurrence for $P_{n+1}$ is:
+\[
+  P_{n+1} = \begin{cases}
+    \dfrac{\lambda + n\mu}{(n+1)\mu} P_n - \dfrac{\lambda}{(n+1)\mu} P_{n-1}, &amp; 1 \le n &lt; c, \\[8pt]
+    \dfrac{\lambda + c\mu}{c\mu} P_n - \dfrac{\lambda}{c\mu} P_{n-1}, &amp; c \le n \le N-1.
+  \end{cases}
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> On p. 17, the note omits the factor $\mu$ in the denominators of the first branch and omits $P_n$ in the first term of the second branch; both are restored above.</span></p>
+        </section><section id="inventory-control-management-summary-models-1-4" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.9</span> <span class="sec-title">Inventory Control / Management (Summary Models 1–4)</span><a class="sec-link" href="#inventory-control-management-summary-models-1-4" aria-label="Link to this section">#</a></h3>
+          <p><em>(Source: pp. 18–21 of <code>Queuing Theory.pdf</code></em>, signed “Esita Das”, with page references P-233, P-237, P-242.)</p>
+<p><strong class="para-h">Inventory Model 1: Purchase Model with Instantaneous Replenishment and without Shortages (P-233).</strong>
+<em>Assumptions:</em> (1) Demand rate is uniform; (2) Production/replenishment rate is infinite; (3) No shortages allowed (shortage cost is infinite).</p>
+<p><em>Notation:</em> $D =$ annual demand (units), $C_s =$ ordering cost/order, $C_1 =$ carrying cost/unit/year, $p =$ purchase price/unit, $Q =$ order size.
+$$\begin{aligned}
+  \text{Number of orders/year} &amp;= \frac{D}{Q} = n, &amp; \text{Average inventory} &amp;= \frac{Q}{2}, \\
+  \text{Ordering cost/year} &amp;= \frac{D}{Q}C_s, &amp; \text{Carrying cost/year} &amp;= \frac{Q}{2}C_1, \\
+  \text{Purchase cost/year} &amp;= Dp, &amp; \text{Optimal order size (EOQ): } Q^* &amp;= \sqrt{\frac{2C_s D}{C_1}}.
+\end{aligned}$$
+Total optimal number of orders/year $= D/Q^*$, and time between orders $= Q^*/D$.</p>
+<p><strong class="para-h">Inventory Model 2: Manufacturing Model without Shortages (P-237).</strong>
+<em>Assumptions:</em> (1) Demand rate is uniform; (2) Production rate is finite; (3) Run sizes are constant and a new run starts whenever inventory is zero.</p>
+<p><em>Notation:</em> $r =$ annual demand (units), $k =$ production rate (units/year, $k &gt; r$), $C_s =$ cost per setup, $C_1 =$ carrying cost/unit/year, $p =$ production cost/unit, $t_1 =$ period of production and consumption, $t_2 =$ period of consumption only, $t = t_1 + t_2 =$ cycle time.
+$$\begin{aligned}
+  \text{EBQ: } Q^* &amp;= \sqrt{\frac{2C_s r}{C_1\bigl[1 - (r/k)\bigr]}}, &amp; t_1^* &amp;= \frac{Q^*}{k}, \\
+  t_2^* &amp;= \frac{Q^*[1 - (r/k)]}{r} = \left(\frac{k-r}{r}\right)t_1^*, &amp; t^* &amp;= t_1^* + t_2^* = \frac{Q^*}{r}, \\
+  \text{Setups/year} &amp;= \frac{r}{Q^*}.
+\end{aligned}$$</p>
+<p><strong class="para-h">Inventory Model 3: Purchase Model with Instantaneous Replenishment and with Shortages.</strong>
+<em>Assumptions:</em> (1) Demand rate is uniform; (2) Production rate is infinite; (3) Shortages are allowed; (4) Lead time is zero.</p>
+<p><em>Notation:</em> $D =$ demand/period, $C_1 =$ carrying cost/unit/period, $C_s =$ ordering cost/order, $C_2 =$ shortage cost/unit/period, $Q =$ order size, $Q_1 =$ maximum inventory, $Q_2 =$ maximum stock-out, $t_1 =$ period of positive stock, $t_2 =$ period of shortage, $t = t_1 + t_2 =$ cycle time.
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2C_s D(C_1+C_2)}{C_1 C_2}}, &amp; C_A^* &amp;= \sqrt{\frac{2 D C_s C_1 C_2}{C_1+C_2}} \quad (\text{total annual variable cost}), \\
+  Q_1^* &amp;= \sqrt{\frac{2C_s D C_2}{C_1(C_1+C_2)}}, &amp; Q_2^* &amp;= Q^* - Q_1^*, \\
+  t^* &amp;= \frac{Q^*}{D}, &amp; t_1^* &amp;= \frac{Q_1^*}{D}, \qquad t_2^* = \frac{Q_2^*}{D}, \qquad \text{Orders/period} = \frac{D}{Q^*}.
+\end{aligned}$$</p>
+<p><strong class="para-h">Inventory Model 4: Manufacturing Model with Shortages (P-242).</strong>
+<em>Assumptions:</em> (1) Demand rate $r$ is uniform; (2) Lead time is zero; (3) Production rate is finite ($k$ units per unit time, $k &gt; r$); (4) Shortages are allowed; (5) Each cycle of length $t$ consists of two parts $t_1$ and $t_2$: inventory builds up at constant rate $(k-r)$ during production; no production occurs during depletion (rate $r$); average inventory depends on $Q$, $k$, and $r$.</p>
+<p><em>Notation:</em> $t_{11} =$ period of production and consumption satisfying current demand, $t_{12} =$ period of consumption only, $t_{21} =$ period of shortage, $t_{22} =$ period of production and consumption satisfying backorders.
+$$\begin{aligned}
+  Q^* &amp;= \sqrt{\frac{2C_s(C_1+C_2)}{C_1 C_2}\cdot\frac{kr}{k-r}}, &amp; Q_1^* &amp;= \sqrt{\frac{2C_s C_2}{C_1(C_1+C_2)}\cdot\frac{r(k-r)}{k}}, \\
+  Q_2^* &amp;= \sqrt{\frac{2C_s C_1}{C_2(C_1+C_2)}\cdot\frac{r(k-r)}{k}}, &amp; Q_1^* &amp;= \frac{k-r}{k}Q^* - Q_2^*, \\
+  t^* &amp;= \frac{Q^*}{r}, &amp; t_{11}^* &amp;= \frac{Q_1^*}{k-r}, \quad t_{12}^* = \frac{Q_1^*}{r}, \quad t_{21}^* = \frac{Q_2^*}{r}, \quad t_{22}^* = \frac{Q_2^*}{k-r}, \\
+  C_A^* &amp;= \sqrt{\frac{2C_1 C_2 C_s}{C_1+C_2}}\cdot\sqrt{\frac{r(k-r)}{k}}.
+\end{aligned}$$</p>
+<h4 class="note-h4">Part II: Queuing Theory Help Sheet</h4><p>Source: <code>Queuing Theory_Help.pdf</code> (1 page, dated 04.05.2021; also summarized on p. 21 of <code>Queuing Theory.pdf</code>)</p>
+        </section><section id="model-1-m-m-1-infty-text-fifo-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.10</span> <span class="sec-title">Model 1: $(M/M/1):(\infty/\text{FIFO</span><a class="sec-link" href="#model-1-m-m-1-infty-text-fifo-2" aria-label="Link to this section">#</a></h3>
+          <p>)$ Quick Reference
+Probability of the system having $n$ units at time $t+\Delta t$ is the sum of the four transition events:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+For $n = 0$:
+<span class="lost-math" title="This formula was lost in conversion; the PDF has it">[formula in PDF]</span>
+<strong>Steady State:</strong> $\lim_{t\to\infty} P_n(t) = P_n$, $\lim_{t\to\infty} P_n'(t) = 0$.</p>
+        </section><section id="model-2-m-m-1-n-text-fifo-2" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.11</span> <span class="sec-title">Model 2: $(M/M/1):(N/\text{FIFO</span><a class="sec-link" href="#model-2-m-m-1-n-text-fifo-2" aria-label="Link to this section">#</a></h3>
+          <p>)$ Quick Reference
+This model differs from $(M/M/1):(\infty/FIFO)$ in that there is a limit $N$ on the number in the system (max. queue length $= N-1$). With $\lambda_n = \lambda$ for $n = 0, \dots, N-1$, $\lambda_n = 0$ for $n \ge N$, $\mu_n = \mu$, and $\rho = \lambda/\mu$:
+\[
+  P_n = \begin{cases}
+    \rho^n P_0, &amp; n \le N, \\
+    0, &amp; n &gt; N.
+  \end{cases}
+\]
+(Refer to Figure 2 above for the exact schematic reproduced from the Help Sheet.)</p>
+<h4 class="note-h4">Part III: Nonlinear Programming Problem — Kuhn–Tucker Conditions</h4><p>Source: <code>LNG-2.pdf</code> (11 pages)</p>
+        </section><section id="statement-of-kuhn-tucker-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.12</span> <span class="sec-title">Statement of Kuhn–Tucker Conditions</span><a class="sec-link" href="#statement-of-kuhn-tucker-conditions" aria-label="Link to this section">#</a></h3>
+          <p><strong>Question:</strong> State and explain Kuhn–Tucker conditions for an NLPP.</p>
+<p>Consider the general form of an NLPP with a maximization objective function and all $\le$-type constraints:
+$$\begin{aligned}
+  \text{Maximize } z &amp;= f(x_1, x_2, \dots, x_n) \\
+  \text{subject to } G_i(x_1, x_2, \dots, x_n) &amp;\le b_i, \qquad i = 1, 2, \dots, m, \\
+  x_j &amp;\ge 0, \qquad j = 1, 2, \dots, n.
+\end{aligned}$$
+Defining $g_i = G_i - b_i$, this becomes:
+$$\begin{aligned}
+  \text{Max } z &amp;= f(x_1, x_2, \dots, x_n) \\
+  \text{s.t. } g_i(x_1, x_2, \dots, x_n) &amp;\le 0, \qquad i = 1, \dots, m, \quad x_j \ge 0.
+\end{aligned}$$
+Introducing slack variables $S_i \ge 0$ for the $i$-th constraint gives $m+n$ variables and $m$ constraints:
+\[
+  g_i(x_1, x_2, \dots, x_n) + S_i = 0, \qquad i = 1, \dots, m.
+\]
+Let $\phi_i$ be the Lagrangian multiplier for the $i$-th constraint. The Lagrangian function is:
+\[
+  L\bigl((x_1,\dots,x_n),(\phi_1,\dots,\phi_m),(S_1,\dots,S_m)\bigr) = f(x_1,\dots,x_n) - \sum_{i=1}^m \phi_i\bigl[g_i(x_1,\dots,x_n) + S_i\bigr].
+\]
+(Note: for converting maximization to minimization, $\max z \iff -\min(-z)$.)</p>
+<p><strong class="para-h">Maximization Problem ($\le$ constraints):</strong>
+For a maximization problem with concave objective function and all $\le$-type constraints, the multipliers satisfy $\phi_i \ge 0$. The necessary Kuhn–Tucker conditions are:</p>
+<ol class="note-list"><li>$\phi_i \ge 0$, $\quad i = 1, \dots, m$,</li><li>$\dfrac{\partial L}{\partial x_j} = 0$, $\quad j = 1, \dots, n$ (for interior solutions $x_j &gt; 0$; in general $\partial L/\partial x_j \le 0$ and $x_j\,\partial L/\partial x_j = 0$),</li><li>$\phi_i\, g_i(x_1, \dots, x_n) = 0$, $\quad i = 1, \dots, m$,</li><li>$g_i(x_1, \dots, x_n) \le 0$, $\quad i = 1, \dots, m$.</li></ol>
+<p>These four conditions are <em>necessary</em>; concavity of the objective function (with convex feasible set, i.e. convex $g_i$) provides <em>sufficiency</em>.</p>
+<p><strong class="para-h">Minimization Problem ($\ge$ constraints):</strong>
+For a minimization problem with convex objective function and all $\ge$-type constraints ($g_i \ge 0$), $\phi_i \ge 0$ and the necessary conditions are:</p>
+<ol class="note-list"><li>$\phi_i \ge 0$, $\quad i = 1, \dots, m$,</li><li>$\dfrac{\partial L}{\partial x_j} = 0$, $\quad j = 1, \dots, n$,</li><li>$\phi_i\, g_i(x_1, \dots, x_n) = 0$, $\quad i = 1, \dots, m$,</li><li>$g_i(x_1, \dots, x_n) \ge 0$, $\quad i = 1, \dots, m$.</li></ol>
+        </section><section id="worked-examples-using-kuhn-tucker-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.13</span> <span class="sec-title">Worked Examples Using Kuhn–Tucker Conditions</span><a class="sec-link" href="#worked-examples-using-kuhn-tucker-conditions" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">Problem 1.</strong>
+Solve the NLPP using Kuhn–Tucker conditions:
+\[
+  \max z = 3x_1^2 + 14x_1 x_2 - 8x_2^2 \quad \text{s.t.} \quad 3x_1 + 6x_2 \le 72, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+Rewrite the constraint as $g(x_1,x_2) = 3x_1 + 6x_2 - 72 \le 0$. Construct the Lagrangian:
+\[
+  L = 3x_1^2 + 14x_1 x_2 - 8x_2^2 - \phi(3x_1 + 6x_2 - 72). \tag{1}
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> “Including the slack variable $+S_1$ inside the parentheses is also acceptable.”</span></p>
+<p>The necessary Kuhn–Tucker conditions are:
+\begin{align*}
+  &amp;\text{(a)}\; \phi \ge 0, \tag{2} \\
+  &amp;\text{(b)}\; \frac{\partial L}{\partial x_1} = 0 \implies 6x_1 + 14x_2 = 3\phi, \tag{3} \\
+  &amp;\phantom{\text{(b)}\; } \frac{\partial L}{\partial x_2} = 0 \implies 14x_1 - 16x_2 = 6\phi, \tag{4} \\
+  &amp;\text{(c)}\; \phi(3x_1 + 6x_2 - 72) = 0, \tag{5} \\
+  &amp;\text{(d)}\; 3x_1 + 6x_2 - 72 \le 0. \tag{6}
+\end{align*}
+<strong>Case I ($\phi = 0$):</strong> $6x_1 + 14x_2 = 0$ and $14x_1 - 16x_2 = 0 \implies x_1 = x_2 = 0$. Condition (5) and (6) are satisfied; $z = 0$.</p>
+<p><strong>Case II ($\phi \ne 0$):</strong> Then $3x_1 + 6x_2 - 72 = 0$. Computing $2\times(3) - (4)$:
+\[
+  -2x_1 + 44x_2 = 0 \implies x_1 = 22x_2.
+\]
+Substituting into $3x_1 + 6x_2 = 72$ gives $(66 + 6)x_2 = 72 \implies x_2 = 1$, $x_1 = 22$, and:
+\[
+  z = 3(22)^2 + 14(22)(1) - 8(1)^2 = 1452 + 308 - 8 = 1752.
+\]
+From (3) and (4), $3\phi = 132 + 14 = 146 \implies \phi = 146/3 &gt; 0$, and $6\phi = 308 - 16 = 292 \implies \phi = 146/3 &gt; 0$. Thus $(x_1, x_2) = (22, 1)$ with $\max z = 1752$ is the optimal solution.</p>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 4, the note repeats the final answer as $(22, 1;\, 1732)$ — a clerical slip for $1752$ (correctly computed on p. 3).</span></p>
+<p><strong class="para-h">Problem 2.</strong>
+\[
+  \max z = 8x_1 + 10x_2 - x_1^2 - x_2^2 \quad \text{s.t.} \quad 3x_1 + 2x_2 \le 6, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+The objective function is concave. Let $g(x_1,x_2) = 3x_1 + 2x_2 - 6 \le 0$ and:
+\[
+  L = 8x_1 + 10x_2 - x_1^2 - x_2^2 - \phi(3x_1 + 2x_2 - 6). \tag{1}
+\]
+Kuhn–Tucker conditions:
+\begin{align*}
+  &amp;\text{(1)}\; \phi \ge 0, \\
+  &amp;\text{(2)}\; 8 - 2x_1 - 3\phi = 0, \quad 10 - 2x_2 - 2\phi = 0, \tag{3} \\
+  &amp;\text{(3)}\; \phi(3x_1 + 2x_2 - 6) = 0, \tag{4} \\
+  &amp;\text{(4)}\; 3x_1 + 2x_2 - 6 \le 0. \tag{5}
+\end{align*}
+<strong>Case I ($\phi \ne 0$):</strong> $3x_1 + 2x_2 - 6 = 0$. From (3), $2\times(8 - 2x_1 - 3\phi) - 3\times(10 - 2x_2 - 2\phi) = 0 \implies -4x_1 + 6x_2 = 14$.
+Solving $9x_1 + 6x_2 = 18$ and $-4x_1 + 6x_2 = 14$ gives $13x_1 = 4 \implies x_1 = \frac{4}{13}$, and:
+\[
+  x_2 = \frac{1}{2}\left(6 - \frac{12}{13}\right) = \frac{33}{13}.
+\]
+From (3), $\phi = \frac{1}{3}(8 - \frac{8}{13}) = \frac{32}{13} &gt; 0$ (and $\frac{1}{2}(10 - \frac{66}{13}) = \frac{32}{13} &gt; 0$). Hence:
+\[
+  \max z = 8\left(\frac{4}{13}\right) + 10\left(\frac{33}{13}\right) - \frac{16}{169} - \frac{1089}{169} = \frac{362}{13} - \frac{1105}{169} = \frac{4706 - 1105}{169} = \frac{3601}{169} = \frac{277}{13}.
+\]
+<strong>Case II ($\phi = 0$):</strong> $x_1 = 4$, $x_2 = 5$. Checking (5): $3(4) + 2(5) - 6 = 16 &gt; 0$, infeasible.</p>
+<p>Therefore, the optimal solution is $\left(\frac{4}{13}, \frac{33}{13}\right)$ with $\max z = \frac{277}{13}$.</p>
+<p><strong class="para-h">Problem 3.</strong>
+\[
+  \max z = x_1^2 + x_1 x_2 - 2x_2^2 \quad \text{s.t.} \quad 4x_1 + 2x_2 \le 24, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+Let $L = x_1^2 + x_1 x_2 - 2x_2^2 - \phi(4x_1 + 2x_2 - 24)$. The K–T conditions are:
+\begin{align*}
+  \phi &amp;\ge 0, \\
+  2x_1 + x_2 &amp;= 4\phi, \tag{2} \\
+  x_1 - 4x_2 &amp;= 2\phi, \tag{3} \\
+  \phi(4x_1 + 2x_2 - 24) &amp;= 0, \tag{4} \\
+  4x_1 + 2x_2 - 24 &amp;\le 0. \tag{5}
+\end{align*}
+<strong>Case I ($\phi = 0$):</strong> $2x_1 + x_2 = 0$, $x_1 - 4x_2 = 0 \implies x_1 = x_2 = 0$. Constraint (5) holds ($-24 \le 0$); $z = 0$.</p>
+<p><strong>Case II ($\phi \ne 0$):</strong> $4x_1 + 2x_2 = 24$. Computing $(2) - 2\times(3)$ gives $9x_2 = 0 \implies x_2 = 0$. Then $x_1 = 24/4 = 6$, $\phi = 3 &gt; 0$, and $z = 36$.</p>
+<p>Comparing both cases, the unique optimal solution is $x_1 = 6$, $x_2 = 0$, $\max z = 36$.</p>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 6, the note states “the objective function is concave”; strictly speaking, $f(x_1,x_2) = x_1^2 + x_1 x_2 - 2x_2^2$ has Hessian $\begin{pmatrix} 2 &amp; 1 \\ 1 &amp; -4 \end{pmatrix}$ with determinant $-9 &lt; 0$, so it is indefinite (neither concave nor convex). Also, in Case I, $4\cdot 0 - 2\cdot 0 - 24$ should be $4\cdot 0 + 2\cdot 0 - 24 = -24 \le 0$.</span></p>
+<p><strong class="para-h">Problem 4.</strong>
+\[
+  \max z = x_1^2 + x_1 x_2 - 2x_2^2 \quad \text{s.t.} \quad 4x_1 + 2x_2 \le 24, \quad 5x_1 + 10x_2 \le 30, \quad x_1, x_2 \ge 0.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> “If it is a maximization problem, the constraints must be in $\le 0$ form.”</span></p>
+<p><strong>Solution:</strong>
+Rewrite the constraints as $4x_1 + 2x_2 - 24 \le 0$ and $5x_1 + 10x_2 - 30 \le 0$. Construct:
+\[
+  L = x_1^2 + x_1 x_2 - 2x_2^2 - \phi_1(4x_1 + 2x_2 - 24) - \phi_2(5x_1 + 10x_2 - 30).
+\]
+Kuhn–Tucker conditions:
+\begin{align*}
+  \phi_1 \ge 0, &amp;\quad \phi_2 \ge 0, \\
+  2x_1 + x_2 - 4\phi_1 - 5\phi_2 &amp;= 0, \tag{2} \\
+  x_1 - 4x_2 - 2\phi_1 - 10\phi_2 &amp;= 0, \tag{3} \\
+  \phi_1(4x_1 + 2x_2 - 24) = 0, &amp;\quad \phi_2(5x_1 + 10x_2 - 30) = 0, \tag{4} \\
+  4x_1 + 2x_2 - 24 \le 0, &amp;\quad 5x_1 + 10x_2 - 30 \le 0. \tag{5}
+\end{align*}</p>
+<ul class="note-list"><li><strong>Case I ($\phi_1 = 0, \phi_2 = 0$):</strong> $x_1 = 0, x_2 = 0$. Feasible; $z = 0$.</li><li><strong>Case II ($\phi_1 \ne 0, \phi_2 = 0$):</strong> From (2) and (3), $x_2 = 0$. From (4), $4x_1 = 24 \implies x_1 = 6$. Note $5(6)+10(0) = 30 \le 30$ (feasible). From (2), $\phi_1 = 3 &gt; 0$, and $z = 36$.</li><li><strong>Case III ($\phi_1 = 0, \phi_2 \ne 0$):</strong> From $2\times(2) - (3)$, $3x_1 + 6x_2 = 0 \implies x_1 + 2x_2 = 0$. From (4), $5x_1 + 10x_2 = 30$, contradicting $5(0) = 30$. No solution.</li><li><strong>Case IV ($\phi_1 \ne 0, \phi_2 \ne 0$):</strong> Solving $4x_1 + 2x_2 = 24$ and $5x_1 + 10x_2 = 30$ gives $x_1 = 6, x_2 = 0$. Substituting into (2) and (3) yields $4\phi_1 + 5\phi_2 = 12$ and $2\phi_1 + 10\phi_2 = 6 \implies \phi_1 = 3, \phi_2 = 0$, contradicting $\phi_2 \ne 0$.</li></ul>
+<p>Hence, the optimal solution is $x_1 = 6$, $x_2 = 0$, $\max z = 36$.</p>
+<p><strong class="para-h">Problem 5.</strong>
+\[
+  \max z = 50x_1 + 15x_2 - 6x_1 x_2 - \tfrac{1}{2}x_1^2 - 10x_2^2 \quad \text{s.t.} \quad 4x_1 + x_2 \le 50, \quad x_1 + x_2 \le 40, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+Construct the Lagrangian:
+\[
+  L = 50x_1 + 15x_2 - 6x_1 x_2 - \tfrac{1}{2}x_1^2 - 10x_2^2 - \phi_1(4x_1 + x_2 - 50) - \phi_2(x_1 + x_2 - 40).
+\]
+Kuhn–Tucker conditions:
+\begin{align*}
+  \phi_1 \ge 0, &amp;\quad \phi_2 \ge 0, \tag{2} \\
+  50 - 6x_2 - x_1 - 4\phi_1 - \phi_2 &amp;= 0, \quad 15 - 6x_1 - 20x_2 - \phi_1 - \phi_2 = 0, \tag{3} \\
+  \phi_1(4x_1 + x_2 - 50) = 0, &amp;\quad \phi_2(x_1 + x_2 - 40) = 0. \tag{4}
+\end{align*}</p>
+<ul class="note-list"><li><strong>Case 1 ($\phi_1 = 0, \phi_2 = 0$):</strong> Solving $x_1 + 6x_2 = 50$ and $6x_1 + 20x_2 = 15$ gives $x_2 = \frac{285}{16}$ and $x_1 = 50 - \frac{6\times 285}{16} = -\frac{455}{8} &lt; 0$. No feasible solution.</li><li><strong>Case 2 ($\phi_1 \ne 0, \phi_2 = 0$):</strong> From (4), $4x_1 + x_2 = 50$. Eliminating $\phi_1$ in (3) yields $23x_1 + 74x_2 - 10 = 0$. Solving gives $x_1 = \frac{3690}{273} \approx 13.52$ and $x_2 = 50 - \frac{4\times 3690}{273} \approx -4.07 &lt; 0$. No feasible solution.</li><li><strong>Case 3 ($\phi_1 = 0, \phi_2 \ne 0$):</strong> Subtracting equations in (3) gives $35 + 5x_1 + 14x_2 = 0$. Combined with $x_1 + x_2 = 40$ gives $-9x_2 - 165 = 0 \implies x_2 = -\frac{165}{9} &lt; 0$. No feasible solution.</li><li><strong>Case 4 ($\phi_1 \ne 0, \phi_2 \ne 0$):</strong> Solving $4x_1 + x_2 = 50$ and $x_1 + x_2 = 40$ gives $x_1 = \frac{10}{3}$, $x_2 = \frac{110}{3}$. Substituting into (3) gives $4\phi_1 + \phi_2 = 50 - \frac{660}{3} - \frac{10}{3} &lt; 0$ and $\phi_1 + \phi_2 = 15 - 20 - \frac{2200}{3} &lt; 0$, contradicting $\phi_1, \phi_2 \ge 0$. No solution.</li></ul>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 10 (Case 2), the margin calculation writes $x_2 = 50 - \frac{4\times 2690}{273}$ (typo for $3690$). In Case 4 (p. 11), the note correctly concludes $\phi_1 + \phi_2 &lt; 0$ is inconsistent. Note also that the full K–T conditions with $x_j \ge 0$ allow boundary optima ($x_j = 0$, $\partial L/\partial x_j \le 0$), which would yield the boundary optimum $(0, 0)$ if checked (since the objective decreases along the axes after $x_1=50$ is infeasible? Actually $z(12.5,0) = 625 - 78.125 = 546.875$, where $x_2 = 0$ is active!). The notes only checked interior stationarity $\partial L/\partial x_j = 0$.</span></p>
+<h4 class="note-h4">Part IV: Nonlinear Programming — Graphical Method</h4><p>Source: <code>LNG-3.pdf</code> (8 pages)</p>
+        </section><section id="introduction-and-basic-curves" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.14</span> <span class="sec-title">Introduction and Basic Curves</span><a class="sec-link" href="#introduction-and-basic-curves" aria-label="Link to this section">#</a></h3>
+          <p>The optimal solution of a linear programming problem (LPP) is obtained at one of the extreme points of the feasible solution space. However, in the case of a nonlinear programming problem (NLPP), the optimal solution <em>may not</em> be obtained at an extreme point of its feasible region.</p>
+<p>The three reference curves sketched in the margin of page 1 are:</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig3.svg" alt="Figure 3 in Operations Research Queuing Theory and 2 3" width="486" height="137" loading="lazy" decoding="async"></figure><p><em>Figure 3: Reference nonlinear constraint curves sketched in LNG-3, p. 1.</em></p>
+        </section><section id="solved-graphical-nlpp-examples" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.15</span> <span class="sec-title">Solved Graphical NLPP Examples</span><a class="sec-link" href="#solved-graphical-nlpp-examples" aria-label="Link to this section">#</a></h3>
+          <p><strong class="para-h">Problem 1 (Circle and Rectangular Hyperbola).</strong>
+Solve graphically:
+\[
+  \max z = 2x_1 + 3x_2 \quad \text{s.t.} \quad x_1^2 + x_2^2 \le 20, \quad x_1 x_2 \le 8, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+Solving the boundary equations $x_1^2 + x_2^2 = 20$ and $x_1 x_2 = 8$ ($x_1 = 8/x_2$):
+\[
+  \frac{64}{x_2^2} + x_2^2 = 20 \implies x_2^4 - 20x_2^2 + 64 = 0 \implies (x_2^2 - 16)(x_2^2 - 4) = 0.
+\]
+For $x_2 \ge 0$, $x_2 = 4$ or $x_2 = 2$, yielding intersection points $B(4, 2)$ and $C(2, 4)$.</p>
+<p>The constraint $x_1^2 + x_2^2 = 20$ is a circle centered at $(0,0)$ with radius $2\sqrt{5} \approx 4.47$, and $x_1 x_2 = 8$ is a rectangular hyperbola asymptotic to the axes. The shaded feasible region $OABPCDO$ is non-convex.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig4.svg" alt="Figure 4 in Operations Research Queuing Theory and 2 3" width="389" height="311" loading="lazy" decoding="async"></figure><p><em>Figure 4: Graphical solution of Problem 1 (LNG-3, p. 1).</em></p>
+<p>Using the iso-profit line approach $2x_1 + 3x_2 = k$ (starting from $k = \operatorname{lcm}(2,3) = 6$), the parallel line with $k = 16$ touches the extreme boundary point $C(2,4)$ of the feasible region. Hence the optimal solution is:
+\[
+  x_1 = 2, \qquad x_2 = 4, \qquad \max z = 16.
+\]</p>
+<p><strong class="para-h">Alternative Verification by Calculus (LNG-3, p. 3).</strong></p>
+<ul class="note-list"><li>Along the hyperbola $x_2 = 8/x_1$:
+  \[
+    z = 2x_1 + \frac{24}{x_1}, \qquad \frac{dz}{dx_1} = 2 - \frac{24}{x_1^2} = 0 \implies x_1 = \pm 2\sqrt{3}, \qquad \frac{d^2 z}{dx_1^2} = \frac{48}{x_1^3}.
+  \]
+  At $x_1 = 2\sqrt{3}$: $d^2 z/dx_1^2 &gt; 0$, giving a <em>minimum</em> $z = 8\sqrt{3} \approx 13.86 &lt; 16$ (and $x_1 = -2\sqrt{3}$ violates $x_1 \ge 0$).</li><li>Along the circle $x_1 = \sqrt{20 - x_2^2}$:
+  \[
+    z = 2\sqrt{20 - x_2^2} + 3x_2, \qquad \frac{dz}{dx_2} = \frac{-2x_2}{\sqrt{20-x_2^2}} + 3 = 0 \implies x_2 = \sqrt{\frac{180}{13}} \approx 3.72,
+  \]
+  with $d^2 z/dx_2^2 &lt; 0$ (maximum $z = 2\sqrt{20 - 180/13} + 3\sqrt{180/13} \approx 16.12$). However, at this point $x_1 x_2 \approx 9.23 \not\le 8$, so it is infeasible! Thus $C(2,4)$ remains optimal.</li></ul>
+<p><strong class="para-h">Problem 2 (Quadratic Objective, Linear Constraints).</strong>
+\[
+  \max z = 8x_1 - x_1^2 + 8x_2 - x_2^2 \quad \text{s.t.} \quad x_1 + x_2 \le 12, \quad x_1 - x_2 \ge 4, \quad x_1, x_2 \ge 0.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> “If $z$ represents a circle, we must check both the tangent points and the boundary intersections/solutions of the constraints.”</span></p>
+<p><strong>Solution:</strong>
+Completing the square, the objective function represents concentric circles centered at $(4,4)$:
+\[
+  (x_1 - 4)^2 + (x_2 - 4)^2 = (4\sqrt{2})^2 - z.
+\]
+Maximizing $z$ is equivalent to minimizing the radius of the circle intersecting the feasible triangle $ABC$, with vertices $A(4,0)$, $B(8,4)$, and $C(12,0)$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig5.svg" alt="Figure 5 in Operations Research Queuing Theory and 2 3" width="347" height="322" loading="lazy" decoding="async"></figure><p><em>Figure 5: Feasible region $ABC$ and concentric objective circles centered at $(4,4)$ (LNG-3, p. 4).</em></p>
+<p>Differentiating $z = 8x_1 - x_1^2 + 8x_2 - x_2^2$ with $dz = 0$ gives the tangent slope:
+\[
+  (8 - 2x_1)\,dx_1 + (8 - 2x_2)\,dx_2 = 0 \implies \frac{dx_2}{dx_1} = \frac{x_1 - 4}{4 - x_2}.
+\]</p>
+<ul class="note-list"><li>For $x_1 + x_2 = 12$ (slope $-1$): $\frac{x_1-4}{4-x_2} = -1 \implies x_1 = x_2 \implies (6,6)$. This fails $x_1 - x_2 \ge 4$ ($6 - 6 = 0 \not\ge 4$), so it is infeasible.</li><li>For $x_1 - x_2 = 4$ (slope $+1$): $\frac{x_1-4}{4-x_2} = 1 \implies x_1 + x_2 = 8$. Solving with $x_1 - x_2 = 4$ gives $(6,2)$, which satisfies both constraints.</li></ul>
+<p>Hence the optimal solution is $x_1 = 6$, $x_2 = 2$, and $\max z = 8(6) - 36 + 8(2) - 4 = 24$.</p>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 4, the note writes $\frac{dz}{dx_1} = 8 + 2x_1$ (sign slip crossed out in margin) before writing the correct $dz = (8-2x_1)\,dx_1 + (8-2x_2)\,dx_2 = 0$. On p. 5, the infeasibility check for $(6,6)$ writes $6-0 \not\ge 4$ (typo for $6-6 \not\ge 4$).</span></p>
+<p><strong class="para-h">Problem 3 (Minimum Distance to a Parabolic Region).</strong>
+\[
+  \min z = (x_1 - 3)^2 + (x_2 - 2)^2 \quad \text{s.t.} \quad x_1^2 - x_2 - 3 \le 0, \quad x_2 - 1 \le 0, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+The parabola $x_1^2 = x_2 + 3 = 4\cdot\frac{1}{4}(x_2 - (-3))$ has vertex $(0,-3)$ and focus $(0, -\frac{11}{4})$. The objective contours $(x_1 - 3)^2 + (x_2 - 2)^2 = c$ are concentric circles centered at $(3,2)$ of radius $\sqrt{c}$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig6.svg" alt="Figure 6 in Operations Research Queuing Theory and 2 3" width="258" height="242" loading="lazy" decoding="async"></figure><p><em>Figure 6: Parabolic feasible region and concentric objective circles centered at $(3,2)$ (LNG-3, p. 6).</em></p>
+<p>Evaluating at corner/boundary points:</p>
+<ul class="note-list"><li>At $(0,0)$: $z = 9 + 4 = 13$.</li><li>At $(0,1)$: $z = 9 + 1 = 10$.</li><li>At $(\sqrt{3}, 0)$: $z = (\sqrt{3}-3)^2 + 4 \approx 5.61$.</li><li>At $(2,1)$: $z = (2-3)^2 + (1-2)^2 = 1 + 1 = 2$.</li></ul>
+<p>The smallest circle intersecting the feasible region has $c = 2$ and touches at $(2,1)$. Thus the optimal solution is $(2,1)$ with $\min z = 2$.</p>
+<p><strong class="para-h">Problem 4 (Linear Objective, Circle and Line Constraints).</strong>
+\[
+  \max z = x_1 + 2x_2 \quad \text{s.t.} \quad x_1^2 + x_2^2 \le 1, \quad 2x_1 + x_2 \le 2, \quad x_1, x_2 \ge 0.
+\]
+<strong>Solution:</strong>
+Intersecting $x_1^2 + x_2^2 = 1$ with $x_2 = 2 - 2x_1$:
+\[
+  x_1^2 + (2-2x_1)^2 = 1 \implies 5x_1^2 - 8x_1 + 3 = 0 \implies (5x_1 - 3)(x_1 - 1) = 0.
+\]
+Thus $x_1 = 1, x_2 = 0$ and $x_1 = \frac{3}{5}, x_2 = \frac{4}{5}$.</p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-queuing-theory-and-lng-2-3-mmc42-msc-sem-iv_fig7.svg" alt="Figure 7 in Operations Research Queuing Theory and 2 3" width="274" height="259" loading="lazy" decoding="async"></figure><p><em>Figure 7: Graphical solution of Problem 4 showing interior arc optimum at $(1/\sqrt{5}, 2/\sqrt{5})$ (LNG-3, p. 7).</em></p>
+<p>Along the circular boundary $x_1 = \sqrt{1 - x_2^2}$:
+\[
+  z = \sqrt{1-x_2^2} + 2x_2, \qquad \frac{dz}{dx_2} = \frac{-x_2}{\sqrt{1-x_2^2}} + 2 = 0 \implies 4(1-x_2^2) = x_2^2 \implies x_2 = \frac{2}{\sqrt{5}}.
+\]
+Then $x_1 = \frac{1}{\sqrt{5}}$, and $\left.\frac{d^2 z}{dx_2^2}\right|_{x_2 = 2/\sqrt{5}} = -5\sqrt{5} &lt; 0$. Checking the second constraint:
+\[
+  2x_1 + x_2 = \frac{2}{\sqrt{5}} + \frac{2}{\sqrt{5}} = \frac{4}{\sqrt{5}} \approx 1.789 \le 2 \quad (\text{feasible}).
+\]
+At this point, $z = \frac{1}{\sqrt{5}} + \frac{4}{\sqrt{5}} = \sqrt{5} \approx 2.236$.</p>
+<p>Comparing boundary points:</p>
+<ul class="note-list"><li>Along $2x_1 + x_2 = 2$: $z = 4 - 3x_1$, $dz/dx_1 = -3$ (no interior stationary point).</li><li>At $\left(\frac{3}{5}, \frac{4}{5}\right)$: $z = \frac{3}{5} + \frac{8}{5} = \frac{11}{5} = 2.2$.</li><li>At $(1,0)$: $z = 1$.</li></ul>
+<p>Hence, the required optimal solution is $\left(\frac{1}{\sqrt{5}}, \frac{2}{\sqrt{5}}\right)$ with $\max z = \sqrt{5} \approx 2.236$.</p>
+<p><span class="ednote"><span class="ednote-lbl">Note:</span> On p. 8, the note writes $z(\frac{3}{5},\frac{4}{5}) = \frac{3}{\sqrt{5}} + \frac{8}{\sqrt{5}} = \frac{11}{5} = 2.2$ (denominators should be $5$, not $\sqrt{5}$).</span></p>
+        </section>

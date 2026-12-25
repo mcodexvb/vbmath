@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>PDE Neumann Problem · M.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="PDE Neumann Problem: typed problems for Visva-Bharati M.Sc. · Semester I, with maths and figures. Covers PDE Neumann Problem MMC15.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/pde-neumann-problem-mmc15-msc-sem-i/">
+<meta property="og:title" content="PDE Neumann Problem · M.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="PDE Neumann Problem: typed problems for Visva-Bharati M.Sc. · Semester I, with maths and figures. Covers PDE Neumann Problem MMC15.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/pde-neumann-problem-mmc15-msc-sem-i/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDE Neumann Problem · M.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "PDE Neumann Problem", "url": "https://vbmath.pages.dev/notes/pde-neumann-problem-mmc15-msc-sem-i/", "learningResourceType": "Lecture notes", "educationalLevel": "Postgraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Differential equations", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="pde-neumann-problem-mmc15-msc-sem-i">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=MSc&amp;sem=1">M.Sc. · Semester I</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(1)</span></summary><ol><li class="toc-l2"><a href="#notes"><span class="toc-num">1</span><span>PDE Neumann Problem MMC15</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">M.Sc. · Semester I · Differential equations</div>
+<h1>PDE Neumann Problem</h1>
+<p class="note-meta">Problems · 1 section · 1 figure · about 6 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1N6PMgkt5otww8aFXQamH-BOlMOnYWUl-/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=7#nep.mjma19.u2">MJMA19 (Unit II) · Advanced Partial Differential Equations</a><a class="chip" href="/syllabus/?prog=MSc&amp;sem=1#msc.mmc15">MMC15 · Partial Differential Equations</a></div></div>
+</header>
+<div class="note-body">
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">PDE Neumann Problem MMC15</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p>The Neumann Problem for a Rectangle<br>
+   Visva-Bharati University $\cdot$ M.Sc. Semester I $\cdot$ Partial Differential Equations (MMC 15)<br>
+  <em>Faithful LaTeX transcription of handwritten lecture notes (<code>NEUMANN PROBLEM.pdf</code></em>, pages P-1 to P-3)</p>
+<p>
+ height 1pt
+</p>
+<p> Problem Statement <span class="src-page" title="Page in the handwritten or printed original">p. P-1</span></p>
+<p>Solve the two-dimensional Laplace equation on the rectangle $0 \le x \le a,\; 0 \le y \le b$:
+  \[
+    \nabla^2 u = 0, \qquad 0 \le x \le a, \quad 0 \le y \le b,
+  \]
+  subject to the Neumann boundary conditions (BC's):
+  $$\begin{aligned}
+    u_x(0,y) &amp;= 0 = u_x(a,y), \\
+    u_y(x,0) &amp;= 0, \qquad u_y(x,b) = f(x).
+  \end{aligned}$$
+   
+   <strong>Note:</strong> <em>“Solve it.”</em> <span class="ed-fix" title="Corrected in transcription">Margin note written in green ink.</span></p>
+<figure class="note-fig"><img src="/notes/svg/pde-neumann-problem-mmc15-msc-sem-i_fig1.svg" alt="Figure 1 in PDE Neumann Problem" width="269" height="172" loading="lazy" decoding="async"></figure><p> 
+ Solution</p>
+<p> 
+The governing equation is
+\[
+  \nabla^2 u = 0,
+\]
+or,
+$$
+  u_{xx} + u_{yy} = 0. $$
+Assume the solution in the form <span class="ed-fix" title="Corrected in transcription">Original writes “form form” by clerical duplication.</span>
+$$
+  u(x,y) = X(x)Y(y).
+$$
+Substituting (2) in (1), we have
+\[
+  \frac{X''}{X} = -\frac{Y''}{Y} = K \qquad (\text{separation constant}).
+\]</p>
+<p> 
+ Case–I: $K$ is positive</p>
+<p> 
+Take $K = p^2$, where $p$ is a real number <span class="ed-fix" title="Corrected in transcription">Strictly $p \neq 0$, as $p=0$ is treated in Case–II.</span>
+Then we have
+\[
+  X'' - p^2 X = 0 \qquad \text{and} \qquad Y'' + p^2 Y = 0.
+\]
+<span class="ed-fix" title="Corrected in transcription">A faint stray minus sign precedes $Y''$ in the handwritten scan; corrected to $Y'' + p^2 Y = 0$.</span></p>
+<p> 
+By solving, we get
+\[
+  X = c_1 e^{px} + c_2 e^{-px} \qquad \text{and} \qquad Y = c_3 \cos py + c_4 \sin py,
+\]
+where $c_1, c_2, c_3$, and $c_4$ are arbitrary constants.
+\[
+  \therefore \quad u(x,y) = \bigl(c_1 e^{px} + c_2 e^{-px}\bigr)\bigl(c_3 \cos py + c_4 \sin py\bigr).
+\]
+Now, differentiating with respect to $x$,
+$$
+  u_x(x,y) = p\bigl(c_1 e^{px} - c_2 e^{-px}\bigr)\bigl(c_3 \cos py + c_4 \sin py\bigr).
+$$
+Applying $u_x(0,y) = 0$:
+$$\begin{aligned}
+  u_x(0,y) = 0 &amp;\implies 0 = p(c_1 - c_2)(c_3 \cos py + c_4 \sin py) \\
+               &amp;\implies \text{either } c_1 - c_2 = 0 \quad \text{or} \quad c_3 \cos py + c_4 \sin py = 0.
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">Original omits the nonzero factor $p$ when evaluating $u_x(0,y)=0$ and $u_x(a,y)=0$; since $p \neq 0$, dividing by $p$ yields the same condition.</span>
+But $c_3 \cos py + c_4 \sin py \neq 0$ (for a non-trivial solution). Therefore,
+$$
+  c_1 - c_2 = 0.
+$$
+Again, applying $u_x(a,y) = 0$:
+$$\begin{aligned}
+  u_x(a,y) = 0 &amp;\implies 0 = p\bigl(c_1 e^{pa} - c_2 e^{-pa}\bigr)(c_3 \cos py + c_4 \sin py) \\
+               &amp;\implies \text{either } c_1 e^{pa} - c_2 e^{-pa} = 0 \quad \text{or} \quad c_3 \cos py + c_4 \sin py = 0.
+\end{aligned}$$
+But $c_3 \cos py + c_4 \sin py \neq 0$, so
+$$
+  c_1 e^{pa} - c_2 e^{-pa} = 0.
+$$
+From (4) and (5), we get $c_1 = 0 = c_2$ <span class="ed-fix" title="Corrected in transcription">Since $c_1 = c_2$ gives $c_1(e^{pa} - e^{-pa}) = 0$, and $e^{pa} - e^{-pa} = 2\sinh(pa) \neq 0$ for $p \neq 0,\, a &gt; 0$.</span>
+Hence only the trivial solution $u(x,y) = 0$ is possible.</p>
+<p> 
+ Case–II: $K = 0$ <span class="src-page" title="Page in the handwritten or printed original">p. P-2</span></p>
+<p> 
+ 
+Then we get
+\[
+  X'' = 0 \qquad \text{and} \qquad Y'' = 0.
+\]
+By solving,
+\[
+  X = c_5 x + c_6 \qquad \text{and} \qquad Y = c_7 y + c_8,
+\]
+where $c_5, c_6, c_7$, and $c_8$ are arbitrary constants. <span class="ed-fix" title="Corrected in transcription">The right margin of P-2 slightly clips “$c_8$” and “constants”.</span></p>
+<p> 
+Therefore,
+\[
+  u(x,y) = (c_5 x + c_6)(c_7 y + c_8).
+\]
+Hence
+\[
+  u_x(x,y) = c_5(c_7 y + c_8) \qquad \text{and} \qquad u_y(x,y) = c_7(c_5 x + c_6).
+\]
+Now,
+$$\begin{aligned}
+  u_x(0,y) = 0 &amp;\implies c_5(c_7 y + c_8) = 0 \\
+               &amp;\implies \text{either } c_5 = 0 \quad \text{or} \quad c_7 y + c_8 = 0.
+\end{aligned}$$
+But $c_7 y + c_8 \neq 0$, so $c_5 = 0$.</p>
+<p> 
+And,
+$$\begin{aligned}
+  u_y(x,0) = 0 &amp;\implies c_7(c_5 x + c_6) = 0 \\
+               &amp;\implies \text{either } c_7 = 0 \quad \text{or} \quad c_5 x + c_6 = 0.
+\end{aligned}$$
+But $c_5 x + c_6 \neq 0$, so $c_7 = 0$.</p>
+<p> 
+Hence
+\[
+  u(x,y) = c_6 c_8.
+\]
+<span class="ed-fix" title="Corrected in transcription">With $c_5 = c_7 = 0$, the remaining homogeneous condition $u_x(a,y)=0$ is automatically satisfied.</span></p>
+<p> 
+ Case–III: $K$ is negative</p>
+<p> 
+Take $K = -p^2$, where $p$ is a real number <span class="ed-fix" title="Corrected in transcription">Strictly $p \neq 0$, as $p=0$ is covered in Case–II.</span>
+Then we have
+\[
+  X'' + p^2 X = 0 \qquad \text{and} \qquad Y'' - p^2 Y = 0.
+\]
+By solving, we get
+\[
+  X = c_9 \cos px + c_{10} \sin px \qquad \text{and} \qquad Y = c_{11} e^{py} + c_{12} e^{-py}.
+\]
+Therefore,
+\[
+  u(x,y) = (c_9 \cos px + c_{10} \sin px)\bigl(c_{11} e^{py} + c_{12} e^{-py}\bigr).
+\]
+Hence
+$$\begin{aligned}
+  u_x(x,y) &amp;= p(-c_9 \sin px + c_{10} \cos px)\bigl(c_{11} e^{py} + c_{12} e^{-py}\bigr), \\
+  u_y(x,y) &amp;= p(c_9 \cos px + c_{10} \sin px)\bigl(c_{11} e^{py} - c_{12} e^{-py}\bigr).
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+  u_x(0,y) = 0 &amp;\implies 0 = p \cdot c_{10}\bigl(c_{11} e^{py} + c_{12} e^{-py}\bigr) \\
+               &amp;\implies c_{10} = 0.
+\end{aligned}$$
+<span class="ed-fix" title="Corrected in transcription">Since $p \neq 0$ and $c_{11} e^{py} + c_{12} e^{-py} \not\equiv 0$ for a non-trivial solution.</span></p>
+<p> 
+  And, <span class="src-page" title="Page in the handwritten or printed original">p. P-3</span>
+\[
+  u_x(a,y) = 0 \implies 0 = -c_9 p \sin pa\,\bigl(c_{11} e^{py} + c_{12} e^{-py}\bigr).
+\]
+<span class="ed-fix" title="Corrected in transcription">In the handwritten scan, the exponents were corrected in place from $x$ to $y$.</span></p>
+<p> 
+For a non-trivial solution, $c_9 \neq 0$. Therefore,
+\[
+  \sin pa = 0 = \sin n\pi, \qquad n \text{ is an integer},
+\]
+or,
+\[
+  p = \frac{n\pi}{a} \qquad (n = 0, 1, 2, 3, \ldots).
+\]
+<span class="ed-fix" title="Corrected in transcription">Negative integers yield the same linearly independent modes $\cos(n\pi x/a)$ since cosine is even. The value $n=0$ recovers the constant $K=0$ solution from Case–II.</span></p>
+<p> 
+The non-trivial solution is given by
+\[
+  u(x,y) = \cos\!\left(\frac{n\pi x}{a}\right)\!\left(A e^{\frac{n\pi y}{a}} + B e^{-\frac{n\pi y}{a}}\right),
+\]
+<span class="ed-fix" title="Corrected in transcription">where $A = c_9 c_{11}$ and $B = c_9 c_{12}$.</span></p>
+<p> 
+Now, applying $u_y(x,0) = 0$:
+$$\begin{aligned}
+  u_y(x,0) = 0 &amp;\implies 0 = \cos\!\left(\frac{n\pi x}{a}\right)\!\left[(A - B)\frac{n\pi}{a}\right] \\
+               &amp;\implies B = A \qquad (\text{for } n \ge 1).
+\end{aligned}$$
+Therefore,
+$$\begin{aligned}
+  u(x,y) &amp;= A \cos\!\left(\frac{n\pi x}{a}\right)\!\left(e^{\frac{n\pi y}{a}} + e^{-\frac{n\pi y}{a}}\right) \\
+         &amp;= 2A \cos\!\left(\frac{n\pi x}{a}\right)\cosh\!\left(\frac{n\pi y}{a}\right).
+\end{aligned}$$
+Using the superposition principle and defining $2A = A_n$, we get
+\[
+  u(x,y) = \sum_{n=0}^{\infty} A_n \cos\!\left(\frac{n\pi x}{a}\right)\cosh\!\left(\frac{n\pi y}{a}\right).
+\]
+Finally, using $u_y(x,b) = f(x)$,
+\[
+  \implies f(x) = \sum_{n=0}^{\infty} A_n \cos\!\left(\frac{n\pi x}{a}\right)\frac{n\pi}{a}\sinh\!\left(\frac{n\pi b}{a}\right),
+\]
+which is the half-range Fourier cosine series <span class="ed-fix" title="Corrected in transcription">For $n=0$, the coefficient $\frac{n\pi}{a}\sinh\!\left(\frac{n\pi b}{a}\right) = 0$, so the $n=0$ term drops out of $f(x)$ and the sum effectively runs over $n \ge 1$.</span>. Therefore,
+\[
+  A_n \frac{n\pi}{a}\sinh\!\left(\frac{n\pi b}{a}\right) = \frac{2}{a}\int_0^a f(x)\cos\!\left(\frac{n\pi x}{a}\right)dx \qquad (n \ge 1).
+\]
+Hence, the required solution is <span class="ed-fix" title="Corrected in transcription">Original writes “recovered” for “required”.</span>
+\[
+  \boxed{u(x,y) = A_0 + \sum_{n=1}^{\infty} A_n \cos\!\left(\frac{n\pi x}{a}\right)\cosh\!\left(\frac{n\pi y}{a}\right),}
+\]
+where
+\[
+  A_n \frac{n\pi}{a}\sinh\!\left(\frac{n\pi b}{a}\right) = \frac{2}{a}\int_0^a f(x)\cos\!\left(\frac{n\pi x}{a}\right)dx \qquad (n \ge 1),
+\]
+and
+\[
+  A_0 = c_6 c_8 \qquad \text{\textcolor{accentred}{\textbf{(k = 0 case)}}}.
+\]</p>
+<p>
+ 
+  
+    
+    Editorial &amp; Mathematical Remarks </p>
+<ol class="note-list"><li><strong>Compatibility (Solvability) Condition:</strong> Integrating $\nabla^2 u = 0$ over $[0,a]\times[0,b]$ and applying Green's theorem (or equating the $n=0$ term of the half-range cosine series for $f(x)$) requires
+      \[
+        \int_0^a f(x)\,dx = 0.
+      \]
+      If this condition fails, no classical solution to the Neumann problem exists.</li><li><strong>Non-Uniqueness:</strong> The constant term $A_0 = c_6 c_8$ is arbitrary because only derivatives of $u$ are prescribed on the boundary. Thus the solution is unique up to an additive constant.</li><li><strong>Summary of Clerical Fixes:</strong>
+      
+
+<ul class="note-list"><li>P-1: Removed duplicate word “form form”; removed stray minus sign before $Y''$ in $Y'' + p^2 Y = 0$; restored the nonzero factor $p$ in the intermediate evaluations of $u_x(0,y)=0$ and $u_x(a,y)=0$.</li><li>P-2: Restored right-margin-clipped “$c_8$” and “constants” in Case–II; clarified $p \neq 0$ in Cases I and III.</li><li>P-3: Confirmed the handwritten in-place correction of exponents from $x$ to $y$ in $u_x(a,y)=0$; explicitly noted $n \ge 1$ for the Fourier cosine coefficient formula and that “recovered solution” in the original denotes the “required solution”.</li></ul></li><li><strong>Non-English Margin Notes:</strong> None appear in the 3-page scanned PDF.</li></ol>
+
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

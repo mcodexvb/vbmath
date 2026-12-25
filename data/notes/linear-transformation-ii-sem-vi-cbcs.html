@@ -1,0 +1,1337 @@
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Linear Transformation II</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p> Linear Transformation (II)<br>
+   Visva-Bharati University, B.Sc. Semester-VI (CBCS) — Linear Algebra<br>
+   Faithful Transcription of Handwritten Lecture Notes (Pages 1–51)</p>
+
+<p> <u><strong>Theorem:</strong></u> Let $V$ be an $n$-dimensional vector space over the field $F$. Then $V \cong F^n$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $\{v_1, v_2, \dots, v_n\}$ be a basis of $V$.</p>
+<p>Then any $v \in V$ can be expressed uniquely as
+\[
+  v = c_1 v_1 + c_2 v_2 + \dots + c_n v_n, \quad c_i \in F.
+\]</p>
+<p>Define $T : V \to F^n$ by
+\[
+  T(v) = T(c_1 v_1 + \dots + c_n v_n) = (c_1, c_2, \dots, c_n).
+\]</p>
+<p>To check that $T$ is indeed a linear transformation, let $c \in F$ &amp; $\alpha, \beta \in V$.</p>
+<p>Now,
+$$\begin{aligned}
+  \alpha &amp;= x_1 v_1 + x_2 v_2 + \dots + x_n v_n \,;\; x_i \in F \\
+  \text{\&amp;}\quad \beta &amp;= y_1 v_1 + y_2 v_2 + \dots + y_n v_n \,;\; b_i \in F \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $b_i \in F$; should be $y_i \in F$.]</span></p>
+<p>Therefore,
+$$\begin{aligned}
+  T(c\alpha + \beta) &amp;= T\!\left(c \sum_{i=1}^{n} x_i v_i + \sum_{i=1}^{n} y_i v_i\right) \\
+  &amp;= T\!\left(\sum_{i=1}^{n} (c x_i) v_i + \sum_{i=1}^{n} y_i v_i\right) \\
+  &amp;= T\!\left(\sum_{i=1}^{n} (c x_i + y_i) v_i\right) \\
+  &amp;= (c x_1 + y_1,\; c x_2 + y_2,\; \dots,\; c x_n + y_n) \\
+  &amp;= (c x_1, c x_2, \dots, c x_n) + (y_1, y_2, \dots, y_n) \\
+  &amp;= c(x_1, x_2, \dots, x_n) + (y_1, y_2, \dots, y_n) \\
+  &amp;= c\,T(\alpha) + T(\beta) \qquad \forall\; \alpha, \beta \in V \text{ \&amp; } c \in F.
+\end{aligned}$$</p>
+<p>Hence $T$ is a linear transformation.</p>
+<p> 
+ <u><strong>Injectivity:</strong></u>
+$$\begin{aligned}
+  \operatorname{Ker}(T) &amp;= \{\, v \in V \mid T(v) = (0, 0, \dots, 0) \,\} \\
+  &amp;= \{\, c_1 v_1 + \dots + c_n v_n \in V \mid (c_1, \dots, c_n) = (0, 0, \dots, 0) \,\} \\
+  &amp;= \{0\}.
+\end{aligned}$$</p>
+<p>$\therefore\; T$ is injective.</p>
+<p> 
+ <u><strong>Surjectivity:</strong></u> Let $(x_1, x_2, \dots, x_n) \in F^n$. Then
+\[
+  T(x_1 v_1 + \dots + x_n v_n) = (x_1, \dots, x_n).
+\]
+Hence $x_1 v_1 + \dots + x_n v_n \in V$ is a pre-image of $(x_1, \dots, x_n)$ under $T$.</p>
+<p>In other words, $T$ is surjective.</p>
+<p>Hence $T : V \to F^n$ is a vector space isomorphism.
+\[
+  \therefore\; V \cong F^n.
+\]</p>
+<p> 
+ <u><strong>Matrix representation of a linear transformation:</strong></u> $\Rightarrow$</p>
+<p>Let $\dim(V) = n$ &amp; $\dim(W) = m$. Let $\{v_1, \dots, v_n\}$ be a basis of $V$ &amp; $\{w_1, w_2, \dots, w_m\}$ be a basis of $W$. Let $T : V \to W$ be a linear transformation.</p>
+<p>Since $T(v_1), T(v_2), \dots, T(v_n) \in W$, then we can write
+$$\begin{aligned}
+  T(v_1) &amp;= a_{11} w_1 + a_{21} w_2 + \dots + a_{m1} w_m \\
+  T(v_2) &amp;= a_{12} w_1 + a_{22} w_2 + a_{32} w_3 + \dots + a_{m2} w_m \\
+  &amp;\;\;\vdots \\
+  T(v_n) &amp;= a_{1n} w_1 + a_{2n} w_2 + \dots + a_{mn} w_m.
+\end{aligned}$$</p>
+<p>We define the “matrix of $T$” to be the $(m \times n)$ matrix given by
+\[
+  \begin{bmatrix}
+    a_{11} &amp; a_{21} &amp; \cdots &amp; a_{m1} \\
+    a_{12} &amp; a_{22} &amp; \cdots &amp; a_{m2} \\
+    \vdots &amp; \vdots &amp; &amp; \vdots \\
+    a_{1n} &amp; a_{2n} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}^{T}
+  =
+  \begin{bmatrix}
+    a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
+    a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
+    \vdots &amp; \vdots &amp; &amp; \vdots \\
+    a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}_{m \times n}
+\]</p>
+<p> 
+ <u><strong>Examples:</strong></u>
+<strong>(1)</strong> Let $T : V \to V$ be given by $T(x) = x \;\forall\; x \in V$.</p>
+<p>Let $\{v_1, v_2, \dots, v_n\}$ be a basis of $V$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(v_1) &amp;= v_1 = 1\cdot v_1 + 0\cdot v_2 + \dots + 0\cdot v_n \\
+  T(v_2) &amp;= v_2 = 0\cdot v_1 + 1\cdot v_2 + \dots + 0\cdot v_n \\
+  &amp;\;\;\vdots \\
+  T(v_n) &amp;= v_n = 0\cdot v_1 + \dots + 0\cdot v_{n-1} + 1\cdot v_n.
+\end{aligned}$$</p>
+<p>Therefore the matrix of $T$ w.r.t. the basis $\{v_1, \dots, v_n\}$ is
+\[
+  \begin{bmatrix}
+    1 &amp; 0 &amp; \cdots &amp; 0 \\
+    0 &amp; 1 &amp; &amp; 0 \\
+    \vdots &amp; \vdots &amp; &amp; \vdots \\
+    0 &amp; 0 &amp; &amp; 1
+  \end{bmatrix}_{n \times n}^{T}
+  =
+  \begin{bmatrix}
+    1 &amp; 0 &amp; \cdots &amp; 0 \\
+    0 &amp; 1 &amp; \cdots &amp; 0 \\
+    \vdots &amp; \vdots &amp; &amp; \vdots \\
+    0 &amp; 0 &amp; &amp; 1
+  \end{bmatrix}_{n \times n}
+\]</p>
+<p> 
+ <strong>(2)</strong> Let $V = \mathbb{R}^2$ &amp; $T : \mathbb{R}^2 \to \mathbb{R}^2$ be given by
+\[
+  T((x, y)) = (x + y, y).
+\]</p>
+<p>Let $(x_1, y_1)$ &amp; $(x_2, y_2) \in \mathbb{R}^2$ &amp; $c \in \mathbb{R}$.</p>
+<p>Now,
+$$\begin{aligned}
+  T\big(c(x_1, y_1) + (x_2, y_2)\big) &amp;= T\big((c x_1 + x_2,\; c y_1 + y_2)\big) \\
+  &amp;= (c x_1 + x_2 + c y_1 + y_2,\; c y_1 + y_2) \\
+  &amp;= c(x_1 + y_1,\; y_1) + (x_2 + y_2,\; y_2) \\
+  &amp;= c\,T((x_1, y_1)) + T((x_2, y_2)).
+\end{aligned}$$</p>
+<p>Hence $T$ is a linear transformation.</p>
+<p>Let us try to find the matrix of $T$ w.r.t. the basis $\{(1,0), (0,1)\}$.
+$$\begin{aligned}
+  T((1,0)) &amp;= (1+0, 0) = (1,0) = 1(1,0) + 0(0,1) \\
+  T((0,1)) &amp;= (0+1, 1) = (1,1) = 1(1,0) + 1(0,1)
+\end{aligned}$$</p>
+<p>Matrix of $T$ w.r.t. the basis $\{(1,0), (0,1)\} \Rightarrow$
+\[
+  \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}^{T} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}.
+\]</p>
+<p> 
+ <strong>(3)</strong> Let $V = \{\, f \in \mathbb{R}[x] \mid \operatorname{degree}(f) \le 3 \,\}$. Then $V$ is a vector space over $\mathbb{R}$ of dimension $4$. We want to find the matrix of the differentiation operator w.r.t. the basis $\{1, x, x^2, x^3\}$.</p>
+<p>$D : V \to V$ is given by
+\[
+  D(f(x)) = f'(x) \qquad \forall\; f(x) \in V.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  D(1) &amp;= 0 = 0\cdot 1 + 0\cdot x + 0\cdot x^2 + 0\cdot x^3 \\
+  D(x) &amp;= 1 = 1\cdot 1 + 0\cdot x + 0\cdot x^2 + 0\cdot x^3 \\
+  D(x^2) &amp;= 2x = 0\cdot 1 + 2\cdot x + 0\cdot x^2 + 0\cdot x^3 \\
+  D(x^3) &amp;= 3x^2 = 0\cdot 1 + 0\cdot x + 3\cdot x^2 + 0\cdot x^3.
+\end{aligned}$$</p>
+<p>$\therefore$ Matrix of $T$ <span class="ednote">[Ed.: Original writes “Matrix of $T$”; should be “Matrix of $D$”.]</span> w.r.t. the basis $\{1, x, x^2, x^3\}$ is
+\[
+  \begin{bmatrix}
+    0 &amp; 0 &amp; 0 &amp; 0 \\
+    1 &amp; 0 &amp; 0 &amp; 0 \\
+    0 &amp; 2 &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; 3 &amp; 0
+  \end{bmatrix}^{T}
+  =
+  \begin{bmatrix}
+    0 &amp; 1 &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; 2 &amp; 0 \\
+    0 &amp; 0 &amp; 0 &amp; 3 \\
+    0 &amp; 0 &amp; 0 &amp; 0
+  \end{bmatrix}.
+\]</p>
+<p> 
+ <strong>#</strong> <span class="ednote">[Ed.: A crossed-out false start precedes this paragraph: “Given a linear transformation $T : V \to W$ where $\dim(V) = n$ &amp; $\dim(W) = m$. Does $\exists$ a matrix $A_{m \times n}$ with ... Now, $\dim$”.]</span> Given a linear transformation $T : V \to W$ where $\dim(V) = n$ &amp; $\dim(W) = m$. Then $V \cong F^n$ &amp; $W \cong F^m$. Does $\exists$ a matrix $A_{m \times n}$ with $T(X) = AX \;\forall\; X \in F^n$?</p>
+<p> 
+ $\Rightarrow$ Let $\{v_1, v_2, \dots, v_n\}$ &amp; $\{w_1, \dots, w_m\}$ be bases of $V$ &amp; $W$ respectively.</p>
+<p>Let $v = x_1 v_1 + x_2 v_2 + \dots + x_n v_n \in V$. Then $v$ corresponds to $(x_1, \dots, x_n)$ in $F^n$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(v) &amp;= T(x_1 v_1 + \dots + x_n v_n) \\
+  &amp;= x_1 T(v_1) + \dots + x_n T(v_n) \qquad [\because T \text{ is linear transformation}] \\
+  &amp;= x_1(a_{11} w_1 + a_{21} w_2 + \dots + a_{m1} w_m) + \dots + x_n(a_{1n} w_1 + \dots + a_{mn} w_m) \\
+  &amp;= (x_1 a_{11} + \dots + x_n a_{1n}) w_1 + \dots + (x_1 a_{m1} + \dots + x_n a_{mn}) w_m.
+\end{aligned}$$</p>
+<p>So, $T(v)$ corresponds to
+\[
+  \begin{bmatrix}
+    x_1 a_{11} + \dots + x_n a_{1n} \\
+    \vdots \\
+    x_1 a_{m1} + \dots + x_n a_{mn}
+  \end{bmatrix}
+  \quad \text{in } F^m.
+\]</p>
+<p>Now,
+\[
+  \begin{bmatrix}
+    x_1 a_{11} + \dots + x_n a_{1n} \\
+    \vdots \\
+    x_1 a_{m1} + \dots + x_n a_{mn}
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{m1} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}
+  \begin{bmatrix}
+    x_1 \\ x_2 \\ \vdots \\ x_n
+  \end{bmatrix}.
+\]</p>
+<p>So,
+\[
+  A = \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{m1} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}
+\]
+is the matrix such that $T(X) = AX \;\forall\; X \in F^n$.</p>
+<p> <strong>#</strong> Define $\Psi : L(V, W) \longrightarrow M_{m \times n}(F)$ by
+\[
+  \Psi(T) = A \quad \text{where } A \text{ is the matrix corresponding to the linear transformation } T.
+\]</p>
+<p>Define $\Phi : M_{m \times n}(F) \to L(V, W)$ by
+\[
+  \Phi(A) = T \quad \text{where } T \text{ is given by } T(X) = AX.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  (\Phi \circ \Psi)(T) &amp;= \Phi(A) = T \\
+  \therefore\; \Phi \circ \Psi &amp;= \mathrm{Id}_{L(V, W)}
+\end{aligned}$$
+&amp;
+\[
+  (\Psi \circ \Phi)(A) = \Psi(T) = A = \mathrm{Id}_{M_{m \times n}(F)}.
+\]</p>
+<p>Hence $\Psi$ &amp; $\Phi$ are bijective mappings.</p>
+<p> 
+ <strong>(Q)</strong> If the matrices corresponding to $T_1, T_2 \in L(V, W)$ are $A_1$ &amp; $A_2$ respectively, then what is the matrix corresponding to $(cT_1 + T_2)$?</p>
+<p> 
+ $\Rightarrow$ $A_1, A_2$ are matrices corresponding to $T_1$ &amp; $T_2$.</p>
+<p>Then, $T_1(X) = A_1 X$ &amp; $T_2(X) = A_2 X$.</p>
+<p>Now,
+$$\begin{aligned}
+  (cT_1 + T_2)(X) &amp;= (cT_1)(X) + T_2(X) \\
+  &amp;= c\,T_1(X) + T_2(X) \\
+  &amp;= c(A_1 X) + A_2 X \\
+  &amp;= (cA_1) X + A_2 X \\
+  &amp;= (cA_1 + A_2) X.
+\end{aligned}$$</p>
+<p>Therefore the matrix corresponding to $(cT_1 + T_2)$ is $(cA_1 + A_2)$.</p>
+<p> 
+ <u><strong>Remark:</strong></u> $\Psi : L(V, W) \to M_{m \times n}(F)$ is a linear transformation since $\Psi(cT_1 + T_2) = cA_1 + A_2$. Again $\Psi$ is bijective. Hence $\Psi$ is a vector space isomorphism.</p>
+<p>Therefore, $L(V, W) \cong M_{m \times n}(F)$.</p>
+<p> 
+ <strong>#</strong> Let $U : F^n \to F^m$ &amp; $T : F^p \to F^n$ be two linear transformations.</p>
+<p>Let $\{v_1, \dots, v_p\}$, $\{w_1, \dots, w_n\}$ &amp; $\{z_1, \dots, z_m\}$ be the bases of $F^p, F^n, F^m$ respectively.</p>
+<figure class="note-fig"><img src="/notes/svg/linear-transformation-ii-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Linear Transformation II" width="239" height="74" loading="lazy" decoding="async"></figure><p>Now,
+$$\begin{aligned}
+  T(v_1) &amp;= a_{11} w_1 + \dots + a_{n1} w_n \\
+  &amp;\;\;\vdots \\
+  T(v_p) &amp;= a_{1p} w_1 + \dots + a_{np} w_n
+\end{aligned}$$</p>
+<p>So, the matrix corresponding to $T$ is
+\[
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1p} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{n1} &amp; \cdots &amp; a_{np}
+  \end{bmatrix}.
+\]</p>
+<p>Again,
+$$\begin{aligned}
+  U(w_1) &amp;= b_{11} z_1 + b_{21} z_2 + \dots + b_{m1} z_m \\
+  &amp;\;\;\vdots \\
+  U(w_n) &amp;= b_{1n} z_1 + b_{2n} z_2 + \dots + b_{mn} z_m.
+\end{aligned}$$</p>
+<p>So, the matrix corresponding to $U$ is
+\[
+  \begin{bmatrix}
+    b_{11} &amp; \cdots &amp; b_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    b_{m1} &amp; \cdots &amp; b_{mn}
+  \end{bmatrix}.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  (U \circ T)(v_1) &amp;= U(T(v_1)) \\
+  &amp;= U(a_{11} w_1 + \dots + a_{n1} w_n) \\
+  &amp;= a_{11} U(w_1) + \dots + a_{n1} U(w_n) \qquad [\because U \text{ is linear transformation}] \\
+  &amp;= a_{11}(b_{11} z_1 + \dots + b_{m1} z_m) + \dots + a_{n1}(b_{1n} z_1 + \dots + b_{mn} z_m) \\
+  &amp;= (a_{11} b_{11} + \dots + a_{n1} b_{1n}) z_1 + \dots + (a_{11} b_{m1} + \dots + a_{n1} b_{mn}) z_m.
+\end{aligned}$$
+$$\begin{aligned}
+  &amp;\;\;\vdots \\
+  (U \circ T)(v_p) &amp;= U(T(v_p)) \\
+  &amp;= U(a_{1p} w_1 + \dots + a_{np} w_n) \\
+  &amp;= a_{1p} U(w_1) + \dots + a_{np} U(w_n) \qquad [\because U \text{ is linear transformation}] \\
+  &amp;= a_{1p}(b_{11} z_1 + \dots + b_{m1} z_m) + \dots + a_{np}(b_{1n} z_1 + \dots + b_{mn} z_m) \\
+  &amp;= (a_{1p} b_{11} + \dots + a_{np} b_{1n}) z_1 + \dots + (a_{1p} b_{m1} + \dots + a_{np} b_{mn}) z_m.
+\end{aligned}$$</p>
+<p>$\therefore$ The matrix corresponding to $(U \circ T)$ is
+$$\begin{aligned}
+  &amp;\begin{bmatrix}
+    a_{11} b_{11} + \dots + a_{n1} b_{1n} &amp; \cdots &amp; a_{11} b_{m1} + \dots + a_{n1} b_{mn} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{1p} b_{11} + \dots + a_{np} b_{1n} &amp; \cdots &amp; a_{1p} b_{m1} + \dots + a_{np} b_{mn}
+  \end{bmatrix}^{T} \\
+  &amp;=
+  \begin{bmatrix}
+    a_{11} b_{11} + \dots + a_{n1} b_{1n} &amp; \cdots &amp; a_{1p} b_{11} + \dots + a_{np} b_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{11} b_{m1} + \dots + a_{n1} b_{mn} &amp; \cdots &amp; a_{1p} b_{m1} + \dots + a_{np} b_{mn}
+  \end{bmatrix} \\
+  &amp;=
+  \begin{bmatrix}
+    b_{11} &amp; \cdots &amp; b_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    b_{m1} &amp; \cdots &amp; b_{mn}
+  \end{bmatrix}_{m \times n}
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1p} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{n1} &amp; \cdots &amp; a_{np}
+  \end{bmatrix}_{n \times p}.
+\end{aligned}$$</p>
+<p> 
+ <strong>#</strong> Let $T : V \to V$ be a linear transformation. Let $A$ &amp; $A'$ be the matrices of $T$ w.r.t. the bases $B$ &amp; $B'$ respectively.</p>
+<p>Let $B = \{v_1, v_2, \dots, v_n\}$, $B' = \{v_1', v_2', \dots, v_n'\}$.
+$$\begin{aligned}
+  v_1' &amp;= p_{11} v_1 + \dots + p_{n1} v_n \\
+  &amp;\;\;\vdots \\
+  v_n' &amp;= p_{1n} v_1 + \dots + p_{nn} v_n.
+\end{aligned}$$</p>
+<p>Let $v \in V$.
+$$\begin{aligned}
+  \implies v &amp;= x_1' v_1' + x_2' v_2' + \dots + x_n' v_n' \\
+  &amp;= x_1'(p_{11} v_1 + \dots + p_{n1} v_n) + \dots + x_n'(p_{1n} v_1 + \dots + p_{nn} v_n) \\
+  &amp;= (x_1' p_{11} + \dots + x_n' p_{1n}) v_1 + \dots + (x_1' p_{n1} + \dots + x_n' p_{nn}) v_n.
+\end{aligned}$$</p>
+<p>$v$ corresponds to $\begin{pmatrix} x_1' \\ x_2' \\ \vdots \\ x_n' \end{pmatrix}$ w.r.t. the basis $B'$.</p>
+<p>&amp; $v$ corresponds to $\begin{pmatrix} x_1' p_{11} + \dots + x_n' p_{1n} \\ \vdots \\ x_1' p_{n1} + \dots + x_n' p_{nn} \end{pmatrix}$ w.r.t. the basis $B$.</p>
+<p>Now,
+\[
+  \begin{pmatrix}
+    x_1' p_{11} + \dots + x_n' p_{1n} \\
+    \vdots \\
+    x_1' p_{n1} + \dots + x_n' p_{nn}
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    p_{11} &amp; \cdots &amp; p_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    p_{n1} &amp; \cdots &amp; p_{nn}
+  \end{pmatrix}
+  \begin{pmatrix}
+    x_1' \\ x_2' \\ \vdots \\ x_n'
+  \end{pmatrix}
+\]
+\[
+  \implies X = P X'.
+\]</p>
+<p> <u>Now</u>
+$$\begin{aligned}
+  T(X) &amp;= AX \\
+  T(X') &amp;= A' X' \\
+  X &amp;= P X'
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  \implies X' &amp;= P^{-1} X \\
+  \implies T(P^{-1} X) &amp;= T(X') \\
+  \implies P^{-1} T(X) &amp;= A' X' \\
+  \implies P^{-1} A X &amp;= A' X' \\
+  \implies P^{-1} A X &amp;= A' P^{-1} X \\
+  \implies P^{-1} A X &amp;= A' P^{-1} X \qquad \forall\; X \\
+  \implies P^{-1} A &amp;= A' P^{-1} \\
+  \implies P^{-1} A P &amp;= A'.
+\end{aligned}$$
+<span class="ednote">[Ed.: In the line $P^{-1}T(X) = A'X'$, the author abuses notation: $P^{-1}$ maps $B$-coordinates to $B'$-coordinates, so $[T(v)]_{B'} = P^{-1}[T(v)]_B = P^{-1}AX$, whereas $T$ itself need not commute with $P^{-1}$ as a matrix.]</span></p>
+<p> 
+ <u><strong>Example:</strong></u> $V = W = \mathbb{R}^2$.</p>
+<p>Define $T : \mathbb{R}^2 \to \mathbb{R}^2$ by
+\[
+  T((x, y)) = (x, 0).
+\]
+Then clearly $T$ is a linear transformation.</p>
+<p>Let $B = \{(1,0), (0,1)\}$ &amp; $B' = \{(1,1), (2,1)\}$ be two bases of $V = \mathbb{R}^2$.</p>
+<p>Now,
+$$\begin{aligned}
+  T((1,0)) &amp;= (1,0) = 1(1,0) + 0(0,1) \\
+  T((0,1)) &amp;= (0,0) = 0(1,0) + 0(0,1).
+\end{aligned}$$</p>
+<p>Matrix of $T$ w.r.t. $B$:
+\[
+  A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
+\]</p>
+<p>$$\begin{aligned}
+  T((1,1)) &amp;= (1,0) = (-1)(1,1) + 1(2,1) \\
+  T((2,1)) &amp;= (2,0) = (-2)(1,1) + 2(2,1).
+\end{aligned}$$</p>
+<p>Matrix of $T$ w.r.t. $B'$:
+\[
+  A' = \begin{bmatrix} -1 &amp; -2 \\ 1 &amp; 2 \end{bmatrix}.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  (1,1) &amp;= 1(1,0) + 1(0,1) \\
+  (2,1) &amp;= 2(1,0) + 1(0,1).
+\end{aligned}$$
+\[
+  P = \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 1 \end{bmatrix}.
+\]
+\[
+  P^{-1} = (-1) \begin{bmatrix} 1 &amp; -1 \\ -2 &amp; 1 \end{bmatrix}^{T} = \begin{bmatrix} -1 &amp; 2 \\ 1 &amp; -1 \end{bmatrix}.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  P^{-1} A P &amp;= \begin{bmatrix} -1 &amp; 2 \\ 1 &amp; -1 \end{bmatrix} \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 1 \end{bmatrix} \\
+  &amp;= \begin{bmatrix} -1 &amp; 0 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 1 \end{bmatrix} = \begin{bmatrix} -1 &amp; -2 \\ 1 &amp; 2 \end{bmatrix} \\
+  &amp;= A'.
+\end{aligned}$$</p>
+<p> 
+ <u><strong>Definition:</strong></u> We call two $(n \times n)$ matrices $A$ &amp; $B$ to be “similar” if $B = P^{-1} A P$ for some invertible $(n \times n)$ matrix $P$.</p>
+<p> <strong>#</strong> Define a relation ‘$\sim$’ by
+\[
+  A \sim B \iff A \text{ is similar to } B
+\]
+i.e., $A \sim B \iff B = P^{-1} A P$ for some invertible matrix $P$.</p>
+<p>Show that ‘$\sim$’ is an equivalence relation.</p>
+<p> 
+ $\Rightarrow$ <u>Reflexive:</u>
+\[
+  A = I^{-1} A I \implies A \sim A.
+\]
+$\therefore$ ‘$\sim$’ is reflexive.</p>
+<p> 
+ <u>Symmetric:</u> Let $A \sim B \implies B = P^{-1} A P$
+$$\begin{aligned}
+  &amp;\implies P B P^{-1} = A \\
+  &amp;\implies A = (P^{-1})^{-1} B P^{-1} \\
+  &amp;\implies B \sim A.
+\end{aligned}$$
+$\therefore$ ‘$\sim$’ is symmetric.</p>
+<p> 
+ <u>Transitive:</u> Let $A \sim B$ &amp; $B \sim C$.
+\[
+  \implies B = P^{-1} A P \quad\text{\&amp;}\quad C = Q^{-1} B Q.
+\]
+$$\begin{aligned}
+  \therefore\; C &amp;= Q^{-1} (P^{-1} A P) Q \\
+  &amp;= (Q^{-1} P^{-1}) A (P Q) \\
+  &amp;= (PQ)^{-1} A (PQ) \\
+  \implies A &amp;\sim C.
+\end{aligned}$$
+$\therefore$ ‘$\sim$’ is transitive.</p>
+<p>Hence ‘$\sim$’ is an equivalence relation.</p>
+<p> <strong>(Q)</strong> Let $V$ be a vector space with $\dim(V) = n$. Let $B = \{v_1, v_2, \dots, v_n\}$ be a basis of $V$. Let $T : V \to V$ be a linear transformation such that
+\[
+  T(v_1) = v_2,\quad T(v_2) = v_3,\quad \dots,\quad T(v_{n-1}) = v_n,\quad T(v_n) = 0.
+\]</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> Find the matrix of $T$ w.r.t. the basis $B$.</li><li><strong>(ii)</strong> Prove that $T^n = 0$ but $T^{n-1} \ne 0$.</li></ol>
+<p> $\Rightarrow$ <strong>(i)</strong>
+$$\begin{aligned}
+  T(v_1) &amp;= v_2 = 0\cdot v_1 + 1\cdot v_2 + 0\cdot v_3 + \dots + 0\cdot v_n \\
+  T(v_2) &amp;= v_3 = 0\cdot v_1 + 0\cdot v_2 + 1\cdot v_3 + \dots + 0\cdot v_n \\
+  &amp;\;\;\vdots \\
+  T(v_{n-1}) &amp;= v_n = 0\cdot v_1 + \dots + 0\cdot v_{n-1} + 1\cdot v_n \\
+  T(v_n) &amp;= 0 = 0\cdot v_1 + \dots + 0\cdot v_n.
+\end{aligned}$$</p>
+<p>$\therefore$ Matrix of $T$ w.r.t. the basis $B$:
+\[
+  \begin{bmatrix}
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+    1 &amp; 0 &amp; &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; &amp; 0 &amp; \vdots \\
+    \vdots &amp; \vdots &amp; &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0
+  \end{bmatrix}_{n \times n}
+\]</p>
+<p> 
+ <strong>(ii)</strong>
+$$\begin{aligned}
+  T^n(v_1) &amp;= T^{n-1}(T(v_1)) \\
+  &amp;= T^{n-1}(v_2) \\
+  &amp;= T^{n-2}(T(v_2)) \\
+  &amp;= T^{n-2}(v_3) = \dots = T(v_n) = 0.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  T^n(v_2) &amp;= T^{n-1}(T(v_2)) \\
+  &amp;= T^{n-1}(v_3) \\
+  &amp;= T^{n-2}(T(v_3)) \\
+  &amp;\;\;\vdots \\
+  &amp;= T(T(v_n)) = T(0) = 0.
+\end{aligned}$$</p>
+<p><u>Similarly</u>, $T^n(v_3) = T^n(v_4) = \dots = T^n(v_n) = 0$.</p>
+<p>$\therefore\; T^n(v_i) = 0 \;\forall\; i = 1, 2, \dots, n$.</p>
+<p>Since $\{v_1, \dots, v_n\}$ is a basis of $V$, then
+\[
+  T^n(v) = 0 \quad \forall\; v \in V \implies T^n = 0.
+\]</p>
+<p>But
+$$\begin{aligned}
+  T^{n-1}(v_1) &amp;= T^{n-2}(v_2) \\
+  &amp;= \dots \\
+  &amp;= T(v_{n-1}) \\
+  &amp;= v_n \ne 0.
+\end{aligned}$$</p>
+<p>Hence $T^{n-1} \ne 0$.</p>
+<p> <strong>(Q)</strong> Let $V$ be an $n$-dimensional vector space over $F$ &amp; let $T : V \to V$ be a linear transformation such that $T^n = 0$ but $T^{n-1} \ne 0$. Prove that $\exists$ a basis of $V$ such that the matrix of $T$ w.r.t. which is of the form
+\[
+  \begin{bmatrix}
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+    1 &amp; 0 &amp; &amp; 0 &amp; 0 \\
+    \vdots &amp; 1 &amp; &amp; \vdots &amp; \vdots \\
+    \vdots &amp; &amp; &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0
+  \end{bmatrix}.
+\]</p>
+<p> $\Rightarrow$ Since $T^{n-1} \ne 0$, then $\exists\; v \in V$ such that $T^{n-1}(v) \ne 0$.</p>
+<p>Consider the set $\{v, T(v), \dots, T^{n-1}(v)\} \subset V$. Then all elements of this set are non-zero.</p>
+<p>We will show that $\{v, T(v), \dots, T^{n-1}(v)\}$ is a basis of $V$. For this, it is enough to show that $\{v, T(v), \dots, T^{n-1}(v)\}$ is linearly independent.</p>
+<p>Suppose
+$$\tag{1}
+  c_0 v + c_1 T(v) + \dots + c_{n-1} T^{n-1}(v) = 0.
+$$
+$$\begin{aligned}
+  \implies T^{n-1}\big(c_0 v + c_1 T(v) + \dots + c_{n-1} T^{n-1}(v)\big) &amp;= T^{n-1}(0) = 0 \\
+  \implies c_0 T^{n-1}(v) + 0 + \dots + 0 &amp;= 0 \qquad [\because T^n = 0] \\
+  \implies c_0 T^{n-1}(v) &amp;= 0 \\
+  \implies c_0 &amp;= 0 \qquad [\because T^{n-1}(v) \ne 0].
+\end{aligned}$$</p>
+<p>Now applying $T^{n-2}, T^{n-3}, \dots, T$ we get
+\[
+  c_1 = c_2 = \dots = c_{n-1} = 0.
+\]</p>
+<p>Hence $\{v, T(v), \dots, T^{n-1}(v)\}$ is linearly independent.</p>
+<p>Therefore $\{v, T(v), \dots, T^{n-1}(v)\}$ is a basis of $V$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(v) &amp;= 0\cdot v + 1\cdot T(v) + \dots + 0\cdot T^{n-1}(v) \\
+  T(T(v)) &amp;= T^2(v) = 0\cdot v + 0\cdot T(v) + 1\cdot T^2(v) + \dots + 0\cdot T^{n-1}(v) \\
+  &amp;\;\;\vdots \\
+  T(T^{n-2}(v)) &amp;= T^{n-1}(v) = 0\cdot v + \dots + 0\cdot T^{n-2}(v) + 1\cdot T^{n-1}(v) \\
+  T(T^{n-1}(v)) &amp;= T^n(v) = 0 = 0\cdot v + \dots + 0\cdot T^{n-1}(v). \quad 
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $0\cdot v_1$; should be $0\cdot v$.]</span></p>
+<p>$\therefore$ Matrix of $T$ w.r.t. the basis $\{v, T(v), \dots, T^{n-1}(v)\}$ is
+\[
+  \begin{bmatrix}
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+    1 &amp; 0 &amp; &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; &amp; \vdots &amp; \vdots \\
+    \vdots &amp; \vdots &amp; &amp; \vdots &amp; \vdots \\
+    0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0
+  \end{bmatrix}.
+\]</p>
+<p> <u><strong>Linear functional:</strong></u> $\Rightarrow$</p>
+<p> 
+ <u><strong>Definition:</strong></u> Let $V$ be a vector space over a field $F$. A “linear functional” of $V$ is a linear transformation $T : V \to F$.</p>
+<p> 
+ <u><strong>Definition:</strong></u> The set of all linear functionals of $V$ is denoted by $L(V, F)$. Sometimes $L(V, F)$ is referred to as $V^*$ and is called the “dual space” of $V$.</p>
+<p> 
+ <strong>#</strong> Let $\dim(V) = n$.
+$$\begin{aligned}
+  \therefore\; \dim(L(V, F)) &amp;= \dim(V) \cdot \dim(F) \\
+  &amp;= \dim(V) \qquad [\because \dim(F) = 1] \\
+  \implies L(V, F) &amp;\cong V.
+\end{aligned}$$</p>
+<p> 
+ <strong>#</strong> Let $T : V \to F$ be a linear functional and $\{v_1, v_2, \dots, v_n\}$ be a basis of $V$. Let $T(v_1) = x_1, T(v_2) = x_2, \dots, T(v_n) = x_n$.</p>
+<p>Now any arbitrary element $v$ of $V$ looks like
+\[
+  v = c_1 v_1 + c_2 v_2 + \dots + c_n v_n \,;\; c_i \in F.
+\]
+$$\begin{aligned}
+  \implies T(v) &amp;= T(c_1 v_1 + \dots + c_n v_n) \\
+  &amp;= c_1 T(v_1) + \dots + c_n T(v_n) \qquad [\because T \text{ is linear transformation}] \\
+  &amp;= c_1 x_1 + \dots + c_n x_n.
+\end{aligned}$$</p>
+<p> 
+ <u><strong>Dual Basis:</strong></u></p>
+<p>Let $V$ be a vector space &amp; $\{v_1, v_2, \dots, v_n\}$ be a basis of $V$.</p>
+<p>Define $f_i : V \to F$ by</p>
+<p>\[
+  f_i(v_j) = \begin{cases} 1 &amp; ;\; i = j \\ 0 &amp; ;\; i \ne j \end{cases} \qquad \text{for } \begin{array}{l} 1 \le i \le n \\ 1 \le j \le n. \end{array}
+\]</p>
+<p>We have $\{f_1, f_2, \dots, f_n\} \subset V^*$. We claim that $\{f_1, f_2, \dots, f_n\}$ is a basis of $V^*$.</p>
+<p>For that it is enough to show that $\{f_1, f_2, \dots, f_n\}$ is a linearly independent set.</p>
+<p>Assume that, $c_1 f_1 + c_2 f_2 + \dots + c_n f_n = 0$.
+$$\begin{aligned}
+  \implies (c_1 f_1 + \dots + c_i f_i + \dots + c_n f_n)(v_i) &amp;= 0 \\
+  \implies c_1 f_1(v_i) + \dots + c_i f_i(v_i) + \dots + c_n f_n(v_i) &amp;= 0 \\
+  \implies 0 + \dots + c_i + \dots + 0 &amp;= 0 \\
+  \implies c_i &amp;= 0 \qquad \forall\; i = 1, 2, \dots, n.
+\end{aligned}$$</p>
+<p>Therefore $\{f_1, f_2, \dots, f_n\}$ is linearly independent over $F$ and hence is a basis of $V^*$.</p>
+<p>This basis is called “dual basis” of $B = \{v_1, \dots, v_n\}$.</p>
+<p> 
+ <strong>#</strong> Now for any $f \in V^*$, let
+$$\begin{aligned}
+  f &amp;= c_1 f_1 + c_2 f_2 + \dots + c_n f_n \,;\; c_i \in F \\
+  \implies f(v_i) &amp;= (c_1 f_1 + \dots + c_i f_i + \dots + c_n f_n)(v_i) \\
+  &amp;= c_1 f_1(v_i) + \dots + c_i f_i(v_i) + \dots + c_n f_n(v_i) \\
+  &amp;= c_i \qquad \forall\; i = 1, 2, \dots, n.
+\end{aligned}$$
+\[
+  \therefore\; f = f(v_1) f_1 + f(v_2) f_2 + \dots + f(v_n) f_n.
+\]</p>
+<p> <strong>#</strong> For any $v \in V$, let
+$$\begin{aligned}
+  v &amp;= x_1 v_1 + \dots + x_n v_n \,;\; x_i \in F \\
+  \implies f_i(v) &amp;= f_i(x_1 v_1 + \dots + x_i v_i + \dots + x_n v_n) \\
+  &amp;= x_1 f_i(v_1) + \dots + x_i f_i(v_i) + \dots + x_n f_i(v_n) \qquad [\because f_i \text{ is linear transformation}] \\
+  \implies f_i(v) &amp;= x_i \qquad \forall\; i = 1, 2, \dots, n.
+\end{aligned}$$
+\[
+  \therefore\; v = \sum_{i=1}^{n} f_i(v)\, v_i.
+\]</p>
+<p> 
+ <u><strong>Examples:</strong></u>
+<strong>(1)</strong> $V = M_{n \times n}(F)$.</p>
+<p>Define $T : V \to F$ by
+\[
+  T\!\left(\begin{bmatrix} a_{11} &amp; \cdots &amp; a_{1n} \\ \vdots &amp; &amp; \vdots \\ a_{n1} &amp; \cdots &amp; a_{nn} \end{bmatrix}\right) = \sum_{i=1}^{n} a_{ii}.
+\]</p>
+<p>Let $A = [a_{ij}]_{n \times n}$ &amp; $B = [b_{ij}]_{n \times n} \in M_{n \times n}(F)$. And let $c \in F$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(cA + B) &amp;= \operatorname{Trace}\big([c a_{ij}] + [b_{ij}]\big) \\
+  &amp;= \operatorname{Trace}\big([c a_{ij} + b_{ij}]\big) \\
+  &amp;= \sum_{i=1}^{n} (c a_{ii} + b_{ii}) \\
+  &amp;= \sum_{i=1}^{n} c a_{ii} + \sum_{i=1}^{n} b_{ii} = c \sum_{i=1}^{n} a_{ii} + \sum_{i=1}^{n} b_{ii} \\
+  &amp;= c\,\operatorname{trace}(A) + \operatorname{trace}(B) \\
+  &amp;= c\,T(A) + T(B).
+\end{aligned}$$</p>
+<p>Hence $T$ is a linear functional.</p>
+<p> <strong>(2)</strong> $V = C[0,1]$.</p>
+<p>Define $T : V \to \mathbb{R}$ by
+\[
+  T(f(x)) = \int_0^1 f(x)\,dx.
+\]</p>
+<p>Let $f(x), g(x) \in V$ &amp; $c \in F$ <span class="ednote">[Ed.: Here the field $F$ is $\mathbb{R}$.]</span>.</p>
+<p>Now,
+$$\begin{aligned}
+  T(c f(x) + g(x)) &amp;= \int_0^1 (c f(x) + g(x))\,dx \\
+  &amp;= c \int_0^1 f(x)\,dx + \int_0^1 g(x)\,dx \\
+  &amp;= c\,T(f(x)) + T(g(x)).
+\end{aligned}$$
+\[
+  T \in V^* = L(V, F).
+\]</p>
+<p> 
+ <strong>(3)</strong> $V = \{\, f \in \mathbb{R}[x] \mid \operatorname{degree}(f) \le 2 \,\}$.</p>
+<p>Define $T : V \to \mathbb{R}$ by
+\[
+  T(f(x)) = f(t) \,;\; t \in \mathbb{R} \text{ is fixed.}
+\]</p>
+<p>Let $f(x), g(x) \in V$ &amp; $c \in F$.</p>
+<p>Now,
+$$\begin{aligned}
+  T(c f(x) + g(x)) &amp;= c f(t) + g(t) \\
+  &amp;= c\,T(f(x)) + T(g(x)).
+\end{aligned}$$</p>
+<p>Hence $T \in L(V, F) = V^*$.</p>
+<p> <strong>#</strong> $\dim(V) = 3$ since $\{1, x, x^2\}$ is a basis of $V$. Then $\dim(V^*) = 3$.</p>
+<p>Fixed $3$ distinct real numbers $t_1, t_2$ &amp; $t_3$.</p>
+<p>Define $f_i : V \to \mathbb{R}$ by setting
+\[
+  f_i(f(x)) = f(t_i) \,;\; i = 1, 2, 3.
+\]</p>
+<p>We claim that $\{f_1, f_2, f_3\}$ is a basis of $V^*$. Since we know that $\dim(V^*) = 3$, it is enough to prove that $\{f_1, f_2, f_3\}$ is linearly independent.</p>
+<p>Let $c_1 f_1 + c_2 f_2 + c_3 f_3 = 0$.
+\begin{align*}
+  &amp;\implies (c_1 f_1 + c_2 f_2 + c_3 f_3)(1) = 0 \\
+  &amp;\implies c_1 \cdot 1 + c_2 \cdot 1 + c_3 \cdot 1 = 0 \\
+  &amp;\implies c_1 + c_2 + c_3 = 0 \tag{i}
+\end{align*}
+\begin{align*}
+  &amp;(c_1 f_1 + c_2 f_2 + c_3 f_3)(x) = 0 \\
+  &amp;\implies c_1 f_1(x) + c_2 f_2(x) + c_3 f_3(x) = 0 \\
+  &amp;\implies c_1 t_1 + c_2 t_2 + c_3 t_3 = 0 \tag{ii}
+\end{align*}
+&amp;
+\begin{align*}
+  &amp;(c_1 f_1 + c_2 f_2 + c_3 f_3)(x^2) = 0 \\
+  &amp;\implies c_1 f_1(x^2) + c_2 f_2(x^2) + c_3 f_3(x^2) = 0 \\
+  &amp;\implies c_1 t_1^2 + c_2 t_2^2 + c_3 t_3^2 = 0 \tag{iii}
+\end{align*}</p>
+<p>Now we have following the system—
+$$\begin{aligned}
+  c_1 + c_2 + c_3 &amp;= 0 \\
+  c_1 t_1 + c_2 t_2 + c_3 t_3 &amp;= 0 \\
+  c_1 t_1^2 + c_2 t_2^2 + c_3 t_3^2 &amp;= 0.
+\end{aligned}$$</p>
+<p>In matrix form $\Rightarrow$
+\[
+  \begin{pmatrix}
+    1 &amp; 1 &amp; 1 \\
+    t_1 &amp; t_2 &amp; t_3 \\
+    t_1^2 &amp; t_2^2 &amp; t_3^2
+  \end{pmatrix}
+  \begin{pmatrix}
+    c_1 \\ c_2 \\ c_3
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    0 \\ 0 \\ 0
+  \end{pmatrix}.
+\]</p>
+<p>Let $A = \begin{pmatrix} 1 &amp; 1 &amp; 1 \\ t_1 &amp; t_2 &amp; t_3 \\ t_1^2 &amp; t_2^2 &amp; t_3^2 \end{pmatrix}$;
+$$\begin{aligned}
+  \therefore\; \det(A) &amp;= (t_1 - t_2)(t_2 - t_3)(t_3 - t_1) \\
+  &amp;\ne 0 \qquad (\because t_i \ne t_j \text{ for } i \ne j).
+\end{aligned}$$</p>
+<p>So, the above system has only one solution
+\[
+  c_1 = c_2 = c_3 = 0.
+\]</p>
+<p>Therefore $\{f_1, f_2, f_3\}$ is linearly independent &amp; hence is a basis of $V^*$.</p>
+<p> 
+ <strong>(Q)</strong> Corresponding to the basis $\{f_1, f_2, f_3\}$ of $V^*$, does $\exists$ a basis $\{p_1(x), p_2(x), p_3(x)\}$ of $V$ such that
+\[
+  f_i(p_j(x)) = \begin{cases} 1 &amp; \text{if } i = j \\ 0 &amp; \text{if } i \ne j \end{cases}\,?
+\]</p>
+<p> $\Rightarrow$ $f_i(p_j(x)) = \begin{cases} 1 &amp; \text{if } i = j \\ 0 &amp; \text{if } i \ne j. \end{cases}$
+$$\begin{aligned}
+  f_1(p_1(x)) &amp;= 1 \implies p_1(t_1) = 1 \\
+  f_2(p_1(x)) &amp;= 0 \implies p_1(t_2) = 0 \\
+  f_3(p_1(x)) &amp;= 0 \implies p_1(t_3) = 0.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  p_1(x) &amp;= \frac{(x - t_2)(x - t_3)}{(t_1 - t_2)(t_1 - t_3)} \\[4pt]
+  p_2(x) &amp;= \frac{(x - t_1)(x - t_3)}{(t_2 - t_1)(t_2 - t_3)} \\[4pt]
+  p_3(x) &amp;= \frac{(x - t_1)(x - t_2)}{(t_3 - t_1)(t_3 - t_2)}.
+\end{aligned}$$</p>
+<p>Now we will show $\{p_1(x), p_2(x), p_3(x)\}$ is linearly independent.</p>
+<p>Let $c_1 p_1(x) + c_2 p_2(x) + c_3 p_3(x) = 0$.
+$$\begin{aligned}
+  &amp;\implies c_1 p_1(t_1) + c_2 p_2(t_1) + c_3 p_3(t_1) = 0 \\
+  &amp;\implies c_1 \cdot 1 + c_2 \cdot 0 + c_3 \cdot 0 = 0 \\
+  &amp;\implies c_1 = 0.
+\end{aligned}$$</p>
+<p>Similarly acting this polynomial on $t_2$ &amp; $t_3$ respectively we obtain that
+\[
+  c_2 = c_3 = 0.
+\]</p>
+<p>Therefore $\{p_1(x), p_2(x), p_3(x)\}$ is linearly independent.</p>
+<p>Consequently $\{p_1(x), p_2(x), p_3(x)\}$ is a basis of $V$ whose dual basis is $\{f_1, f_2, f_3\}$.</p>
+<p> 
+ <strong>#</strong> Let $V$ be a vector space. For subset $S \subseteq V$, we define
+\[
+  S^0 = \{\, f \in V^* \mid f(v) = 0 \;\;\forall\; v \in S \,\}.
+\]</p>
+<p> <u><strong>Proposition:</strong></u> $S^0$ is a subspace of $V^*$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> The zero map belongs to $S^0$. So, $S^0 \ne \emptyset$.</p>
+<p>Let $f_1, f_2 \in S^0$ &amp; $c \in F$.</p>
+<p>Then $f_1(v) = 0$ &amp; $f_2(v) = 0 \;\forall\; v \in S$.</p>
+<p>Now,
+$$\begin{aligned}
+  (c f_1 + f_2)(v) &amp;= c f_1(v) + f_2(v) \\
+  &amp;= c \cdot 0 + 0 \\
+  &amp;= 0 \qquad \forall\; v \in S. \\
+  \implies c f_1 + f_2 &amp;\in S^0 \qquad \forall\; f_1, f_2 \in S^0 \text{ \&amp; } c \in F.
+\end{aligned}$$</p>
+<p>Hence $S^0$ is a subspace of $V^*$.</p>
+<p> 
+ <u><strong>Remark:</strong></u> In particular, if $W$ is a subspace of $V$, then also $W^0$ is a subspace of $V^*$.</p>
+<p> 
+ <strong>#</strong> Let $V$ be a finite-dimensional vector space with dimension $n$ &amp; let $T : V \to F$ be a non-zero linear functional.</p>
+<p>Now by rank-nullity theorem $\Rightarrow$
+$$\begin{aligned}
+  \dim(V) = n &amp;= \operatorname{rank}(T) + \operatorname{nullity}(T) \\
+  \implies \operatorname{nullity}(T) &amp;= n - \operatorname{rank}(T) \\
+  &amp;= n - 1.
+\end{aligned}$$</p>
+<p> <strong>(Q)</strong> Given a subspace $W \subseteq V$ of $\dim(W) = \dim(V) - 1$. Does there exists $T \in L(V, F)$ such that $\operatorname{Ker}(T) = W$?</p>
+<p> 
+ $\Rightarrow$ Let $\dim(V) = n$ &amp; let $\{w_1, w_2, \dots, w_{n-1}\}$ be a basis of $W$.</p>
+<p>Extend this to a basis $\{w_1, w_2, \dots, w_{n-1}, v\}$ of $V$.</p>
+<p>Now define $T : V \to F$ by
+\[
+  T(c_1 w_1 + \dots + c_{n-1} w_{n-1} + c v) = c.
+\]</p>
+<p>To check that $T$ is a linear transformation, let
+\[
+  \alpha = \sum_{i=1}^{n-1} d_i w_i + d v \,;\; d_i, d \in F,
+\]
+&amp;
+\[
+  \beta = \sum_{i=1}^{n-1} e_i w_i + e v \,;\; e_i, e \in F.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  T(c\alpha + \beta) &amp;= T\!\left(\sum_{i=1}^{n-1} c d_i w_i + c d v + \sum_{i=1}^{n-1} e_i w_i + e v\right) \\
+  &amp;= T\!\left(\sum_{i=1}^{n-1} (c d_i + e_i) w_i + (c d + e) v\right) \\
+  &amp;= c d + e \\
+  &amp;= c\,T(\alpha) + T(\beta) \qquad \forall\; \alpha, \beta \in V \text{ \&amp; } c \in F.
+\end{aligned}$$</p>
+<p>Hence $T$ is a linear transformation from $V$ to $F$.</p>
+<p>Now,
+\[
+  \operatorname{Ker}(T) = \{\, c_1 w_1 + \dots + c_{n-1} w_{n-1} + c v \mid c_i, c \in F \text{ \&amp; } T(c_1 w_1 + \dots + c_{n-1} w_{n-1} + c v) = 0 \,\}
+\]</p>
+<p>$$\begin{aligned}
+  &amp;= \{\, c_1 w_1 + \dots + c_{n-1} w_{n-1} + c v \mid c_i, c \in F \text{ \&amp; } c = 0 \,\} \\
+  &amp;= \{\, c_1 w_1 + \dots + c_{n-1} w_{n-1} \mid c_i \in F \,\} \\
+  &amp;= \operatorname{span}\{w_1, \dots, w_{n-1}\} \\
+  &amp;= W.
+\end{aligned}$$</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $W$ be a subspace of a finite-dimensional vector space $V$ over $F$. Then
+\[
+  \dim(W) + \dim(W^0) = \dim(V).
+\]</p>
+<p> $\Rightarrow$ If $W = \{0\}$, then $T(W) = \{0\} \;\forall\; T \in V^*$. In other words $W^0 = V^*$ and the equality is valid in this case.</p>
+<p>If $W = V$, then $W^0 = \{0\}$ and therefore the equality is valid in this case as well.</p>
+<p>Let $\{w_1, w_2, \dots, w_m\}$ be a basis of $W$. Then we can extend it to a basis $B = \{w_1, \dots, w_m, v_1, v_2, \dots, v_{n-m}\}$ of $V$.</p>
+<p>Consider the dual basis $B^* = \{f_1, \dots, f_m, g_1, g_2, \dots, g_{n-m}\}$ of $B$.</p>
+<p>Since $B^*$ is a basis of $V^*$, we already have that $\{g_1, g_2, \dots, g_{n-m}\}$ is linearly independent.</p>
+<p>So it remains to prove that $\{g_1, g_2, \dots, g_{n-m}\}$ spans $W^0$.</p>
+<p>Let $g \in W^0 \subseteq V^*$. Then $g(w) = 0 \;\forall\; w \in W$.</p>
+<p>Since $g \in W^0 \subseteq V^*$, then we can write
+\[
+  g = c_1 f_1 + \dots + c_m f_m + d_1 g_1 + \dots + d_{n-m} g_{n-m} \qquad \text{where } c_i, d_i \in F.
+\]
+$$\begin{aligned}
+  \therefore\; g(w_1) &amp;= c_1 f_1(w_1) + \dots + d_{n-m} g_{n-m}(w_1) \\
+  \implies 0 &amp;= c_1 \cdot 1 + c_2 \cdot 0 + \dots + d_{n-m} \cdot 0 \\
+  \implies c_1 &amp;= 0.
+\end{aligned}$$</p>
+<p>Similarly,
+$$\begin{aligned}
+  g(w_2) &amp;= c_1 f_1(w_2) + c_2 f_2(w_2) + \dots + d_{n-m} g_{n-m}(w_2) \\
+  \implies 0 &amp;= c_1 \cdot 0 + c_2 \cdot 1 + \dots + d_{n-m} \cdot 0 \\
+  \implies c_2 &amp;= 0.
+\end{aligned}$$</p>
+<p>Repeating this process, we conclude that
+\[
+  c_1 = c_2 = c_3 = \dots = c_m = 0.
+\]
+$$\begin{aligned}
+  \therefore\; g &amp;= d_1 g_1 + \dots + d_{n-m} g_{n-m} \,;\; d_i \in F \\
+  \implies g &amp;\in \operatorname{span}\{g_1, g_2, \dots, g_{n-m}\}.
+\end{aligned}$$</p>
+<p>Therefore $\{g_1, g_2, \dots, g_{n-m}\}$ is a basis of $W^0$.</p>
+<p>Therefore
+\[
+  \dim(W) + \dim(W^0) = m + (n - m) = n = \dim(V).
+\]</p>
+<p> <u><strong>Definition:</strong></u> Let $V$ be a vector space of dimension $n$ over $F$. A subspace $W$ of $V$ is said to be a “hyperspace” <span class="ednote">[Ed.: Standard term: hyperplane.]</span> if $\dim(W) = n - 1$.</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $V$ be a vector space of dimension $n$ &amp; let $W$ be a subspace of dimension $k$. Then $W$ is an intersection of $(n - k)$ hyperspaces of $V$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $\{w_1, \dots, w_k\}$ be a basis of $W$. Now we can extend it to a basis $B = \{w_1, \dots, w_k, v_1, v_2, \dots, v_{n-k}\}$ of $V$.</p>
+<p>Consider the dual basis $B^* = \{f_1, f_2, \dots, f_k, g_1, g_2, \dots, g_{n-k}\}$ of $B$.</p>
+<p>We claim that
+\[
+  W = \bigcap_{i=1}^{n-k} \operatorname{Ker}(g_i).
+\]</p>
+<p>Let $w \in W$. Then
+\[
+  w = c_1 w_1 + c_2 w_2 + \dots + c_k w_k \qquad \text{for some } c_i \in F.
+\]</p>
+<p>Since $B^*$ is the dual basis of $B$, we have
+\[
+  g_i(w_j) = 0 \qquad \forall\; i = 1, 2, \dots, n-k \text{ \&amp; } \forall\; j = 1, 2, \dots, k.
+\]</p>
+<p>Hence
+$$\begin{aligned}
+  g_i(w) &amp;= g_i(c_1 w_1 + \dots + c_k w_k) \\
+  &amp;= c_1 g_i(w_1) + \dots + c_k g_i(w_k) \\
+  &amp;= c_1 \cdot 0 + \dots + c_k \cdot 0 = 0.
+\end{aligned}$$</p>
+<p>$$\begin{aligned}
+  &amp;\implies w \in \operatorname{Ker}(g_i) \qquad \forall\; i = 1, 2, \dots, n-k \\
+  &amp;\therefore\; w \in \bigcap_{i=1}^{n-k} \operatorname{Ker}(g_i).
+\end{aligned}$$
+Therefore
+\[
+  W \subseteq \bigcap_{i=1}^{n-k} \operatorname{Ker}(g_i).
+\]</p>
+<p>Let $v \in \bigcap_{i=1}^{n-k} \operatorname{Ker}(g_i)$   (i) <span class="ednote">[Ed.: Original labels this line (i) and later references (1) and (2) on p. 33.]</span></p>
+<p>Since $B = \{w_1, \dots, w_k, v_1, \dots, v_{n-k}\}$ is a basis of $V$, then
+\[
+  v = c_1 w_1 + \dots + c_k w_k + d_1 v_1 + \dots + d_{n-k} v_{n-k}
+\]
+for some $c_i \in F$ &amp; $d_j \in F$, $i = 1, 2, \dots, k$, $j = 1, 2, \dots, n-k$.</p>
+<p>Now,
+$$\begin{aligned}
+  g_1(v) &amp;= g_1(c_1 w_1 + \dots + d_{n-k} w_{n-k}) \quad  \\
+  \implies 0 &amp;= c_1 g_1(w_1) + \dots + d_{n-k} g_1(w_{n-k}) \qquad [\because v \in \operatorname{Ker}(g_1)] \\
+  \implies d_1 \cdot 1 &amp;= 0 \implies d_1 = 0.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $w_{n-k}$; should be $v_{n-k}$.]</span></p>
+<p>Again,
+$$\begin{aligned}
+  g_2(v) &amp;= g_2(c_1 w_1 + \dots + d_{n-k} w_{n-k}) \quad  \\
+  \implies 0 &amp;= c_1 g_2(w_1) + c_2 g_2(w_2) + \dots + d_{n-k} g_2(w_{n-k}) \\
+  \implies 0 &amp;= d_2 \cdot 1 \implies d_2 = 0.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original writes $w_{n-k}$; should be $v_{n-k}$.]</span></p>
+<p>Repeating this process, we get
+\[
+  d_1 = d_2 = \dots = d_{n-k} = 0.
+\]</p>
+<p>Hence $v = c_1 w_1 + \dots + c_k w_k \implies v \in W$.</p>
+<p>Therefore,
+$$\tag{2}
+  \bigcap_{i=1}^{n-k} \operatorname{Ker}(g_i) \subseteq W.
+$$</p>
+<p>From (1) &amp; (2), we have
+\[
+  W = \bigcap_{i=1}^{n-k} \operatorname{Ker}(g_i).
+\]</p>
+<p> 
+ <strong>(Q)</strong> Let $v (\ne 0) \in V$ where $\dim(V) = n$. Then $\exists\; f \in V^*$ such that $f(v) = 0$. <span class="ednote">[Ed.: Original typo: writes $f(v) = 0$; should be $f(v) \ne 0$, as proved below.]</span></p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $W = \{v\}$. Extend $\{v\}$ to a basis $B = \{v, v_2, \dots, v_n\}$ of $V$.</p>
+<p>Consider the dual basis $B^* = \{f, f_2, \dots, f_n\}$ of $B$.</p>
+<p>Then $f(v) = 1 \ne 0$.</p>
+<p>Hence, $\exists\; f \in V^*$ such that $f(v) \ne 0$.</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $W_1$ &amp; $W_2$ be two subspaces of a finite dimensional vector space $V$. Then
+\[
+  W_1 = W_2 \iff W_1^0 = W_2^0.
+\]</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $W_1 = W_2$. Then clearly $W_1^0 = W_2^0$.</p>
+<p>Conversely, suppose $W_1^0 = W_2^0$.</p>
+<p>If possible let $W_1 \ne W_2$.</p>
+<p>Then $\exists\; w_1 \in W_1 \setminus W_2$ or $w_2 \in W_2 \setminus W_1$.</p>
+<p>Without loss of generality, assume that $w_1 \in W_1 \setminus W_2$.</p>
+<p>Let $\{\beta_1, \beta_2, \dots, \beta_m\}$ be a basis of $W_2$. Since $w_1 \notin W_2$, then $\{w_1, \beta_1, \beta_2, \dots, \beta_m\}$ is linearly independent. Now extend it to a basis $\{w_1, \beta_1, \beta_2, \dots, \beta_m, \gamma_1, \gamma_2, \dots, \gamma_s\}$ of $V$.</p>
+<p>Consider the dual basis $\{f_1, g_1, \dots, g_m, h_1, h_2, \dots, h_s\}$ of $\{w_1, \beta_1, \dots, \beta_m, \gamma_1, \dots, \gamma_s\}$.</p>
+<p>Then $f_1(\beta_i) = 0 \;\forall\; i = 1, 2, \dots, m$.</p>
+<p>Since $\{\beta_1, \beta_2, \dots, \beta_m\}$ is a basis of $W_2$, we have $f_1(w) = 0 \;\forall\; w \in W_2$.</p>
+<p>That is, $f_1 \in W_2^0$.</p>
+<p>But $f_1(w_1) = 1 \ne 0$.</p>
+<p>This implies $f_1 \notin W_1^0$.</p>
+<p>$\therefore\; W_1^0 \ne W_2^0$, a contradiction to our assumption.</p>
+<p>Hence $W_1 = W_2 \iff W_1^0 = W_2^0$.</p>
+<p> <u><strong>Double Dual:</strong></u></p>
+<p>Let $V$ be a finite-dimensional vector space over a field $F$ &amp; let $\dim(V)$. <span class="ednote">[Ed.: Original omits “$= n$” after $\dim(V)$.]</span></p>
+<p>The set of all linear transformations from $V^*$ to $F$ is called dual space of $V^*$ and is denoted by $V^{**}$.
+\[
+  \therefore\; V^{**} = L(V^*, F).
+\]</p>
+<p>For any $\alpha \in V$, we associate a mapping $L_\alpha : V^* \to F$ defined by setting
+\[
+  L_\alpha(f) = f(\alpha) \,;\; f \in V^*.
+\]</p>
+<p> 
+ <u><strong>Proposition:</strong></u> For any $\alpha \in V$, $L_\alpha$ is a linear functional on $V^*$, i.e., $L_\alpha \in V^{**}$.</p>
+<p> 
+ $\Rightarrow$ $L_\alpha : V^* \to F$ is defined by
+\[
+  L_\alpha(f) = f(\alpha) \,;\; f \in V^*.
+\]</p>
+<p>We need to prove that $L_\alpha$ is a linear transformation from $V^*$ to $F$.</p>
+<p>For that, let $c \in F$ &amp; $f, g \in V^*$.</p>
+<p>Now,
+$$\begin{aligned}
+  L_\alpha(cf + g) &amp;= (cf + g)(\alpha) \\
+  &amp;= c f(\alpha) + g(\alpha) \\
+  &amp;= c L_\alpha(f) + L_\alpha(g) \qquad \forall\; f, g \in V^* \text{ \&amp; } c \in F.
+\end{aligned}$$</p>
+<p>Hence $L_\alpha$ is a linear transformation.</p>
+<p>$\therefore\; L_\alpha \in V^{**}$.</p>
+<p> 
+ <u><strong>Remark:</strong></u> Since $\dim(V) = n$, we have $\dim(V^*) = n$.</p>
+<p>Now,
+$$\begin{aligned}
+  \dim(V^{**}) &amp;= \dim(V^*) \dim(F) \\
+  &amp;= \dim(V^*) \qquad [\because \dim(F) = 1] \\
+  &amp;= n.
+\end{aligned}$$
+$\therefore\; \dim(V) = \dim(V^{**})$.</p>
+<p>Therefore, $V \cong V^{**}$.</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $V$ be a finite-dimensional vector space over a field $F$ &amp; $\dim(V) = n$. Then the mapping $\Psi : V \to V^{**}$ defined by $\Psi(\alpha) = L_\alpha$ for $\alpha \in V$, where $L_\alpha$ is defined by $L_\alpha(f) = f(\alpha)$; $f \in V^*$, is an isomorphism.</p>
+<p> 
+ <u><strong>Proof:</strong></u> We have $\Psi : V \to V^{**}$ defined by $\Psi(\alpha) = L_\alpha$ where $L_\alpha$ is defined by $L_\alpha(f) = f(\alpha)$; $f \in V^*$.</p>
+<p>First we check that $\Psi$ is a linear transformation.</p>
+<p>Let $c \in F$ &amp; $\alpha, \beta \in V$.</p>
+<p>Now, $\Psi(c\alpha + \beta) = L_{c\alpha + \beta}$.</p>
+<p>&amp; $c\Psi(\alpha) + \Psi(\beta) = c L_\alpha + L_\beta$.</p>
+<p>To prove $\Psi$ is a linear transformation, we need to prove that $L_{c\alpha + \beta} = c L_\alpha + L_\beta$.</p>
+<p>Equivalently we need to prove that
+\[
+  L_{c\alpha + \beta}(f) = (c L_\alpha + L_\beta)(f) \qquad \forall\; f \in V^*.
+\]</p>
+<p>Now,
+$$\begin{aligned}
+  L_{c\alpha + \beta}(f) &amp;= f(c\alpha + \beta) \\
+  &amp;= c f(\alpha) + f(\beta) \qquad [\because f \in V^*] \\
+  &amp;= c L_\alpha(f) + L_\beta(f) \\
+  &amp;= (c L_\alpha + L_\beta)(f) \qquad \forall\; f \in V^*.
+\end{aligned}$$
+$$\begin{aligned}
+  \therefore\; L_{c\alpha + \beta} &amp;= c L_\alpha + L_\beta. \\
+  \implies \Psi(c\alpha + \beta) &amp;= c\Psi(\alpha) + \Psi(\beta) \qquad \forall\; \alpha, \beta \in V \text{ \&amp; } c \in F.
+\end{aligned}$$</p>
+<p>Hence $\Psi : V \to V^{**}$ is a linear transformation.</p>
+<p>Now we prove that $\Psi$ is injective.</p>
+<p>For that let $\alpha \in \operatorname{Ker}\Psi$.</p>
+<p>That is,
+$$\begin{aligned}
+  \Psi(\alpha) &amp;= 0 \quad \text{in } V^{**} \\
+  \text{i.e.,}\quad L_\alpha &amp;= 0 \quad \text{in } V^{**} \\
+  \text{i.e.,}\quad L_\alpha(f) &amp;= 0 \quad \forall\; f \in V^* \\
+  \text{i.e.,}\quad f(\alpha) &amp;= 0 \quad \forall\; f \in V^*.
+\end{aligned}$$</p>
+<p>If $\alpha$ is non-zero, then $\exists$ some $g \in V^*$ such that $g(\alpha) \ne 0$.</p>
+<p>But since $f(\alpha) = 0 \;\forall\; f \in V^*$, we must have $\alpha = 0$.</p>
+<p>Hence $\operatorname{Ker}\Psi = \{0\}$.</p>
+<p>Therefore $\Psi$ is injective.</p>
+<p>Now by the rank-nullity theorem,
+$$\begin{aligned}
+  \dim(V) &amp;= \dim(\operatorname{Im}(\Psi)) + \dim(\operatorname{Ker}(\Psi)) \\
+  \implies \dim(\operatorname{Im}(\Psi)) &amp;= \dim(V) = \dim(V^{**}) = n.
+\end{aligned}$$</p>
+<p>Since $\operatorname{Im}(\Psi) \subseteq V^{**}$, we have
+\[
+  \operatorname{Im}(\Psi) = V^{**}.
+\]</p>
+<p>In other words, $\Psi$ is surjective.</p>
+<p>Hence $\Psi : V \to V^{**}$ is an isomorphism.</p>
+<p> 
+ <u><strong>Corollary:</strong></u> For any $L \in V^{**}$, there exists a unique $\alpha \in V$ such that $L = L_\alpha$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Since the map $\Psi : V \to V^{**}$ defined by $\Psi(\alpha) = L_\alpha$ is an isomorphism.</p>
+<p>Then for any $L \in V^{**}$, $\exists$ a unique $\alpha \in V$ such that
+\[
+  \Psi(\alpha) = L \qquad \text{i.e., } L = L_\alpha.
+\]</p>
+<p> <u><strong>Theorem:</strong></u> Let $V$ be a finite-dimensional vector space with $\dim(V) = n$ over a field $F$. Let $\{f_1, f_2, \dots, f_n\}$ be a basis of $V^*$. Then $\exists$ a basis $B$ of $V$ whose dual basis is $\{f_1, f_2, \dots, f_n\}$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $\{L_1, L_2, \dots, L_n\}$ be the dual basis of $\{f_1, f_2, \dots, f_n\}$ in $V^{**}$.</p>
+<p>Since $\Psi : V \to V^{**}$ defined by $\Psi(\alpha) = L_\alpha$ is bijective. Then we conclude that
+\[
+  L_i = L_{\alpha_i} \qquad \text{for some } \alpha_i \in V \,;\; i = 1, 2, \dots, n.
+\]</p>
+<p>We claim that $\{\alpha_1, \alpha_2, \dots, \alpha_n\}$ is a basis of $V$.</p>
+<p>Since $\Psi$ is bijective linear transformation, we have that $\{\Psi^{-1}(L_{\alpha_1}), \Psi^{-1}(L_{\alpha_2}), \dots, \Psi^{-1}(L_{\alpha_n})\}$ is a basis of $V$.</p>
+<p>That is, $\{\alpha_1, \alpha_2, \dots, \alpha_n\}$ is a basis of $V$.</p>
+<p>Now,
+$$\begin{aligned}
+  f_i(\alpha_j) = L_{\alpha_j}(f_i) &amp;= 0 \quad \text{if } i \ne j \\
+  &amp;= 1 \quad \text{if } i = j.
+\end{aligned}$$
+  $\big[\because \{L_{\alpha_1}, \dots, L_{\alpha_n}\}$ is the dual basis of $\{f_1, f_2, \dots, f_n\}.\big]$</p>
+<p>Hence $\{f_1, f_2, \dots, f_n\}$ is the dual basis of $\{\alpha_1, \alpha_2, \dots, \alpha_n\}$.</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $V$ be a finite-dimensional vector space over a field $F$ &amp; let $W$ be a subspace of $V$. Then $\Psi(W) = W^{00}$, where $\Psi : V \to V^{**}$ defined by $\Psi(\alpha) = L_\alpha \;\forall\; \alpha \in V$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> First we prove that $\Psi(W) \subseteq W^{00}$.</p>
+<p>Take $\Psi(w) \in \Psi(W)$ be arbitrary where $w$ is an element of $W$.</p>
+<p>Now by definition of $\Psi$, we have
+\[
+  \Psi(w) = L_w.
+\]</p>
+<p>For any $f \in W^0$, we have
+$$\begin{aligned}
+  (\Psi(w))(f) &amp;= (L_w)(f) \\
+  &amp;= f(w) \qquad [\because L_\alpha : V^* \to F \text{ is defined by } L_\alpha(f) = f(\alpha) \;\forall\; f \in V^*] \\
+  &amp;= 0 \qquad [\because f \in W^0]
+\end{aligned}$$
+$$\begin{aligned}
+  &amp;\implies (\Psi(w))(f) = 0 \qquad \forall\; f \in W^0. \\
+  &amp;\implies \Psi(w) \in W^{00}.
+\end{aligned}$$</p>
+<p>Hence $\Psi(W) \subseteq W^{00}$.   (1)</p>
+<p>Now it remains to prove that $\dim(\Psi(W)) = \dim(W^{00})$.</p>
+<p>We have,
+$$\begin{aligned}
+  \dim(W) + \dim(W^0) &amp;= \dim(V) \\
+  \text{\&amp;}\quad \dim(W^0) + \dim(W^{00}) &amp;= \dim(V^*).
+\end{aligned}$$</p>
+<p>Since $\dim(V) = \dim(V^*)$, we have
+\[
+  \dim(W) = \dim(W^{00}).
+\]</p>
+<p>Since $\Psi : V \to V^{**}$ is an isomorphism, then
+$$\begin{aligned}
+  \dim(\Psi(W)) &amp;= \dim(W) \\
+  \therefore\; \dim(\Psi(W)) &amp;= \dim(W^{00}).
+\end{aligned}$$</p>
+<p>Hence $\Psi(W) = W^{00}$.</p>
+<p> 
+ <u><strong>Transpose of a linear transformation:</strong></u> $\Rightarrow$</p>
+<p>Let $V$ &amp; $W$ be two vector spaces over a field $F$ &amp; let $T : V \to W$ be a linear transformation.</p>
+<p>Our aim is to define the “transpose” of $T$.</p>
+<figure class="note-fig"><img src="/notes/svg/linear-transformation-ii-sem-vi-cbcs_fig2.svg" alt="Figure 2 in Linear Transformation II" width="120" height="95" loading="lazy" decoding="async"></figure><p>Define $T^t : W^* \to V^*$ by
+\[
+  T^t(g) = g \circ T \qquad \text{where } g \in W^*.
+\]</p>
+<p>We know that composition of two linear transformation is again a linear transformation. So $g \circ T : V \to F$ is a linear transformation, i.e., $g \circ T \in V^*$.</p>
+<p>So, $T^t$ is defined from $W^*$ to $V^*$.</p>
+<p> <u><strong>Proposition:</strong></u> Let $V$ &amp; $W$ be two vector spaces over a field $F$ &amp; $T : V \to W$ be a linear transformation. Then $T^t : W^* \to V^*$ is a linear transformation.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $g_1, g_2 \in W^*$ &amp; $c \in F$.</p>
+<p>We need to show that
+\[
+  T^t(c g_1 + g_2) = c\,T^t(g_1) + T^t(g_2)
+\]
+i.e., $(c g_1 + g_2) \circ T = c(g_1 \circ T) + g_2 \circ T$.</p>
+<p>For any $\alpha \in V$,
+$$\begin{aligned}
+  T^t(c g_1 + g_2) &amp;= \big((c g_1 + g_2) \circ T\big)(\alpha) = (c g_1 + g_2)(T(\alpha)) \\
+  &amp;= c g_1(T(\alpha)) + g_2(T(\alpha)) \\
+  &amp;= c(g_1 \circ T)(\alpha) + (g_2 \circ T)(\alpha) \\
+  &amp;= c\big(T^t(g_1)\big)(\alpha) + \big(T^t(g_2)\big)(\alpha) \\
+  &amp;= \big(c\,T^t(g_1) + T^t(g_2)\big)(\alpha).
+\end{aligned}$$
+<span class="ednote">[Ed.: In the first line above, the left-hand side omits the evaluation at $\alpha$: should be $(T^t(cg_1+g_2))(\alpha)$.]</span>
+\[
+  \therefore\; T^t(c g_1 + g_2) = c\,T^t(g_1) + T^t(g_2) \qquad \forall\; g_1, g_2 \in W^* \text{ \&amp; } \forall\; c \in F.
+\]</p>
+<p>Hence $T^t : W^* \to V^*$ is a linear transformation.</p>
+<p> 
+ <u><strong>Note:</strong></u> The linear transformation $T^t : W^* \to V^*$ is called “transpose” of the linear transformation $T : V \to W$.</p>
+<p> <u><strong>Theorem:</strong></u> Let $V$ &amp; $W$ be two finite-dimensional vector spaces over a field $F$ &amp; let $T : V \to W$ be a linear transformation. Then
+\[
+  \operatorname{Ker}(T^t) = (\operatorname{Im}(T))^0.
+\]</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $g \in \operatorname{Ker}(T^t)$.
+$$\begin{aligned}
+  &amp;\implies T^t(g) \equiv 0 \\
+  &amp;\implies g \circ T \equiv 0.
+\end{aligned}$$</p>
+<p>For any $\alpha \in V$, $(g \circ T)(\alpha) = 0$, i.e., $g(T(\alpha)) = 0$.</p>
+<p>Since $\operatorname{Im}(T) = \{\, T(\alpha) \mid \alpha \in V \,\}$ &amp; $g(T(\alpha)) = 0 \;\forall\; \alpha \in V$, we have $g \in (\operatorname{Im}(T))^0$.</p>
+<p>So, $\operatorname{Ker}(T^t) \subseteq (\operatorname{Im}(T))^0$.   (i)</p>
+<p>Again, let $h \in (\operatorname{Im}(T))^0$.
+$$\begin{aligned}
+  &amp;\implies h(T(\alpha)) = 0 \qquad \forall\; \alpha \in V \\
+  &amp;\implies (h \circ T)(\alpha) = 0 \qquad \forall\; \alpha \in V \\
+  &amp;\implies (T^t(h))(\alpha) = 0 \qquad \forall\; \alpha \in V \\
+  &amp;\implies T^t(h) \equiv 0 \\
+  &amp;\implies h \in \operatorname{Ker}(T^t).
+\end{aligned}$$</p>
+<p>$\therefore\; (\operatorname{Im}(T))^0 \subseteq \operatorname{Ker}(T^t)$.   (ii)</p>
+<p>From (i) &amp; (ii), we have $\operatorname{Ker}(T^t) = (\operatorname{Im}(T))^0$.</p>
+<p> <u><strong>Theorem:</strong></u> Let $V$ &amp; $W$ be two finite-dimensional vector spaces over a field $F$ and let $T : V \to W$ be a linear transformation. Then $\operatorname{rank}(T) = \operatorname{rank}(T^t)$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> We have, $T^t : W^* \to V^*$ is a linear transformation.</p>
+<p>Since $\operatorname{Im}(T) \subseteq W$, then $(\operatorname{Im}(T))^0 \subseteq W^*$.</p>
+<p>We have,
+$$\tag{i}
+  \dim(\operatorname{Im}(T)) + \dim\big((\operatorname{Im}(T))^0\big) = \dim(W^*)
+$$
+<span class="ednote">[Ed.: By the annihilator dimension theorem this equals $\dim(W)$, which equals $\dim(W^*)$ since $W$ is finite-dimensional.]</span></p>
+<p>By rank-nullity theorem, we have
+$$\tag{ii}
+  \dim(\operatorname{Ker}(T^t)) + \dim(\operatorname{Im}(T^t)) = \dim(W^*).
+$$</p>
+<p>From (i) &amp; (ii), we obtain
+$$\begin{aligned}
+  \dim(\operatorname{Im}(T)) + \dim\big((\operatorname{Im}(T))^0\big) &amp;= \dim(\operatorname{Ker}(T^t)) + \dim(\operatorname{Im}(T^t)) \\
+  \implies \dim(\operatorname{Im}(T)) &amp;= \dim(\operatorname{Im}(T^t)) \qquad \big[\because (\operatorname{Im}(T))^0 = \operatorname{Ker}(T^t)\big] \\
+  \implies \operatorname{rank}(T) &amp;= \operatorname{rank}(T^t).
+\end{aligned}$$</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $V$ &amp; $W$ be two finite-dimensional vector spaces over a field $F$ &amp; let $T : V \to W$ be a linear transformation. Then $\operatorname{Im}(T^t) = (\operatorname{Ker}(T))^0$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $T^t(g) \in \operatorname{Im}(T^t)$ where $g \in W^*$.</p>
+<p>Let $\alpha \in \operatorname{Ker} T \implies T(\alpha) = 0$.</p>
+<p>Now,
+$$\begin{aligned}
+  (T^t(g))(\alpha) &amp;= (g \circ T)(\alpha) \\
+  &amp;= g(T(\alpha)) \\
+  &amp;= g(0) \\
+  &amp;= 0 \\
+  \implies (T^t(g))(\alpha) &amp;= 0 \qquad \forall\; \alpha \in \operatorname{Ker}(T).
+\end{aligned}$$
+$\therefore\; T^t(g) \in (\operatorname{Ker}(T))^0$.</p>
+<p>Hence $\operatorname{Im}(T^t) \subseteq (\operatorname{Ker}(T))^0$.</p>
+<p>Now it remains to prove that $\dim(\operatorname{Im}(T^t)) = \dim\big((\operatorname{Ker}(T))^0\big)$.</p>
+<p>Since $\operatorname{Ker}(T) \subseteq V$, then $(\operatorname{Ker}(T))^0 \subseteq V^*$.</p>
+<p>We have,
+$$\tag{i}
+  \dim(\operatorname{Ker}(T)) + \dim\big((\operatorname{Ker}(T))^0\big) = \dim(V^*). \quad 
+$$ <span class="ednote ednote-block">[Ed.: Directly $\dim(V) = \dim(V^*)$ for finite-dimensional $V$.]</span></p>
+<p>Again by rank-nullity theorem,
+$$\tag{ii}
+  \dim(\operatorname{Im}(T)) + \dim(\operatorname{Ker}(T)) = \dim(V).
+$$</p>
+<p>Since $\dim(V) = \dim(V^*)$, then from (i) &amp; (ii), we obtain
+$$\begin{aligned}
+  \therefore\; \dim\big((\operatorname{Ker}(T))^0\big) &amp;= \dim(\operatorname{Im}(T)) \\
+  &amp;= \dim(\operatorname{Im}(T^t)).
+\end{aligned}$$</p>
+<p>Hence $(\operatorname{Ker}(T))^0 = \operatorname{Im}(T^t)$.</p>
+<p> <u><strong>Theorem:</strong></u> Let $V$ &amp; $W$ be two finite-dimensional vector spaces over a field $F$. Let $B = \{v_1, \dots, v_n\}$ &amp; $B' = \{w_1, \dots, w_m\}$ be the bases of $V$ &amp; $W$ respectively. Let $B^* = \{f_1, f_2, \dots, f_n\}$ &amp; ${B'}^* = \{g_1, g_2, \dots, g_m\}$ be the dual bases of $B$ &amp; $B'$ respectively. Let $T : V \to W$ be a linear transformation whose matrix relative to $B$ &amp; $B'$ is $A$. Then the matrix of $T^t : W^* \to V^*$ relative to ${B'}^*$ and $B^*$ is $A^t$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> To find $A$, we have
+$$\begin{aligned}
+  T(v_1) &amp;= a_{11} w_1 + \dots + a_{m1} w_m \\
+  T(v_2) &amp;= a_{12} w_1 + \dots + a_{m2} w_m \\
+  &amp;\;\;\vdots \\
+  T(v_n) &amp;= a_{1n} w_1 + \dots + a_{mn} w_m.
+\end{aligned}$$</p>
+<p>So the matrix of $T$ relative to $B$ &amp; $B'$ is
+\[
+  A = \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{m1} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{1n} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}^{T}
+  =
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{m1} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}.
+\]</p>
+<p>To determine the matrix of $T^t$ relative to ${B'}^*$ &amp; $B^*$, we have</p>
+<p>$$\begin{aligned}
+  (T^t(g_1))(v_1) &amp;= (g_1 \circ T)(v_1) \\
+  &amp;= g_1(T(v_1)) \\
+  &amp;= g_1(a_{11} w_1 + \dots + a_{m1} w_m) \\
+  &amp;= a_{11} g_1(w_1) + \dots + a_{m1} g_1(w_m) \\
+  &amp;= a_{11} \qquad \left[\because g_i(w_j) = \begin{cases} 0 &amp; \text{if } i \ne j \\ 1 &amp; \text{if } i = j \end{cases}\right].
+\end{aligned}$$</p>
+<p>Similarly, $(T^t(g_1))(v_2) = a_{12}$, $\dots$, $(T^t(g_1))(v_n) = a_{1n}$.</p>
+<p>Now for any $v \in V$, we write
+$$\begin{aligned}
+  v &amp;= c_1 v_1 + \dots + c_n v_n \\
+  \implies (T^t(g_1))(v) &amp;= (T^t(g_1))(c_1 v_1 + \dots + c_n v_n) \\
+  &amp;= c_1 a_{11} + \dots + c_n a_{1n}.
+\end{aligned}$$</p>
+<p>We claim that $T^t(g_1) = a_{11} f_1 + \dots + a_{1n} f_n$.</p>
+<p>We have $(T^t(g_1))(v) = c_1 a_{11} + \dots + c_n a_{1n}$.</p>
+<p>Now,
+$$\begin{aligned}
+  (a_{11} f_1 + \dots + a_{1n} f_n)(v) &amp;= (a_{11} f_1 + \dots + a_{1n} f_n)(c_1 v_1 + \dots + c_n v_n) \\
+  &amp;= c_1 a_{11} + \dots + c_n a_{1n} \qquad \left[\because f_i(v_j) = \begin{cases} 0 &amp; \text{if } i \ne j \\ 1 &amp; \text{if } i = j \end{cases}\right].
+\end{aligned}$$
+\[
+  \implies T^t(g_1) = a_{11} f_1 + \dots + a_{1n} f_n.
+\]</p>
+<p><u>Similarly</u>,
+$$\begin{aligned}
+  T^t(g_2) &amp;= a_{21} f_1 + \dots + a_{2n} f_n \\
+  &amp;\;\;\vdots \\
+  T^t(g_m) &amp;= a_{m1} f_1 + \dots + a_{mn} f_n.
+\end{aligned}$$</p>
+<p>Hence the matrix of $T^t$ relative to ${B'}^*$ &amp; $B^*$,
+\[
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{1n} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{m1} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}^{T}
+  =
+  \begin{bmatrix}
+    a_{11} &amp; \cdots &amp; a_{m1} \\
+    \vdots &amp; &amp; \vdots \\
+    a_{1n} &amp; \cdots &amp; a_{mn}
+  \end{bmatrix}
+  = A^t.
+\]</p>
+<p> 
+ <u><strong>Theorem:</strong></u> Let $A_{m \times n}$ be a matrix over a field $F$. Then $\operatorname{row rank}(A) = \operatorname{column rank}(A)$.</p>
+<p> 
+ <u><strong>Proof:</strong></u> Let $T : F^n \to F^m$ be a linear transformation defined by
+\[
+  T(X) = AX \,;\; X \in F^n.
+\]</p>
+<p>Then the matrix of $T$ relative to the standard bases of $F^n$ &amp; $F^m$ is $A$.</p>
+<p>So the matrix of $T^t : {F^m}^* \to {F^n}^*$ relative to the dual bases of the standard bases is $A^t$.</p>
+<p>We have, $\operatorname{column rank}(A) = \operatorname{rank}(T)$.</p>
+<p><u>Similarly</u>, $\operatorname{column rank}(A^t) = \operatorname{rank}(T^t)$.</p>
+<p>We know that $\operatorname{rank}(T) = \operatorname{rank}(T^t)$. So we get
+$$\begin{aligned}
+  \operatorname{column rank}(A) &amp;= \operatorname{column rank}(A^t) \\
+  &amp;= \operatorname{row rank}(A).
+\end{aligned}$$</p>
+<p> <u><strong>Example:</strong></u> Let $A_{n \times n} \in M_{n \times n}(\mathbb{R})$ be such that $\operatorname{trace}(A^t A) = 0$. Prove that $A = 0$.</p>
+<p> 
+ $\Rightarrow$ Let
+\[
+  A = \begin{pmatrix} a_{11} &amp; \cdots &amp; a_{1n} \\ \vdots &amp; &amp; \vdots \\ a_{n1} &amp; \cdots &amp; a_{nn} \end{pmatrix}, \qquad
+  A^t = \begin{pmatrix} a_{11} &amp; \cdots &amp; a_{n1} \\ \vdots &amp; &amp; \vdots \\ a_{1n} &amp; \cdots &amp; a_{nn} \end{pmatrix}.
+\]</p>
+<p>The $(ij)$-th entry of $A^t A$ is
+\[
+  \sum_{k=1}^{n} a_{ki} \cdot a_{kj}.
+\]</p>
+<p>So the $(ii)$-th entry of $A^t A$ is
+\[
+  \sum_{k=1}^{n} a_{ki} a_{ki} = \sum_{k=1}^{n} a_{ki}^2.
+\]</p>
+<p>By given condition, we have
+$$\begin{aligned}
+  \operatorname{trace}(A^t A) &amp;= 0 \\
+  \implies \sum_{i=1}^{n} \sum_{k=1}^{n} a_{ki}^2 &amp;= 0 \\
+  \implies a_{ki} &amp;= 0 \qquad \forall\; k = 1, 2, \dots, n \text{ \&amp; } i = 1, 2, \dots, n.
+\end{aligned}$$
+\[
+  \therefore\; A = \begin{bmatrix} 0 &amp; \cdots &amp; 0 \\ \vdots &amp; &amp; \vdots \\ 0 &amp; \cdots &amp; 0 \end{bmatrix} = O.
+\]</p>
+<p> <strong>(Q)</strong> Let $V$ be a finite-dimensional vector space over $F$. Prove that the map $\Psi : L(V, V) \to L(V^*, V^*)$ defined by $\Psi(T) = T^t$ is vector space isomorphism.</p>
+<p> 
+ $\Rightarrow$ Let $T_1, T_2 \in L(V, V)$ &amp; $c \in F$.</p>
+<p>Now,
+$$\begin{aligned}
+  \Psi(c T_1 + T_2) &amp;= (c T_1 + T_2)^t \\
+  \text{\&amp;}\quad c\Psi(T_1) + \Psi(T_2) &amp;= c T_1^t + T_2^t.
+\end{aligned}$$</p>
+<p>Now for $g \in V^*$,
+$$\begin{aligned}
+  (c T_1 + T_2)^t(g) &amp;= g \circ (c T_1 + T_2) \\
+  \text{\&amp;}\quad (c T_1^t + T_2^t)(g) &amp;= (c T_1^t)(g) + (T_2^t)(g) \\
+  &amp;= c(g \circ T_1) + (g \circ T_2).
+\end{aligned}$$</p>
+<p>We have to show, $g \circ (c T_1 + T_2) = c(g \circ T_1) + (g \circ T_2)$.</p>
+<p>For any $\alpha \in V$,
+$$\begin{aligned}
+  \big(g \circ (c T_1 + T_2)\big)(\alpha) &amp;= g\big((c T_1 + T_2)(\alpha)\big) \\
+  &amp;= g\big(c T_1(\alpha) + T_2(\alpha)\big) \\
+  &amp;= c\,g(T_1(\alpha)) + g(T_2(\alpha)) \qquad [\because g \in V^*] \\
+  &amp;= c(g \circ T_1)(\alpha) + (g \circ T_2)(\alpha) \\
+  &amp;= \big(c(g \circ T_1) + (g \circ T_2)\big)(\alpha).
+\end{aligned}$$
+$$\begin{aligned}
+  \therefore\; g \circ (c T_1 + T_2) &amp;= c(g \circ T_1) + (g \circ T_2) \\
+  \implies (c T_1 + T_2)^t &amp;= c T_1^t + T_2^t \qquad \forall\; T_1, T_2 \in L(V, V) \text{ \&amp; } c \in F.
+\end{aligned}$$</p>
+<p>Hence $\Psi$ is a linear transformation.</p>
+<p>Let $T \in \operatorname{Ker}(\Psi)$.
+$$\begin{aligned}
+  &amp;\implies \Psi(T) \equiv 0 \\
+  &amp;\implies T^t \equiv 0 \\
+  &amp;\implies T^t(g) \equiv 0 \qquad \forall\; g \in V^* \\
+  &amp;\implies g \circ T \equiv 0 \qquad \forall\; g \in V^* \\
+  &amp;\implies (g \circ T)(\alpha) = 0 \qquad \forall\; g \in V^* \text{ \&amp; } \forall\; \alpha \in V \\
+  &amp;\implies g(T(\alpha)) = 0 \qquad \forall\; g \in V^* \text{ \&amp; } \forall\; \alpha \in V \\
+  &amp;\implies T \equiv 0.
+\end{aligned}$$
+$\therefore\; \operatorname{Ker}\Psi = \{0\}$.</p>
+<p>Hence $\Psi$ is injective.</p>
+<p>Since $V$ is finite-dimensional, so is $L(V, V)$.</p>
+<p>Therefore,
+$$\begin{aligned}
+  \dim(L(V, V)) &amp;= \dim(L(V^*, V^*)) \\
+  &amp;= (\dim(V^*))^2 \\
+  &amp;= (\dim(V))^2.
+\end{aligned}$$</p>
+<p>Therefore by rank-nullity theorem, we have $\Psi$ is also surjective.</p>
+<p>Hence $\Psi$ is a vector space isomorphism.</p>
+        </section>

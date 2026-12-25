@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Metric Space I · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Metric Space I: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers Metric Space I.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/metric-space-i-sem-vi-cbcs/">
+<meta property="og:title" content="Metric Space I · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Metric Space I: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers Metric Space I.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/metric-space-i-sem-vi-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metric Space I · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Metric Space I", "url": "https://vbmath.pages.dev/notes/metric-space-i-sem-vi-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Topology & metric spaces", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="metric-space-i-sem-vi-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=6">B.Sc. CBCS · Semester VI</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(1)</span></summary><ol><li class="toc-l2"><a href="#notes"><span class="toc-num">1</span><span>Metric Space I</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester VI · Topology &amp; metric spaces</div>
+<h1>Metric Space I</h1>
+<p class="note-meta">1 section · 1 figure · about 24 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1VMoMUUPn0u1ICq5sWTWbGvBbz-usQf9P/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma15.u2">MJMA15 (Unit II) · Analysis VI — Metric Spaces</a></div></div>
+</header>
+<div class="note-body">
+<section id="notes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Metric Space I</span><a class="sec-link" href="#notes" aria-label="Link to this section">#</a></h2>
+          <p><strong><u>Metric Spaces</u></strong> <br>
+     B.Sc. Sem-VI (CBCS), Visva-Bharati University — Faithful Transcription of <em>Metric Space (I).pdf</em> (pp. 1–25)</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 1</span>
+<strong><u>Definition:</u></strong></p>
+<p>Let $X$ be a non-empty set of elements $x, y, z, \dots$. Suppose that to every pair of elements $x, y$ of $X$ there corresponds a real number $\rho(x, y)$ or $[d(x, y)]$ that satisfies the following conditions:</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> $\rho(x, y) \geqslant 0$   [Non-negativity]</li><li><strong>(ii)</strong> $\rho(x, y) = 0$ if &amp; only if $x = y$   [Identity]</li><li><strong>(iii)</strong> $\rho(x, y) = \rho(y, x)$   [Symmetry]</li><li><strong>(iv)</strong> $\rho(x, z) \leqslant \rho(x, y) + \rho(y, z)$ for all $x, y, z \in X$   [Triangle Inequality]</li></ul>
+<p>Then the set $X$ is called a <em>metric space</em>. The number $\rho(x, y)$ is called the <em>distance</em> between the elements $x$ &amp; $y$ and the above conditions (i)–(iv) are called the metric axioms. The expression $\rho(x, y)$ is also called a <em>metric</em> for the set $X$.</p>
+<p>Because the set $X$ may have more than one distance function $\rho(x, y)$ satisfying the conditions (i)–(iv), sometimes the metric space $X$ is written as $(X, \rho)$ to specify the particular distance function $\rho(x, y)$ with which it is associated.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span>
+<strong><u>Note:</u></strong> The non-negativity condition of the metric follows from the other properties:</p>
+<p>$\Rightarrow$ For $x, y \in X$,
+$$\begin{aligned}
+    \rho(x, y) &amp;= \frac{1}{2}\bigl[\rho(x, y) + \rho(x, y)\bigr] \\
+               &amp;= \frac{1}{2}\bigl[\rho(x, y) + \rho(y, x)\bigr] \quad [\text{By symmetry}] \\
+               &amp;\geqslant \frac{1}{2}\rho(x, x) \quad [\text{By Triangle inequality}] \\
+               &amp;= 0 \quad [\text{By identity}]
+\end{aligned}$$
+\[
+    \Rightarrow \rho(x, y) \geqslant 0.
+\]</p>
+<p><strong><u>Examples:</u></strong></p>
+<p><strong>(1)</strong> Let $X$ be an arbitrary non-empty set &amp; $\rho$ is defined by
+\[
+    \rho(x, y) = \begin{cases}
+        0 \,; &amp; x = y, \\
+        1 \,; &amp; x \neq y.
+    \end{cases}
+\]
+Then $(X, \rho)$ is a metric space, called “Discrete Metric space.”</p>
+<p>$\Rightarrow$ Clearly $\rho(x, y) \geqslant 0 \;\; \forall\, x, y \in X$. <br>
+Condition (i) is satisfied.</p>
+<p>By the definition of $\rho$ it is clear that
+\[
+    \rho(x, y) = 0 \text{ if \&amp; only if } x = y.
+\]
+Condition (ii) is satisfied.</p>
+<p>Suppose $x \neq y$, then $\rho(x, y) = 1 = \rho(y, x)$. <br>
+If $x = y$, then $\rho(x, y) = 0 = \rho(y, x)$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 3</span>
+$\therefore\ \rho(x, y) = \rho(y, x) \;\; \forall\, x, y \in X$. <br>
+Condition (iii) is satisfied.</p>
+<p>Take $x, y, z \in X$ be arbitrary.</p>
+<ul class="note-list custom-list"><li>Let $x = y \neq z$,
+    $$\begin{aligned}
+        \rho(x, z) = 1 &amp;\leqslant 0 + 1 \\
+                       &amp;= \rho(x, y) + \rho(y, z)
+    \end{aligned}$$
+    $\therefore\ \rho(x, z) \leqslant \rho(x, y) + \rho(y, z)$.</li><li>Let $x \neq y,\, y \neq z,\, x \neq z$,
+    $$\begin{aligned}
+        \rho(x, z) = 1 &amp;\leqslant 1 + 1 \\
+                       &amp;= \rho(x, y) + \rho(y, z)
+    \end{aligned}$$
+    $\therefore\ \rho(x, z) \leqslant \rho(x, y) + \rho(y, z)$.</li><li>Let $x = y = z$,
+    $$\begin{aligned}
+        \rho(x, z) = 0 &amp;\leqslant 0 + 0 \\
+                       &amp;= \rho(x, y) + \rho(y, z)
+    \end{aligned}$$
+    $\therefore\ \rho(x, z) \leqslant \rho(x, y) + \rho(y, z)$.</li></ul>
+<p>$\therefore\ \rho(x, z) \leqslant \rho(x, y) + \rho(y, z) \;\; \forall\, x, y, z \in X$. <br>
+So condition (iv) is satisfied. <br>
+Hence $(X, \rho)$ is a metric space.</p>
+<p><span class="ednote">[Ed.: The case $x = z \neq y$ also gives $\rho(x,z) = 0 \leqslant 1 + 1 = \rho(x,y) + \rho(y,z)$.]</span></p>
+<p> 
+<strong>(2)</strong> If we set $\rho(x, y) = |x - y|$ for $x, y \in \mathbb{R}$, then $(\mathbb{R}, \rho)$ is a metric space &amp; $\rho$ is called “Usual Metric”.</p>
+<p>$\Rightarrow$ Clearly $\rho(x, y) \geqslant 0 \;\; \forall\, x, y \in \mathbb{R}$. <br>
+Condition (i) is satisfied.</p>
+<p>For $x = y$, $\rho(x, y) = |x - x| = 0$ <br>
+&amp; $|x - y| = 0 \Rightarrow x = y$. <br>
+So, $\rho(x, y) = 0$ if &amp; only if $x = y$. <br>
+Condition (ii) is satisfied.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span>
+$$\begin{aligned}
+    \rho(x, y) = |x - y| &amp;= |y - x| \\
+                         &amp;= \rho(y, x) \quad \forall\, x, y \in \mathbb{R}.
+\end{aligned}$$
+Condition (iii) is satisfied.</p>
+<p>For $x, y, z \in \mathbb{R}$,
+$$\begin{aligned}
+    |x - z| &amp;= |x - y + y - z| \\
+            &amp;\leqslant |x - y| + |y - z| \\
+    \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z).
+\end{aligned}$$
+Condition (iv) is satisfied. <br>
+Hence $(\mathbb{R}, \rho)$ is a metric space.</p>
+<p> 
+<strong>(3)</strong> If $\mathbb{C}$ be the set of complex numbers, then $\mathbb{C}$ is a metric space with metric defined by
+\[
+    \rho(z_1, z_2) = |z_1 - z_2|.
+\]</p>
+<p>$\Rightarrow$ Clearly $|z_1 - z_2| = \rho(z_1, z_2) \geqslant 0 \;\; \forall\, z_1, z_2 \in \mathbb{C}$. <br>
+(i) is satisfied.</p>
+<p>For $z_1 = z_2$, $\rho(z_1, z_2) = |z_1 - z_1| = 0$. <br>
+&amp; $|z_1 - z_2| = 0 \Rightarrow z_1 = z_2$. <br>
+$\therefore\ \rho(z_1, z_2) = 0 \iff z_1 = z_2$. <br>
+(ii) is satisfied.</p>
+<p>\[
+    \rho(z_1, z_2) = |z_1 - z_2| = |z_2 - z_1| = \rho(z_2, z_1) \quad \forall\, z_1, z_2 \in \mathbb{C}.
+\]
+(iii) is satisfied.</p>
+<p>For $z_1, z_2, z_3 \in \mathbb{C}$,
+\[
+    |z_1 - z_3| = |z_1 - z_2 + z_2 - z_3| \leqslant |z_1 - z_2| + |z_2 - z_3|
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span>
+\[
+    \therefore\ \rho(z_1, z_3) \leqslant \rho(z_1, z_2) + \rho(z_2, z_3).
+\]
+(iv) is satisfied. <br>
+Hence $(\mathbb{C}, \rho)$ is a metric space.</p>
+<p> 
+<strong><u>Note:</u></strong> If there is a metric space on a set, an uncountably infinite number of metrics can be defined on the same set.<span class="ednote">[Ed.: This requires the set $X$ to have at least two elements ($|X| \geqslant 2$); if $|X| = 1$, there is only one metric (the zero metric).]</span></p>
+<p>$\Rightarrow$ Let $\rho(x, y)$ be a metric on a non-empty set $X$.</p>
+<p>Define $d(x, y) = \lambda \rho(x, y)$ for $\lambda &gt; 0$.</p>
+<p>Now,
+\[
+    d(x, y) \geqslant 0 \quad \forall\, x, y \in X \qquad \bigl[\rho(x, y) \geqslant 0 \;\; \forall\, x, y \in X \text{ \&amp; } \lambda &gt; 0\bigr].
+\]
+$$\begin{aligned}
+    d(x, y) = 0 &amp;\iff \lambda \rho(x, y) = 0 \\
+                &amp;\iff \rho(x, y) = 0 \quad (\because\, \lambda &gt; 0) \\
+                &amp;\iff x = y \quad [\because\, \rho(x, y) \text{ is a metric}].
+\end{aligned}$$
+$\therefore\ d(x, y) = 0 \iff x = y$.</p>
+<p>$$\begin{aligned}
+    d(x, y) = \lambda \rho(x, y) &amp;= \lambda \rho(y, x) \quad [\because\, \rho(x, y) \text{ is a metric}] \\
+                                 &amp;= d(y, x).
+\end{aligned}$$</p>
+<p>Since $\rho(x, y)$ is a metric, then for $x, y, z \in X$,
+$$\begin{aligned}
+    \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+    \Rightarrow \lambda \rho(x, z) &amp;\leqslant \lambda \rho(x, y) + \lambda \rho(y, z) \quad [\because\, \lambda &gt; 0] \\
+    \Rightarrow d(x, z) &amp;\leqslant d(x, y) + d(y, z).
+\end{aligned}$$
+$\therefore\ d(x, y)$ is a metric space<span class="ednote">[Ed.: Original slip: should read “is a metric for $X$”.]</span> for $X$.</p>
+<p>We have uncountably infinite number of choices for $\lambda$, so the number of metrics for $X$ is uncountably infinite.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 6</span>
+<strong><u>Note:</u></strong> When we say that $\mathbb{R}$ or $\mathbb{C}$ is a metric space, we shall assume that the above distance function unless otherwise stated.</p>
+<p><strong><u>Note:</u></strong> Each non-empty sub-set $Y$ of a metric space $X$ is a metric space, the distance in $Y$ being the same as in $X$.</p>
+<p> 
+<strong><u>Result:</u></strong> For any three points $x, y, z$ in a metric space $X$,
+\[
+    \bigl|\rho(x, z) - \rho(y, z)\bigr| \leqslant \rho(x, y).
+\]</p>
+<p><strong><u>Proof:</u></strong> By Triangle inequality $\Rightarrow$
+$$\begin{aligned}
+    \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+    \Rightarrow \rho(x, z) - \rho(y, z) &amp;\leqslant \rho(x, y) \qquad \text{--- (1)}
+\end{aligned}$$
+Interchanging $x$ &amp; $y$ in (1) $\Rightarrow$
+$$\begin{aligned}
+    \rho(y, z) - \rho(x, z) &amp;\leqslant \rho(y, x) = \rho(x, y) \quad [\text{By symmetry}] \\
+    \Rightarrow -\rho(x, y) &amp;\leqslant \rho(x, z) - \rho(y, z) \qquad \text{--- (2)}
+\end{aligned}$$
+From (1) &amp; (2) $\Rightarrow$
+\[
+    \bigl|\rho(x, z) - \rho(y, z)\bigr| \leqslant \rho(x, y).
+\]</p>
+<p> 
+<strong><u>Result:</u></strong> For any four points $x, y, z, w$ in a metric space $X$,
+\[
+    \bigl|\rho(x, y) - \rho(z, w)\bigr| \leqslant \rho(x, z) + \rho(y, w).
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 7</span>
+<strong><u>Proof:</u></strong> By Triangle inequality $\Rightarrow$
+$$\begin{aligned}
+    \rho(x, y) &amp;\leqslant \rho(x, z) + \rho(z, y) \\
+               &amp;= \rho(x, z) + \rho(z, w) + \rho(w, y) \quad [\text{By Triangle inequality}] \\
+    \Rightarrow \rho(x, y) - \rho(z, w) &amp;\leqslant \rho(x, z) + \rho(w, y) \\
+               &amp;= \rho(x, z) + \rho(y, w) \quad [\text{By symmetry}] \\
+    \Rightarrow \rho(x, y) - \rho(z, w) &amp;\leqslant \rho(x, z) + \rho(y, w) \qquad \text{--- (1)}
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original slip: the “$=$” should be “$\leqslant$”.]</span>
+Interchanging $x$ &amp; $z$ and $y$ &amp; $w$ $\Rightarrow$
+$$\begin{aligned}
+    \rho(z, w) - \rho(x, y) &amp;\leqslant \rho(z, x) + \rho(w, y) \\
+                            &amp;= \rho(x, z) + \rho(y, w) \quad [\text{By symmetry}] \\
+    \Rightarrow -\bigl[\rho(x, z) + \rho(y, w)\bigr] &amp;\leqslant \rho(x, y) - \rho(z, w) \qquad \text{--- (2)}
+\end{aligned}$$
+From (1) &amp; (2) $\Rightarrow$
+\[
+    \bigl|\rho(x, y) - \rho(z, w)\bigr| \leqslant \rho(x, z) + \rho(y, w).
+\]</p>
+<p><strong><u>Alternative proof:</u></strong> $\Rightarrow$ <br>
+For $x, y, z, w \in X$,
+$$\begin{aligned}
+    \bigl|\rho(x, y) - \rho(z, w)\bigr| &amp;= \bigl|\rho(x, y) - \rho(y, z) + \rho(y, z) - \rho(z, w)\bigr| \\
+    &amp;\leqslant \bigl|\rho(x, y) - \rho(y, z)\bigr| + \bigl|\rho(y, z) - \rho(z, w)\bigr| \\
+    &amp;\leqslant \rho(x, z) + \rho(y, w) \quad [\text{By previous result}]
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Uses symmetry: $|\rho(y,x)-\rho(y,z)| \leqslant \rho(x,z)$ and $|\rho(y,z)-\rho(w,z)| \leqslant \rho(y,w)$.]</span>
+\[
+    \therefore\ \bigl|\rho(x, y) - \rho(z, w)\bigr| \leqslant \rho(x, z) + \rho(y, w).
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 8</span>
+<strong><u>Example:</u></strong> Define a function $\rho : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ by
+\[
+    \rho(x, y) = |x^2 - y^2| \quad \text{for } x, y \in \mathbb{R}.
+\]
+Show that $\rho$ is not a metric on $\mathbb{R}$.</p>
+<p>$\Rightarrow$ Take $x = 1$ &amp; $y = -1$. Then clearly $x \neq y$. <br>
+But
+$$\begin{aligned}
+    \rho(x, y) &amp;= |x^2 - y^2| \\
+               &amp;= |1^2 - (-1)^2| \\
+               &amp;= 0.
+\end{aligned}$$
+So, the condition $\rho(x, y) = 0$ if &amp; only if $x = y$ is not satisfied. <br>
+Hence, $\rho$ is not a metric on $\mathbb{R}$.</p>
+<p> 
+ <span class="boxed">
+<strong><u>Cauchy–Schwarz inequality:</u></strong></span></p>
+<p>If $u_1, u_2, \dots, u_n$ &amp; $v_1, v_2, \dots, v_n$ are all real numbers, then
+\[
+    \left(\sum_{i=1}^{n} u_i v_i\right)^2 \leqslant \left(\sum_{i=1}^{n} u_i^2\right)\left(\sum_{i=1}^{n} v_i^2\right).
+\]
+</p>
+<p> 
+<strong><u>Example:</u></strong> $n$-dimensional Euclidean space $\mathbb{R}^n$ is a metric space.</p>
+<p>$\Rightarrow$ Let $X$ denote the $n$-dimensional Euclidean space $\mathbb{R}^n$. For $x, y$ in $X$ with $x = (x_1, x_2, \dots, x_n)$ &amp; $y = (y_1, y_2, \dots, y_n)$ we define</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 9</span>
+\[
+    \rho(x, y) = \left[\sum_{i=1}^{n} (x_i - y_i)^2\right]^{\frac{1}{2}}.
+\]
+Now, $\rho(x, y) \geqslant 0 \;\; \forall\, x, y \in X$.</p>
+<p>And $\rho(x, y) = 0$ if &amp; only if $x_i = y_i\,; \; i = 1, 2, \dots, n$, i.e., if &amp; only if $x = y$. Also $\rho(x, y) = \rho(y, x)$ obviously holds.</p>
+<p>We know that, if $u_1, u_2, \dots, u_n$; $v_1, v_2, \dots, v_n$ are all real numbers, then
+\[
+    \left[\sum_{i=1}^{n} (u_i + v_i)^2\right]^{\frac{1}{2}} \leqslant \left(\sum_{i=1}^{n} u_i^2\right)^{\frac{1}{2}} + \left(\sum_{i=1}^{n} v_i^2\right)^{\frac{1}{2}} \qquad \text{--- (1)}
+\]
+<span class="ednote">[Ed.: This is Minkowski's inequality for finite sums with $p=2$, which follows from the Cauchy–Schwarz inequality stated on p. 8.]</span></p>
+<p>Let $x = (x_1, x_2, \dots, x_n)$; $y = (y_1, y_2, \dots, y_n)$ &amp; $z = (z_1, z_2, \dots, z_n)$ be any three elements of $X$. Now putting $u_i = x_i - y_i$ &amp; $v_i = y_i - z_i$ ($i = 1, 2, \dots, n$) in the inequality (1), we obtain
+$$\begin{aligned}
+    \left\{\sum_{i=1}^{n} \bigl[(x_i - y_i) + (y_i - z_i)\bigr]^2\right\}^{\frac{1}{2}}
+    &amp;\leqslant \left(\sum_{i=1}^{n} (x_i - y_i)^2\right)^{\frac{1}{2}} + \left(\sum_{i=1}^{n} (y_i - z_i)^2\right)^{\frac{1}{2}} \\
+    \Rightarrow \left[\sum_{i=1}^{n} (x_i - z_i)^2\right]^{\frac{1}{2}}
+    &amp;\leqslant \left[\sum_{i=1}^{n} (x_i - y_i)^2\right]^{\frac{1}{2}} + \left[\sum_{i=1}^{n} (y_i - z_i)^2\right]^{\frac{1}{2}}
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span>
+i.e., $\rho(x, z) \leqslant \rho(x, y) + \rho(y, z)$.</p>
+<p>Hence $X = \mathbb{R}^n$ is a metric space. <br>
+The above metric on $\mathbb{R}^n$ is called the “Euclidean Metric”.</p>
+<p> 
+<strong><u>Example:</u></strong> On the set $\mathbb{R}^N$<span class="ednote">[Ed.: Original typo: $\mathbb{R}^N$ for $\mathbb{R}^n$.]</span> of all ordered $n$-tuples of real numbers, let us consider a function
+\[
+    \rho : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}
+\]
+given by
+\[
+    \rho(x, y) = \max\bigl\{\,|x_i - y_i| \;\big|\; i = 1, 2, \dots, n\,\bigr\}.
+\]
+Show that $\rho$ is a metric on $\mathbb{R}^n$.</p>
+<p>$\Rightarrow$ For $x = (x_1, x_2, \dots, x_n)$ &amp; $y = (y_1, y_2, \dots, y_n)$ in $X = \mathbb{R}^n$, $|x_i - y_i| \geqslant 0 \;\; \forall\, i = 1, 2, \dots, n$. <br>
+So, $\rho(x, y) \geqslant 0 \;\; \forall\, x, y \in X$.</p>
+<p>And $\rho(x, y) = 0$ if &amp; only if $|x_i - y_i| = 0 \;\; \forall\, i$, i.e., if &amp; only if $x = y$.</p>
+<p>Again, $\rho(x, y) = \rho(y, x)$ obviously holds.</p>
+<p>Let $x = (x_1, x_2, \dots, x_n)$, $y = (y_1, y_2, \dots, y_n)$ &amp; $z = (z_1, z_2, \dots, z_n)$ be any three elements of $X$.</p>
+<p>Now,
+$$\begin{aligned}
+    |x_i - z_i| &amp;= |x_i - y_i + y_i - z_i| \\
+                &amp;\leqslant |x_i - y_i| + |y_i - z_i| \\
+                &amp;\leqslant \max\bigl\{\,|x_i - y_i| \;\big|\; i = 1, 2, \dots, n\,\bigr\} + \max\bigl\{\,|y_i - z_i| \;\big|\; i = 1, 2, \dots, n\,\bigr\}
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span>
+\[
+    \Rightarrow |x_i - z_i| \leqslant \rho(x, y) + \rho(y, z) \quad \forall\, i = 1, 2, \dots, n.
+\]
+This implies,
+$$\begin{aligned}
+    \max\bigl\{\,|x_i - z_i| \;\big|\; i = 1, 2, \dots, n\,\bigr\} &amp;\leqslant \rho(x, y) + \rho(x, z) \\
+    \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(x, z).
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original slip: $\rho(x, z)$ on the RHS should be $\rho(y, z)$.]</span> <span class="ednote ednote-block">[Ed.: Original slip: $\rho(x, z)$ on the RHS should be $\rho(y, z)$.]</span>
+Hence $\rho$ is a metric on $\mathbb{R}^n$.</p>
+<p> 
+<strong><u>Example:</u></strong> On $\mathbb{R}^n$, let us consider a function $\rho : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ given by
+\[
+    \rho(x, y) = \sum_{i=1}^{n} |x_i - y_i|.
+\]
+Show that $\rho$ is a metric on $\mathbb{R}^n$.</p>
+<p>$\Rightarrow$ For $x = (x_1, x_2, \dots, x_n)$ &amp; $y = (y_1, y_2, \dots, y_n)$ in $X$,
+\[
+    \rho(x, y) \geqslant 0.
+\]
+And $\rho(x, y) = 0$ if &amp; only if $|x_i - y_i| = 0 \;\; \forall\, i$, i.e., if &amp; only if $x = y$.</p>
+<p>Again
+\[
+    \rho(x, y) = \sum_{i=1}^{n} |x_i - y_i| = \sum_{i=1}^{n} |y_i - x_i| = \rho(y, x) \quad \forall\, x, y \in X.
+\]
+Let $x = (x_1, \dots, x_n)$, $y = (y_1, y_2, \dots, y_n)$ &amp; $z = (z_1, z_2, \dots, z_n)$ be any three elements of $X$.</p>
+<p>Now,
+\[
+    \rho(x, z) = \sum_{i=1}^{n} |x_i - z_i| = |x_1 - z_1| + |x_2 - z_2| + \dots + |x_n - z_n|
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span>
+$$\begin{aligned}
+    &amp;= |x_1 - y_1 + y_1 - z_1| + |x_2 - y_2 + y_2 - z_2| + \dots + |x_n - y_n + y_n - z_n| \\
+    &amp;\leqslant |x_1 - y_1| + |y_1 - z_1| + |x_2 - y_2| + |y_2 - z_2| + \dots + |x_n - y_n| + |y_n - z_n| \\
+    &amp;= \bigl(|x_1 - y_1| + |x_2 - y_2| + \dots + |x_n - y_n|\bigr) + \bigl(|y_1 - z_1| + |y_2 - z_2| + \dots + |y_n - z_n|\bigr) \\
+    &amp;= \sum_{i=1}^{n} |x_i - y_i| + \sum_{i=1}^{n} |y_i - z_i| \\
+    &amp;= \rho(x, y) + \rho(y, z).
+\end{aligned}$$
+\[
+    \therefore\ \rho(x, z) \leqslant \rho(x, y) + \rho(y, z).
+\]
+Hence $\rho$ is a metric on $\mathbb{R}^n$, called “Rectangular Metric”.</p>
+<p> 
+<strong><u>Example:</u></strong> Let $\rho : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$ be defined by
+\[
+    \rho(x, y) = |x_1 - y_1| + |x_2 - y_2|
+\]
+where $x = (x_1, x_2)$ &amp; $y = (y_1, y_2)$ in $\mathbb{R}^2$.</p>
+<p>Then $(\mathbb{R}^2, \rho)$ is a metric space.<span class="ednote">[Ed.: This is the $n=2$ special case of the Rectangular Metric proved above.]</span></p>
+<figure class="note-fig"><img src="/notes/svg/metric-space-i-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Metric Space I" width="287" height="230" loading="lazy" decoding="async"></figure><p><span class="src-page" title="Page in the handwritten or printed original">p. 13</span>
+<strong><u>Example:</u></strong> Let $X$ be a non-empty set and $\rho$ be a real-valued function of ordered pairs of elements of $X$ which satisfies the following two conditions $\Rightarrow$</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> $\rho(x, y) = 0$ if &amp; only if $x = y$</li><li><strong>(ii)</strong> $\rho(x, y) \leqslant \rho(x, z) + \rho(y, z)$ for all $x, y, z \in X$.</li></ul>
+<p>Show that $\rho(x, y)$ is a metric on $X$.</p>
+<p><strong><u>Proof:</u></strong> From (ii),
+\[
+    \rho(x, y) \leqslant \rho(x, z) + \rho(y, z).
+\]
+Putting $z = x$,
+$$\begin{aligned}
+    \rho(x, y) &amp;\leqslant \rho(x, x) + \rho(y, x) \\
+               &amp;= \rho(y, x) \quad [\text{By (i)}] \\
+    \Rightarrow \rho(x, y) &amp;\leqslant \rho(y, x) \qquad \text{--- (1)}
+\end{aligned}$$
+Interchanging $x$ &amp; $y$,
+\[
+    \rho(y, x) \leqslant \rho(x, y) \qquad \text{--- (2)}
+\]
+From (1) &amp; (2),
+\[
+    \rho(x, y) = \rho(y, x) \quad \forall\, x, y \in X \qquad \text{--- (iii)}
+\]
+Now from (ii),
+$$\begin{aligned}
+    \rho(x, y) &amp;\leqslant \rho(x, z) + \rho(y, z) \\
+               &amp;= \rho(x, z) + \rho(z, y) \quad [\text{From (iii)}]
+\end{aligned}$$
+i.e., $\rho(x, y) \leqslant \rho(x, z) + \rho(y, z)$<span class="ednote">[Ed.: Original slip: last line repeats $\rho(y,z)$ instead of $\rho(z,y)$.]</span> $\;\; \forall\, x, y, z \in X$.   — (iv)</p>
+<p>Now,
+$$\begin{aligned}
+    \rho(x, y) &amp;= \frac{1}{2}\bigl[\rho(x, y) + \rho(x, y)\bigr] \\
+               &amp;= \frac{1}{2}\bigl[\rho(x, y) + \rho(y, x)\bigr] \quad (\text{From (iii)}) \\
+               &amp;\geqslant \frac{1}{2}\rho(x, x) \quad [\text{From (iv)}]
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 14</span>
+\[
+    \Rightarrow \rho(x, y) \geqslant \frac{1}{2}\rho(x, x) = 0 \quad [\text{From (i)}].
+\]
+Hence $\rho$ is a metric on $X$.</p>
+<p> 
+# For any two real numbers $a$ &amp; $b$,
+\[
+    \frac{|a + b|}{1 + |a + b|} \leqslant \frac{|a|}{1 + |a|} + \frac{|b|}{1 + |b|}.
+\]
+$\Rightarrow$
+$$\begin{aligned}
+    \frac{|a + b|}{1 + |a + b|} &amp;= \frac{1}{1 + \dfrac{1}{|a + b|}} \leqslant \frac{|a| + |b|}{1 + |a| + |b|} \\
+    &amp;= \frac{|a|}{1 + |a| + |b|} + \frac{|b|}{1 + |a| + |b|} \\
+    &amp;\leqslant \frac{|a|}{1 + |a|} + \frac{|b|}{1 + |b|}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Dividing by $|a+b|$ assumes $|a+b| \neq 0$; when $a + b = 0$, $\text{LHS} = 0 \leqslant \text{RHS}$ holds trivially.]</span>
+<em>Side derivation:</em>
+$$\begin{aligned}
+    |a + b| &amp;\leqslant |a| + |b| \\
+    \Rightarrow \frac{1}{|a + b|} &amp;\geqslant \frac{1}{|a| + |b|} \\
+    \Rightarrow 1 + \frac{1}{|a + b|} &amp;\geqslant 1 + \frac{1}{|a| + |b|} \\
+    \Rightarrow 1 + \frac{1}{|a + b|} &amp;\geqslant \frac{|a| + |b| + 1}{|a| + |b|} \\
+    \therefore\ \frac{1}{1 + \dfrac{1}{|a| + |b|}} &amp;\leqslant \frac{|a| + |b|}{1 + |a| + |b|}.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original slip: $\frac{1}{1 + 1/(|a|+|b|)} = \frac{|a|+|b|}{1+|a|+|b|}$ (equality), while $\frac{1}{1 + 1/|a+b|} \leqslant \frac{|a|+|b|}{1+|a|+|b|}$.]</span>
+\[
+    \therefore\ \frac{|a + b|}{1 + |a + b|} \leqslant \frac{|a|}{1 + |a|} + \frac{|b|}{1 + |b|}.
+\]</p>
+<p> 
+<strong><u>Example:</u></strong> Let $(X, \rho)$ be a metric space. Show that $(X, d)$ is also a metric space where
+\[
+    d(x, y) = \frac{\rho(x, y)}{1 + \rho(x, y)}.
+\]
+$\Rightarrow$
+\[
+    d(x, y) = \frac{\rho(x, y)}{1 + \rho(x, y)} \geqslant 0 \quad \forall\, x, y \in X \qquad \bigl[\because\, \rho(x, y) \geqslant 0 \;\; \forall\, x, y \in X\bigr].
+\]
+\[
+    d(x, y) = 0 \iff \frac{\rho(x, y)}{1 + \rho(x, y)} = 0 \iff \rho(x, y) = 0 \iff x = y
+\]</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 15</span>
+($\because\, \rho$ is a metric on $X$). <br>
+$\Rightarrow d(x, y) = 0$ if &amp; only if $x = y$.</p>
+<p>And,
+$$\begin{aligned}
+    d(y, x) &amp;= \frac{\rho(y, x)}{1 + \rho(y, x)} \\
+            &amp;= \frac{\rho(x, y)}{1 + \rho(x, y)} \quad [\rho \text{ is a metric on } X] \\
+            &amp;= d(x, y) \quad \forall\, x, y \in X.
+\end{aligned}$$
+Now,
+$$\begin{aligned}
+    d(x, z) &amp;= \frac{\rho(x, z)}{1 + \rho(x, z)} \\
+            &amp;= \frac{1 + \rho(x, z) - 1}{1 + \rho(x, z)} \\
+            &amp;= 1 - \frac{1}{1 + \rho(x, z)} \\
+            &amp;\leqslant 1 - \frac{1}{1 + \rho(x, y) + \rho(y, z)} \\
+            &amp;= \frac{\rho(x, y) + \rho(y, z)}{1 + \rho(x, y) + \rho(y, z)} \\
+            &amp;= \frac{\rho(x, y)}{1 + \rho(x, y) + \rho(y, z)} + \frac{\rho(y, z)}{1 + \rho(x, y) + \rho(y, z)} \\
+            &amp;\leqslant \frac{\rho(x, y)}{1 + \rho(x, y)} + \frac{\rho(y, z)}{1 + \rho(y, z)} \\
+            &amp;= d(x, y) + d(y, z).
+\end{aligned}$$
+<em>Side justification:</em> Since $\rho$ is a metric,
+$$\begin{aligned}
+    \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+    \Rightarrow 1 + \rho(x, z) &amp;\leqslant 1 + \rho(x, y) + \rho(y, z) \\
+    \Rightarrow \frac{1}{1 + \rho(x, z)} &amp;\geqslant \frac{1}{1 + \rho(x, y) + \rho(y, z)} \\
+    \Rightarrow -\frac{1}{1 + \rho(x, z)} &amp;\leqslant -\frac{1}{1 + \rho(x, y) + \rho(y, z)}.
+\end{aligned}$$
+$\therefore\ d(x, z) \leqslant d(x, y) + d(y, z) \;\; \forall\, x, y, z \in X$. <br>
+Hence $(X, d)$ is also a metric space.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 16</span>
+<strong><u>Example:</u></strong> Space of all continuous functions is a metric space.</p>
+<p>$\Rightarrow$ Let $X$ denote the set of all real-valued continuous functions $x(t)$ defined on the closed interval $[a, b]$. For $x \equiv x(t)$ &amp; $y \equiv y(t)$ in $X$, define a metric in $X$ by
+\[
+    \rho(x, y) = \sup_{a \leqslant t \leqslant b} |x(t) - y(t)|.
+\]
+Clearly $\rho(x, y)$ is well-defined as $x(t)$ &amp; $y(t)$ are continuous on $[a, b]$ &amp; hence bounded on $[a, b]$.</p>
+<p>Now,</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> $\rho(x, y) \geqslant 0 \quad \bigl[\text{Since } |x(t) - y(t)| \geqslant 0 \;\; \forall\, t \in [a, b]\bigr]$.</li><li><strong>(ii)</strong> $\rho(x, y) = 0$ if &amp; only if $x(t) = y(t) \;\; \forall\, t \in [a, b]$, i.e., if &amp; only if $x = y$.</li><li><strong>(iii)</strong> $$\begin{aligned}
+        \rho(x, y) &amp;= \sup_{a \leqslant t \leqslant b} |x(t) - y(t)| \\
+                   &amp;= \sup_{a \leqslant t \leqslant b} |y(t) - x(t)| \\
+                   &amp;= \rho(y, x) \quad \forall\, x, y \in X.
+    \end{aligned}$$</li><li><strong>(iv)</strong> Let $z \equiv z(t) \in X$. For every $t \in [a, b]$,
+    $$\begin{aligned}
+        |x(t) - z(t)| &amp;= |x(t) - y(t) + y(t) - z(t)| \\
+                      &amp;\leqslant |x(t) - y(t)| + |y(t) - z(t)|
+    \end{aligned}$$</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 17</span>
+$$\begin{aligned}
+    &amp;\leqslant \sup_{a \leqslant t \leqslant b} |x(t) - y(t)| + \sup_{a \leqslant t \leqslant b} |y(t) - z(t)| \\
+    &amp;= \rho(x, y) + \rho(y, z).
+\end{aligned}$$
+$$\begin{aligned}
+    \therefore\ \sup_{a \leqslant t \leqslant b} |x(t) - z(t)| &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+    \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(x, z) \quad \forall\, x, y, z \in X.
+\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Original slip: $\rho(x, z)$ on the RHS should be $\rho(y, z)$.]</span>
+So, $\rho$ is a metric on $X$.</p>
+<p>The set of all real-valued continuous functions defined on the closed interval $[a, b]$ with the above metric is called the space of continuous functions and is denoted by $C[a, b]$.</p>
+<p> 
+<strong><u>Example:</u></strong> The space of all bounded functions over a closed interval $[a, b]$ is a metric space, and it is denoted by $B[a, b]$.</p>
+<p>$\Rightarrow$ Let $X$ denote the set of all bounded functions over closed interval $[a, b]$. For $x \equiv x(t)$ &amp; $y \equiv y(t)$ in $X$, define a metric in $X$ by
+\[
+    \rho(x, y) = \sup_{a \leqslant t \leqslant b} |x(t) - y(t)|.
+\]
+Clearly $\rho(x, y)$ is well-defined as $x(t)$ &amp; $y(t)$ are bounded on $[a, b]$.</p>
+<p>Now,</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> $\rho(x, y) \geqslant 0 \quad \bigl[\text{Since } |x(t) - y(t)| \geqslant 0 \;\; \forall\, t \in [a, b]\bigr]$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 18</span></p>
+<ul class="note-list custom-list"><li><strong>(ii)</strong> $\rho(x, y) = 0$ if &amp; only if $x(t) = y(t) \;\; \forall\, t \in [a, b]$, i.e., if &amp; only if $x = y$.</li><li><strong>(iii)</strong> $$\begin{aligned}
+        \rho(x, y) &amp;= \sup_{a \leqslant t \leqslant b} |x(t) - y(t)| \\
+                   &amp;= \sup_{a \leqslant t \leqslant b} |y(t) - x(t)| = \rho(y, x) \quad \forall\, x, y \in X.
+    \end{aligned}$$</li><li><strong>(iv)</strong> Let $z \equiv z(t) \in X$. Now, for every $t \in [a, b]$,
+    $$\begin{aligned}
+        |x(t) - z(t)| &amp;= |x(t) - y(t) + y(t) - z(t)| \\
+                      &amp;\leqslant |x(t) - y(t)| + |y(t) - z(t)| \\
+                      &amp;\leqslant \sup_{a \leqslant t \leqslant b} |x(t) - y(t)| + \sup_{a \leqslant t \leqslant b} |y(t) - z(t)| \\
+                      &amp;= \rho(x, y) + \rho(y, z).
+    \end{aligned}$$
+    $$\begin{aligned}
+        \therefore\ \sup_{a \leqslant t \leqslant b} |x(t) - z(t)| &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+        \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \quad \forall\, x, y, z \in X.
+    \end{aligned}$$</li></ul>
+<p>So, $\rho$ is a metric on $X$. <br>
+Hence the space of all bounded functions over $[a, b]$ is a metric space.</p>
+<p> 
+<strong><u>Example:</u></strong> Space of all bounded sequences of real numbers is a metric space.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 19</span>
+$\Rightarrow$ Let $X$ denote the set of all bounded sequences of real numbers.</p>
+<p>If $x = \{x_n\}$ &amp; $y = \{y_n\}$ are elements of $X$, we introduce the distance between $x$ &amp; $y$ by setting
+\[
+    \rho(x, y) = \sup_{n} |x_n - y_n|.
+\]
+Since the sequences $\{x_n\}$ &amp; $\{y_n\}$ are bounded, so $\rho(x, y)$ is well-defined.</p>
+<p>Now,</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> $\rho(x, y) \geqslant 0 \quad \bigl[\text{Since } |x_n - y_n| \geqslant 0 \;\; \forall\, n \in \mathbb{N}\bigr]$.</li><li><strong>(ii)</strong> $\rho(x, y) = 0$ if &amp; only if $x_n = y_n \;\; \forall\, n \in \mathbb{N}$, i.e., if &amp; only if $x = y$.</li><li><strong>(iii)</strong> $$\begin{aligned}
+        \rho(x, y) &amp;= \sup_{n} |x_n - y_n| \\
+                   &amp;= \sup_{n} |y_n - x_n| = \rho(y, x) \quad \forall\, x, y \in X.
+    \end{aligned}$$</li><li><strong>(iv)</strong> Let $z = \{z_n\} \in X$. Now,
+    $$\begin{aligned}
+        |x_n - z_n| &amp;= |x_n - y_n + y_n - z_n| \\
+                    &amp;\leqslant |x_n - y_n| + |y_n - z_n| \\
+                    &amp;\leqslant \sup_{n} |x_n - y_n| + \sup_{n} |y_n - z_n| \\
+                    &amp;= \rho(x, y) + \rho(y, z).
+    \end{aligned}$$
+    $$\begin{aligned}
+        \therefore\ \sup_{n} |x_n - z_n| &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+        \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \quad \forall\, x, y, z \in X.
+    \end{aligned}$$</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 20</span>
+So, $\rho$ is a metric on $X$.</p>
+<p>The space of all bounded sequences of real numbers is denoted by ‘$m$’.</p>
+<p> 
+<strong><u>Example:</u></strong> The space of all convergent sequences of real numbers is a metric space. This metric space is denoted by the symbol ‘$c$’. Clearly $c \subset m$.</p>
+<p>$\Rightarrow$ Let $X$ denote the set of all convergent sequences of real numbers.</p>
+<p>For $x = \{x_n\}$ &amp; $y = \{y_n\}$ in $X$, we introduce a metric $\rho(x, y)$ by setting
+\[
+    \rho(x, y) = \sup_{n} |x_n - y_n|.
+\]
+Since $\{x_n\}$ &amp; $\{y_n\}$ are convergent and so they are bounded and hence $\rho(x, y)$ is well-defined.</p>
+<p>Now,</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> $\rho(x, y) \geqslant 0 \quad \bigl[\text{Since } |x_n - y_n| \geqslant 0 \;\; \forall\, n \in \mathbb{N}\bigr]$.</li><li><strong>(ii)</strong> $\rho(x, y) = 0$ if &amp; only if $x_n = y_n \;\; \forall\, n \in \mathbb{N}$, i.e., if &amp; only if $x = y$.</li><li><strong>(iii)</strong> $$\begin{aligned}
+        \rho(x, y) &amp;= \sup_{n} |x_n - y_n| \\
+                   &amp;= \sup_{n} |y_n - x_n| = \rho(y, x) \quad \forall\, x, y \in X.
+    \end{aligned}$$</li><li><strong>(iv)</strong> Let $z = \{z_n\} \in X$. Now,
+    \[
+        |x_n - z_n| = |x_n - y_n + y_n - z_n|
+    \]</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 21</span>
+$$\begin{aligned}
+    &amp;\leqslant |x_n - y_n| + |y_n - z_n| \\
+    &amp;\leqslant \sup_{n} |x_n - y_n| + \sup_{n} |y_n - z_n| \\
+    &amp;= \rho(x, y) + \rho(y, z).
+\end{aligned}$$
+$$\begin{aligned}
+    \therefore\ \sup_{n} |x_n - z_n| &amp;\leqslant \rho(x, y) + \rho(y, z) \\
+    \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \quad \forall\, x, y, z \in X.
+\end{aligned}$$
+So, $\rho$ is a metric on $X$. <br>
+$\therefore$ The space of all convergent sequences of real numbers is a metric space.</p>
+<p> 
+<strong><u>Example:</u></strong> Space of all sequences of real numbers is a metric space.</p>
+<p>$\Rightarrow$ Let $X$ denote the set of all sequences of real numbers, not necessarily convergent, not even bounded. If $x = \{x_n\}$ &amp; $y = \{y_n\}$ is in $X$, then we set
+\[
+    \rho(x, y) = \sum_{n=1}^{\infty} \frac{1}{2^n} \cdot \frac{|x_n - y_n|}{1 + |x_n - y_n|}.
+\]
+Because the right hand series is convergent,<span class="ednote">[Ed.: Each term satisfies $0 \leqslant \frac{1}{2^n}\frac{|x_n - y_n|}{1 + |x_n - y_n|} &lt; \frac{1}{2^n}$, and $\sum_{n=1}^{\infty} \frac{1}{2^n} = 1$ converges.]</span> so $\rho(x, y)$ is finite. We now verify $\rho(x, y)$ satisfies the metric axioms.</p>
+<ul class="note-list custom-list"><li><strong>(i)</strong> Clearly $\rho(x, y) \geqslant 0 \quad \forall\, x, y \in X$.</li><li><strong>(ii)</strong> $\rho(x, y) = 0$ if &amp; only if $x_n = y_n \;\; \forall\, n \in \mathbb{N}$, i.e., if &amp; only if $x = y$.</li></ul>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 22</span></p>
+<ul class="note-list custom-list"><li><strong>(iii)</strong> $$\begin{aligned}
+        \rho(x, y) &amp;= \sum_{n=1}^{\infty} \frac{1}{2^n} \frac{|x_n - y_n|}{1 + |x_n - y_n|} \\
+                   &amp;= \sum_{n=1}^{\infty} \frac{1}{2^n} \frac{|y_n - x_n|}{1 + |y_n - x_n|} \\
+                   &amp;= \rho(y, x) \quad \forall\, x, y \in X.
+    \end{aligned}$$</li><li><strong>(iv)</strong> Let $z = \{z_n\}$. Now,
+    $$\begin{aligned}
+        \frac{|x_n - z_n|}{1 + |x_n - z_n|} &amp;= \frac{|(x_n - y_n) + (y_n - z_n)|}{1 + |(x_n - y_n) + (y_n - z_n)|} \\
+        &amp;\leqslant \frac{|x_n - y_n|}{1 + |x_n - y_n|} + \frac{|y_n - z_n|}{1 + |y_n - z_n|}
+    \end{aligned}$$
+    \[
+        \left[\text{For } a, b \text{ real numbers, } \frac{|a + b|}{1 + |a + b|} \leqslant \frac{|a|}{1 + |a|} + \frac{|b|}{1 + |b|}\right]
+    \]
+    for $n = 1, 2, \dots$. <br>
+    Multiplying both sides by $2^{-n}$ and summing over $n$, we obtain $\Rightarrow$
+    $$\begin{aligned}
+        \sum_{n=1}^{\infty} \frac{1}{2^n} \frac{|x_n - z_n|}{1 + |x_n - z_n|}
+        &amp;\leqslant \sum_{n=1}^{\infty} \frac{1}{2^n} \frac{|x_n - y_n|}{1 + |x_n - y_n|} + \sum_{n=1}^{\infty} \frac{1}{2^n} \frac{|y_n - z_n|}{1 + |y_n - z_n|} \\
+        \Rightarrow \rho(x, z) &amp;\leqslant \rho(x, y) + \rho(y, z) \quad \forall\, x, y, z \in X.
+    \end{aligned}$$</li></ul>
+<p>$\therefore$ The space of all sequences of real numbers is denoted by the symbol ‘$s$’. <br>
+Clearly, $c \subset m \subset s$.</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 23</span>
+<strong><u>Note:</u></strong> One can easily define the metric as
+\[
+    \rho(x, y) = \sum_{n=1}^{\infty} a_n \frac{|x_n - y_n|}{1 + |x_n - y_n|}
+\]
+where $x = \{x_n\}$ &amp; $y = \{y_n\}$ are in $X$ and $\displaystyle\sum_{n=1}^{\infty} a_n$ is any convergent series of positive terms.</p>
+<p> 
+<strong><u>Definition:</u></strong> Suppose that we consider a set consisting of all sequences of real or complex numbers $x = \{x_n\}$ such that $\displaystyle\sum_{n=1}^{\infty} |x_n|^p &lt; \infty$ where $p \geqslant 1$. This set is denoted by the symbol ‘$\ell_p$’.</p>
+<p> 
+<strong><u>Minkowski inequality for sum:</u></strong> $\Rightarrow$</p>
+<p>If $x = \{x_n\} \in \ell_p$ and $y = \{y_n\} \in \ell_p$ where $p \geqslant 1$, then
+\[
+    \left(\sum_{n=1}^{\infty} |x_n + y_n|^p\right)^{\frac{1}{p}} \leqslant \left(\sum_{n=1}^{\infty} |x_n|^p\right)^{\frac{1}{p}} + \left(\sum_{n=1}^{\infty} |b_n|^p\right)^{\frac{1}{p}}.
+\] <span class="ednote ednote-block">[Ed.: Original slip: $|b_n|$ in the last sum should be $|y_n|$.]</span></p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 24</span>
+<strong><u>Example:</u></strong> $\ell_p$ ($p \geqslant 1$) is a metric space.</p>
+<p>$\Rightarrow$ If $x = \{x_n\} \in \ell_p$ &amp; $y = \{y_n\} \in \ell_p$. Then we define the distance between $x$ &amp; $y$ by
+\[
+    \rho(x, y) = \left(\sum_{n=1}^{\infty} |x_n - y_n|^p\right)^{\frac{1}{p}}.
+\]
+<span class="ednote">[Ed.: Well-definedness ($\rho(x, y) &lt; \infty$) follows from $|x_n - y_n| \leqslant |x_n| + |y_n|$ for $p=1$ and Minkowski's inequality for $p &gt; 1$, since $x, -y \in \ell_p$.]</span></p>
+<p>Then clearly $\rho(x, y) \geqslant 0 \;\; \forall\, x, y \in \ell_p$.</p>
+<p>$\rho(x, y) = 0$ if &amp; only if $x_n = y_n \;\; \forall\, n \in \mathbb{N}$, i.e., if &amp; only if $x = y$.</p>
+<p>$$\begin{aligned}
+    \rho(x, y) &amp;= \left(\sum_{n=1}^{\infty} |x_n - y_n|^p\right)^{\frac{1}{p}} \\
+               &amp;= \left(\sum_{n=1}^{\infty} |y_n - x_n|^p\right)^{\frac{1}{p}} = \rho(y, x).
+\end{aligned}$$</p>
+<p>To verify the Triangle inequality, let $z = \{z_n\} \in \ell_p$.</p>
+<p>For $p = 1$,
+$$\begin{aligned}
+    \sum_{n=1}^{\infty} |x_n - y_n| &amp;= \sum_{n=1}^{\infty} |x_n - z_n + z_n - y_n| \\
+                                    &amp;\leqslant \sum_{n=1}^{\infty} \bigl(|x_n - z_n| + |z_n - y_n|\bigr) \\
+                                    &amp;= \sum_{n=1}^{\infty} |x_n - z_n| + \sum_{n=1}^{\infty} |z_n - y_n| \\
+                                    &amp;= \rho(x, z) + \rho(z, y) \\
+    \Rightarrow \rho(x, y) &amp;\leqslant \rho(x, z) + \rho(z, y).
+\end{aligned}$$</p>
+<p><span class="src-page" title="Page in the handwritten or printed original">p. 25</span>
+For $p &gt; 1$, using Minkowski inequality for sums, we get
+$$\begin{aligned}
+    \rho(x, y) &amp;= \left(\sum_{n=1}^{\infty} |x_n - y_n|^p\right)^{\frac{1}{p}} \\
+               &amp;= \left(\sum_{n=1}^{\infty} |(x_n - z_n) + (z_n - y_n)|^p\right)^{\frac{1}{p}} \\
+               &amp;\leqslant \left(\sum_{n=1}^{\infty} |x_n - z_n|^p\right)^{\frac{1}{p}} + \left(\sum_{n=1}^{\infty} |z_n - y_n|^p\right)^{\frac{1}{p}} \\
+               &amp;= \rho(x, z) + \rho(z, y).
+\end{aligned}$$
+$\therefore\ \rho(x, y) \leqslant \rho(x, z) + \rho(z, y) \;\; \forall\, x, y, z \in \ell_p$.</p>
+<p>$\therefore\ \ell_p$ is a metric space.</p>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

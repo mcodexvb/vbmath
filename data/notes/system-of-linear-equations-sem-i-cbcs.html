@@ -1,0 +1,1102 @@
+<section id="systems-of-linear-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Systems of Linear Equations</span><a class="sec-link" href="#systems-of-linear-equations" aria-label="Link to this section">#</a></h2>
+          <p> Systems of Linear Equations<br>
+   B.Sc. Sem-I CBCS Algebra — Class Notes Transcription<br>
+   Visva-Bharati University</p>
+
+<p> <strong>Date:</strong> 08/11/2021   <em>(Source p. 1)</em></p><p>A <em>linear equation</em> in the variables $x_1, x_2, \dots, x_n$ is one that can be expressed in the form
+$$
+  a_1 x_1 + a_2 x_2 + \dots + a_n x_n = b, \tag{1}
+$$
+where the constant term $b$ and the coefficients $a_1, a_2, \dots, a_n$ are real or complex numbers. The subscript $n$ may be any positive integer.</p>
+<p>For instance,
+\[
+  4x_1 - 5x_2 + 2 = x_1 \qquad \text{and} \qquad x_2 = 2(\sqrt{6} - x_1) + x_3
+\]
+are both linear equations because algebraic rearrangement brings each into the form (1).</p>
+<p>By contrast, the equations
+\[
+  4x_1 - 5x_2 = x_1 x_2 \qquad \text{and} \qquad x_2 = 2\sqrt{x_1} - 6
+\]
+are <em>not</em> linear due to the product term $x_1 x_2$ in the first and the radical $\sqrt{x_1}$ in the second.</p>
+<div class="thm-box thm-defn"><strong>Definition.</strong> 
+  A <em>system of linear equations</em> (or <em>linear system</em>) is a collection of one or more linear equations involving the same set of variables, say $x_1, x_2, \dots, x_n$.
+</div>
+<p> <strong>Example.</strong>
+$$\begin{aligned}
+  x_1 + 2x_2 + 3x_3 &amp;= 0 \\
+        4x_2 + 7x_3 &amp;= -7
+\end{aligned}$$</p>
+<p>A <em>solution</em> of such a system is an ordered list of numbers that makes every equation hold true when those values</p>
+<p>  <em>(Source p. 2)</em></p>
+<p>  $s_1, s_2, \dots, s_n$ are substituted for $x_1, x_2, \dots, x_n$, respectively.</p>
+<p>The collection of all possible solutions is called the <em>solution set</em> of the linear system.</p>
+<p>Two linear systems are called <em>equivalent</em> if they possess the same solution set.</p>
+<p>A system of linear equations has either:</p>
+<ol class="note-list"><li>no solution, or</li><li>exactly one solution, or</li><li>infinitely many solutions.</li></ol>
+<p>A linear system is called <em>consistent</em> if it admits at least one solution (either a unique solution or infinitely many). It is called <em>inconsistent</em> if it admits no solution.</p>
+        </section><section id="elementary-row-operations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Elementary Row Operations</span><a class="sec-link" href="#elementary-row-operations" aria-label="Link to this section">#</a></h3>
+          <ol class="note-list custom-list"><li><strong>(i)</strong> Replace one row by the sum of itself and a scalar multiple of another row.</li><li><strong>(ii)</strong> Interchange two rows.</li><li><strong>(iii)</strong> Multiply all entries in a row by a nonzero constant.</li></ol>
+<p>  <em>(Source p. 3)</em></p>
+<p>Two matrices $A$ and $B$ are called <em>row equivalent</em> if some finite sequence of elementary row operations transforms $A$ into $B$.</p>
+<div class="thm-box"><strong>Remark.</strong> If the augmented matrices of two linear systems are row equivalent, then the two systems share the exact same solution set.</div>
+        </section><section id="existence-and-uniqueness-questions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Existence and Uniqueness Questions</span><a class="sec-link" href="#existence-and-uniqueness-questions" aria-label="Link to this section">#</a></h3>
+          <p>Two central questions arise for any linear system:</p>
+<ol class="note-list"><li>Is the system consistent?</li><li>If a solution exists, is it unique?</li></ol>
+<div class="thm-box thm-examp"><strong>Example (Example-1).</strong> 
+  Determine if the following system is consistent:
+  $$\begin{aligned}
+    x_1 - 2x_2 + x_3 &amp;= 0 \\
+          2x_2 - 8x_3 &amp;= 8 \\
+    5x_1        - 5x_3 &amp;= 10
+  \end{aligned}$$
+  <strong>Solution.</strong> This is the system from Example-1. Assume we have applied the row operations needed to bring it into triangular form:
+  \[
+    \begin{aligned}
+      x_1 - 2x_2 + x_3 &amp;= 0 \\
+            x_2 - 4x_3 &amp;= 4 \\
+                   x_3 &amp;= -1
+    \end{aligned}
+    \qquad\qquad
+    \begin{bmatrix}
+      1 &amp; -2 &amp; 1 &amp; 0 \\
+      0 &amp;  1 &amp; -4 &amp; 4 \\
+      0 &amp;  0 &amp;  1 &amp; -1
+    \end{bmatrix}
+  \]
+  <span class="ednote">[Ed.: The third row of the handwritten augmented matrix on the right is partially faint/overwritten from bleed-through; it corresponds to $x_3 = -1$ written directly beside it.]</span>
+</div>
+<p>  <em>(Source p. 4)</em></p>
+<p>At this stage we know $x_3$. Substituting $x_3$ into equation 2 lets us compute $x_2$, and then substituting both into equation 1 determines $x_1$. Hence a solution exists and the system is consistent. (Moreover, $x_2$ is uniquely fixed by equation 2 because $x_3$ has a single value, and therefore $x_1$ is uniquely fixed by equation 1; thus the solution is unique.)</p>
+<div class="thm-box thm-examp"><strong>Example (Example-2).</strong> 
+  Determine if the following system is consistent:
+  $$
+    \begin{aligned}
+             x_2 - 4x_3 &amp;= 8 \\
+      2x_1 - 3x_2 + 2x_3 &amp;= 1 \\
+      4x_1 - 8x_2 + 12x_3 &amp;= 1
+    \end{aligned} \tag{1}
+  $$
+  <strong>Solution.</strong> The augmented matrix is
+  $$
+    \begin{bmatrix}
+      0 &amp;  1 &amp; -4 &amp; 8 \\
+      2 &amp; -3 &amp;  2 &amp; 1 \\
+      4 &amp; -8 &amp; 12 &amp; 1
+    \end{bmatrix}. \tag{2}
+  $$
+  To place an $x_1$ term in the first equation, interchange rows 1 and 2:
+  $$
+    \begin{bmatrix}
+      2 &amp; -3 &amp;  2 &amp; 1 \\
+      0 &amp;  1 &amp; -4 &amp; 8 \\
+      4 &amp; -8 &amp; 12 &amp; 1
+    \end{bmatrix}. \tag{3}
+  $$
+  To eliminate the $4x_1$ term from the third row, add $-2$ times row 1 to row 3:
+</div>
+<p>  <em>(Source p. 5)</em></p>
+<p>$$
+  \begin{bmatrix}
+    2 &amp; -3 &amp;  2 &amp;  1 \\
+    0 &amp;  1 &amp; -4 &amp;  8 \\
+    0 &amp; -2 &amp;  8 &amp; -1
+  \end{bmatrix}. \tag{4}
+$$
+Next, eliminate the $-2x_2$ term <span class="ednote">[Ed.: Written as “$-2x_1$” in the notes, a slip for $-2x_2$.]</span> from the third equation by adding $2$ times row 2 to row 3:
+$$
+  \begin{bmatrix}
+    2 &amp; -3 &amp;  2 &amp;  1 \\
+    0 &amp;  1 &amp; -4 &amp;  8 \\
+    0 &amp;  0 &amp;  0 &amp; 15
+  \end{bmatrix}. \tag{5}
+$$
+This augmented matrix is now in triangular form. Returning to equation notation to read it off:
+$$
+  \begin{aligned}
+    2x_1 - 3x_2 + 2x_3 &amp;= 1 \\
+           x_2 - 4x_3 &amp;= 8 \\
+                    0 &amp;= 15.
+  \end{aligned} \tag{6}
+$$
+The statement $0 = 15$ abbreviates $0x_1 + 0x_2 + 0x_3 = 15$. Thus the triangular system contains a built-in contradiction: no choice of $x_1, x_2, x_3$ can satisfy (6) because $0 = 15$ is never true. Since (6) and (1) share the same solution set, the original system is inconsistent.</p>
+<p><span class="ednote">[Ed.: Source page 6 is an exact duplicate scan of source page 5 and is skipped.]</span></p>
+<p> <strong>Date:</strong> 10/11/2021   <em>(Source p. 7)</em></p>
+        </section><section id="row-reduction-and-echelon-forms" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Row Reduction and Echelon Forms</span><a class="sec-link" href="#row-reduction-and-echelon-forms" aria-label="Link to this section">#</a></h2>
+          <p>A <em>nonzero row</em> or <em>nonzero column</em> of a matrix is one that has at least one nonzero entry.</p>
+<p>The <em>leading entry</em> of a row is the leftmost nonzero entry in a nonzero row.</p>
+<p>A rectangular matrix is in <em>echelon form</em> (or <em>row echelon form</em>) provided that:</p>
+<ol class="note-list"><li>All nonzero rows lie above any rows consisting entirely of zeros.</li><li>Each leading entry of a row sits in a column to the right of the leading entry of the row directly above it.</li><li>All entries in a column below a leading entry are zeros.</li></ol>
+<p>If an echelon-form matrix also satisfies the next two conditions, it is in <em>reduced echelon form</em> (or <em>reduced row echelon form</em>):</p>
+<ol class="note-list"><li>The leading entry in every nonzero row is $1$.</li><li>Each leading $1$ is the only nonzero entry in its column.</li></ol>
+<p>  <em>(Source p. 8)</em></p>
+<p>\[
+  \begin{bmatrix}
+    2 &amp; -3 &amp;  2 &amp; 1 \\
+    0 &amp;  1 &amp; -4 &amp; 8 \\
+    0 &amp;  0 &amp;  0 &amp; 5/2
+  \end{bmatrix}
+  \quad\text{is in echelon form,}
+\]
+and
+\[
+  \begin{bmatrix}
+    1 &amp; 0 &amp; 0 &amp; 29 \\
+    0 &amp; 1 &amp; 0 &amp; 16 \\
+    0 &amp; 0 &amp; 1 &amp; 3
+  \end{bmatrix}
+  \quad\text{and}\quad
+  \begin{bmatrix}
+    1 &amp; 0 &amp; 5 \\
+    0 &amp; 1 &amp; 4 \\
+    0 &amp; 0 &amp; 0
+  \end{bmatrix}
+  \quad\text{are in row reduced echelon form.}
+\]</p>
+<div class="thm-box thm-thm"><strong>Theorem (Uniqueness of the Reduced Echelon Form).</strong> 
+  Every matrix is row equivalent to a unique reduced echelon matrix.
+</div>
+        </section><section id="pivot-positions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Pivot Positions</span><a class="sec-link" href="#pivot-positions" aria-label="Link to this section">#</a></h3>
+          <p>A <em>pivot position</em> in a matrix $A$ is a location in $A$ corresponding to a leading entry in an echelon form of $A$ (or a leading $1$ in the reduced echelon form of $A$). A <em>pivot column</em> is a column of $A$ that contains a pivot position.</p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Row reduce the matrix $A$ below to echelon form and locate its pivot columns:
+  \[
+    A = \begin{bmatrix}
+      0  &amp; -3 &amp; -6 &amp;  4 &amp;  9 \\
+      -1 &amp; -2 &amp; -1 &amp;  3 &amp;  1 \\
+      -2 &amp; -3 &amp;  0 &amp;  3 &amp; -1 \\
+      1  &amp;  4 &amp;  5 &amp; -9 &amp; -7
+    \end{bmatrix}.
+  \]
+</div>
+<p>  <em>(Source p. 9)</em></p>
+<p>$$\begin{aligned}
+  A = \begin{bmatrix}
+    0  &amp; -3 &amp; -6 &amp;  4 &amp;  9 \\
+    -1 &amp; -2 &amp; -1 &amp;  3 &amp;  1 \\
+    -2 &amp; -3 &amp;  0 &amp;  3 &amp; -1 \\
+    1  &amp;  4 &amp;  5 &amp; -9 &amp; -7
+  \end{bmatrix}
+  &amp;\xrightarrow{\text{Interchange Row 1 and 4}}
+  \begin{bmatrix}
+    1  &amp;  4 &amp;  5 &amp; -9 &amp; -7 \\
+    -1 &amp; -2 &amp; -1 &amp;  3 &amp;  1 \\
+    -2 &amp; -3 &amp;  0 &amp;  3 &amp; -1 \\
+    0  &amp; -3 &amp; -6 &amp;  4 &amp;  9
+  \end{bmatrix} \\
+  &amp;\xrightarrow{(R_2 + R_1)\text{ and }(R_3 + 2R_1)}
+  \begin{bmatrix}
+    1 &amp;  4 &amp;  5 &amp;  -9 &amp;  -7 \\
+    0 &amp;  2 &amp;  4 &amp;  -6 &amp;  -6 \\
+    0 &amp;  5 &amp; 10 &amp; -15 &amp; -15 \\
+    0 &amp; -3 &amp; -6 &amp;   4 &amp;   9
+  \end{bmatrix} \\
+  &amp;\xrightarrow{R_3 + \left(-\frac{5}{2}\right)R_2 \text{ and } R_4 + \frac{3}{2}R_2}
+  \begin{bmatrix}
+    1 &amp; 4 &amp; 5 &amp; -9 &amp; -7 \\
+    0 &amp; 2 &amp; 4 &amp; -6 &amp; -6 \\
+    0 &amp; 0 &amp; 0 &amp;  0 &amp;  0 \\
+    0 &amp; 0 &amp; 0 &amp; -5 &amp;  0
+  \end{bmatrix}
+  \xrightarrow{\text{Interchange Row 3 and 4}}
+\end{aligned}$$
+<span class="ednote">[Ed.: Between the third matrix and the fourth matrix on page 9, the author crossed out an intermediate copy of the fourth matrix (labeled “Pivot”) and rewrote it cleanly directly below.]</span></p>
+<p>  <em>(Source p. 10)</em></p>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig1.svg" alt="Figure 1 in System of Linear Equations" width="359" height="163" loading="lazy" decoding="async"></figure><p>Thus the pivot columns are columns $1, 2,$ and $4$.</p>
+        </section><section id="the-row-reduction-algorithm" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">The Row Reduction Algorithm</span><a class="sec-link" href="#the-row-reduction-algorithm" aria-label="Link to this section">#</a></h3>
+          <p>The algorithm below uses four steps to reach echelon form, and a fifth step yields reduced echelon form.</p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Apply elementary row operations to reduce the matrix below first to echelon form and then to reduced echelon form:
+  \[
+    \begin{pmatrix}
+      0 &amp;  3 &amp; -6 &amp;  6 &amp; 4 &amp; -5 \\
+      3 &amp; -7 &amp;  8 &amp; -5 &amp; 8 &amp;  9 \\
+      3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15
+    \end{pmatrix}.
+  \]
+</div>
+<p> <strong>STEP 1.</strong> In the leftmost nonzero column, the pivot position lies at the top:</p>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig2.svg" alt="Figure 2 in System of Linear Equations" width="263" height="101" loading="lazy" decoding="async"></figure><p>  <em>(Source p. 11)</em></p>
+<p> <strong>STEP 2.</strong> Choose a nonzero entry in the pivot column as the pivot and swap it into the pivot position:
+\[
+  \begin{pmatrix}
+    0 &amp;  3 &amp; -6 &amp;  6 &amp; 4 &amp; -5 \\
+    3 &amp; -7 &amp;  8 &amp; -5 &amp; 8 &amp;  9 \\
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15
+  \end{pmatrix}
+  \overset{R_1 \leftrightarrow R_3}{\sim}
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15 \\
+    3 &amp; -7 &amp;  8 &amp; -5 &amp; 8 &amp;  9 \\
+    0 &amp;  3 &amp; -6 &amp;  6 &amp; 4 &amp; -5
+  \end{pmatrix}.
+\]</p>
+<p> <strong>STEP 3.</strong> Make all entries below the pivot position zero:
+\[
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15 \\
+    3 &amp; -7 &amp;  8 &amp; -5 &amp; 8 &amp;  9 \\
+    0 &amp;  3 &amp; -6 &amp;  6 &amp; 4 &amp; -5
+  \end{pmatrix}
+  \overset{R_2 - R_1}{\sim}
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15 \\
+    0 &amp;  2 &amp; -4 &amp;  4 &amp; 2 &amp; -6 \\
+    0 &amp;  3 &amp; -6 &amp;  6 &amp; 4 &amp; -5
+  \end{pmatrix}.
+\]</p>
+<p> <strong>STEP 4.</strong> Ignore the row containing the pivot position and all rows above it (if any). Repeat Steps 1–3 on the remaining submatrix:
+\[
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15 \\
+    0 &amp;  2 &amp; -4 &amp;  4 &amp; 2 &amp; -6 \\
+    0 &amp;  3 &amp; -6 &amp;  6 &amp; 4 &amp; -5
+  \end{pmatrix}
+  \overset{R_3 - \frac{3}{2}R_2}{\sim}
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15 \\
+    0 &amp;  2 &amp; -4 &amp;  4 &amp; 2 &amp; -6 \\
+    0 &amp;  0 &amp;  0 &amp;  0 &amp; 1 &amp;  4
+  \end{pmatrix}.
+\]
+This matrix is in echelon form.</p>
+<p> <strong>STEP 5.</strong> Starting from the rightmost pivot and moving leftward, eliminate all entries above each pivot, scaling the pivot to $1$ when needed.</p>
+<p>  <em>(Source p. 12)</em></p>
+<p>$$\begin{aligned}
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 6 &amp; 15 \\
+    0 &amp;  2 &amp; -4 &amp;  4 &amp; 2 &amp; -6 \\
+    0 &amp;  0 &amp;  0 &amp;  0 &amp; 1 &amp;  4
+  \end{pmatrix}
+  &amp;\underset{R_1 - 6R_3}{\overset{R_2 - 2R_3}{\sim}}
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 0 &amp;  -9 \\
+    0 &amp;  2 &amp; -4 &amp;  4 &amp; 0 &amp; -14 \\
+    0 &amp;  0 &amp;  0 &amp;  0 &amp; 1 &amp;   4
+  \end{pmatrix} \\
+  &amp;\overset{R_2 \times \frac{1}{2}}{\sim}
+  \begin{pmatrix}
+    3 &amp; -9 &amp; 12 &amp; -9 &amp; 0 &amp; -9 \\
+    0 &amp;  1 &amp; -2 &amp;  2 &amp; 0 &amp; -7 \\
+    0 &amp;  0 &amp;  0 &amp;  0 &amp; 1 &amp;  4
+  \end{pmatrix} \\
+  &amp;\overset{R_1 + 9R_2}{\sim}
+  \begin{pmatrix}
+    3 &amp; 0 &amp; -6 &amp; 9 &amp; 0 &amp; -72 \\
+    0 &amp; 1 &amp; -2 &amp; 2 &amp; 0 &amp;  -7 \\
+    0 &amp; 0 &amp;  0 &amp; 0 &amp; 1 &amp;   4
+  \end{pmatrix} \\
+  &amp;\overset{R_1 / 3}{\sim}
+  \begin{pmatrix}
+    1 &amp; 0 &amp; -2 &amp; 3 &amp; 0 &amp; -24 \\
+    0 &amp; 1 &amp; -2 &amp; 2 &amp; 0 &amp;  -7 \\
+    0 &amp; 0 &amp;  0 &amp; 0 &amp; 1 &amp;   4
+  \end{pmatrix}.
+\end{aligned}$$
+This final matrix is in row reduced echelon form and is uniquely determined.</p>
+<div class="thm-box"><strong>Note.</strong> Different sequences of elementary row operations can produce different echelon forms.</div>
+<p>Steps 1–4 together form the <em>forward phase</em> of the row reduction algorithm; Step 5, which yields the unique reduced echelon form, is called the <em>backward phase</em>.</p>
+<p>  <em>(Source p. 13)</em></p>
+        </section><section id="solutions-of-linear-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Solutions of Linear Systems</span><a class="sec-link" href="#solutions-of-linear-systems" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-examp"><strong>Example.</strong> 
+  Suppose the augmented matrix of a linear system has been reduced to the equivalent reduced echelon form
+  \[
+    \begin{bmatrix}
+      1 &amp; 0 &amp; -5 &amp; 1 \\
+      0 &amp; 1 &amp;  1 &amp; 4 \\
+      0 &amp; 0 &amp;  0 &amp; 0
+    \end{bmatrix}.
+  \]
+  Because the augmented matrix has four columns, there are three variables. The associated system is
+  $$
+    \begin{aligned}
+      x_1        - 5x_3 &amp;= 1 \\
+             x_2 +  x_3 &amp;= 4 \\
+                      0 &amp;= 0
+    \end{aligned} \tag{1}
+  $$
+  or, rewritten,
+  $$
+    \begin{cases}
+      x_1 = 1 + 5x_3 \\
+      x_2 = 4 - x_3 \\
+      x_3 \text{ is free.}
+    \end{cases} \tag{2}
+  $$
+</div>
+<p>The variables $x_1$ and $x_2$, which correspond to pivot columns, are called <em>basic variables</em>. The remaining variable $x_3$ is called a <em>free variable</em>.</p>
+<p>Saying that “$x_3$ is free” means any value may be chosen for $x_3$; once chosen, equations (2) fix $x_1$ and $x_2$. For example, choosing $x_3 = k_1$ yields $(1 + 5k_1,\, 4 - k_1,\, k_1)$, while choosing $x_3 = k_2$ yields</p>
+<p>  <em>(Source p. 14)</em></p>
+<p>  $(1 + 5k_2,\, 4 - k_2,\, k_2)$. Distinct choices of $x_3$ produce distinct solutions, and every solution arises from some choice of $x_3$.</p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Find the general solution of the linear system whose augmented matrix has been reduced to
+  \[
+    \begin{bmatrix}
+      1 &amp; 6 &amp; 2 &amp; -5 &amp; -2 &amp; -4 \\
+      0 &amp; 0 &amp; 2 &amp; -8 &amp; -1 &amp; -3 \\
+      0 &amp; 0 &amp; 0 &amp;  0 &amp;  1 &amp;  7
+    \end{bmatrix}.
+  \]
+  <strong>Solution.</strong> This matrix is in echelon form, but we convert it to reduced echelon form before solving for the basic variables. The symbol $\sim$ between matrices indicates row equivalence.
+  $$\begin{aligned}
+    \begin{pmatrix}
+      1 &amp; 6 &amp; 2 &amp; -5 &amp; -2 &amp; -4 \\
+      0 &amp; 0 &amp; 2 &amp; -8 &amp; -1 &amp; -3 \\
+      0 &amp; 0 &amp; 0 &amp;  0 &amp;  1 &amp;  7
+    \end{pmatrix}
+    &amp;\underset{R_1' = R_1 + 2R_3}{\overset{R_2' = R_2 + R_3}{\sim}}
+    \begin{pmatrix}
+      1 &amp; 6 &amp; 2 &amp; -5 &amp; 0 &amp; 10 \\
+      0 &amp; 0 &amp; 2 &amp; -8 &amp; 0 &amp;  4 \\
+      0 &amp; 0 &amp; 0 &amp;  0 &amp; 1 &amp;  7
+    \end{pmatrix} \\
+    &amp;\overset{R_2' = \frac{1}{2}R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp; 6 &amp; 2 &amp; -5 &amp; 0 &amp; 10 \\
+      0 &amp; 0 &amp; 1 &amp; -4 &amp; 0 &amp;  2 \\
+      0 &amp; 0 &amp; 0 &amp;  0 &amp; 1 &amp;  7
+    \end{pmatrix} \\
+    &amp;\overset{R_1' = R_1 - 2R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp; 6 &amp; 0 &amp;  3 &amp; 0 &amp; 6 \\
+      0 &amp; 0 &amp; 1 &amp; -4 &amp; 0 &amp; 2 \\
+      0 &amp; 0 &amp; 0 &amp;  0 &amp; 1 &amp; 7
+    \end{pmatrix}.
+  \end{aligned}$$
+  <span class="ednote">[Ed.: The handwritten operation label under the first arrow reads $R_1' = R_2 + 2R_3$, a slip for $R_1' = R_1 + 2R_3$.]</span>
+</div>
+<p>  <em>(Source p. 15)</em></p>
+<p>Since the augmented matrix has six columns, there are five variables. The associated system is
+$$
+  \begin{aligned}
+    x_1 + 6x_2        + 3x_4       &amp;= 6 \\
+                  x_3 - 4x_4       &amp;= 2 \\
+                               x_5 &amp;= 7.
+  \end{aligned} \tag{3}
+$$
+The pivot columns are $1, 3,$ and $5$, so the basic variables are $x_1, x_3,$ and $x_5$. The remaining variables $x_2$ and $x_4$ are free.</p>
+<p>Solving for the basic variables yields the general solution:
+$$
+  \begin{cases}
+    x_1 = 6 - 6x_2 - 3x_4 \\
+    x_2 \text{ is free} \\
+    x_3 = 2 + 4x_4 \\
+    x_4 \text{ is free} \\
+    x_5 = 7.
+  \end{cases} \tag{4}
+$$</p>
+        </section><section id="parametric-description-of-solution-sets" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Parametric Description of Solution Sets</span><a class="sec-link" href="#parametric-description-of-solution-sets" aria-label="Link to this section">#</a></h3>
+          <p>Expressions (2) and (4) give <em>parametric descriptions</em> of the solution sets, with the free variables serving as parameters.</p>
+<p>  <em>(Source p. 16)</em></p>
+<div class="thm-box thm-thm"><strong>Theorem (Existence and Uniqueness Theorem).</strong> 
+  A linear system is consistent if and only if the rightmost column of its augmented matrix is not a pivot column—equivalently, if and only if an echelon form of the augmented matrix contains no row of the form
+  \[
+    \begin{bmatrix} 0 &amp; 0 &amp; \dots &amp; 0 &amp; b \end{bmatrix} \quad\text{with } b \neq 0.
+  \]
+  When a linear system is consistent, its solution set contains either:
+<ol class="note-list custom-list"><li><strong>(i)</strong> a unique solution (when there are no free variables), or</li><li><strong>(ii)</strong> infinitely many solutions (when at least one free variable exists).</li></ol>
+</div>
+<p>
+ <strong>Date:</strong> 16/11/2021</p>
+        </section><section id="vectors-and-equations" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Vectors and Equations</span><a class="sec-link" href="#vectors-and-equations" aria-label="Link to this section">#</a></h2>
+          <p>A matrix with a single column is called a <em>column vector</em>, or simply a <em>vector</em>.</p>
+<p>Examples of vectors with two entries are
+\[
+  u = \begin{bmatrix} 2 \\ 1 \end{bmatrix}, \qquad
+  v = \begin{bmatrix} -5 \\ -100 \end{bmatrix}.
+\]
+The set of all vectors with two real entries is written $\mathbb{R}^2$ (read “r-two”). Here $\mathbb{R}$ denotes the real numbers forming the entries, and the exponent $2$ specifies the number of entries per vector.</p>
+<p>Two vectors in $\mathbb{R}^2$ are equal precisely when their corresponding entries match.</p>
+<p>  <em>(Source p. 17)</em></p>
+<p>Hence $\begin{bmatrix} 4 \\ 7 \end{bmatrix}$ and $\begin{bmatrix} 7 \\ 4 \end{bmatrix}$ are not equal.</p>
+<p>Given $u = \begin{bmatrix} u_1 \\ u_2 \end{bmatrix}$ and $v = \begin{bmatrix} v_1 \\ v_2 \end{bmatrix}$ in $\mathbb{R}^2$:</p>
+<ul class="note-list"><li>$u = v$ if $u_1 = v_1$ and $u_2 = v_2$.</li><li>$u + v = \begin{bmatrix} u_1 \\ u_2 \end{bmatrix} + \begin{bmatrix} v_1 \\ v_2 \end{bmatrix} = \begin{bmatrix} u_1 + v_1 \\ u_2 + v_2 \end{bmatrix}$.</li><li>For $c \in \mathbb{R}$, $cu = c\begin{bmatrix} u_1 \\ u_2 \end{bmatrix} = \begin{bmatrix} cu_1 \\ cu_2 \end{bmatrix}$. The number $c$ is called a <em>scalar</em>.</li></ul>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $u = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$ and $v = \begin{bmatrix} 4 \\ -7 \end{bmatrix}$. Then
+  \[
+    4u = \begin{bmatrix} 4 \\ 8 \end{bmatrix}, \qquad
+    7v = \begin{bmatrix} 28 \\ -49 \end{bmatrix}, \qquad
+    4u + 7v = \begin{bmatrix} 4 \\ 8 \end{bmatrix} + \begin{bmatrix} 28 \\ -49 \end{bmatrix} = \begin{bmatrix} 32 \\ -41 \end{bmatrix}.
+  \]
+</div>
+        </section><section id="geometric-description-of-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Geometric Description of $\mathbb{R</span><a class="sec-link" href="#geometric-description-of-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^2$
+In a rectangular coordinate plane, every point is fixed by an ordered pair $(a,b)$, which we identify with the column vector $\begin{bmatrix} a \ b \end{bmatrix}$. Thus $\mathbb{R}^2$ may be viewed as the set of all points in the plane.</p>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig3.svg" alt="Figure 3 in System of Linear Equations" width="139" height="108" loading="lazy" decoding="async"></figure><p>  <em>(Source p. 18)</em></p>
+        </section><section id="parallelogram-rule-for-addition" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">Parallelogram Rule for Addition</span><a class="sec-link" href="#parallelogram-rule-for-addition" aria-label="Link to this section">#</a></h3>
+          <p>When $u, v \in \mathbb{R}^2$ are plotted as points in the plane, $u + v$ corresponds to the fourth vertex of the parallelogram whose other three vertices are $u$, $O$, and $v$.</p>
+<p>For $u = \begin{bmatrix} u_1 \\ u_2 \end{bmatrix}$ and $v = \begin{bmatrix} v_1 \\ v_2 \end{bmatrix}$, we have $u + v = \begin{bmatrix} u_1 + v_1 \\ u_2 + v_2 \end{bmatrix}$, and for scalar multiplication, $3u = \begin{bmatrix} 3u_1 \\ 3u_2 \end{bmatrix}$.</p>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig4.svg" alt="Figure 4 in System of Linear Equations" width="331" height="188" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig5.svg" alt="Figure 5 in System of Linear Equations" width="306" height="169" loading="lazy" decoding="async"></figure></section><section id="vectors-in-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Vectors in $\mathbb{R</span><a class="sec-link" href="#vectors-in-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^n$
+For any positive integer $n$, $\mathbb{R}^n$ denotes the set of all ordered lists of $n$ real numbers, typically written as $n \times 1$ column matrices:
+\[
+  u = \begin{bmatrix} u_1 \\ u_2 \\ \vdots \\ u_n \end{bmatrix}.
+\]</p>
+<p>  <em>(Source p. 19)</em></p>
+<p>The vector whose entries are all zero is called the <em>zero vector</em>, denoted by $0$:
+\[
+  0 = \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix} \longleftarrow \text{Zero vector in } \mathbb{R}^n.
+\]</p>
+        </section><section id="algebraic-properties-of-mathbb-r" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.4</span> <span class="sec-title">Algebraic Properties of $\mathbb{R</span><a class="sec-link" href="#algebraic-properties-of-mathbb-r" aria-label="Link to this section">#</a></h3>
+          <p>^n$
+For all vectors $u, v, w \in \mathbb{R}^n$ and all scalars $c, d \in \mathbb{R}$:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $u + v = v + u$   (commutativity)</li><li><strong>(ii)</strong> $(u + v) + w = u + (v + w)$   (associativity)</li><li><strong>(iii)</strong> $u + 0 = 0 + u = u$</li><li><strong>(iv)</strong> $u + (-u) = -u + u = 0$</li><li><strong>(v)</strong> $c(u + v) = cu + cv$</li><li><strong>(vi)</strong> $(c + d)u = cu + du$</li><li><strong>(vii)</strong> $c(du) = (cd)u$</li><li><strong>(viii)</strong> $1u = u$</li></ol>
+        </section><section id="linear-combination" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.5</span> <span class="sec-title">Linear Combination</span><a class="sec-link" href="#linear-combination" aria-label="Link to this section">#</a></h3>
+          <p>Given vectors $u_1, u_2, \dots, u_m$ in $\mathbb{R}^n$ and scalars $c_1, c_2, \dots, c_m \in \mathbb{R}$, the vector $u$ defined by
+\[
+  u = c_1 u_1 + c_2 u_2 + \dots + c_m u_m
+\]
+is called a <em>linear combination</em> of $u_1, u_2, \dots, u_m$ with <em>weights</em> $c_1, c_2, \dots, c_m$.</p>
+<p>  <em>(Source p. 20)</em></p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $u = \begin{bmatrix} 7 \\ 2 \end{bmatrix}$ and $v = \begin{bmatrix} -2 \\ 4 \end{bmatrix}$ in $\mathbb{R}^2$.
+<ul class="note-list"><li>For $c_1 = 3,\; c_2 = 2$:
+    \[
+      c_1 u + c_2 v = 3\begin{bmatrix} 7 \\ 2 \end{bmatrix} + 2\begin{bmatrix} -2 \\ 4 \end{bmatrix}
+      = \begin{bmatrix} 21 \\ 6 \end{bmatrix} + \begin{bmatrix} -4 \\ 8 \end{bmatrix}
+      = \begin{bmatrix} 17 \\ 14 \end{bmatrix}.
+    \]</li><li>For $c_1 = 0,\; c_2 = 5$:
+    \[
+      c_1 u + c_2 v = 0 + \begin{bmatrix} -10 \\ 20 \end{bmatrix} = \begin{bmatrix} -10 \\ 20 \end{bmatrix}.
+    \]</li><li>For $c_1 = 0,\; c_2 = 0$:
+    \[
+      c_1 u + c_2 v = 0 = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
+    \]</li></ul>
+</div>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Figure 1 shows selected linear combinations of $v_1 = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$ and $v_2 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$. (Parallel grid lines pass through integer multiples of $v_1$ and $v_2$.)
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig6.svg" alt="Figure 6 in System of Linear Equations" width="432" height="282" loading="lazy" decoding="async"></figure><p><span class="ednote">[Ed.: The handwritten grid in Figure 1 contains minor perspective skew; the TikZ diagram reproduces the exact oblique lattice of $v_1=(-1,1)$ and $v_2=(2,1)$ and the labeled combinations from the page.]</span>
+</p></div>
+<p>  <em>(Source p. 21)</em></p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $a_1 = \begin{bmatrix} 1 \\ -2 \\ -5 \end{bmatrix}$, $a_2 = \begin{bmatrix} 2 \\ 5 \\ 6 \end{bmatrix}$, and $b = \begin{bmatrix} 7 \\ 4 \\ -3 \end{bmatrix}$. Determine whether $b$ can be generated (written) as a linear combination of $a_1$ and $a_2$, i.e., whether weights $x_1, x_2$ exist such that $x_1 a_1 + x_2 a_2 = b$.
+<p>$$
+    x_1 a_1 + x_2 a_2 = b \tag{i}
+  $$
+  \[
+    \implies x_1\begin{bmatrix} 1 \\ -2 \\ -5 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ 5 \\ 6 \end{bmatrix} = \begin{bmatrix} 7 \\ 4 \\ -3 \end{bmatrix}
+  \]
+  $$
+    \implies \begin{bmatrix} x_1 + 2x_2 \\ -2x_1 + 5x_2 \\ -5x_1 + 6x_2 \end{bmatrix} = \begin{bmatrix} 7 \\ 4 \\ -3 \end{bmatrix}. \tag{ii}
+  $$
+  The vectors on both sides of (ii) match if and only if their corresponding entries agree. Thus $x_1, x_2$ solve (i) if and only if they satisfy the system
+  $$
+    \begin{aligned}
+      x_1 + 2x_2 &amp;= 7 \\
+      -2x_1 + 5x_2 &amp;= 4 \\
+      -5x_1 + 6x_2 &amp;= -3.
+    \end{aligned} \tag{iii}
+  $$
+  The augmented matrix for this system is
+  \[
+    \begin{pmatrix}
+       1 &amp; 2 &amp;  7 \\
+      -2 &amp; 5 &amp;  4 \\
+      -5 &amp; 6 &amp; -3
+    \end{pmatrix}
+    \underset{R_3' = R_3 + 5R_1}{\overset{R_2' = R_2 + 2R_1}{\sim}}
+    \begin{pmatrix}
+      1 &amp;  2 &amp;  7 \\
+      0 &amp;  9 &amp; 18 \\
+      0 &amp; 16 &amp; 32
+    \end{pmatrix}
+    \underset{R_3' = \frac{R_3}{16}}{\overset{R_2' = \frac{R_2}{9}}{\sim}}
+  \]
+</p></div>
+<p>  <em>(Source p. 22)</em></p>
+<p>\[
+  \begin{pmatrix}
+    1 &amp; 2 &amp; 7 \\
+    0 &amp; 1 &amp; 2 \\
+    0 &amp; 1 &amp; 2
+  \end{pmatrix}
+  \overset{R_3' = R_3 - R_2}{\sim}
+  \begin{pmatrix}
+    1 &amp; 2 &amp; 7 \\
+    0 &amp; 1 &amp; 2 \\
+    0 &amp; 0 &amp; 0
+  \end{pmatrix}
+  \overset{R_1' = R_1 - 2R_2}{\sim}
+  \begin{pmatrix}
+    1 &amp; 0 &amp; 3 \\
+    0 &amp; 1 &amp; 2 \\
+    0 &amp; 0 &amp; 0
+  \end{pmatrix}.
+\]
+The augmented matrix is now in reduced echelon form, giving the system
+\[
+  x_1 = 3, \qquad x_2 = 2.
+\]
+Hence the solution of (iii) is $x_1 = 3$ and $x_2 = 2$, so $b$ is a linear combination of $a_1$ and $a_2$ with weights $3$ and $2$:
+\[
+  3\begin{pmatrix} 1 \\ -2 \\ -5 \end{pmatrix} + 2\begin{pmatrix} 2 \\ 5 \\ 6 \end{pmatrix} = \begin{pmatrix} 7 \\ 4 \\ -3 \end{pmatrix}.
+\]
+Notice that the original vectors appear as the columns of the augmented matrix that we row reduced:
+\[
+  \begin{bmatrix}
+     1 &amp; 2 &amp;  7 \\
+    -2 &amp; 5 &amp;  4 \\
+    -5 &amp; 6 &amp; -3
+  \end{bmatrix}
+\]
+\[
+  \uparrow \quad \uparrow \quad \uparrow
+\]
+\[
+  a_1 \quad a_2 \quad b
+\]</p>
+<p>  <em>(Source p. 23)</em></p>
+<p>A vector equation $x_1 a_1 + x_2 a_2 + \dots + x_n a_n = b$ has the same solution set as the linear system whose augmented matrix is
+\[
+  \begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_n &amp; b \end{bmatrix}.
+\]
+In particular, $b$ is a linear combination of $a_1, a_2, \dots, a_n$ if and only if the linear system with augmented matrix $\begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_n &amp; b \end{bmatrix}$ has a solution.</p>
+        </section><section id="span-of-vectors" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.6</span> <span class="sec-title">Span of Vectors</span><a class="sec-link" href="#span-of-vectors" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+  If $a_1, a_2, \dots, a_p$ lie in $\mathbb{R}^n$, then the set of all linear combinations of $a_1, a_2, \dots, a_p$ is denoted by $\operatorname{span}\{a_1, a_2, \dots, a_p\}$ and called the subset of $\mathbb{R}^n$ <em>spanned</em> (or <em>generated</em>) by $a_1, a_2, \dots, a_p$. That is,
+  \[
+    \operatorname{span}\{a_1, a_2, \dots, a_p\} = \{ x_1 a_1 + x_2 a_2 + \dots + x_p a_p : x_1, x_2, \dots, x_p \in \mathbb{R} \}.
+  \]
+</div>
+<p>  <em>(Source p. 24)</em></p>
+<p>Asking whether $b$ belongs to $\operatorname{span}\{a_1, a_2, \dots, a_p\}$ is the same as asking whether the vector equation
+\[
+  x_1 a_1 + x_2 a_2 + \dots + x_p a_p = b
+\]
+has a solution—equivalently, whether the linear system with augmented matrix $\begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_p &amp; b \end{bmatrix}$ is consistent.</p>
+<p>Thus:
+$$\begin{aligned}
+  b \in \operatorname{span}\{a_1, a_2, \dots, a_p\}
+  &amp;\implies b \text{ is a linear combination of } a_1, a_2, \dots, a_p \\
+  &amp;\implies b = x_1 a_1 + x_2 a_2 + \dots + x_p a_p \quad\text{for some } x_1, \dots, x_p \in \mathbb{R}.
+\end{aligned}$$</p>
+<div class="thm-box"><strong>Note.</strong> $\operatorname{span}\{a_1, a_2, \dots, a_p\}$ contains every scalar multiple of each $a_i$; for instance, $k a_1 = k \cdot a_1 + 0 \cdot a_2 + \dots + 0 \cdot a_p$. In particular, the zero vector always lies in $\operatorname{span}\{a_1, a_2, \dots, a_p\}$.</div>
+        </section><section id="geometric-description-of-operatorname-span" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.7</span> <span class="sec-title">Geometric Description of $\operatorname{span</span><a class="sec-link" href="#geometric-description-of-operatorname-span" aria-label="Link to this section">#</a></h3>
+          <p>{a}$ and $\operatorname{span}{a,b}$
+Let $a$ be a nonzero vector in $\mathbb{R}^3$. Then $\operatorname{span}{a}$ is the set of all scalar multiples of $a$, which forms the line in $\mathbb{R}^3$ passing through $a$ and $0$.</p>
+<p>  <em>(Source p. 25)</em></p>
+<p>\[
+  \operatorname{span}\{a\} = \{ k a : k \in \mathbb{R} \}, \qquad a = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig7.svg" alt="Figure 7 in System of Linear Equations" width="188" height="153" loading="lazy" decoding="async"></figure><p>If $a$ and $b$ are nonzero vectors in $\mathbb{R}^3$ (not collinear), then $\operatorname{span}\{a,b\}$ is the plane in $\mathbb{R}^3$ containing $a$, $b$, and $0$. In particular, it contains the line through $a$ and $0$ as well as the line through $b$ and $0$. The points $A$, $O$, $B$ determine a plane.</p>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig8.svg" alt="Figure 8 in System of Linear Equations" width="197" height="158" loading="lazy" decoding="async"></figure><div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $a_1 = \begin{bmatrix} 1 \\ -2 \\ 3 \end{bmatrix}$, $a_2 = \begin{bmatrix} 5 \\ -13 \\ -3 \end{bmatrix}$, and $b = \begin{bmatrix} -3 \\ 8 \\ 1 \end{bmatrix}$. Then $\operatorname{span}\{a_1, a_2\}$ is a plane through the origin in $\mathbb{R}^3$. Is $b$ in that plane?
+</div>
+<p>  <em>(Source p. 26)</em></p>
+<p><strong>Solution.</strong> Does $x_1 a_1 + x_2 a_2 = b$ <span class="ednote">[Ed.: Written as $x_1 a_1 + x_2 a_1 = b$ in the handwritten line, a slip for $x_2 a_2$.]</span> have a solution? Row reduce the augmented matrix $\begin{bmatrix} a_1 &amp; a_2 &amp; b \end{bmatrix}$:
+\[
+  \begin{bmatrix}
+     1 &amp;   5 &amp; -3 \\
+    -2 &amp; -13 &amp;  8 \\
+     3 &amp;  -3 &amp;  1
+  \end{bmatrix}
+  \underset{R_3' = R_3 - 3R_1}{\overset{R_2' = R_2 + 2R_1}{\sim}}
+  \begin{bmatrix}
+    1 &amp;   5 &amp; -3 \\
+    0 &amp;  -3 &amp;  2 \\
+    0 &amp; -18 &amp; 10
+  \end{bmatrix}
+  \overset{R_3' = R_3 - 6R_2}{\sim}
+  \begin{bmatrix}
+    1 &amp;  5 &amp; -3 \\
+    0 &amp; -3 &amp;  2 \\
+    0 &amp;  0 &amp; -2
+  \end{bmatrix}.
+\]
+The third equation reads $0 = -2$, so the system has no solution. Hence $x_1 a_1 + x_2 a_2 = b$ has no solution, and $b$ is <em>not</em> in $\operatorname{span}\{a_1, a_2\}$.</p>
+        </section><section id="applications-of-linear-combinations" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.8</span> <span class="sec-title">Applications of Linear Combinations</span><a class="sec-link" href="#applications-of-linear-combinations" aria-label="Link to this section">#</a></h3>
+          <p>A company manufactures two products. For $\$1.00$ worth of product $B$, the company spends $\$0.45$ on materials, $\$0.25$ on labour, and $\$0.15$ on overhead. For $\$1.00$ worth of product $C$, it spends $\$0.40$ on materials, $\$0.30$ on labour, and $\$0.15$ on overhead. Let
+\[
+  b = \begin{bmatrix} 0.45 \\ 0.25 \\ 0.15 \end{bmatrix}
+  \qquad\text{and}\qquad
+  c = \begin{bmatrix} 0.40 \\ 0.30 \\ 0.15 \end{bmatrix}.
+\]</p>
+<p>  <em>(Source p. 27)</em></p>
+<p>Then $b$ and $c$ represent the “costs per dollar of income” for the two products.</p>
+<ol class="note-list custom-list"><li><strong>a.</strong> What economic interpretation can be given to the vector $100b$?</li><li><strong>b.</strong> Suppose the company wishes to manufacture $x_1$ dollars worth of product $B$ and $x_2$ dollars worth of product $C$. Give a vector that describes the various costs the company will have (for materials, labour, and overhead).</li></ol>
+<p><strong>Solution.</strong></p>
+<ol class="note-list custom-list"><li><strong>a.</strong> Compute
+  \[
+    100b = 100\begin{bmatrix} 0.45 \\ 0.25 \\ 0.15 \end{bmatrix} = \begin{bmatrix} 45 \\ 25 \\ 15 \end{bmatrix}.
+  \]
+  The vector $100b$ lists the various costs for producing $\$100$ worth of product $B$.</li><li><strong>b.</strong> The costs of manufacturing $x_1$ dollars worth of $B$ are given by $x_1 b$, and those of manufacturing $x_2$ dollars worth of $C$ are given by $x_2 c$. Thus the total costs for both products are given by the vector $x_1 b + x_2 c$, which is a linear combination of $b$ and $c$.</li></ol>
+<p> <strong>Date:</strong> 24/11/2021 <span class="ednote">[Ed.: Month stroke faintly resembles “4” or “11” (24/11/2021 fits sequence after 16/11/2021).]</span>   <em>(Source p. 28)</em></p>
+        </section><section id="the-matrix-equation" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">The Matrix Equation</span><a class="sec-link" href="#the-matrix-equation" aria-label="Link to this section">#</a></h2>
+          <p>If $A$ is an $m \times n$ matrix with columns $a_1, \dots, a_n$ and $x \in \mathbb{R}^n$, then the product $Ax$ is the linear combination of the columns of $A$ weighted by the corresponding entries of $x$:
+\[
+  Ax = \begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_n \end{bmatrix}
+  \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+  = x_1 a_1 + x_2 a_2 + \dots + x_n a_n.
+\]
+Note that $Ax$ is defined only when the number of columns of $A$ equals the number of entries in $x$.</p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $A = \begin{bmatrix} 1 &amp; 2 &amp; -1 \\ 0 &amp; -5 &amp; 3 \end{bmatrix}$ and $X = \begin{bmatrix} 4 \\ 3 \\ 7 \end{bmatrix}$. Then
+  $$\begin{aligned}
+    AX &amp;= \begin{bmatrix} 1 &amp; 2 &amp; -1 \\ 0 &amp; -5 &amp; 3 \end{bmatrix}\begin{bmatrix} 4 \\ 3 \\ 7 \end{bmatrix} \\
+       &amp;= 4\begin{bmatrix} 1 \\ 0 \end{bmatrix} + 3\begin{bmatrix} 2 \\ -5 \end{bmatrix} + 7\begin{bmatrix} -1 \\ 3 \end{bmatrix} \\
+       &amp;= \begin{bmatrix} 4 \\ 0 \end{bmatrix} + \begin{bmatrix} 6 \\ -15 \end{bmatrix} + \begin{bmatrix} -7 \\ 21 \end{bmatrix}
+        = \begin{bmatrix} 3 \\ 6 \end{bmatrix}.
+  \end{aligned}$$
+</div>
+<p>Suppose a linear system is given by
+$$
+  \begin{aligned}
+    x_1 + 2x_2 - x_3 &amp;= 4 \\
+         -5x_2 + 3x_3 &amp;= 1.
+  \end{aligned} \tag{1}
+$$
+This is equivalent to the vector equation
+$$
+  x_1\begin{bmatrix} 1 \\ 0 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ -5 \end{bmatrix} + x_3\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 1 \end{bmatrix}. \tag{2}
+$$</p>
+<p>  <em>(Source p. 29)</em></p>
+<p>Writing the left-hand linear combination as a matrix times a vector turns (2) into
+$$
+  \begin{bmatrix} 1 &amp; 2 &amp; -1 \\ 0 &amp; -5 &amp; 3 \end{bmatrix}
+  \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+  = \begin{bmatrix} 4 \\ 1 \end{bmatrix}. \tag{3}
+$$
+Equation (3) has the form $Ax = b$, called a <em>matrix equation</em>.</p>
+<div class="thm-box thm-thm"><strong>Theorem.</strong> 
+  If $A$ is an $m \times n$ matrix with columns $a_1, \dots, a_n$, and $b \in \mathbb{R}^m$, then the matrix equation
+  \[
+    Ax = b
+  \]
+  has the same solution set as the vector equation
+  \[
+    x_1 a_1 + x_2 a_2 + \dots + x_n a_n = b,
+  \]
+  which in turn has the same solution set as the linear system whose augmented matrix is
+  \[
+    \begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_n &amp; b \end{bmatrix}.
+  \]
+</div>
+        </section><section id="existence-of-solutions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Existence of Solutions</span><a class="sec-link" href="#existence-of-solutions" aria-label="Link to this section">#</a></h3>
+          <p>The equation $Ax = b$ has a solution if and only if $b$ is a linear combination of the columns of $A$.</p>
+<p>  <em>(Source p. 30)</em></p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $A = \begin{bmatrix} 1 &amp; -2 &amp; -1 \\ -3 &amp; 1 &amp; 9 \\ -1 &amp; 7 &amp; -5 \end{bmatrix}$ and $b = \begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix}$. Is $Ax = b$ consistent for all possible $b_1, b_2, b_3$?
+<p><strong>Solution.</strong> The augmented matrix for $Ax = b$ is
+  $$\begin{aligned}
+    \begin{pmatrix}
+       1 &amp; -2 &amp; -1 &amp; b_1 \\
+      -3 &amp;  1 &amp;  9 &amp; b_2 \\
+      -1 &amp;  7 &amp; -5 &amp; b_3
+    \end{pmatrix}
+    &amp;\underset{R_3' = R_3 + R_1}{\overset{R_2' = R_2 + 3R_1}{\sim}}
+    \begin{pmatrix}
+      1 &amp; -2 &amp; -1 &amp; b_1 \\
+      0 &amp; -5 &amp;  6 &amp; b_2 + 3b_1 \\
+      0 &amp;  5 &amp; -6 &amp; b_3 + b_1
+    \end{pmatrix} \\
+    &amp;\overset{R_3' = R_3 + R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp; -2 &amp; -1 &amp; b_1 \\
+      0 &amp; -5 &amp;  6 &amp; b_2 + 3b_1 \\
+      0 &amp;  0 &amp;  0 &amp; b_3 + b_2 + 4b_1
+    \end{pmatrix}.
+  \end{aligned}$$
+  The third entry in column 4 equals $4b_1 + b_2 + b_3$. Thus $Ax = b$ is <em>not</em> consistent for all $b_1, b_2, b_3$, since some choices make $4b_1 + b_2 + b_3 \neq 0$. The reduced matrix characterizes all $b$ for which $Ax = b$ is consistent: the entries of $b$ must satisfy
+  \[
+    4b_1 + b_2 + b_3 = 0.
+  \]
+</p></div>
+<div class="thm-box"><strong>Note.</strong> Saying “the columns of $A$ span $\mathbb{R}^m$” means every $b \in \mathbb{R}^m$ is a linear combination of the columns of $A$. In general, a set $\{a_1, a_2, \dots, a_n\}$ in $\mathbb{R}^m$ spans $\mathbb{R}^m$ if every vector in $\mathbb{R}^m$ is a linear combination of $a_1, a_2, \dots, a_n$, i.e.,
+
+
+
+
+  <em>(Source p. 31)</em>
+
+    for every $b \in \mathbb{R}^m$, $b \in \operatorname{span}\{a_1, a_2, \dots, a_n\}$.</div>
+<div class="thm-box thm-thm"><strong>Theorem.</strong> 
+  Let $A$ be an $m \times n$ matrix. The following four statements are logically equivalent (for any given $A$, all are true or all are false):
+<ol class="note-list custom-list"><li><strong>(a)</strong> For each $b \in \mathbb{R}^m$, the equation $Ax = b$ is consistent.</li><li><strong>(b)</strong> Each $b \in \mathbb{R}^m$ is a linear combination of the columns of $A$.</li><li><strong>(c)</strong> The columns of $A$ span $\mathbb{R}^m$.</li><li><strong>(d)</strong> $A$ has a pivot position in every row.</li></ol>
+</div>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Compute $Ax$, where $A = \begin{bmatrix} 2 &amp; 3 &amp; 4 \\ -1 &amp; 5 &amp; -3 \\ 6 &amp; -2 &amp; 8 \end{bmatrix}$ and $x = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$.
+  $$\begin{aligned}
+    Ax &amp;= \begin{bmatrix} 2 &amp; 3 &amp; 4 \\ -1 &amp; 5 &amp; -3 \\ 6 &amp; -2 &amp; 8 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} \\
+       &amp;= x_1\begin{pmatrix} 2 \\ -1 \\ 6 \end{pmatrix} + x_2\begin{pmatrix} 3 \\ 5 \\ -2 \end{pmatrix} + x_3\begin{pmatrix} 4 \\ -3 \\ 8 \end{pmatrix} \\
+       &amp;= \begin{pmatrix} 2x_1 + 3x_2 + 4x_3 \\ -x_1 + 5x_2 - 3x_3 \\ 6x_1 - 2x_2 + 8x_3 \end{pmatrix}.
+  \end{aligned}$$
+</div>
+<p>  <em>(Source p. 32)</em></p>
+        </section><section id="properties-of-the-matrix-vector-product-ax" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Properties of the Matrix-Vector Product $Ax$</span><a class="sec-link" href="#properties-of-the-matrix-vector-product-ax" aria-label="Link to this section">#</a></h3>
+          <p>Let $A$ be an $m \times n$ matrix, $x, y \in \mathbb{R}^n$, and $c$ be a scalar. Then:</p>
+<ol class="note-list custom-list"><li><strong>(i)</strong> $A(x + y) = Ax + Ay$,</li><li><strong>(ii)</strong> $A(cx) = c(Ax)$.</li></ol>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Take $n = 3$, let $A = \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix}$ with $a_1, a_2, a_3 \in \mathbb{R}^m$, and let $x = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$, $y = \begin{bmatrix} y_1 \\ y_2 \\ y_3 \end{bmatrix}$ in $\mathbb{R}^3$. Then $x + y = \begin{bmatrix} x_1 + y_1 \\ x_2 + y_2 \\ x_3 + y_3 \end{bmatrix}$.
+
+    (i)
+  $$\begin{aligned}
+    \text{L.H.S.} &amp;= A(x + y) \\
+    &amp;= \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix}\begin{bmatrix} x_1 + y_1 \\ x_2 + y_2 \\ x_3 + y_3 \end{bmatrix} \\
+    &amp;= (x_1 + y_1)a_1 + (x_2 + y_2)a_2 + (x_3 + y_3)a_3 \\
+    &amp;= (x_1 a_1 + x_2 a_2 + x_3 a_3) + (y_1 a_1 + y_2 a_2 + y_3 a_3) \\
+    &amp;= \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+     + \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix}\begin{bmatrix} y_1 \\ y_2 \\ y_3 \end{bmatrix} \\
+    &amp;= Ax + Ay = \text{R.H.S.}
+  \end{aligned}$$
+  Therefore $A(x + y) = Ax + Ay$ (proved).
+
+
+
+
+  <em>(Source p. 33)</em>
+
+    (ii)
+  $$\begin{aligned}
+    \text{L.H.S.} &amp;= A(cx) = \begin{bmatrix} a_1 &amp; a_2 &amp; a_3 \end{bmatrix}\begin{bmatrix} cx_1 \\ cx_2 \\ cx_3 \end{bmatrix} \\
+    &amp;= (cx_1)a_1 + (cx_2)a_2 + (cx_3)a_3 \\
+    &amp;= c(x_1 a_1) + c(x_2 a_2) + c(x_3 a_3) \\
+    &amp;= c(x_1 a_1 + x_2 a_2 + x_3 a_3) \\
+    &amp;= c(Ax) = \text{R.H.S.}
+  \end{aligned}$$
+  Hence $A(cx) = c(Ax)$ [proved]. <span class="qed">□</span></div>
+        </section><section id="solution-sets-of-a-linear-system" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Solution Sets of a Linear System</span><a class="sec-link" href="#solution-sets-of-a-linear-system" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="homogeneous-linear-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Homogeneous Linear Systems</span><a class="sec-link" href="#homogeneous-linear-systems" aria-label="Link to this section">#</a></h3>
+          <p>A linear system is called <em>homogeneous</em> if it can be written as $Ax = 0$, where $A$ is an $m \times n$ matrix and $0$ is the zero vector in $\mathbb{R}^m$. Every such system admits at least one solution, namely $x = 0$ (the zero vector in $\mathbb{R}^n$), known as the <em>trivial solution</em>.</p>
+<p>The homogeneous equation $Ax = 0$ possesses a <em>nontrivial solution</em> if and only if the system has at least one free variable.</p>
+<div class="thm-box thm-examp"><strong>Example (Example 1).</strong> 
+  Determine whether the following homogeneous system has a nontrivial solution:
+  $$\begin{aligned}
+    3x_1 + 5x_2 - 4x_3 &amp;= 0 \\
+   -3x_1 - 2x_2 + 4x_3 &amp;= 0 \\
+    6x_1 +  x_2 - 8x_3 &amp;= 0.
+  \end{aligned}$$
+</div>
+<p>  <em>(Source p. 34)</em></p>
+<p><strong>Solution.</strong> Let $A$ be the coefficient matrix and row reduce $\begin{bmatrix} A &amp; 0 \end{bmatrix}$ to echelon form:
+\[
+  \begin{bmatrix}
+     3 &amp;  5 &amp; -4 &amp; 0 \\
+    -3 &amp; -2 &amp;  4 &amp; 0 \\
+     6 &amp;  1 &amp; -8 &amp; 0
+  \end{bmatrix}
+  \underset{R_3' = R_3 - 2R_1}{\overset{R_2' = R_2 + R_1}{\sim}}
+  \begin{bmatrix}
+    3 &amp;  5 &amp; -4 &amp; 0 \\
+    0 &amp;  3 &amp;  0 &amp; 0 \\
+    0 &amp; -9 &amp;  0 &amp; 0
+  \end{bmatrix}
+  \overset{R_3' = R_3 + 3R_2}{\sim}
+  \begin{bmatrix}
+    3 &amp; 5 &amp; -4 &amp; 0 \\
+    0 &amp; 3 &amp;  0 &amp; 0 \\
+    0 &amp; 0 &amp;  0 &amp; 0
+  \end{bmatrix}.
+\]
+Because $x_3$ is a free variable, $Ax = 0$ has nontrivial solutions.</p>
+<p>To describe the full solution set, continue reducing $\begin{bmatrix} A &amp; 0 \end{bmatrix}$ to reduced echelon form:
+\[
+  \begin{bmatrix}
+    3 &amp; 5 &amp; -4 &amp; 0 \\
+    0 &amp; 3 &amp;  0 &amp; 0 \\
+    0 &amp; 0 &amp;  0 &amp; 0
+  \end{bmatrix}
+  \underset{R_2' = \frac{R_2}{3}}{\overset{R_1' = \frac{R_1}{3}}{\sim}}
+  \begin{bmatrix}
+    1 &amp; \frac{5}{3} &amp; -\frac{4}{3} &amp; 0 \\
+    0 &amp; 1           &amp;  0           &amp; 0 \\
+    0 &amp; 0           &amp;  0           &amp; 0
+  \end{bmatrix}
+  \overset{R_1' = R_1 - \frac{5}{3}R_2}{\sim}
+  \begin{bmatrix}
+    1 &amp; 0 &amp; -\frac{4}{3} &amp; 0 \\
+    0 &amp; 1 &amp;  0           &amp; 0 \\
+    0 &amp; 0 &amp;  0           &amp; 0
+  \end{bmatrix}.
+\]
+The associated system is
+$$\begin{aligned}
+  x_1 - \tfrac{4}{3}x_3 &amp;= 0 \\
+                    x_2 &amp;= 0 \\
+                      0 &amp;= 0.
+\end{aligned}$$
+Solving for the basic variables gives $x_1 = \frac{4}{3}x_3$, $x_2 = 0$, with $x_3$ free. In vector form, the general solution is
+\[
+  x = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+    = \begin{bmatrix} \frac{4}{3}x_3 \\ 0 \\ x_3 \end{bmatrix}
+    = x_3 \begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix}
+    = x_3 v,
+  \qquad\text{where } v = \begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix}.
+\]
+Note that a nontrivial solution $x$ may have some zero entries, provided not all of its entries are zero.</p>
+<p>  <em>(Source p. 35)</em></p>
+<div class="thm-box thm-examp"><strong>Example (Example 2).</strong> 
+  A single equation may be viewed as a very simple linear system. Describe all solutions of the homogeneous system
+  $$
+    10x_1 - 3x_2 - 2x_3 = 0. \tag{1}
+  $$
+  <strong>Solution.</strong>
+  \[
+    \begin{cases}
+      x_1 = \frac{3}{10}x_2 + \frac{2}{10}x_3 \\
+      x_2 \text{ is free} \\
+      x_3 \text{ is free.}
+    \end{cases}
+  \]
+  As a vector, the general solution takes the form
+  $$
+    x = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+      = \begin{pmatrix} \frac{3}{10}x_2 + \frac{2}{10}x_3 \\ x_2 \\ x_3 \end{pmatrix}
+      = x_2\begin{pmatrix} \frac{3}{10} \\ 1 \\ 0 \end{pmatrix}
+      + x_3\begin{pmatrix} \frac{2}{10} \\ 0 \\ 1 \end{pmatrix}
+      = x_2 u + x_3 v. \tag{2}
+  $$
+  Thus every solution of (1) is a linear combination of $u$ and $v$; the solution set is $\operatorname{span}\{u,v\}$.
+</div>
+        </section><section id="parametric-vector-form" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Parametric Vector Form</span><a class="sec-link" href="#parametric-vector-form" aria-label="Link to this section">#</a></h3>
+          <p>In Example 2, equation (2) is a <em>parametric vector equation</em> of a plane, sometimes written $x = su + tv$ ($s, t \in \mathbb{R}$). In Example 1, $x = x_3 v$ (with $x_3$ free), or $x = tv$ ($t \in \mathbb{R}$), is a parametric vector equation of a line.</p>
+<p>  <em>(Source p. 36)</em></p>
+<p>Whenever a solution set is written explicitly in terms of vectors as in Examples 1 and 2, we say it is in <em>parametric vector form</em>.</p>
+        </section><section id="solutions-of-nonhomogeneous-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.3</span> <span class="sec-title">Solutions of Nonhomogeneous Systems</span><a class="sec-link" href="#solutions-of-nonhomogeneous-systems" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box thm-examp"><strong>Example (Example 3).</strong> 
+  Describe the solution set of $Ax = b$, where
+  \[
+    A = \begin{pmatrix} 3 &amp; 5 &amp; -4 \\ -3 &amp; -2 &amp; 4 \\ 6 &amp; 1 &amp; -8 \end{pmatrix}, \qquad
+    b = \begin{pmatrix} 7 \\ -1 \\ -4 \end{pmatrix}.
+  \]
+  <strong>Solution.</strong> Row reduce the augmented matrix:
+  $$\begin{aligned}
+    \begin{pmatrix}
+       3 &amp;  5 &amp; -4 &amp;  7 \\
+      -3 &amp; -2 &amp;  4 &amp; -1 \\
+       6 &amp;  1 &amp; -8 &amp; -4
+    \end{pmatrix}
+    &amp;\underset{R_3' = R_3 - 2R_1}{\overset{R_2' = R_2 + R_1}{\sim}}
+    \begin{pmatrix}
+      3 &amp;  5 &amp; -4 &amp;   7 \\
+      0 &amp;  3 &amp;  0 &amp;   6 \\
+      0 &amp; -9 &amp;  0 &amp; -18
+    \end{pmatrix} \\
+    &amp;\overset{R_3' = R_3 + 3R_2}{\sim}
+    \begin{pmatrix}
+      3 &amp; 5 &amp; -4 &amp; 7 \\
+      0 &amp; 3 &amp;  0 &amp; 6 \\
+      0 &amp; 0 &amp;  0 &amp; 0
+    \end{pmatrix} \\
+    &amp;\underset{R_2' = \frac{R_2}{3}}{\overset{R_1' = \frac{R_1}{3}}{\sim}}
+    \begin{pmatrix}
+      1 &amp; \frac{5}{3} &amp; -\frac{4}{3} &amp; \frac{7}{3} \\
+      0 &amp; 1           &amp;  0           &amp; 2 \\
+      0 &amp; 0           &amp;  0           &amp; 0
+    \end{pmatrix} \\
+    &amp;\overset{R_1' = R_1 - \frac{5}{3}R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp; 0 &amp; -\frac{4}{3} &amp; -1 \\
+      0 &amp; 1 &amp;  0           &amp;  2 \\
+      0 &amp; 0 &amp;  0           &amp;  0
+    \end{pmatrix}.
+  \end{aligned}$$
+  The corresponding system is
+  $$\begin{aligned}
+    x_1 - \tfrac{4}{3}x_3 &amp;= -1 \\
+                      x_2 &amp;=  2 \\
+                        0 &amp;=  0.
+  \end{aligned}$$
+  Hence the general solution is
+  \[
+    \begin{cases}
+      x_1 = -1 + \frac{4}{3}x_3 \\
+      x_2 = 2 \\
+      x_3 \text{ is free.}
+    \end{cases}
+  \]
+</div>
+<p>  <em>(Source p. 37)</em></p>
+<p>In vector form, the general solution of $Ax = b$ is
+\[
+  x = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+    = \begin{pmatrix} -1 + \frac{4}{3}x_3 \\ 2 \\ x_3 \end{pmatrix}
+    = \begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}
+    + x_3\begin{pmatrix} \frac{4}{3} \\ 0 \\ 1 \end{pmatrix}.
+\]
+Here the first vector is $p$ and the second is $v$, so $x = p + x_3 v$, or with a general parameter $t$,
+\[
+  x = p + tv.
+\]</p>
+        </section><section id="linear-independence" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Linear Independence</span><a class="sec-link" href="#linear-independence" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box thm-defn"><strong>Definition.</strong> 
+  A set of vectors $\{v_1, v_2, \dots, v_p\}$ in $\mathbb{R}^n$ is <em>linearly independent</em> if the vector equation
+  \[
+    x_1 v_1 + x_2 v_2 + \dots + x_p v_p = 0
+  \]
+  has only the trivial solution.
+<p>The set $\{v_1, v_2, \dots, v_p\}$ is <em>linearly dependent</em> if there exist weights $c_1, c_2, \dots, c_p$, not all zero, such that
+  $$
+    c_1 v_1 + c_2 v_2 + \dots + c_p v_p = 0. \tag{2}
+  $$
+  Equation (2) is called a <em>linear dependence relation</em> among $v_1, \dots, v_p$.
+</p></div>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $v_1 = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$, $v_2 = \begin{pmatrix} 4 \\ 5 \\ 6 \end{pmatrix}$, and $v_3 = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}$.
+<ol class="note-list custom-list"><li><strong>(a)</strong> Determine if $\{v_1, v_2, v_3\}$ is linearly independent.</li><li><strong>(b)</strong> If possible, find a linear dependence relation among $v_1, v_2,$ and $v_3$.</li></ol>
+</div>
+<p>  <em>(Source p. 38)</em></p>
+<p><strong>Solution.</strong></p>
+<ol class="note-list custom-list"><li><strong>(a)</strong> We test whether $x_1 v_1 + x_2 v_2 + x_3 v_3 = 0$ (1) has a nontrivial solution. The augmented matrix is
+  \[
+    \begin{pmatrix}
+      1 &amp; 4 &amp; 2 &amp; 0 \\
+      2 &amp; 5 &amp; 1 &amp; 0 \\
+      3 &amp; 6 &amp; 0 &amp; 0
+    \end{pmatrix}
+    \underset{R_3' = R_3 - 3R_1}{\overset{R_2' = R_2 - 2R_1}{\sim}}
+    \begin{pmatrix}
+      1 &amp;  4 &amp;  2 &amp; 0 \\
+      0 &amp; -3 &amp; -3 &amp; 0 \\
+      0 &amp; -6 &amp; -6 &amp; 0
+    \end{pmatrix}
+    \overset{R_3' = R_3 - 2R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp;  4 &amp;  2 &amp; 0 \\
+      0 &amp; -3 &amp; -3 &amp; 0 \\
+      0 &amp;  0 &amp;  0 &amp; 0
+    \end{pmatrix}.
+  \]
+  <span class="ednote">[Ed.: The handwritten label beneath the second arrow reads $R_3' = R_3 - 2R_1$, a slip for $R_3' = R_3 - 2R_2$.]</span>
+
+  Clearly $x_1$ and $x_2$ are basic variables and $x_3$ is free. Every nonzero choice of $x_3$ produces a nontrivial solution, so $v_1, v_2, v_3$ are linearly dependent (not linearly independent).</li><li><strong>(b)</strong> Continue row reducing:
+  \[
+    \begin{pmatrix}
+      1 &amp;  4 &amp;  2 &amp; 0 \\
+      0 &amp; -3 &amp; -3 &amp; 0 \\
+      0 &amp;  0 &amp;  0 &amp; 0
+    \end{pmatrix}
+    \overset{R_2' = \frac{R_2}{-3}}{\sim}
+    \begin{pmatrix}
+      1 &amp; 4 &amp; 2 &amp; 0 \\
+      0 &amp; 1 &amp; 1 &amp; 0 \\
+      0 &amp; 0 &amp; 0 &amp; 0
+    \end{pmatrix}
+    \overset{R_1' = R_1 - 4R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp; 0 &amp; -2 &amp; 0 \\
+      0 &amp; 1 &amp;  1 &amp; 0 \\
+      0 &amp; 0 &amp;  0 &amp; 0
+    \end{pmatrix}.
+  \]
+  The corresponding system is
+  $$\begin{aligned}
+    x_1 - 2x_3 &amp;= 0 \\
+    x_2 +  x_3 &amp;= 0 \\
+             0 &amp;= 0,
+  \end{aligned}$$
+  with general solution
+  \[
+    \begin{cases}
+      x_1 = 2x_3 \\
+      x_2 = -x_3 \\
+      x_3 \text{ is free.}
+    \end{cases}
+  \]
+  Choosing a nonzero value such as $x_3 = 2$ gives $x_1 = 4$ and $x_2 = -2$.</li></ol>
+<p>  <em>(Source p. 39)</em></p>
+<p>Substituting these weights into (1) yields
+\[
+  4v_1 - 2v_2 + 2v_3 = 0,
+\]
+which is one possible linear dependence relation among $v_1, v_2,$ and $v_3$.</p>
+        </section><section id="linear-independence-of-matrix-columns" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Linear Independence of Matrix Columns</span><a class="sec-link" href="#linear-independence-of-matrix-columns" aria-label="Link to this section">#</a></h3>
+          <p>Suppose $A = \begin{bmatrix} a_1 &amp; a_2 &amp; \cdots &amp; a_n \end{bmatrix}$. Then $Ax = 0$ can be expanded as
+\[
+  x_1 a_1 + x_2 a_2 + \dots + x_n a_n = 0.
+\]
+Every linear dependence relation among the columns of $A$ corresponds to a nontrivial solution of $Ax = 0$. Therefore:</p>
+<div class="thm-box"><strong>Remark.</strong> The columns of a matrix $A$ are linearly independent if and only if $Ax = 0$ has only the trivial solution.</div>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Determine if the columns of
+  \[
+    A = \begin{pmatrix} 0 &amp; 1 &amp; 4 \\ 1 &amp; 2 &amp; -1 \\ 5 &amp; 8 &amp; 0 \end{pmatrix}
+  \]
+  are linearly independent.
+<p><strong>Solution.</strong> The augmented matrix for $Ax = 0$ is
+  \[
+    \begin{pmatrix}
+      0 &amp; 1 &amp;  4 &amp; 0 \\
+      1 &amp; 2 &amp; -1 &amp; 0 \\
+      5 &amp; 8 &amp;  0 &amp; 0
+    \end{pmatrix}
+    \overset{R_1 \leftrightarrow R_2}{\sim}
+    \begin{pmatrix}
+      1 &amp; 2 &amp; -1 &amp; 0 \\
+      0 &amp; 1 &amp;  4 &amp; 0 \\
+      5 &amp; 8 &amp;  0 &amp; 0
+    \end{pmatrix}
+  \]
+</p></div>
+<p>  <em>(Source p. 40)</em></p>
+<p>\[
+  \overset{R_3' = R_3 - 5R_1}{\sim}
+  \begin{pmatrix}
+    1 &amp;  2 &amp; -1 &amp; 0 \\
+    0 &amp;  1 &amp;  4 &amp; 0 \\
+    0 &amp; -2 &amp;  5 &amp; 0
+  \end{pmatrix}
+  \overset{R_3' = R_3 + 2R_2}{\sim}
+  \begin{pmatrix}
+    1 &amp; 2 &amp; -1 &amp; 0 \\
+    0 &amp; 1 &amp;  4 &amp; 0 \\
+    0 &amp; 0 &amp; 13 &amp; 0
+  \end{pmatrix}.
+\]
+Now all three variables are basic and there are no free variables. Consequently $Ax = 0$ has only the trivial solution, so the columns of $A$ are linearly independent.</p>
+        </section><section id="sets-of-one-or-two-vectors" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.2</span> <span class="sec-title">Sets of One or Two Vectors</span><a class="sec-link" href="#sets-of-one-or-two-vectors" aria-label="Link to this section">#</a></h3>
+          <p>A singleton set $\{v\}$ is linearly independent if and only if $v \neq 0$, because $x_1 v = 0$ forces $x_1 = 0$ when $v \neq 0$. The zero vector alone is linearly dependent since $x_1 \cdot 0 = 0$ has infinitely many nontrivial solutions.</p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+<ol class="note-list custom-list"><li><strong>(a)</strong> Let $v_1 = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ and $v_2 = \begin{pmatrix} 6 \\ 2 \end{pmatrix}$. Notice $v_2 = 2v_1$, i.e., $2v_1 - v_2 = 0$, which shows $\{v_1, v_2\}$ is linearly dependent.</li><li><strong>(b)</strong> Let $v_1 = \begin{pmatrix} 3 \\ 2 \end{pmatrix}$ and $v_2 = \begin{pmatrix} 6 \\ 2 \end{pmatrix}$. Suppose $c$ and $d$ satisfy
+    \[
+      c v_1 + d v_2 = 0.
+    \]
+    If $c \neq 0$, then we could write $v_1 = -\frac{d}{c}v_2$.</li></ol>
+</div>
+<p>  <em>(Source p. 41)</em></p>
+<p>That is impossible because $v_1$ is not a scalar multiple of $v_2$; hence $c = 0$. By symmetry, $d = 0$ as well. Thus $\{v_1, v_2\}$ is linearly independent.</p>
+<div class="thm-box"><strong>Remark.</strong> A pair of vectors $\{v_1, v_2\}$ is linearly dependent if and only if at least one of them is a scalar multiple of the other. Equivalently, $\{v_1, v_2\}$ is linearly independent if and only if neither vector is a scalar multiple of the other.</div>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig9.svg" alt="Figure 9 in System of Linear Equations" width="179" height="154" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig10.svg" alt="Figure 10 in System of Linear Equations" width="179" height="154" loading="lazy" decoding="async"></figure></section><section id="sets-of-two-or-more-vectors" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.3</span> <span class="sec-title">Sets of Two or More Vectors</span><a class="sec-link" href="#sets-of-two-or-more-vectors" aria-label="Link to this section">#</a></h3>
+          <p>A set $S = \{v_1, v_2, \dots, v_p\}$ of two or more vectors is linearly dependent if and only if at least one vector in $S$ is a linear combination of the remaining ones:
+\[
+  v_k = c_1 v_1 + c_2 v_2 + \dots + c_{k-1} v_{k-1} + c_{k+1} v_{k+1} + \dots + c_p v_p
+\]
+for some index $k$ with $1 \le k \le p$.</p>
+<p>  <em>(Source p. 42)</em></p>
+<div class="thm-box thm-examp"><strong>Example.</strong> 
+  Let $u = \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix}$ and $v = \begin{pmatrix} 1 \\ 6 \\ 0 \end{pmatrix}$. Describe $\operatorname{span}\{u, v\}$, and explain why a vector $w$ lies in $\operatorname{span}\{u, v\}$ if and only if $\{u, v, w\}$ is linearly dependent.
+<p><strong>Solution.</strong> The vectors $u = \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix}$ and $v = \begin{pmatrix} 1 \\ 6 \\ 0 \end{pmatrix}$ are linearly independent since neither is a scalar multiple of the other, so they span a plane in $\mathbb{R}^3$—specifically, the $x_1 x_2$-plane (where $x_3 = 0$). If $w$ is a linear combination of $u$ and $v$, then $\{u, v, w\}$ is linearly dependent. Conversely, if $\{u, v, w\}$ is linearly dependent, then by the characterization theorem (since $u \neq 0$) some vector in $\{u, v, w\}$ is a linear combination of the preceding vectors; because $v$ is not a scalar multiple of $u$, that vector must be $w$, so $w \in \operatorname{span}\{u, v\}$.
+</p></div>
+<figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig11.svg" alt="Figure 11 in System of Linear Equations" width="183" height="170" loading="lazy" decoding="async"></figure><figure class="note-fig"><img src="/notes/svg/system-of-linear-equations-sem-i-cbcs_fig12.svg" alt="Figure 12 in System of Linear Equations" width="183" height="170" loading="lazy" decoding="async"></figure><p>The above example generalizes to any set $\{u, v, w\}$ in $\mathbb{R}^3$ with $u$ and $v$ linearly independent: $\{u, v, w\}$ is linearly dependent if and only if $w$ lies in the plane spanned by $u$ and $v$.</p>
+<p>  <em>(Source p. 43)</em></p>
+<div class="thm-box thm-thm"><strong>Theorem.</strong> 
+  If a set contains more vectors than there are entries in each vector, it is linearly dependent; that is, any set $\{v_1, v_2, \dots, v_p\}$ in $\mathbb{R}^n$ is linearly dependent whenever $p &gt; n$.
+</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $A = \begin{bmatrix} v_1 &amp; v_2 &amp; \cdots &amp; v_p \end{bmatrix}$. Then $A$ is an $n \times p$ matrix, so $Ax = 0$ represents a homogeneous system of $n$ equations in $p$ variables. When $p &gt; n$, there are more variables than equations, guaranteeing at least one free variable. Therefore $Ax = 0$ admits nontrivial solutions, meaning the columns of $A$ are linearly dependent. Hence $\{v_1, v_2, \dots, v_p\}$ is linearly dependent. <span class="qed">□</span></div>
+        </section>

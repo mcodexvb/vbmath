@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Metric Space V · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Metric Space V: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers Cauchy Sequences, Complete Metric Spaces, Diameter of a Set and Cantor&#x27;s Intersection Theorem, Non-Dense Sets, Category, and Baire&#x27;s Category Theorem, Completion of Metric Spaces.">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/metric-space-v-sem-vi-cbcs/">
+<meta property="og:title" content="Metric Space V · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Metric Space V: typed notes for Visva-Bharati B.Sc. CBCS · Semester VI, with maths and figures. Covers Cauchy Sequences, Complete Metric Spaces, Diameter of a Set and Cantor&#x27;s Intersection Theorem, Non-Dense Sets, Category, and Baire&#x27;s Category Theorem, Completion of Metric Spaces.">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/metric-space-v-sem-vi-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metric Space V · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Metric Space V", "url": "https://vbmath.pages.dev/notes/metric-space-v-sem-vi-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Topology & metric spaces", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="metric-space-v-sem-vi-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=6">B.Sc. CBCS · Semester VI</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(5)</span></summary><ol><li class="toc-l2"><a href="#cauchy-sequences"><span class="toc-num">1</span><span>Cauchy Sequences</span></a></li><li class="toc-l2"><a href="#complete-metric-spaces"><span class="toc-num">2</span><span>Complete Metric Spaces</span></a></li><li class="toc-l2"><a href="#diameter-of-a-set-and-cantor-s-intersection-theorem"><span class="toc-num">3</span><span>Diameter of a Set and Cantor's Intersection Theorem</span></a></li><li class="toc-l2"><a href="#non-dense-sets-category-and-baire-s-category-theorem"><span class="toc-num">4</span><span>Non-Dense Sets, Category, and Baire's Category Theorem</span></a></li><li class="toc-l2"><a href="#completion-of-metric-spaces"><span class="toc-num">5</span><span>Completion of Metric Spaces</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester VI · Topology &amp; metric spaces</div>
+<h1>Metric Space V</h1>
+<p class="note-meta">5 sections · 4 figures · about 23 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1x7BkP0yrBh6IxDcflaji1L3Lh5tFQ_Ug/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma15.u2">MJMA15 (Unit II) · Analysis VI — Metric Spaces</a></div></div>
+</header>
+<div class="note-body">
+<section id="cauchy-sequences" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Cauchy Sequences</span><a class="sec-link" href="#cauchy-sequences" aria-label="Link to this section">#</a></h2>
+          <p><br>
+   Metric Space (V)<br>
+   Cauchy Sequences, Complete Metric Spaces, Baire's Category Theorem, and Completion<br>
+   Visva-Bharati University  |  B.Sc. Semester VI (CBCS)  |  Transcribed Lecture Notes<br>
+  </p><div class="thm-box"><strong>Definition (Cauchy Sequence).</strong> Let $(X, \rho)$ be a metric space. A sequence $\{x_n\}$ of elements of $X$ is called a <strong>Cauchy sequence</strong> if for any $\varepsilon &gt; 0$ there exists a positive integer $N$ such that
+\[
+  \rho(x_n, x_m) &lt; \varepsilon \quad \forall\, n, m \ge N.
+\]</div>
+<div class="thm-box"><strong>Theorem.</strong> If $\{x_n\}$ converges, then it is a Cauchy sequence.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a convergent sequence in a metric space $(X, \rho)$. Suppose $x_n \to x$ as $n \to \infty$. Then for any $\varepsilon &gt; 0$, there exists a positive integer $N$ such that
+\[
+  \rho(x_n, x) &lt; \frac{\varepsilon}{2} \quad \forall\, n \ge N.
+\]
+Now, for all $n, m \ge N$,
+$$\begin{aligned}
+  \rho(x_n, x_m) &amp;\le \rho(x_n, x) + \rho(x, x_m) &amp;&amp; [\text{by the triangle inequality}] \\
+                 &amp;= \rho(x_n, x) + \rho(x_m, x) &amp;&amp; [\text{by symmetry}] \\
+                 &amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{aligned}$$
+So $\{x_n\}$ is a Cauchy sequence. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Note.</strong> The converse of the above theorem is not true. There are metric spaces and Cauchy sequences in these spaces, some of which are not convergent to a limit in the space and also some of which are convergent in the space.</div>
+<div class="thm-box"><strong>Example.</strong> Let $X$ be the open interval $(0,1)$, where the distance between any two elements $x, y$ of $X$ is defined by
+\[
+  \rho(x, y) = |x - y|.
+\]
+Clearly $X$ becomes a metric space. Consider the sequence $\{x_n\}$ in $X$ where $x_n = \frac{1}{n}$, $n = 2, 3, \dots$. Here $\{x_n\}$ is a Cauchy sequence, but $\{x_n\}$ is not a convergent sequence in $X$.</div>
+<div class="thm-box"><strong>Note.</strong> If we take $X = [0,1]$, then the sequence $\{x_n\}$ is Cauchy as well as convergent.</div>
+<div class="thm-box"><strong>Example.</strong> Let $X$ be the set of rational numbers $\mathbb{Q}$, where the distance between two rational numbers $x$ and $y$ is defined by
+\[
+  \rho(x, y) = |x - y|.
+\]
+The set $X$ then becomes a metric space. Consider the sequence $\{x_n\}$ in $X$ where $x_n = \frac{1}{2^n}$, $n = 1, 2, \dots$, which may easily be verified to be a Cauchy sequence and also converges to $0$.
+
+On the other hand, if $x_n = \left(1 + \frac{1}{n}\right)^n$, $n = 1, 2, \dots$, then $\{x_n\}$ is also a Cauchy sequence and $\{x_n\}$ converges to $e$, which is not an element of $X$.</div>
+<div class="thm-box"><strong>Theorem.</strong> A Cauchy sequence which has a convergent subsequence is itself convergent.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence in a metric space $(X, \rho)$, and let $\{x_{n_k}\}$ be a subsequence of $\{x_n\}$ which is convergent and converges to $x$ (say).
+
+Let $\varepsilon &gt; 0$ be arbitrary. Then there exist positive integers $N_1, N_2$ such that
+\[
+  \rho(x_m, x_n) &lt; \frac{\varepsilon}{2} \quad \forall\, n, m \ge N_1,
+\]
+and
+\[
+  \rho(x_{n_k}, x) &lt; \frac{\varepsilon}{2} \quad \forall\, k \ge N_2.
+\]
+Let $N = \max\{N_1, N_2\}$. It is clear that $n_k \ge k$ for any positive integer $k$. So for all $m \ge N$ <span class="ednote"><span class="ednote-lbl">Note:</span> since $n_m \ge m \ge N \ge N_1$ and $m \ge N \ge N_2$</span>,
+$$\begin{aligned}
+  \rho(x_m, x) &amp;\le \rho(x_m, x_{n_m}) + \rho(x_{n_m}, x) &amp;&amp; [\text{by the triangle inequality}] \\
+               &amp;&lt; \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{aligned}$$
+Hence $\{x_n\}$ is convergent in $X$ and converges to $x$. <span class="qed">□</span></div>
+        </section><section id="complete-metric-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Complete Metric Spaces</span><a class="sec-link" href="#complete-metric-spaces" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Complete Metric Space).</strong> A metric space $X$ is said to be <strong>complete</strong> if every Cauchy sequence of elements of $X$ converges to some element of $X$.</div>
+<div class="thm-box"><strong>Example (Discrete Metric Space).</strong> Let us consider a non-empty set $X$ together with the metric
+\[
+  \rho(x, y) = \begin{cases} 0 &amp; \text{if } x = y, \\ 1 &amp; \text{if } x \neq y. \end{cases}
+\]
+Show that $(X, \rho)$ is complete.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence in the metric space $(X, \rho)$. Let us choose $\varepsilon &gt; 0$ satisfying $0 &lt; \varepsilon &lt; 1$. Then there exists a positive integer $N$ such that
+$$\begin{aligned}
+  \rho(x_n, x_m) &lt; \varepsilon &amp;\quad \forall\, m, n \ge N \\
+  \implies \rho(x_n, x_m) &lt; 1 &amp;\quad \forall\, m, n \ge N \\
+  \implies \rho(x_n, x_m) = 0 &amp;\quad \forall\, m, n \ge N \\
+  \implies x_n = x_m &amp;\quad \forall\, m, n \ge N.
+\end{aligned}$$
+This implies that in this metric space, any Cauchy sequence $\{x_n\}$ has precisely one term $x \in X$ being repeated after a finite number of terms. So $x_n \to x$ as $n \to \infty$. Hence the metric space $(X, \rho)$ is complete. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Real Line $\mathbb{R}$).</strong> The real line $\mathbb{R}$ is a complete metric space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence in $\mathbb{R}$. Then for any $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that
+$$\begin{aligned}
+  \rho(x_n, x_m) &lt; \varepsilon &amp;\quad \forall\, n, m \ge N \\
+  \implies |x_n - x_m| &lt; \varepsilon &amp;\quad \forall\, n, m \ge N.
+\end{aligned}$$
+Now, from Cauchy's general principle for convergence of a sequence of real numbers, the sequence $\{x_n\}$ converges to some $x \in \mathbb{R}$. Hence the real line $\mathbb{R}$ is a complete metric space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Complex Plane $\mathbb{C}$).</strong> Let $\mathbb{C}$ be the set of all complex numbers with the metric
+\[
+  \rho(z_1, z_2) = |z_1 - z_2| \quad \forall\, z_1, z_2 \in \mathbb{C}.
+\]
+Show that $(\mathbb{C}, \rho)$ is complete.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{z_n\}$ be a Cauchy sequence of complex numbers. Write $z_n = x_n + i y_n$. For any $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that
+$$\begin{aligned}
+  |z_n - z_m| &lt; \varepsilon &amp;\quad \forall\, n, m \ge N \\
+  \text{i.e., } |(x_n + i y_n) - (x_m + i y_m)| &lt; \varepsilon &amp;\quad \forall\, n, m \ge N \\
+  \text{i.e., } |(x_n - x_m) + i(y_n - y_m)| &lt; \varepsilon &amp;\quad \forall\, n, m \ge N.
+\end{aligned}$$
+We know that $|\operatorname{Re}(z)| \le |z|$ and $|\operatorname{Im}(z)| \le |z|$. So,
+\[
+  |x_n - x_m| \le |(x_n - x_m) + i(y_n - y_m)| &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e., $|x_n - x_m| &lt; \varepsilon$ for all $n, m \ge N$. Again,
+\[
+  |y_n - y_m| \le |(x_n - x_m) + i(y_n - y_m)| &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e., $|y_n - y_m| &lt; \varepsilon$ for all $n, m \ge N$.
+
+Now, from Cauchy's general principle for convergence of a sequence of real numbers, the sequences $\{x_n\}$ and $\{y_n\}$ are convergent. Hence the sequence $\{z_n\} = \{x_n + i y_n\}$ is convergent. Therefore, $\mathbb{C}$ is a complete metric space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (Euclidean Space $\mathbb{R}^n$).</strong> $\mathbb{R}^n$ is a complete metric space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> The metric on $\mathbb{R}^n$ is given by
+\[
+  \rho(x, y) = \left[ \sum_{i=1}^{n} (\xi_i - \eta_i)^2 \right]^{1/2},
+\]
+where $x = (\xi_1, \xi_2, \dots, \xi_n)$ and $y = (\eta_1, \eta_2, \dots, \eta_n)$ are elements of $\mathbb{R}^n$.
+
+Suppose $\{x_k\}$ is any Cauchy sequence in $\mathbb{R}^n$. Then for any $\varepsilon &gt; 0$, there exists a positive integer $N$ such that
+\[
+  \rho(x_k, x_m) &lt; \varepsilon \quad \forall\, k, m \ge N,
+\]
+i.e.,
+$$
+  \left[ \sum_{i=1}^{n} (\xi_i^k - \xi_i^m)^2 \right]^{1/2} &lt; \varepsilon \quad \forall\, k, m \ge N,
+$$
+where $x_k = (\xi_1^k, \dots, \xi_n^k)$. Equivalently,
+\[
+  \sum_{i=1}^{n} (\xi_i^k - \xi_i^m)^2 &lt; \varepsilon^2 \quad \forall\, m, k \ge N,
+\]
+which implies
+\[
+  |\xi_i^k - \xi_i^m| &lt; \varepsilon \quad \forall\, m, k \ge N \text{ and } i = 1, 2, \dots, n.
+\]
+This shows that for each fixed $i$ ($i = 1, 2, \dots, n$), the sequence $\{\xi_i^k\}_{k=1}^\infty$ satisfies Cauchy's general principle for convergence of a sequence of real numbers, and hence converges. Suppose therefore that
+\[
+  \lim_{m \to \infty} \xi_i^m = \xi_i, \quad i = 1, 2, \dots, n.
+\]
+We define $x = (\xi_1, \xi_2, \dots, \xi_n)$. Clearly $x \in \mathbb{R}^n$.
+
+From <span class="eqref">(rn1)</span>, making $m \to \infty$, we have
+\[
+  \left[ \sum_{i=1}^{n} (\xi_i^k - \xi_i)^2 \right]^{1/2} \le \varepsilon \quad \forall\, k \ge N,
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> the handwritten notes write strict inequality $&lt;$ after passing to the limit; in general passing to the limit yields $\le$, which still proves convergence.</span>
+i.e., $\rho(x_k, x) \le \varepsilon$ for all $k \ge N$. So $x_k \to x$ as $k \to \infty$ <span class="ednote"><span class="ednote-lbl">Note:</span> handwritten notes wrote $n \to \infty$</span>. Since $\{x_k\}$ is an arbitrary Cauchy sequence in $\mathbb{R}^n$, this shows that $\mathbb{R}^n$ is complete. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Space $C[a,b).</strong> $]
+$C[a,b]$ is a complete metric space <span class="ednote"><span class="ednote-lbl">Note:</span> with the supremum metric $\rho(x,y) = \sup_{a \le t \le b} |x(t) - y(t)|$</span>.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence of elements of $C[a,b]$. Then for any $\varepsilon &gt; 0$, there exists a positive integer $N$ such that
+\[
+  \rho(x_n, x_m) &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e.,
+\[
+  \sup_{a \le t \le b} |x_n(t) - x_m(t)| &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e.,
+$$
+  |x_n(t) - x_m(t)| &lt; \varepsilon \quad \forall\, n, m \ge N \text{ and } \forall\, t \in [a,b].
+$$
+The inequality <span class="eqref">(cab1)</span> shows that the sequence of real-valued functions $\{x_n(t)\}$ converges uniformly to some function, say $x(t)$, on $[a,b]$. Because each $x_n(t)$ is continuous on $[a,b]$, it follows that $x(t)$, which is the uniform limit of $\{x_n(t)\}$, is also continuous on $[a,b]$. So $x = x(t) \in C[a,b]$.
+
+Now, in <span class="eqref">(cab1)</span>, making $m \to \infty$, we have
+\[
+  |x_n(t) - x(t)| \le \varepsilon \quad \forall\, n \ge N \text{ and } \forall\, t \in [a,b],
+\]
+i.e.,
+\[
+  \sup_{a \le t \le b} |x_n(t) - x(t)| \le \varepsilon \quad \forall\, n \ge N,
+\]
+i.e., $\rho(x_n, x) \le \varepsilon$ for all $n \ge N$. This shows that $x_n \to x$ as $n \to \infty$. Since $\{x_n\}$ is an arbitrary Cauchy sequence in $C[a,b]$, this shows that $C[a,b]$ is a complete metric space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Space $B[a,b).</strong> $]
+$B[a,b]$ is a complete metric space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence of elements of $B[a,b]$. Then for any $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that
+\[
+  \rho(x_n, x_m) &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e.,
+\[
+  \sup_{a \le t \le b} |x_n(t) - x_m(t)| &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e.,
+$$
+  |x_n(t) - x_m(t)| &lt; \varepsilon \quad \forall\, m, n \ge N \text{ and } \forall\, t \in [a,b].
+$$
+The inequality <span class="eqref">(bab1)</span> shows that the sequence of real-valued functions $\{x_n(t)\}$ converges uniformly on $[a,b]$ to a function $x(t)$ (say). That is, $\lim_{m \to \infty} x_m(t) = x(t)$.
+
+In <span class="eqref">(bab1)</span>, taking the limit as $m \to \infty$, we have
+$$
+  |x_n(t) - x(t)| \le \varepsilon \quad \forall\, n \ge N \text{ and } \forall\, t \in [a,b].
+$$
+In particular,
+$$
+  |x_N(t) - x(t)| \le \varepsilon \quad \forall\, t \in [a,b].
+$$
+Again, since $x_N(t)$ is bounded, $|x_N(t)| \le K$ for all $t \in [a,b]$ (for some constant $K$). Now,
+$$\begin{aligned}
+  |x(t)| &amp;= |x(t) - x_N(t) + x_N(t)| \\
+         &amp;\le |x_N(t) - x(t)| + |x_N(t)| \\
+         &amp;\le \varepsilon + K = M \text{ (say)} \quad \forall\, t \in [a,b].
+\end{aligned}$$
+So the function $x(t)$ is bounded. Therefore $x = x(t) \in B[a,b]$.
+
+From <span class="eqref">(bab2)</span>, it is clear that
+\[
+  \rho(x_n, x) = \sup_{a \le t \le b} |x_n(t) - x(t)| \le \varepsilon \quad \forall\, n \ge N.
+\]
+So $x_n \to x$ as $n \to \infty$. Since $\{x_n\}$ is any Cauchy sequence in $B[a,b]$, $B[a,b]$ is a complete metric space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Space $m$ of Bounded Sequences).</strong> The space $m$ is a complete metric space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence of elements of $m$. Then for any $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that
+$$
+  \rho(x_m, x_r) &lt; \varepsilon \quad \forall\, m, r \ge N.
+$$
+Since $x_n \in m$, we write
+\[
+  x_n = \{\xi_1^n, \xi_2^n, \dots\},
+\]
+where $|\xi_i^n| \le K(n)$, a fixed quantity for all $i = 1, 2, \dots$.
+
+Now, from <span class="eqref">(m1)</span>,
+\[
+  \sup_{i} |\xi_i^m - \xi_i^r| &lt; \varepsilon \quad \forall\, m, r \ge N,
+\]
+i.e.,
+$$
+  |\xi_i^m - \xi_i^r| &lt; \varepsilon \quad \forall\, m, r \ge N \text{ and } \forall\, i = 1, 2, \dots.
+$$
+Now, for a fixed $i$, the sequence of real numbers $\{\xi_i^1, \xi_i^2, \dots, \xi_i^n, \dots\}$ satisfies Cauchy's general principle for convergence of a sequence of real numbers. So suppose $\lim_{r \to \infty} \xi_i^r = \xi_i$ for each $i = 1, 2, \dots$. Let $x = \{\xi_1, \xi_2, \xi_3, \dots\}$.
+
+In <span class="eqref">(m2)</span>, taking the limit as $r \to \infty$ <span class="ednote"><span class="ednote-lbl">Note:</span> handwritten notes wrote $p \to \infty$</span>, we have
+$$
+  |\xi_i^m - \xi_i| \le \varepsilon \quad \forall\, m \ge N \text{ and } \forall\, i = 1, 2, \dots.
+$$
+In particular,
+$$
+  |\xi_i^N - \xi_i| \le \varepsilon \quad \forall\, i = 1, 2, \dots.
+$$
+Now, for each $i = 1, 2, \dots$,
+$$\begin{aligned}
+  |\xi_i| &amp;= |\xi_i - \xi_i^N + \xi_i^N| \\
+          &amp;\le |\xi_i^N - \xi_i| + |\xi_i^N| \\
+          &amp;\le \varepsilon + K(N) = M \text{ (say)} &amp;&amp; [\text{by \text{(m4)}}].
+\end{aligned}$$
+Therefore the sequence $\{\xi_i\}$ is bounded, so $x \in m$.
+
+Now, from <span class="eqref">(m3)</span>, it is clear that
+\[
+  \rho(x_m, x) = \sup_{i} |\xi_i^m - \xi_i| \le \varepsilon \quad \forall\, m \ge N.
+\]
+So $x_m \to x$ as $m \to \infty$. Since $\{x_n\}$ is an arbitrary Cauchy sequence in $m$, the completeness of $m$ is obtained. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Space $c$ of Convergent Sequences).</strong> The space $c$ is a complete metric space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be any Cauchy sequence of elements of $c$. Then for any $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that
+$$
+  \rho(x_m, x_r) &lt; \frac{\varepsilon}{3} \quad \forall\, m, r \ge N.
+$$
+Since $x_n \in c$, we write $x_n = \{\xi_1^n, \xi_2^n, \dots\}$, where $\{\xi_i^n\}_{i=1}^\infty$ is convergent for each $n = 1, 2, \dots$.
+
+Now, from <span class="eqref">(c1)</span>,
+\[
+  \sup_{i} |\xi_i^m - \xi_i^r| &lt; \frac{\varepsilon}{3} \quad \forall\, m, r \ge N
+\]
+$$
+  \implies |\xi_i^m - \xi_i^r| &lt; \frac{\varepsilon}{3} \quad \forall\, m, r \ge N \text{ and } \forall\, i = 1, 2, \dots.
+$$
+Now, for a fixed $i$, the sequence $\{\xi_i^1, \xi_i^2, \dots\}$ satisfies Cauchy's general principle of convergence of a sequence of real numbers. So let $\lim_{r \to \infty} \xi_i^r = \xi_i$ for each $i = 1, 2, \dots$. Let $x = \{\xi_1, \xi_2, \dots\}$.
+
+In <span class="eqref">(c2)</span>, taking the limit as $r \to \infty$, we get
+$$
+  |\xi_i^m - \xi_i| \le \frac{\varepsilon}{3} \quad \forall\, m \ge N \text{ and } i = 1, 2, \dots.
+$$
+In particular,
+$$
+  |\xi_i^N - \xi_i| \le \frac{\varepsilon}{3} \quad \forall\, i = 1, 2, \dots.
+$$
+Since $\{\xi_i^N\}_{i=1}^\infty$ is a convergent sequence of real numbers, it satisfies Cauchy's general principle for convergence. So for $\varepsilon &gt; 0$, there exists $N_1 \in \mathbb{N}$ such that
+$$
+  |\xi_i^N - \xi_j^N| &lt; \frac{\varepsilon}{3} \quad \forall\, i, j \ge N_1.
+$$
+Now, for $i, j \ge N_1$,
+$$\begin{aligned}
+  |\xi_i - \xi_j| &amp;= |\xi_i - \xi_i^N + \xi_i^N - \xi_j^N + \xi_j^N - \xi_j| \\
+                  &amp;\le |\xi_i^N - \xi_i| + |\xi_i^N - \xi_j^N| + |\xi_j^N - \xi_j| \\
+                  &amp;&lt; \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} &amp;&amp; [\text{from \text{(c4)} and \text{(c5)}}],
+\end{aligned}$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> handwritten notes wrote $|\xi_j^N - \xi_i|$ in the last term and $|\xi_i - \xi_i| &lt; \varepsilon$ on the next line; both are clerical typos for $|\xi_j^N - \xi_j|$ and $|\xi_i - \xi_j| &lt; \varepsilon$.</span>
+i.e., $|\xi_i - \xi_j| &lt; \varepsilon$ for all $i, j \ge N_1$. So the sequence $\{\xi_i\}$ satisfies Cauchy's general principle for convergence of a real number sequence. Hence $\{\xi_i\}$ is convergent, so $x = \{\xi_i\}_{i=1}^\infty \in c$.
+
+Now, from <span class="eqref">(c3)</span>, it is clear that
+\[
+  \rho(x_m, x) = \sup_{i} |\xi_i^m - \xi_i| \le \frac{\varepsilon}{3} &lt; \varepsilon \quad \forall\, m \ge N.
+\]
+Hence $x_m \to x$ as $m \to \infty$. Since $\{x_n\}$ is an arbitrary Cauchy sequence in $c$, the completeness of $c$ is obtained. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Space $\ell_p$).</strong> $\ell_p$ ($p \ge 1$) is a complete metric space.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $\{x_n\}$ be a Cauchy sequence of elements of $\ell_p$, where $x_n = \{\xi_1^n, \xi_2^n, \dots, \xi_i^n, \dots\}$. Then for arbitrary $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that
+\[
+  \rho(x_n, x_m) &lt; \varepsilon \quad \forall\, n, m \ge N,
+\]
+i.e.,
+$$
+  \left( \sum_{i=1}^{\infty} |\xi_i^n - \xi_i^m|^p \right)^{1/p} &lt; \varepsilon \quad \forall\, n, m \ge N,
+$$
+i.e.,
+$$
+  \sum_{i=1}^{\infty} |\xi_i^n - \xi_i^m|^p &lt; \varepsilon^p \quad \forall\, n, m \ge N,
+$$
+i.e., $|\xi_i^n - \xi_i^m|^p &lt; \varepsilon^p$ for all $n, m \ge N$ and $i = 1, 2, \dots$, so
+\[
+  |\xi_i^n - \xi_i^m| &lt; \varepsilon \quad \forall\, n, m \ge N \text{ and } i = 1, 2, \dots.
+\]
+For a fixed $i$, the sequence $\{\xi_i^1, \xi_i^2, \dots, \xi_i^r, \dots\}$ satisfies Cauchy's general principle for convergence of a sequence of real numbers, so it is convergent. Let $\lim_{r \to \infty} \xi_i^r = \xi_i$ for $i = 1, 2, \dots$, and let $x = \{\xi_1, \xi_2, \dots, \xi_n, \dots\}$.
+
+From <span class="eqref">(lp2)</span> it follows that, for any fixed $k \in \mathbb{N}$,
+$$
+  \sum_{i=1}^{k} |\xi_i^n - \xi_i^m|^p &lt; \varepsilon^p \quad \forall\, n, m \ge N.
+$$
+Letting $m \to \infty$ in <span class="eqref">(lp3)</span>,
+$$
+  \sum_{i=1}^{k} |\xi_i^n - \xi_i|^p \le \varepsilon^p \quad \forall\, n \ge N.
+$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> handwritten notes omitted the exponent $p$ on the summands in <span class="eqref">(lp3)</span> and <span class="eqref">(lp4)</span>.</span>
+This inequality is true for any arbitrary positive integer $k$. So making $k \to \infty$, we get
+$$
+  \sum_{i=1}^{\infty} |\xi_i^n - \xi_i|^p \le \varepsilon^p \quad \forall\, n \ge N.
+$$
+In particular,
+$$
+  \sum_{i=1}^{\infty} |\xi_i^N - \xi_i|^p \le \varepsilon^p.
+$$
+Now,
+$$\begin{aligned}
+  \left( \sum_{i=1}^{\infty} |\xi_i|^p \right)^{1/p}
+  &amp;= \left( \sum_{i=1}^{\infty} |\xi_i - \xi_i^N + \xi_i^N|^p \right)^{1/p}  \\
+  &amp;\le \left( \sum_{i=1}^{\infty} |\xi_i^N - \xi_i|^p \right)^{1/p}
+     + \left( \sum_{i=1}^{\infty} |\xi_i^N|^p \right)^{1/p}
+     \quad [\text{by Minkowski's inequality, for } p &gt; 1]. 
+\end{aligned}$$
+For $p = 1$, the inequality <span class="eqref">(lp7)</span> is evident. The first series on the RHS of <span class="eqref">(lp7)</span> converges because of <span class="eqref">(lp6)</span>, and the second converges due to the fact that $\{\xi_i^N\} \in \ell_p$. So the infinite series $\sum_{i=1}^\infty |\xi_i|^p$ is convergent. This implies that $x = \{\xi_i\}_{i=1}^\infty \in \ell_p$.
+
+Now, from <span class="eqref">(lp5)</span>, it follows that
+\[
+  \rho(x_n, x) = \left( \sum_{i=1}^{\infty} |\xi_i^n - \xi_i|^p \right)^{1/p} \le \varepsilon \quad \forall\, n \ge N.
+\]
+<span class="ednote"><span class="ednote-lbl">Note:</span> handwritten notes wrote outer exponent $p$ instead of $1/p$.</span>
+So $x_n \to x$ as $n \to \infty$. Hence $\ell_p$ is a complete metric space. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (An Incomplete Metric Space).</strong> Let $X$ be the set of all polynomials $P(t)$ on $0 \le t \le 1$ with real coefficients, and the distance between $P(t)$ and $Q(t)$ in $X$ be defined by
+\[
+  \rho(P, Q) = \sup_{0 \le t \le 1} |P(t) - Q(t)|.
+\]
+Clearly $(X, \rho)$ is a metric space. Consider the sequence $\{P_n(t)\}$ of polynomials in $X$ where
+\[
+  P_n(t) = 1 + \frac{t}{1!} + \frac{t^2}{2!} + \dots + \frac{t^n}{n!}.
+\]
+Choose $\varepsilon &gt; 0$ arbitrarily. Note that for every positive integer $n$,
+\[
+  \frac{1}{n!} = \frac{1}{1 \cdot 2 \cdots n} \le \frac{1}{2 \cdot 2 \cdots 2} = \frac{1}{2^{n-1}}
+  \implies \frac{1}{n!} \le \frac{1}{2^{n-1}}.
+\]
+Now, for $n &gt; m$,
+$$\begin{aligned}
+  \rho(P_n, P_m) &amp;= \sup_{0 \le t \le 1} \left| \frac{t^{m+1}}{(m+1)!} + \dots + \frac{t^n}{n!} \right| \\
+                 &amp;= \frac{1}{(m+1)!} + \dots + \frac{1}{n!} \\
+                 &amp;\le \frac{1}{2^m} + \frac{1}{2^{m+1}} + \dots + \frac{1}{2^{n-1}} \\
+                 &amp;= \frac{1}{2^m} \left[ 1 + \frac{1}{2} + \dots + \frac{1}{2^{n-m-1}} \right]
+                    &amp;&amp; \text{[handwritten notes wrote $\frac{1}{n-m-1}$]} \\
+                 &amp;= \frac{1}{2^m} \times \frac{1 - \left(\frac{1}{2}\right)^{n-m}}{1 - \frac{1}{2}} \\
+                 &amp;= \frac{1}{2^{m-1}} \left[ 1 - \left(\frac{1}{2}\right)^{n-m} \right] \\
+                 &amp;&lt; \frac{1}{2^{m-1}} &lt; \varepsilon,
+\end{aligned}$$
+provided $\frac{1}{2^{m-1}} &lt; \varepsilon$, i.e., $2^{m-1} &gt; \frac{1}{\varepsilon}$, i.e., $m - 1 &gt; \frac{\log(1/\varepsilon)}{\log 2}$, i.e., $m &gt; \frac{\log(1/\varepsilon)}{\log 2} + 1$.
+
+Set $N = \left\lfloor \frac{\log(1/\varepsilon)}{\log 2} + 1 \right\rfloor + 1$ <span class="ednote"><span class="ednote-lbl">Note:</span> standard greatest-integer bracket notation</span>. Thus, for the chosen $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that for $n &gt; m \ge N$,
+\[
+  \rho(P_n, P_m) &lt; \varepsilon.
+\]
+So $\{P_n(t)\}$ is a Cauchy sequence, but $\{P_n(t)\}$ does not converge to any element of $X$. In fact, $\{P_n(t)\}$ converges to $e^t \notin X$. Hence $X$ is incomplete.</div>
+        </section><section id="diameter-of-a-set-and-cantor-s-intersection-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Diameter of a Set and Cantor's Intersection Theorem</span><a class="sec-link" href="#diameter-of-a-set-and-cantor-s-intersection-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Diameter of a Set).</strong> Let $(X, \rho)$ be a metric space and $A$ be a non-empty subset of $X$. The <strong>diameter</strong> of $A$ is denoted by $\delta(A)$ and is defined by
+\[
+  \delta(A) = \operatorname{l.u.b.}\{\rho(x, y) \mid x, y \in A\}.
+\]
+A non-empty set is said to be <strong>bounded</strong> if and only if it has a finite diameter.</div>
+<p>It is clear that:</p>
+<ol class="note-list"><li>$\delta(A) = 0$ if and only if $A = \emptyset$ or $A = \{a\}$ for some $a \in X$ <span class="ednote"><span class="ednote-lbl">Note:</span> taking the convention $\delta(\emptyset) = 0$</span>.</li><li>If $A_1 \subset A_2$, then $\delta(A_1) \le \delta(A_2)$.</li><li>$\delta(A) = \delta(\overline{A})$.</li></ol>
+<div class="thm-box"><strong>Definition (Nest of Sets).</strong> Let $X$ be a metric space. A sequence of sets $\{A_i\}$ ($A_i \subset X$, $i = 1, 2, \dots$) is said to form a <strong>nest</strong> if
+\[
+  A_1 \supset A_2 \supset A_3 \supset \cdots \supset A_i \supset A_{i+1} \supset \cdots.
+\]</div>
+<div class="thm-box"><strong>Theorem (Cantor's Intersection Theorem).</strong> A necessary and sufficient condition that a metric space $(X, \rho)$ be complete is that every nested sequence of non-empty closed subsets $\{F_i\}$ of $X$ with diameters tending to zero be such that $F = \bigcap_{i=1}^{\infty} F_i$ contains exactly one point.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First suppose that $X$ is a complete metric space. Let $\{F_n\}$ be a sequence of non-empty closed subsets of $X$ with
+\[
+  F_1 \supset F_2 \supset \cdots \supset F_n \supset F_{n+1} \supset \cdots \supset F_{n+p} \supset \cdots
+\]
+and $\delta(F_n) \to 0$ as $n \to \infty$.
+
+Choose $x_n \in F_n$ for all $n = 1, 2, \dots$. We verify that $\{x_n\}$ is a Cauchy sequence. Now, for any positive integer $p$, $x_{n+p} \in F_{n+p} \subseteq F_n$, i.e., $x_{n+p} \in F_n$. Again, $x_n \in F_n$. So,
+\[
+  \rho(x_{n+p}, x_n) \le \delta(F_n) \to 0 \quad \text{as } n \to \infty.
+\]
+Then for any $\varepsilon &gt; 0$, there exists $N \in \mathbb{N}$ such that $\delta(F_n) &lt; \varepsilon$ for all $n \ge N$. So
+\[
+  \rho(x_{n+p}, x_n) &lt; \varepsilon \quad \forall\, n \ge N \text{ and } p = 1, 2, \dots.
+\]
+Hence $\{x_n\}$ is a Cauchy sequence.
+
+Now, $X$ being complete, $x_n \to x$ (say) as $n \to \infty$. Let $k$ be any arbitrary positive integer. Consider the set $F_k$. Then $x_k, x_{k+1}, \dots$ all belong to $F_k$. Now, $x$ being the limit of the sequence $\{x_n\}_{n=k}^\infty$ and $F_k$ being closed, we have $x \in F_k$. This is true for $k = 1, 2, \dots$. Hence
+\[
+  x \in \bigcap_{k=1}^{\infty} F_k = F.
+\]
+
+Now we prove the uniqueness of the element $x$. Let $y \in F = \bigcap_{k=1}^{\infty} F_k$. Then for $k = 1, 2, \dots$, $x, y \in F_k$, and so
+\[
+  \rho(x, y) \le \delta(F_k) \to 0 \quad \text{as } k \to \infty.
+\]
+That is, $\rho(x, y) = 0 \implies x = y$. Hence $F = \bigcap_{i=1}^{\infty} F_i$ contains exactly one point.
+
+Conversely, suppose that the condition of the theorem is satisfied. We need to show that $X$ is complete. Let $\{a_n\}$ be a Cauchy sequence of points of $X$, and let
+\[
+  F_n = \{a_n, a_{n+1}, \dots\}.
+\]
+If $\varepsilon &gt; 0$ is arbitrary, then there exists a positive integer $N$ such that
+\[
+  \rho(a_{n+p}, a_n) &lt; \varepsilon \quad \forall\, n \ge N \text{ and } p = 1, 2, \dots.
+\]
+This shows that $\delta(F_n) \le \varepsilon$ for all $n \ge N$ <span class="ednote"><span class="ednote-lbl">Note:</span> strictly, $\rho(a_{n+p}, a_n) &lt; \varepsilon/2$ ensures $\rho(a_{n+p}, a_{n+q}) &lt; \varepsilon$ by the triangle inequality, giving $\delta(F_n) \le \varepsilon$</span>. Since $\delta(\overline{F_n}) = \delta(F_n)$, it follows that
+\[
+  \delta(\overline{F_n}) \le \varepsilon \quad \forall\, n \ge N,
+\]
+i.e., $\delta(\overline{F_n}) \to 0$ as $n \to \infty$.
+
+Also, since $F_n \supset F_{n+1}$ for each $n$, we have $\overline{F_n} \supset \overline{F_{n+1}}$ for each $n$. Thus $\{\overline{F_n}\}$ is a nested sequence of non-empty closed subsets of $X$ whose diameters tend to zero. By hypothesis, there exists a unique $a$ such that
+\[
+  a \in \bigcap_{n=1}^{\infty} \overline{F_n}.
+\]
+Now, for $n = 1, 2, \dots$, $a_n \in F_n \subset \overline{F_n}$ and $a \in \overline{F_n}$. So,
+\[
+  \rho(a_n, a) \le \delta(\overline{F_n}) \to 0 \quad \text{as } n \to \infty,
+\]
+i.e., $\rho(a_n, a) \to 0$ as $n \to \infty$. This proves the convergence of the Cauchy sequence $\{a_n\}$. Hence $X$ is complete. <span class="qed">□</span></div>
+<p>  The following theorem shows the completeness of metric spaces which arise as subsets of complete metric spaces.</p>
+<div class="thm-box"><strong>Theorem.</strong> Let $X$ be a complete metric space and $Y$ be a non-empty subset of $X$. Then $Y$, considered as a metric space, is complete if and only if $Y$ is closed.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> First suppose that $Y$ is complete. We show that $Y$ is closed. Let $y_n \to y$ as $n \to \infty$, where $y_n \in Y$ for all $n = 1, 2, \dots$. Then $\{y_n\}$ is a Cauchy sequence in $Y$. Since $Y$ is a complete metric space, $\{y_n\}$ converges to some element of $Y$, which must be $y$ <span class="ednote"><span class="ednote-lbl">Note:</span> by uniqueness of limits in $X$</span>. Hence $Y$ is closed.
+
+Conversely, suppose that $Y$ is closed. Let $\{y_n\}$ be any Cauchy sequence in $Y$. Since $Y \subset X$, $\{y_n\}$ is also a Cauchy sequence in $X$. Since $X$ is complete, $\{y_n\}$ converges to some $y \in X$. Since $Y$ is closed and $\{y_n\}$ converges to $y$, we have $y \in Y$. Hence $Y$ is complete. <span class="qed">□</span></div>
+        </section><section id="non-dense-sets-category-and-baire-s-category-theorem" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Non-Dense Sets, Category, and Baire's Category Theorem</span><a class="sec-link" href="#non-dense-sets-category-and-baire-s-category-theorem" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Non-Dense Set).</strong> A set $E$ of a metric space $X$ is said to be <strong>non-dense</strong> in $X$ if for every sphere $S(x_1, \varepsilon_1)$ there exists another sphere $S(x_2, \varepsilon_2)$ satisfying $S(x_2, \varepsilon_2) \subset S(x_1, \varepsilon_1)$ such that $S(x_2, \varepsilon_2)$ is free from any point of the set $E$.</div>
+<figure class="note-fig"><img src="/notes/svg/metric-space-v-sem-vi-cbcs_fig1.svg" alt="Geometric illustration of a non-dense set E in (X, ): inside S(x_1, _1) there lies a sphere S(x_2, _2) free from points of E." width="270" height="192" loading="lazy" decoding="async"><figcaption>Geometric illustration of a non-dense set $E$ in $(X, \rho)$: inside $S(x_1, \varepsilon_1)$ there lies a sphere $S(x_2, \varepsilon_2)$ free from points of $E$.</figcaption></figure>
+
+<div class="thm-box"><strong>Example.</strong> Every finite subset of $\mathbb{R}$ is non-dense in $\mathbb{R}$.</div>
+<div class="thm-box"><strong>Definition (Sets of First and Second Category).</strong> Let $X$ be a metric space. A set $E \subset X$ is said to be a <strong>set of first category</strong> if $E$ is the union of a countable family of non-dense sets.
+
+If $E$ is not of the first category, it is said to be a <strong>set of second category</strong>.</div>
+<div class="thm-box"><strong>Example.</strong> 
+
+
+<ol class="note-list"><li>The set of rational numbers is of first category in $\mathbb{R}$.
+
+  We know that the set of rational numbers $\mathbb{Q}$ is countable. Then $\mathbb{Q}$ can be written as
+  \[
+    \mathbb{Q} = \bigcup_{q \in \mathbb{Q}} \{q\},
+  \]
+  where each $\{q\}$ is a non-dense set. So $\mathbb{Q}$ is the union of a countable family of non-dense sets. Therefore $\mathbb{Q}$ (the set of all rational numbers) is of first category in $\mathbb{R}$.</li><li>The set of irrational numbers is of second category in $\mathbb{R}$. <span class="ednote"><span class="ednote-lbl">Note:</span> proved below after Baire's Category Theorem.</span></li></ol></div>
+<div class="thm-box"><strong>Theorem (Baire's Category Theorem).</strong> A complete metric space $X$ is a set of second category.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If possible, suppose that $X$ is a set of first category. Then $X$ can be represented as
+\[
+  X = \bigcup_{k=1}^{\infty} E_k,
+\]
+where each $E_k$ is non-dense in $X$.
+
+
+
+
+ 
+
+
+<figure class="note-fig"><img src="/notes/svg/metric-space-v-sem-vi-cbcs_fig2.svg" alt="Nested spheres S(a_n, _n)  S(a_{n-1}, _{n-1}/2) constructed in the proof of Baire's Category Theorem." width="225" height="225" loading="lazy" decoding="async"><figcaption>Nested spheres $S(a_n, \varepsilon_n) \subset S(a_{n-1}, \varepsilon_{n-1}/2)$ constructed in the proof of Baire's Category Theorem.</figcaption></figure>
+
+
+
+
+
+Since $E_1$ is non-dense, there exists a sphere $S(a_1, \varepsilon_1)$ that does not contain any point of $E_1$.
+
+Since $E_2$ is non-dense, there exists a sphere $S(a_2, \varepsilon_2) \subset S\!\left(a_1, \frac{\varepsilon_1}{2}\right)$ that does not contain any point of $E_2$. Clearly $\varepsilon_2 \le \frac{\varepsilon_1}{2}$.
+
+Similarly, because $E_3$ is non-dense, there exists a sphere $S(a_3, \varepsilon_3) \subset S\!\left(a_2, \frac{\varepsilon_2}{2}\right)$ that does not contain any point of $E_3$. Clearly $\varepsilon_3 \le \frac{\varepsilon_2}{2} \le \frac{\varepsilon_1}{2^2}$.
+
+Proceeding in this manner, we construct a sequence of spheres $S(a_n, \varepsilon_n)$ such that:
+
+
+<ol class="note-list"><li>$S(a_n, \varepsilon_n) \subset S\!\left(a_{n-1}, \frac{\varepsilon_{n-1}}{2}\right)$ for $n = 2, 3, \dots$;</li><li>$S(a_n, \varepsilon_n) \cap E_n = \emptyset$ for $n = 1, 2, \dots$;</li><li>$\varepsilon_n \le \frac{1}{2}\varepsilon_{n-1}$ for $n = 2, 3, \dots$, i.e.,
+  \[
+    \varepsilon_n \le \frac{1}{2}\varepsilon_{n-1} \le \frac{1}{2^2}\varepsilon_{n-2} \le \cdots \le \frac{1}{2^{n-1}}\varepsilon_1.
+  \]</li></ol>
+
+
+We have, for any positive integer $p$,
+$$
+  \rho(a_{n+p}, a_n) &lt; \frac{1}{2}\varepsilon_n.
+$$
+<span class="ednote"><span class="ednote-lbl">Note:</span> since $a_{n+p} \in S(a_n, \varepsilon_n/2)$ holds when the spheres are nested via $S(a_{n+p}, \varepsilon_{n+p}) \subset S(a_n, \varepsilon_n/2)$ directly by transitivity of inclusion: $S(a_{n+p}, \varepsilon_{n+p}) \subset S(a_{n+p-1}, \varepsilon_{n+p-1}/2) \subset \cdots \subset S(a_n, \varepsilon_n/2)$.</span>
+
+Since $\varepsilon_n \to 0$ as $n \to \infty$, it follows that $\{a_n\}$ is a Cauchy sequence in $X$. The space $X$ being complete, there exists $a \in X$ such that $\lim_{n \to \infty} a_n = a$.
+
+Letting $p \to \infty$ in <span class="eqref">(baire1)</span>, we get
+\[
+  \rho(a, a_n) \le \frac{\varepsilon_n}{2} &lt; \varepsilon_n,
+\]
+i.e., $a \in S(a_n, \varepsilon_n)$ for $n = 1, 2, \dots$. Consequently, $a$ cannot belong to $E_n$ for any $n = 1, 2, \dots$. But $a \in X = \bigcup_{k=1}^{\infty} E_k$, so that $a$ must appear in at least one $E_n$. We therefore arrive at a contradiction. Hence $X$ is a set of second category. <span class="qed">□</span></div>
+<div class="thm-box"><strong>Example (The Set of Irrational Numbers).</strong> The set of irrational numbers is a set of second category in $\mathbb{R}$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> If possible, let the set of irrational numbers $I$ be a set of first category. Then $I = \bigcup_{k=1}^{\infty} E_k$, where each $E_k$ is non-dense in $\mathbb{R}$. Also, the set of rational numbers $\mathbb{Q}$ is a set of first category. Then $\mathbb{R} = \mathbb{Q} \cup I$ is a set of first category. But since $\mathbb{R}$ is complete, $\mathbb{R}$ is a set of second category (by Baire's Category Theorem). Hence the set of irrational numbers $I$ is a set of second category in $\mathbb{R}$. <span class="qed">□</span></div>
+        </section><section id="completion-of-metric-spaces" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Completion of Metric Spaces</span><a class="sec-link" href="#completion-of-metric-spaces" aria-label="Link to this section">#</a></h2>
+          <p>The set of rational numbers, with the same distance function as $\mathbb{R}$, is not complete and is a subset of the set of real numbers, which is complete. Also, the set of rational numbers is dense in $\mathbb{R}$. It is therefore quite important to observe that an arbitrary incomplete metric space can be completed in a similar fashion, which we shall see now.</p>
+<p>For this, we require certain definitions and concepts.</p>
+<div class="thm-box"><strong>Definition (Isometric Metric Spaces).</strong> Let $(X_1, \rho_1)$ and $(X_2, \rho_2)$ be two metric spaces. If there exists a one-to-one correspondence between the elements of $X_1$ and $X_2$ such that the distance between two elements of one space is the same as the distance between the corresponding elements of the other space, then the metric spaces $X_1$ and $X_2$ are called <strong>isometric</strong>.</div>
+<figure class="note-fig"><img src="/notes/svg/metric-space-v-sem-vi-cbcs_fig3.svg" alt="One-to-one distance-preserving correspondence (isometry) between metric spaces X_1 and X_2." width="287" height="171" loading="lazy" decoding="async"><figcaption>One-to-one distance-preserving correspondence (isometry) between metric spaces $X_1$ and $X_2$.</figcaption></figure>
+
+<p>If $X_1$ and $X_2$ are two isometric spaces, then the metric relations between their elements are the same, and they can differ only in the nature of their elements.</p>
+<figure class="note-fig"><img src="/notes/svg/metric-space-v-sem-vi-cbcs_fig4.svg" alt="Embedding an incomplete metric space (X_1, _1) isometrically onto a dense subset (X_0, _2) of its completion (X_2, _2)." width="411" height="160" loading="lazy" decoding="async"><figcaption>Embedding an incomplete metric space $(X_1, \rho_1)$ isometrically onto a dense subset $(X_0, \rho_2)$ of its completion $(X_2, \rho_2)$.</figcaption></figure>
+
+<div class="thm-box"><strong>Theorem (Completion of a Metric Space).</strong> If $(X_1, \rho_1)$ is an incomplete metric space, there exists, to within isometry, exactly one complete metric space $(X_2, \rho_2)$ with a subset (considered as a metric space) $X_0$ that is everywhere dense in $X_2$ and is isometric to $X_1$. The complete metric space $X_2$ is called the <strong>completion</strong> of the metric space $X_1$.</div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>

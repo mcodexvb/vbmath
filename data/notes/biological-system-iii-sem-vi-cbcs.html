@@ -1,0 +1,246 @@
+<section id="single-species-population-models" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Single-Species Population Models</span><a class="sec-link" href="#single-species-population-models" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="malthusian-growth-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.1</span> <span class="sec-title">Malthusian Growth Model</span><a class="sec-link" href="#malthusian-growth-model" aria-label="Link to this section">#</a></h3>
+          <p>Let $N(t)$ be the population size at time $t$, with constant per-capita birth rate $b$ and death rate $d$. Setting the net growth rate $r = b - d$:
+\[
+\frac{dN}{dt} = rN, \qquad N(0) = N_0 \implies N(t) = N_0 e^{rt}.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Biological System III" width="251" height="165" loading="lazy" decoding="async"></figure><ul class="note-list"><li>$r &gt; 0$: exponential growth ($N \to \infty$ as $t \to \infty$).</li><li>$r = 0$: constant population $N(t) = N_0$.</li><li>$r &lt; 0$: exponential decay ($N \to 0$ as $t \to \infty$).</li></ul>
+        </section><section id="logistic-pearl-verhulst-population-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.2</span> <span class="sec-title">Logistic (Pearl–Verhulst) Population Model</span><a class="sec-link" href="#logistic-pearl-verhulst-population-model" aria-label="Link to this section">#</a></h3>
+          <p>To account for limited resources and intraspecific competition, the growth rate decreases linearly with $N$:
+\[
+\frac{dN}{dt} = (a - bN)N = aN\left(1 - \frac{N}{K}\right), \qquad K = \frac{a}{b} &gt; 0, \quad N(0) = N_0,
+\]
+where $K = \frac{a}{b}$ is the <em>carrying capacity</em>. This is a Bernoulli equation:
+\[
+\frac{dN}{dt} - aN = -bN^2 \implies -\frac{1}{N^2}\frac{dN}{dt} + \frac{a}{N} = b.
+\]
+Substitute $z = -\dfrac{1}{N}$ so that $\dfrac{dz}{dt} = \dfrac{1}{N^2}\dfrac{dN}{dt}$:
+\[
+-\frac{dz}{dt} - az = b \implies \frac{dz}{dt} + az = -b.
+\]
+Using $\mathrm{I.F.} = e^{at}$:
+\[
+z e^{at} = -\frac{b}{a}e^{at} + C \implies -\frac{1}{N} = -\frac{1}{K} + C e^{-at} \implies \frac{1}{N} = \frac{1}{K} - C e^{-at}.
+\]
+At $t = 0$, $N = N_0 \implies -C = \dfrac{1}{N_0} - \dfrac{1}{K}$. Hence
+\[
+N(t) = \frac{K}{1 + \left(\dfrac{K}{N_0} - 1\right)e^{-at}}.
+\]</p>
+<p><strong class="para-h">Point of Inflection.</strong>
+Differentiating $\frac{dN}{dt} = aN - bN^2$:
+\[
+\frac{d^2 N}{dt^2} = (a - 2bN)\frac{dN}{dt} = 0 \implies N = \frac{a}{2b} = \frac{K}{2}.
+\]
+Substituting $N = \frac{K}{2}$ into the solution gives the inflection time:
+\[
+1 + \left(\frac{K}{N_0} - 1\right)e^{-at} = 2 \implies t_{\text{inf}} = \frac{1}{a}\ln\!\left|\frac{K}{N_0} - 1\right|.
+\]
+Thus if $N_0 &lt; \frac{K}{2}$, the curve is S-shaped (sigmoidal), convex for $N &lt; \frac{K}{2}$ and concave for $\frac{K}{2} &lt; N &lt; K$; if $N_0 &gt; K$, $N(t)$ decreases monotonically toward $K$.</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig2.svg" alt="Figure 2 in Biological System III" width="301" height="177" loading="lazy" decoding="async"></figure><div class="thm-box"><strong>Problem (Practice Exercise).</strong> Formulate the logistic growth model for a single species, solve it explicitly with initial population $N(0) = N_0$, and discuss the qualitative behaviour of $N(t)$ for $0 &lt; N_0 &lt; \frac{K}{2}$, $\frac{K}{2} &lt; N_0 &lt; K$, and $N_0 &gt; K$.</div>
+        </section><section id="generalized-verhulst-model" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">1.3</span> <span class="sec-title">Generalized Verhulst Model</span><a class="sec-link" href="#generalized-verhulst-model" aria-label="Link to this section">#</a></h3>
+          <p>Consider the generalized logistic (Verhulst) equation
+\[
+\frac{dN}{dt} = rN - \beta N^\alpha = f(N), \qquad r, \beta &gt; 0, \quad \alpha &gt; 1.
+\]
+<strong class="para-h">Steady States and Linear Stability.</strong>
+Setting $f(N) = 0$ yields two non-negative equilibria: $N_1^* = 0$ and $N_2^* = \left(\dfrac{r}{\beta}\right)^{\frac{1}{\alpha-1}}$.
+Since $f'(N) = r - \alpha\beta N^{\alpha-1}$:</p>
+<ul class="note-list"><li>At $N_1^* = 0$: $f'(0) = r &gt; 0 \implies$ <strong>unstable</strong>.</li><li>At $N_2^* = (r/\beta)^{1/(\alpha-1)}$: $f'(N_2^*) = r - \alpha r = r(1 - \alpha) &lt; 0$ (since $\alpha &gt; 1$) $\implies$ <strong>asymptotically stable</strong>.</li></ul>
+<p><strong class="para-h">Exact Solution.</strong>
+Dividing by $N^\alpha$ gives $N^{-\alpha}\frac{dN}{dt} - rN^{1-\alpha} = -\beta$. Let $u = N^{1-\alpha}$, so $\frac{du}{dt} = (1-\alpha)N^{-\alpha}\frac{dN}{dt}$:
+\[
+\frac{du}{dt} - r(1-\alpha)u = -\beta(1-\alpha).
+\]
+Solving this linear first-order ODE with $\mathrm{I.F.} = e^{-r(1-\alpha)t}$:
+\[
+u(t) = N^{1-\alpha} = \frac{\beta}{r} + C_1 e^{r(1-\alpha)t}.
+\]
+Since $r(1-\alpha) &lt; 0$, $e^{r(1-\alpha)t} \to 0$ as $t \to \infty$, so $N^{1-\alpha} \to \frac{\beta}{r}$, i.e., $N(t) \to \left(\dfrac{r}{\beta}\right)^{\frac{1}{\alpha-1}}$.</p>
+<div class="thm-box"><strong>Problem (Seasonal Growth Model).</strong> Solve the seasonal growth equation $\dfrac{dS}{dt} = \alpha S\cos(\beta t)$ with $S(0) = S_0$ and discuss its periodic behaviour.</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Separating variables: $\frac{dS}{S} = \alpha\cos(\beta t)\,dt \implies \ln\frac{S}{S_0} = \frac{\alpha}{\beta}\sin(\beta t)$, giving $S(t) = S_0 \exp\!\left(\frac{\alpha}{\beta}\sin(\beta t)\right)$, which oscillates periodically with period $\frac{2\pi}{\beta}$ between $S_0 e^{-\alpha/\beta}$ and $S_0 e^{\alpha/\beta}$. <span class="qed">□</span></div>
+        </section><section id="lotka-volterra-prey-predator-host-parasite-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Lotka–Volterra Prey–Predator (Host–Parasite) Model</span><a class="sec-link" href="#lotka-volterra-prey-predator-host-parasite-model" aria-label="Link to this section">#</a></h2>
+          <p>Let $H(t)$ be the prey (host) population and $P(t)$ the predator (parasite) population:
+\[
+\frac{dH}{dt} = aH - bHP, \qquad \frac{dP}{dt} = cHP - dP, \qquad (a, b, c, d &gt; 0),
+\]
+where $c = eb$ with conversion efficiency $0 &lt; e &lt; 1$.</p>
+        </section><section id="equilibria-and-linearized-stability" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Equilibria and Linearized Stability</span><a class="sec-link" href="#equilibria-and-linearized-stability" aria-label="Link to this section">#</a></h3>
+          <p>Setting $\dot{H} = 0$ and $\dot{P} = 0$ gives two equilibria:
+\[
+E_0 = (0, 0), \qquad E^* = \left(\frac{d}{c}, \frac{a}{b}\right).
+\]
+The Jacobian matrix is
+\[
+J(H, P) = \begin{pmatrix} a - bP &amp; -bH \\ cP &amp; cH - d \end{pmatrix}.
+\]</p>
+<ul class="note-list"><li><strong>At $E_0 = (0,0)$:</strong> $J(0,0) = \begin{pmatrix} a &amp; 0 \\ 0 &amp; -d \end{pmatrix}$, with eigenvalues $\lambda_1 = a &gt; 0$ and $\lambda_2 = -d &lt; 0 \implies$ <strong>saddle point (unstable)</strong>.</li><li><strong>At $E^* = \left(\frac{d}{c}, \frac{a}{b}\right)$:</strong>
+  \[
+  J(E^*) = \begin{pmatrix} 0 &amp; -\frac{bd}{c} \\ \frac{ac}{b} &amp; 0 \end{pmatrix}.
+  \]
+  The characteristic equation is $\lambda^2 + ad = 0 \implies \lambda = \pm i\sqrt{ad}$ (purely imaginary) $\implies$ <strong>neutrally stable centre</strong>.</li></ul>
+        </section><section id="linearized-closed-orbits-and-harmonic-solutions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Linearized Closed Orbits and Harmonic Solutions</span><a class="sec-link" href="#linearized-closed-orbits-and-harmonic-solutions" aria-label="Link to this section">#</a></h3>
+          <p>Let $h = H - \frac{d}{c}$ and $p = P - \frac{a}{b}$. The linearized system is
+\[
+\frac{dh}{dt} = -\frac{bd}{c}\,p, \qquad \frac{dp}{dt} = \frac{ac}{b}\,h.
+\]
+Dividing the two equations:
+\[
+\frac{dp}{dh} = -\frac{ac^2 h}{b^2 d p} \implies b^2 d\,p\,dp + ac^2 h\,dh = 0 \implies b^2 d\left(P - \frac{a}{b}\right)^2 + ac^2\left(H - \frac{d}{c}\right)^2 = C',
+\]
+a family of concentric ellipses centred at $(\frac{d}{c}, \frac{a}{b})$.</p>
+<p>Eliminating $p$ yields $\dfrac{d^2 h}{dt^2} + ad\,h = 0$, whose general solution is
+\[
+H(t) - \frac{d}{c} = c_1\cos(\sqrt{ad}\,t) + c_2\sin(\sqrt{ad}\,t),
+\]
+and from $p = -\frac{c}{bd}\frac{dh}{dt}$:
+\[
+P(t) - \frac{a}{b} = \frac{c c_1}{b}\sqrt{\frac{a}{d}}\sin(\sqrt{ad}\,t) - \frac{c c_2}{b}\sqrt{\frac{a}{d}}\cos(\sqrt{ad}\,t).
+\]</p>
+        </section><section id="phase-portrait-and-nullcline-quadrants" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Phase Portrait and Nullcline Quadrants</span><a class="sec-link" href="#phase-portrait-and-nullcline-quadrants" aria-label="Link to this section">#</a></h3>
+          <p>The nullclines are $P = \frac{a}{b}$ ($\dot{H}=0$) and $H = \frac{d}{c}$ ($\dot{P}=0$), dividing the first quadrant into four regions with anti-clockwise trajectories around $E^*$:</p>
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig3.svg" alt="Figure 3 in Biological System III" width="316" height="237" loading="lazy" decoding="async"></figure></section><section id="competing-species-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Competing Species Model</span><a class="sec-link" href="#competing-species-model" aria-label="Link to this section">#</a></h2>
+          <p>Two species competing for the same limited resource are modelled by
+\[
+\frac{dN_1}{dt} = r_1 N_1\left(1 - \frac{N_1}{K_1} - b_{12}\frac{N_2}{K_1}\right), \qquad \frac{dN_2}{dt} = r_2 N_2\left(1 - \frac{N_2}{K_2} - b_{21}\frac{N_1}{K_2}\right),
+\]
+where $r_1, r_2, K_1, K_2, b_{12}, b_{21} &gt; 0$. This illustrates <em>Gause's competitive exclusion principle</em> versus stable coexistence.</p>
+        </section><section id="equilibria-and-existence-conditions" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Equilibria and Existence Conditions</span><a class="sec-link" href="#equilibria-and-existence-conditions" aria-label="Link to this section">#</a></h3>
+          <p>The four equilibrium points are:
+\[
+(0, 0), \qquad (K_1, 0), \qquad (0, K_2), \qquad E^* = (N_1^*, N_2^*),
+\]
+where the interior coexistence equilibrium satisfies $N_1 + b_{12}N_2 = K_1$ and $b_{21}N_1 + N_2 = K_2$:
+\[
+N_1^* = \frac{K_1 - b_{12}K_2}{1 - b_{12}b_{21}}, \qquad N_2^* = \frac{K_2 - b_{21}K_1}{1 - b_{12}b_{21}}.
+\]
+For $E^*$ to lie strictly in the first quadrant ($N_1^* &gt; 0, N_2^* &gt; 0$), either:</p>
+<ol class="note-list"><li>$1 - b_{12}b_{21} &gt; 0$, $K_1 &gt; b_{12}K_2$, and $K_2 &gt; b_{21}K_1$ (weak interspecific competition), or</li><li>$1 - b_{12}b_{21} &lt; 0$, $K_1 &lt; b_{12}K_2$, and $K_2 &lt; b_{21}K_1$ (strong interspecific competition).</li></ol>
+        </section><section id="stability-of-the-coexistence-equilibrium" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Stability of the Coexistence Equilibrium</span><a class="sec-link" href="#stability-of-the-coexistence-equilibrium" aria-label="Link to this section">#</a></h3>
+          <p>Evaluating the Jacobian at $E^* = (N_1^*, N_2^*)$:
+\[
+J^* = \begin{pmatrix} -\dfrac{r_1 N_1^*}{K_1} &amp; -\dfrac{r_1 b_{12} N_1^*}{K_1} \\[8pt] -\dfrac{r_2 b_{21} N_2^*}{K_2} &amp; -\dfrac{r_2 N_2^*}{K_2} \end{pmatrix}.
+\]
+Thus:
+\[
+\operatorname{tr}(J^*) = -\left(\frac{r_1 N_1^*}{K_1} + \frac{r_2 N_2^*}{K_2}\right) &lt; 0, \qquad \det(J^*) = \frac{r_1 r_2 N_1^* N_2^*}{K_1 K_2}(1 - b_{12}b_{21}).
+\]
+By the Routh–Hurwitz criterion (eigenvalues have negative real parts iff $\operatorname{tr}(J^*) &lt; 0$ and $\det(J^*) &gt; 0$):</p>
+<ul class="note-list"><li>If $1 - b_{12}b_{21} &gt; 0$, then $\det(J^*) &gt; 0$ and $E^*$ is <strong>asymptotically stable</strong> (coexistence).</li><li>If $1 - b_{12}b_{21} &lt; 0$, then $\det(J^*) &lt; 0$ and $E^*$ is an <strong>unstable saddle point</strong> (competitive exclusion depending on initial conditions).</li></ul>
+        </section><section id="symbiotic-mutualistic-model" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Symbiotic (Mutualistic) Model</span><a class="sec-link" href="#symbiotic-mutualistic-model" aria-label="Link to this section">#</a></h2>
+          <p>When two species mutually benefit each other, the interaction terms have positive signs:
+\[
+\frac{dN_1}{dt} = r_1 N_1\left(1 - \frac{N_1}{K_1} + b_{12}\frac{N_2}{K_1}\right), \qquad \frac{dN_2}{dt} = r_2 N_2\left(1 - \frac{N_2}{K_2} + b_{21}\frac{N_1}{K_2}\right).
+\]
+The interior equilibrium is
+\[
+N_1^* = \frac{K_1 + b_{12}K_2}{1 - b_{12}b_{21}}, \qquad N_2^* = \frac{K_2 + b_{21}K_1}{1 - b_{12}b_{21}},
+\]
+which exists in the positive quadrant if and only if $1 - b_{12}b_{21} &gt; 0$. At $(N_1^*, N_2^*)$:
+\[
+\operatorname{tr}(J^*) = -\left(\frac{r_1 N_1^*}{K_1} + \frac{r_2 N_2^*}{K_2}\right) &lt; 0, \qquad \det(J^*) = \frac{r_1 r_2 N_1^* N_2^*}{K_1 K_2}(1 - b_{12}b_{21}) &gt; 0.
+\]
+Hence by the Routh–Hurwitz criterion, whenever the positive mutualistic equilibrium exists, it is <strong>asymptotically stable</strong>.</p>
+        </section><section id="worked-problems-on-two-species-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Worked Problems on Two-Species Systems</span><a class="sec-link" href="#worked-problems-on-two-species-systems" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem (Competing Species Phase Portrait).</strong> Find the equilibria, determine the stability of the interior equilibrium, and sketch the nullcline phase portrait for
+\[
+\frac{du}{dt} = u(2 - v - 3u), \qquad \frac{dv}{dt} = v(1 - u - v).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Setting $\dot{u} = 0$ and $\dot{v} = 0$ yields four equilibria:
+\[
+(0, 0), \qquad \left(\frac{2}{3}, 0\right), \qquad (0, 1), \qquad \left(\frac{1}{2}, \frac{1}{2}\right),
+\]
+where $(\frac{1}{2}, \frac{1}{2})$ solves $3u + v = 2$ and $u + v = 1$.
+
+The Jacobian matrix is
+\[
+J(u, v) = \begin{pmatrix} 2 - v - 6u &amp; -u \\ -v &amp; 1 - u - 2v \end{pmatrix} \implies J\!\left(\frac{1}{2}, \frac{1}{2}\right) = \begin{pmatrix} -\frac{3}{2} &amp; -\frac{1}{2} \\ -\frac{1}{2} &amp; -\frac{1}{2} \end{pmatrix}.
+\]
+The characteristic equation is
+\[
+\left(-\frac{3}{2} - \lambda\right)\left(-\frac{1}{2} - \lambda\right) - \frac{1}{4} = 0 \implies \lambda^2 + 2\lambda + \frac{1}{2} = 0 \implies \lambda = -1 \pm \frac{1}{\sqrt{2}}.
+\]
+Since both eigenvalues are real and strictly negative ($\lambda_1 \approx -0.293 &lt; 0$, $\lambda_2 \approx -1.707 &lt; 0$), $\left(\frac{1}{2}, \frac{1}{2}\right)$ is a <strong>stable node</strong>.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig4.svg" alt="Figure 4 in Biological System III" width="189" height="252" loading="lazy" decoding="async"></figure><span class="qed">□</span></div>
+<div class="thm-box"><strong>Problem (Predator–Prey with Logistic Prey).</strong> Find the non-trivial equilibrium and analyze its stability for
+\[
+\frac{dx}{dt} = x(1 - x - y), \qquad \frac{dy}{dt} = \beta y(x - \alpha), \qquad (\alpha, \beta &gt; 0).
+\]</div>
+<div class="proof-box"><span class="proof-lbl">Solution.</span> Setting $1 - x - y = 0$ and $x - \alpha = 0$ gives the non-trivial equilibrium $E^* = (\alpha, 1 - \alpha)$ (which lies in the positive quadrant when $0 &lt; \alpha &lt; 1$). The Jacobian is
+\[
+J(x, y) = \begin{pmatrix} 1 - 2x - y &amp; -x \\ \beta y &amp; \beta(x - \alpha) \end{pmatrix} \implies J(\alpha, 1 - \alpha) = \begin{pmatrix} -\alpha &amp; -\alpha \\ \beta(1 - \alpha) &amp; 0 \end{pmatrix}.
+\]
+Hence $\operatorname{tr}(J^*) = -\alpha &lt; 0$ and $\det(J^*) = \alpha\beta(1 - \alpha)$.
+
+
+<ul class="note-list"><li>If $\alpha &lt; 1$, then $\det(J^*) &gt; 0$ and $\operatorname{tr}(J^*) &lt; 0$, so $E^*$ is <strong>asymptotically stable</strong>.</li><li>If $\alpha &gt; 1$, then $\det(J^*) &lt; 0$, so $E^*$ is a <strong>saddle point (unstable)</strong>.</li></ul> <span class="qed">□</span></div>
+<div class="thm-box"><strong>Remark (Key Definitions Prompted in Notes).</strong> <ul class="note-list"><li><strong>Phase plane:</strong> The 2D state space $(x, y)$ in which solution trajectories $(x(t), y(t))$ are plotted parametrically without an explicit time axis.</li><li><strong>Time-series plot:</strong> A graph of state variables $x(t)$ and $y(t)$ plotted directly against time $t$.</li><li><strong>Almost linear system:</strong> A nonlinear autonomous system $\dot{\mathbf{x}} = A\mathbf{x} + \mathbf{g}(\mathbf{x})$ near $\mathbf{x} = \mathbf{0}$ such that $\det A \neq 0$ and $\|\mathbf{g}(\mathbf{x})\|/\|\mathbf{x}\| \to 0$ as $\|\mathbf{x}\| \to 0$.</li></ul></div>
+        </section><section id="functional-responses" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Functional Responses</span><a class="sec-link" href="#functional-responses" aria-label="Link to this section">#</a></h2>
+          <p>A <em>functional response</em> $p(x)$ describes the prey consumption rate per predator as a function of prey density $x$.</p>
+        </section><section id="holling-types-i-ii-iii-and-iv" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.1</span> <span class="sec-title">Holling Types I, II, III, and IV</span><a class="sec-link" href="#holling-types-i-ii-iii-and-iv" aria-label="Link to this section">#</a></h3>
+          <figure class="note-fig"><img src="/notes/svg/biological-system-iii-sem-vi-cbcs_fig5.svg" alt="Figure 5 in Biological System III" width="397" height="287" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>Holling Type I:</strong> Linear increase up to saturation, $p(x) = ax$ (or capped at $c$ for $x \ge 2a$).</li><li><strong>Holling Type II (Hyperbolic):</strong> $p(x) = \dfrac{cx}{x + a}$ (concave, saturating at $c$).</li><li><strong>Holling Type III (Sigmoidal):</strong> $p(x) = \dfrac{cx^2}{a + x^2}$ (S-shaped, predator learning/switching).</li><li><strong>Holling Type IV (Asymmetric / Inhibitory):</strong> Captures prey group defence or toxicity at high density:
+  \[
+  p(x) = \frac{cx}{\frac{x^2}{i} + x + a} \quad (\text{Monod--Haldane}), \qquad p(x) = \frac{cx}{\frac{x^2}{i} + a} \quad (\text{Sokol--Howell}).
+  \]</li></ul>
+        </section><section id="derivation-of-holling-type-ii-functional-response" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">6.2</span> <span class="sec-title">Derivation of Holling Type II Functional Response</span><a class="sec-link" href="#derivation-of-holling-type-ii-functional-response" aria-label="Link to this section">#</a></h3>
+          <p>Let $T$ be the total time available to a predator, $T_s$ the searching time, and $T_h$ the handling time per prey item. If $V$ prey are captured at prey density $X$, then $T_s = T - T_h V$. Assuming captures are proportional to searching time and prey density with attack rate $\beta$:
+\[
+V = \beta T_s X = \beta(T - T_h V)X \implies V(1 + \beta T_h X) = \beta T X \implies V = \frac{\beta T X}{1 + \beta T_h X}.
+\]
+Dividing numerator and denominator by $\beta T_h$ and setting $c = \dfrac{T}{T_h}$ and $a = \dfrac{1}{\beta T_h}$ yields
+\[
+V = \frac{cX}{a + X}.
+\]</p>
+        </section><section id="reaction-diffusion-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Reaction–Diffusion Systems</span><a class="sec-link" href="#reaction-diffusion-systems" aria-label="Link to this section">#</a></h2>
+          <p>In spatially extended biological populations, individuals both react (birth, death, interaction) and disperse via diffusion. The general single-species reaction–diffusion PDE is
+\[
+\frac{\partial u}{\partial t} = D\nabla^2 u + f(u) \qquad \left(\text{or more generally } f\!\left(x, u, \frac{\partial u}{\partial x}\right)\right),
+\]
+where $D &gt; 0$ is the diffusion coefficient.</p>
+        </section><section id="linear-stability-of-a-homogeneous-steady-state-in-1d" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">7.1</span> <span class="sec-title">Linear Stability of a Homogeneous Steady State in 1D</span><a class="sec-link" href="#linear-stability-of-a-homogeneous-steady-state-in-1d" aria-label="Link to this section">#</a></h3>
+          <p>Consider the 1D reaction–diffusion equation
+\[
+\frac{\partial u}{\partial t} = D\frac{\partial^2 u}{\partial x^2} + f(u).
+\]
+A <em>homogeneous steady state</em> $u^*$ satisfies $f(u^*) = 0$. Introduce a small spatio-temporal perturbation
+\[
+u(x, t) = u^* + v(x, t), \qquad |v| \ll 1.
+\]
+Expanding $f(u^* + v) \approx f(u^*) + f'(u^*)v = f'(u^*)v$ yields the linearized PDE:
+\[
+\frac{\partial v}{\partial t} = D\frac{\partial^2 v}{\partial x^2} + f'(u^*)v.
+\]
+Try a Fourier spatial mode $v(x, t) = A e^{\lambda t}\cos(qx)$ with wavenumber $q \in \mathbb{R}$. Substituting into the linearized equation:
+\[
+\lambda A e^{\lambda t}\cos(qx) = -Dq^2 A e^{\lambda t}\cos(qx) + f'(u^*) A e^{\lambda t}\cos(qx) \implies \lambda = f'(u^*) - Dq^2.
+\]
+For the mode of wavenumber $q$ to decay ($\lambda &lt; 0$), we require
+\[
+f'(u^*) - Dq^2 &lt; 0.
+\]</p>
+<ul class="note-list"><li>If the non-spatial steady state is stable ($f'(u^*) &lt; 0$), then $\lambda = f'(u^*) - Dq^2 &lt; 0$ for all $q$: diffusion preserves stability and accelerates decay of spatial heterogeneity.</li><li>If $f'(u^*) &gt; 0$, sufficiently high-wavenumber modes ($q^2 &gt; f'(u^*)/D$) are stabilized by diffusion.</li></ul>
+        </section>

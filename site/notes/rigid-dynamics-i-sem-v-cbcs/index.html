@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en" data-router="path">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFXVZHK1XR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HFXVZHK1XR");</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8MT24XB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Rigid Dynamics I · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Rigid Dynamics I: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Moments of Inertia and Radius of Gyration, Moments of Inertia of Standard Rigid Bodies, Moment of Inertia of a Rod, Moment of Inertia of a Uniform Rectangular Lamina, Moment of Inertia of a Unifor">
+<link rel="canonical" href="https://vbmath.pages.dev/notes/rigid-dynamics-i-sem-v-cbcs/">
+<meta property="og:title" content="Rigid Dynamics I · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Rigid Dynamics I: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Moments of Inertia and Radius of Gyration, Moments of Inertia of Standard Rigid Bodies, Moment of Inertia of a Rod, Moment of Inertia of a Uniform Rectangular Lamina, Moment of Inertia of a Unifor">
+<meta property="og:url" content="https://vbmath.pages.dev/notes/rigid-dynamics-i-sem-v-cbcs/">
+<meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rigid Dynamics I · B.Sc. Mathematics notes · VBMath">
+<meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Rigid Dynamics I", "url": "https://vbmath.pages.dev/notes/rigid-dynamics-i-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Mechanics", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<!--/HEAD-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VBMath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"></noscript>
+<script>(function(){var t="dark";try{var v=localStorage.getItem("vbm:theme");if(v)t=JSON.parse(v)}catch(e){}if(t!=="system")document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/app.css?v=4.5">
+<link rel="stylesheet" href="/lab-theme.css?v=4.1" id="lab-theme-styles">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VBMath","url":"https://vbmath.pages.dev/","description":"Visva-Bharati B.Sc. and M.Sc. Mathematics question papers, typed and searchable.","potentialAction":{"@type":"SearchAction","target":"https://vbmath.pages.dev/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"], ["$", "$"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]], processEscapes: true,
+    macros: { R: "\\mathbb{R}", N: "\\mathbb{N}", Z: "\\mathbb{Z}", Q: "\\mathbb{Q}", C: "\\mathbb{C}", missingglyph: "\\square", unreadable: ["{#1}", 1], printedmarks: ["\\quad[#1]", 1], gapmark: ["\\ldots", 1], rank: "\\operatorname{rank}", tr: "\\operatorname{tr}", sgn: "\\operatorname{sgn}" } },
+  svg: { fontCache: "global" },
+  options: { ignoreHtmlClass: "nomath" },
+  startup: { typeset: false, pageReady() { return MathJax.startup.defaultPageReady().then(() => { window.__vbmMathReady && window.__vbmMathReady(); }); } }
+};
+</script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-r="home" aria-label="VBMath home"><img class="logo logo-l" src="/assets/logo-stacked.svg" alt="VBMath" width="76" height="50"><img class="logo logo-d" src="/assets/logo-stacked-dark.svg" alt="VBMath" width="76" height="50"><img class="logo logo-lab" src="/assets/logo-stacked-lab.svg" alt="VBMath" width="76" height="50"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/search/" data-r="search">Search</a>
+      <a href="/papers/" data-r="papers">Papers</a>
+      <a href="/topics/" data-r="topics">Topics</a>
+      <a href="/scans/" data-r="scans">Scans</a>
+      <a href="/exams/" data-r="exams">Competitive exams</a>
+      <div class="dd"><button class="navbtn" id="more-btn" type="button" aria-expanded="false" aria-controls="more-dd">Resources ▾</button>
+        <div class="dd-menu" id="more-dd" hidden>
+          <a href="/preview/" data-r="preview">Question Maker</a>
+          <a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a>
+          <a href="/learn/" data-r="learn">Videos &amp; websites</a><a href="/people/" data-r="people">People</a><a href="/guides/" data-r="guides">Guides: scholarships, admission, LaTeX, thesis</a>
+        </div></div>
+      <a href="/contribute/" data-r="contribute">Contribute</a>
+      <a href="/about/" data-r="about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="iconbtn" id="collbtn" type="button" aria-label="Your collection" title="Your collection"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg><span class="badge coll-n" hidden>0</span></button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="iconbtn menu-toggle" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><!--APP--><div class="wrap note-wrap" data-note="rigid-dynamics-i-sem-v-cbcs">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/notes/">Notes</a> / <a href="/notes/?prog=BSc&amp;sem=5">B.Sc. CBCS · Semester V</a></nav>
+<div class="note-layout">
+<aside class="note-toc" aria-label="Contents"><details open><summary>Contents <span class="muted">(19)</span></summary><ol><li class="toc-l2"><a href="#moments-of-inertia-and-radius-of-gyration"><span class="toc-num">1</span><span>Moments of Inertia and Radius of Gyration</span></a></li><li class="toc-l2"><a href="#moments-of-inertia-of-standard-rigid-bodies"><span class="toc-num">2</span><span>Moments of Inertia of Standard Rigid Bodies</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-rod"><span class="toc-num">2.1</span><span>Moment of Inertia of a Rod</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-uniform-rectangular-lamina"><span class="toc-num">2.2</span><span>Moment of Inertia of a Uniform Rectangular Lamina</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-uniform-circular-ring"><span class="toc-num">2.3</span><span>Moment of Inertia of a Uniform Circular Ring</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-rectangular-parallelepiped"><span class="toc-num">2.4</span><span>Moment of Inertia of a Rectangular Parallelepiped</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-circular-disc"><span class="toc-num">2.5</span><span>Moment of Inertia of a Circular Disc</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-an-elliptic-disc"><span class="toc-num">2.6</span><span>Moment of Inertia of an Elliptic Disc</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-solid-sphere"><span class="toc-num">2.7</span><span>Moment of Inertia of a Solid Sphere</span></a></li><li class="toc-l3"><a href="#moment-of-inertia-of-a-hollow-sphere"><span class="toc-num">2.8</span><span>Moment of Inertia of a Hollow Sphere</span></a></li><li class="toc-l2"><a href="#theorems-of-perpendicular-and-parallel-axes"><span class="toc-num">3</span><span>Theorems of Perpendicular and Parallel Axes</span></a></li><li class="toc-l3"><a href="#theorem-of-perpendicular-axes"><span class="toc-num">3.1</span><span>Theorem of Perpendicular Axes</span></a></li><li class="toc-l3"><a href="#product-of-inertia-and-theorem-of-parallel-axes"><span class="toc-num">3.2</span><span>Product of Inertia and Theorem of Parallel Axes</span></a></li><li class="toc-l2"><a href="#moment-of-inertia-about-any-straight-line"><span class="toc-num">4</span><span>Moment of Inertia About Any Straight Line</span></a></li><li class="toc-l3"><a href="#lamina-about-a-straight-line-in-its-plane"><span class="toc-num">4.1</span><span>Lamina About a Straight Line in Its Plane</span></a></li><li class="toc-l2"><a href="#momental-ellipsoid-and-equi-momental-systems"><span class="toc-num">5</span><span>Momental Ellipsoid and Equi-Momental Systems</span></a></li><li class="toc-l3"><a href="#momental-ellipsoid"><span class="toc-num">5.1</span><span>Momental Ellipsoid</span></a></li><li class="toc-l3"><a href="#equi-momental-systems"><span class="toc-num">5.2</span><span>Equi-Momental Systems</span></a></li><li class="toc-l2"><a href="#condition-for-a-given-line-to-be-a-principal-axis"><span class="toc-num">6</span><span>Condition for a Given Line to Be a Principal Axis</span></a></li></ol></details></aside>
+<article class="note-doc">
+<header class="note-head">
+<div class="eyebrow">B.Sc. CBCS · Semester V · Mechanics</div>
+<h1>Rigid Dynamics I</h1>
+<p class="note-meta">19 sections · 17 figures · about 17 min read</p>
+<div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1TeJmqCVRIRZyIsGekxZOKU37AvZeI4nP/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
+<div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=4#nep.mjma09.u2">MJMA09 (Unit II) · Dynamics of a Rigid Body</a></div></div>
+</header>
+<div class="note-body">
+<section id="moments-of-inertia-and-radius-of-gyration" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">1</span> <span class="sec-title">Moments of Inertia and Radius of Gyration</span><a class="sec-link" href="#moments-of-inertia-and-radius-of-gyration" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Definition (Moment of Inertia).</strong> In a given body, if $m$ is the mass of a particle and $r$ is its perpendicular distance from a fixed straight line $L$, then $mr^2$ is called the <em>moment of inertia (M.I.)</em> of the particle about the given line $L$:
+\[
+\left.\mathrm{M.I.}(m)\right|_L = mr^2.
+\]
+The <em>moment of inertia of a body</em> about a fixed line $L$ is the sum of the moments of inertia of all particles of the body about $L$:
+\[
+I = \sum m_i r_i^2.
+\]
+If we write $\sum m_i r_i^2 = M r^2$ (or $Mk^2$), where $M = \sum m_i$ is the total mass of the body, then the length $r$ (or $k$) is called the <em>radius of gyration</em> of the body about the fixed line $L$.</div>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig1.svg" alt="Figure 1 in Rigid Dynamics I" width="376" height="126" loading="lazy" decoding="async"></figure></section><section id="moments-of-inertia-of-standard-rigid-bodies" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Moments of Inertia of Standard Rigid Bodies</span><a class="sec-link" href="#moments-of-inertia-of-standard-rigid-bodies" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="moment-of-inertia-of-a-rod" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.1</span> <span class="sec-title">Moment of Inertia of a Rod</span><a class="sec-link" href="#moment-of-inertia-of-a-rod" aria-label="Link to this section">#</a></h3>
+          <p>Consider a rod $AB$ of length $2a$, uniform cross-section $\alpha$, and density $\rho$. Let $O$ be the midpoint of the rod. Its total mass is $M = 2a\rho\alpha$.</p>
+<h4 class="note-h4">(i) About the straight line $AZ$ perpendicular to $AB$ at the end $A$</h4>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig2.svg" alt="Figure 2 in Rigid Dynamics I" width="246" height="117" loading="lazy" decoding="async"></figure><p>Consider an element $PQ = dx$ at distance $x$ from $A$. Its mass is $\rho\alpha\,dx$. Since $x$ is the distance of $PQ$ from $AZ$:
+\[
+\mathrm{M.I.\ about\ } AZ = \int_0^{2a} (\rho\alpha\,dx)\,x^2 = \rho\alpha\left[\frac{x^3}{3}\right]_0^{2a} = \rho\alpha\,\frac{8a^3}{3} = M\cdot\frac{4}{3}a^2.
+\]</p>
+<h4 class="note-h4">(ii) About the straight line $OZ$ perpendicular to $AB$ at the midpoint $O$</h4>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig3.svg" alt="Figure 3 in Rigid Dynamics I" width="239" height="117" loading="lazy" decoding="async"></figure><p>Consider an element $PQ = dx$ at distance $x$ from $O$. Then
+\[
+\mathrm{M.I.\ about\ } OZ = \int_{-a}^{a} \rho\alpha x^2\,dx = 2\rho\alpha\int_0^a x^2\,dx = 2\rho\alpha\,\frac{a^3}{3} = M\cdot\frac{a^2}{3}.
+\]</p>
+<h4 class="note-h4">(iii) Rod of non-uniform density $\rho = kx$ about $AZ$</h4><p>
+Here the moment of inertia about $AZ$ is
+\[
+\int_0^{2a} \rho\alpha x^2\,dx = \alpha\int_0^{2a} kx\cdot x^2\,dx = k\alpha\left[\frac{x^4}{4}\right]_0^{2a} = k\alpha\cdot 4a^4.
+\]
+The total mass is
+\[
+M = \int_0^{2a} \rho\alpha\,dx = \alpha\int_0^{2a} kx\,dx = k\alpha\left[\frac{x^2}{2}\right]_0^{2a} = 2a^2 k\alpha.
+\]
+Therefore, $\mathrm{M.I.\ of\ the\ rod} = M\cdot 2a^2$.</p>
+<h4 class="note-h4">(iv) About an axis $OZ$ through $O$ inclined at an angle $\theta$ to the rod</h4>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig4.svg" alt="Figure 4 in Rigid Dynamics I" width="235" height="135" loading="lazy" decoding="async"></figure><p>The perpendicular distance of the element $PQ = dx$ from $OZ$ is $x\sin\theta$. Hence:
+\[
+\mathrm{M.I.\ about\ } OZ = \int_{-a}^{a} \rho\alpha x^2\sin^2\theta\,dx = 2\rho\alpha\sin^2\theta\left[\frac{x^3}{3}\right]_0^a = 2\rho\alpha\sin^2\theta\cdot\frac{a^3}{3} = M\cdot\frac{a^2}{3}\sin^2\theta.
+\]</p>
+        </section><section id="moment-of-inertia-of-a-uniform-rectangular-lamina" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">Moment of Inertia of a Uniform Rectangular Lamina</span><a class="sec-link" href="#moment-of-inertia-of-a-uniform-rectangular-lamina" aria-label="Link to this section">#</a></h3>
+          <p>Let $ABCD$ be a uniform rectangular lamina of sides $AB = 2a$ and $BC = 2b$, centre of mass $G$, and surface density (mass per unit area) $\rho$. The total mass is $M = 4ab\rho$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig5.svg" alt="Figure 5 in Rigid Dynamics I" width="512" height="156" loading="lazy" decoding="async"></figure><ol class="note-list"><li><strong>About $GY$:</strong> Take a strip $PQ$ parallel to $AD$ of width $dx$ at distance $x$ from $G$. Its mass is $2b\rho\,dx$, so:
+  \[
+  \mathrm{M.I.\ about\ } GY = \int_{-a}^{a} 2b\rho x^2\,dx = 4b\rho\left[\frac{x^3}{3}\right]_0^a = 4ab\rho\frac{a^2}{3} = M\frac{a^2}{3}.
+  \]</li><li><strong>About $AD$:</strong> Measuring $x$ from $AD$:
+  \[
+  \mathrm{M.I.\ about\ } AD = \int_0^{2a} 2b\rho x^2\,dx = 2b\rho\cdot\frac{8a^3}{3} = M\cdot\frac{4a^2}{3}.
+  \]
+  <em>Theorem of Parallel Axes:</em> The moment of inertia of a body about an axis parallel to an axis through its centre of mass equals the sum of the moment of inertia about the axis through the centre of mass and the product of the total mass and the square of the distance between the axes.
+
+  Applying this to $AD \parallel GY$ (distance $a$):
+  \[
+  \mathrm{M.I.\ about\ } AD = M\frac{a^2}{3} + Ma^2 = M\cdot\frac{4a^2}{3}.
+  \]</li><li><strong>About $GX$:</strong> Taking strips parallel to $GX$ of width $dy$ at distance $y$ from $GX$:
+  \[
+  \mathrm{M.I.\ about\ } GX = \int_{-b}^{b} 2a\rho y^2\,dy = 4a\rho\frac{b^3}{3} = M\cdot\frac{b^2}{3}.
+  \]</li><li><strong>About $AB$ (parallel to $GX$):</strong> By the Parallel Axes Theorem,
+  \[
+  \mathrm{M.I.\ about\ } AB = M\frac{b^2}{3} + Mb^2 = M\cdot\frac{4b^2}{3}.
+  \]</li><li><strong>About $GZ$ (perpendicular to the lamina through $G$):</strong>
+  <em>Theorem of Perpendicular Axes:</em> The moment of inertia of a plane lamina about an axis perpendicular to its plane through the intersection of two perpendicular axes in its plane equals the sum of its moments of inertia about those two perpendicular axes.
+
+  Thus $\mathrm{M.I.\ about\ } GZ = M\frac{a^2}{3} + M\frac{b^2}{3} = M\frac{a^2+b^2}{3}$.
+
+  <em>Direct integration:</em> Consider an elementary area $dx\,dy$ at $P(x, y)$ of mass $\rho\,dx\,dy$ at distance $\sqrt{x^2+y^2}$ from $GZ$:
+  $$\begin{aligned}
+  \mathrm{M.I.\ about\ } GZ &amp;= \int_{-a}^{a}\int_{-b}^{b} \rho(x^2+y^2)\,dx\,dy = 4\rho\int_0^a\int_0^b (x^2+y^2)\,dx\,dy \\
+  &amp;= 4\rho\left[\frac{x^3}{3}y + \frac{y^3}{3}x\right]_{x=0,y=0}^{x=a,y=b} = 4\rho\left(\frac{a^3 b}{3} + \frac{b^3 a}{3}\right) = \frac{4ab\rho}{3}(a^2+b^2) = M\left(\frac{a^2+b^2}{3}\right).
+  \end{aligned}$$</li></ol>
+        </section><section id="moment-of-inertia-of-a-uniform-circular-ring" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">Moment of Inertia of a Uniform Circular Ring</span><a class="sec-link" href="#moment-of-inertia-of-a-uniform-circular-ring" aria-label="Link to this section">#</a></h3>
+          <p>Let $OX$ and $OY$ be two perpendicular diameters of a uniform circular ring of radius $a$ and mass per unit length $m$. The total mass is $M = 2\pi a m$. Consider an arc element $PQ = a\,d\theta$ with $\angle POX = \theta$ and $\angle QOX = \theta + d\theta$. Its mass is $m a\,d\theta$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig6.svg" alt="Figure 6 in Rigid Dynamics I" width="179" height="171" loading="lazy" decoding="async"></figure><ol class="note-list"><li><strong>About $OX$:</strong> Distance from $OX$ is $PN = a\sin\theta$.
+  \[
+  \mathrm{M.I.\ about\ } OX = \int_0^{2\pi} m a\cdot a^2\sin^2\theta\,d\theta = 4ma^3\int_0^{\pi/2}\sin^2\theta\,d\theta = 4ma^3\cdot\frac{\pi}{4} = \frac{2\pi m a}{2}\,a^2 = M\frac{a^2}{2}.
+  \]</li><li><strong>About $OY$:</strong> Distance from $OY$ is $a\cos\theta$.
+  \[
+  \mathrm{M.I.\ about\ } OY = \int_0^{2\pi} ma^3\cos^2\theta\,d\theta = 4ma^3\int_0^{\pi/2}\cos^2\theta\,d\theta = 4ma^3\cdot\frac{\pi}{4} = M\frac{a^2}{2}.
+  \]</li><li><strong>About $OZ$ (perpendicular to the plane through $O$):</strong>
+  \[
+  \mathrm{M.I.\ about\ } OZ = \int_0^{2\pi} ma\,d\theta\cdot a^2 = 2\pi m a^3 = Ma^2.
+  \]
+  Equivalently, by the Perpendicular Axes Theorem: $M\frac{a^2}{2} + M\frac{a^2}{2} = Ma^2$.</li></ol>
+        </section><section id="moment-of-inertia-of-a-rectangular-parallelepiped" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.4</span> <span class="sec-title">Moment of Inertia of a Rectangular Parallelepiped</span><a class="sec-link" href="#moment-of-inertia-of-a-rectangular-parallelepiped" aria-label="Link to this section">#</a></h3>
+          <p>Consider a uniform rectangular parallelepiped of sides $2a, 2b, 2c$ and density $\rho$. Its total mass is $M = 8abc\rho$. Take an elementary volume $dx\,dy\,dz$ of mass $\rho\,dx\,dy\,dz$ at $(x, y, z)$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig7.svg" alt="Figure 7 in Rigid Dynamics I" width="182" height="152" loading="lazy" decoding="async"></figure><p>Its distances from $OX, OY, OZ$ are $\sqrt{y^2+z^2}$, $\sqrt{x^2+z^2}$, and $\sqrt{x^2+y^2}$ respectively. Hence:
+$$\begin{aligned}
+\mathrm{M.I.\ about\ } OX &amp;= \int_{-a}^{a}\int_{-b}^{b}\int_{-c}^{c} \rho(y^2+z^2)\,dx\,dy\,dz = 8\rho\int_0^a\int_0^b\int_0^c (y^2+z^2)\,dx\,dy\,dz \\
+&amp;= 8\rho\left[xz\frac{y^3}{3} + xy\frac{z^3}{3}\right]_{0,0,0}^{a,b,c} = 8\rho\left(ac\frac{b^3}{3} + ab\frac{c^3}{3}\right) = 8abc\rho\left(\frac{b^2+c^2}{3}\right) = M\left(\frac{b^2+c^2}{3}\right).
+\end{aligned}$$
+Similarly, the moments of inertia about $OY$ and $OZ$ are
+\[
+M\left(\frac{c^2+a^2}{3}\right) \quad \text{and} \quad M\left(\frac{a^2+b^2}{3}\right)
+\]
+respectively.</p>
+        </section><section id="moment-of-inertia-of-a-circular-disc" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">Moment of Inertia of a Circular Disc</span><a class="sec-link" href="#moment-of-inertia-of-a-circular-disc" aria-label="Link to this section">#</a></h3>
+          <p>Consider a uniform circular disc of radius $a$ and surface density $\rho$; its total mass is $M = \pi a^2\rho$. Take an elementary polar area $r\,d\theta\,dr$ at $(r, \theta)$ of mass $\rho r\,d\theta\,dr$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig8.svg" alt="Figure 8 in Rigid Dynamics I" width="183" height="164" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>About $OX$:</strong> Distance from $OX$ is $r\sin\theta$.
+  $$\begin{aligned}
+  \mathrm{M.I.\ about\ } OX &amp;= \int_0^a\int_0^{2\pi} \rho r^3\sin^2\theta\,d\theta\,dr = 4\rho\int_0^a r^3\,dr\int_0^{\pi/2}\sin^2\theta\,d\theta \\
+  &amp;= 4\rho\frac{a^4}{4}\cdot\frac{\pi}{4} = \pi a^2\rho\frac{a^2}{4} = M\frac{a^2}{4}.
+  \end{aligned}$$</li><li><strong>About $OY$:</strong> Similarly, $\mathrm{M.I.\ about\ } OY = M\dfrac{a^2}{4}$.</li><li><strong>About $OZ$ (perpendicular to the plane through $O$):</strong>
+  \[
+  \mathrm{M.I.\ about\ } OZ = \int_0^a\int_0^{2\pi} \rho r^3\,d\theta\,dr = \rho\left[\frac{r^4}{4}\theta\right]_{r=0,\theta=0}^{r=a,\theta=2\pi} = \rho\frac{a^4}{4}\cdot 2\pi = M\frac{a^2}{2}.
+  \]</li></ul>
+        </section><section id="moment-of-inertia-of-an-elliptic-disc" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.6</span> <span class="sec-title">Moment of Inertia of an Elliptic Disc</span><a class="sec-link" href="#moment-of-inertia-of-an-elliptic-disc" aria-label="Link to this section">#</a></h3>
+          <p>Consider a uniform elliptic disc $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ with surface density $\rho$ and total mass $M = \pi ab\rho$. Parametrize a boundary point $P(x, y)$ by $x = a\cos\phi$, $y = b\sin\phi$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig9.svg" alt="Figure 9 in Rigid Dynamics I" width="460" height="140" loading="lazy" decoding="async"></figure><ul class="note-list"><li><strong>About the major axis $OX$:</strong> Consider a vertical strip $PQ$ parallel to $OY$ of length $2y = 2b\sin\phi$ and width $dx = d(a\cos\phi) = -a\sin\phi\,d\phi$. Its mass is $-2ab\rho\sin^2\phi\,d\phi$, and its M.I. about $OX$ (midpoint of rod of half-length $b\sin\phi$) is $(-2ab\rho\sin^2\phi\,d\phi)\cdot\frac{b^2\sin^2\phi}{3}$. Integrating from $x = -a$ ($\phi = \pi$) to $x = a$ ($\phi = 0$):
+  $$\begin{aligned}
+  \mathrm{M.I.\ about\ } OX &amp;= \int_\pi^0 \left(-2ab\rho\sin^2\phi\,d\phi\right)\frac{b^2\sin^2\phi}{3} = \frac{2ab^3\rho}{3}\int_0^\pi \sin^4\phi\,d\phi \\
+  &amp;= \frac{4ab^3\rho}{3}\int_0^{\pi/2}\sin^4\phi\,d\phi = \frac{4ab^3\rho}{3}\cdot\frac{3\cdot 1}{4\cdot 2}\cdot\frac{\pi}{2} = \pi ab\rho\cdot\frac{b^2}{4} = M\frac{b^2}{4}.
+  \end{aligned}$$</li><li><strong>About the minor axis $OY$:</strong> Consider a horizontal strip $PQ$ parallel to $OX$ of length $2x = 2a\cos\phi$ and width $dy = d(b\sin\phi) = b\cos\phi\,d\phi$. Its mass is $2ab\rho\cos^2\phi\,d\phi$, and its M.I. about $OY$ is $(2ab\rho\cos^2\phi\,d\phi)\cdot\frac{a^2\cos^2\phi}{3}$. Integrating from $\phi = -\pi/2$ to $\pi/2$:
+  \[
+  \mathrm{M.I.\ about\ } OY = \int_{-\pi/2}^{\pi/2} \frac{2a^3 b\rho}{3}\cos^4\phi\,d\phi = \frac{4a^3 b\rho}{3}\int_0^{\pi/2}\cos^4\phi\,d\phi = \frac{4a^3 b\rho}{3}\cdot\frac{3\cdot 1}{4\cdot 2}\cdot\frac{\pi}{2} = M\frac{a^2}{4}.
+  \]</li></ul>
+        </section><section id="moment-of-inertia-of-a-solid-sphere" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.7</span> <span class="sec-title">Moment of Inertia of a Solid Sphere</span><a class="sec-link" href="#moment-of-inertia-of-a-solid-sphere" aria-label="Link to this section">#</a></h3>
+          <p>Consider a uniform solid sphere of radius $a$ and volume density $\rho$; its total mass is $M = \frac{4}{3}\pi a^3\rho$. Take an elementary polar area $r\,d\theta\,dr$ at $P(r, \theta)$ in a semicircular cross-section. Revolving this area about the diameter $AB$ generates a circular ring of radius $r\sin\theta$ and elementary mass $\rho\cdot r\,d\theta\,dr\cdot 2\pi r\sin\theta$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig10.svg" alt="Figure 10 in Rigid Dynamics I" width="181" height="90" loading="lazy" decoding="async"></figure><p>The M.I. of this elementary mass about $AB$ is $\rho\,r\,d\theta\,dr\cdot 2\pi r\sin\theta\cdot(r\sin\theta)^2 = 2\pi\rho r^4\sin^3\theta\,d\theta\,dr$. Hence:
+$$\begin{aligned}
+\mathrm{M.I.\ about\ } AB &amp;= \int_0^a\int_0^\pi 2\pi\rho r^4\sin^3\theta\,d\theta\,dr = 2\pi\rho\frac{a^5}{5}\cdot 2\int_0^{\pi/2}\sin^3\theta\,d\theta \\
+&amp;= 4\pi\rho\frac{a^5}{5}\cdot\frac{2}{3} = \frac{4}{3}\pi a^3\rho\cdot\frac{2a^2}{5} = M\cdot\frac{2}{5}a^2.
+\end{aligned}$$</p>
+        </section><section id="moment-of-inertia-of-a-hollow-sphere" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">2.8</span> <span class="sec-title">Moment of Inertia of a Hollow Sphere</span><a class="sec-link" href="#moment-of-inertia-of-a-hollow-sphere" aria-label="Link to this section">#</a></h3>
+          <p>Consider a uniform hollow sphere (spherical shell) of radius $a$ and surface density $\rho$; its total mass is $M = 4\pi a^2\rho$. Take an elementary arc $PQ = a\,d\theta$ at angle $\theta$. Revolving $PQ$ about the diameter $AB$ forms a circular ring of radius $a\sin\theta$ and mass $2\pi a\sin\theta\cdot a\,d\theta\cdot\rho$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig11.svg" alt="Figure 11 in Rigid Dynamics I" width="180" height="92" loading="lazy" decoding="async"></figure><p>Its M.I. about $AB$ is $(2\pi a\sin\theta\cdot a\,d\theta\cdot\rho)(a\sin\theta)^2 = 2\pi a^4\rho\sin^3\theta\,d\theta$. Therefore:
+\[
+\mathrm{M.I.\ about\ } AB = \int_0^\pi 2\pi a^4\rho\sin^3\theta\,d\theta = 4\pi a^4\rho\int_0^{\pi/2}\sin^3\theta\,d\theta = 4\pi a^4\rho\cdot\frac{2}{3} = 4\pi a^2\rho\cdot\frac{2}{3}a^2 = \frac{2}{3}Ma^2.
+\]</p>
+        </section><section id="theorems-of-perpendicular-and-parallel-axes" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Theorems of Perpendicular and Parallel Axes</span><a class="sec-link" href="#theorems-of-perpendicular-and-parallel-axes" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="theorem-of-perpendicular-axes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Theorem of Perpendicular Axes</span><a class="sec-link" href="#theorem-of-perpendicular-axes" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Theorem (Perpendicular Axes Theorem).</strong> The sum of the moments of inertia of a plane lamina about any two perpendicular axes lying in the plane of the lamina is equal to its moment of inertia about an axis perpendicular to the plane and passing through the point of intersection of those two perpendicular axes.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $m$ be the mass of an element at $P(x, y)$ referred to rectangular axes $OX, OY$ lying in the plane of the lamina, and let $OZ$ be perpendicular to the plane through $O$. Let $OP = r = \sqrt{x^2 + y^2}$.
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig12.svg" alt="Figure 12 in Rigid Dynamics I" width="205" height="128" loading="lazy" decoding="async"></figure>The moment of inertia of the lamina about $OZ$ is
+\[
+\sum mr^2 = \sum m(x^2 + y^2) = \sum mx^2 + \sum my^2 = (\mathrm{M.I.\ about\ } OY) + (\mathrm{M.I.\ about\ } OX). 
+\] <span class="qed">□</span></div>
+        </section><section id="product-of-inertia-and-theorem-of-parallel-axes" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">3.2</span> <span class="sec-title">Product of Inertia and Theorem of Parallel Axes</span><a class="sec-link" href="#product-of-inertia-and-theorem-of-parallel-axes" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition (Product of Inertia).</strong> Let $m$ be the mass of an element at $P(x, y)$ referred to coordinate axes $OX$ and $OY$. Then the <em>product of inertia</em> of the mass $m$ about the axes $OX$ and $OY$ is $mxy$, and for the whole body it is $\sum mxy$.</div>
+<div class="thm-box"><strong>Theorem (Parallel Axes Theorem).</strong> If the moment or product of inertia about any straight line or lines through the centre of gravity $G$ of a body is given, then the corresponding quantity for any parallel line or lines through another point $O$ can be found as the sum of the value at $G$ and the corresponding value for the total mass $M$ concentrated at $G$.</div>
+<div class="proof-box"><span class="proof-lbl">Proof.</span> Let $G$ be the centre of gravity of the body, let $GX, GY, GZ$ be three mutually perpendicular axes through $G$, and let $OX', OY', OZ'$ be parallel axes through $O$. Let the coordinates of an element of mass $m$ at $P$ be $(x, y, z)$ referred to $G$ and $(x', y', z')$ referred to $O$, and let the coordinates of $G$ referred to $O$ be $(f, g, h)$. Then
+\[
+x' = x + f, \qquad y' = y + g, \qquad z' = z + h.
+\]
+
+
+
+
+
+
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig13.svg" alt="Figure 13 in Rigid Dynamics I" width="243" height="219" loading="lazy" decoding="async"></figure>Since $G$ is the centre of gravity, its coordinates relative to $GX, GY, GZ$ are $(0,0,0)$, so
+\[
+\frac{\sum mx}{\sum m} = 0 \implies \sum mx = 0, \qquad \sum my = 0, \qquad \sum mz = 0.
+\]
+
+<strong>Moment of inertia about $OX'$:</strong>
+$$\begin{aligned}
+\sum m\bigl(y'^2 + z'^2\bigr) &amp;= \sum m\bigl[(y+g)^2 + (z+h)^2\bigr] \\
+&amp;= \sum m(y^2 + z^2) + \sum m(g^2 + h^2) + 2g\sum my + 2h\sum mz \\
+&amp;= \sum m(y^2 + z^2) + M(g^2 + h^2) \\
+&amp;= (\mathrm{M.I.\ of\ the\ body\ about\ } GX) + (\mathrm{M.I.\ of\ mass\ } M \text{ at } G \text{ about } OX').
+\end{aligned}$$
+<em>(Note: The handwritten notes briefly write $g^2 + f^2$ instead of $g^2 + h^2$ on this line.)</em>
+
+<strong>Product of inertia about $OX'$ and $OY'$:</strong>
+$$\begin{aligned}
+\sum m x' y' &amp;= \sum m(x+f)(y+g) = \sum m(xy + fy + gx + fg) \\
+&amp;= \sum mxy + fg\sum m = \sum mxy + Mfg \\
+&amp;= (\mathrm{Product\ of\ inertia\ about\ } GX, GY) \\
+&amp;\quad + (\mathrm{Product\ of\ inertia\ of\ mass\ } M \text{ at } G \text{ about } OX', OY'). 
+\end{aligned}$$ <span class="qed">□</span></div>
+<div class="thm-box"><strong>Corollary.</strong> If a number of parallel lines be drawn in a given direction, the moment of inertia of a body is minimum about the line that passes through the centre of gravity of the body.</div>
+<div class="thm-box"><strong>Corollary.</strong> If $OX'$ and $OX''$ are two straight lines parallel to $GX$ at distances $a$ and $b$ from the centre of gravity $G$, then
+\[
+(\mathrm{M.I.\ about\ } OX') - Ma^2 = (\mathrm{M.I.\ about\ } OX'') - Mb^2 = \mathrm{M.I.\ about\ } GX.
+\]</div>
+        </section><section id="moment-of-inertia-about-any-straight-line" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Moment of Inertia About Any Straight Line</span><a class="sec-link" href="#moment-of-inertia-about-any-straight-line" aria-label="Link to this section">#</a></h2>
+          <p>Let $OQ$ be a straight line through $O$ with direction cosines $(l, m, n)$ referred to rectangular axes $OX, OY, OZ$. Let $A, B, C$ be the moments of inertia about $OX, OY, OZ$ respectively, and let $D, E, F$ be the products of inertia about $(OY, OZ)$, $(OZ, OX)$, and $(OX, OY)$ respectively:
+\[
+A = \sum m'(y^2+z^2), \quad B = \sum m'(z^2+x^2), \quad C = \sum m'(x^2+y^2),
+\]
+\[
+D = \sum m' yz, \quad E = \sum m' zx, \quad F = \sum m' xy.
+\]</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig14.svg" alt="Figure 14 in Rigid Dynamics I" width="205" height="176" loading="lazy" decoding="async"></figure><p>For an elementary mass $m'$ at $P(x, y, z)$, let $PN$ be the perpendicular from $P$ to $OQ$. Since $ON = lx + my + nz$ and $l^2 + m^2 + n^2 = 1$:
+$$\begin{aligned}
+PN^2 &amp;= OP^2 - ON^2 = (x^2 + y^2 + z^2) - (lx + my + nz)^2 \\
+&amp;= x^2(1 - l^2) + y^2(1 - m^2) + z^2(1 - n^2) - 2lmxy - 2mnyz - 2lnzx \\
+&amp;= x^2(m^2 + n^2) + y^2(l^2 + n^2) + z^2(l^2 + m^2) - 2lmxy - 2mnyz - 2lnzx \\
+&amp;= l^2(y^2 + z^2) + m^2(x^2 + z^2) + n^2(x^2 + y^2) - 2mnyz - 2lnzx - 2lmxy.
+\end{aligned}$$
+Hence the moment of inertia of the body about $OQ$ is
+\[
+I_{OQ} = \sum m'\, PN^2 = A l^2 + B m^2 + C n^2 - 2Dmn - 2Eln - 2Flm.
+\]</p>
+        </section><section id="lamina-about-a-straight-line-in-its-plane" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Lamina About a Straight Line in Its Plane</span><a class="sec-link" href="#lamina-about-a-straight-line-in-its-plane" aria-label="Link to this section">#</a></h3>
+          <p>Let $P(x, y)$ be an element of mass $m$ of a plane lamina referred to $OX, OY$, and let $OQ$ be a line in the plane making angle $\theta$ with $OX$. Let $PN$ be the perpendicular from $P$ to $OQ$; then $PN = y\cos\theta - x\sin\theta$ and $ON = x\cos\theta + y\sin\theta$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig15.svg" alt="Figure 15 in Rigid Dynamics I" width="215" height="123" loading="lazy" decoding="async"></figure><p>Setting $A = \sum my^2$ (M.I. about $OX$), $B = \sum mx^2$ (M.I. about $OY$), and $F = \sum mxy$:</p>
+<ul class="note-list"><li><strong>Moment of inertia about $OQ$:</strong>
+  \[
+  \sum m\, PN^2 = \sum m(y\cos\theta - x\sin\theta)^2 = A\cos^2\theta + B\sin^2\theta - 2F\cos\theta\sin\theta.
+  \]</li><li><strong>Product of inertia about $OQ$ and the perpendicular line $OM$ through $O$:</strong>
+  $$\begin{aligned}
+  \sum m\cdot ON\cdot PN &amp;= \sum m(x\cos\theta + y\sin\theta)(-x\sin\theta + y\cos\theta) \\
+  &amp;= \sum m\bigl[(y^2 - x^2)\cos\theta\sin\theta + xy(\cos^2\theta - \sin^2\theta)\bigr] \\
+  &amp;= (A - B)\sin\theta\cos\theta + F\cos 2\theta.
+  \end{aligned}$$</li></ul>
+        </section><section id="momental-ellipsoid-and-equi-momental-systems" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Momental Ellipsoid and Equi-Momental Systems</span><a class="sec-link" href="#momental-ellipsoid-and-equi-momental-systems" aria-label="Link to this section">#</a></h2>
+          
+        </section><section id="momental-ellipsoid" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.1</span> <span class="sec-title">Momental Ellipsoid</span><a class="sec-link" href="#momental-ellipsoid" aria-label="Link to this section">#</a></h3>
+          <p>Let $(l, m, n)$ be the direction cosines of any straight line $OQ$ through $O$. Mark a point $P(x, y, z)$ on $OQ$ at distance $OP = r$ such that the moment of inertia of the body about $OQ$ is inversely proportional to $OP^2$:
+\[
+Al^2 + Bm^2 + Cn^2 - 2Dmn - 2Eln - 2Flm = \frac{MK^4}{OP^2},
+\]
+where $M$ is the total mass of the body and $K$ is a constant. Multiplying both sides by $r^2$ and using $\frac{x}{r} = l$, $\frac{y}{r} = m$, $\frac{z}{r} = n$:
+$$
+Ax^2 + By^2 + Cz^2 - 2Dyz - 2Ezx - 2Fxy = MK^4. 
+$$</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig16.svg" alt="Figure 16 in Rigid Dynamics I" width="188" height="153" loading="lazy" decoding="async"></figure><p>Equation <span class="eqref">(momental)</span> shows that the locus of $P$ is an ellipsoid, called the <em>momental ellipsoid at $O$</em>.</p>
+<p>For every ellipsoid, there exist three mutually perpendicular diameters (the <em>principal axes</em>) such that when referred to them as coordinate axes, the cross terms $yz, zx, xy$ vanish and <span class="eqref">(momental)</span> reduces to
+\[
+A' x^2 + B' y^2 + C' z^2 = MK^4.
+\]
+Thus, at every point $O$ of a rigid body, there exists a set of three orthogonal axes (the <em>principal axes at $O$</em>) about which the products of inertia, taken in pairs, vanish.</p>
+<div class="thm-box"><strong>Corollary (Momental Ellipse).</strong> For a plane lamina with moments of inertia $A, B$ about rectangular axes $OX, OY$ in its plane and product of inertia $F$, the equation of the <em>momental ellipse</em> at $O$ is
+\[
+Ax^2 + By^2 - 2Fxy = MK^4.
+\]</div>
+        </section><section id="equi-momental-systems" class="note-subsec">
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Equi-Momental Systems</span><a class="sec-link" href="#equi-momental-systems" aria-label="Link to this section">#</a></h3>
+          <div class="thm-box"><strong>Definition.</strong> Two systems or bodies are said to be <em>equi-momental</em> if the moments and products of inertia of one system about all axes are equal to the corresponding moments and products of inertia of the other system about the same axes.</div>
+<p>For two systems to be equi-momental, the necessary and sufficient conditions are:</p>
+<ol class="note-list"><li>Both systems must have the same total mass;</li><li>The centres of gravity of the two systems must coincide;</li><li>The two systems must have the same principal axes and the same principal moments of inertia at the centre of gravity.</li></ol>
+        </section><section id="condition-for-a-given-line-to-be-a-principal-axis" class="note-sec">
+          <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title">Condition for a Given Line to Be a Principal Axis</span><a class="sec-link" href="#condition-for-a-given-line-to-be-a-principal-axis" aria-label="Link to this section">#</a></h2>
+          <div class="thm-box"><strong>Problem:</strong> Determine whether a given straight line is, at any point of its length, a principal axis of a system, and if so, find the point and the other two principal axes.</div>
+<p>Take the given straight line as the $Z$-axis and any point $O$ on it as the origin. Suppose at some point $O'$ on $OZ$ with $OO' = h$, $O'Z$ is a principal axis, and let $O'X', O'Y'$ be the other two principal axes, with $\theta$ the angle between $OX$ and $O'X'$.</p>
+<figure class="note-fig"><img src="/notes/svg/rigid-dynamics-i-sem-v-cbcs_fig17.svg" alt="Figure 17 in Rigid Dynamics I" width="198" height="188" loading="lazy" decoding="async"></figure><p>If a particle of mass $m$ has coordinates $(x, y, z)$ referred to $OX, OY, OZ$ and $(x', y', z')$ referred to $O'X', O'Y', O'Z$, then
+\[
+x' = x\cos\theta + y\sin\theta, \qquad y' = -x\sin\theta + y\cos\theta, \qquad z' = z - h.
+\]
+For $O'X', O'Y', O'Z$ to be principal axes, all three products of inertia must vanish:
+\[
+\sum m y' z' = 0, \qquad \sum m z' x' = 0, \qquad \sum m x' y' = 0.
+\]
+Let $(\bar{x}, \bar{y})$ be the $x$- and $y$-coordinates of the C.G., so $\sum mx = M\bar{x}$ and $\sum my = M\bar{y}$.</p>
+<ol class="note-list"><li>From $\sum m y' z' = 0$:
+  \[
+  \sum m(-x\sin\theta + y\cos\theta)(z - h) = 0
+  \]
+  \[
+  \implies -\sum mzx\sin\theta + \sum myz\cos\theta + h\sin\theta\sum mx - h\cos\theta\sum my = 0
+  \]
+  $$
+  \implies D\cos\theta - E\sin\theta + Mh(\bar{x}\sin\theta - \bar{y}\cos\theta) = 0. 
+  $$</li><li>From $\sum m z' x' = 0$:
+  \[
+  \sum m(z - h)(x\cos\theta + y\sin\theta) = 0
+  \]
+  $$
+  \implies E\cos\theta + D\sin\theta - Mh(\bar{x}\cos\theta + \bar{y}\sin\theta) = 0. 
+  $$</li><li>From $\sum m x' y' = 0$:
+  \[
+  \sum m(x\cos\theta + y\sin\theta)(-x\sin\theta + y\cos\theta) = 0
+  \]
+  \[
+  \implies -B\sin\theta\cos\theta + A\sin\theta\cos\theta + F(\cos^2\theta - \sin^2\theta) = 0
+  \]
+  $$
+  \implies \frac{1}{2}(A - B)\sin 2\theta + F\cos 2\theta = 0 
+  $$
+  where $A = \sum my^2$, $B = \sum mx^2$ (note: for a 3D body, $A - B = \sum m(y^2+z^2) - \sum m(x^2+z^2) = \sum m(y^2 - x^2)$, so the relation holds in general). From <span class="eqref">(pa3)</span>:
+  $$
+  \tan 2\theta = \frac{2F}{B - A} \implies \theta = \frac{1}{2}\tan^{-1}\!\left(\frac{2F}{B - A}\right). 
+  $$</li></ol>
+<p>From <span class="eqref">(pa1)</span> and <span class="eqref">(pa2)</span>:
+\[
+Mh = \frac{E\sin\theta - D\cos\theta}{\bar{x}\sin\theta - \bar{y}\cos\theta} = \frac{D\sin\theta + E\cos\theta}{\bar{x}\cos\theta + \bar{y}\sin\theta}.
+\]
+Multiplying the first fraction by $\sin\theta$ and the second by $\cos\theta$ and adding (and similarly with $-\cos\theta$ and $\sin\theta$) gives:
+$$
+\frac{E}{\bar{x}} = \frac{D}{\bar{y}} = Mh, 
+$$
+whence
+$$
+h = \frac{D}{M\bar{y}} = \frac{E}{M\bar{x}}. 
+$$</p>
+<ul class="note-list"><li>Equation <span class="eqref">(pa5)</span> gives the condition for $OZ$ to be a principal axis at some point of its length.</li><li>If <span class="eqref">(pa5)</span> is satisfied, <span class="eqref">(pa6)</span> gives the position $O'$ at which $OZ$ is a principal axis, and <span class="eqref">(pa4)</span> gives the directions of the other two principal axes at $O'$.</li></ul>
+<div class="thm-box"><strong>Remark (Line Through the Centre of Gravity).</strong> If a straight line passing through the centre of gravity of a body is a principal axis at any point of its length, then it is a principal axis at <em>all</em> points of its length. Indeed, if the $Z$-axis is a principal axis at $O$, then $D = E = 0$. If the line does not pass through the C.G., then $h = 0$ and there is no other point $O'$. On the other hand, if the line passes through the C.G., then $\bar{x} = \bar{y} = 0$, so $h$ is indeterminate ($0/0$), meaning the $Z$-axis is a principal axis for every value of $h$.</div>
+        </section>
+
+</div>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+</article>
+</div>
+</div><!--/APP--></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="/assets/logo-stacked.svg" alt="VBMath" height="76" style="height:76px;width:auto" class="logo-l"><img src="/assets/logo-stacked-dark.svg" alt="" height="76" style="height:76px;width:auto" class="logo-d"><img src="/assets/logo-stacked-lab.svg" alt="" height="76" style="height:76px;width:auto" class="logo-lab"><p style="margin:12px 0 0;max-width:34ch">An unofficial, student-run archive of the Department of Mathematics, Visva-Bharati, Santiniketan.</p></div>
+      <div><h4>Archive</h4><a href="/papers/" data-r="papers">Papers by semester</a><a href="/search/" data-r="search">Search questions</a><a href="/preview/" data-r="preview">Question Maker</a><a href="/topics/" data-r="topics">Topics &amp; trends</a><a href="/scans/" data-r="scans">Original scans</a></div>
+      <div><h4>Study</h4><a href="/exams/" data-r="exams">Competitive exams</a><a href="/notes/" data-r="notes">Notes</a><a href="/syllabus/" data-r="syllabus">Syllabus</a><a href="/books/" data-r="books">Books</a></div>
+      <div><h4>Project</h4><a href="/contribute/" data-r="contribute">Contribute</a><a href="/about/" data-r="about">About</a><a href="https://github.com/mcodexvb/vbmath" target="_blank" rel="noopener">GitHub</a><a href="https://sites.google.com/view/vbmath" target="_blank" rel="noopener">Earlier site</a></div>
+    </div>
+    <div class="legal">Not affiliated with Visva-Bharati. Question papers belong to the university. Copyright concerns: <span class="mono" style="user-select:all">vbmath2013@gmail.com</span> · Press <span class="kbd">/</span> to search.</div>
+  </div>
+</footer>
+<button class="fab" id="fab" type="button" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5-8 3.5z"/><path d="m4 12 8 3.5 8-3.5"/><path d="m4 16.5 8 3.5 8-3.5"/></svg>Your collection <span class="cnt coll-n">0</span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your collection"></aside>
+<script src="/app.js?v=4.5"></script>
+</body>
+</html>
