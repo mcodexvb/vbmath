@@ -96,7 +96,7 @@ t_{n+1} = -\frac{x^2}{2n(2n-1)}\, t_n ; \quad n \ge 1.
           <h2 class="note-h"><span class="sec-num">4</span> <span class="sec-title">Fortran Character Set and Constants</span><a class="sec-link" href="#fortran-character-set-and-constants" aria-label="Link to this section">#</a></h2>
           <p><span class="src-page" title="Page in the handwritten or printed original">p. 12</span></p>
 <p> <strong>49 characters:</strong></p>
-<ul class="note-list"><li>Alphabets: $\mathrm{A}-\mathrm{Z}$ ($26$)</li><li>Digits: $1-9$ ($10$)<span class="ednote">[Ed.: Should be $0$–$9$ ($10$ digits), not $1$–$9$.]</span></li><li>Special characters: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>(</code>, <code>)</code>, <code>'</code>, <code>,</code>, <code>.</code>, <code>\$</code>, $\not{b}$ (blank space), <code>:</code>, <code>=</code> ($13$)</li></ul>
+<ul class="note-list"><li>Alphabets: $\mathrm{A}-\mathrm{Z}$ ($26$)</li><li>Digits: $0-9$ ($10$)<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has Digits: $1-9$ ($10$)</span></span></li><li>Special characters: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>(</code>, <code>)</code>, <code>'</code>, <code>,</code>, <code>.</code>, <code>\$</code>, $\not{b}$ (blank space), <code>:</code>, <code>=</code> ($13$)</li></ul>
 <p> <strong>Relational symbols (margin note):</strong>
 \[
 \begin{aligned}
@@ -236,15 +236,15 @@ A logical constant can have only one of the two values: True or False and writte
 \begin{aligned}
   \texttt{A + B} &amp;= 2.0 + 3.0 = 5.0 = E_1 \\
   \texttt{C**1.5} &amp;= (4.0)^{3/2} = 8.0 = E_2 \\
-  \texttt{(A+B)*C} &amp;= E_1 * E_2 = 5.0 \times 8.0 = 40.0 = E_3 \text{} \\
+  \texttt{(A+B)*C**1.5} &amp;= E_1 * E_2 = 5.0 \times 8.0 = 40.0 = E_3 \text{} \\
 
   E_3 - D &amp;= 35.0 \\
   35.0 - 6.0 &amp;= 29.0 \\
-  290.6 + 2.0 &amp;= 31.0 \text{} \\
+  29.0 + 2.0 &amp;= 31.0 \text{} \\
   31 / 3.0 &amp;= 10.33 \\
   10.33 + 4.0 &amp;= 14.333\text{--}
 \end{aligned}
-\] <span class="ednote ednote-block">[Ed.: Handwritten label writes <code>(A+B)*C</code> instead of <code>(A+B)*C**1.5</code>.]</span> <span class="ednote ednote-block">[Ed.: Handwritten typo <code>290.6</code>; intended <code>29.0 + 2.0 = 31.0</code>.]</span></p>
+\] <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has label <code>(A+B)*C</code></span></span> <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $290.6+2.0=31.0$</span></span></p>
 <p> 
  <strong>Exercise.</strong> Write assignment statement to find the average of $3$ real numbers <code>A = 52.0, B = 10.0, C = 7.0</code> as an integer and also rounded to the nearest integer.</p>
 <p> <strong>Solution.</strong></p>
@@ -254,8 +254,8 @@ C = 7.0
 INTEGER AVG
 AVG = (A+B+C)/3
 INTEGER BVG
-BVG = AVG + 0.5</code></pre>
-<p> <span class="ednote">[Ed.: Because <code>AVG</code> is declared <code>INTEGER</code>, the expression <code>(A+B+C)/3</code> is truncated to <code>23</code> before <code>AVG + 0.5</code> is evaluated, so <code>BVG</code> will always equal <code>AVG</code> instead of rounding. Proper rounding requires <code>BVG = (A+B+C)/3.0 + 0.5</code> (or storing the average in a <code>REAL</code> variable first).]</span></p>
+BVG = (A+B+C)/3.0 + 0.5</code></pre>
+<p> <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>BVG = AVG + 0.5</code> with integer AVG</span></span></p>
         </section><section id="logical-operators-and-expressions" class="note-sec">
           <h2 class="note-h"><span class="sec-num">7</span> <span class="sec-title">Logical Operators and Expressions</span><a class="sec-link" href="#logical-operators-and-expressions" aria-label="Link to this section">#</a></h2>
           
@@ -290,12 +290,12 @@ when</p>
   \[
   \begin{aligned}
     &amp;\texttt{.NOT. A .AND. B .OR. A .AND. .NOT. B} \\
-    &amp;= F \;\texttt{.AND.}\; T \;\texttt{.OR.}\; A \;\texttt{.AND.}\; F \\
+    &amp;= F \;\texttt{.AND.}\; T \;\texttt{.OR.}\; T \;\texttt{.AND.}\; F \\
     &amp;= F \;\texttt{.OR.}\; T \;\texttt{.AND.}\; F \\
     &amp;= F \;\texttt{.OR.}\; F = F
   \end{aligned}
   \]
-  <span class="ednote">[Ed.: Original leaves <code>A</code> unsubstituted on the second line; substituting $A=T$ gives $F \;\texttt{.AND.}\; T \;\texttt{.OR.}\; T \;\texttt{.AND.}\; F$.]</span>
+  <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $A$ left unsubstituted</span></span>
 <span class="src-page" title="Page in the handwritten or printed original">p. 23</span></li><li><strong>(ii)</strong> $A = T$, $B = F$:
   \[
   \begin{aligned}

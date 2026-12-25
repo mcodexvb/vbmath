@@ -24,11 +24,11 @@ K = 3
 K = 4
 I = 60
 A = 11.0
-K = 5.0
+K = 5
 A = 10.0
 B = 10 + 5
   = 15.0</code></pre>
-<p><span class="ednote">[Ed.: In the trace, <code>K = 5.0</code> is written with a decimal point, though <code>K</code> is implicitly an <code>INTEGER</code> variable (<code>K = 5</code>). <code>A</code> and <code>B</code> are implicitly <code>REAL</code>. In the execution order: $(K=1)\to 30\to 40\to 50$; $(K=2)\to 30\to 40\to 50$; $(K=3)\to 40\to 50$; $(K=4)\to 20\to 30\to 40\to 60$. The final values are $A = 10.0$, $K = 5$, and $B = 15.0$.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>K = 5.0</code></span></span></p>
 <p><span class="src-page" title="Page in the handwritten or printed original">p. 2</span></p>
         </section><section id="textbf-ex" class="note-sec">
           <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title"><strong>Ex</strong></span><a class="sec-link" href="#textbf-ex" aria-label="Link to this section">#</a></h2>
@@ -54,25 +54,24 @@ B = 10 + 5
 J = 1
 MAT(1,1) = 0
 J = 2
-MAT(1,2) = 0
+MAT(1,2) = 1
 J = 3
-MAT(1,3) = 0
+MAT(1,3) = 1
 I = 2
 J = 1
-MAT(2,1) = 0
+MAT(2,1) = 1
 J = 2
 MAT(2,2) = 0
 J = 3
-MAT(2,3) = 0
+MAT(2,3) = 1
 I = 3
 J = 1
-MAT(3,1) = 0
+MAT(3,1) = 1
 J = 2
-MAT(3,2) = 0
+MAT(3,2) = 1
 J = 3
 MAT(3,3) = 0.</code></pre>
-<p><span class="ednote">[Ed.: Between <code>J = 2</code> and <code>MAT(1,2) = 0</code>, there is a crossed-out draft reading <code>MAT(1,3) = 0</code>. More importantly, the handwritten answer erroneously sets <em>all</em> entries of <code>MAT</code> to <code>0</code>. According to the <code>ELSE</code> branch, off-diagonal elements (<code>I .NE. J</code>) should be <code>1</code>:
-$\text{MAT} = \begin{bmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix}$.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has all off-diagonal <code>MAT(I,J) = 0</code></span></span></p>
 <p><em>[Below the answer, a false start reading “<code>MAT</code></em>” (crossed out) and “\texttt{DO” appears before part (ii).]</p>
         </section><section id="ii" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">2.2</span> <span class="sec-title">(ii)</span><a class="sec-link" href="#ii" aria-label="Link to this section">#</a></h3>
@@ -95,7 +94,7 @@ MAT(1,1) = 0
 J = 2
 MAT(1,2) = -1
 J = 3
-MA(1,3) = -1
+MAT(1,3) = -1
 I = 2
 J = 1
 MAT(2,1) = 1
@@ -104,19 +103,18 @@ MAT(2,3) = -1
 MAT(3,1) = 1
 MAT(3,2) = 1
 MAT(3,3) = 0</code></pre>
-<p><span class="ednote">[Ed.: Minor typo in the handwritten output: <code>MA(1,3) = -1</code> omits the letter <code>T</code> in <code>MAT</code>. The resulting matrix values are correct:
-$\text{MAT} = \begin{bmatrix} 0 &amp; -1 &amp; -1 \\ 1 &amp; 0 &amp; -1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix}$.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>MA(1,3) = -1</code></span></span></p>
 <p><span class="src-page" title="Page in the handwritten or printed original">p. 5</span></p>
         </section><section id="iii" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">2.3</span> <span class="sec-title">(iii)</span><a class="sec-link" href="#iii" aria-label="Link to this section">#</a></h3>
           <pre class="code-block"><code>      DO 20 I = 1, 3
       DO 30 J = 1, 3
 30    MAT(I, J) = 0
-      DO 10 J = I + 1, J
+      DO 10 J = I + 1, 3
           MAT(I, J) = 2
 10    CONTINUE
 20    CONTINUE.</code></pre>
-<p><span class="ednote">[Ed.: Handwritten slip in the third <code>DO</code> statement: the upper limit is written as <code>J</code> (<code>DO 10 J = I + 1, J</code>) instead of <code>3</code> (<code>DO 10 J = I + 1, 3</code>). In valid Fortran, the loop control variable <code>J</code> should not be its own bound; the author's final answer on the right matches <code>DO 10 J = I + 1, 3</code>.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>DO 10 J = I + 1, J</code></span></span></p>
 <p><strong><u>RUN</u></strong> <em>[two crossed-out scratch traces on the left/center]</em>:</p>
 <pre class="code-block"><code>[Crossed-out scratch trace 1:]
 I = 1
@@ -164,14 +162,14 @@ $\text{MAT} = \begin{bmatrix} 0 &amp; 2 &amp; 2 \\ 0 &amp; 0 &amp; 2 \\ 0 &amp; 
 NUM(5) = 5 ; NUM(6) = 6
 MAT(1,1) = NUM(1) + NUM(1) = 2
 MAT(1,2) = NUM(1) + NUM(2) = 1 + 2 = 3
-MAT(1,3) = NUM(1) + NUM(2) = 1 + 3 = 4
+MAT(1,3) = NUM(1) + NUM(3) = 1 + 3 = 4
 MAT(2,1) = NUM(2) + NUM(1) = 2 + 1 = 3
 MAT(2,2) = NUM(2) + NUM(2) = 2 + 2 = 4
 MAT(2,3) = NUM(2) + NUM(3) = 2 + 3 = 5
 MAT(3,1) = NUM(3) + NUM(1) = 3 + 1 = 4
 MAT(3,2) = NUM(3) + NUM(2) = 5
 MAT(3,3) = NUM(3) + NUM(3) = 6</code></pre>
-<p><span class="ednote">[Ed.: For <code>MAT(1,3)</code>, the handwritten intermediate expression writes <code>NUM(1) + NUM(2)</code> instead of <code>NUM(1) + NUM(3)</code>, although the numeric evaluation <code>1 + 3 = 4</code> is correct. In <code>MAT(3,1)</code>, a crossed-out <code>MA</code> appears before <code>NUM(3)</code>.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>MAT(1,3) = NUM(1) + NUM(2)</code></span></span></p>
         </section><section id="v" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">2.5</span> <span class="sec-title">(v)</span><a class="sec-link" href="#v" aria-label="Link to this section">#</a></h3>
           <pre class="code-block"><code>      READ *, NUM, (MAT(1, J), J = 1, 3)
@@ -261,16 +259,17 @@ for $x = -1.0$ to $4.0$ in steps of $0.5$ &amp; $y = -5.0$ to $5.0$ in steps of 
         </section><section id="write-a-program-to-arrange-a-sequence-of-n-real-numbers-nle100-in-ascending-order" class="note-sec">
           <h2 class="note-h"><span class="sec-num">6</span> <span class="sec-title"># WRITE a program to arrange a sequence of $n$ real numbers ($n \le 100$) in ascending order.</span><a class="sec-link" href="#write-a-program-to-arrange-a-sequence-of-n-real-numbers-nle100-in-ascending-order" aria-label="Link to this section">#</a></h2>
           <p>  $\Rightarrow$</p>
-<pre class="code-block"><code>      READ (*, *) N, (A(I), I = 1, N)
+<pre class="code-block"><code>      DIMENSION A(100)
+      READ (*, *) N, (A(I), I = 1, N)
       DO 10 I = 1, N
       DO 10 J = I + 1, N
-          IF (A(I) .LT. A(J)) THEN
+          IF (A(I) .GT. A(J)) THEN
               TEMP = A(I)
               A(I) = A(J)
               A(J) = TEMP
           ENDIF
 10    CONTINUE</code></pre>
-<p><span class="ednote">[Ed.: Two significant slips in the original notes: (1) The comparison <code>IF (A(I) .LT. A(J)) THEN</code> swaps whenever $A(I) &lt; A(J)$, which sorts the sequence in <strong>descending</strong> order, not ascending order. For ascending order, use <code>IF (A(I) .GT. A(J)) THEN</code>. (2) An array declaration <code>DIMENSION A(100)</code> (or <code>REAL A(100)</code>) is missing before <code>READ</code>.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>IF (A(I) .LT. A(J))</code> (sorts descending); no <code>DIMENSION A(100)</code></span></span></p>
 <p><span class="src-page" title="Page in the handwritten or printed original">p. 11</span></p>
 <pre class="code-block"><code>      WRITE (*, *) (A(I), I = 1, N)
       STOP

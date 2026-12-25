@@ -3,7 +3,7 @@
           <p><strong>Computer Programming / Fortran (IV)</strong><br>
    B.Sc. Sem-VI (CBCS), Visva-Bharati University<br>
   <em>Faithful 1-to-1 transcription of handwritten class notes (8 pages)</em></p>
-<pre class="code-block"><code>      PROGRAM. FIXED
+<pre class="code-block"><code>      PROGRAM FIXED
       OPEN (4, FILE = 'FIXED.OUT')
       G(X) = EXP(-X)
       XOLD = 0.5
@@ -19,7 +19,7 @@
 40    FORMAT (1X, 'THE ROOT IS', 1X, F7.4)
       STOP
       END</code></pre>
-<p><span class="ednote">[Ed.: In the original notes, <code>PROGRAM. FIXED</code> has an extraneous period after <code>PROGRAM</code> (should be <code>PROGRAM FIXED</code>). In <code>G(X) = EXP(-X)</code>, there is a stray dot after <code>X</code> inside the left-hand parentheses and <code>-X</code> is written over a small smudge. A stray ink dot also appears before <code>OPEN</code>.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>PROGRAM. FIXED</code></span></span></p>
 <p> 
  <strong>Handwritten Margin Annotations (Page 1):</strong></p>
 <figure class="note-fig"><img src="/notes/svg/fortran-iv-sem-vi-cbcs_fig1.svg" alt="Figure 1 in Fortran IV" width="435" height="235" loading="lazy" decoding="async"></figure><p><span class="ednote">[Ed.: In the original note on <code>F7.4</code>, the arrow for <em>Total 7 (including sign)</em> points to the <code>7</code> and the arrow for <em>After decimal point</em> points to the <code>4</code>; both refer to the field width and fractional digits of <code>F7.4</code>.]</span></p>
@@ -32,7 +32,7 @@
 by N–R method correct to 6-decimal places taking $2$ as <u>initial approximation</u>.</p>
 <p> 
   $\Rightarrow$</p>
-<pre class="code-block"><code>      PROGRAM NEWTON-RAPHSON
+<pre class="code-block"><code>      PROGRAM NEWTON_RAPHSON
       F(X) = X**3 - 17
       DF(X) = 3*X**2
       OPEN(3, FILE='RAPH.OUT')
@@ -49,7 +49,7 @@ by N–R method correct to 6-decimal places taking $2$ as <u>initial approximati
 40    FORMAT(2X, 'the root is', 1X, F9.6)
       STOP
       END</code></pre>
-<p><span class="ednote">[Ed.: Page break occurs between statement <code>10 FORMAT(I2, 3X, F9.6)</code> (bottom of Page 2) and <code>IF (ABS(XNEW-XOLD).LE.0.5E-06) GO TO 30</code> (top of Page 3). In standard Fortran, hyphens are not allowed in program names; <code>NEWTON-RAPHSON</code> should be written e.g. <code>NEWTON_RAPHSON</code> or <code>NEWTONRAPHSON</code>. Also, <code>F(XOLD)</code> on line 20 has a small scratched-out mark before <code>XOLD</code>.]</span></p>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>PROGRAM NEWTON-RAPHSON</code></span></span></p>
         </section><section id="pages-3-4-bisection-method" class="note-sec">
           <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Pages 3–4: Bisection Method</span><a class="sec-link" href="#pages-3-4-bisection-method" aria-label="Link to this section">#</a></h2>
           <p> <strong>(Q)</strong> WRITE a fortran program to find one root of
@@ -65,7 +65,7 @@ which lies between $0$ &amp; $1$ by the method of bisection correct to 7-decimal
       X1 = 1
       N = 1
       WRITE (*,40)
-40    FORMAT ('Iteration NUMBE', 6X, 'Root')
+40    FORMAT ('Iteration NUMBER', 6X, 'Root')
 10    X2 = (X0+X1)/2
       WRITE (*,30) N, X2
 30    FORMAT(3X, I2, 15X, F10.7)
@@ -83,8 +83,8 @@ which lies between $0$ &amp; $1$ by the method of bisection correct to 7-decimal
       GO TO 10
       ENDIF
       STOP
-      END.</code></pre>
-<p><span class="ednote">[Ed.: Page break occurs between <code>WRITE (*,30) N, X2</code> (bottom of Page 3) and <code>30 FORMAT(3X, I2, 15X, F10.7)</code> (top of Page 4). Several minor slips appear in the original notes: (1) on line 40, crossed-out words precede <code>FORMAT</code> and <code>'Iteration NUMBE'</code> is missing the final <code>R</code> (<code>NUMBER</code>); (2) <code>X0 = 0</code> and <code>X1 = 1</code> use integer literals (implicit conversion to real occurs, though <code>0.0</code> and <code>1.0</code> are clearer); (3) <code>WRITE (*,*) 'FINAL ROOT is=', X2</code> has a slightly curved opening quote resembling <code>(</code>; (4) a small crossed-out character precedes the final <code>ENDIF</code>; (5) <code>END.</code> has an extraneous trailing period (should be <code>END</code>). Note also that the stopping test <code>ABS(X2-X1).LE.0.5E-07</code> equals half the bracket width $|X_1-X_0|/2$ at each bisection step.]</span></p>
+      END</code></pre>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>'Iteration NUMBE'</code>, <code>END.</code></span></span></p>
 <p> 
  <strong>Handwritten Interval Diagrams (Page 4, right margin beside <code>GO TO 10</code></strong> / \texttt{ELSE):</p>
 <figure class="note-fig"><img src="/notes/svg/fortran-iv-sem-vi-cbcs_fig2.svg" alt="Figure 2 in Fortran IV" width="172" height="86" loading="lazy" decoding="async"></figure></section><section id="page-5-regula-falsi-method" class="note-sec">
@@ -102,20 +102,22 @@ which lies between $0$ &amp; $1$ by the method of bisection correct to 7-decimal
       WRITE (*,30) N, X2
 30    FORMAT (I2, 2X, F9.6)
       IF (ABS(X2-X1).LT.0.5E-06) THEN
-      WRITE (*,40)
+      WRITE (*,40) X2
 40    FORMAT(1X, 'FINAL ROOT IS =', F9.6)
       GO TO 50
       ENDIF
       IF (G(X0)*G(X2).LT.0.0) THEN
-      X2 = X1
+      X1 = X2
       N = N+1
       GO TO 10
       ELSE
       X0 = X2
       N = N+1
       GO TO 10
-      ENDIF</code></pre>
-<p><span class="ednote">[Ed.: Multiple slips appear in the handwritten Page 5 listing: (1) a short crossed-out mark precedes <code>1.0</code> in <code>X1 = 1.0</code>; (2) <code>WRITE (*,40)</code> omits the output variable <code>X2</code> (should be <code>WRITE (*,40) X2</code>); (3) in line 40, the format descriptor is written slightly ambiguously like <code>F09.6</code> (intended <code>F9.6</code>); (4) <code>GO TO 50</code> jumps to a missing label <code>50</code>, and <code>STOP</code> / <code>END</code> are omitted at the end of the page (intended <code>50 STOP</code> and <code>END</code>); (5) inside <code>IF (G(X0)*G(X2).LT.0.0) THEN</code>, the assignment is written backwards as <code>X2 = X1</code> (should be <code>X1 = X2</code>). Furthermore, checking <code>ABS(X2-X1).LT.0.5E-06</code> may fail to terminate in Regula–Falsi if $X_1$ happens to remain the fixed endpoint; comparing successive iterates $|X_2 - X_{\mathrm{old}}|$ or $|G(X_2)|$ is standard.]</span></p>
+      ENDIF
+50    STOP
+      END</code></pre>
+<p><span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has <code>WRITE (*,40)</code> without <code>X2</code>; <code>X2 = X1</code>; label 50, STOP, END missing</span></span></p>
         </section><section id="page-6-trapezoidal-rule" class="note-sec">
           <h2 class="note-h"><span class="sec-num">5</span> <span class="sec-title">Page 6: Trapezoidal Rule</span><a class="sec-link" href="#page-6-trapezoidal-rule" aria-label="Link to this section">#</a></h2>
           <p> <strong>#</strong> write a fortran program to evaluate

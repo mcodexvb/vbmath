@@ -80,7 +80,7 @@ window.MathJax = {
 <header class="note-head">
 <div class="eyebrow">B.Sc. CBCS · Semester V · Real analysis</div>
 <h1>Fourier Series</h1>
-<p class="note-meta">3 sections · about 18 min read</p>
+<p class="note-meta">3 sections · about 17 min read</p>
 <div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1GTtZeM95awwNsZd1-8ozMMTUJxJ8EJMv/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
 <div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=5#nep.mjma12">MJMA12 · Analysis V (Construction of R, Fourier Series, Set Theory, Lebesgue Measure)</a></div></div>
 </header>
@@ -126,10 +126,10 @@ $$\begin{aligned}
   \implies \int_{-\pi}^{\pi} f(x)\,dx
   &amp;= \frac{1}{2}(2\pi)a_0 + \sum_{n=1}^{\infty} \left(\int_{-\pi}^{\pi} (a_n \cos nx + b_n \sin nx)\,dx\right) \\
   \implies \int_{-\pi}^{\pi} f(x)\,dx
-  &amp;= \pi a_0 \qquad \left[\,\int_{-\pi}^{\pi} \sin nx = 0 \;\text{\&amp;}\; \int_{-\pi}^{\pi} \cos nx = 0\,\right] \\
+  &amp;= \pi a_0 \qquad \left[\,\int_{-\pi}^{\pi} \sin nx\,dx = 0 \;\text{\&amp;}\; \int_{-\pi}^{\pi} \cos nx\,dx = 0\,\right] \\
   \therefore\; a_0 &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\,dx.
 \end{aligned}$$
-<span class="ednote">[Ed.: Original omits $dx$ in the bracketed integrals; both vanish for $n \ge 1$.]</span>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $dx$ missing in $\int_{-\pi}^{\pi}\sin nx$, $\int_{-\pi}^{\pi}\cos nx$</span></span>
 
 Multiplying <span class="eqref">(trig)</span> by $\cos rx$, we get
 \[
@@ -159,10 +159,10 @@ $$\begin{aligned}
   \implies \int_{-\pi}^{\pi} f(x)\sin rx\,dx
   &amp;= \sum_{n=1}^{\infty}\left[\int_{-\pi}^{\pi} a_n \cos nx \sin rx\,dx + \int_{-\pi}^{\pi} b_n \sin nx \sin rx\,dx\right] \\
   \implies \int_{-\pi}^{\pi} f(x)\sin rx\,dx
-  &amp;= b_n \pi \\
+  &amp;= b_r \pi \\
   \therefore\; b_r &amp;= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin rx\,dx.
 \end{aligned}$$
-<span class="ednote">[Ed.: Minor index slip in original notes: should be $b_r \pi$ (the $n=r$ term survives), matching the next line.]</span>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $b_n\pi$</span></span>
 Hence the trigonometric series is Fourier series of $f$. <span class="qed">□</span></div><ol class="note-list custom-list"><li><strong>(i)</strong> $\displaystyle\int_{-\pi}^{\pi} \sin px \cos qx\,dx = 0$</li><li><strong>(ii)</strong> $\displaystyle\int_{-\pi}^{\pi} \sin px \sin qx\,dx = \begin{cases} 0 \;; &amp; p \neq q \\ \pi \;; &amp; p = q \end{cases}$<span class="ednote">[Ed.: In (ii) and (iii), $p, q$ are assumed to be positive integers. For $p = q = 0$, $\int_{-\pi}^{\pi} \sin^2 0\,dx = 0$ and $\int_{-\pi}^{\pi} \cos^2 0\,dx = 2\pi$.]</span></li><li><strong>(iii)</strong> $\displaystyle\int_{-\pi}^{\pi} \cos px \cos qx\,dx = \begin{cases} 0 \;; &amp; p \neq q \\ \pi \;; &amp; p = q \end{cases}$</li></ol>
 <p><span class="src-page" title="Page in the handwritten or printed original">p. 4</span></p>
 <div class="thm-box"><strong>Example.</strong> Find Fourier series of $f(x) = x^2$ in $[0, 2\pi]$ and $f(x + 2\pi) = f(x)\;\forall x$.
@@ -250,12 +250,12 @@ So, integrating $S_n^2$, we get
 \]
 Now, $\displaystyle\int_{-\pi}^{\pi} (f - S_n)^2\,dx \ge 0$
 $$\begin{aligned}
-  \implies &amp;\int_{-\pi}^{\pi} [f(x)]^2 - 2\int_{-\pi}^{\pi} fS_n\,dx + \int_{-\pi}^{\pi} S_n^2\,dx \ge 0 ^{\text{\textcolor{red!70!black}{[*]}}} \\
-  \implies &amp;\int_{-\pi}^{\pi} [f(x)]^2 \ge 2\left[\frac{\pi a_0^2}{2} + \sum_{r=1}^{n} \pi(a_r^2 + b_r^2)\right] - \left[\frac{\pi a_0^2}{2} + \pi\sum_{r=1}^{n}(a_r^2 + b_r^2)\right] \\
+  \implies &amp;\int_{-\pi}^{\pi} [f(x)]^2\,dx - 2\int_{-\pi}^{\pi} fS_n\,dx + \int_{-\pi}^{\pi} S_n^2\,dx \ge 0 \\
+  \implies &amp;\int_{-\pi}^{\pi} [f(x)]^2\,dx \ge 2\left[\frac{\pi a_0^2}{2} + \sum_{r=1}^{n} \pi(a_r^2 + b_r^2)\right] - \left[\frac{\pi a_0^2}{2} + \pi\sum_{r=1}^{n}(a_r^2 + b_r^2)\right] \\
            &amp;\phantom{\int_{-\pi}^{\pi} [f(x)]^2} = \frac{\pi a_0^2}{2} + \pi\sum_{r=1}^{n}(a_r^2 + b_r^2) \\
   \implies &amp;\frac{1}{2}a_0^2 + \sum_{r=1}^{n}(a_r^2 + b_r^2) \le \frac{1}{\pi}\int_{-\pi}^{\pi} [f(x)]^2\,dx.
 \end{aligned}$$
-<span class="ednote">[Ed.: <sup>*</sup>Original omits $dx$ on the first integral $\int_{-\pi}^{\pi}[f(x)]^2\,dx$.]</span>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $dx$ missing in $\int_{-\pi}^{\pi}[f(x)]^2$</span></span>
 Since this is true for all $n \in \mathbb{N}$, then we have
 \[
   \frac{1}{2}a_0^2 + \sum_{r=1}^{\infty}(a_r^2 + b_r^2) \le \frac{1}{\pi}\int_{-\pi}^{\pi} [f(x)]^2\,dx. 
@@ -266,7 +266,7 @@ Since this is true for all $n \in \mathbb{N}$, then we have
   \sum_{n=1}^{\infty}(a_n^2 + b_n^2), \quad \sum_{n=1}^{\infty} a_n^2, \quad \sum_{n=1}^{\infty} b_n^2
 \]
 all are convergent.</div>
-<div class="thm-box"><strong>Note.</strong> Also $\displaystyle\sum_{n=1}^{\infty} a_n$, $\displaystyle\sum_{n=1}^{\infty} b_n$ are convergent.<span class="ednote">[Ed.: Mathematical slip in the original notes: convergence of $\sum a_n^2$ and $\sum b_n^2$ does <em>not</em> imply convergence of $\sum a_n$ or $\sum b_n$ (for example, $a_n = 1/n$). Rather, since $\sum a_n^2$ and $\sum b_n^2$ converge, their $n$-th terms tend to $0$, giving $a_n^2 \to 0, b_n^2 \to 0 \implies a_n \to 0, b_n \to 0$ as $n \to \infty$ (assuming $f^2$ is integrable).]</span>
+<div class="thm-box"><strong>Note.</strong> Also $a_n^2 \to 0$, $b_n^2 \to 0$ as $n \to \infty$ (the $n$-th terms of convergent series).<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has “$\sum a_n$, $\sum b_n$ are convergent”</span></span>
 \[
   \therefore\; a_n \to 0, \quad b_n \to 0 \quad \text{as } n \to \infty.
 \]</div>
@@ -295,11 +295,11 @@ all are convergent.</div>
 \]
 Now,
 $$\begin{aligned}
-  \int_{\pi}^{\alpha+2\pi} \,dx
+  \int_{\pi}^{\alpha+2\pi} f(x)\,dx
   &amp;= \int_{-\pi}^{\alpha} f(x)\,dx \qquad [\,\text{By (i)}\,] \\
   &amp;= -\int_{\alpha}^{-\pi} f(x)\,dx.
 \end{aligned}$$
-<span class="ednote">[Ed.: Original omits $f(x)$ in $\int_{\pi}^{\alpha+2\pi} f(x)\,dx$.]</span>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $\int_{\pi}^{\alpha+2\pi} dx$ without $f(x)$</span></span>
 \[
   \therefore\; \int_{\alpha}^{\alpha+2\pi} f(x)\,dx = \int_{-\pi}^{\pi} f(x)\,dx.
 \]
@@ -322,15 +322,15 @@ $$\begin{aligned}
 <p><span class="src-page" title="Page in the handwritten or printed original">p. 10</span></p>
 <div class="proof-box"><span class="proof-lbl">Proof.</span> Clearly, $\left(\dfrac{1}{\sin x} - \dfrac{1}{x}\right)$ is continuous in $[0, a]$ (Assuming it be zero at zero).
 $$\begin{aligned}
-  &amp;\lim_{n\to\infty} \int_{-\pi}^{\pi} f(x)\left(\frac{1}{\sin x} - \frac{1}{x}\right)\sin nx\,dx = 0 \\
-  \implies &amp;\lim_{n\to\infty} \int_{-\pi}^{\pi} \frac{f(x)\sin nx}{\sin x}\,dx = \lim_{n\to\infty} \int_{-\pi}^{\pi} f(x)\frac{\sin nx}{x}\,dx. 
+  &amp;\lim_{n\to\infty} \int_{0}^{a} f(x)\left(\frac{1}{\sin x} - \frac{1}{x}\right)\sin nx\,dx = 0 \\
+  \implies &amp;\lim_{n\to\infty} \int_{0}^{a} \frac{f(x)\sin nx}{\sin x}\,dx = \lim_{n\to\infty} \int_{0}^{a} f(x)\frac{\sin nx}{x}\,dx. 
 \end{aligned}$$
-<span class="ednote">[Ed.: The limits of integration here and in the next line should be $\int_{0}^{a}$ to match the statement (and this invokes the Riemann–Lebesgue theorem proved immediately below). The same result is restated and proved cleanly on pages 11–12.]</span> <span class="qed">□</span></div>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has limits $\int_{-\pi}^{\pi}$ in place of $\int_0^a$</span></span> <span class="qed">□</span></div>
 <div class="thm-box"><strong>Theorem.</strong> If $f$ is integrable on $[a, b]$, then
 \[
-  \lim_{n\to\infty} \int_{a}^{b} f(x)\cos nx = 0 \quad\text{\&amp;}\quad \lim_{n\to\infty} \int_{a}^{b} f(x)\sin nx = 0.
+  \lim_{n\to\infty} \int_{a}^{b} f(x)\cos nx\,dx = 0 \quad\text{\&amp;}\quad \lim_{n\to\infty} \int_{a}^{b} f(x)\sin nx\,dx = 0.
 \]
-<span class="ednote">[Ed.: Original omits $dx$ in both integrals.]</span></div>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $dx$ missing in both integrals</span></span></div>
 <div class="proof-box"><span class="proof-lbl">Proof.</span> Suppose $[a, b] \subset [n\pi, (n+2)\pi]$ for some $n \in \mathbb{N}$.<span class="ednote">[Ed.: Notation clash in original notes: $n$ is used both as the fixed integer defining the interval $[n\pi,(n+2)\pi]$ and as the limit variable $n \to \infty$ (also $n \in \mathbb{Z}$ is needed if $a &lt; 0$). Using $k$ for the interval index avoids ambiguity.]</span>
 
 Define $f(x) = 0$ if $x \in [n\pi, (n+2)\pi] - [a, b]$.
@@ -570,7 +570,7 @@ $$\begin{aligned}
       &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} -dx + \int_{0}^{\pi} dx\right] \\
       &amp;= \frac{1}{\pi}\bigl[(-\pi - 0) + (\pi - 0)\bigr] = 0.
 \end{aligned}$$
-<span class="ednote">[Ed.: Minor notation slip in intermediate evaluation: $\int_{-\pi}^{0}(-dx) = [-x]_{-\pi}^{0} = 0 - \pi = -\pi$, giving the same result $0$.]</span>
+
 $$\begin{aligned}
   a_n &amp;= \frac{1}{\pi}\left[\int_{-\pi}^{0} -\cos nx\,dx + \int_{0}^{\pi} \cos nx\,dx\right] \\
       &amp;= \frac{1}{\pi}\left[\left(\frac{\sin nx}{n}\right)_{0}^{-\pi} + \left(\frac{\sin nx}{n}\right)_{0}^{\pi}\right] \\

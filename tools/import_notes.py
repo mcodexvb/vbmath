@@ -130,6 +130,58 @@ def tidy_html(body):
     html = re.sub(r'<p>\s*</p>', '', html)
     return html
 
+BOX = re.compile(r'<span class="(ednote(?: ednote-block)?|ed-fix)"[^>]*>')
+def box_spans(s):
+    out = []
+    for m in BOX.finditer(s):
+        i, d = m.end(), 1
+        while d and i < len(s):
+            o, c = s.find('<span', i), s.find('</span>', i)
+            if c == -1: i = len(s); break
+            if o != -1 and o < c: d += 1; i = o + 5
+            else: d -= 1; i = c + 7
+        out.append((m.start(), i))
+    return out
+
+def marker(was):
+    return (f'<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span>'
+            f'<span class="corr-was">The original has {was.strip()}</span></span>')
+
+def apply_corrections(body, items, stats):
+    """Checked slip corrections (tools/notes_corrections.json): put the corrected value in the text and
+    turn the transcription box into a small 'corrected' marker that shows what the original had."""
+    news, todo = [], []
+    for it in items:          # every edit is located in the uncorrected text, then applied from the end
+        for e in it.get('edits', []):
+            if body.count(e['find']) != 1:
+                stats['edit_failed'] += 1; continue
+            rep = e['replace']
+            if it['id'] == 'new' and '{{CORR}}' in rep:
+                news.append(it.get('was', '')); rep = rep.replace('{{CORR}}', '{{CORR%d}}' % (len(news) - 1))
+            todo.append((body.find(e['find']), len(e['find']), rep))
+    todo.sort(reverse=True); last = len(body) + 1
+    for a, n, rep in todo:
+        if a + n > last: stats['edit_overlap'] += 1; continue
+        body = body[:a] + rep + body[a + n:]; last = a; stats['edits'] += 1
+    spans = box_spans(body)
+    by_n = {int(it['id'].rsplit('#', 1)[1]): it for it in items if it['id'] != 'new'}
+    for n in sorted(by_n, reverse=True):
+        if n >= len(spans): stats['box_missing'] += 1; continue
+        it, (a, b) = by_n[n], spans[n]
+        v = it.get('verdict')
+        if v in ('fixed', 'fixed_already'):
+            end = b
+            # a box that holds only a label ("Clerical Note (p. 6):") has its text after it
+            if re.search(r'Note[^<]*\):\s*</span>\s*</span>$', body[a:b]):
+                m = re.search(r'</(?:p|div|li|td)>', body[b:b + 1500])
+                if m: end = b + m.start()
+            body = body[:a] + marker(it.get('was', '')) + body[end:]; stats['markers'] += 1
+        elif v == 'box_wrong' and it.get('remove_box'):
+            body = body[:a] + body[b:]; stats['removed'] += 1
+    for k, was in enumerate(news):
+        body = body.replace('{{CORR%d}}' % k, marker(was), 1); stats['new'] += 1
+    return body
+
 def plain(s):
     s = re.sub(r'<[^>]+>', ' ', s)
     s = re.sub(r'\\[a-zA-Z]+', ' ', s)
@@ -194,12 +246,15 @@ def main():
     stats = dict(refs_ok=0, refs_missing=0, unknown=collections.Counter(), envs=collections.Counter())
     records, svgs, docs, doc_note = [], set(), [], []
     MAC = json.load(open(os.path.join(ROOT, 'tools/notes_macros.json'), encoding='utf-8'))
+    CORR = json.load(open(os.path.join(ROOT, 'tools/notes_corrections.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'tools/notes_corrections.json')) else {}
+    cst = collections.Counter()
     for rec in notes_idx:
         meta = meta_for(rec)
         page = open(os.path.join(SRC, 'notes', rec['slug'], 'index.html'), encoding='utf-8').read()
         table = dict(MAC['global']); table.update(MAC['notes'].get(rec['slug'], {}))
         body = clean_body(extract_body(page), rec['slug'], stats, table)
         body = tidy_html(restructure(body, rec['slug'], meta['title']))
+        if rec['slug'] in CORR: body = apply_corrections(body, CORR[rec['slug']], cst)
         svgs.update(re.findall(r'src="/notes/svg/([^"]+)"', body))
         secs = sections_of(body)
         open(os.path.join(out_dir, rec['slug'] + '.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
@@ -285,6 +340,7 @@ def main():
     print(f'{len(records)} notes, {len(svgs)} figures, {len(units)} syllabus units')
     print(f'topics {total}: strong {linked_strong}, related {linked_rel}, none {total - linked_strong - linked_rel}')
     print('refs ok', stats['refs_ok'], 'missing', stats['refs_missing'], 'lost formulas', stats.get('lost'))
+    print('corrections', dict(cst))
     print('unknown macros', stats['unknown'].most_common(40))
     print('envs', stats['envs'].most_common(40))
 

@@ -154,10 +154,10 @@ $$\begin{aligned}
 &amp;= -\frac{1}{2}\sin 2\alpha \bigl[(X - m_x)^2 - (Y - m_y)^2\bigr] + (X - m_x)(Y - m_y)\cos 2\alpha.
 \end{aligned}$$
 $$\begin{aligned}
-\implies \rho(U,V) &amp;= E\{(U - m_u)(V - m_v)\} \\
+\implies \operatorname{Cov}(U,V) &amp;= E\{(U - m_u)(V - m_v)\} \\
 &amp;= -\frac{1}{2}\sin 2\alpha \bigl[\sigma_x^2 - \sigma_y^2\bigr] + \rho(X,Y)\sigma_x\sigma_y\cos 2\alpha.
 \end{aligned}$$
-<span class="ednote">[Ed.: Original writes $\rho(U,V)$ here; this is actually $\operatorname{Cov}(U,V) = E\{(U - m_u)(V - m_v)\}$. Setting $\operatorname{Cov}(U,V) = 0$ is equivalent to $\rho(U,V) = 0$ (assuming $\sigma_u, \sigma_v &gt; 0$).]</span></p>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $\rho(U,V) = E\{(U-m_u)(V-m_v)\}$</span></span></p>
 <p>Since $U, V$ are uncorrelated, then $\rho(U,V) = 0$.</p>
 <p>$$\begin{aligned}
 \implies 2\rho\sigma_x\sigma_y\cos 2\alpha &amp;= (\sin 2\alpha)(\sigma_x^2 - \sigma_y^2) \\
@@ -200,9 +200,9 @@ E\{g(X,Y) \mid Y = y_j\} &amp;= \sum_i g(x_i, y_j) f_{i|j} \\
 $E\{g(X,Y) \mid Y = y_j\}$ is nothing but the expectation of the function $g(X, y_j)$ of $X$ with respect to the conditional distribution of $X$ on the hypothesis $Y = y_j$.</p>
 <p>The conditional mean of $X$ or the mean of the conditional distribution of $X$ on the hypothesis $Y = y_j$ is defined by
 $$\begin{aligned}
-m_{x|j} &amp;= \sum_i x_i f_{ij}  \\
+m_{x|j} &amp;= \sum_i x_i f_{i|j}  \\
 &amp;= \frac{\sum_i x_i f_{ij}}{f_{\cdot j}}.
-\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Typo in original: should be $\sum_i x_i f_{i|j}$.]</span></p>
+\end{aligned}$$ <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $m_{x|j}=\sum_i x_i f_{ij}$</span></span></p>
 <p>The conditional variance of $X$ on the hypothesis $Y = y_j$ is given by
 $$\begin{aligned}
 \sigma_{x|j}^2 &amp;= \operatorname{var}(X \mid Y = y_j) \\
@@ -217,9 +217,9 @@ E\{g(X) \mid Y = y_j\} &amp;= E\{g(X)\}, \\
 E\{h(Y) \mid X = x_i\} &amp;= E\{h(Y)\},
 \end{aligned}$$
 \[
-m_{x|j} = m_x, \qquad m_{b|j} = m_y, \qquad \sigma_{x|j} = \sigma_x, \qquad \sigma_{y|i} = \sigma_y.
+m_{x|j} = m_x, \qquad m_{y|i} = m_y, \qquad \sigma_{x|j} = \sigma_x, \qquad \sigma_{y|i} = \sigma_y.
 \]
-<span class="ednote">[Ed.: Typo in original: $m_{b|j} = m_y$ should be $m_{y|i} = m_y$.]</span></p>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $m_{b|j}=m_y$</span></span></p>
 <p> <u><strong>Continuous case:</strong></u> The conditional expectation of $g(X,Y)$ on the hypothesis $Y = y$ is defined by
 $$\begin{aligned}
 E\{g(X,Y) \mid Y = y\} &amp;= \int_{-\infty}^{\infty} g(x,y) f_x(x \mid y)\,dx \\
@@ -232,9 +232,9 @@ m_{x|y} \text{ or } m_x(y) &amp;= E(X \mid Y = y) \\
 \end{aligned}$$
 Similarly,
 \[
-m_x(y) = \frac{\int_{-\infty}^{\infty} y f(x,y)\,dy}{f_x(x)}.
+m_y(x) = \frac{\int_{-\infty}^{\infty} y f(x,y)\,dy}{f_x(x)}.
 \]
-<span class="ednote">[Ed.: Typo in original: LHS should be $m_y(x)$ (or $m_{y|x}$).]</span></p>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $m_x(y)=\frac{\int y f(x,y)\,dy}{f_x(x)}$</span></span></p>
 <p>The conditional variances $\sigma_{x|y}^2$ &amp; $\sigma_{y|x}^2$ or $\sigma_x^2(y)$ &amp; $\sigma_y^2(x)$ are defined by
 $$\begin{aligned}
 \sigma_x^2(y) &amp;= \operatorname{var}(X \mid Y = y) = E\bigl\{(X - m_{x|y})^2 \mid Y = y\bigr\} \\
@@ -354,7 +354,7 @@ This shows that $X$ is a $\gamma\!\left(\frac{n}{2}\right)$ variate.</p>
  <u><strong>Theorem-II:</strong></u> If $X_1, X_2, \dots, X_n$ are $n$ mutually independent standard normal variates, then the sum of their squares $X_1^2 + X_2^2 + \dots + X_n^2$ is $\chi^2$-distributed with $n$ degrees of freedom.</p>
 <p> <u>Proof:</u> We know that if $X$ is a standard normal variate then $\dfrac{X^2}{2}$ is a $\gamma\!\left(\frac{1}{2}\right)$ variate.</p>
 <p>Then, $\dfrac{X_i^2}{2}$ is a $\gamma\!\left(\frac{1}{2}\right)$ variate for $i = 1, 2, \dots, n$.</p>
-<p>Now, $\dfrac{X_1^2}{2}, \dfrac{X_2^2}{2}, \dots, \dfrac{X_n^2}{2}$ are $n$ mutually <span class="ednote">[Ed.: Original omits the word “independent”.]</span> $\gamma\!\left(\frac{1}{2}\right)$ variates.</p>
+<p>Now, $\dfrac{X_1^2}{2}, \dfrac{X_2^2}{2}, \dots, \dfrac{X_n^2}{2}$ are $n$ mutually independent <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has “mutually” without “independent”</span></span> $\gamma\!\left(\frac{1}{2}\right)$ variates.</p>
 <p>By reproductive property of the gamma distribution, $\dfrac{1}{2}(X_1^2 + X_2^2 + \dots + X_n^2)$ is a $\gamma\!\left(\frac{n}{2}\right)$ variate.</p>
 <p>Again, since $\dfrac{1}{2}(X_1^2 + X_2^2 + \dots + X_n^2)$ is a $\gamma\!\left(\frac{n}{2}\right)$ variate, then by Theorem-I, $X_1^2 + X_2^2 + \dots + X_n^2$ is $\chi^2$-distributed with $n$ degrees of freedom.</p>
         </section><section id="t-distribution" class="note-subsec">
@@ -403,7 +403,7 @@ is an $F(m,n)$ variate.</p>
 \[
 \frac{m}{n} X = \frac{\chi_1^2 / 2}{\chi_2^2 / 2}.
 \]
-Now $\dfrac{\chi_1^2}{2}$ &amp; $\dfrac{\chi_2^2}{2}$ are independent $\gamma\!\left(\frac{1}{2}n\right)$ and $\gamma\!\left(\frac{m}{2}\right)$ variates respectively <span class="ednote">[Ed.: Order swapped in original: $\chi_1^2/2 \sim \gamma(m/2)$ and $\chi_2^2/2 \sim \gamma(n/2)$.]</span>, and hence $\dfrac{m}{n} X$ has a $\beta_2\!\left(\frac{m}{2}, \frac{n}{2}\right)$ distribution. Then</p>
+Now $\dfrac{\chi_1^2}{2}$ &amp; $\dfrac{\chi_2^2}{2}$ are independent $\gamma\!\left(\frac{m}{2}\right)$ and $\gamma\!\left(\frac{n}{2}\right)$ variates respectively <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $\gamma(\tfrac12 n)$ and $\gamma(\tfrac m2)$</span></span>, and hence $\dfrac{m}{n} X$ has a $\beta_2\!\left(\frac{m}{2}, \frac{n}{2}\right)$ distribution. Then</p>
 <p>$$\begin{aligned}
 dF &amp;= \frac{\left(\frac{mx}{n}\right)^{\frac{m}{2}-1}}{B\!\left(\frac{m}{2}, \frac{n}{2}\right)\left(1 + \frac{mx}{n}\right)^{\frac{m+n}{2}}}\,d\!\left(\frac{mx}{n}\right) \\
 &amp;= \frac{m^{\frac{m}{2}-1} \times \left(\frac{1}{n}\right)^{\frac{m}{2}-1} (n)^{\frac{m+n}{2}} \cdot x^{\frac{m}{2}-1}}{B\!\left(\frac{m}{2}, \frac{n}{2}\right)(mx + n)^{\frac{m+n}{2}}} \cdot \frac{m}{n}\,dx \\
@@ -498,7 +498,7 @@ $$\begin{aligned}
 \[
 \left[\,\because X_n \xrightarrow{P} a \; \&amp; \; Y_n \xrightarrow{P} b \text{ as } n \to \infty, \text{ then } \lim_{n \to \infty} P(|X_n - a| \ge \varepsilon) = 0 \; \&amp; \; \lim_{n \to \infty} P(|Y_n - b| \ge \varepsilon) = 0\,\right]
 \]
-<span class="ednote">[Ed.: In the original bracket, the letter $P$ is omitted before $(|X_n-a| \ge \varepsilon)$, and strictly one applies the definition with $\varepsilon/2$ in place of $\varepsilon$.]</span></p>
+<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $\lim (|X_n-a|\ge\varepsilon)=0$ (no $P$)</span></span></p>
 <p>This shows that $X_n \pm Y_n \xrightarrow{P} a \pm b$ as $n \to \infty$.</p>
 <p> 
   (ii) $P(|c X_n - ca| \ge \varepsilon) = P\!\left(|X_n - a| \ge \dfrac{\varepsilon}{|c|}\right)$. <span class="ednote">[Ed.: Assuming $c \neq 0$; if $c = 0$, $c X_n = 0 = ca$ trivially.]</span></p>
@@ -512,9 +512,9 @@ P(Z_n^2 \ge \varepsilon) = P(|Z_n| \ge \sqrt{\varepsilon}).
 \]
 Now,
 $$\begin{aligned}
-\lim_{n \to \infty} (Z_n^2 \ge \varepsilon) &amp;= \lim_{n \to \infty} P(|Z_n - 0| \ge \sqrt{\varepsilon})  \\
+\lim_{n \to \infty} P(Z_n^2 \ge \varepsilon) &amp;= \lim_{n \to \infty} P(|Z_n - 0| \ge \sqrt{\varepsilon})  \\
 &amp;= 0 \qquad \left[\,\because Z_n \xrightarrow{P} 0 \text{ as } n \to \infty\,\right].
-\end{aligned}$$ <span class="ednote ednote-block">[Ed.: Typo in original: missing $P$ on LHS.]</span>
+\end{aligned}$$ <span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">The original has $\lim (Z_n^2\ge\varepsilon)$</span></span>
 $\therefore\ Z_n^2 \xrightarrow{P} 0$ as $n \to \infty$.</p>
 <p>\[
 X_n^2 = (X_n - a)^2 + 2a(X_n - a) + a^2.
