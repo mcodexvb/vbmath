@@ -341,6 +341,15 @@ def convert_envs(s, unknown, envs_seen):
     s = re.sub(r'\\(?:begin|end)\{[a-zA-Z*]+\}(?:\{[^{}]*\})?', '', s)
     return s
 
+ACCENTS = {'"': '\u0308', "'": '\u0301', '`': '\u0300', '^': '\u0302', '~': '\u0303', 'c': '\u0327', 'v': '\u030c', 'u': '\u0306', '=': '\u0304', '.': '\u0307'}
+def accents(s):
+    import unicodedata
+    def rep(m):
+        return unicodedata.normalize('NFC', m.group(2) + ACCENTS[m.group(1)])
+    s = re.sub(r'\\(["\'`^~=.])\{?([A-Za-z])\}?', rep, s)
+    s = re.sub(r'\\([cvu])\{([A-Za-z])\}', rep, s)
+    return s.replace('\\i ', 'ı').replace('\\ss ', 'ß')
+
 def typography(s):
     s = re.sub(r'(?<![-!<])---(?!>)', '—', s)
     s = re.sub(r'(?<![-!<])--(?![->])', '–', s)
@@ -531,6 +540,7 @@ def clean_body(body, slug, stats, macros=None):
             store[idx] = (kind, re.sub(r'\\label\{[^}]*\}', '', store[idx][1]))
     # text-mode environments and macros
     unknown, envs = stats['unknown'], stats['envs']
+    text = accents(text)
     text = convert_envs(text, unknown, envs)
     text = convert_macros(text, unknown)
     text = typography(text)
