@@ -72,6 +72,8 @@ tools/
   tag.py, topics.py    first-pass topic tagger
   build_site.py        questions + scans → site/data/*.json, and the note and syllabus pages (build_notes.py)
   import_notes.py      a typed-notes bundle → data/notes/, data/syllabus.json, site/notes/svg/
+                       (checked corrections are read from, and the editor's review page written to,
+                       a private folder outside the repo: VBMATH_REVIEW_DIR)
   contrib.py           issue form → data change (used by GitHub Actions)
   scans_raw.tsv        Drive id, folder and name of every scan
 .github/

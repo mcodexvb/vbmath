@@ -62,7 +62,7 @@ def note_page(n, body, units_by_id):
 <div class="note-body">
 {body}
 </div>
-<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="{GH_ISSUE}" target="_blank" rel="noopener">tell us</a>.</p></footer>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original. If something looks wrong, check the original PDF and <a href="{GH_ISSUE}" target="_blank" rel="noopener">tell us</a>.</p></footer>
 </article>
 </div>
 </div>'''

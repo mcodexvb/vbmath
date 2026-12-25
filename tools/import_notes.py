@@ -148,7 +148,7 @@ def marker(was):
             f'<span class="corr-was">The original has {was.strip()}</span></span>')
 
 def apply_corrections(body, items, stats):
-    """Checked slip corrections (tools/notes_corrections.json): put the corrected value in the text and
+    """Checked slip corrections (notes_corrections.json in the private review folder): put the corrected value in the text and
     turn the transcription box into a small 'corrected' marker that shows what the original had."""
     news, todo = [], []
     for it in items:          # every edit is located in the uncorrected text, then applied from the end
@@ -166,13 +166,15 @@ def apply_corrections(body, items, stats):
     spans = box_spans(body)
     by_n = {int(it['id'].rsplit('#', 1)[1]): it for it in items if it['id'] != 'new'}
     for n in sorted(by_n, reverse=True):
+        spans = box_spans(body)       # recomputed: a box can sit inside another one
         if n >= len(spans): stats['box_missing'] += 1; continue
         it, (a, b) = by_n[n], spans[n]
         v = it.get('verdict')
         if v in ('fixed', 'fixed_already'):
             end = b
             # a box that holds only a label ("Clerical Note (p. 6):") has its text after it
-            if re.search(r'Note[^<]*\):\s*</span>\s*</span>$', body[a:b]):
+            if re.search(r'Note[^<]*\):\s*</span>\s*</span>$', body[a:b]) or \
+               re.fullmatch(r'<span class="ednote[^"]*"><span class="ednote-lbl">Note:</span>\s*[^<]{0,70}\)\s*</span>', body[a:b]):
                 m = re.search(r'</(?:p|div|li|td)>', body[b:b + 1500])
                 if m: end = b + m.start()
             body = body[:a] + marker(it.get('was', '')) + body[end:]; stats['markers'] += 1
@@ -181,6 +183,231 @@ def apply_corrections(body, items, stats):
     for k, was in enumerate(news):
         body = body.replace('{{CORR%d}}' % k, marker(was), 1); stats['new'] += 1
     return body
+
+MARK = re.compile(r'<span class="corr" tabindex="0" role="note"><span class="corr-lbl">corrected</span><span class="corr-was">(.*?)</span></span>', re.S)
+KEEP_LBL = re.compile(r'^<span class="ednote(?: ednote-block)?"[^>]*><span class="ednote-lbl">(Margin note, translated|Side note from original page):</span>\s*', re.S)
+
+INL_HEAD = re.compile(r'[\[(]\s*(?:<[^>]+>\s*|\$[^$]{0,12}\$\s*|\*\s*)*(Editorial (?:note|remark|correction|completion)|Clerical (?:remark|corrections?|notes?|fix(?:es)?|slips?)|sic|Ed\.|Editor\'?s? note|Note|NB|Clerical (?:fix|note|correction|slip)|'
+                      r'Transcription note|Transcriber\'?s? note|Correction|Corrected|Source note|Remark|Typo|Original|Source)\b[^:\])]{0,40}:', re.I)
+INL_ALWAYS = re.compile(r'editor|clerical|transcri|correct|typo', re.I)
+INL_SRC = re.compile(r'handwritten|manuscript|\boriginal|source|\bMS\b|scan|student|transcri|\bPDF\b|clerical|typo|misprint|'
+                     r'written as|\bwrites?\b|\bwrote\b|\bslip|the notes (?:write|have|give|show|use|draw|state|read)|in the notes|is drawn|illegible|unclear', re.I)
+
+INL_STRONG = re.compile(r'handwritten (?:notes?|sheet|original|page|text)|manuscript|original (?:notes?|handout|page|pdf|sheet)|'
+                        r'^[\[(]\s*handwritten\b|\bMS\.? ?pp?\.|\bsource (?:pdf|page|p\.)|the notes (?:write|wrote|have|give)|transcri(?!tical)|clerical', re.I)
+SENT_NOTE = re.compile(r'(?:(?<=[.>:;\s])|^)\*?(?:<(?:em|strong|b|i)>)?\s*(Editorial (?:remark|note|correction|completion|comment)s?|Transcription notes?|Transcriber\'?s? notes?|'
+                       r'Clerical (?:remark|note|fix|slip|correction)s?|Remark \(clerical[^)]*\)|Note|Notes)\s*(?:</(?:em|strong|b|i)>)?\s*[:.]', re.I)
+
+SENT_SRC = re.compile(r'(?:(?<=[.>:;\]\s])|^)(?:Remark:\s*)?(?:The|In the) (?:handwritten (?:notes?|sheet|text|page)|manuscript|original (?:notes?|handout|page|sheet))\b')
+
+def end_of_sentence(s, i):
+    inm = False; j = i
+    while j < len(s):
+        ch = s[j]
+        if ch == '$': inm = not inm
+        elif ch == '<':
+            if re.match(r'</(?:p|li|div|td)>|<br', s[j:j + 6]): return j
+            j = s.find('>', j); continue
+        elif ch == '\\' and s[j:j + 2] in ('\\[', '\\(') : inm = True
+        elif ch == '\\' and s[j:j + 2] in ('\\]', '\\)'): inm = False
+        elif ch == '.' and not inm and (j + 1 == len(s) or s[j + 1] in ' \n<'): return j + 1
+        j += 1
+    return j
+
+def strip_source_sentences(body, review, sec_at):
+    cuts = []
+    for m in SENT_SRC.finditer(body):
+        a = m.start()
+        if body.rfind('<', 0, a) > body.rfind('>', 0, a): continue
+        if cuts and a < cuts[-1][1]: continue
+        b = end_of_sentence(body, m.end())
+        if b - a > 1500 or '<section' in body[a:b]: continue
+        cuts.append((a, b))
+    for a, b in reversed(cuts):
+        review.append(dict(kind='note', sec=sec_at(a), text=body[a:b]))
+        body = cut(body, a, b)
+    return body
+
+def strip_sentence_notes(body, review, sec_at):
+    """'Editorial remark: …' or 'Note: the handwritten notes write …' typed mid-paragraph: cut to the block's end."""
+    cuts = []
+    for m in SENT_NOTE.finditer(body):
+        a = m.start()
+        if body.rfind('<', 0, a) > body.rfind('>', 0, a): continue
+        if cuts and a < cuts[-1][1]: continue
+        e = re.search(r'</(?:p|li|div|td)>|<br\s*/?>', body[m.end():])
+        if not e: continue
+        b = m.end() + e.start()
+        t = body[a:b]
+        if '<section' in t or '<h2' in t or '<h3' in t: continue
+        strong = INL_STRONG.search(t[:300])
+        if (m.group(1).lower().startswith('note') and not strong) or (not strong and not re.match(r'(?i)editorial|transcri|clerical|remark \(cler', m.group(1))): continue
+        cuts.append((a, b))
+    for a, b in reversed(cuts):
+        review.append(dict(kind='note', sec=sec_at(a), text=body[a:b]))
+        body = cut(body, a, b)
+    return body
+
+def bracket_end(s, a):
+    op = s[a]; cl = ']' if op == '[' else ')'
+    i, d, inm = a + 1, 1, False
+    while i < len(s) and i - a < 4000:
+        ch = s[i]
+        if ch == '$': inm = not inm
+        elif ch == '<' and not inm: i = s.find('>', i); continue
+        elif not inm:
+            if ch == op: d += 1
+            elif ch == cl:
+                d -= 1
+                if d == 0: return i + 1
+        i += 1
+    return None
+
+def strip_inline_notes(body, review, sec_at):
+    """Bracketed transcription remarks typed into the text, e.g. "[Editorial note: …]" or
+    "(Note: the handwritten notes write … )"; a note of the original's own author stays."""
+    cuts = []
+    heads = [(m.start(), m.group(1)) for m in INL_HEAD.finditer(body)]
+    heads += [(m.start(), '') for m in re.finditer(r'[\[(]', body)
+              if INL_STRONG.search(body[m.start():m.start() + 160]) and not INL_HEAD.match(body, m.start())]
+    heads.sort()
+    for a, kind in heads:
+        if body.rfind('<', 0, a) > body.rfind('>', 0, a): continue      # inside a tag attribute
+        if cuts and a < cuts[-1][1]: continue
+        b = bracket_end(body, a)
+        if not b: continue
+        t = body[a:b]
+        if kind == '' and not (INL_STRONG.search(t[:160]) and len(t) < 2500 and t.count('\n\n') < 2): continue
+        if (kind and INL_ALWAYS.search(kind)) or INL_SRC.search(t): cuts.append((a, b))
+    for a, b in reversed(cuts):
+        review.append(dict(kind='note', sec=sec_at(a), text=body[a:b]))
+        body = cut(body, a, b)
+    return body
+
+BLK_ALWAYS = re.compile(r'^\W*(?:Editorial|Editor\'?s? note|Clerical|Summary of (?:the )?clerical|Transcription|Transcriber|'
+                        r'Notes? \((?:clerical|editorial|transcription)|Notes? on (?:the )?transcription|Scope of (?:the )?transcription|'
+                        r'Source note|Correction note|Typo|Scope\\b|About this transcription)', re.I)
+BLK_NOTE = re.compile(r'^\W*(?:Notes?|Remark|NB)\b', re.I)
+BLK_SRC = re.compile(r'handwritten|manuscript|original (?:handout|notes|page|pdf|scan)|\bMS\.? ?p|\bsource (?:pdf|page|file|writes|has)|'
+                     r'transcri|the notes (?:write|have|give|state|read)|duplicate (?:scan|page)|scanned', re.I)
+BLK_META = re.compile(r'page-by-page|transcri(?!tical)|clerical (?:slips?|typos?)|margin notes? (?:are|is|appear)|redrawn natively|'
+                      r'native (?:LaTeX|TikZ)|in TikZ|silently (?:normali|correct)', re.I)
+LINE_DROP = re.compile(r'transcri|\b\d+[ -]pages?\)?$', re.I)
+
+def strip_blocks(body, review, sec_at):
+    """Whole paragraphs, list items and boxes that are only about the typing-up, and the
+    'faithful transcription of … (8 pages)' lines on title blocks."""
+    import lxml.html
+    root = lxml.html.fragment_fromstring(body, create_parent='div')
+    def sec_of(el):
+        for a in el.iterancestors('section'): return a.get('id', '')
+        return ''
+    for el in list(root.iter('p', 'li', 'div')):
+        if el.getparent() is None: continue
+        if el.tag == 'div' and 'thm-box' not in (el.get('class') or ''): continue
+        t = re.sub(r'\s+', ' ', el.text_content()).strip()
+        if not t: continue
+        meta = len(t) < 1200 and BLK_META.search(t) and not el.xpath('.//section|.//h2|.//h3')
+        if BLK_ALWAYS.match(t) or (BLK_NOTE.match(t) and BLK_SRC.search(t[:260])) or meta:
+            review.append(dict(kind='note', sec=sec_of(el), text=lxml.html.tostring(el, encoding='unicode', method='html', with_tail=False)))
+            tail = el.tail; par = el.getparent(); prev = el.getprevious()
+            if tail:
+                if prev is not None: prev.tail = (prev.tail or '') + tail
+                else: par.text = (par.text or '') + tail
+            par.remove(el)
+    for el in list(root.iter('p')):
+        if el.find('br') is None: continue
+        inner = (el.text or '') + ''.join(lxml.html.tostring(c, encoding='unicode', method='html') for c in el)
+        parts = re.split(r'<br\s*/?>', inner)
+        keep = [x for x in parts if not (re.search(r'transcri', re.sub(r'<[^>]+>', '', x), re.I))]
+        if len(keep) == len(parts): continue
+        for x in parts:
+            if x not in keep: review.append(dict(kind='note', sec=sec_of(el), text=x.strip()))
+        new = lxml.html.fragment_fromstring('<p>' + '<br>'.join(keep) + '</p>')
+        new.tail = el.tail
+        for k, v in el.attrib.items(): new.set(k, v)
+        el.getparent().replace(el, new)
+    out = (root.text or '') + ''.join(lxml.html.tostring(c, encoding='unicode', method='html') for c in root)
+    return out
+
+def cut(body, a, b, rep=''):
+    """Remove body[a:b] and tidy only around the cut: an emptied () or [], a doubled space, a space before punctuation."""
+    left, right = body[:a] + rep, body[b:]
+    ml = re.search(r'[ \t]*[(\[][ \t]*$', left); mr = re.match(r'[ \t]*[)\]]', right)
+    if ml and mr and not rep: left, right = left[:ml.start()], right[mr.end():]
+    if left.endswith((' ', '\t')) and (right[:1] in (' ', '\t', ',', '.', ';', ':', ')') ): left = left.rstrip(' \t')
+    return left + right
+
+def strip_editorial(body, review):
+    """Readers see no transcription notes: the corrected text stays, every box and 'corrected' marker
+    goes, and what they said is kept in `review` (written outside the public site for the admin).
+    Margin notes that belong to the original keep their words as a plain aside."""
+    def sec_at(i):
+        m = None
+        for m in re.finditer(r'<section id="([^"]+)"', body[:i]): pass
+        return m.group(1) if m else ''
+    for m in reversed(list(MARK.finditer(body))):
+        review.append(dict(kind='correction', sec=sec_at(m.start()), text=m.group(1)))
+        body = cut(body, m.start(), m.end())
+    while True:
+        sp = box_spans(body)
+        if not sp: break
+        a, b = sp[-1]
+        box = body[a:b]
+        if box.startswith('<span class="ed-fix"'):
+            body = body[:a] + re.sub(r'^<span[^>]*>|</span>$', '', box) + body[b:]; continue
+        k = KEEP_LBL.match(box)
+        if k:
+            inner = box[k.end():-len('</span>')]
+            body = body[:a] + f'<span class="margin-note"><em>Margin note:</em> {inner}</span>' + body[b:]; continue
+        end = b
+        if re.search(r'Note[^<]*\):\s*</span>\s*</span>$', box) or \
+           re.fullmatch(r'<span class="ednote[^"]*"><span class="ednote-lbl">Note:</span>\s*[^<]{0,70}\)\s*</span>', box):
+            m = re.search(r'</(?:p|div|li|td)>', body[b:b + 1500])
+            if m: end = b + m.start()
+        review.append(dict(kind='note', sec=sec_at(a), text=body[a:end]))
+        body = cut(body, a, end)
+    body = strip_inline_notes(body, review, sec_at)
+    body = strip_sentence_notes(body, review, sec_at)
+    body = strip_source_sentences(body, review, sec_at)
+    body = strip_blocks(body, review, sec_at)
+    body = re.sub(r'/\*\s*(?:Clerical|Editorial|Transcri)[^*]*\*/', '', body)
+    for m in reversed(list(re.finditer(r'<section id="[^"]*" class="note-(?:sec|subsec)">\s*<h[23][^>]*>(?:(?!</h[23]>).)*(?:Editorial Notes|Clerical|Handwritten Slips)(?:(?!</h[23]>).)*</h[23]>.*?</section>', body, re.S))):
+        review.append(dict(kind='note', sec='', text=m.group(0))); body = body[:m.start()] + body[m.end():]
+    for pat in (r'Fully transcribed (?:handwritten|typed) ', r'\s*Problems are transcribed in the exact order they appear in the manuscript\.',
+                r'\s*Figure faithfully recreated from handwritten sketch on PDF p\.\s*\d+\.'):
+        body = re.sub(pat, '', body)
+    body = body.replace('>Editorial Index of Programs<', '>Index of Programs<')
+    body = re.sub(r'<(p|div)( class="[^"]*")?>\s*</\1>', '', body)
+    return body
+
+def write_review(d, review):
+    """Admin-only review page of everything taken out of the public notes."""
+    os.makedirs(d, exist_ok=True)
+    n_c = sum(1 for _, it in review.values() for r in it if r['kind'] == 'correction')
+    n_n = sum(1 for _, it in review.values() for r in it if r['kind'] == 'note')
+    out = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+           '<meta name="robots" content="noindex"><title>VBMath notes: editor review (private)</title>',
+           '<script>MathJax={tex:{inlineMath:[["$","$"],["\\\\(","\\\\)"]]}}</script>',
+           '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>',
+           '<style>body{font:16px/1.55 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}'
+           'h2{margin-top:2em;font-size:19px}h2 a{font-weight:400;font-size:14px;margin-left:8px}'
+           'li{margin:8px 0}.k{display:inline-block;font-size:12px;font-weight:600;border-radius:9px;padding:0 7px;margin-right:6px}'
+           '.correction .k{background:#dcf3e2;color:#145c2c}.note .k{background:#fdf0c8;color:#7a5600}.s{color:#777;font-size:13px}</style></head><body>',
+           f'<h1>Editor review: typed notes</h1><p>Private. Readers of VBMath do not see any of this. {n_c} corrections were made in the text (each line says what the original had) and {n_n} transcription notes were taken out.</p>']
+    for slug in sorted(review, key=lambda k: review[k][0]):
+        title, items = review[slug]
+        if not items: continue
+        out.append(f'<h2>{H.escape(title)} <a href="https://vbmath.pages.dev/notes/{slug}/">open note</a></h2><ul>')
+        for r in reversed(items):
+            lbl = 'corrected' if r['kind'] == 'correction' else 'note'
+            sec = f' <span class="s">§ {H.escape(r["sec"])}</span>' if r['sec'] else ''
+            out.append(f'<li class="{r["kind"]}"><span class="k">{lbl}</span>{r["text"]}{sec}</li>')
+        out.append('</ul>')
+    out.append('</body></html>')
+    open(os.path.join(d, 'notes-review.html'), 'w', encoding='utf-8').write('\n'.join(out))
+    json.dump({k: dict(title=t, items=list(reversed(i))) for k, (t, i) in review.items() if i},
+              open(os.path.join(d, 'notes-review.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 def plain(s):
     s = re.sub(r'<[^>]+>', ' ', s)
@@ -246,7 +473,11 @@ def main():
     stats = dict(refs_ok=0, refs_missing=0, unknown=collections.Counter(), envs=collections.Counter())
     records, svgs, docs, doc_note = [], set(), [], []
     MAC = json.load(open(os.path.join(ROOT, 'tools/notes_macros.json'), encoding='utf-8'))
-    CORR = json.load(open(os.path.join(ROOT, 'tools/notes_corrections.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'tools/notes_corrections.json')) else {}
+    # admin-only material (checked corrections and the transcription notes) lives outside the public repo
+    PRIV = os.environ.get('VBMATH_REVIEW_DIR', '/mnt/project-files/vbmath-review')
+    cp = os.path.join(PRIV, 'notes_corrections.json')
+    CORR = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
+    REVIEW = {}
     cst = collections.Counter()
     for rec in notes_idx:
         meta = meta_for(rec)
@@ -255,6 +486,7 @@ def main():
         body = clean_body(extract_body(page), rec['slug'], stats, table)
         body = tidy_html(restructure(body, rec['slug'], meta['title']))
         if rec['slug'] in CORR: body = apply_corrections(body, CORR[rec['slug']], cst)
+        REVIEW[rec['slug']] = (meta['title'], []); body = strip_editorial(body, REVIEW[rec['slug']][1])
         svgs.update(re.findall(r'src="/notes/svg/([^"]+)"', body))
         secs = sections_of(body)
         open(os.path.join(out_dir, rec['slug'] + '.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
@@ -330,6 +562,7 @@ def main():
     for r in records: r['units'] = used_by.get(r['slug'], [])
     json.dump(dict(units=units), open(os.path.join(ROOT, 'data/syllabus.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(dict(notes=records), open(os.path.join(out_dir, 'notes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    write_review(PRIV, REVIEW)
     # figures
     sd = os.path.join(ROOT, 'site/notes/svg'); os.makedirs(sd, exist_ok=True)
     for f in os.listdir(sd):

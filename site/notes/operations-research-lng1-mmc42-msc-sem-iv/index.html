@@ -80,7 +80,7 @@ window.MathJax = {
 <header class="note-head">
 <div class="eyebrow">M.Sc. · Semester IV · Discrete maths &amp; operations research</div>
 <h1>Operations Research</h1>
-<p class="note-meta">14 sections · 7 figures · about 41 min read</p>
+<p class="note-meta">14 sections · 7 figures · about 40 min read</p>
 <div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1ifruKcGHCPepowpdguXX6lqplFv6ZUX6/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
 <div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=8#nep.mjama03.u1">MJAMA03 (Unit I) · Linear Programming Problem</a><a class="chip" href="/syllabus/?prog=MSc&amp;sem=4#msc.mmc42">MMC42 · Operations Research</a></div></div>
 </header>
@@ -112,7 +112,7 @@ Note that in the simplex method, the RHS vector $b$ is always kept non-negative 
   
         </section><section id="chapter-1-revised-simplex-method-rsm" class="note-sec">
           <h2 class="note-h"><span class="sec-num">2</span> <span class="sec-title">Chapter 1: Revised Simplex Method (RSM)</span><a class="sec-link" href="#chapter-1-revised-simplex-method-rsm" aria-label="Link to this section">#</a></h2>
-          <p><span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> The number of iterations/computations in RSM is less than in the usual simplex method.</span></p>
+          <p><span class="margin-note"><em>Margin note:</em> The number of iterations/computations in RSM is less than in the usual simplex method.</span></p>
 <div class="thm-box"><strong>Methodbox.</strong> Key Formulas of the Revised Simplex Method
 For $\max z = Cx$ subject to $Ax = b$, $x \ge 0$, with basis matrix $B$ and basic cost vector $C_B$:
 <ol class="note-list"><li>Compute $z_j - c_j = C_B B^{-1} a_j - c_j$ for all non-basic variables. (For basic variables, $z_j - c_j = 0$.) If all $z_j - c_j \ge 0$, the current solution is optimal.</li><li>Select entering vector $a_k$ with the most negative $z_k - c_k$. Compute $\alpha^k = B^{-1} a_k$. If all components $\alpha_i^k \le 0$, the problem has an unbounded solution.</li><li>Leaving vector corresponds to $\min_i \{x_{B_i} / \alpha_i^k : \alpha_i^k &gt; 0\}$.</li><li>Construct the elementary matrix $E$ from $\xi$ (obtained by transforming pivot entry to $1/\alpha_r^k$ and off-pivot entries to $-\alpha_i^k/\alpha_r^k$) and update $B_{\text{new}}^{-1} = E B^{-1}$, $x_B = B_{\text{new}}^{-1} b$.</li></ol>
@@ -141,18 +141,18 @@ In matrix form $Ax = b$:
 Initially $B = (a_3, a_4) = I_2$, $x_B = (x_3, x_4)^T$, $C_B = (0, 0)$.</p>
 <p> 
  <strong>First Iteration.</strong></p>
-<ul class="note-list"><li><em>Step 1:</em> For non-basic variables $x_1, x_2$ <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> for basic variables $x_3, x_4$, $z_j - c_j = 0$</span>:
+<ul class="note-list"><li><em>Step 1:</em> For non-basic variables $x_1, x_2$ <span class="margin-note"><em>Margin note:</em> for basic variables $x_3, x_4$, $z_j - c_j = 0$</span>:
   \[
     (z_1 - c_1,\; z_2 - c_2) = C_B B^{-1}(a_1, a_2) - (c_1, c_2)
     = (0,0)\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}^{-1}\begin{pmatrix}3&amp;4\\6&amp;1\end{pmatrix} - (2,1)
     = (-2, -1).
   \]
-  Most negative is $-2$, so entering vector is $a_1$ ($x_1$).</li><li><em>Step 2:</em> $\alpha^1 = B^{-1} a_1 = I_2\begin{pmatrix}3\\6\end{pmatrix} = \begin{pmatrix}3\\\boxed{6}\end{pmatrix}$. <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> If all $\alpha_i^j \le 0$, unbounded solution.</span>
+  Most negative is $-2$, so entering vector is $a_1$ ($x_1$).</li><li><em>Step 2:</em> $\alpha^1 = B^{-1} a_1 = I_2\begin{pmatrix}3\\6\end{pmatrix} = \begin{pmatrix}3\\\boxed{6}\end{pmatrix}$. <span class="margin-note"><em>Margin note:</em> If all $\alpha_i^j \le 0$, unbounded solution.</span>
   Minimum ratio: $\min\left\{\dfrac{6}{3},\, \dfrac{3}{6}\right\} = \dfrac{1}{2} \to a_4$. Leaving vector is $a_4$ ($x_4$).</li><li><em>Step 3:</em> To turn $\alpha^1 = (3, 6)^T$ into $(0, 1)^T$, multiply row 2 by $1/6$ and subtract $\frac{1}{2}\times$(new row 2) from row 1, giving $\xi = (-1/2,\; 1/6)^T$. Thus
   \[
     B_{\text{next},1}^{-1} = E B^{-1} = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix} I_2 = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}.
   \]
-  <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> $a_3, a_4$ were in the basis; $x_4$ leaves, so $x_1$ takes its place.</span>
+  <span class="margin-note"><em>Margin note:</em> $a_3, a_4$ were in the basis; $x_4$ leaves, so $x_1$ takes its place.</span>
   New basis is $(a_3, a_1)$ with $x_B = (x_3, x_1)^T$, $C_B = (0, 2)$:
   \[
     x_B = B_{\text{next},1}^{-1} b = \begin{pmatrix} 1 &amp; -1/2 \\ 0 &amp; 1/6 \end{pmatrix}\begin{pmatrix} 6\\ 3 \end{pmatrix} = \begin{pmatrix} 9/2\\ 1/2 \end{pmatrix}.
@@ -185,7 +185,7 @@ $$\begin{aligned}
   \text{s.t.} \quad 2x_1 - x_2 + 2x_3 &amp;\le 2, \\
                     x_1 + 4x_3 &amp;\le 4, \quad x_1, x_2, x_3 \ge 0.
 \end{aligned}$$
-<em>[Clerical correction: The handwritten problem statement writes $4x_2$ in the second constraint, but the standard form and matrix $A$ correctly use $4x_3$.]</em></div>
+<em></em></div>
 <p> <strong>Solution.</strong>
 Introducing slack variables $x_4, x_5 \ge 0$:
 \[
@@ -198,7 +198,7 @@ Initially $x_B = (x_4, x_5)^T$, $C_B = (0, 0)$, $B = I_2$.</p>
   \[
     x_B = \begin{pmatrix} x_1\\ x_5 \end{pmatrix} = \begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} 2\\ 4 \end{pmatrix} = \begin{pmatrix} 1\\ 3 \end{pmatrix}, \qquad C_B = (6, 0).
   \]</li></ul>
-<p> <strong>Second Iteration.</strong> <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> Basic variables $x_1, x_5$ have $z_j - c_j = 0$; since a negative $z_j - c_j$ remains, continue.</span></p>
+<p> <strong>Second Iteration.</strong> <span class="margin-note"><em>Margin note:</em> Basic variables $x_1, x_5$ have $z_j - c_j = 0$; since a negative $z_j - c_j$ remains, continue.</span></p>
 <ul class="note-list"><li>For $j = 2, 3, 4$:
   \[
     (z_2 - c_2, z_3 - c_3, z_4 - c_4) = (6, 0)\begin{pmatrix} 1/2 &amp; 0 \\ -1/2 &amp; 1 \end{pmatrix}\begin{pmatrix} -1 &amp; 2 &amp; 1 \\ 0 &amp; 4 &amp; 0 \end{pmatrix} - (-2, 3, 0) = (-1, 3, 3).
@@ -265,7 +265,7 @@ $\xi = (1/2,\; 1/2)^T \implies B_{\text{next},2}^{-1} = \begin{pmatrix} 1/2 &amp
 \[
   x_B = \begin{pmatrix} x_4\\ x_1 \end{pmatrix} = \begin{pmatrix} 1/2 &amp; -1 \\ 1/2 &amp; 0 \end{pmatrix}\begin{pmatrix} 6\\ 2 \end{pmatrix} = \begin{pmatrix} 1\\ 3 \end{pmatrix}, \qquad C_B = (0, 1).
 \]
-<em>[Clerical note: Handwritten p. 13 labels the first basic entry as $x_3$ instead of $x_4$; the value $x_4 = 1, x_1 = 3$ is correct.]</em></p>
+<em></em></p>
 <p> 
  <strong>Third Iteration:</strong>
 For $j = 2, 3, 5$: $(z_2-c_2, z_3-c_3, z_5-c_5) = (0,1)\begin{pmatrix}1/2&amp;-1\\1/2&amp;0\end{pmatrix}\begin{pmatrix}5&amp;1&amp;0\\1&amp;0&amp;1\end{pmatrix}-(1,0,-M) = (3/2, 1/2, M) \ge 0$.
@@ -305,7 +305,7 @@ $\xi = (-1/5, 3/5, -1)^T$:
 \[
   x_B = \begin{pmatrix} x_1\\ x_2\\ x_6 \end{pmatrix} = \begin{pmatrix} 2/5 &amp; -1/5 &amp; 0 \\ -1/5 &amp; 3/5 &amp; 0 \\ -1 &amp; -1 &amp; 1 \end{pmatrix}\begin{pmatrix} 3\\ 3\\ 6 \end{pmatrix} = \begin{pmatrix} 3/5\\ 6/5\\ 0 \end{pmatrix}, \qquad C_B = (-2, -1, -M).
 \]
-<em>[Clerical note: Handwritten p. 16 writes $(x_2, x_1, x_6)^T$ instead of $(x_1, x_2, x_6)^T$, though the final answer $x_1 = 3/5, x_2 = 6/5$ is right.]</em></p>
+<em></em></p>
 <p> 
  <strong>Third Iteration:</strong>
 For $j = 3, 4, 5$: $(z_3-c_3, z_4-c_4, z_5-c_5) = (M - 3/5,\; M - 1/5,\; M) \ge 0$.
@@ -327,7 +327,7 @@ Optimal solution: $x_1 = \dfrac{3}{5}$, $x_2 = \dfrac{6}{5}$, $\min z = 2\left(\
           
         </section><section id="dual-simplex-method" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">3.1</span> <span class="sec-title">Dual Simplex Method</span><a class="sec-link" href="#dual-simplex-method" aria-label="Link to this section">#</a></h3>
-          <p><span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> Key rules: (1) RHS $b_i$ can be negative. (2) First select leaving variable (most negative $b_i$), then entering variable via $\max_j \{(z_j - c_j)/a_{ij} : a_{ij} &lt; 0\}$ (only negative $a_{ij}$!). (3) Always maintain $z_j - c_j \ge 0$. (4) Stop when all $b_i \ge 0$.</span></p>
+          <p><span class="margin-note"><em>Margin note:</em> Key rules: (1) RHS $b_i$ can be negative. (2) First select leaving variable (most negative $b_i$), then entering variable via $\max_j \{(z_j - c_j)/a_{ij} : a_{ij} &lt; 0\}$ (only negative $a_{ij}$!). (3) Always maintain $z_j - c_j \ge 0$. (4) Stop when all $b_i \ge 0$.</span></p>
 <div class="thm-box"><strong>Problem (Dual Simplex Method — Minimization).</strong> Solve by the Dual Simplex Method:
 $$\begin{aligned}
   \text{Minimize} \quad z &amp;= 3x_1 + x_2 \\
@@ -343,7 +343,7 @@ Convert to maximization with $\le$ constraints: $\max z^* = -3x_1 - x_2 + 0\cdot
   \max z = 3x_1 + 2x_2 \quad \text{s.t.} \quad 2x_1 + x_2 \le 5,\;\; x_1 + x_2 \le 3,\;\; x_1, x_2 \ge 0.
 \]</div>
 <p> <strong>Solution.</strong>
-<span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> To form the dual, maximization must have $\le$ constraints and minimization must have $\ge$ constraints.</span>
+<span class="margin-note"><em>Margin note:</em> To form the dual, maximization must have $\le$ constraints and minimization must have $\ge$ constraints.</span>
 The dual problem is:
 \[
   \min W = 5v_1 + 3v_2 \quad \text{s.t.} \quad 2v_1 + v_2 \ge 3,\;\; v_1 + v_2 \ge 2,\;\; v_1, v_2 \ge 0.
@@ -392,7 +392,7 @@ $$\begin{aligned}
   \text{s.t.} \quad 2x_1 + 4x_2 + 6x_3 &amp;\le 24, \\
                     3x_1 + 9x_2 + 6x_3 &amp;\le 30, \quad x_1, x_2, x_3 \ge 0.
 \end{aligned}$$
-<span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> Factors of $2$ and $3$ can be factored out and cancelled from constraints 1 and 2.</span>
+<span class="margin-note"><em>Margin note:</em> Factors of $2$ and $3$ can be factored out and cancelled from constraints 1 and 2.</span>
 
 
 <ol class="note-list"><li>Find the range of $c_1$ (for $x_1$) such that optimality is unaffected.</li><li>Find the range of $c_2$ (for $x_2$) such that optimality is unaffected.</li><li>Check whether optimality is affected if the profit coefficients change from $(10,15,20)$ to $(7,14,15)$. If so, find the revised optimum solution.</li></ol></div>
@@ -418,7 +418,7 @@ With slack variables $x_4, x_5 \ge 0$:</p>
     z_4 - c_4 &amp;= (15, 7)\begin{pmatrix}1/2\\-1\end{pmatrix} - 0 = \frac{1}{2}, &amp;
     z_5 - c_5 &amp;= (15, 7)\begin{pmatrix}-1/3\\1\end{pmatrix} - 0 = 2.
   \end{aligned}$$
-  Since all $z_j - c_j \ge 0$, optimality is <strong>unaffected</strong>. <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> If any $z_j - c_j$ were negative, substitute the new $C_B$ ($20\to 15, 10\to 7$) into the tableau and continue simplex iterations.</span></li></ol>
+  Since all $z_j - c_j \ge 0$, optimality is <strong>unaffected</strong>. <span class="margin-note"><em>Margin note:</em> If any $z_j - c_j$ were negative, substitute the new $C_B$ ($20\to 15, 10\to 7$) into the tableau and continue simplex iterations.</span></li></ol>
 <div class="thm-box"><strong>Problem (Ranges of $c_1, c_2$).</strong> For $\max z = 3x_1 + 5x_2$ s.t. $x_1 + x_2 \le 1$, $2x_1 + 3x_2 \le 1$, $x_1, x_2 \ge 0$, obtain the variations in $c_1, c_2$ permitted without changing the optimal solution.</div>
 <p> <strong>Solution.</strong>
 With slack variables $x_3, x_4 \ge 0$:</p>
@@ -428,7 +428,7 @@ With slack variables $x_3, x_4 \ge 0$:</p>
         </section><section id="type-3-adding-a-new-constraint" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">3.5</span> <span class="sec-title">Type 3: Adding a New Constraint</span><a class="sec-link" href="#type-3-adding-a-new-constraint" aria-label="Link to this section">#</a></h3>
           <p>When a new constraint is added to an existing LPP, substitute each basic variable using its row expression from the current optimal tableau to express the constraint solely in terms of non-basic variables.</p>
-<ul class="note-list"><li>If the current optimal solution satisfies the new constraint, it is <strong>redundant</strong> <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> superfluous / extra</span> and optimality is unaffected.</li><li>Otherwise, augment the modified constraint (with its slack variable) to the optimal tableau and apply the <strong>Dual Simplex Method</strong> until optimality is restored.</li></ul>
+<ul class="note-list"><li>If the current optimal solution satisfies the new constraint, it is <strong>redundant</strong> <span class="margin-note"><em>Margin note:</em> superfluous / extra</span> and optimality is unaffected.</li><li>Otherwise, augment the modified constraint (with its slack variable) to the optimal tableau and apply the <strong>Dual Simplex Method</strong> until optimality is restored.</li></ul>
 <div class="thm-box"><strong>Problem.</strong> Solve by the simplex method: $\max z = 6x_1 + 8x_2$ s.t. $5x_1 + 10x_2 \le 60$, $4x_1 + 4x_2 \le 40$, $x_1, x_2 \ge 0$.
 
 
@@ -437,7 +437,7 @@ With slack variables $x_3, x_4 \ge 0$:</p>
 With slack variables $x_3, x_4 \ge 0$:</p>
 <div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th></th><th>$C_j$</th><th>$6$</th><th>$8$</th><th>$0$</th><th>$0$</th><th></th></tr><tr><td>$C_B$</td><td>$B$</td><td>$x_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>Min Ratio</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$60$</td><td>$5$</td><td>$\boxed{10}$</td><td>$1$</td><td>$0$</td><td>$60/10=6$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$40$</td><td>$4$</td><td>$4$</td><td>$0$</td><td>$1$</td><td>$40/4=10$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-6$</td><td>$-8$</td><td>$0$</td><td>$0$</td><td>E.V. $=a_2$, L.V. $=a_3$</td></tr><tr><td>$8$</td><td>$a_2$</td><td>$x_2$</td><td>$6$</td><td>$1/2$</td><td>$1$</td><td>$1/10$</td><td>$0$</td><td>$6/(1/2)=12$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$16$</td><td>$\boxed{2}$</td><td>$0$</td><td>$-2/5$</td><td>$1$</td><td>$16/2=8$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-2$</td><td>$0$</td><td>$8/10$</td><td>$0$</td><td>E.V. $=a_1$, L.V. $=a_4$</td></tr><tr><td>$8$</td><td>$a_2$</td><td>$x_2$</td><td>$2$</td><td>$0$</td><td>$1$</td><td>$1/5$</td><td>$-1/4$</td><td></td></tr><tr><td>$6$</td><td>$a_1$</td><td>$x_1$</td><td>$8$</td><td>$1$</td><td>$0$</td><td>$-1/5$</td><td>$1/2$</td><td></td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$2/5$</td><td>$1$</td><td>Optimal (Tableau 3)</td></tr></table></div>
 <p>Optimal solution: $x_1 = 8$, $x_2 = 2$, $\max z = 64$.</p>
-<ol class="note-list"><li>For $7x_1 + 2x_2 \le 65$: at $(8, 2)$, $7(8) + 2(2) = 60 \le 65$. Satisfied $\implies$ <strong>redundant constraint</strong>; optimality unaffected.</li><li>For $6x_1 + 3x_2 \le 48$: at $(8, 2)$, $6(8) + 3(2) = 54 &gt; 48$ (not satisfied). <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> $x_1, x_2$ do not satisfy, so they must be eliminated.</span>
+<ol class="note-list"><li>For $7x_1 + 2x_2 \le 65$: at $(8, 2)$, $7(8) + 2(2) = 60 \le 65$. Satisfied $\implies$ <strong>redundant constraint</strong>; optimality unaffected.</li><li>For $6x_1 + 3x_2 \le 48$: at $(8, 2)$, $6(8) + 3(2) = 54 &gt; 48$ (not satisfied). <span class="margin-note"><em>Margin note:</em> $x_1, x_2$ do not satisfy, so they must be eliminated.</span>
   Introducing slack $x_5 \ge 0$: $6x_1 + 3x_2 + x_5 = 48$. From Tableau 3:
   \[
     x_2 = 2 - \frac{x_3}{5} + \frac{x_4}{4}, \qquad x_1 = 8 + \frac{x_3}{5} - \frac{x_4}{2}.
@@ -467,7 +467,7 @@ With slack variables $x_3, x_4 \ge 0$:</p>
 \[
   z_{\text{new}} - c_{\text{new}} = C_B \cdot B^{-1} a_{\text{new}} - c_{\text{new}},
 \]
-where $B^{-1}$ consists of the columns of the optimal tableau corresponding to the initial basic variables. <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> Values of those columns in the optimal table corresponding to the basis of the initial table.</span>
+where $B^{-1}$ consists of the columns of the optimal tableau corresponding to the initial basic variables. <span class="margin-note"><em>Margin note:</em> Values of those columns in the optimal table corresponding to the basis of the initial table.</span>
 If $z_{\text{new}} - c_{\text{new}} \ge 0$ (for maximization), optimality is unaffected. Otherwise, compute the revised column $\alpha^{\text{new}} = B^{-1} a_{\text{new}}$, append it to the optimal tableau, and re-optimize.</p>
 <div class="thm-box"><strong>Problem (New Variable — Optimality Unaffected).</strong> Solve $\max z = 3x_1 + 5x_2$ s.t. $x_1 + x_2 \le 4$, $3x_1 + 2x_2 \le 18$, $x_1, x_2 \ge 0$. If a new variable $x_3$ with profit $7$ and constraint coefficients $(2, 4)^T$ is introduced, find the new optimal solution.</div>
 <p> <strong>Solution.</strong>
@@ -477,7 +477,7 @@ With slack variables $s_1, s_2 \ge 0$:</p>
 \[
   z_3 - c_3 = (5, 0)\begin{pmatrix} 1 &amp; 0 \\ -2 &amp; 1 \end{pmatrix}\begin{pmatrix} 2\\ 4 \end{pmatrix} - 7 = (5, 0)\begin{pmatrix} 2\\ 4 \end{pmatrix} - 7 = 10 - 7 = 3 &gt; 0.
 \]
-<span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> If $-ve$, form the table again; if $+ve$ or $0$, the solution remains the same.</span>
+<span class="margin-note"><em>Margin note:</em> If $-ve$, form the table again; if $+ve$ or $0$, the solution remains the same.</span>
 Since $z_3 - c_3 &gt; 0$, optimality is unaffected ($x_1 = 0, x_2 = 4, x_3 = 0, \max z = 20$).</p>
 <div class="thm-box"><strong>Problem (New Variable — Re-optimization Required).</strong> Solve $\max z = 6x_1 + 8x_2$ s.t. $5x_1 + 10x_2 \le 60$, $4x_1 + 4x_2 \le 40$, $x_1, x_2 \ge 0$. A new product $x_3$ is added with profit Rs. $20$/unit and processing requirements $6$ h and $5$ h per unit respectively. Check whether optimality changes, and if so, find the revised optimal solution.</div>
 <p> <strong>Solution.</strong>
@@ -515,7 +515,7 @@ From the optimal tableau (same as Type 3 above): $x_1 = 8$, $x_2 = 2$, $\max z 
 Two general methods: (A) <strong>Gomory's Cutting Plane Method</strong> and (B) <strong>Branch and Bound Method</strong>.</p>
         </section><section id="a-gomory-s-cutting-plane-method" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">(A) Gomory's Cutting Plane Method</span><a class="sec-link" href="#a-gomory-s-cutting-plane-method" aria-label="Link to this section">#</a></h3>
-          <p>For a non-integer basic variable $x_{B_i}$ with largest fractional part $f_{i0}$ ($0 &lt; f_{i0} &lt; 1$), write each non-basic coefficient as $a_{ij} = \lfloor a_{ij} \rfloor + f_{ij}$ with $0 \le f_{ij} &lt; 1$ <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> fractional part must always be positive and less than $1$, e.g. $-1/7 = -1 + 6/7$</span>. The Gomorian cutting plane is:
+          <p>For a non-integer basic variable $x_{B_i}$ with largest fractional part $f_{i0}$ ($0 &lt; f_{i0} &lt; 1$), write each non-basic coefficient as $a_{ij} = \lfloor a_{ij} \rfloor + f_{ij}$ with $0 \le f_{ij} &lt; 1$ <span class="margin-note"><em>Margin note:</em> fractional part must always be positive and less than $1$, e.g. $-1/7 = -1 + 6/7$</span>. The Gomorian cutting plane is:
 \[
   f_{i0} - \sum_{j \in \text{NB}} f_{ij} x_j \le 0 \quad \Longleftrightarrow \quad -\sum_{j \in \text{NB}} f_{ij} x_j + s = -f_{i0}.
 \]</p>
@@ -523,10 +523,10 @@ Two general methods: (A) <strong>Gomory's Cutting Plane Method</strong> and (B) 
 <p> <strong>Solution.</strong>
 With slack variables $x_3, x_4 \ge 0$, first solve the LP relaxation:</p>
 <div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th></th><th>$C_j$</th><th>$2$</th><th>$2$</th><th>$0$</th><th>$0$</th><th></th></tr><tr><td>$C_B$</td><td>$B$</td><td>$x_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>Min Ratio</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$8$</td><td>$5$</td><td>$3$</td><td>$1$</td><td>$0$</td><td>$8/3$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$4$</td><td>$1$</td><td>$\boxed{2}$</td><td>$0$</td><td>$1$</td><td>$4/2=2$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-2$</td><td>$-2$</td><td>$0$</td><td>$0$</td><td>E.V. $=a_2$, L.V. $=a_4$</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$2$</td><td>$\boxed{7/2}$</td><td>$0$</td><td>$1$</td><td>$-3/2$</td><td>$4/7$</td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2$</td><td>$2$</td><td>$1/2$</td><td>$1$</td><td>$0$</td><td>$1/2$</td><td>$4$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$-1$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>E.V. $=a_1$, L.V. $=a_3$</td></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1$</td><td>$4/7$</td><td>$1$</td><td>$0$</td><td>$2/7$</td><td>$-3/7$</td><td></td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2$</td><td>$12/7$</td><td>$0$</td><td>$1$</td><td>$-1/7$</td><td>$5/7$</td><td>($12/7 = 1 + 5/7$)</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$2/7$</td><td>$4/7$</td><td>Non-integer</td></tr></table></div>
-<p><span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> Since $5/7 &gt; 4/7$, take row 2 ($x_2$). Only the positive fractional part is taken: $f_{20}=5/7$, $f_{23}=6/7$ (from $-1/7=-1+6/7$), $f_{24}=5/7$.</span>
+<p><span class="margin-note"><em>Margin note:</em> Since $5/7 &gt; 4/7$, take row 2 ($x_2$). Only the positive fractional part is taken: $f_{20}=5/7$, $f_{23}=6/7$ (from $-1/7=-1+6/7$), $f_{24}=5/7$.</span>
 <strong>Cut 1:</strong> $\dfrac{5}{7} - \left(\dfrac{6}{7}x_3 + \dfrac{5}{7}x_4\right) \le 0 \implies -\dfrac{6}{7}x_3 - \dfrac{5}{7}x_4 + s_1 = -\dfrac{5}{7}$.</p>
 <div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th></th><th>$C_j$</th><th>$2$</th><th>$2$</th><th>$0$</th><th>$0$</th><th>$0$</th><th></th></tr><tr><td>$C_B$</td><td>$B$</td><td>$x_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td><td>Max Ratio</td></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1$</td><td>$4/7$</td><td>$1$</td><td>$0$</td><td>$2/7$</td><td>$-3/7$</td><td>$0$</td><td></td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2$</td><td>$12/7$</td><td>$0$</td><td>$1$</td><td>$-1/7$</td><td>$5/7$</td><td>$0$</td><td>L.V. $=s_1$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$s_1$</td><td>$-5/7$</td><td>$0$</td><td>$0$</td><td>$\boxed{-6/7}$</td><td>$-5/7$</td><td>$1$</td><td>$\max\{-1/3,-4/5\}=-1/3 \to a_3$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$2/7$</td><td>$4/7$</td><td>$0$</td><td></td></tr><tr><td>$2$</td><td>$a_1$</td><td>$x_1$</td><td>$1/3$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-2/3$</td><td>$1/3$</td><td></td></tr><tr><td>$2$</td><td>$a_2$</td><td>$x_2$</td><td>$11/6$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$5/6$</td><td>$-1/6$</td><td>($11/6 = 1 + 5/6$)</td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$5/6$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$5/6$</td><td>$-7/6$</td><td></td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1/3$</td><td>$1/3$</td><td>Non-integer</td></tr></table></div>
-<p><strong>Cut 2</strong> (from $x_2$ row, $f_{20} = 5/6$): $\dfrac{5}{6} - \left(\dfrac{5}{6}x_4 + \dfrac{5}{6}s_1\right) \le 0$ <em>[note: handwritten p. 44 writes $-\frac{1}{6}s_1$ instead of $+\frac{5}{6}s_1$ from $-1/6 = -1 + 5/6$]</em>. Adding Cut 2 ($-x_4 - s_1 + s_2 = -1$) and pivoting on $-1$ yields the optimal integer solution:
+<p><strong>Cut 2</strong> (from $x_2$ row, $f_{20} = 5/6$): $\dfrac{5}{6} - \left(\dfrac{5}{6}x_4 + \dfrac{5}{6}s_1\right) \le 0$ <em></em>. Adding Cut 2 ($-x_4 - s_1 + s_2 = -1$) and pivoting on $-1$ yields the optimal integer solution:
 \[
   x_1 = 1, \qquad x_2 = 1, \qquad \max z = 4.
 \]</p>
@@ -537,7 +537,7 @@ LP relaxation ($x_3, x_4$ slacks):</p>
 <p>Optimal LP: $x_1 = 12/7$, $x_2 = 22/7$, $\max z = 236/7$.
 <strong>Cut 1</strong> (from $x_1$ row, $f_{20} = 5/7$): $-\dfrac{6}{7}x_3 - \dfrac{2}{7}x_4 + s_1 = -\dfrac{5}{7}$.</p>
 <div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th></th><th>$C_j$</th><th>$5$</th><th>$8$</th><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th><th></th></tr><tr><td>$C_B$</td><td>$B$</td><td>$x_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td><td>$a_6$</td><td>Max Ratio</td></tr><tr><td>$8$</td><td>$a_2$</td><td>$x_2$</td><td>$22/7$</td><td>$0$</td><td>$1$</td><td>$4/7$</td><td>$-1/7$</td><td>$0$</td><td>—</td><td></td></tr><tr><td>$5$</td><td>$a_1$</td><td>$x_1$</td><td>$12/7$</td><td>$1$</td><td>$0$</td><td>$-1/7$</td><td>$2/7$</td><td>$0$</td><td>—</td><td>L.V. $=s_1$</td></tr><tr><td>$0$</td><td>$a_5$</td><td>$s_1$</td><td>$-5/7$</td><td>$0$</td><td>$0$</td><td>$-6/7$</td><td>$\boxed{-2/7}$</td><td>$1$</td><td>—</td><td>E.V. $=a_4$ ($-1$)</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$27/7$</td><td>$2/7$</td><td>$0$</td><td>—</td><td></td></tr><tr><td>$8$</td><td>$a_2$</td><td>$x_2$</td><td>$7/2$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$-1/2$</td><td>—</td><td>($3 + 1/2$)</td></tr><tr><td>$5$</td><td>$a_1$</td><td>$x_1$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>—</td><td></td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$5/2$</td><td>$0$</td><td>$0$</td><td>$3$</td><td>$1$</td><td>$-7/2$</td><td>—</td><td>($2 + 1/2$)</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$3$</td><td>$0$</td><td>$1$</td><td>—</td><td>Non-integer</td></tr></table></div>
-<p><span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> We may choose either row $a_2$ or $a_4$ (both have fractional part $1/2$).</span>
+<p><span class="margin-note"><em>Margin note:</em> We may choose either row $a_2$ or $a_4$ (both have fractional part $1/2$).</span>
 <strong>Cut 2</strong> (from $a_2$ row): $-\dfrac{1}{2}s_1 + s_2 = -\dfrac{1}{2}$.</p>
 <div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th></th><th>$C_j$</th><th>$5$</th><th>$8$</th><th>$0$</th><th>$0$</th><th>$0$</th><th>$0$</th><th></th></tr><tr><td>$C_B$</td><td>$B$</td><td>$x_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>$a_5$</td><td>$a_6$</td><td>Notes</td></tr><tr><td>$8$</td><td>$a_2$</td><td>$x_2$</td><td>$7/2$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$-1/2$</td><td>$0$</td><td></td></tr><tr><td>$5$</td><td>$a_1$</td><td>$x_1$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td></td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$5/2$</td><td>$0$</td><td>$0$</td><td>$3$</td><td>$1$</td><td>$-7/2$</td><td>$0$</td><td>L.V. $=s_2$</td></tr><tr><td>$0$</td><td>$a_6$</td><td>$s_2$</td><td>$-1/2$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$\boxed{-1/2}$</td><td>$1$</td><td>E.V. $=a_5$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$3$</td><td>$0$</td><td>$1$</td><td>$0$</td><td></td></tr><tr><td>$8$</td><td>$a_2$</td><td>$x_2$</td><td>$4$</td><td>$0$</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$-1$</td><td></td></tr><tr><td>$5$</td><td>$a_1$</td><td>$x_1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$-1$</td><td>$0$</td><td>$0$</td><td>$2$</td><td></td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$6$</td><td>$0$</td><td>$0$</td><td>$3$</td><td>$1$</td><td>$0$</td><td>$-7$</td><td></td></tr><tr><td>$0$</td><td>$a_5$</td><td>$s_1$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$-2$</td><td>Optimal</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$0$</td><td>$3$</td><td>$0$</td><td>$0$</td><td>$2$</td><td></td></tr></table></div>
 <p>Optimal integer solution: $x_1 = 0$, $x_2 = 4$, $\max z = 32$.</p>
@@ -552,7 +552,7 @@ Dual simplex tableau:</p>
 <p>Optimal integer solution: $x_1 = 0$, $x_2 = 2$, $\max z = 2$.</p>
 <div class="thm-box"><strong>Problem (Gomory — ILPP 4).</strong> Solve: $\max z = x_1 - 2x_2$ s.t. $4x_1 + 2x_2 \le 15$, $x_1, x_2 \ge 0$ and integers.</div>
 <p> <strong>Solution.</strong>
-With slack $x_3 \ge 0$, set $x_2 = 0 \implies x_1 = 15/4$. LP optimal: $x_1 = 15/4$, $x_2 = 0$, $\max z = 15/4$. <em>[Clerical correction: handwritten p. 49 states $\max z = 15$ instead of $15/4$.]</em>
+With slack $x_3 \ge 0$, set $x_2 = 0 \implies x_1 = 15/4$. LP optimal: $x_1 = 15/4$, $x_2 = 0$, $\max z = 15/4$. <em></em>
 <strong>Cut 1:</strong> $\dfrac{3}{4} - \left(\dfrac{1}{2}x_2 + \dfrac{1}{4}x_3\right) \le 0 \implies -2x_2 - x_3 + x_4 = -3$.</p>
 <div class="tbl-wrap"><table class="math-tbl"><tr><th></th><th></th><th></th><th>$C_j$</th><th>$1$</th><th>$-2$</th><th>$0$</th><th>$0$</th><th></th></tr><tr><td>$C_B$</td><td>$B$</td><td>$x_B$</td><td>$b$</td><td>$a_1$</td><td>$a_2$</td><td>$a_3$</td><td>$a_4$</td><td>Max Ratio</td></tr><tr><td>$1$</td><td>$a_1$</td><td>$x_1$</td><td>$15/4$</td><td>$1$</td><td>$1/2$</td><td>$1/4$</td><td>$0$</td><td>L.V. $=a_4$</td></tr><tr><td>$0$</td><td>$a_4$</td><td>$x_4$</td><td>$-3$</td><td>$0$</td><td>$-2$</td><td>$\boxed{-1}$</td><td>$1$</td><td>$\max\{-5/4,-1/4\}=-1/4 \to a_3$</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$5/2$</td><td>$1/4$</td><td>$0$</td><td></td></tr><tr><td>$1$</td><td>$a_1$</td><td>$x_1$</td><td>$3$</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$1/4$</td><td></td></tr><tr><td>$0$</td><td>$a_3$</td><td>$x_3$</td><td>$3$</td><td>$0$</td><td>$2$</td><td>$1$</td><td>$-1$</td><td>Optimal</td></tr><tr><td>$z_j - c_j$</td><td></td><td>$0$</td><td>$2$</td><td>$0$</td><td>$1/4$</td><td></td></tr></table></div>
 <p>Optimal integer solution: $x_1 = 3$, $x_2 = 0$, $\max z = 3$.</p>
@@ -571,10 +571,10 @@ With slack variables $x_3, x_4 \ge 0$:</p>
         </section><section id="b-branch-and-bound-method" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">4.2</span> <span class="sec-title">(B) Branch and Bound Method</span><a class="sec-link" href="#b-branch-and-bound-method" aria-label="Link to this section">#</a></h3>
           <p> <strong>Short Note:</strong>
-The Branch and Bound method solves all-integer, mixed-integer, and zero–one LPPs by dividing the entire feasible solution space into smaller sub-problems and searching each for an optimal solution. This is useful when the number of feasible solutions is large and complete enumeration <span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> counting all feasible points</span> becomes economically impractical.
-<span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> If $x_1 = 1.5$, branch into $x_1 \le 1$ and $x_1 \ge 2$ because a fraction lies between $1$ and $2$.</span>
+The Branch and Bound method solves all-integer, mixed-integer, and zero–one LPPs by dividing the entire feasible solution space into smaller sub-problems and searching each for an optimal solution. This is useful when the number of feasible solutions is large and complete enumeration <span class="margin-note"><em>Margin note:</em> counting all feasible points</span> becomes economically impractical.
+<span class="margin-note"><em>Margin note:</em> If $x_1 = 1.5$, branch into $x_1 \le 1$ and $x_1 \ge 2$ because a fraction lies between $1$ and $2$.</span>
 The method imposes upper and/or lower bounds on decision variables in each sub-problem, discarding any sub-problem worse than the current feasible bound (fathoming), until no more sub-problems can be created.
-<span class="ednote"><span class="ednote-lbl">Margin note, translated:</span> If both $x_1, x_2$ are non-integers, graphical branching can become tedious — avoid the graphical shortcut when many branches arise.</span></p>
+<span class="margin-note"><em>Margin note:</em> If both $x_1, x_2$ are non-integers, graphical branching can become tedious — avoid the graphical shortcut when many branches arise.</span></p>
 <div class="thm-box"><strong>Problem (Branch and Bound — Maximization 1).</strong> Solve: $\max z = 2x_1 + 5x_2$ s.t. $3x_1 + 6x_2 \le 24$, $6x_1 + 12x_2 \le 18$, $2x_1 + 8x_2 \le 20$, $x_1, x_2 \ge 0$ and integers.</div>
 <p> <strong>Solution.</strong>
 Intercept forms: $\dfrac{x_1}{8} + \dfrac{x_2}{4} = 1$, $\dfrac{x_1}{3} + \dfrac{x_2}{3/2} = 1$, $\dfrac{x_1}{10} + \dfrac{x_2}{5/2} = 1$.
@@ -593,7 +593,7 @@ Optimal root LP: $x_1 = 8$, $x_2 = 9/4 = 2.25$, $Z_U = 35.25$. Branch on $x_2 = 
 <figure class="note-fig"><img src="/notes/svg/operations-research-lng1-mmc42-msc-sem-iv_fig4.svg" alt="Branch and Bound Problem 2: feasible regions for Root LP and Sub-problems (A)&amp;ndash;(F)." width="736" height="197" loading="lazy" decoding="async"><figcaption>Branch and Bound Problem 2: feasible regions for Root LP and Sub-problems (A)–(F).</figcaption></figure>
   
 <ul class="note-list"><li><strong>Sub-problem (A) ($x_2 \le 2$):</strong> Optimal at $(8, 2)$ with $\max z = 24 + 10 = \mathbf{34}$ (integer! Sets new lower bound $Z_L = 34$).</li><li><strong>Sub-problem (B) ($x_2 \ge 3$):</strong> Optimal at $(13/2, 3) = (6.5, 3)$ with $\max z = 34.5$ ($&gt; 34$, so branch on $x_1 = 6.5$ into $x_1 \le 6$ and $x_1 \ge 7$).</li><li><strong>Sub-problem (C) ($x_2 \ge 3, x_1 \le 6$):</strong> Optimal at $(6, 13/4) = (6, 3.25)$ with $\max z = 18 + 65/4 = 34.25$ ($&gt; 34$, branch on $x_2 = 3.25$ into $x_2 \le 3$ and $x_2 \ge 4$).</li><li><strong>Sub-problem (D) ($x_2 \ge 3, x_1 \ge 7$):</strong> $2(7) + 4(3) = 26 &gt; 25 \implies$ <strong>infeasible</strong>.</li><li><strong>Sub-problem (E) ($x_2 = 3, x_1 \le 6$):</strong> Optimal at $(6, 3)$ with $z = 33 &lt; 34$ (fathomed).</li><li><strong>Sub-problem (F) ($x_2 \ge 4, x_1 \le 6$):</strong> Optimal at $(4.5, 4)$ with $z = 33.5 &lt; 34$ (fathomed).</li></ul>
-<figure class="note-fig"><img src="/notes/svg/operations-research-lng1-mmc42-msc-sem-iv_fig5.svg" alt="Figure 5 in Operations Research" width="552" height="166" loading="lazy" decoding="async"></figure><p> <strong>Optimal integer solution:</strong> $(x_1, x_2) = (8, 2)$, $\max z = 34$. <em>[Clerical correction: The handwritten summary line on p. 58 writes “$(8,3,34)$” instead of “$(8,2,34)$” from Sub-problem (A).]</em></p>
+<figure class="note-fig"><img src="/notes/svg/operations-research-lng1-mmc42-msc-sem-iv_fig5.svg" alt="Figure 5 in Operations Research" width="552" height="166" loading="lazy" decoding="async"></figure><p> <strong>Optimal integer solution:</strong> $(x_1, x_2) = (8, 2)$, $\max z = 34$. <em></em></p>
 <div class="thm-box"><strong>Problem (Branch and Bound — Minimization).</strong> Solve the all-integer programming problem using the Branch and Bound method:
 $$\begin{aligned}
   \min z &amp;= 3x_1 + 2.5x_2 \\
@@ -606,14 +606,14 @@ Solving both equalities gives the intersection $(15, 2.5)$ with $\min z = 3(15) 
 Initial lower bound: $Z_L = 51.25$. Branch on $x_2 = 2.5$ into <strong>Sub-problem (A)</strong> ($x_2 \le 2$) and <strong>Sub-problem (B)</strong> ($x_2 \ge 3$).</p>
 <figure class="note-fig"><img src="/notes/svg/operations-research-lng1-mmc42-msc-sem-iv_fig6.svg" alt="Branch and Bound Problem 3: Root LP feasible region and branching lines x_2  2, x_2  3." width="613" height="353" loading="lazy" decoding="async"><figcaption>Branch and Bound Problem 3: Root LP feasible region and branching lines $x_2 \le 2$, $x_2 \ge 3$.</figcaption></figure>
   
-<ul class="note-list"><li><strong>Sub-problem (A) ($x_2 \le 2$):</strong> Optimal at $(16, 2)$ with $\min z = 48 + 5 = 53$ (integer feasible).</li><li><strong>Sub-problem (B) ($x_2 \ge 3$):</strong> Optimal at $(14.66, 3)$ with $\min z = 51.5$ ($&lt; 53$, branch on $x_1 = 14.66$ into $x_1 \le 14$ and $x_1 \ge 15$).</li><li><strong>Sub-problem (C) ($x_2 \ge 3, x_1 \le 14$):</strong> At $x_1 = 14$, $3(14) + 2x_2 = 50 \implies 2x_2 = 8 \implies x_2 = 4$. Thus $(x_1, x_2) = (14, 4)$ with $\min z = 42 + 10 = \mathbf{52}$ (integer!). <em>[Clerical correction: Handwritten p. 60 writes “$x_1 = 14, x_2 = 3$” below the plot, though both the calculation $2x_2 = 8 \implies x_2 = 4$, $42 + 10 = 52$ and the branching tree correctly give $(14, 4; 52)$.]</em></li><li><strong>Sub-problem (D) ($x_2 \ge 3, x_1 \ge 15$):</strong> Optimal at $(15, 3)$ with $\min z = 45 + 7.5 = 52.5$.</li></ul>
+<ul class="note-list"><li><strong>Sub-problem (A) ($x_2 \le 2$):</strong> Optimal at $(16, 2)$ with $\min z = 48 + 5 = 53$ (integer feasible).</li><li><strong>Sub-problem (B) ($x_2 \ge 3$):</strong> Optimal at $(14.66, 3)$ with $\min z = 51.5$ ($&lt; 53$, branch on $x_1 = 14.66$ into $x_1 \le 14$ and $x_1 \ge 15$).</li><li><strong>Sub-problem (C) ($x_2 \ge 3, x_1 \le 14$):</strong> At $x_1 = 14$, $3(14) + 2x_2 = 50 \implies 2x_2 = 8 \implies x_2 = 4$. Thus $(x_1, x_2) = (14, 4)$ with $\min z = 42 + 10 = \mathbf{52}$ (integer!). <em></em></li><li><strong>Sub-problem (D) ($x_2 \ge 3, x_1 \ge 15$):</strong> Optimal at $(15, 3)$ with $\min z = 45 + 7.5 = 52.5$.</li></ul>
 <p> 
  <strong>Complete Branch and Bound Tree:</strong></p>
 <figure class="note-fig"><img src="/notes/svg/operations-research-lng1-mmc42-msc-sem-iv_fig7.svg" alt="Figure 7 in Operations Research" width="509" height="163" loading="lazy" decoding="async"></figure><p> <strong>Optimal integer solution:</strong> $x_1 = 14$, $x_2 = 4$, $\min z = 52$.</p>
         </section>
 
 </div>
-<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original; bracketed notes were added while typing. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
+<footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original. If something looks wrong, check the original PDF and <a href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">tell us</a>.</p></footer>
 </article>
 </div>
 </div><!--/APP--></main>
