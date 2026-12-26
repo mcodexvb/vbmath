@@ -7,7 +7,7 @@ Writes
   data/notes/<slug>.html     cleaned note body, one <section> per heading
   data/notes/notes.json      one record per note (title, programme, semester, sections, …)
   data/syllabus.json         syllabus units and topics, each topic matched to note sections
-  site/notes/svg/*.svg       figures used by the notes
+  data/notes/svg/*.svg       figures used by the notes (bundled per note by build_notes.py)
 Then run tools/build_site.py to write the pages.
 
 Topic → note matching is done here, not taken from the bundle: each topic is matched (BM25)
@@ -662,7 +662,7 @@ def main():
     json.dump(dict(notes=records), open(os.path.join(out_dir, 'notes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     write_review(PRIV, REVIEW)
     # figures
-    sd = os.path.join(ROOT, 'site/notes/svg'); os.makedirs(sd, exist_ok=True)
+    sd = os.path.join(ROOT, 'data/notes/svg'); os.makedirs(sd, exist_ok=True)   # build_notes.py bundles them per note
     for f in os.listdir(sd):
         if f not in svgs: os.remove(os.path.join(sd, f))
     for f in svgs:

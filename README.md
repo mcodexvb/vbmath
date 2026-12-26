@@ -71,10 +71,11 @@ tools/
   import_tex.py        audited LaTeX papers → questions.jsonl
   tag.py, topics.py    first-pass topic tagger
   build_site.py        questions + scans → site/data/*.json, and the note and syllabus pages (build_notes.py)
-  import_notes.py      a typed-notes bundle → data/notes/, data/syllabus.json, site/notes/svg/
+  import_notes.py      a typed-notes bundle → data/notes/ (figures in data/notes/svg/), data/syllabus.json
                        (checked corrections are read from, and the editor's review page written to,
                        a private folder outside the repo: VBMATH_REVIEW_DIR)
   notes_fixes.json     hand repairs of garbled passages in the typed notes
+  (build_notes.py packs each note's figures into site/notes/<slug>/figs.json, drawn inline by the page)
   link_exams.py        past exam questions → the note section that teaches them (data/notes/exam_links.json)
   sync_mathqp.py       MathQP's copy of each VB question and its worked solution (data/mathqp_links.json);
                        run with a checkout of the MathQP repo whenever MathQP adds solutions, then rebuild

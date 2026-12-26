@@ -3825,6 +3825,21 @@
       if (el) { el.scrollIntoView({block: "start"}); history.replaceState(history.state, "", "#" + id); }
       if (toc && window.matchMedia("(max-width:1040px)").matches) toc.open = false;
     });
+    // figures: one bundle per note, fetched once, drawn inline so they follow the page colours
+    const figEls = $$(".fig-svg[data-fig]", doc);
+    let figReq = null;
+    const drawFig = (el) => {
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      figReq ??= fetch("/notes/" + encodeURIComponent(slug) + "/figs.json").then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
+      return figReq.then((figs) => { el.innerHTML = figs[el.dataset.fig] || ""; }).catch(() => { el.dataset.done = ""; figReq = null; el.classList.add("fig-failed"); });
+    };
+    if (figEls.length) {
+      if ("IntersectionObserver" in window) {
+        const fio = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { drawFig(e.target); fio.unobserve(e.target); } }), {rootMargin: "800px 0px"});
+        figEls.forEach((el) => fio.observe(el));
+      } else figEls.forEach(drawFig);
+    }
     const fillExams = async (d) => {
       const list = $(".sx-list", d); if (!list || list.dataset.done) return;
       list.dataset.done = "1"; list.innerHTML = `<p class="loading" role="status">Loading the questions…</p>`;
@@ -3843,6 +3858,7 @@
       const b = e.currentTarget, label = b.textContent;
       b.textContent = "Preparing…"; b.disabled = true;
       sections.forEach(render);
+      await Promise.all(figEls.map(drawFig));
       await mjQueue;
       b.textContent = label; b.disabled = false;
       window.print();

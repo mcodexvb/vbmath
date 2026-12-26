@@ -34,6 +34,39 @@ def norm_code(code):
     c = re.sub(r'[^A-Za-z0-9]', '', c).upper()
     return re.sub(r'(?<=[A-Z])0+(?=\d)', '', c)
 
+def svg_for_page(svg, n):
+    """One dvisvgm figure made ready to sit inline in a page: no XML header or comments,
+    ids made unique per figure, size left to CSS (the viewBox keeps the shape)."""
+    svg = re.sub(r'<\?xml[^>]*\?>|<!--.*?-->', '', svg, flags=re.S).strip()
+    pre = f'f{n}-'
+    svg = re.sub(r"\bid='([^']+)'", lambda m: f"id='{pre}{m.group(1)}'", svg)
+    svg = re.sub(r"href='#([^']+)'", lambda m: f"href='#{pre}{m.group(1)}'", svg)
+    svg = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{pre}{m.group(1)})", svg)
+    svg = re.sub(r"(<svg[^>]*?)\s(?:width|height)='[^']*'", r'\1', svg, count=1)
+    svg = re.sub(r"(<svg[^>]*?)\s(?:width|height)='[^']*'", r'\1', svg, count=1)
+    svg = svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
+    return re.sub(r'>\s+<', '><', svg)
+
+def bundle_figures(slug, body, svg_dir, out_dir):
+    """Figures are not separate files on the site: each note's figures go into one
+    /notes/<slug>/figs.json, which the page loads when a figure comes near the screen."""
+    figs, k = {}, [0]
+    def ph(m):
+        name, alt = m.group(1), m.group(2)
+        w = re.search(r'width="(\d+)"', m.group(0)); h = re.search(r'height="(\d+)"', m.group(0))
+        p = os.path.join(svg_dir, name)
+        if not os.path.exists(p): return m.group(0)
+        k[0] += 1
+        key = re.sub(r'\.svg$', '', name)
+        figs[key] = svg_for_page(open(p, encoding='utf-8', errors='replace').read(), k[0])
+        style = f' style="max-width:{w.group(1)}px;aspect-ratio:{w.group(1)}/{h.group(1)}"' if w and h else ''
+        return f'<div class="fig-svg" data-fig="{key}" role="img" aria-label="{alt}"{style}></div>'
+    body = re.sub(r'<img src="/notes/svg/([^"]+)" alt="([^"]*)"[^>]*>', ph, body)
+    if figs:
+        os.makedirs(out_dir, exist_ok=True)
+        json.dump(figs, open(os.path.join(out_dir, 'figs.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    return body, len(figs)
+
 def add_exam_blocks(body, secs):
     """After each section's own text (before its first subsection), a collapsed list of the past exam
     questions matched to it; app.js fills it with question cards when it is opened."""
@@ -121,7 +154,7 @@ def build(page, urls):
     json.dump(dict(notes=site_notes), open(os.path.join(ROOT, 'site/data/notes.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(dict(units=site_units), open(os.path.join(ROOT, 'site/data/syllabus.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # ---- one page per note
-    keep = {'svg'}
+    keep = set()
     for n in notes:
         body = open(os.path.join(ROOT, 'data/notes', n['slug'] + '.html'), encoding='utf-8').read()
         path = f'/notes/{n["slug"]}/'
@@ -131,6 +164,7 @@ def build(page, urls):
         ld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': n['title'], 'url': SITE + path, 'learningResourceType': 'Lecture notes',
               'educationalLevel': 'Undergraduate' if n['prog'] == 'BSc' else 'Postgraduate', 'inLanguage': 'en', 'isAccessibleForFree': True,
               'about': n['subject'], 'provider': {'@type': 'Organization', 'name': 'VBMath'}}
+        body, _ = bundle_figures(n['slug'], body, os.path.join(ROOT, 'data/notes/svg'), os.path.join(ROOT, 'site/notes', n['slug']))
         body, nq = add_exam_blocks(body, EX['notes'].get(n['slug'], {}))
         page(path, title, desc, note_page(n, body, by_id, nq), ld)
         urls.append((path, '0.6'))
