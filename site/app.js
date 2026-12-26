@@ -234,6 +234,9 @@
     });
   }
   let catalogueReady = false, questionsReady = false;
+  // question -> note section it is taught in, and questions with a worked solution on MathQP
+  let QL = { n: [], q: {}, mq: {} };
+  const MQP = "https://mathqp.pages.dev/";
   let catalogueRequest, questionRequest, academicPaperCount;
   function setPapers(papers) {
     D.papers = papers;
@@ -258,8 +261,8 @@
   }
   function load() {
     const names = ["competitive", "scholarship"];
-    questionRequest ??= Promise.all([loadCatalogue(), loadJSON("questions"), ...names.map((name) => loadJSON(name))])
-      .then(async ([, academicQuestions, ...datasets]) => {
+    questionRequest ??= Promise.all([loadCatalogue(), loadJSON("questions"), loadJSON("qlinks").then((d) => { QL = d; }, () => {}), ...names.map((name) => loadJSON(name))])
+      .then(async ([, academicQuestions, , ...datasets]) => {
         // A tab can keep an older catalogue in memory while fetching the current bank.
         const academicPapers = D.papers.slice(0, academicPaperCount);
         const fromCatalogue = D.papers.slice(academicPaperCount);
@@ -413,9 +416,12 @@
     const tags = [];
     q.t.slice(0, 2).forEach((k) => tags.push(`<a class="tag" style="--h:${hue(D.broad.indexOf(D.topics[k][0]))}" href="${L("search")}" data-ft="${k}" title="${esc(D.topics[k][0])} › ${esc(D.topics[k][1])}"><span>${esc(D.topics[k][1])}</span></a>`));
     if (!q.t.length) q.tb.slice(0, 1).forEach((b) => tags.push(`<a class="tag" style="--h:${hue(b)}" href="${L("search")}" data-fb="${b}"><span>${esc(D.broad[b])}</span></a>`));
+    const nl = QL.q[q.id];
+    if (nl && QL.n[nl[0]] && opts.note !== QL.n[nl[0]][0]) tags.push(`<a class="tag tag-note" href="/notes/${QL.n[nl[0]][0]}/#${esc(nl[1])}" title="Read about this in the note ${esc(QL.n[nl[0]][1])}"><span>Note: ${esc(QL.n[nl[0]][1])}</span></a>`);
+    if (QL.mq[q.id]) tags.push(`<a class="tag tag-mqp" href="${MQP}p/${esc(QL.mq[q.id])}" target="_blank" rel="noopener" title="Step-by-step solution on MathQP"><span>Solution on MathQP</span></a>`);
     if (q.rep.length > 1) tags.push(`<span class="tag rep" title="Same wording in ${q.rep.join(", ")}">↻ Asked ${q.rep.length}× · ${q.rep.slice(-3).join(", ")}${q.rep.length > 3 ? "…" : ""}</span>`);
     const src = opts.noSource ? `<span class="qsrc"></span>` : `<a class="qsrc" href="${L("paper-" + p.key)}">${esc(semLabel(p))} · ${p.year}${p.kind[0] === "i" ? " · Internal" : ""} · <span class="code">${esc(pname(p))}</span></a>`;
-    return `<article class="q${on ? " in" : ""}" data-id="${esc(q.id)}">
+    return `<article class="q${on ? " in" : ""}"${opts.anchor ? ` id="${esc(q.id)}"` : ""} data-id="${esc(q.id)}">
       <header class="qh"><span class="qn">${esc(opts.num ?? (q.qno ? "Q" + qLabel(q) : "Practice question"))}</span>${src}${q.marks != null ? `<span class="qmk">${esc(fmtMarks(q))} mark${q.marks === 1 ? "" : "s"}</span>` : ""}</header>
       <div class="qbody">${texToHtml(q.tex)}</div>
       ${q.answer ? `<details class="q-answer"><summary>${q.answerOrigin ? "Answer from compilation" : "Official answer"}</summary>
@@ -1619,6 +1625,7 @@
         <a class="feature" href="${L("preview")}" data-open-coll><span class="fi">${IC.file || IC.plus}</span><h3>Build a paper</h3><p>Collect questions from any year, reorder them, preview an A4 paper, then print it or take the LaTeX.</p><span class="go">Open your collection</span></a>
         <a class="feature" href="${L("contribute")}"><span class="fi">${IC.plus}</span><h3>Contribute</h3><p>Send scans, type a missing question, fix a topic or share a solution. A reviewer checks every change.</p><span class="go">Ways to help</span></a>
       </div></section>
+      <aside class="mqp-band" aria-label="MathQP"><div><b>Worked solutions on MathQP</b><span>Our sister site has these Visva-Bharati questions with step-by-step solutions, and papers from other universities, NET, GATE and JAM to practise with.</span></div><a class="btn btn-ghost btn-sm" href="${MQP}" target="_blank" rel="noopener">Open MathQP</a></aside>
     </div>`;
   }
   function viewDailyQuestion(qp, qod) {
@@ -1895,7 +1902,7 @@
     let html = "", sec = null;
     for (const q of qs) {
       if (q.sec !== sec) { sec = q.sec; if (sec) html += `<div class="secthead">${esc(plainOf(sec))}</div>`; }
-      html += q.stem ? `<p class="rubric">${esc(qLabel(q))}. ${texToHtml(q.tex)}</p>` : qCard(q, { noSource: true, num: "Q" + qLabel(q) });
+      html += q.stem ? `<p class="rubric">${esc(qLabel(q))}. ${texToHtml(q.tex)}</p>` : qCard(q, { noSource: true, anchor: true, num: "Q" + qLabel(q) });
     }
     const siblings = D.papers.filter((x) => x.prog === p.prog && x.sem === p.sem && x.year === p.year && x !== p);
     const other = D.papers.filter((x) => x.prog === p.prog && x.code && x.code === p.code && x !== p).sort((a, b) => b.year - a.year);
@@ -1912,6 +1919,7 @@
         <button class="btn btn-ghost btn-sm" type="button" id="addall">${IC.plus} Collect all</button>
         <button class="btn btn-ghost btn-sm" type="button" id="copypaper">${IC.copy} Copy LaTeX</button>
         ${scans.slice(0, 1).map((s) => `<a class="btn btn-ghost btn-sm" href="${scanUrl(s.id)}" target="_blank" rel="noopener">${IC.scan} Original scan</a>`).join("")}
+        ${(() => { const id = qs.map((q) => QL.mp && QL.mp[q.id]).find(Boolean); if (!id) return ""; const sol = qs.some((q) => QL.mq[q.id]); return `<a class="btn btn-ghost btn-sm" href="${MQP}p/${esc(id)}" target="_blank" rel="noopener" title="This paper on MathQP">${sol ? "Solutions on MathQP" : "Open on MathQP"}</a>`; })()}
       </div>
       ${p.rule ? `<p class="rubric">${esc(plainOf(p.rule))}</p>` : ""}
       ${paperSearch()}<div id="paperqs">${html}</div>
@@ -3816,6 +3824,20 @@
       const id = decodeURIComponent(a.getAttribute("href").slice(1)), el = document.getElementById(id);
       if (el) { el.scrollIntoView({block: "start"}); history.replaceState(history.state, "", "#" + id); }
       if (toc && window.matchMedia("(max-width:1040px)").matches) toc.open = false;
+    });
+    const fillExams = async (d) => {
+      const list = $(".sx-list", d); if (!list || list.dataset.done) return;
+      list.dataset.done = "1"; list.innerHTML = `<p class="loading" role="status">Loading the questions…</p>`;
+      try { await load(); } catch (err) { list.dataset.done = ""; list.innerHTML = `<p class="muted">The questions could not be loaded. Please try again.</p>`; return; }
+      const qs = d.dataset.qids.split(",").map((id) => D.byId.get(id)).filter(Boolean);
+      list.innerHTML = qs.map((q) => qCard(q, { note: slug })).join("") || `<p class="muted">No questions found.</p>`;
+      typeset(list);
+    };
+    $$("details.sec-exams", app).forEach((d) => d.addEventListener("toggle", () => { if (d.open) fillExams(d); }));
+    $("[data-open-exams]", app)?.addEventListener("click", (e) => {
+      e.preventDefault();
+      const d = $("details.sec-exams", app); if (!d) return;
+      d.open = true; d.scrollIntoView({block: "center"});
     });
     $("[data-note-print]", app)?.addEventListener("click", async (e) => {
       const b = e.currentTarget, label = b.textContent;

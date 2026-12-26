@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from notes_tex import clean_body
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
+SRC = sys.argv[1] if len(sys.argv) > 1 else (sys.exit(__doc__) if __name__ == '__main__' else '')
 ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8}
 TEACHERS = {'TB', 'KH', 'DB', 'JC', 'SB', 'NP', 'PC', 'PKM', 'APM', 'TRM', 'LNG', 'AKB', 'SRay', 'MMP'}
 
@@ -86,6 +86,98 @@ def subject(t):
 def extract_body(page):
     m = re.search(r'<div class="note-body">(.*)</div>\s*</article>', page, re.S)
     return m.group(1) if m else ''
+
+HEAD_RX = re.compile(r'(<h([23]) class="note-h"><span class="sec-num">[^<]*</span> <span class="sec-title">)(.*?)(</span><a class="sec-link"[^>]*>#</a></h\2>)(\s*)(<p>(.*?)</p>)?', re.S)
+
+def unbalanced(t):
+    t = re.sub(r'\\\$', '', t)
+    return t.count('$') % 2 == 1 or t.count('{') != t.count('}')
+
+def group_end(s, i):
+    """s[i] == '{': index just past its matching '}' (or len(s))."""
+    d = 0
+    for j in range(i, len(s)):
+        c = s[j]
+        if c == '\\': continue
+        if c == '{' and (j == 0 or s[j - 1] != '\\'): d += 1
+        elif c == '}' and (j == 0 or s[j - 1] != '\\'):
+            d -= 1
+            if d == 0: return j + 1
+    return len(s)
+
+def fix_math(body, stats):
+    """Small TeX repairs MathJax would otherwise show as errors."""
+    n0 = len(body)
+    # a display equation typed twice: \[ \[ … \] \]
+    body, k = re.subn(r'\\\[\s*\\\[', r'\\[', body); stats['math_fix'] += k
+    body, k = re.subn(r'\\\]\s*\\\]', r'\\]', body); stats['math_fix'] += k
+    # sol^{\text{n}} written inside \text{…}
+    body, k = re.subn(r'\\text\{(\w+)\^\{\\text\{(\w+)\}\}', r'\\text{\1}^{\\text{\2}}\\text{', body); stats['math_fix'] += k
+    body, k = re.subn(r'\\text\{([^{}$]*?)(\w+)\^\{(\w+)\}', r'\\text{\1\2}^{\\text{\3}}\\text{', body); stats['math_fix'] += k
+    body, k = re.subn(r'\\hfill\s*', r'\\qquad ', body); stats['math_fix'] += k
+    # \text{ … \text{…} … }: the inner \text is already text
+    out, i = [], 0
+    while True:
+        j = body.find('\\text{', i)
+        if j < 0: out.append(body[i:]); break
+        e = group_end(body, j + 5)
+        inner = body[j + 6:e - 1]
+        if '\\text{' in inner:
+            while True:
+                k2 = inner.find('\\text{')
+                if k2 < 0: break
+                e2 = group_end(inner, k2 + 5)
+                inner = inner[:k2] + inner[k2 + 6:e2 - 1] + inner[e2:]
+                stats['math_fix'] += 1
+        if '\\&amp;' in inner:                       # \& is not a text-mode command in MathJax
+            inner = inner.replace('\\&amp;', '}\\&amp;\\text{'); stats['math_fix'] += 1
+        out.append(body[i:j] + '\\text{' + inner + '}'); i = e
+    body, k = re.subn(r'\\text\{([^{}$]*?)(\w+)\^\{(\w+)\}', r'\\text{\1\2}^{\\text{\3}}\\text{', ''.join(out)); stats['math_fix'] += k
+    return body
+
+def hand_fixes(body, items, stats):
+    """tools/notes_fixes.json: hand repairs of passages the typing left garbled."""
+    for find, rep in items:
+        if body.count(find) != 1:
+            stats['fix_failed'] += 1; print('fix failed', repr(find[:70]), file=sys.stderr); continue
+        a = body.find(find); b = a + len(find)
+        if rep.startswith('@@CUT-TO-BOX-END@@'):          # replace up to the end of the enclosing box
+            rep = rep[len('@@CUT-TO-BOX-END@@'):]
+            m = re.search(r'</div>', body[b:])
+            b = b + m.start() if m else b
+        body = body[:a] + rep + body[b:]; stats['hand_fixes'] += 1
+    return body
+
+def tidy_text(body, stats):
+    """Leftovers of LaTeX layout commands and doubled labels from the typing."""
+    body, k = re.subn(r'<p>\s*(?:height|width)\s*[\d.]+pt\s*</p>\s*', '', body); stats['tidy'] += k
+    body, k = re.subn(r'(?<![\\\w])(?:height|width)\s*[\d.]+pt\b\s*', '', body); stats['tidy'] += k
+    body, k = re.subn(r'(?<![\\\w])sep\d+pt\b\s*', '', body); stats['tidy'] += k
+    body, k = re.subn(r'(<h4 class="prob-h">)Problem\s+Problem\b', r'\1Problem', body); stats['tidy'] += k
+    body, k = re.subn(r'\s*<span class="muted">·\s*(?:Source pp?\.\s*[\d–\-, ]+)?\s*</span>', '', body); stats['tidy'] += k
+    body, k = re.subn(r'<span class="muted">·\s*([^<]*?);\s*Source pp?\.\s*[\d–\-, ]+</span>', r'<span class="muted">· \1</span>', body); stats['tidy'] += k
+    return body
+
+def fix_headings(body):
+    """Tidy section titles: underline tags, stray asterisks and colons go; a title that was cut inside
+    its maths (an unclosed { or $) gets a short label, and its full words open the section instead."""
+    def fix(m):
+        pre, lvl, t, post, gap, para, ptext = m.groups()
+        t = re.sub(r'</?u>', '', t).strip()
+        t = re.sub(r'^[*•]\s*', '', t).strip()
+        t = re.sub(r'\s*:\s*$', '', t)
+        if t in ('Q.', 'Q'): t = 'Question'
+        if unbalanced(t) and ptext is not None:
+            q = re.sub(r'\\\$', '', t)
+            close = '}' * max(0, q.count('{') - q.count('}'))
+            full = (t + close + ptext).strip()
+            if unbalanced(full): return pre + t + post + gap + para
+            lab = re.match(r'^\(?(\d+[a-z]?)\)\s*', full)
+            short = f'Problem {lab.group(1)}' if lab else re.split(r'\$', t, 1)[0].strip(' ,:;') or 'Problem'
+            stmt = full[lab.end():] if lab else full
+            return pre + short + post + gap + f'<p class="prob-stmt">{stmt}</p>'
+        return pre + t + post + gap + (para or '')
+    return HEAD_RX.sub(fix, body)
 
 def restructure(body, slug, title):
     # section headings: keep ids, replace the visible "#slug" text with a small link
@@ -154,7 +246,7 @@ def apply_corrections(body, items, stats):
     for it in items:          # every edit is located in the uncorrected text, then applied from the end
         for e in it.get('edits', []):
             if body.count(e['find']) != 1:
-                stats['edit_failed'] += 1; continue
+                stats['edit_failed'] += 1; print('edit failed', it['id'], repr(e['find'][:80]), file=sys.stderr); continue
             rep = e['replace']
             if it['id'] == 'new' and '{{CORR}}' in rep:
                 news.append(it.get('was', '')); rep = rep.replace('{{CORR}}', '{{CORR%d}}' % (len(news) - 1))
@@ -478,6 +570,8 @@ def main():
     cp = os.path.join(PRIV, 'notes_corrections.json')
     CORR = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
     REVIEW = {}
+    fp = os.path.join(ROOT, 'tools/notes_fixes.json')
+    FIX = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else {}
     cst = collections.Counter()
     for rec in notes_idx:
         meta = meta_for(rec)
@@ -486,7 +580,11 @@ def main():
         body = clean_body(extract_body(page), rec['slug'], stats, table)
         body = tidy_html(restructure(body, rec['slug'], meta['title']))
         if rec['slug'] in CORR: body = apply_corrections(body, CORR[rec['slug']], cst)
+        body = fix_headings(body)
+        body = fix_math(body, cst)
         REVIEW[rec['slug']] = (meta['title'], []); body = strip_editorial(body, REVIEW[rec['slug']][1])
+        body = hand_fixes(body, FIX.get(rec['slug'], []), cst)
+        body = tidy_text(body, cst)
         svgs.update(re.findall(r'src="/notes/svg/([^"]+)"', body))
         secs = sections_of(body)
         open(os.path.join(out_dir, rec['slug'] + '.html'), 'w', encoding='utf-8').write(body.strip() + '\n')

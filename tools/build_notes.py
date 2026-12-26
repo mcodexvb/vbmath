@@ -34,7 +34,24 @@ def norm_code(code):
     c = re.sub(r'[^A-Za-z0-9]', '', c).upper()
     return re.sub(r'(?<=[A-Z])0+(?=\d)', '', c)
 
-def note_page(n, body, units_by_id):
+def add_exam_blocks(body, secs):
+    """After each section's own text (before its first subsection), a collapsed list of the past exam
+    questions matched to it; app.js fills it with question cards when it is opened."""
+    if not secs: return body, 0
+    total = 0
+    def blk(ids):
+        return (f'<details class="sec-exams" data-qids="{",".join(ids)}"><summary><span class="sx-lbl">Asked in exams</span>'
+                f'<span class="sx-n">{len(ids)} question{"s" if len(ids) != 1 else ""}</span></summary><div class="sx-list" aria-live="polite"></div></details>')
+    for sid, ids in secs.items():
+        m = re.search(rf'<section id="{re.escape(sid)}" class="note-(?:sec|subsec)">', body)
+        if not m: continue
+        nxt = re.compile(r'<section id="|</section>').search(body, m.end())
+        at = nxt.start() if nxt else len(body)
+        body = body[:at] + blk(ids) + '\n' + body[at:]
+        total += len(ids)
+    return body, total
+
+def note_page(n, body, units_by_id, nq=0):
     secs = n['sections']
     toc = []
     for sid, num, title, lvl in secs:
@@ -44,6 +61,7 @@ def note_page(n, body, units_by_id):
     meta = ([n['kind'] if n['kind'] != 'Lab' else 'Lab and programs'] if n['kind'] != 'Notes' else []) + [f'{len(secs)} sections' if len(secs) != 1 else '1 section']
     if n.get('figures'): meta.append(f'{n["figures"]} figures' if n['figures'] != 1 else '1 figure')
     if n.get('words'): meta.append(f'about {max(1, round(n["words"] / 220))} min read')
+    if nq: meta.append(f'<a href="#" data-open-exams>{nq} exam question{"s" if nq != 1 else ""}</a>')
     if n.get('by'): meta.append('Source: ' + ', '.join(n['by']))
     pdf = f'<a class="btn btn-ghost btn-sm" href="{H.escape(n["pdf"])}" target="_blank" rel="noopener">Original PDF</a>' if n.get('pdf') else ''
     sem_link = f'/notes/?prog={n["prog"]}' + (f'&amp;sem={n["sem"]}' if n.get('sem') else '')
@@ -62,6 +80,7 @@ def note_page(n, body, units_by_id):
 <div class="note-body">
 {body}
 </div>
+<aside class="mqp-band" aria-label="MathQP"><div><b>Worked solutions and practice papers</b><span>MathQP has these Visva-Bharati questions with step-by-step solutions, plus papers from other universities, NET, GATE and JAM.</span></div><a class="btn btn-ghost btn-sm" href="https://mathqp.pages.dev/" target="_blank" rel="noopener">Open MathQP</a></aside>
 <footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original. If something looks wrong, check the original PDF and <a href="{GH_ISSUE}" target="_blank" rel="noopener">tell us</a>.</p></footer>
 </article>
 </div>
@@ -76,6 +95,17 @@ def build(page, urls):
     units = json.load(open(sj, encoding='utf-8'))['units']
     by_id = {u['id']: u for u in units}
     titles = {n['slug']: n['title'] for n in notes}
+    ej = os.path.join(ROOT, 'data/notes/exam_links.json')
+    EX = json.load(open(ej, encoding='utf-8')) if os.path.exists(ej) else {'notes': {}, 'questions': {}}
+    mj = os.path.join(ROOT, 'data/mathqp_links.json')
+    MQ = json.load(open(mj, encoding='utf-8')) if os.path.exists(mj) else {'q': {}, 'sol': []}
+    ni = {n['slug']: i for i, n in enumerate(notes)}
+    secs_of = {n['slug']: {x[0] for x in n['sections']} for n in notes}
+    ql = dict(n=[[n['slug'], n['title']] for n in notes],
+              q={q: [ni[s], sid] for q, (s, sid) in EX['questions'].items() if s in ni and sid in secs_of[s]},
+              mq={q: MQ['q'][q] for q in MQ['sol'] if q in MQ['q']},
+              mp={ref: pid for pid, ref in MQ.get('papers', {}).items()})
+    json.dump(ql, open(os.path.join(ROOT, 'site/data/qlinks.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # ---- site data for the app
     site_notes = [dict(s=n['slug'], t=n['title'], p=n['prog'], sc=n['scheme'], m=n.get('sem'), sub=n['subject'], k=n['kind'],
                        f=n.get('figures', 0), w=n.get('words', 0), by=n.get('by', []), pdf=n.get('pdf'),
@@ -101,7 +131,8 @@ def build(page, urls):
         ld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': n['title'], 'url': SITE + path, 'learningResourceType': 'Lecture notes',
               'educationalLevel': 'Undergraduate' if n['prog'] == 'BSc' else 'Postgraduate', 'inLanguage': 'en', 'isAccessibleForFree': True,
               'about': n['subject'], 'provider': {'@type': 'Organization', 'name': 'VBMath'}}
-        page(path, title, desc, note_page(n, body, by_id), ld)
+        body, nq = add_exam_blocks(body, EX['notes'].get(n['slug'], {}))
+        page(path, title, desc, note_page(n, body, by_id, nq), ld)
         urls.append((path, '0.6'))
         keep.add(n['slug'])
     nd = os.path.join(ROOT, 'site/notes')

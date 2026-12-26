@@ -74,6 +74,10 @@ tools/
   import_notes.py      a typed-notes bundle → data/notes/, data/syllabus.json, site/notes/svg/
                        (checked corrections are read from, and the editor's review page written to,
                        a private folder outside the repo: VBMATH_REVIEW_DIR)
+  notes_fixes.json     hand repairs of garbled passages in the typed notes
+  link_exams.py        past exam questions → the note section that teaches them (data/notes/exam_links.json)
+  sync_mathqp.py       MathQP's copy of each VB question and its worked solution (data/mathqp_links.json);
+                       run with a checkout of the MathQP repo whenever MathQP adds solutions, then rebuild
   contrib.py           issue form → data change (used by GitHub Actions)
   scans_raw.tsv        Drive id, folder and name of every scan
 .github/
