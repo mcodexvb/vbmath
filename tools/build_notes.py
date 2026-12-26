@@ -84,7 +84,32 @@ def add_exam_blocks(body, secs):
         total += len(ids)
     return body, total
 
-def note_page(n, body, units_by_id, nq=0):
+KIND = {'s': 'Semester exam', 'i': 'Internal test'}
+def past_papers(n, units_by_id, UPP):
+    """A section after the note: for each syllabus unit the note covers, the past papers that set questions for
+    that unit, each folding open to those questions (filled in by app.js, like the per-section exam lists)."""
+    blocks = []
+    for uid in n.get('units', []):
+        u, papers = units_by_id.get(uid), UPP.get(uid, [])
+        if not u or not papers: continue
+        nq = sum(len(p[4]) for p in papers)
+        def row(p):
+            key, year, code, kind, qs = p
+            lbl = f'{year} · {H.escape(code)} · {KIND.get(kind[0], "Paper")}' if code else f'{year} · {KIND.get(kind[0], "Paper")}'
+            return (f'<details class="sec-exams pp-paper" data-qids="{",".join(qs)}"><summary><span class="sx-lbl">{lbl}</span>'
+                    f'<span class="sx-n">{len(qs)} question{"s" if len(qs) != 1 else ""}</span></summary>'
+                    f'<div class="sx-list" aria-live="polite"></div><p class="pp-open"><a href="/paper/{key}/">Open the whole paper</a></p></details>')
+        rows = ''.join(row(p) for p in papers[:8])
+        if len(papers) > 8:
+            rows += f'<details class="pp-more"><summary>{len(papers) - 8} older paper{"s" if len(papers) - 8 != 1 else ""}</summary>{"".join(row(p) for p in papers[8:])}</details>'
+        blocks.append(f'<div class="pp-unit"><h3><span class="pp-code">{H.escape(u["code"])}</span> {H.escape(u["title"])}'
+                      f'<span class="pp-n">{nq} question{"s" if nq != 1 else ""} · {len(papers)} paper{"s" if len(papers) != 1 else ""}</span></h3>{rows}</div>')
+    if not blocks: return ''
+    return ('<section class="note-pp" id="past-papers" aria-labelledby="pp-h"><h2 id="pp-h">Past papers for this course</h2>'
+            '<p class="pp-intro">Questions from past Visva-Bharati papers that were set for this course. Older CBCS papers combined courses '
+            'differently, so from those only the questions set for this course are listed.</p>' + ''.join(blocks) + '</section>')
+
+def note_page(n, body, units_by_id, nq=0, pp=''):
     secs = n['sections']
     toc = []
     for sid, num, title, lvl in secs:
@@ -95,6 +120,7 @@ def note_page(n, body, units_by_id, nq=0):
     if n.get('figures'): meta.append(f'{n["figures"]} figures' if n['figures'] != 1 else '1 figure')
     if n.get('words'): meta.append(f'about {max(1, round(n["words"] / 220))} min read')
     if nq: meta.append(f'<a href="#" data-open-exams>{nq} exam question{"s" if nq != 1 else ""}</a>')
+    if pp: meta.append('<a href="#past-papers">Past papers</a>')
     if n.get('by'): meta.append('Source: ' + ', '.join(n['by']))
     pdf = f'<a class="btn btn-ghost btn-sm" href="{H.escape(n["pdf"])}" target="_blank" rel="noopener">Original PDF</a>' if n.get('pdf') else ''
     sem_link = f'/notes/?prog={n["prog"]}' + (f'&amp;sem={n["sem"]}' if n.get('sem') else '')
@@ -113,6 +139,7 @@ def note_page(n, body, units_by_id, nq=0):
 <div class="note-body">
 {body}
 </div>
+{pp}
 <aside class="mqp-band" aria-label="MathQP"><div><b>Worked solutions and practice papers</b><span>MathQP has these Visva-Bharati questions with step-by-step solutions, plus papers from other universities, NET, GATE and JAM.</span></div><a class="btn btn-ghost btn-sm" href="https://mathqp.pages.dev/" target="_blank" rel="noopener">Open MathQP</a></aside>
 <footer class="note-foot"><p>Typed from class notes shared by students and teachers of the Department of Mathematics, Visva-Bharati. Pages marked <span class="src-page">p.&nbsp;n</span> refer to the original. If something looks wrong, check the original PDF and <a href="{GH_ISSUE}" target="_blank" rel="noopener">tell us</a>.</p></footer>
 </article>
@@ -132,12 +159,18 @@ def build(page, urls):
     EX = json.load(open(ej, encoding='utf-8')) if os.path.exists(ej) else {'notes': {}, 'questions': {}}
     mj = os.path.join(ROOT, 'data/mathqp_links.json')
     MQ = json.load(open(mj, encoding='utf-8')) if os.path.exists(mj) else {'q': {}, 'sol': []}
+    uj = os.path.join(ROOT, 'data/notes/unit_papers.json')
+    UPP = json.load(open(uj, encoding='utf-8')) if os.path.exists(uj) else {}
     ni = {n['slug']: i for i, n in enumerate(notes)}
     secs_of = {n['slug']: {x[0] for x in n['sections']} for n in notes}
     ql = dict(n=[[n['slug'], n['title']] for n in notes],
               q={q: [ni[s], sid] for q, (s, sid) in EX['questions'].items() if s in ni and sid in secs_of[s]},
               mq={q: MQ['q'][q] for q in MQ['sol'] if q in MQ['q']},
-              mp={ref: pid for pid, ref in MQ.get('papers', {}).items()})
+              mp={ref: pid for pid, ref in MQ.get('papers', {}).items()},
+              ul=[[uid, by_id[uid]['code'], by_id[uid]['title']] for uid in sorted(UPP) if uid in by_id], u={})
+    for i, (uid, _, _) in enumerate(ql['ul']):
+        for p in UPP[uid]:
+            for q in p[4]: ql['u'][q] = i
     json.dump(ql, open(os.path.join(ROOT, 'site/data/qlinks.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # ---- site data for the app
     site_notes = [dict(s=n['slug'], t=n['title'], p=n['prog'], sc=n['scheme'], m=n.get('sem'), sub=n['subject'], k=n['kind'],
@@ -146,10 +179,12 @@ def build(page, urls):
     site_units = []
     for u in units:
         site_units.append(dict(id=u['id'], p=u['prog'], sch=u['scheme'], m=u['sem'], ml=u['sem_label'], c=u['code'], k=norm_code(u['code']),
+                               pp=[[p[0], len(p[4])] for p in UPP.get(u['id'], [])],
                                cat=u['category'], t=u['title'], cr=u.get('credits'), mk=u.get('marks'), n=u['notes'],
                                v=[[v['title'], v.get('pages'), v['url']] for v in u['volumes']],
                                b=[[b['title'], b['author'], b.get('role', ''), b.get('free')] for b in u['books']],
-                               tp=[[t['id'], t['text'], (t['link'] or {}).get('note'), (t['link'] or {}).get('sec'), keep_math((t['link'] or {}).get('title', '')), {'strong': 2, 'related': 1}.get(t['strength'], 0)] for t in u['topics']]))
+                               tp=[[t['id'], t['text'], (t['link'] or {}).get('note'), (t['link'] or {}).get('sec'), keep_math((t['link'] or {}).get('title', '')), {'strong': 2, 'related': 1}.get(t['strength'], 0),
+                                    len(EX['notes'].get((t['link'] or {}).get('note'), {}).get((t['link'] or {}).get('sec'), [])) if t['strength'] == 'strong' else 0] for t in u['topics']]))
     os.makedirs(os.path.join(ROOT, 'site/data'), exist_ok=True)
     json.dump(dict(notes=site_notes), open(os.path.join(ROOT, 'site/data/notes.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(dict(units=site_units), open(os.path.join(ROOT, 'site/data/syllabus.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -166,7 +201,7 @@ def build(page, urls):
               'about': n['subject'], 'provider': {'@type': 'Organization', 'name': 'VBMath'}}
         body, _ = bundle_figures(n['slug'], body, os.path.join(ROOT, 'data/notes/svg'), os.path.join(ROOT, 'site/notes', n['slug']))
         body, nq = add_exam_blocks(body, EX['notes'].get(n['slug'], {}))
-        page(path, title, desc, note_page(n, body, by_id, nq), ld)
+        page(path, title, desc, note_page(n, body, by_id, nq, past_papers(n, by_id, UPP)), ld)
         urls.append((path, '0.6'))
         keep.add(n['slug'])
     nd = os.path.join(ROOT, 'site/notes')

@@ -269,6 +269,16 @@ for CP,CQ in competitive:
         urls.append((path,'0.7'))
 # typed notes and the interactive syllabus (tools/import_notes.py makes their data)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+# ---- which past-paper questions were set for which syllabus unit (tools/paper_units.py)
+pj = os.path.join(ROOT, 'data/paper_units.json')
+if os.path.exists(pj):
+    PU = json.load(open(pj, encoding='utf-8'))
+    UP = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in R:
+        if r['id'] in PU: UP[PU[r['id']][0]][PI[(r['source_file'], r['paper_index'])]].append(r['id'])
+    out = {u: [[P[i]['key'], P[i]['year'], P[i]['code'] or '', P[i]['kind'], qs] for i, qs in sorted(d.items(), key=lambda x: (-P[x[0]]['year'], P[x[0]]['kind'], P[x[0]]['key']))]
+           for u, d in UP.items()}
+    json.dump(out, open(os.path.join(ROOT, 'data/notes/unit_papers.json'), 'w', encoding='utf-8'), separators=(',', ':'))
 import build_notes
 build_notes.build(page,urls)
 # 404 page for Cloudflare Pages (served with status 404 for unknown paths)

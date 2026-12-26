@@ -56,7 +56,7 @@
   let coll = store.get("basket", []);
   let F = defaultFilters();
   let shown = PAGE;
-  function defaultFilters() { return { q: "", prog: "", sem: "", from: "", to: "", code: "", broad: "", topic: "", len: "", kind: "", rep: false, sort: "rel" }; }
+  function defaultFilters() { return { q: "", prog: "", sem: "", from: "", to: "", code: "", broad: "", topic: "", len: "", kind: "", rep: false, sort: "rel", unit: "" }; }
 
   /* ---------- links: clean paths on the real site, #names in previews ---------- */
   function L(r) {
@@ -1301,6 +1301,7 @@
     if (skip !== "broad" && F.broad !== "" && !q.broads.has(+F.broad)) return false;
     if (skip !== "len" && F.len && lenOf(q) !== F.len) return false;
     if (skip !== "rep" && F.rep && q.rep.length < 2) return false;
+    if (F.unit) { const i = QL?.u?.[q.id]; if (i === undefined || QL.ul[i][0] !== F.unit) return false; }
     return true;
   }
   let searchNote = "", searchHits = null, facetBase = [];
@@ -1450,7 +1451,8 @@
     const box = $("#results"); if (!box) return;
     const n = lastRes.length;
     $("#rcount").textContent = n ? `${n.toLocaleString()} question${n === 1 ? "" : "s"}` : "";
-    const rn = $("#rnote"); if (rn) { rn.textContent = searchNote; rn.hidden = !searchNote; }
+    const unitNote = F.unit ? (() => { const u = QL?.ul?.find((x) => x[0] === F.unit); return u ? `Showing questions set for ${u[1]} · ${u[2]}. Reset the filters to see every question.` : ""; })() : "";
+    const rn = $("#rnote"); if (rn) { rn.textContent = [unitNote, searchNote].filter(Boolean).join(" "); rn.hidden = !rn.textContent; }
     if (!n && F.kind === "GATE" && !D.papers.some((p) => p.prog === "GATE")) {
       box.innerHTML = `<div class="empty">Use the <a href="${L("exams-gate")}">GATE archive</a> to search PDF text and browse available typed editions.</div>`;
       $("#more").hidden = true;
@@ -3757,9 +3759,12 @@
   const noteHref = (slug, sec) => L("notes-" + slug) + (sec ? "#" + sec : "");
   const NOTE_ICON = I('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/>');
   const BOOK_ICON = I('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>');
+  // the past papers that set questions for a syllabus unit, with how many (tools/paper_units.py decides, by the
+  // course each paper section was set for, not by paper code, which old papers used differently)
+  let paperByKey = null;
   function pastPapers(unit) {
-    const key = unit.k, list = D.papers.filter((p) => p.prog === unit.p && p.code && normCode(p.code) === key);
-    return list.sort((a, b) => b.year - a.year);
+    paperByKey ??= new Map(D.papers.map((p) => [p.key, p]));
+    return (unit.pp || []).map(([k, n]) => paperByKey.get(k) && Object.assign({}, paperByKey.get(k), {n})).filter(Boolean);
   }
 
   /* one note page: prerendered by build_notes.py, fetched when reached from another page */
@@ -4024,7 +4029,7 @@
       const pp = pastPapers(u), qn = pp.reduce((s, p) => s + (p.n || 0), 0);
       const topics = u.tp.map((t, i) => {
         const [cls, label] = status(t), n = t[2] && notes.get(t[2]);
-        const link = n ? `<a class="syl-link" href="${noteHref(t[2], t[3])}"><span class="syl-note">${esc(n.t)}</span><span class="syl-sec">${esc(t[4])}</span></a>` : "";
+        const link = n ? `<a class="syl-link" href="${noteHref(t[2], t[3])}"><span class="syl-note">${esc(n.t)}</span><span class="syl-sec">${esc(t[4])}</span>${t[6] ? `<span class="syl-qn">${t[6]} exam question${t[6] === 1 ? "" : "s"}</span>` : ""}</a>` : "";
         return `<li class="syl-topic st-${cls}" id="${esc(t[0])}"><span class="syl-dot" role="img" aria-label="${label}" title="${label}"></span>
           <div><p>${esc(t[1])}</p>${link}</div></li>`;
       }).join("");
@@ -4078,7 +4083,7 @@
       const pyq = e.target.closest("[data-pyq]");
       if (pyq) {
         const u = sd.byId.get(pyq.dataset.pyq), list = pastPapers(u);
-        F = defaultFilters(); F.prog = u.p; F.code = list[0]?.code || ""; F.sort = "new"; go("search");
+        F = defaultFilters(); F.prog = u.p; F.unit = u.id; F.sort = "new"; go("search");
       }
     });
     root.addEventListener("input", (e) => {

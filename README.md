@@ -80,6 +80,9 @@ tools/
   link_exams.py        past exam questions → the note section that teaches them (data/notes/exam_links.json);
                        only links listed in exam_links_checked.json (checked by hand) are published,
                        exam_links_rejected.json lists matches found wrong, new candidates are printed for checking
+  paper_units.py       past-paper question → the syllabus unit (course) it was set for (data/paper_units.json), from
+                       the subject each paper section names, never the paper code alone; old CBCS papers that mix
+                       courses are placed question by question within a checked list of courses (CURATED)
   sync_mathqp.py       MathQP's copy of each VB question and its worked solution (data/mathqp_links.json);
                        run with a checkout of the MathQP repo whenever MathQP adds solutions, then rebuild
   contrib.py           issue form → data change (used by GitHub Actions)
