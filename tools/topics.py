@@ -15,7 +15,7 @@ T={
  "Integral calculus & reduction formulae":r"reduction formula|rectification|quadrature|length of (the )?(arc|curve)|surface of revolution",
  "Analytical geometry 2D/3D":r"conic|parabola|ellipse|hyperbola|polar equation|sphere|cone|cylinder|conicoid|ellipsoid|paraboloid|hyperboloid|tangent plane|straight line|skew lines|shortest distance|tangent plane|director circle|focus|directrix|latus rectum",
  "Vector calculus":r"gradient|divergence|curl|green'?s theorem|stokes|gauss.{0,15}divergence|line integral|surface integral|solenoidal|irrotational|vector field|scalar triple|vector triple",
- "Vector algebra":r"scalar product|vector product|dot product|cross product|coplanar|collinear|position vector",
+ "Vector algebra":r"scalar product|vector product|dot product|cross product|coplanar|collinear|position vector|unit vector|\\vec\b|\\hat\{?[ijk]\b|\\overrightarrow|\\mathbf\{?[ijk]\b|\b\d*\s*[ijk]\s*[+-]\s*\d*\s*[ijk]\b|reciprocal (system|vectors)|angle between (the )?(two )?vectors|projection of",
 },
 "Linear Algebra":{
  "Vector spaces & subspaces":r"vector space|subspace|linearly (in)?dependent|basis|dimension|\bspans?\b|linear combination|direct sum|quotient space",
@@ -32,7 +32,7 @@ T={
  "Group actions, Sylow & structure":r"group action|orbit|stabili[sz]er|sylow|class equation|conjugacy|p.group|solvable|nilpotent group|simple group|direct product|fundamental theorem of finite abelian|composition series|jordan.holder",
  "Rings & ideals":r"\bring\b|ideal|integral domain|field of|characteristic of|quotient ring|prime ideal|maximal ideal|principal ideal|zero divisor|unit of|nilpotent element|boolean ring",
  "Polynomial rings, UFD/PID/ED":r"polynomial ring|irreducible|eisenstein|\bufd\b|\bpid\b|euclidean domain|unique factori|gaussian integer|gcd in",
- "Fields & Galois theory":r"field extension|galois|splitting field|algebraic extension|degree of (the )?extension|finite field|separable|constructible|minimal polynomial of",
+ "Fields & Galois theory":r"field extension|simple extension|extension of|galois|splitting field|algebraic extension|degree of (the )?extension|finite field|separable|constructible|minimal polynomial of",
  "Modules":r"\bmodule\b|submodule|free module|noetherian|artinian|exact sequence|tensor product|projective|injective",
  "Number theory":r"congruen|\bprime (number|factor)|\bprimes\b|divisib|euler'?s (phi|totient)|fermat|wilson|chinese remainder|diophantine|quadratic residue|legendre symbol|arithmetic function|mobius|perfect number|gcd|\bg\.c\.d|\bl\.c\.m",
  "Lattices & Boolean algebra":r"lattice|boolean algebra|poset|partially ordered|hasse|distributive|complemented",
@@ -60,7 +60,7 @@ T={
  "Continuity in metric spaces":r"uniformly continuous.{0,30}metric|isometry|lipschitz",
 },
 "Functional Analysis":{
- "Normed & Banach spaces":r"normed (linear )?space|banach space|\\ell_?\{?p|l\^p|equivalent norm|schauder",
+ "Normed & Banach spaces":r"normed (linear )?space|topological vector space|\\btvs\\b|banach space|\\ell_?\{?p|l\^p|equivalent norm|schauder",
  "Hilbert spaces":r"hilbert space|riesz representation|orthonormal basis|bessel'?s inequality|parseval",
  "Operators & fundamental theorems":r"hahn.banach|open mapping|closed graph|uniform boundedness|banach.steinhaus|bounded (linear )?(operator|functional)|dual space|reflexive|weak convergence|compact operator|spectrum",
 },
@@ -80,7 +80,7 @@ T={
 "Numerical Analysis":{
  "Errors & root finding":r"newton.raphson|bisection|regula.falsi|secant method|fixed point iteration|order of convergence|rounding error|truncation error|significant digit|absolute error|relative error",
  "Interpolation & differentiation":r"interpolation|lagrange|newton'?s (forward|backward|divided)|divided difference|finite difference|spline|numerical differentiation|forward difference|backward difference",
- "Numerical integration":r"trapezoidal|simpson|quadrature|romberg|gauss.?(legendre)? (quadrature|integration)|numerical integration|weddle|boole",
+ "Numerical integration":r"gauss.legendre|(two|three|n).point (gauss|formula|quadrature)|trapezoidal|simpson|quadrature|romberg|gauss.?(legendre)? (quadrature|integration)|numerical integration|weddle|boole",
  "Linear systems numerics":r"gauss.seidel|jacobi (method|iteration)|\blu\b (decomposition|factori)|crout|doolittle|pivoting|ill.conditioned|condition number|gauss elimination|power method|iterative method",
  "Numerical ODE":r"runge.kutta|euler'?s method|modified euler|predictor.corrector|milne|adams|picard.{0,15}numerical|taylor series method|numerical solution of (the )?(ordinary|differential)",
  "Programming (C / C++ / Python)":r"\bc program|c\+\+|\bpython\b|flowchart|\bfunction in c|printf|scanf|\barray\b.{0,20}program|write a program|source code|programming",

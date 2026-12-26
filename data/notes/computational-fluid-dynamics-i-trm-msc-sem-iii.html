@@ -569,7 +569,7 @@ using the explicit method with $h = \frac{1}{3}$ and $\lambda = \frac{1}{8}$ for
 
 
 
-<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig3.svg" alt="Figure 3 in Computational Fluid Dynamics I" width="273" height="179" loading="lazy" decoding="async"></figure>At $n = 0$:
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig3.svg" alt="Figure 3 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="273" height="179" loading="lazy" decoding="async"></figure>At $n = 0$:
 \[
 u_{11}^0 = u_{21}^0 = u_{12}^0 = u_{22}^0 = \sin\frac{\pi}{3}\sin\frac{\pi}{3} = \frac{3}{4}.
 \]
@@ -861,7 +861,7 @@ Lu \equiv A\frac{\partial^2 u}{\partial x^2} + C\frac{\partial^2 u}{\partial y^2
 On a uniform grid with spacing $h$, replacing derivatives by central differences yields the standard 5-point discretization at $(x_i, y_j)$.</p>
 <h4 class="note-h4">Irregular Boundary Stencil (Date: 19.12.2020)</h4><p>
 Near a curved boundary $\partial R$, let an interior node $P_0(x_i, y_j)$ have neighbors $P_1, P_2, P_3, P_4$ at unequal distances $h_1, h_2, h_3, h_4$ (with $0 &lt; h_k \le h$).</p>
-<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig4.svg" alt="Figure 4 in Computational Fluid Dynamics I" width="197" height="179" loading="lazy" decoding="async"></figure><p>Using Taylor expansions at $P_1, P_3$ along $x$ and $P_2, P_4$ along $y$:
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig4.svg" alt="Figure 4 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="197" height="179" loading="lazy" decoding="async"></figure><p>Using Taylor expansions at $P_1, P_3$ along $x$ and $P_2, P_4$ along $y$:
 $$\begin{aligned}
 \left.\frac{\partial^2 u}{\partial x^2}\right|_{P_0} &amp;= \frac{2}{h_1 + h_3}\left(\frac{u_1 - u_0}{h_1} + \frac{u_3 - u_0}{h_3}\right) + O(h), \\
 \left.\frac{\partial^2 u}{\partial y^2}\right|_{P_0} &amp;= \frac{2}{h_2 + h_4}\left(\frac{u_2 - u_0}{h_2} + \frac{u_4 - u_0}{h_4}\right) + O(h).
@@ -875,13 +875,13 @@ Hence the Laplace operator at $P_0$ is discretized as $\alpha_1 u_1 + \alpha_2 u
 \alpha_0 = \frac{2}{h_1 h_3} + \frac{2}{h_2 h_4}.
 \]</p>
         </section><section id="fourth-order-9-point-scheme-for-poisson-s-equation-date-21-12-2020" class="note-subsec">
-          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Fourth-Order 9-Point Scheme for Poisson's Equation (Date: 21.12.2020)</span><a class="sec-link" href="#fourth-order-9-point-scheme-for-poisson-s-equation-date-21-12-2020" aria-label="Link to this section">#</a></h3>
+          <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Fourth-Order 9-Point Scheme for Poisson's Equation ()</span><a class="sec-link" href="#fourth-order-9-point-scheme-for-poisson-s-equation-date-21-12-2020" aria-label="Link to this section">#</a></h3>
           <p>For Poisson's equation $\nabla^2 u = u_{xx} + u_{yy} = G(x,y)$ (or Laplace's equation when $G \equiv 0$), define the 5-point and diagonal neighbor sums:
 $$\begin{aligned}
 S_1 &amp;= u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1}, \\
 S_2 &amp;= u_{i+1,j+1} + u_{i+1,j-1} + u_{i-1,j+1} + u_{i-1,j-1}.
 \end{aligned}$$</p>
-<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig5.svg" alt="Figure 5 in Computational Fluid Dynamics I" width="143" height="146" loading="lazy" decoding="async"></figure><p>Combining the standard and diagonal 5-point operators to eliminate the $O(h^2)$ error term yields the fourth-order 9-point formula:
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig5.svg" alt="Figure 5 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="143" height="146" loading="lazy" decoding="async"></figure><p>Combining the standard and diagonal 5-point operators to eliminate the $O(h^2)$ error term yields the fourth-order 9-point formula:
 \[
 \frac{4S_1 + S_2 - 20u_{ij}}{6h^2} = G_{ij} + \frac{h^2}{12}\nabla^2 G_{ij}.
 \]</p>
@@ -893,25 +893,25 @@ S_2 &amp;= u_{i+1,j+1} + u_{i+1,j-1} + u_{i-1,j+1} + u_{i-1,j-1}.
 
 
 
-<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig6.svg" alt="Figure 6 in Computational Fluid Dynamics I" width="222" height="197" loading="lazy" decoding="async"></figure>At $P_1(2,2)$, all four legs have length $h = 2$, while $P_2(4,2)$ and $P_3(2,4)$ have irregular boundary legs of length $1$ toward the hypotenuse $x + y = 7$ (at $(5,2)$ where $u=3$, $(4,3)$ where $u=1$, $(3,4)$ where $u=-1$, and $(2,5)$ where $u=-3$). Applying the standard 5-point formula at $P_1$ and the irregular stencil at $P_2, P_3$ yields
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig6.svg" alt="Figure 6 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="222" height="197" loading="lazy" decoding="async"></figure>At $P_1(2,2)$, all four legs have length $h = 2$, while $P_2(4,2)$ and $P_3(2,4)$ have irregular boundary legs of length $1$ toward the hypotenuse $x + y = 7$ (at $(5,2)$ where $u=3$, $(4,3)$ where $u=1$, $(3,4)$ where $u=-1$, and $(2,5)$ where $u=-3$). Applying the standard 5-point formula at $P_1$ and the irregular stencil at $P_2, P_3$ yields
 \[
 u_1 = 0, \qquad u_2 = 2, \qquad u_3 = -2.
 \] <span class="qed">□</span></div>
         </section><section id="normal-derivative-approximation-on-a-curved-boundary-date-26-12-2020" class="note-subsec">
-          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Normal Derivative Approximation on a Curved Boundary (Date: 26.12.2020)</span><a class="sec-link" href="#normal-derivative-approximation-on-a-curved-boundary-date-26-12-2020" aria-label="Link to this section">#</a></h3>
+          <h3 class="note-h"><span class="sec-num">5.3</span> <span class="sec-title">Normal Derivative Approximation on a Curved Boundary ()</span><a class="sec-link" href="#normal-derivative-approximation-on-a-curved-boundary-date-26-12-2020" aria-label="Link to this section">#</a></h3>
           <p>To approximate the outward normal derivative $\left.\frac{\partial u}{\partial n}\right|_P$ at a boundary point $P \in \partial R$, extend the inward normal from $P$ until it intersects a mesh line connecting interior nodes $Q$ and $R$ at a point $S$. Let $PS = d_1$, $QS = d_2$, and $SR = d_3$.</p>
-<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig7.svg" alt="Figure 7 in Computational Fluid Dynamics I" width="140" height="136" loading="lazy" decoding="async"></figure><p>By linear interpolation along $QR$, $u_S = \frac{d_3 u_Q + d_2 u_R}{d_2 + d_3}$. Therefore,
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig7.svg" alt="Figure 7 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="140" height="136" loading="lazy" decoding="async"></figure><p>By linear interpolation along $QR$, $u_S = \frac{d_3 u_Q + d_2 u_R}{d_2 + d_3}$. Therefore,
 \[
 \left.\frac{\partial u}{\partial n}\right|_P \approx \frac{u_P - u_S}{d_1}
 = \frac{u_P}{d_1} - \frac{d_3 u_Q + d_2 u_R}{d_1(d_2 + d_3)} + O(d_1).
 \]</p>
 <div class="thm-box"><strong>Example.</strong> Solve the mixed boundary value problem $\nabla^2 u = 0$ on the unit square $[0,1]^2$ with $h = k = \frac{1}{3}$ (Dirichlet condition on three sides and Neumann condition on one side).</div>
-<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig8.svg" alt="Figure 8 in Computational Fluid Dynamics I" width="155" height="137" loading="lazy" decoding="async"></figure>Applying the 5-point Laplace difference equation at the interior nodes and the central difference approximation to the Neumann boundary condition on the right boundary yields the 6-equation linear system whose solution is
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig8.svg" alt="Figure 8 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="155" height="137" loading="lazy" decoding="async"></figure>Applying the 5-point Laplace difference equation at the interior nodes and the central difference approximation to the Neumann boundary condition on the right boundary yields the 6-equation linear system whose solution is
 \[
 u_1 = -\frac{1}{3}, \quad u_2 = \frac{1}{3}, \quad u_3 = 1, \quad u_4 = -\frac{2}{3}, \quad u_5 = 0, \quad u_6 = \frac{2}{3}.
 \] <span class="qed">□</span></div>
 <div class="thm-box"><strong>Example.</strong> Solve the mixed BVP $\nabla^2 u = 0$ on the quarter-disk $x^2 + y^2 \le 1$, $x, y \ge 0$, subject to $u = 0$ on the axes ($x = 0$ and $y = 0$) and $\frac{\partial u}{\partial n} = x - y$ on the circular arc $x^2 + y^2 = 1$, using $h = \frac{1}{2}$.</div>
-<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig9.svg" alt="Figure 9 in Computational Fluid Dynamics I" width="152" height="108" loading="lazy" decoding="async"></figure>Applying the irregular 5-point stencil at $P_1(\frac{1}{2}, \frac{1}{2})$ and the normal derivative formula at $P_2(\frac{\sqrt{3}}{2}, \frac{1}{2})$ and $P_3(\frac{1}{2}, \frac{\sqrt{3}}{2})$ yields
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig9.svg" alt="Figure 9 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="152" height="108" loading="lazy" decoding="async"></figure>Applying the irregular 5-point stencil at $P_1(\frac{1}{2}, \frac{1}{2})$ and the normal derivative formula at $P_2(\frac{\sqrt{3}}{2}, \frac{1}{2})$ and $P_3(\frac{1}{2}, \frac{\sqrt{3}}{2})$ yields
 \[
 u_1 = 0, \qquad u_2 = -u_3 = \frac{\sqrt{3}(2 - \sqrt{3})}{3}.
 \] <span class="qed">□</span></div>
@@ -925,7 +925,7 @@ u_1 = 0, \qquad u_2 = -u_3 = \frac{\sqrt{3}(2 - \sqrt{3})}{3}.
 
 
 
-<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig10.svg" alt="Figure 10 in Computational Fluid Dynamics I" width="165" height="165" loading="lazy" decoding="async"></figure><strong>(i) 5-Point Formula:</strong> $u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{ij} = 4h^2 = 1$:
+<figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig10.svg" alt="Figure 10 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="165" height="165" loading="lazy" decoding="async"></figure><strong>(i) 5-Point Formula:</strong> $u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4u_{ij} = 4h^2 = 1$:
 $$\begin{aligned}
 \text{At } a: &amp;\quad 4b - 4a = 1, \\
 \text{At } b: &amp;\quad a + 2c - 4b = 1, \\
@@ -980,7 +980,7 @@ a = -\frac{9}{2}, \qquad b = -\frac{7}{2}, \qquad c = -\frac{11}{4}.
 \]
 <em>(Note: The lecture notes also state the problem $u_{xx} + 2u_{yy} = -1$ on $[-1,1]^2$ with $u = 0$ on the boundary immediately afterward, with the solution left unfinished.)</em> <span class="qed">□</span></div>
 <div class="thm-box"><strong>Example.</strong> Set up the finite difference equation at the interior node $A(\frac{1}{2}, \frac{1}{2})$ for the mixed BVP $\nabla^2 u = 0$ on the quarter-disk $x^2 + y^2 \le 1$, $x, y \ge 0$, with $u = 0$ on $x = 0$, $u = \frac{x^3}{3}$ on $y = 0$, and $\frac{\partial u}{\partial n} = x^3 - 3xy^2$ on $x^2 + y^2 = 1$.</div>
-<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig11.svg" alt="Figure 11 in Computational Fluid Dynamics I" width="141" height="119" loading="lazy" decoding="async"></figure>At $A(\frac{1}{2}, \frac{1}{2})$, the four leg lengths are $h_1 = h_2 = \frac{\sqrt{3}-1}{2}$ and $h_3 = h_4 = \frac{1}{2}$, with $u(\frac{1}{2}, 0) = \frac{1}{24}$ and $u(0, \frac{1}{2}) = 0$. Applying the irregular 5-point Laplace stencil at $A$ gives
+<div class="proof-box"><span class="proof-lbl">Solution.</span> <figure class="note-fig"><img src="/notes/svg/computational-fluid-dynamics-i-trm-msc-sem-iii_fig11.svg" alt="Figure 11 in Finite Difference Methods for Parabolic and Elliptic PDEs" width="141" height="119" loading="lazy" decoding="async"></figure>At $A(\frac{1}{2}, \frac{1}{2})$, the four leg lengths are $h_1 = h_2 = \frac{\sqrt{3}-1}{2}$ and $h_3 = h_4 = \frac{1}{2}$, with $u(\frac{1}{2}, 0) = \frac{1}{24}$ and $u(0, \frac{1}{2}) = 0$. Applying the irregular 5-point Laplace stencil at $A$ gives
 \[
 -2\sqrt{3}\,u_1 + u_2 + u_3 = -\frac{\sqrt{3}-1}{24}.
 \]

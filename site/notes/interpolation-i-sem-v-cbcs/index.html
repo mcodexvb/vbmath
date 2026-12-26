@@ -8,17 +8,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--HEAD-->
-<title>Interpolation I · B.Sc. Mathematics notes · VBMath</title>
-<meta name="description" content="Interpolation I: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Introduction to Interpolation, Polynomial Interpolation and Uniqueness, Error in Polynomial Interpolation, Finite Differences, Forward Difference Operator, Forward Differences of Polynomials.">
+<title>Interpolation and Finite Differences · B.Sc. Mathematics notes · VBMath</title>
+<meta name="description" content="Interpolation and Finite Differences: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Introduction to Interpolation, Polynomial Interpolation and Uniqueness, Error in Polynomial Interpolation, Finite Differences, Forward Difference Operator, Forward Differences ">
 <link rel="canonical" href="https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/">
-<meta property="og:title" content="Interpolation I · B.Sc. Mathematics notes · VBMath">
-<meta property="og:description" content="Interpolation I: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Introduction to Interpolation, Polynomial Interpolation and Uniqueness, Error in Polynomial Interpolation, Finite Differences, Forward Difference Operator, Forward Differences of Polynomials.">
+<meta property="og:title" content="Interpolation and Finite Differences · B.Sc. Mathematics notes · VBMath">
+<meta property="og:description" content="Interpolation and Finite Differences: typed notes for Visva-Bharati B.Sc. CBCS · Semester V, with maths and figures. Covers Introduction to Interpolation, Polynomial Interpolation and Uniqueness, Error in Polynomial Interpolation, Finite Differences, Forward Difference Operator, Forward Differences ">
 <meta property="og:url" content="https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/">
 <meta property="og:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Interpolation I · B.Sc. Mathematics notes · VBMath">
+<meta property="og:image:alt" content="Interpolation and Finite Differences · B.Sc. Mathematics notes · VBMath">
 <meta name="twitter:image" content="https://vbmath.pages.dev/assets/og/notes.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Interpolation I", "url": "https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Numerical analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Interpolation and Finite Differences", "url": "https://vbmath.pages.dev/notes/interpolation-i-sem-v-cbcs/", "learningResourceType": "Lecture notes", "educationalLevel": "Undergraduate", "inLanguage": "en", "isAccessibleForFree": true, "about": "Numerical analysis", "provider": {"@type": "Organization", "name": "VBMath"}}</script>
 <!--/HEAD-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VBMath">
@@ -79,8 +79,8 @@ window.MathJax = {
 <article class="note-doc">
 <header class="note-head">
 <div class="eyebrow">B.Sc. CBCS · Semester V · Numerical analysis</div>
-<h1>Interpolation I</h1>
-<p class="note-meta">17 sections · 3 figures · about 17 min read · <a href="#" data-open-exams>8 exam questions</a></p>
+<h1>Interpolation and Finite Differences</h1>
+<p class="note-meta">17 sections · 3 figures · about 17 min read · <a href="#" data-open-exams>2 exam questions</a></p>
 <div class="note-tools"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/13zCEDohe-olNDQlYfR_eonVi7sAnEQgt/view" target="_blank" rel="noopener">Original PDF</a><button class="btn btn-ghost btn-sm" type="button" data-note-print>Print or save as PDF</button><a class="btn btn-ghost btn-sm" href="https://github.com/mcodexvb/vbmath/issues/new?template=3-report-mistake.yml" target="_blank" rel="noopener">Report a mistake</a></div>
 <div class="note-syl"><span class="flabel">On the syllabus</span><div class="row"><a class="chip" href="/syllabus/?prog=BSc&amp;sem=6#nep.mjma16">MJMA16 · Numerical Analysis</a></div></div>
 </header>
@@ -91,7 +91,7 @@ window.MathJax = {
 \[
 f(x) \approx \phi_n(x).
 \]</p>
-<figure class="note-fig"><div class="fig-svg" data-fig="interpolation-i-sem-v-cbcs_fig1" role="img" aria-label="Figure 1 in Interpolation I" style="max-width:365px;aspect-ratio:365/202"></div></figure><div class="thm-box"><strong>Theorem (Weierstrass Approximation Theorem).</strong> Let $f : [a, b] \to \mathbb{R}$ be continuous on $I = [a, b]$. Then for any $\varepsilon &gt; 0$, there exists a polynomial $P(x)$ such that
+<figure class="note-fig"><div class="fig-svg" data-fig="interpolation-i-sem-v-cbcs_fig1" role="img" aria-label="Figure 1 in Interpolation and Finite Differences" style="max-width:365px;aspect-ratio:365/202"></div></figure><div class="thm-box"><strong>Theorem (Weierstrass Approximation Theorem).</strong> Let $f : [a, b] \to \mathbb{R}$ be continuous on $I = [a, b]$. Then for any $\varepsilon &gt; 0$, there exists a polynomial $P(x)$ such that
 \[
 |f(x) - P(x)| &lt; \varepsilon \quad \forall\, x \in [a, b].
 \]</div>
@@ -136,13 +136,12 @@ The coefficient matrix $V$ is the <em>Vandermonde matrix</em>, whose determinant
 \det(V) = \prod_{0 \le i &lt; j \le n} (x_j - x_i) \neq 0
 \]
 since the nodes $x_0, x_1, \dots, x_n$ are distinct. Therefore, the solution $(a_0, a_1, \dots, a_n)$ is unique, and hence the interpolating polynomial $\phi_n(x)$ is unique.</p>
-        <details class="sec-exams" data-qids="VB-BSc-Sem-V-2021-P3-Q8-a"><summary><span class="sx-lbl">Asked in exams</span><span class="sx-n">1 question</span></summary><div class="sx-list" aria-live="polite"></div></details>
-</section><section id="error-in-polynomial-interpolation" class="note-sec">
+        </section><section id="error-in-polynomial-interpolation" class="note-sec">
           <h2 class="note-h"><span class="sec-num">3</span> <span class="sec-title">Error in Polynomial Interpolation</span><a class="sec-link" href="#error-in-polynomial-interpolation" aria-label="Link to this section">#</a></h2>
           <p>The interpolating polynomial $\phi_n(x) = a_0 + a_1 x + \dots + a_n x^n$ is an $n$-th degree parabola, and this procedure is also called <em>parabolic interpolation</em>.</p>
 <p><strong>Assumptions:</strong></p>
 <ol class="note-list"><li>The unknown function $f \in C^{n+1}[a, b]$.</li><li>$f(x_i) = \phi_n(x_i)$ for $i = 0, 1, 2, \dots, n$, where $a = x_0 &lt; x_1 &lt; \dots &lt; x_n = b$.</li></ol>
-<figure class="note-fig"><div class="fig-svg" data-fig="interpolation-i-sem-v-cbcs_fig2" role="img" aria-label="Figure 2 in Interpolation I" style="max-width:305px;aspect-ratio:305/55"></div></figure><p>Observe that $f(x) - \phi_n(x) = 0$ at $x = x_0, x_1, \dots, x_n$. Thus we may write
+<figure class="note-fig"><div class="fig-svg" data-fig="interpolation-i-sem-v-cbcs_fig2" role="img" aria-label="Figure 2 in Interpolation and Finite Differences" style="max-width:305px;aspect-ratio:305/55"></div></figure><p>Observe that $f(x) - \phi_n(x) = 0$ at $x = x_0, x_1, \dots, x_n$. Thus we may write
 \[
 f(x) = \phi_n(x) + \Omega(x)\, R(x),
 \]
@@ -187,7 +186,7 @@ f(x) = \phi_n(x) + \underbrace{\Omega(x)\,\frac{f^{(n+1)}(\xi)}{(n+1)!}}_{\text{
 x_i = x_0 + ih, \quad i = 0, 1, \dots, n,
 \]
 with $x_0 = a$, $x_n = b$, and step length $h$.</p>
-<figure class="note-fig"><div class="fig-svg" data-fig="interpolation-i-sem-v-cbcs_fig3" role="img" aria-label="Figure 3 in Interpolation I" style="max-width:339px;aspect-ratio:339/60"></div></figure></section><section id="forward-difference-operator" class="note-subsec">
+<figure class="note-fig"><div class="fig-svg" data-fig="interpolation-i-sem-v-cbcs_fig3" role="img" aria-label="Figure 3 in Interpolation and Finite Differences" style="max-width:339px;aspect-ratio:339/60"></div></figure></section><section id="forward-difference-operator" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">4.1</span> <span class="sec-title">Forward Difference Operator</span><a class="sec-link" href="#forward-difference-operator" aria-label="Link to this section">#</a></h3>
           <div class="thm-box"><strong>Definition.</strong> The <em>forward difference operator</em> $\Delta$ is defined by
 \[
@@ -255,8 +254,7 @@ Since $(x+h)^n - x^n = \sum_{i=1}^{n} \binom{n}{i} x^{n-i} h^i$ has leading term
 <div class="proof-box"><span class="proof-lbl">Proof.</span> Since $p(x) = a_0 + a_1 x + \dots + a_n x^n$ ($a_n \neq 0$) has degree $n$, $\Delta^n p(x)$ is a polynomial of degree $n - n = 0$, i.e., a constant. Consequently $\Delta^{n+1} p(x) = \Delta(\text{constant}) = 0$. <span class="qed">□</span></div>
 <div class="thm-box"><strong>Theorem (Converse).</strong> If the $n$-th order forward difference of a polynomial $p(x)$ is a non-zero constant, then $p(x)$ is of degree $n$.</div>
 <div class="proof-box"><span class="proof-lbl">Proof.</span> Let $p(x)$ be a polynomial of degree $k$. Then $\Delta^n p(x)$ is a polynomial of degree $(k-n)$. Since $\Delta^n p(x)$ is a non-zero constant, it has degree $0$, so $k - n = 0 \implies k = n$. <span class="qed">□</span></div>
-        <details class="sec-exams" data-qids="VB-BSc-Sem-V-2024-P3-Q1-c,VB-BSc-Extra-Sem-V-2024-P3-Q1-c"><summary><span class="sx-lbl">Asked in exams</span><span class="sx-n">2 questions</span></summary><div class="sx-list" aria-live="polite"></div></details>
-</section><section id="backward-difference-operator" class="note-subsec">
+        </section><section id="backward-difference-operator" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">4.3</span> <span class="sec-title">Backward Difference Operator</span><a class="sec-link" href="#backward-difference-operator" aria-label="Link to this section">#</a></h3>
           <div class="thm-box"><strong>Definition.</strong> The <em>backward difference operator</em> $\nabla$ is defined by
 \[
@@ -323,8 +321,7 @@ Since $(x+h)^n - x^n = \sum_{i=1}^{n} \binom{n}{i} x^{n-i} h^i$ has leading term
   \[
   \delta f(x) = f\!\left(x + \frac{h}{2}\right) - f\!\left(x - \frac{h}{2}\right) = E^{1/2} f(x) - E^{-1/2} f(x) \implies \boxed{\delta \equiv E^{1/2} - E^{-1/2}}.
   \]</li></ol>
-        <details class="sec-exams" data-qids="VB-BSc-Sem-V-2024-P3-Q1-b,VB-BSc-Extra-Sem-V-2024-P3-Q1-b"><summary><span class="sx-lbl">Asked in exams</span><span class="sx-n">2 questions</span></summary><div class="sx-list" aria-live="polite"></div></details>
-</section><section id="relations-among-the-operators" class="note-subsec">
+        </section><section id="relations-among-the-operators" class="note-subsec">
           <h3 class="note-h"><span class="sec-num">5.2</span> <span class="sec-title">Relations Among the Operators</span><a class="sec-link" href="#relations-among-the-operators" aria-label="Link to this section">#</a></h3>
           <ol class="note-list"><li>$\delta E^{1/2} \equiv \Delta \equiv E - I \equiv E^{1/2}\delta$.
   <div class="proof-box"><span class="proof-lbl">Proof.</span> 
@@ -441,8 +438,7 @@ As $h \to 0$, $R_k(x + \theta_2 h, h) \to R_k(x, 0) = 0$ for all $x$, so $\frac{
 <div class="tbl-wrap"><table class="math-tbl"><tr><th>$x$</th><th>$y$</th><th>$\Delta y$</th><th>$\Delta^2 y$</th><th>$\Delta^3 y$</th><th>$\Delta^4 y$</th></tr><tr><td>$x_0$</td><td>$y_0$</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_0$</td><td></td><td></td><td></td></tr><tr><td>$x_1$</td><td>$y_1$</td><td></td><td>$\Delta^2 y_0$</td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_1$</td><td></td><td>$\Delta^3 y_0$</td><td></td></tr><tr><td>$x_2$</td><td>$y_2$</td><td></td><td>$\Delta^2 y_1$</td><td></td><td>$\Delta^4 y_0 + \varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_2$</td><td></td><td>$\Delta^3 y_1 + \varepsilon$</td><td></td></tr><tr><td>$x_3$</td><td>$y_3$</td><td></td><td>$\Delta^2 y_2 + \varepsilon$</td><td></td><td>$\Delta^4 y_1 - 4\varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_3 + \varepsilon$</td><td></td><td>$\Delta^3 y_2 - 3\varepsilon$</td><td></td></tr><tr><td>$x_4$</td><td>$y_4 + \varepsilon$</td><td></td><td>$\Delta^2 y_3 - 2\varepsilon$</td><td></td><td>$\Delta^4 y_2 + 6\varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_4 - \varepsilon$</td><td></td><td>$\Delta^3 y_3 + 3\varepsilon$</td><td></td></tr><tr><td>$x_5$</td><td>$y_5$</td><td></td><td>$\Delta^2 y_4 + \varepsilon$</td><td></td><td>$\Delta^4 y_3 - 4\varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_5$</td><td></td><td>$\Delta^3 y_4 - \varepsilon$</td><td></td></tr><tr><td>$x_6$</td><td>$y_6$</td><td></td><td>$\Delta^2 y_5$</td><td></td><td>$\Delta^4 y_4 + \varepsilon$</td></tr><tr><td></td><td></td><td>$\Delta y_6$</td><td></td><td>$\Delta^3 y_5$</td><td></td></tr><tr><td>$x_7$</td><td>$y_7$</td><td></td><td>$\Delta^2 y_6$</td><td></td><td></td></tr><tr><td></td><td></td><td>$\Delta y_7$</td><td></td><td></td><td></td></tr><tr><td>$x_8$</td><td>$y_8$</td><td></td><td></td><td></td><td></td></tr></table></div>
 <p><strong>Observations from the table:</strong></p>
 <ol class="note-list"><li>The effect of the error increases with the order of the difference.</li><li>The error is maximum (in magnitude) along the horizontal line through the erroneous tabulated value.</li><li>In the $n$-th difference column, the coefficients of the errors are the binomial coefficients in $(1 - x)^n$.</li><li>The algebraic sum of the errors in each column is zero.</li></ol>
-        <details class="sec-exams" data-qids="VB-BSc-Sem-V-2022-P3-Q2-a"><summary><span class="sx-lbl">Asked in exams</span><span class="sx-n">1 question</span></summary><div class="sx-list" aria-live="polite"></div></details>
-</section><section id="gregory-newton-forward-difference-interpolation" class="note-sec">
+        </section><section id="gregory-newton-forward-difference-interpolation" class="note-sec">
           <h2 class="note-h"><span class="sec-num">9</span> <span class="sec-title">Gregory–Newton Forward Difference Interpolation</span><a class="sec-link" href="#gregory-newton-forward-difference-interpolation" aria-label="Link to this section">#</a></h2>
           <p>Let $f : [a, b] \to \mathbb{R}$ be continuous and tabulated at equidistant points $x_i = x_0 + ih$ ($i = 0, 1, \dots, n$) with values $y_i = f(x_i)$. Let $\phi_n(x)$ be the interpolating polynomial of degree at most $n$, written in the Newton forward form:
 $$

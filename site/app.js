@@ -224,7 +224,7 @@
     }
     mjQueue = mjQueue.then(() => MathJax.typesetPromise([el])).catch(() => {});
   }
-  window.__vbmMathReady = () => { $$('[data-pending-math="1"]').forEach((el) => { el.removeAttribute("data-pending-math"); typeset(el); }); mjQueue = mjQueue.then(() => $$('[data-hl="1"]').forEach((el) => { el.removeAttribute("data-hl"); if (typeof highlightHits === "function") highlightHits(el); })); };
+  window.__vbmMathReady = () => { $$('[data-pending-math="1"]').forEach((el) => { el.removeAttribute("data-pending-math"); typeset(el); }); mjQueue = mjQueue.then(() => $$('[data-hl="1"]').forEach((el) => { el.removeAttribute("data-hl"); if (typeof highlightHits === "function") highlightHits(el); })); mjQueue = mjQueue.then(() => window.__vbmFit && window.__vbmFit()); };
 
   /* ---------- data ---------- */
   function loadJSON(name, options) {
@@ -3795,7 +3795,24 @@
     // maths: typeset each section shortly before it scrolls into view
     const sections = $$(".note-body > section", doc);
     const done = new WeakSet();
-    const render = (el) => { if (!done.has(el)) { done.add(el); typeset(el); } };
+    // a display equation wider than the column is shrunk to fit, down to 70%; anything wider scrolls sideways, with a fade at the edge
+    const fitMath = (root) => $$('mjx-container[display="true"]', root).forEach((c) => {
+      c.style.fontSize = ""; c.classList.remove("eq-wide");
+      const svg = c.firstElementChild; if (!svg) return;
+      const cw = c.clientWidth, sw = svg.getBoundingClientRect().width;
+      if (!cw || sw <= cw + 1) return;
+      const k = Math.max(0.7, (cw - 2) / sw);
+      c.style.fontSize = (k * 100).toFixed(1) + "%";
+      if (svg.getBoundingClientRect().width > cw + 1) {
+        c.classList.add("eq-wide");
+        if (!c.dataset.fitScroll) { c.dataset.fitScroll = "1"; c.addEventListener("scroll", () => c.classList.toggle("eq-end", c.scrollLeft + c.clientWidth >= c.scrollWidth - 2), {passive: true}); }
+      }
+    });
+    const rendered = [];
+    const render = (el) => { if (!done.has(el)) { done.add(el); rendered.push(el); typeset(el); mjQueue = mjQueue.then(() => fitMath(el)); } };
+    window.__vbmFit = () => rendered.forEach(fitMath);
+    let fitTimer = 0;
+    window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => rendered.forEach(fitMath), 200); });
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { render(e.target); io.unobserve(e.target); } }), {rootMargin: "1200px 0px"});
       sections.forEach((s) => io.observe(s));

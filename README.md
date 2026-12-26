@@ -75,8 +75,11 @@ tools/
                        (checked corrections are read from, and the editor's review page written to,
                        a private folder outside the repo: VBMATH_REVIEW_DIR)
   notes_fixes.json     hand repairs of garbled passages in the typed notes
+  note_titles.json     reader-facing title (and, where needed, subject) for each note
   (build_notes.py packs each note's figures into site/notes/<slug>/figs.json, drawn inline by the page)
-  link_exams.py        past exam questions → the note section that teaches them (data/notes/exam_links.json)
+  link_exams.py        past exam questions → the note section that teaches them (data/notes/exam_links.json);
+                       only links listed in exam_links_checked.json (checked by hand) are published,
+                       exam_links_rejected.json lists matches found wrong, new candidates are printed for checking
   sync_mathqp.py       MathQP's copy of each VB question and its worked solution (data/mathqp_links.json);
                        run with a checkout of the MathQP repo whenever MathQP adds solutions, then rebuild
   contrib.py           issue form → data change (used by GitHub Actions)

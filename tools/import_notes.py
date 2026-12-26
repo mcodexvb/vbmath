@@ -23,6 +23,35 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else (sys.exit(__doc__) if __name__ == '_
 ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8}
 TEACHERS = {'TB', 'KH', 'DB', 'JC', 'SB', 'NP', 'PC', 'PKM', 'APM', 'TRM', 'LNG', 'AKB', 'SRay', 'MMP'}
 
+
+# ------------------------------------------------------------------ reader-facing titles
+JUNK_HEAD = re.compile(r'^\s*(?:text)?colou?r-[a-z0-9-]+\s*$', re.I)
+def words(t):
+    return set(re.findall(r'[a-z0-9]+', re.sub(r'<[^>]+>|\$[^$]*\$', ' ', t).lower()))
+
+def clean_section_titles(body, names, new_title, stats):
+    """Section headings lose page ranges, lecture dates and 'Page n:' prefixes, which belong to the scan,
+    not the topic. A heading that only repeats the file name, or is empty or a style label, takes the
+    note's own title."""
+    def fix(m):
+        head, text, tail = m.group(1), m.group(3), m.group(4)
+        t = text
+        t = re.sub(r'\s*[\(\[]\s*(?:source\s+)?(?:pp?\.|pages?)\s*[\d\s,–\-]+[\)\]]', '', t, flags=re.I)
+        t = re.sub(r'\s*\(([^()]*?),?\s*(?:np\s+)?pp?\.\s*[\d\s,–\-]+\)', lambda m: f' ({m.group(1)})' if m.group(1).strip() and not re.match(r'(?i)\s*(np|source)?\s*$', m.group(1)) else '', t, flags=re.I)
+        t = re.sub(r'\s*\[\s*source[^\]]*\]', '', t, flags=re.I)
+        t = re.sub(r'\s*\((?:np\s+)?pp?\.[^()]*\)', '', t, flags=re.I)
+        t = re.sub(r'\s+(?:pp?\.|pages?)\s*\d+(?:\s*[–-]\s*\d+)?\s*$', '', t, flags=re.I)
+        t = re.sub(r'^\s*(?:pages?|pp?\.)\s*\d+(?:\s*[–-]\s*\d+)?\s*(?::|—|–|-)\s*(?=\S)', '', t, flags=re.I)
+        t = re.sub(r'\s*[\(\[]\s*\d{1,2}[./]\d{1,2}[./]\d{2,4}(?:\s*[–-]\s*\d{1,2}[./]\d{1,2}[./]\d{2,4})?\s*[\)\]]?', '', t)
+        t = re.sub(r'\s*(?:date\s*:\s*)?\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b', '', t, flags=re.I)
+        t = re.sub(r'\s+', ' ', t).strip(' :;,—–-')
+        plain_t = re.sub(r'<[^>]+>', '', t).strip()
+        if not plain_t or JUNK_HEAD.match(plain_t) or (words(t) and words(t) <= names):
+            t = H.escape(new_title, quote=False)
+        if t != text: stats['section titles tidied'] += 1
+        return head + t + tail
+    return re.sub(r'(<h([23]) class="note-h"><span class="sec-num">[^<]*</span> <span class="sec-title">)(.*?)(</span>)', fix, body, flags=re.S)
+
 # ------------------------------------------------------------------ metadata from file names
 def meta_for(rec):
     slug, title, folder = rec['slug'], rec['title'], rec['folder']
@@ -512,7 +541,7 @@ def sections_of(body):
     for m in re.finditer(r'<section id="([^"]+)" class="note-(sec|subsec)">(.*?)</section>', body, re.S):
         sid, lvl, inner = m.groups()
         hm = re.search(r'<span class="sec-num">([\d.]+)</span> <span class="sec-title">(.*?)</span>', inner, re.S)
-        num, t = (hm.group(1), hm.group(2)) if hm else ('', sid)
+        num, t = (hm.group(1), hm.group(2)) if hm else ('', '')
         out.append(dict(id=sid, num=num, title=t.strip(), lvl=2 if lvl == 'sec' else 3, text=plain(inner)))
     return out
 
@@ -573,8 +602,13 @@ def main():
     fp = os.path.join(ROOT, 'tools/notes_fixes.json')
     FIX = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else {}
     cst = collections.Counter()
+    TITLES = json.load(open(os.path.join(ROOT, 'tools/note_titles.json'), encoding='utf-8'))
     for rec in notes_idx:
         meta = meta_for(rec)
+        old_names = words(meta['title'] + ' ' + meta['file_title'] + ' ' + rec['title'] + ' ' + rec['slug'].replace('-', ' ')) | {'note', 'notes', 'msc', 'bsc', 'sem', 'cbcs', 'nep'}
+        meta['short_title'] = meta['title']
+        if rec['slug'] in TITLES:
+            meta['title'] = TITLES[rec['slug']][0]
         page = open(os.path.join(SRC, 'notes', rec['slug'], 'index.html'), encoding='utf-8').read()
         table = dict(MAC['global']); table.update(MAC['notes'].get(rec['slug'], {}))
         body = clean_body(extract_body(page), rec['slug'], stats, table)
@@ -585,11 +619,16 @@ def main():
         REVIEW[rec['slug']] = (meta['title'], []); body = strip_editorial(body, REVIEW[rec['slug']][1])
         body = hand_fixes(body, FIX.get(rec['slug'], []), cst)
         body = tidy_text(body, cst)
+        body = clean_section_titles(body, old_names, 'Worked problems' if meta['kind'] == 'Problems' else meta['title'], cst)
+        for k, jid in enumerate(dict.fromkeys(re.findall(r'<section id="((?:text)?colou?r-[a-z0-9-]+)"', body))):
+            nid = 'main' if k == 0 else f'main-{k + 1}'
+            body = body.replace(f'id="{jid}"', f'id="{nid}"').replace(f'href="#{jid}"', f'href="#{nid}"')
         svgs.update(re.findall(r'src="/notes/svg/([^"]+)"', body))
         secs = sections_of(body)
         open(os.path.join(out_dir, rec['slug'] + '.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
-        meta['subject'] = subject(meta['title'] + ' ' + rec['title'])
-        meta['sections'] = [[s['id'], s['num'], s['title'], s['lvl']] for s in secs]
+        meta['subject'] = subject(meta.pop('short_title') + ' ' + rec['title'])
+        if len(TITLES.get(rec['slug'], [])) > 1: meta['subject'] = TITLES[rec['slug']][1]
+        meta['sections'] = [[s['id'], s['num'], s['title'] or meta['title'], s['lvl']] for s in secs]
         meta['figures'] = len(re.findall(r'<figure class="note-fig"', body))
         meta['words'] = sum(len(s['text'].split()) for s in secs)
         records.append(meta)
